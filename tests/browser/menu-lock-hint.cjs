@@ -41,7 +41,10 @@ async function check(browser, width, fx) {
     assert.ok(await page.evaluate(()=>MMCompanionHost.guide().vision.myMenu.counts));
     await hint.click();
     await page.locator('.c-layer.is-open').last().waitFor();
-    assert.match(await page.locator('.c-layer.is-open').last().innerText(),/Glownar/);
+    // Build 172: the one treatment editor opens on Glownar, with the cursor in its empty price.
+    const editor=page.locator('.c-layer.is-open').last();
+    assert.equal(await editor.locator('form.md-add [name=name]').inputValue(),'Glownar');
+    assert.equal(await page.evaluate(()=>document.activeElement?.name),'amount');
     await page.keyboard.press('Escape');
     await page.locator('.c-layer.is-open').waitFor({state:'detached'}).catch(()=>{});
     // Money counts only what has a price.

@@ -327,10 +327,31 @@ test('Profits: the founder\'s check (Build 98): $1,200 bills, a $65 facial with 
   assert.ok(at65.defaultPerWeek<=40, 'the default fits the 0 to 40 slider');
   const at95=G.profits(only,{edits:{[SINGLE]:{amount:95}}});
   assert.deepEqual([at95.treatments[0].leaves, at95.breakEvenPerWeek, at95.changes], [77, 4, [{id:SINGLE,amount:95}]]);
-  // The donut's two parts: fixed bills and projected profit.
-  const split=Object.fromEntries(at65.split.map(s=>[s.key,s.amount]));
+  // The donut's two parts: fixed bills and projected profit, at 8 a week (the pace this check was written at; Build 172
+  // starts on 5, where $1,200 of bills is more than the month brings in and the donut draws only what it covers).
+  const at8=G.profits(only,{perWeek:8}), split=Object.fromEntries(at8.split.map(s=>[s.key,s.amount]));
   assert.equal(split.bills, 1200);
-  assert.equal(split.profit, at65.profit);
+  assert.equal(split.profit, at8.profit);
+  const at5=Object.fromEntries(at65.split.map(s=>[s.key,s.amount]));
+  assert.deepEqual([at65.perWeek, at5.bills < 1200, at5.profit, at65.profit < 0], [5, true, 0, true], 'bills beyond the revenue are not drawn');
+});
+
+test('Profits default (Build 172): 5 visits a week, the pace My Menu starts on, whatever her bills or a missing supply cost', () => {
+  const base=G.setSupplyCost(lockedMenu(menu(vision(),{single:65})),K,SINGLE,18), g=guide(base,{answers:A({region:'Rhode Island'})});
+  const only=JSON.parse(JSON.stringify(g)), v=only.money.verified.visit.draft||only.money.verified.visit;
+  v.treatments=v.treatments.filter(r=>r.id===SINGLE); delete v.mix;
+  const at=(total,supplies=18)=>{
+    const c=JSON.parse(JSON.stringify(only)), row=(c.money.verified.visit.draft||c.money.verified.visit).treatments[0];
+    Object.assign(c.money.board.monthly,{total,estimated:0}); row.supplies=supplies; delete (c.money.sourced?.perVisit||{})[SINGLE];
+    return G.profits(c,{});
+  };
+  // Build 171 started on break-even + 2: 8 with $1,200 of bills, 17 with $3,000, and 10 once a supply cost was missing.
+  assert.deepEqual([at(1200),at(3000),at(0),at(1200,null)].map(p=>[p.breakEvenPerWeek,p.defaultPerWeek,p.perWeek]),
+    [[6,5,5],[15,5,5],[0,5,5],[null,5,5]]);
+  assert.equal(G.menuPayback(g,{}).perWeek, G.profits(g,{}).defaultPerWeek, 'Profits and the payback line start on the same pace');
+  // Her own expected mix still sets the pace: five visits a month is about one a week.
+  const mixed=guide(G.setVisitMix(lockedMenu(menu(vision(),{single:65})),K,FIVE_VISITS),{answers:A({region:'Rhode Island'})});
+  assert.deepEqual([G.profits(mixed,{}).even, G.profits(mixed,{}).defaultPerWeek], [false, 1]);
 });
 
 test('Profits: a sandbox that saves nothing until she saves it to My Menu', () => {

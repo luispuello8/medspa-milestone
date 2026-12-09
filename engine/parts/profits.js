@@ -50,6 +50,8 @@
   'use strict';
 
   const WEEKS_PER_MONTH = 52 / 12;
+  // The pace a plan starts on when she has no expected mix: Profits' default and My Menu's payback line (Build 172).
+  const DEFAULT_PER_WEEK = 5;
   const TILES = ['business', 'space', 'digital', 'vendors'];
   const NEED_TILE = { room: 'space', software: 'digital', supplies: 'vendors', skincare: 'vendors', devices: 'vendors' };
 
@@ -244,8 +246,10 @@
     if (fixed === 0) out.breakEvenPerWeek = 0;
     else if (fixed !== null && avgLeaves > 0) out.breakEvenPerWeek = Math.ceil(fixed / (avgLeaves * WEEKS_PER_MONTH) - 1e-9);
     const herMix = v.mix && !out.even ? Math.round(v.mix.visits / (v.mix.period === 'week' ? 1 : WEEKS_PER_MONTH)) : 0;
-    // Within the weekly-patients slider, 0 to 40 (the founder's brief, Build 98).
-    out.defaultPerWeek = Math.min(40, Math.max(1, herMix || (out.breakEvenPerWeek ? out.breakEvenPerWeek + 2 : 10)));
+    // Within the weekly-patients slider, 0 to 40 (the founder's brief, Build 98). 1.8.47 (Build 172): her own expected
+    // mix, else 5 a week, the same pace My Menu's payback line starts on. It was break-even + 2, which jumped to 10 the
+    // moment a treatment had no supply cost (no break-even), and moved again with every bill she added.
+    out.defaultPerWeek = Math.min(40, Math.max(1, herMix || DEFAULT_PER_WEEK));
     // No choice yet (null, undefined or empty) is the default, never zero patients.
     const pw = options.perWeek === null || options.perWeek === undefined || options.perWeek === '' ? NaN : Number(options.perWeek);
     if (out.mixed) out.perWeek = out.treatments.reduce((sum, r) => sum + r.perWeek, 0);
@@ -283,7 +287,7 @@
 
   // A read-only pace preview using the same treatment allocation and ledger as Profits.
   function menuPayback(guide, options, t) {
-    const perWeek = [3, 5, 8].includes(options.perWeek) ? options.perWeek : 5;
+    const perWeek = [3, 5, 8].includes(options.perWeek) ? options.perWeek : DEFAULT_PER_WEEK;
     const mix = profits(guide, { perWeek }, t);
     const setup = t.obj(t.obj(t.obj(guide.money).board).setup);
     const result = { perWeek, contribution: null, estimated: false, visits: null, status: 'visit-cost' };

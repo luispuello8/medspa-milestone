@@ -202,7 +202,7 @@
       const paces=[3,5,8].map(pace=>'<button type="button" data-v-action="menu-pace" data-v-id="'+pace+'" aria-pressed="'+(pace===paybackPace)+'">'+pace+'/wk</button>').join('');
       return '<section class="tm-payback" aria-label="Opening cost payback estimate"><header><img src="/images/ember/default.svg" alt=""> Your opening menu is ready</header>'+
         '<div class="tm-payback-result" role="status">'+paybackFigures()+'</div>'+
-        '<footer><div role="group" aria-label="Preview visits per week">'+paces+'</div><button type="button" data-cx="menuNumbers" aria-label="See my monthly profit">My Profits →</button></footer></section>';
+        '<footer><div role="group" aria-label="Preview visits per week">'+paces+'</div><button type="button" data-cx="menuNumbers" data-id="'+paybackPace+'" aria-label="See my monthly profit">My Profits →</button></footer></section>';
     }
     /* Her working menu: the same sheet her clients would read, with her tools on it. Each category ends in a plus,
        a suggestion she can take or leave sits where it would land, packages are an optional last step, and there is one main button. */
@@ -281,10 +281,15 @@
         ? '<button type="button" class="cx-button primary" data-v-action="'+(choices.length===1?'menu-add-service':'menu-pick-service')+'" data-v-id="'+(choices.length===1?c.e(choices[0].id):'')+'">Price my first treatment</button>' : '';
       return '<aside class="mm-menu-receipt"><strong>Your vision is saved · '+qty(services.length,'service')+'</strong><span>'+services.map(s=>c.e(s.name)).join(' · ')+'</span><small>'+qty(snap.products,'product')+' and '+qty(snap.devices,'device')+' carried over.</small><p>'+(firstTreatment?'Give your first treatment a price and visit time. Money uses it as soon as you save it.':'Review your treatments. Money shows what each visit leaves after supplies.')+'</p>'+start+'<button class="mmv-text" type="button" data-v-action="edit-review-services">Back to Services</button></aside>'+view;
     }
-    function inlineEditor(vision,redraw,existing){
+    /* Build 172: one editor per treatment. The pencil, Set price, Set time, the lock hint and Money's "Set price" all open
+       this sheet (menu-drawer.js); the older offering editor (facial-draft.js) stays for add-ons, packages and bundles.
+       `focus` is 'missing' when she came to set the price or time: the box still empty takes the cursor. */
+    function inlineEditor(vision,redraw,existing,focus=''){
       if (!existing) return;
       const service=options(vision).find(s=>s.id===existing.service);
-      if(service)root.MMMenuDrawer.open(host,c,vision,service,existing,id=>{justAdded=id;redraw();settle(root.document);},()=>onEdit({service:service.id,kind:"treatment",id:existing.id}));
+      if(service&&host.canWrite())root.MMMenuDrawer.open(host,c,vision,service,existing,id=>{justAdded=id;redraw();settle(root.document);},focus);
+      // A treatment whose service left her vision, or a read-only plan: the older sheet still opens, never a dead tap.
+      else onEdit({id:existing.id,service:existing.service,kind:existing.kind,focusPrice:focus==='missing'});
     }
     function addItems(vision, service, redraw, extrasOnly=false) {
       if (!service) return;
@@ -310,6 +315,8 @@
         const slip=button.closest('.tm-payback');
         slip.querySelectorAll('[data-v-action="menu-pace"]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
         slip.querySelector('.tm-payback-result').innerHTML=paybackFigures();
+        // Build 172: "My Profits →" opens Profits at the pace she just picked.
+        slip.querySelector('[data-cx="menuNumbers"]').dataset.id=String(pace);
       }
       else if(cmd==='menu-reorder'){
         const section=button.closest('.tm-cat');
@@ -319,9 +326,11 @@
         button.setAttribute('aria-label',(active?'Finish reordering ':'Reorder ')+section.querySelector('h2').textContent);
       }
       else if(cmd==='edit-offering' && root.MMMenuQuickAdd.editSavedExtra(host,c,vision,vision.offerings.find(o=>o.id===button.dataset.vId),redraw))return true;
+      else if(cmd==='edit-offering' && vision.offerings.find(o=>o.id===button.dataset.vId)?.kind==='treatment')inlineEditor(vision,redraw,vision.offerings.find(o=>o.id===button.dataset.vId));
       else if(cmd==='menu-set-price'){
         const offering=vision.offerings.find(o=>o.id===button.dataset.vId);
-        if(offering)onEdit({id:offering.id,service:offering.service,kind:offering.kind,focusPrice:true});
+        if(offering?.kind==='treatment')inlineEditor(vision,redraw,offering,'missing');
+        else if(offering)onEdit({id:offering.id,service:offering.service,kind:offering.kind,focusPrice:true});
       }
       else if(cmd==='menu-add-extra')addItems(vision,options(vision)[0],redraw,true);
       else if(cmd==='menu-pick-service'){
