@@ -108,7 +108,7 @@ async function layout(browser, width, f, seen) {
     // Build 142: Today shows one card. No count, no dots, no arrows.
     assert.equal(await page.locator('.tc-deck > article').count(), 1, 'one card');
     assert.equal(await page.locator('.tc-pos, .tc-dots, .tc-arrow, [data-slide-to]').count(), 0, 'no count, no dots, no arrows');
-    // One My Suite card with real counts: what Safety leads with (Build 173: checks or questions left today), items she
+    // One My Suite card with real counts: what Safety leads with (Build 174: checks or questions left today), items she
     // has, suppliers.
     assert.equal(await page.locator('.tc-rows, .tc-row:not(.tc-suite)').count(), 0, 'the three rows are gone');
     assert.match(await page.text(home.locator('.tc-suite')), /^My Suite (\d+ (checks?|questions?) left · |Checks done today · )?\d+\/\d+ items · \d+ suppliers? ›$/);

@@ -110,7 +110,7 @@
       (fixed?'<p>I own this</p>':ui.chips('Do you have it?','have',choices,optional?'':supplied?'suite':item.hasItem?'yes':'no'));
     const reasons={paid:'You already paid for this item.',ordered:'You already ordered this item.',received:'You already received this item.',answers:'You recorded this item as yours in My Profile.'};
     const suites=g.room.suites;
-    // A suite opened from here comes back to this item when she closes it, also after choosing it (Build 173).
+    // A suite opened from here comes back to this item when she closes it, also after choosing it (Build 174).
     const viaSuite=key=>id?key+'|'+id:key;
     const selectSuite=option?.state==='no-suite' && canWrite?'<details class="oi-suite-picker"><summary>Choose your suite first</summary>'+
       (suites.length?suites.map(v=>button(v.label,'itemSuite',viaSuite(v.id))).join(''):button('Add a suite','itemSuite',viaSuite('new')))+'</details>':'';
@@ -225,7 +225,7 @@
       });
     });
   };
-  /* What Safety leads with, in one place (Build 173): the open questions for her treatments first, then today's checks
+  /* What Safety leads with, in one place (Build 174): the open questions for her treatments first, then today's checks
      left, then done for today. Safety's next step card and Today's My Suite row both read it, so they say the same
      thing and a tick moves both. kind 'none' means there is nothing to count yet (unknown is not zero). */
   function safetyLead(g) {

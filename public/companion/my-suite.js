@@ -5,7 +5,7 @@
 (function (ui) {
   'use strict';
   const PANES=[['safety','Safety'],['inventory','Inventory'],['suppliers','Suppliers']];
-  /* Build 173: My Suite reopens on the part she left, after a reload too ('suite:pane', this device only, never her
+  /* Build 174: My Suite reopens on the part she left, after a reload too ('suite:pane', this device only, never her
      plan), and each part keeps what she had open while she visits other tabs (this session). */
   let pane='', paneRead=false;
   const PANE_KEY='suite:pane', memory={};
@@ -23,7 +23,7 @@
   }
   /* The three numbers on Today's My Suite card. Each is real or missing, never a made-up zero. The items count is the
      Inventory part's own: what she has, out of what she has plus what she still needs (optional items aside).
-     Safety speaks the measure the Safety part leads with (Build 173, the founder's go-ahead on the audit ideas): its
+     Safety speaks the measure the Safety part leads with (Build 174, the founder's go-ahead on the audit ideas): its
      open questions, else today's checks left, else done for today. It used to count practice records ("0/5 safety")
      while Safety said "7 checks left today", and a tick never moved it. `text` is the row's words; '' leaves it out. */
   const safetyText=lead=>lead.kind==='questions'?lead.left+' '+(lead.left===1?'question':'questions')+' left'
@@ -63,7 +63,7 @@
     });
   }
 
-  // What she opens or closes in a part is noted as she does it, so a visit to another tab cannot lose it (Build 173).
+  // What she opens or closes in a part is noted as she does it, so a visit to another tab cannot lose it (Build 174).
   const note=()=>{const r=remembered();if(r)memory[r.pane]=r;};
   document.addEventListener('toggle',event=>{if(event.target.closest?.('#stage [data-suite-pane]'))note();},true);
   document.addEventListener('click',event=>{if(event.target.closest?.('#stage [data-suite-pane] [data-ss-view]'))setTimeout(note,0);},true);

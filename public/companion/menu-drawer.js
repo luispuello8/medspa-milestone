@@ -1,5 +1,5 @@
 /* Edit one saved treatment. New treatments are selected together in menu-quick-add.js.
-   Build 173: this is the one editor for a saved treatment. The pencil, Set price, Set time and Money's "Set price" open
+   Build 174: this is the one editor for a saved treatment. The pencil, Set price, Set time and Money's "Set price" open
    it (treatment-menu.js); `focus` 'missing' puts the cursor in the price or time box still empty. It saves, or takes the
    treatment off her menu, and says which in one toast. */
 (function(root){

@@ -1,4 +1,4 @@
-// Build 173 (the founder's "go ahead and fix these", December 9): the My Suite ideas from the Build 170 audit.
+// Build 174 (the founder's "go ahead and fix these", December 9): the My Suite ideas from the Build 170 audit.
 //  1. Today's My Suite row speaks Safety's own measure (checks left today, or questions left) and moves when she ticks
 //     a check. It used to say "0/5 safety" (records on file) while Safety said "7 checks left today".
 //  2. An inventory item's "Choose your suite first" opens the suite; closing the suite brings her back to the item,

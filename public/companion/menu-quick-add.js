@@ -12,7 +12,7 @@
   const sameName = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
   const productLabel = item => [item.brandName, item.name].filter(Boolean).join(' · ');
   const familyOrder = new Map(['skin','peels','micro','inject','devices','body'].map((id,index)=>[id,index]));
-  // One name per family, the same as Services and My Menu's pills (Build 173: the sheet had its own three names).
+  // One name per family, the same as Services and My Menu's pills (Build 174: the sheet had its own three names).
   const familyName = service => service.name;
   const ownProduct = 'own-product';
 
@@ -255,7 +255,7 @@
     const savedOffer = (visit, name) => vision.offerings.find(o => o.service === family.id && o.kind === 'treatment' && (visit ? o.visit === visit : sameName(o.label, name)));
     const presetsOf = s => s.treatments.length ? s.treatments.slice().sort((a,b) => Number(b.selected) - Number(a.selected)) : [s];
     const ready = () => Boolean(draft && draft.name.trim() && draft.amount !== '' && Number(draft.amount) > 0);
-    // Build 173: a treatment without a visit time is not counted in Money, so the button asks for it like the price.
+    // Build 174: a treatment without a visit time is not counted in Money, so the button asks for it like the price.
     const needsTime = () => ready() && !(Number(draft.minutes) > 0);
 
     function renderFamily() {

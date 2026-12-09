@@ -2944,10 +2944,16 @@ On Build 168, a rapid double-click on the final Add button could activate My Sui
 
 The sales page at /start uses a two-column offer and product preview at 1000 CSS pixels and wider. Tablets get wider features and calculator layouts from 700 pixels. Phones keep the original page order and full-width call to action. Desktop navigation jumps to the plan, calculator and questions. The same form uses the existing profit engine at every width. The page walk checks stacking and side-by-side placement alongside the existing price, attribution, comparison and calculator checks.
 
-### Claude | Build 173: drag and drop on Today's plan, the Today tab double tap, the audit ideas (December 9)
+### Build 173 | Interactive demos on /start
+
+Branch: chatgpt/start-interactive-demos, based on Build 172 (1a2695d). The sales page integrates the suite comparison from claude/start-demos and connects two example facials to their engine shopping lists and monthly profit. Demo inputs last only on the page. Production checkout and account access stay outside this change.
+
+Checks: 868 unit tests, guide and release validation, and the /start walk in Chromium and WebKit at 320, 375, 390, 430, 820, 1000, 1280 and 1440 px. Physical iPhone review remains open.
+
+### Claude | Build 174: drag and drop on Today's plan, the Today tab double tap, the audit ideas (December 9)
 
 **Spec** Lu (December 9): "when on home and my journey make things in the slot moveable drag and drop"; "if i double click on the home button it goes back to today"; and "go ahead and fix these" for the ideas list in the Build 171 audit report.
-**Base** Build 172 (ChatGPT's /start layout, 1a2695d), published by me the same day because its deploy stopped on the missing Cloudflare credential.
+**Base** Build 173 (ChatGPT's /start demos, 979ce28), published with this build because its deploy stops on the missing Cloudflare credential. Build 172 (ChatGPT's /start layout) I published earlier the same day.
 **My Road** (`today.js`, `road-suite.css`, `today.css`)
 - Drag and drop on Today's plan: pointer events on `.mr-slot.is-movable`.
   - A mouse or pen lifts after 6 px.

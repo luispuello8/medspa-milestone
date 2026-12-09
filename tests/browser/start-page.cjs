@@ -85,7 +85,8 @@ async function check(browser, width, want) {
   assert.deepEqual(heads.map(h => h.trim()), [
     'Before you spend thousands opening your own spa, spend $89 making a plan.',
     'See how your decisions come together.',
-    'Step 03 up close: your monthly profit',
+    'Try a facial and see what each visit leaves',
+    'Check a suite before you sign.',
     'Everything you get for $89',
     'Get started in minutes.',
     'More than a template.',
@@ -94,7 +95,7 @@ async function check(browser, width, want) {
     'Open with a plan, not a guess.'
   ]);
   assert.equal(await page.locator('.list li').count(), 10);
-  assert.equal(await page.locator('details').count(), 7);
+  assert.equal(await page.locator('[aria-labelledby=faq] details').count(), 7);
 
   // The comparison is a real table: header cells, and a dash that says "Not included".
   assert.equal(await page.locator('.cmp table thead th[scope=col]').count(), 3);
@@ -143,6 +144,44 @@ async function check(browser, width, want) {
   await clients.press('Enter');
   assert.equal(new URL(page.url()).pathname, '/start');
 
+  // Change the treatment through its real controls and carry its own inputs into Money.
+  const supplies = page.getByLabel('Supplies per visit'), list = page.locator('#sample-items');
+  assert.match(await list.innerText(), /HydraCalm Mask/);
+  await page.getByRole('radio', {name:'Hydro facial'}).check();
+  assert.match(await list.innerText(), /Glownar TruHydro/);
+  assert.match(await list.innerText(), /Supplier quote needed/);
+  assert.match(await list.getByRole('link').innerText(), /\$2,950 listed/);
+  assert(!/HydraCalm/.test(await list.innerText()));
+  assert.equal(await month.textContent(), 'Enter supply cost per visit');
+  await price.fill('120'); await supplies.fill('18');
+  assert.equal(await month.textContent(), want(120, 6).month);
+  await supplies.fill('0'); assert.match(await visit.textContent(), /\$120 after supplies/);
+  await page.getByRole('radio', {name:'Signature facial'}).check();
+  assert.equal(await price.inputValue(), '$1,000'); assert.equal(await supplies.inputValue(), '18');
+  assert.match(await list.innerText(), /HydraCalm/);
+  assert.equal(engine.length, 3, 'switching samples reuses the same engine');
+  // Compare two independent suite tours. No user plan or storage is involved.
+  const suite = page.locator('.sc'), tally = page.locator('#sc-tally');
+  await suite.locator('summary').click();
+  await page.getByLabel('Where is it?').fill('Example A');
+  await suite.getByRole('button', {name:'Hydro facials', exact:true}).click();
+  await suite.getByRole('button', {name:'I pay', exact:true}).click();
+  assert.match(await tally.locator('p').first().innerText(), /1 extra cost/);
+  await suite.getByRole('button', {name:'Suite B', exact:true}).click();
+  assert.equal(await page.getByLabel('Where is it?').inputValue(), '');
+  assert.equal(await page.locator('#sc-map').isVisible(), false);
+  assert.equal(await suite.getByRole('button', {name:'I pay', exact:true}).count(), 0);
+  await suite.getByRole('button', {name:'I have both numbers'}).click();
+  assert.match(await tally.locator('p').last().innerText(), /4 still to ask/);
+  await suite.getByRole('button', {name:'Suite A', exact:true}).click();
+  assert.equal(await page.getByLabel('Where is it?').inputValue(), 'Example A');
+  assert.match(await page.locator('#sc-map').getAttribute('href'), /query=Example%20A$/);
+  assert.equal(await suite.getByRole('button', {name:'I pay', exact:true}).getAttribute('aria-pressed'), 'true');
+  await suite.getByRole('button', {name:'I pay', exact:true}).click();
+  assert(!/extra cost/.test(await tally.locator('p').first().innerText()));
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+  await suite.locator('summary').click();
+
   // The questions open.
   const q = page.locator('details').filter({hasText: 'How long do I keep access?'});
   await q.locator('summary').click();
@@ -154,6 +193,12 @@ async function check(browser, width, want) {
     await price.fill('95'); await clients.fill('6');
     await page.screenshot({path: path.join(shots, 'start-' + width + '-full.png'), fullPage: true});
   }
+  await page.reload();
+  await page.locator("#calc").scrollIntoViewIfNeeded();
+  await page.waitForFunction(t => document.getElementById("calc-month").textContent === t, want(95, 6).month);
+  await suite.locator("summary").click();
+  assert.equal(await page.getByLabel("Where is it?").inputValue(), "");
+  assert.equal(await suite.getByRole("button", {name:"Suite A",exact:true}).getAttribute("aria-pressed"), "true");
   assert.deepEqual(errors, []);
   await page.close();
 }
@@ -162,7 +207,7 @@ async function check(browser, width, want) {
   const want = expected();
   const browser = await chromium.launch({channel: process.env.PW_CHANNEL || undefined});
   try {
-    for (const width of [320, 375, 430, 820, 1000, 1280, 1440]) {
+    for (const width of [320, 375, 390, 430, 820, 1000, 1280, 1440]) {
       await check(browser, width, want);
       console.log(width + ' px passed: sections in order, buy buttons to /assessment?src=, no sideways scroll, no em dash, real table, bottom bar, engine loads near the calculator, calculator equals G.profits.');
     }

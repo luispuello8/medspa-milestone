@@ -24,7 +24,7 @@
     const current=Array.from(document.querySelectorAll('.c-layer.is-open')).pop();
     if(current)ui.host.closeThen(current,next);else next();
   }
-  /* Build 173 (the founder's go-ahead on the audit ideas): a record opened from somewhere else, an inventory item's
+  /* Build 174 (the founder's go-ahead on the audit ideas): a record opened from somewhere else, an inventory item's
      "Choose your suite first", goes back there when she closes it. The way back rides on the record sheet's own
      close (_then): handing over to a question, an edit or Choose replaces it (closeThen), and the record that comes
      back after those carries it again. A tap on the tab bar forgets it. */

@@ -1,4 +1,4 @@
-// Build 173 (Lu, December 9): My Road's Today's plan and the Today tab.
+// Build 174 (Lu, December 9): My Road's Today's plan and the Today tab.
 //  1. Drag and drop: a slot dragged onto another changes the order (the first is Now), and Today shows the new Now.
 //     The click that ends a drag opens nothing. A tap on a slot still opens its task.
 //  2. On a phone a finger holds a slot for a moment, then drags it; a quick swipe that starts on a slot scrolls and moves

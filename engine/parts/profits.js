@@ -50,7 +50,7 @@
   'use strict';
 
   const WEEKS_PER_MONTH = 52 / 12;
-  // The pace a plan starts on when she has no expected mix: Profits' default and My Menu's payback line (Build 173).
+  // The pace a plan starts on when she has no expected mix: Profits' default and My Menu's payback line (Build 174).
   const DEFAULT_PER_WEEK = 5;
   const TILES = ['business', 'space', 'digital', 'vendors'];
   const NEED_TILE = { room: 'space', software: 'digital', supplies: 'vendors', skincare: 'vendors', devices: 'vendors' };
@@ -246,7 +246,7 @@
     if (fixed === 0) out.breakEvenPerWeek = 0;
     else if (fixed !== null && avgLeaves > 0) out.breakEvenPerWeek = Math.ceil(fixed / (avgLeaves * WEEKS_PER_MONTH) - 1e-9);
     const herMix = v.mix && !out.even ? Math.round(v.mix.visits / (v.mix.period === 'week' ? 1 : WEEKS_PER_MONTH)) : 0;
-    // Within the weekly-patients slider, 0 to 40 (the founder's brief, Build 98). 1.8.47 (Build 173): her own expected
+    // Within the weekly-patients slider, 0 to 40 (the founder's brief, Build 98). 1.8.47 (Build 174): her own expected
     // mix, else 5 a week, the same pace My Menu's payback line starts on. It was break-even + 2, which jumped to 10 the
     // moment a treatment had no supply cost (no break-even), and moved again with every bill she added.
     out.defaultPerWeek = Math.min(40, Math.max(1, herMix || DEFAULT_PER_WEEK));
