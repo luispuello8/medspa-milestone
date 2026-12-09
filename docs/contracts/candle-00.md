@@ -1,0 +1,69 @@
+# Contract: Candle 00, My Foundation
+
+**Build:** 175. **Engine:** MMGuide 1.8.48. **Knowledge:** `2026-12-09.guide.49`. **Plan format:** 15 (unchanged). **Founder decision:** December 9, 2026 (option A: two new Foundation answers, one number for what she can invest, no reserve saved). **Engine side:** [engine-parts.md, Build 175](engine-parts.md#build-175-candle-00-my-foundation) and section 3.6a `direction`. **Tests:** `tests/candle-00.test.mjs` (engine), `tests/browser/candle-00-flow.cjs` and `tests/browser/candle-00-profile.cjs` (screens).
+
+Candle 00 is the foundation under the four workspace candles. It asks eight things once, in one calm flow, and every later screen reads the answers. It is not a second recommendation engine: it only gives the existing engine (fit, `money.left`, Opening / Considering / For later, attention) the two answers it did not have.
+
+## The rules behind it
+
+1. **Answer once.** A question she already answered (in the assessment, My Profile or anywhere in her plan) is carried forward: shown as done, skipped by Continue, editable with one tap.
+2. **Still deciding is an answer.** "Still deciding", "Not sure yet", "Still exploring" and "Help me decide" let her move on. They never write a made-up value.
+3. **Unknown stays unknown.** Not sure about money leaves `capital` empty, never $0.
+4. **Nothing is blocked.** Her strategy changes the order things are shown in and Ember's one line. No treatment is hidden, locked or removed.
+5. **Changing an answer never deletes a decision.** Every write is the same engine call My Profile uses; the plan re-reads, nothing she picked elsewhere is cleared.
+
+## The eight questions and where each answer goes
+
+| # | Question | Choices | Engine write | Answered when |
+| --- | --- | --- | --- | --- |
+| 01 | Your name | text | `host` first-name writer, top-level `firstName` (unchanged place) | a name is saved |
+| 02 | Your practice name | text, Still deciding | `G.setBlank(plan, K, 'practice_name', text)` (on her device only, as today) | a name is saved, or passed |
+| 03 | Your role | `G.profileOptions.role`; students pick Other background | `G.setPlanningProfile(plan, role, team)` | role is set and not `unsure`, or passed |
+| 04 | Your state | one-tap list of the 51 in `MMModel.STATES`, Still deciding | `G.setFoundation(plan, K, 'region', name)` | region is set, or passed |
+| 05 | How you will practice | `dec:space-type` options (suite, sublease, lease), Already open, Still exploring | `G.choose(plan, K, 'dec:space-type', option, asOf)`; Already open is `G.setFoundation(plan, K, 'stage', 'operating')` | the space decision is made, she is open, or passed |
+| 06 | How you want to start | lean, strategic, elevated, Help me decide | `G.setFoundation(plan, K, 'strategy', id)` | any choice |
+| 07 | What you can put into opening, and what matters most | $5,000 to $50,000 chips, custom amount, Not sure yet; then the `priority` choices | `G.setCapital(plan, amount or null)`; `G.setFoundation(plan, K, 'priority', id)` | both asked |
+| 08 | When you hope to open | 30 / 60 / 90 days, 6 months (each shows its real date), pick a date, Still exploring | `G.setBlank(plan, K, 'opening_date', date or '')` | a date is set, or passed |
+
+The words for strategy and priority come from the field's `choices` in `connect.foundation.fields` (read them from `guide().foundation.fields`). A screen never keeps its own copy.
+
+Question 07 says "After the cash you keep aside." The reserve itself is not asked or saved; what she can invest is Money's one number.
+
+### What is kept on her device only
+
+`host.keep('foundation:00', { passed: [sceneIds], litOn })`:
+
+- `passed`: the questions she moved past with Still deciding, Not sure or Still exploring.
+- `litOn`: the day she completed Candle 00, so the ceremony plays once.
+
+Neither is part of her plan. On a second device she sees the questions she passed again, and the ceremony does not replay if all eight are already answered there. This is the price of not adding saved fields.
+
+## Where Candle 00 shows
+
+| Place | Before it is complete | After |
+| --- | --- | --- |
+| Today | The one card: "Build my foundation" or "Continue my foundation · N of 8", before the assessment card, only while she has no picks | Gone; Today's usual next step (Start your Vision) |
+| My Road | A small "00 Foundation · Unlit" badge by the candle dial; tap opens the flow | "00 Foundation · Set"; tap opens My Profile |
+| My Profile (avatar menu) | "My Foundation · 00 · N of 8" at the top of the sheet | "My Foundation · 00 · Set"; opens the summary |
+| Services | Treatments keep their usual order | When she has a strategy or a priority, treatments follow `direction.order`, and Ember's line shows on a treatment where `say` is true |
+
+## The reveal and the ceremony
+
+- **Reveal:** "Here is the practice you are building, {name}." One Ember card with `direction.lead.text`, a summary row per question (tap to edit), and one filled button, "Complete my foundation".
+- **Ceremony:** the shared `MMCandleCeremony` ([candle-ceremony.md](candle-ceremony.md)) with Candle 00 words: "Your foundation is set." Then Home, My Road, and the lit candle travels to the 00 badge. No travel when she prefers reduced motion. Never replays after a reload or an edit.
+
+## Screen modules
+
+| File | What it owns |
+| --- | --- |
+| `public/companion/foundation-00.js`, `.css` | The flow, the reveal, the ceremony call, the Today card and the My Road badge. Opens with `ui.actions.foundation00` (`data-cx="foundation00"`, `data-id="reveal"` opens the summary) |
+| `public/companion/connected-records.js` | My Profile: the 14 Foundation fields, edited with a one-tap list (no dropdowns), the link to Candle 00 |
+| Services screens | Order and Ember's line from `g.direction`; nothing else on the cards changes |
+
+## What the screens never do
+
+- Compute a fit, a total or what is left. All of it comes from `guide()`.
+- Save a field that is not in the table above.
+- Use "must", "required", or say she is approved, compliant or licensed.
+- Use a native dropdown.
+- Show more than one filled button in a view.
