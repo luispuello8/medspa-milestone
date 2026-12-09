@@ -3242,7 +3242,9 @@
       const facts = { from: x.from, left: left, capital: capital };
       const pick = [];
       if (x.fit === 'stretches') pick.push('over');
-      if (strategy === 'lean') pick.push(x.kind === 'hands-on' ? 'lean-hands-on' : x.fit === 'in-plan' ? '' : 'lean-device');
+      // The lean lines speak about hands-on care and machines only. Product stock (injectables) has no lean line: its
+      // opening cost is not on our list, so calling it "a larger opening investment" would be a guess.
+      if (strategy === 'lean') pick.push(x.kind === 'hands-on' ? 'lean-hands-on' : x.kind === 'device' && x.fit !== 'in-plan' ? 'lean-device' : '');
       if (strategy === 'strategic' && x.kind === 'device' && x.fit !== 'in-plan') pick.push('strategic-device');
       if (strategy === 'elevated' && x.kind === 'device' && x.fit !== 'in-plan') pick.push('elevated-device');
       if (priority === 'startup' && x.kind === 'hands-on') pick.push('startup');

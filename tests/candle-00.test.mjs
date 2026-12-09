@@ -56,6 +56,8 @@ test('starting lean with $10,000: hands-on treatments first, machines after, che
   assert.equal(d.treatments.length, K.treatments.length, 'nothing is hidden');
   assert.equal(d.treatments[0].reason, 'lean-hands-on'); assert.equal(d.treatments[0].say, true);
   assert.equal(d.treatments.filter(x => x.say && x.reason === 'lean-hands-on').length, 1, 'Ember says each thing once');
+  const stock = d.treatments.filter(x => x.kind === 'stock');
+  assert.ok(stock.length > 0 && stock.every(x => x.reason === '' && x.text === ''), 'injectables stock is not called a larger opening investment');
   assert.match(d.lead.text, /\$10,000 you can put into opening/);
 });
 
