@@ -16,6 +16,32 @@
   },
   "builds": [
     {
+      "build": 160,
+      "date": "2026-12-08",
+      "by": "Claude",
+      "title": "The sales page at /start",
+      "review": "founder",
+      "engine": "1.8.45",
+      "guide": "2026-12-08.guide.46",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "The sales page at /start, built from the approved page B spec: the hero, the four steps of your opening plan with real app screens, a working profit calculator, everything you get for $89, Do it before you sign, Get started in minutes, the comparison table, Why we built this, Questions and the final call.",
+        "The calculator uses the app's own Profits math on a sample plan: a $95 facial with $18 of supplies a visit and $1,200 of bills a month, at 6 clients a week. Type a price and clients per week and the month and each visit change.",
+        "Every buy button reads Build my opening plan, $89. Until checkout is live it opens the free assessment and keeps where she came from (?src=).",
+        "Questions has two new answers: How long do I keep access? and Is it for injectors? (the page's existing wording)."
+      ],
+      "known": [
+        "Checkout is not connected yet, so buy buttons open the free assessment. The three Get started lines (pay with Apple Pay, your email is your login, open the app) are true once checkout and email sign-in exist.",
+        "No hero photo yet. It goes above the first button when you send one.",
+        "The calculator's sample month ($802) is not the $1,266 on the blurred screen under it: that screen mixes two facials, the calculator takes one price."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/start?src=test and scroll to the end. The bottom buy bar appears once the first button scrolls away.",
+        "In Step 03, change the price and clients per week: the month and the per-visit line follow.",
+        "Tap any Build my opening plan button: it opens the assessment, with src=test in the address."
+      ]
+    },
+    {
       "build": 159,
       "date": "2026-12-08",
       "by": "Claude",
