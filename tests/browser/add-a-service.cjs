@@ -222,6 +222,7 @@ async function check(browser, width, motion = 'reduce') {
       assert(await page.evaluate(()=>MMCompanionHost.guide().vision.services.find(s=>s.id==='micro').inVision));
       // Both populated families share the same entry on All.
       await tap(page.locator('nav [data-v=myMenu]'));
+      await page.locator('.tm-sheet').waitFor();
       assert.equal(await page.locator('.tm-sheet [data-v-action=menu-add-service]:visible, .tm-sheet [data-v-action=menu-pick-service]:visible').count(),1);
       // Build 157: something already on her menu taps off, after one question.
       await tap(page.locator('nav [data-v=myMenu]'));

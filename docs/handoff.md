@@ -2905,5 +2905,5 @@ Screens only (engine 1.8.45, guide 46, no saved-data change). From ChatGPT's Ite
 
 Branch: chatgpt/phone-menu-fix, based on test 34b3429 (Build 167).
 The phone tab bar sticks to the document scrollport across tabs. The menu renders one treatment entry and opens the selected family when filtering. Other families remain accessible inside the sheet.
-Checked locally: 866 unit tests, guide and manifest checks, the Add a service walk, and the mobile interaction walk including scroll and viewport resizing on all five tabs. The checks used Chromium.
+Checked locally: 866 unit tests, guide and manifest checks, the Add a service walk, and the mobile interaction walk including scroll and viewport resizing on all five tabs. The mobile walkthrough also passed in WebKit at 320, 375, 390 and 1280 px. Local acceptance passed 26/26. GitHub deployment run 216 stopped on the missing Cloudflare credential while the live site reported Build 167.
 Physical iPhone verification of the reported floating bar is pending.
