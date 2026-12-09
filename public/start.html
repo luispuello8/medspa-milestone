@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Medspa Milestone · Know what each facial pays you</title>
-<meta name="description" content="Not sure what to charge for a facial? Type it in. See what you keep. Know your next step. $89.">
+<meta name="description" content="Not sure what to charge for a facial? Type it in. See what you keep. Get your opening plan, week by week. $89.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,50 +17,55 @@
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0; background: var(--ivory); color: var(--ink);
-    font: 400 18px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-  }
+  body { margin: 0; background: var(--ivory); color: var(--ink); font: 400 18px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
   main { max-width: 560px; margin: 0 auto; padding: 20px 20px calc(110px + env(safe-area-inset-bottom)); }
   .brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; color: var(--sage-dark); }
-  .brand svg { flex: none; }
   .eyebrow { margin: 28px 0 8px; font-size: 15px; font-weight: 600; color: var(--sage-dark); }
   h1 { font-family: "Playfair Display", Georgia, serif; font-weight: 600; font-size: clamp(34px, 9vw, 46px); line-height: 1.1; margin: 0 0 14px; }
+  h2 { font-size: 23px; line-height: 1.25; margin: 0 0 14px; }
   .lead { font-size: 20px; margin: 0 0 22px; }
-  .btn {
-    display: flex; align-items: center; justify-content: center; gap: 10px;
-    min-height: 56px; padding: 14px 22px; border-radius: 10px;
-    background: var(--sage); color: #fff; text-decoration: none;
-    font-weight: 600; font-size: 18px; border: 0; width: 100%;
-  }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 14px 22px; border-radius: 10px; background: var(--sage); color: #fff; text-decoration: none; font-weight: 600; font-size: 18px; width: 100%; }
   .btn:hover { background: var(--sage-dark); }
-  .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .btn:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   .btn .price { padding-left: 10px; border-left: 1px solid rgba(255,255,255,.45); }
   .small { font-size: 15px; color: var(--muted); margin: 10px 0 0; text-align: center; }
-  figure { margin: 28px 0 0; }
+  section { margin-top: 40px; }
+  figure { margin: 0; }
   figure img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); background: var(--white); }
   figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; text-align: center; }
-  section { margin-top: 36px; }
-  h2 { font-size: 22px; line-height: 1.25; margin: 0 0 14px; }
-  ul.get { list-style: none; margin: 0; padding: 0; background: var(--white); border: 1px solid var(--line); border-radius: 16px; }
-  ul.get li { display: flex; gap: 12px; padding: 14px 16px; }
-  ul.get li + li { border-top: 1px solid var(--line); }
-  .check { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--sage-soft); color: var(--sage-dark); display: grid; place-items: center; margin-top: 1px; }
+  .card { background: var(--white); border: 1px solid var(--line); border-radius: 16px; }
+  ul.list { list-style: none; margin: 0; padding: 0; }
+  ul.list li { display: flex; gap: 12px; padding: 14px 16px; }
+  ul.list li + li { border-top: 1px solid var(--line); }
+  .check { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--sage-soft); color: var(--sage-dark); display: grid; place-items: center; font-size: 15px; margin-top: 1px; }
+  .x { background: var(--blush); color: #8a4b3f; }
   .now { background: var(--blush); border-radius: 16px; padding: 18px; }
   .now p { margin: 0; }
-  .now strong { display: block; font-size: 20px; margin-bottom: 4px; }
+  .now strong { display: block; font-size: 21px; margin-bottom: 4px; }
+  .steps { counter-reset: s; list-style: none; margin: 0; padding: 0; }
+  .steps li { counter-increment: s; display: flex; gap: 14px; margin-bottom: 18px; }
+  .steps li::before { content: counter(s); flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--sage); color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 16px; }
+  .steps b { display: block; }
+  .shot { margin-top: 18px; }
+  .compare { display: grid; gap: 12px; }
+  .opt { padding: 16px; }
+  .opt h3 { margin: 0 0 2px; font-size: 18px; }
+  .opt .cost { margin: 0 0 8px; color: var(--muted); font-size: 16px; }
+  .opt p { margin: 0; font-size: 16px; }
+  .opt.ours { border: 2px solid var(--sage); background: var(--sage-soft); }
   .proof { border-left: 3px solid var(--gold); padding: 4px 0 4px 14px; }
   .proof p { margin: 0; }
+  details { border-top: 1px solid var(--line); padding: 14px 0; }
+  details:last-of-type { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--sage-dark); font-size: 22px; line-height: 1; }
+  details[open] summary::after { content: "\2212"; }
+  details p { margin: 10px 0 0; color: var(--muted); }
   .fine { font-size: 14px; color: var(--muted); margin-top: 28px; }
-  .fine a, .alt a { color: var(--sage-dark); }
   .alt { text-align: center; font-size: 16px; margin-top: 18px; }
-  .dock {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
-    padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
-    background: rgba(250,247,242,.9); border-top: 1px solid var(--line);
-    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-    transform: translateY(110%); transition: transform .25s ease;
-  }
+  .alt a, .fine a { color: var(--sage-dark); }
+  .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); background: rgba(250,247,242,.9); border-top: 1px solid var(--line); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); transform: translateY(110%); transition: transform .25s ease; }
   .dock.show { transform: none; }
   .dock .btn { max-width: 520px; margin: 0 auto; }
   @media (prefers-reduced-motion: reduce) { .dock { transition: none; } }
@@ -73,40 +78,117 @@
     Medspa Milestone
   </div>
 
-  <p class="eyebrow">For NPs and estheticians opening a spa</p>
+  <!-- 1. Hook, value and the offer in one screen -->
+  <p class="eyebrow">For NPs and estheticians opening their first facial room</p>
   <h1>Not sure what to charge for a facial?</h1>
-  <p class="lead">Type it in. See what you keep. Know your next step.</p>
-
+  <p class="lead">Type it in. See what you keep. Then get your opening plan, one step a week.</p>
   <a class="btn" id="buy" href="/assessment?src=start" data-buy>Get the app <span class="price">$89</span></a>
-  <p class="small">Pay with Apple Pay, Google Pay or card.</p>
+  <p class="small">Pay with Apple Pay, Google Pay or card. Works on your phone.</p>
 
-  <figure>
-    <img src="/images/start/per-visit-example.webp" width="750" height="910" alt="The Money screen in the app. A Classic Facial priced at $95 shows it leaves about $85 per visit after supplies.">
-    <figcaption>A real screen from the app. Example numbers.</figcaption>
-  </figure>
+  <!-- 2. Proof: the real screen -->
+  <section aria-label="What you see">
+    <figure>
+      <img src="/images/start/per-visit-example.webp" width="750" height="910" alt="The Money screen in the app. A Classic Facial priced at $95 shows it leaves about $85 per visit after supplies.">
+      <figcaption>A real screen from the app. Sample numbers.</figcaption>
+    </figure>
+  </section>
 
+  <!-- 3. What she gets -->
   <section aria-labelledby="get">
-    <h2 id="get">What the app does for you</h2>
-    <ul class="get">
-      <li><span class="check" aria-hidden="true">✓</span><span>Shows what each visit leaves you after supplies.</span></li>
-      <li><span class="check" aria-hidden="true">✓</span><span>Gives you one next step each week, with dates.</span></li>
-      <li><span class="check" aria-hidden="true">✓</span><span>Asks your landlord and suppliers the right questions.</span></li>
-      <li><span class="check" aria-hidden="true">✓</span><span>Keeps your whole opening in one place.</span></li>
+    <h2 id="get">What you get</h2>
+    <ul class="list card">
+      <li><span class="check" aria-hidden="true">✓</span><span><b>What each visit leaves you.</b> Your price minus your supplies, for every treatment on your menu.</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span><b>Your plan, with dates.</b> One next step each week, counted back from your opening day.</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span><b>Clear picks for every choice.</b> Skincare line, booking app, treatment bed, insurance and more.</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span><b>Messages already written.</b> What to ask your landlord and suppliers before you commit.</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span><b>Your opening budget.</b> What you have, what you still need and what it costs.</span></li>
     </ul>
   </section>
 
+  <!-- 4. Why now -->
   <section class="now" aria-label="Why now">
-    <p><strong>Do it before you sign.</strong>Know your numbers before you sign a lease or buy a machine.</p>
+    <p><strong>Do it before you sign.</strong>Know your numbers before you sign a lease or buy a machine. Those are the choices that are hard to undo.</p>
   </section>
 
+  <!-- 5. How it works, with real screens -->
+  <section aria-labelledby="how">
+    <h2 id="how">How it works</h2>
+    <ol class="steps">
+      <li><span><b>Tell it what you will offer.</b> Your treatments, your space and your opening date. About 3 minutes.</span></li>
+      <li><span><b>See your numbers.</b> What each visit leaves you, and what opening will cost.</span></li>
+      <li><span><b>Do one step a week.</b> The app tells you what is next and when it is due.</span></li>
+    </ol>
+    <figure class="shot">
+      <img src="/images/start/dated-plan.webp" width="375" height="722" alt="The Today screen. A sample plan with a target opening date of March 11, 14 weeks to go and on track. This week's step: apply for your first supplier account." loading="lazy">
+      <figcaption>Your plan, with your opening date. Sample plan.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 6. The choice she is really making -->
+  <section aria-labelledby="compare">
+    <h2 id="compare">Your three ways to open</h2>
+    <div class="compare">
+      <div class="opt card">
+        <h3>A template</h3>
+        <p class="cost">About $10 to $75</p>
+        <p>A file you fill in alone. It does not know your treatments, your prices or your dates.</p>
+      </div>
+      <div class="opt card">
+        <h3>A launch service</h3>
+        <p class="cost">A launch fee, plus a share of your sales</p>
+        <p>They do it with you. Great if you want a partner, and you keep paying as you grow.</p>
+      </div>
+      <div class="opt card ours">
+        <h3>Medspa Milestone</h3>
+        <p class="cost">$89</p>
+        <p>An app that works through your own numbers and gives you one step a week. You stay in charge.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Depth: the library -->
+  <section aria-labelledby="library">
+    <h2 id="library">Picks you can trust</h2>
+    <p>Hundreds of real professional products with published prices, sorted by brand. See which lines have no opening minimum before you call anyone.</p>
+    <figure class="shot">
+      <img src="/images/start/brand-library.webp" width="390" height="560" alt="The skincare brands list in the app, showing Simple Body with no opening minimum, and Dermalogica, PCA Skin, Cosmedix, iS Clinical, Jan Marini and Lira Clinical." loading="lazy">
+      <figcaption>The skincare brand list in the app.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 8. Who it is for -->
+  <section aria-labelledby="fit">
+    <h2 id="fit">Is it for you?</h2>
+    <ul class="list card">
+      <li><span class="check" aria-hidden="true">✓</span><span>You are opening your first facial room, suite or small spa.</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span>You offer facials, peels or microneedling.</span></li>
+      <li><span class="check" aria-hidden="true">✓</span><span>You want to do it yourself, with a clear plan.</span></li>
+      <li><span class="check x" aria-hidden="true">✕</span><span>Not yet for injectables. Detailed guidance for injections is coming later.</span></li>
+    </ul>
+  </section>
+
+  <!-- 9. Proof -->
   <section class="proof" aria-label="Who made it">
-    <!-- Founder: confirm this line with her before publishing. Add buyer quotes here as they come in. Never invent one. -->
-    <p>Built with an NP and esthetician who runs her own skin practice.</p>
+    <!-- Founder: confirm this line with her before publishing. Add real buyer quotes here as they come in. Never invent one. -->
+    <p>Built with an NP and esthetician who runs her own skin practice, from the questions she had to answer herself.</p>
   </section>
 
+  <!-- 10. Objections -->
+  <section aria-labelledby="faq">
+    <h2 id="faq">Questions</h2>
+    <!-- Founder: add "What do I get for $89, and for how long?" once access length is decided. -->
+    <details><summary>Do I need my menu decided first?</summary><p>No. The app helps you build it, then shows what each treatment leaves you.</p></details>
+    <details><summary>I already found a space. Is it too late?</summary><p>No. Start where you are. The app skips what you have done and shows what is left.</p></details>
+    <details><summary>Is this legal or tax advice?</summary><p>No. The app guides your launch and tells you which questions to bring to your board, lawyer or accountant.</p></details>
+    <details><summary>Do you store patient information?</summary><p>No. The app is for planning your business. It never asks for patient data.</p></details>
+    <details><summary>Does it work on my phone?</summary><p>Yes. It is made for your phone first, and works on a computer too.</p></details>
+  </section>
+
+  <!-- 11. Final ask -->
   <section>
+    <h2>Open with a plan, not a guess.</h2>
     <a class="btn" href="/assessment?src=start" data-buy>Get the app <span class="price">$89</span></a>
-    <p class="alt">Not ready? <a href="/assessment?src=start-free">Try the free assessment</a></p>
+    <p class="alt">Not ready? <a href="/assessment?src=start-free" data-free>Try the free assessment</a></p>
   </section>
 
   <p class="fine">We guide your launch. Your board, lawyer or adviser confirms licensing, legal and tax questions. We never store patient data.</p>
@@ -118,7 +200,7 @@
 
 <script>
   // Paste the live Stripe Payment Link here when checkout is ready.
-  // Until then every button opens the free assessment, so no visitor hits a dead end.
+  // Until then every buy button opens the free assessment, so no visitor hits a dead end.
   var STRIPE_LINK = "";
   (function () {
     var src = new URLSearchParams(location.search).get("src");
@@ -131,6 +213,9 @@
       } else {
         a.href = "/assessment?src=" + encodeURIComponent(src);
       }
+    });
+    document.querySelectorAll("[data-free]").forEach(function (a) {
+      a.href = "/assessment?src=" + encodeURIComponent(src + "-free");
     });
     var buy = document.getElementById("buy"), dock = document.getElementById("dock");
     if ("IntersectionObserver" in window) {
