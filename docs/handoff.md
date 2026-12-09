@@ -3000,3 +3000,10 @@ Checks: 868 unit tests, guide and release validation, and the /start walk in Chr
 **Money** (`money-ledger.js`, `.css`): the To open and Monthly totals at clamp(44px, 13vw, 60px) in lining figures, "est." and "/mo" small beside them.
 **Checks** `tests/browser/menu-176.cjs` (new), `candle-00-flow.cjs` parts 1, 3 and 6 (loading screen, walk-through), `menu-addons-176.cjs` (new), `add-a-service.cjs` and `audit-fixes.cjs` (moved from the ideas card to the sheet); each new part fails on Build 175.
 **Not saved** No plan shape change; plan format 15.
+
+### Claude | Build 177: a picture on every quick add-on (December 9)
+
+**Spec** Lu on test Build 176 (December 9), on the Add an add-on sheet: 'this should be thumbnail of the images'.
+**Add an add-on** (`menu-quick-add.js`, `menu-finish.css`): each quick add-on tile starts with a round picture (`.mq-thumb`): the product she picked or already uses for it (`c.pic`), the single product that fits, or the add-on's illustration (`art` on each facial extra: led, mask, serum, moisturiser). The Add-on tile shows a dashed plus. In `.mq-extras` the grid is one column so names never break mid-word; the brand monogram is hidden inside the small round picture.
+**Checks** `tests/browser/menu-addons-176.cjs` checks a picture on every tile and that each decodes (`MM_WIDTH=320` runs it narrow); `add-a-service.cjs` matches the LED tile by name anywhere in the tile.
+**Not saved** No plan shape change; plan format 15.

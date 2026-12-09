@@ -336,3 +336,17 @@
 
 /* Build 158: the payback slip follows the menu. */
 .vf-binding + .tm-payback{margin:16px 0 12px}
+
+/* Lu (December 9): every add-on tile has its picture, round, before its name, as treatment tiles do. */
+.mq-grid button>i.mq-thumb{display:grid;place-items:center;width:44px;height:44px;flex:0 0 44px;border-radius:50%;overflow:hidden;background:#f4efe6;font-style:normal}
+.mq-grid button>i.mq-thumb>*{width:100%!important;height:100%!important;min-width:0!important;object-fit:cover}
+.mq-grid button>i.mq-thumb.is-own{box-sizing:border-box;border:1.5px dashed #a9b8a5;background:#fffdf8;color:#37563e}
+.mq-grid button>i.mq-thumb.is-own svg{width:22px!important;height:22px!important}
+.mq-grid button>span{flex:1;min-width:0}
+.mq-extras .mq-grid{grid-template-columns:1fr;gap:8px}
+.mq-extras .mq-grid button{min-height:68px;padding:10px 14px 10px 10px;gap:12px}
+.mq-extras .mq-grid button>i.mq-thumb{width:48px;height:48px;flex-basis:48px}
+.mq-extras .mq-grid button strong,.mq-extras .mq-grid button small{overflow-wrap:normal;word-break:normal}
+.mq-extras .mq-grid button strong{font-size:1rem}
+.mq-extras .mq-grid button>b{flex:0 0 auto;font-size:1.15rem}
+.mq-grid button>i.mq-thumb .mmv-monogram{display:none!important}

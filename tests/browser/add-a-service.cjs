@@ -215,7 +215,7 @@ async function check(browser, width, motion = 'reduce') {
       await tap(action('menu-add-extra'));
       const ledSheet = page.locator('.mq-batch');
       await ledSheet.waitFor();
-      await tap(ledSheet.locator('.mq-grid button').filter({hasText:/^LED Light/}));
+      await tap(ledSheet.locator('.mq-grid button').filter({hasText:/LED Light/}));
       await ledSheet.locator('.mq-addon [name=amount]').fill('35');
       await tap(ledSheet.locator('footer button'));
       await ledSheet.waitFor({state:'detached'});

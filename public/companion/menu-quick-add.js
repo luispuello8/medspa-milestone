@@ -4,10 +4,10 @@
 
   // These are names for editable add-ons. Prices and products come from the founder's plan.
   const facialExtras = [
-    {name:'LED Light', resource:'device', matches:item => item.need === 'led'},
-    {name:'Hydrojelly Mask', resource:'product', matches:item => /hydro.?jelly/i.test(item.name)},
-    {name:'Lip & Eye Upgrade', resource:'product', matches:item => /\b(lip|eye)\b/i.test(item.name)},
-    {name:'Neck & Chest', resource:'product', matches:item => /neck|chest|décollet/i.test(item.name)}
+    {name:'LED Light', resource:'device', art:'led', matches:item => item.need === 'led'},
+    {name:'Hydrojelly Mask', resource:'product', art:'mask', matches:item => /hydro.?jelly/i.test(item.name)},
+    {name:'Lip & Eye Upgrade', resource:'product', art:'serum', matches:item => /\b(lip|eye)\b/i.test(item.name)},
+    {name:'Neck & Chest', resource:'product', art:'moisturiser', matches:item => /neck|chest|décollet/i.test(item.name)}
   ];
   const sameName = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
   const productLabel = item => [item.brandName, item.name].filter(Boolean).join(' · ');
@@ -517,14 +517,22 @@
     }
     const specKey = spec => family.id+':'+spec.name;
     // Build 176 (Lu, December 9): "keep it simple". The ideas, then one more tile for an add-on of her own.
-    const OWN_TILE = '<button type="button" class="mq-own-extra" data-custom-extra><span><strong>Add-on</strong><small>Your own name and price</small></span><b aria-hidden="true">+</b></button>';
+    const OWN_TILE = '<button type="button" class="mq-own-extra" data-custom-extra><i class="mq-thumb is-own" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i><span><strong>Add-on</strong><small>Your own name and price</small></span><b aria-hidden="true">+</b></button>';
+    // Lu (December 9): every add-on tile has its picture, as treatment tiles do: the product it uses when there is one
+    // (her pick in this sheet, the saved add-on's product, or the one product that fits), otherwise a picture of its kind.
+    function extraThumb(spec, row, saved, matches) {
+      const picked = row && row.uses[0] ? familyData().items.find(i => i.id === row.uses[0]) : null;
+      const item = picked || (!row && saved ? saved.uses.find(r => !r.missing) : null) || (matches.length === 1 ? matches[0] : null);
+      return '<i class="mq-thumb" aria-hidden="true">'+(item ? c.pic(item, item.kind === 'system' ? 'device' : 'skincare') :
+        '<span class="mmv-picture"><img class="mmv-real-image" src="/images/candle-01/illustrations/'+e(spec.art || 'facial')+'.webp" alt="" loading="lazy" decoding="async"></span>')+'</i>';
+    }
     function renderExtras() {
       box('.mq-grid').innerHTML = familyData().extras.map((spec,index) => {
         const key = specKey(spec), row = rows.get(key);
         const saved = vision.offerings.find(o => o.service === family.id && o.kind === 'enhancement' && sameName(o.label,spec.name));
         const matches = familyData().items.filter(spec.matches);
         const link = row ? linkLabel(row) : saved ? saved.uses.map(productLabel).join(', ') : matches.length===1 ? productLabel(matches[0]) : '';
-        return '<button type="button" data-extra-index="'+index+'" aria-pressed="'+Boolean(row||saved)+'"'+(saved?' data-saved="'+e(saved.id)+'"':'')+'><span><strong>'+e(row?.name || spec.name)+'</strong>'+
+        return '<button type="button" data-extra-index="'+index+'" aria-pressed="'+Boolean(row||saved)+'"'+(saved?' data-saved="'+e(saved.id)+'"':'')+'>'+extraThumb(spec,row,saved,matches)+'<span><strong>'+e(row?.name || spec.name)+'</strong>'+
           (link?'<small>'+e(link)+'</small>':'')+(saved?'<small>On your menu</small>':'')+'</span><b aria-hidden="true">'+(row||saved?'✓':'+')+'</b></button>';
       }).join('') + OWN_TILE;
     }

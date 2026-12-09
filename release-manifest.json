@@ -16,6 +16,27 @@
   },
   "builds": [
     {
+      "build": 177,
+      "date": "2026-12-09",
+      "by": "Claude",
+      "title": "A picture on every quick add-on",
+      "review": "founder",
+      "engine": "1.8.48",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "My Menu, Add an add-on: every quick add-on shows its picture. When you already use a product for it, you see that product; otherwise a picture of the add-on.",
+        "The quick add-ons are a list going down, one per row, so each name reads in full.",
+        "The last row, Add-on, shows a plus for your own name and price."
+      ],
+      "known": [
+        "Not checked on a physical iPhone."
+      ],
+      "toTest": [
+        "My Menu: tap Add an add-on. Every row has a picture, and every name reads on one line or two without breaking a word."
+      ]
+    },
+    {
       "build": 176,
       "date": "2026-12-09",
       "by": "Claude",

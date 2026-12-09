@@ -8,7 +8,7 @@
 //     device she chose; Hydrojelly Mask (nothing fits it) links nothing.
 //  4. Her own add-on is a name, a price and an added time: no product tiles, no "My own product". It saves with them.
 // 390 x 844, touch on; the walk pauses 520 ms between taps (tap-guard.js). ENGINE=webkit runs it in WebKit;
-// MM_TEST_STAGING=1 runs it on the test site. MM_SHOT_DIR=<dir> saves the 390 px pictures.
+// MM_TEST_STAGING=1 runs it on the test site. MM_SHOT_DIR=<dir> saves the pictures; MM_WIDTH=320 runs it narrow.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -17,6 +17,7 @@ const assets = path.resolve(__dirname, '../../public');
 const live = process.env.MM_TEST_STAGING === '1';
 const engine = process.env.ENGINE === 'webkit' ? 'webkit' : 'chromium';
 const shots = process.env.MM_SHOT_DIR || '';
+const W = Number(process.env.MM_WIDTH || 390);
 
 /* Two facials on her menu, priced and timed, and the LED device chosen in Services (her facials use machines too). */
 function founder(f) {
@@ -29,7 +30,7 @@ function founder(f) {
 }
 
 async function open(browser, f) {
-  const page = await browser.newPage({viewport: {width: 390, height: 844}, reducedMotion: 'reduce', hasTouch: true});
+  const page = await browser.newPage({viewport: {width: W, height: 844}, reducedMotion: 'reduce', hasTouch: true});
   page.errors = [];
   page.on('pageerror', e => page.errors.push(e.message));
   page.setDefaultTimeout(live ? 15000 : 8000);
@@ -82,11 +83,18 @@ async function walk(browser, f) {
     const last = tiles.last();
     assert.equal(await last.getAttribute('data-custom-extra'), '', 'the last tile is her own add-on');
     assert.match(await last.innerText(), /^Add-on\s*Your own name and price/);
-    assert.ok(await tiles.filter({hasText: /^LED Light/}).count() === 1 && await tiles.filter({hasText: 'Hydrojelly Mask'}).count() === 1);
+    assert.ok(await tiles.filter({hasText: /LED Light/}).count() === 1 && await tiles.filter({hasText: 'Hydrojelly Mask'}).count() === 1);
+    // Build 177 (Lu): every tile has its picture, as treatment tiles do; the Add-on tile a plus.
+    const n = await tiles.count();
+    assert.equal(await sheet.locator('.mq-grid > button > i.mq-thumb').count(), n, 'a thumbnail on every add-on tile');
+    assert.deepEqual(await sheet.locator('.mq-grid > button:not([data-custom-extra]) > i.mq-thumb').evaluateAll(els => els.filter(i => !i.querySelector('img, svg')).length), 0, 'each add-on shows a picture (a photo, or our own bottle)');
+    assert.match(await tiles.filter({hasText: 'Hydrojelly Mask'}).locator('i.mq-thumb img').getAttribute('src'), /illustrations\/mask\.webp$/, 'a mask for the Hydrojelly Mask');
+    const broken = await sheet.locator('.mq-grid i.mq-thumb img').evaluateAll(imgs => Promise.all(imgs.map(i => i.decode().then(() => '', () => i.getAttribute('src')))));
+    assert.deepEqual(broken.filter(Boolean), [], 'every picture loads');
     await page.shot('addon-sheet');
 
     // 3. Quick add-ons link their product by themselves: no tiles, no "My own product".
-    await page.tap(tiles.filter({hasText: /^LED Light/}));
+    await page.tap(tiles.filter({hasText: /LED Light/}));
     const led = sheet.locator('.mq-addon').filter({has: page.locator('input[name=name][value="LED Light"]')});
     await led.waitFor();
     assert.equal(await led.locator('.mq-uses, [data-own-product], [data-own]').count(), 0, 'LED Light: one product fits, linked for her');
@@ -139,6 +147,6 @@ async function walk(browser, f) {
   const browser = await pw[engine].launch(engine === 'chromium' ? {channel: process.env.PW_CHANNEL || undefined} : {});
   try {
     await walk(browser, f);
-    console.log(engine + ' 390px: My Menu lists her add-ons then Add an add-on; the sheet keeps it simple');
+    console.log(engine + ' ' + W + 'px: My Menu lists her add-ons then Add an add-on; the sheet keeps it simple');
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exit(1); });
