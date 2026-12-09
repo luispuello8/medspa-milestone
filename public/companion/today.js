@@ -28,8 +28,8 @@
     const photo = sink?'industry/supplies/treatment-room-sink.webp':({business:'hero.jpg',space:'location.jpg',vendors:'suppliers.jpg',digital:'technology.jpg'}[chapter] || 'industry/treatments/signature-facial.webp');
     return '<img class="th-task-photo" src="/images/'+photo+'" alt="">';
   };
-  /* Home has two tabs (the founder, December 8: "Today | My Road"). Today is for doing: one card, three rows and the
-     week. My Road is for planning: the candles, Today's plan (up to three tasks) and what is next in the candle she
+  /* Home has two tabs (the founder, December 8: "Today | My Road"). Today is for doing: one card, the week and My Suite
+     (Build 165). My Road is for planning: the candle dial, Today's plan (up to three tasks) and every step of the candle she
      taps. Which tab she is on is the screen's, not her plan's. The internal id of My Road stays 'journey'. */
   let period='today';
   ui.todayTab=id=>{period=id==='journey'?'journey':'today'};
@@ -39,17 +39,16 @@
     window.scrollTo?.(0,0);
     document.querySelector('[data-cx=todayPeriod][aria-pressed=true]')?.focus({preventScroll:true});
   };
-  function statusStrip(g, greeting, tabs) {
+  // My Road has no greeting or date line (Build 165): the dial's top line carries the candles, readiness and launch date.
+  function statusStrip(g, greeting, tabs, road) {
     const name = ui.host.firstName().trim();
     const date=new Date(g.asOf+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
-    return '<header class="th-strip"><div class="th-mast"><a class="th-brand" href="/" aria-label="Medspa Milestone home"><span class="th-brand-mark" aria-hidden="true"></span></a>'+tabs+'<div class="th-tools">'+(ui.searchButton?ui.searchButton():'')+ui.profileMenu(g)+'</div></div>'+
+    const mast='<div class="th-mast"><a class="th-brand" href="/" aria-label="Medspa Milestone home"><span class="th-brand-mark" aria-hidden="true"></span></a>'+tabs+'<div class="th-tools">'+(ui.searchButton?ui.searchButton():'')+ui.profileMenu(g)+'</div></div>';
+    if(road)return '<header class="th-strip is-road">'+mast+'<h1 class="rd-sr">My Road</h1></header>';
+    return '<header class="th-strip">'+mast+
       '<h1>'+esc(greeting)+(name?', '+esc(name):'')+'</h1><div class="th-date-line"><time datetime="'+esc(g.asOf)+'">'+esc(date)+'</time><span aria-hidden="true">•</span><button type="button" class="th-launch-date" data-cx="date">'+(g.openingDate?'Launch '+esc(ui.host.fmt(g.openingDate,'short')):'Set launch date')+'</button></div></header>';
   }
   const staircase = g => ui.homeStairs(g, ui.host.recall('home:view')||'');
-  const blueprintStrip = g => {
-    const ready=g.homeJourney.lit===7;
-    return '<section class="th-blueprint '+(ready?'ready':'')+'"><div><h2>My Opening Plan (PDF)</h2><p>'+(ready?'Your seven launch chapters are lit':'Auto-builds as your candles light')+'</p></div><button data-cx="blueprint" aria-label="Preview your Launch Blueprint">'+(ready?'Preview your Blueprint →':'Preview →')+'</button></section>';
-  };
   ui.actions.finishToday = id => {
     const g=ui.guide(), item=g.desk.steps.find(i=>i.id===id && (i.state==='open'||i.state==='waiting'));
     if(!item || !ui.host.canWrite())return;
@@ -215,14 +214,12 @@
     const label=card?.kind==='task'?'Why this task?':'Ember’s note';
     return '<details class="tc-ember-note fl-band"><summary>'+EMBER+esc(label)+'</summary><p>'+esc(text)+'</p></details>';
   }
-  /* The three rows under the card. The engine gives each line (guide.today.shortcuts); each opens its place in one tap. */
-  const row=(action,icon,title,text,tone)=>'<button type="button" class="tc-row'+(tone?' '+tone:'')+'" data-cx="'+action+'"><span class="tc-icon fl-medallion'+(tone==='tc-safety'?' fl-sage':'')+'">'+ICON[icon]+'</span><span><strong>'+esc(title)+'</strong><small>'+esc(text)+'</small></span><span aria-hidden="true">›</span></button>';
-  function belowCards(g){
-    const s=g.today.shortcuts, inv=ui.host.inventory?ui.host.inventory():{count:0};
-    const stock=s.inventory.text||(inv.count?inv.count+' '+(inv.count===1?'item':'items')+' in your practice':'What you have and what is on its way');
-    return '<nav class="tc-rows fl-card fl-bento" aria-label="Shortcuts">'+row('todayInventory','box','Opening essentials',stock,'tc-inventory')+
-      row('todaySuppliers','link','My suppliers',s.suppliers.text||'The brands you choose appear here')+
-      row('todaySafety','shield','Service Safety',g.safety.binder.locked?'Price a treatment in My Menu to see your safety rules':g.safety.binder.checked+' of '+g.safety.binder.rules.length+' checked today','tc-safety')+'</nav>';
+  /* One card under the week (Build 165, the founder's dial-pad brief): My Suite, with what is done in each of its three
+     parts. Counts are real or left out (unknown is not zero). The three old rows now live in the My Suite tab. */
+  function suiteCard(g){
+    const s=ui.suiteCounts?ui.suiteCounts(g):{};
+    const bits=[s.safety?.total?s.safety.done+'/'+s.safety.total+' safety':'',s.items?.total?s.items.have+'/'+s.items.total+' items':'',s.suppliers?s.suppliers+(s.suppliers===1?' supplier':' suppliers'):''].filter(Boolean);
+    return '<button type="button" class="tc-row tc-suite" data-cx="suiteOpen" data-id=""><span class="tc-icon fl-medallion">'+ICON.shield+'</span><span><strong>My Suite</strong><small>'+esc(bits.join(' · ')||'Safety, room and suppliers in one place')+'</small></span><span aria-hidden="true">›</span></button>';
   }
   /* The week, slim, above the five tabs. View week lists what is dated or planned for these seven days. */
   const short=d=>ui.host.fmt(d,'short');
@@ -313,59 +310,81 @@
   ui.actions.todayDay=date=>{if(ui.G.isDate(date))openDay({mode:'day',date});};
   ui.actions.todayWeek=()=>openDay({mode:'week'});
 
-  /* My Road (the founder, December 8): the facts (candles, readiness, timing), the candle road, Today's plan and
-     "Up next in" the candle she tapped: its next two or three tasks, each with + Today, and the last thing she decided
-     there (the engine: G.journeyChapter). Edit Today on the Today card brings her here. */
-  const CHAPTER_SHORT={business:'Business',space:'Space',vendors:'Vendors',digital:'Opening'};
+  /* My Road (Build 165, the founder's "Compact Espresso Candle Dial-Pad & My Suite", December 9). The dial, a slim
+     strip of Today's three slots, then every step of the candle she tapped: this is where a milestone's full list
+     lives now (My Milestone retired into it; "stacks only inside a milestone"). Each open step adds to Today in one
+     tap and shows its slot once it is there; tapping the slot takes it off again. Order and state are the engine's
+     (G.journeyChapter); which tasks she lined up stays on this device. */
+  let reordering=false, pulse=-1;
   function trayView(g,t){
-    const write=ui.host.canWrite();
-    const slots=Array.from({length:TRAY},(_,i)=>{
-      const c=t.picks[i], tag=i===0?'Slot 1 · Now':'Slot '+(i+1)+' · Up next';
-      if(!c)return '<li class="mr-slot is-empty"><span class="mr-slot-text"><small>'+tag+'</small><span>Tap + Today on a task below</span></span></li>';
-      return '<li class="mr-slot'+(i===0?' is-now':'')+'"><span class="mr-dot is-'+esc(c.chapter)+'" aria-hidden="true"></span>'+
-        '<button type="button" class="mr-open" data-cx="todayOpen" data-id="'+esc(c.ref)+'"><small>'+esc(tag+(CHAPTER_SHORT[c.chapter]?' · '+CHAPTER_SHORT[c.chapter]:''))+'</small><strong>'+esc(titleOf(c)+(c.targetLabel?' · '+c.targetLabel:''))+'</strong></button>'+
-        (write&&i>0?'<button type="button" class="mr-up" data-cx="roadUp" data-id="'+i+'" aria-label="'+esc('Do first: '+titleOf(c))+'">↑</button>':'')+
+    const write=ui.host.canWrite(), n=t.picks.length;
+    const chips=Array.from({length:TRAY},(_,i)=>{
+      const c=t.picks[i];
+      if(!c)return '<li class="mr-slot is-empty"><span>'+(i+1)+' · Empty</span></li>';
+      const name=titleOf(c)+(c.targetLabel?' · '+c.targetLabel:'');
+      return '<li class="mr-slot'+(i===0?' is-now':'')+(i===pulse?' is-new':'')+'"><button type="button" class="mr-open" data-cx="todayOpen" data-id="'+esc(c.ref)+'" aria-label="'+esc((i===0?'Now: ':'Slot '+(i+1)+': ')+name)+'"><span aria-hidden="true">'+(i+1)+'·</span> '+esc(name)+'</button>'+
         (write?'<button type="button" class="mr-x" data-cx="roadRemove" data-id="'+i+'" aria-label="'+esc('Take off Today: '+titleOf(c))+'">×</button>':'')+'</li>';
     }).join('');
-    return '<section class="mr-tray" aria-labelledby="mr-tray-title"><header><h2 id="mr-tray-title" tabindex="-1">Today’s plan <small>up to 3</small></h2><button type="button" class="mr-back" data-cx="todayBack">Back to Today <span aria-hidden="true">→</span></button></header><ol>'+slots+'</ol></section>';
+    const open=reordering&&n>=2&&write;
+    pulse=-1;
+    const drawer=open?'<ol class="mr-reorder">'+t.picks.map((c,i)=>'<li><span>'+esc((i===0?'Now: ':'Slot '+(i+1)+': ')+titleOf(c))+'</span>'+
+      (i>0?'<button type="button" class="mr-up" data-cx="roadUp" data-id="'+i+'" aria-label="'+esc('Do first: '+titleOf(c))+'">Now</button>':'')+'</li>').join('')+'</ol>':'';
+    return '<section class="mr-tray" aria-labelledby="mr-tray-title"><header><h2 id="mr-tray-title" tabindex="-1">Today’s plan <small>'+n+'/3</small></h2><span class="mr-tray-tools">'+
+      (n>=2&&write?'<button type="button" class="mr-reorder-toggle" data-cx="roadReorder" aria-expanded="'+open+'">Reorder <span aria-hidden="true">⇅</span></button>':'')+
+      '<button type="button" class="mr-back" data-cx="todayBack">Go to Today <span aria-hidden="true">→</span></button></span></header><ol class="mr-chips">'+chips+'</ol>'+drawer+'</section>';
   }
-  function roadTask(g,t,c,r){
+  /* One step: its title, Up next on the one Ember starts with, the engine's short line (a decision, about 15 min,
+     what it waits for), and + Today, its slot, or Waiting. */
+  function roadTask(g,t,c,r,part,upNext){
     const write=ui.host.canWrite(), ref='task:'+r.id, at=t.picks.findIndex(p=>p.id===r.id);
-    const open=r.waiting?c.open.find(o=>o.id===r.id):null;
-    const hint=r.waiting?(open?said(open.text,open.date):'Waiting to hear back'):[r.minutes?'About '+r.minutes+' min':'',r.required?'':'Optional'].filter(Boolean).join(' · ');
-    const badge=r.waiting?'<span class="mr-chip is-waiting">Waiting</span>'
-      :at>=0?'<span class="mr-chip is-on">'+esc(ui.todayLabel(g,at))+'</span>'
-      :write?'<button type="button" class="mr-add" data-cx="roadAdd" data-id="'+esc(ref)+'" aria-label="'+esc('Add to Today: '+r.title)+'">+ Today</button>':'';
+    const open=part==='waiting'?c.open.find(o=>o.id===r.id):null, meta=g.sheet.tasks[r.id]?.meta;
+    const hint=part==='waiting'?(open?said(open.text,open.date):'Waiting to hear back')
+      :part==='later'?(r.after?'After: '+r.after:'After an earlier step')
+      :meta||(r.minutes?'About '+r.minutes+' min':'');
+    const card=part==='ready'?resolve(g,ref):null, can=!!card&&card.kind==='task'&&ready(g,card);
+    const badge=part==='waiting'?'<span class="mr-chip is-waiting">Waiting</span>'
+      :at>=0?(write?'<button type="button" class="mr-chip is-on" data-cx="roadUnpick" data-id="'+esc(ref)+'" aria-label="'+esc('On Today, slot '+(at+1)+'. Take off Today: '+r.title)+'">Slot '+(at+1)+' ✓</button>':'<span class="mr-chip is-on">Slot '+(at+1)+' ✓</span>')
+      :can&&write?'<button type="button" class="mr-add" data-cx="roadAdd" data-id="'+esc(ref)+'" aria-label="'+esc('Add to Today: '+r.title)+'">+ Today</button>':'';
     const chooser=replacing===ref&&write?'<div class="mr-replace" role="group" aria-label="Today is full. Replace which task?"><span>Replace which?</span>'+
       t.picks.map((p,i)=>'<button type="button" data-cx="roadReplace" data-id="'+i+'" aria-label="'+esc('Replace #'+(i+1)+': '+titleOf(p))+'">#'+(i+1)+'</button>').join('')+
       '<button type="button" class="mr-replace-x" data-cx="roadReplaceCancel" aria-label="Keep Today as it is">×</button></div>':'';
-    return '<li class="mr-task'+(r.waiting?' is-waiting':'')+'"><div class="mr-task-row"><button type="button" class="mr-task-open" data-act="week-item" data-v="'+esc(r.id)+'"><strong>'+esc(r.title)+'</strong>'+(hint?'<small>'+esc(hint)+'</small>':'')+'</button>'+badge+'</div>'+chooser+'</li>';
+    return '<li class="mr-task is-'+part+'"><div class="mr-task-row"><button type="button" class="mr-task-open" data-act="week-item" data-v="'+esc(r.id)+'"><strong>'+esc(r.title)+'</strong>'+
+      (upNext||hint?'<small>'+(upNext?'<span class="mr-next">Up next</span>':'')+(hint?'<span>'+esc(hint)+'</span>':'')+'</small>':'')+'</button>'+badge+'</div>'+chooser+'</li>';
   }
+  const doneLine=(c,r)=>{const d=c.decisions.find(x=>x.id===r.id);return d&&d.text&&d.text!=='Done'?d.text:d?.on?'Done '+ui.host.fmt(d.on,'short'):'Done';};
   function roadChapter(g,id,t){
     const c=ui.G.journeyChapter(g,id);if(!c)return '';
-    const decided=c.decisions[0];
-    const memory=decided?'<p class="mr-decided"><small>What you decided</small> <span>'+esc(c.kind!=='launch'?[decided.label,decided.text].filter(Boolean).join(' · '):decided.text&&decided.text!=='Done'?decided.text:decided.label)+'</span></p>':'';
+    const decided=c.decisions[0], num=String(c.n||'').padStart(2,'0');
+    const memory=decided?'<p class="mr-decided"><small>Decided:</small> <span>'+esc(c.kind!=='launch'?[decided.label,decided.text].filter(Boolean).join(' · '):decided.text&&decided.text!=='Done'?decided.text:decided.label)+'</span></p>':'';
+    const title=(num?'<span class="mr-num">'+esc(num)+' ·</span> ':'')+esc(c.title);
     if(c.kind!=='launch'){
       const now=c.now;
-      return '<section class="mr-chapter" data-chapter="'+esc(c.id)+'"><header><h2>'+esc(now?'Up next in '+c.label:c.label)+'</h2>'+(c.state==='lit'?'<span>Lit ✓</span>':'')+'</header>'+memory+
-        (now?'<div class="mr-plan"><strong>'+esc(now.title)+'</strong>'+(now.text?'<p>'+esc(now.text)+'</p>':'')+'</div><div class="tc-actions">'+ui.button((now.cta||'Open '+c.label),'homeChapter',c.id,'primary')+'</div>'
+      return '<section class="mr-chapter" data-chapter="'+esc(c.id)+'"><header><h2>'+title+'</h2><span class="mr-left'+(c.state==='lit'?' is-lit':'')+'">'+(c.state==='lit'?'Lit ✓':c.state==='ember'?'Started':'To do')+'</span></header>'+memory+
+        (now?'<div class="mr-plan"><small class="mr-next">Up next</small><strong>'+esc(now.title)+'</strong>'+(now.text?'<p>'+esc(now.text)+'</p>':'')+'</div><div class="tc-actions">'+ui.button((now.cta||'Open '+c.label),'homeChapter',c.id,'primary')+'</div>'
           :'<p class="mr-all">✓ '+esc(c.label)+' is lit.</p><button type="button" class="mr-all-steps" data-cx="homeChapter" data-id="'+esc(c.id)+'">Open '+esc(c.label)+' <span aria-hidden="true">→</span></button>')+'</section>';
     }
-    const rows=c.steps.ready.slice(0,3);
-    if(rows.length<3)rows.push(...c.steps.waiting.slice(0,3-rows.length).map(r=>({...r,waiting:true})));
-    const list=rows.length?'<ul class="mr-tasks">'+rows.map(r=>roadTask(g,t,c,r)).join('')+'</ul>'
-      :'<p class="mr-all">'+(c.done>=c.total&&c.total?'✓ All steps complete in '+esc(c.title)+'. Tap another candle to pick your next move.':'Nothing to start here yet. Its next steps wait on an earlier one.')+'</p>';
-    return '<section class="mr-chapter" data-chapter="'+esc(c.id)+'"><header><h2>Up next in '+esc(c.title)+'</h2><span>'+c.done+' of '+c.total+' done</span></header>'+memory+list+
-      '<button type="button" class="mr-all-steps" data-cx="homeChapter" data-id="'+esc(c.id)+'">See all '+c.total+' steps in My Milestone <span aria-hidden="true">→</span></button></section>';
+    // Every open step, required ones first in the engine's order; nice-to-have steps fold under Optional and never
+    // count against her. The step Ember starts with leads and says Up next.
+    const byId=new Map(g.roadmap.items.map(i=>[i.id,i])), required=r=>byId.get(r.id)?.required!==false;
+    const nowId=c.now?.step && c.steps.ready.some(r=>r.id===c.now.step)?c.now.step:(c.steps.ready.find(required)||{}).id;
+    const ready=c.steps.ready.slice().sort((a,b)=>(b.id===nowId)-(a.id===nowId));
+    const parts=[['ready',ready],['waiting',c.steps.waiting],['later',c.steps.later]];
+    const rows=parts.flatMap(([part,list])=>list.filter(required).map(r=>roadTask(g,t,c,r,part,r.id===nowId)));
+    const optional=parts.flatMap(([part,list])=>list.filter(r=>!required(r)).map(r=>roadTask(g,t,c,r,part,false)));
+    const done=c.steps.done, left=Math.max(0,c.total-c.done), lit=c.state==='lit'||(c.total>0&&!left);
+    const empty=rows.length?'':optional.length?'':lit?'<div class="mr-all"><strong>✓ All steps complete in '+esc(c.title)+'.</strong><span>Tap another candle on the dial to keep moving.</span></div>'
+      :'<p class="mr-all is-quiet">Nothing to start here yet. Its next steps wait on an earlier one.</p>';
+    return '<section class="mr-chapter" data-chapter="'+esc(c.id)+'"><header><h2>'+title+'</h2><span class="mr-left'+(lit?' is-lit':'')+'">'+(lit?'Lit ✓':left+' left')+'</span></header>'+memory+
+      (ui.chapterFollowUps?ui.chapterFollowUps(g,c.id):'')+
+      (rows.length?'<ul class="mr-tasks">'+rows.join('')+'</ul>':empty)+
+      (c.id==='space'&&ui.suitesCard?ui.suitesCard(g):'')+(c.id==='space'&&ui.stagingBar?ui.stagingBar(g):'')+
+      (optional.length?'<details class="mr-fold"><summary>Optional ('+optional.length+')</summary><ul class="mr-tasks">'+optional.join('')+'</ul></details>':'')+
+      (done.length?'<details class="mr-fold mr-done"><summary>Done in '+esc(c.label||c.title)+' ('+done.length+')</summary><ul class="mr-done-list">'+done.map(r=>'<li><button type="button" class="mr-task-open" data-act="week-item" data-v="'+esc(r.id)+'"><strong>'+esc(r.title)+'</strong><small><span>'+esc(doneLine(c,r))+'</span></small></button><span class="mr-tick" aria-label="Done">✓</span></li>').join('')+'</ul></details>':'')+
+      '</section>';
   }
   function myRoad(g,t){
-    // Build 156: under two weeks the countdown is in days ("3 days to go", never "1 week to go").
-    const daysLeft=g.feasibility?.daysLeft, j=g.homeJourney;
-    const weeks=!g.openingDate||g.weeksToOpening==null?'':daysLeft!=null&&daysLeft<14?(daysLeft<=0?'Launch day':daysLeft+(daysLeft===1?' day to go':' days to go')):g.weeksToOpening+(g.weeksToOpening===1?' week to go':' weeks to go');
-    const fact=(label,value,more)=>'<span><small>'+esc(label)+'</small><b>'+esc(value)+'</b>'+(more?'<i>'+esc(more)+'</i>':'')+'</span>';
-    const stairs=staircase(g);
-    return '<div class="tj-facts">'+fact('Candles',j.lit+' of 7 lit')+fact('Readiness',j.readiness+'/100')+'<button type="button" data-cx="date" data-tone="'+esc(g.openingDate?g.pace.status:'none')+'">'+fact('Timing',g.openingDate?g.pace.text||'Set a date':'Set a date',weeks)+'</button></div>'+
-      stairs+trayView(g,t)+roadChapter(g,ui.homeStairs.viewed||j.suggested||j.chapters[0].id,t)+blueprintStrip(g);
+    const j=g.homeJourney, stairs=staircase(g);
+    return stairs+trayView(g,t)+(g.roadmap.complete&&ui.finishCard?ui.finishCard(g):'')+roadChapter(g,ui.homeStairs.viewed||j.suggested||j.chapters[0].id,t);
   }
 
   /* Her moves. Each one only changes which tasks she lined up; the screen is drawn again from her plan. */
@@ -395,16 +414,26 @@
     const g=ui.guide(), c=resolve(g,ref), t=tray(g);
     if(!writable()||!c||!ready(g,c)||t.picks.some(p=>identity(p)===identity(c)))return;
     if(t.picks.length>=TRAY){replacing=ref;return settle('.mr-replace button');}
-    replacing='';
+    replacing='';pulse=t.picks.length;
     savePicks(g,[...t.picks.map(p=>p.ref),c.ref]);
-    settle();
+    settle('.mr-chip.is-on[data-id="'+CSS.escape(ref)+'"]');
   };
+  // Her slot on a step's row takes it off Today again, and + Today comes back in its place.
+  ui.actions.roadUnpick=ref=>{
+    const g=ui.guide(), t=tray(g), id=String(ref||'').replace(/^task:/,'').replace(/@[^@]*$/,'');
+    const keep=t.picks.filter(p=>p.id!==id);
+    if(!writable()||keep.length===t.picks.length)return;
+    savePicks(g,keep.map(p=>p.ref));
+    if(keep.length<2)reordering=false;
+    settle('.mr-add[data-id="'+CSS.escape(ref)+'"]');
+  };
+  ui.actions.roadReorder=()=>{reordering=!reordering;settle('.mr-reorder-toggle');};
   ui.actions.roadReplace=slot=>{
     const g=ui.guide(), t=tray(g), i=Number(slot), c=resolve(g,replacing);
     replacing='';
     if(!writable()||!c||!ready(g,c)||!(i>=0&&i<t.picks.length)||t.picks.some(p=>identity(p)===identity(c)))return settle();
-    const refs=t.picks.map(p=>p.ref);refs[i]=c.ref;
-    savePicks(g,refs);settle();
+    const refs=t.picks.map(p=>p.ref);refs[i]=c.ref;pulse=i;
+    savePicks(g,refs);settle('.mr-chip.is-on[data-id="'+CSS.escape('task:'+c.id)+'"]');
   };
   // Back to Today: the same as the Today tab (its own name, so the tab stays the one control with that name).
   ui.actions.todayBack=()=>ui.actions.todayPeriod('today');
@@ -413,12 +442,14 @@
     const g=ui.guide(), t=tray(g), i=Number(slot);
     if(!writable()||!(i>0&&i<t.picks.length))return;
     const refs=t.picks.map(p=>p.ref), [moved]=refs.splice(i,1);
-    savePicks(g,[moved,...refs]);settle('.mr-slot.is-now .mr-open');
+    savePicks(g,[moved,...refs]);pulse=0;settle(reordering?'.mr-reorder-toggle':'.mr-slot.is-now .mr-open');
   };
   ui.actions.roadRemove=slot=>{
     const g=ui.guide(), t=tray(g), i=Number(slot);
     if(!writable()||!(i>=0&&i<t.picks.length))return;
-    savePicks(g,t.picks.filter((_,n)=>n!==i).map(p=>p.ref));settle('#mr-tray-title');
+    savePicks(g,t.picks.filter((_,n)=>n!==i).map(p=>p.ref));
+    if(t.picks.length-1<2)reordering=false;
+    settle('#mr-tray-title');
   };
   ui.actions.todayOpen=ref=>{
     const c=resolve(ui.guide(),ref);if(!c)return;
@@ -481,9 +512,10 @@
     const tabs='<div class="th-periods'+(period==='today'?' fl-segments':'')+'" role="group" aria-label="Home">'+
       '<button type="button" data-cx="todayPeriod" data-id="today" aria-pressed="'+(period==='today')+'">Today</button>'+
       '<button type="button" data-cx="todayPeriod" data-id="journey" aria-pressed="'+(period==='journey')+'" aria-label="My Road, '+j.lit+' of 7 candles lit">My Road <span class="th-lit">'+ICON.flame+j.lit+'/7</span></button></div>';
-    // Today: greeting, one card with its Ember note, three rows, the week above the five tabs. My Road: the facts,
-    // the candle road, Today's plan and what is next in the candle she tapped.
-    return '<div class="th-home" data-view="'+period+'">'+statusStrip(g,greeting,tabs)+
-      (period==='journey'?'<div class="tj-journey mr-road" data-launch-journey>'+myRoad(g,t)+'</div>':(ui.launchOnboarding(g,true)||todayCard(g,t))+belowCards(g)+weekRow(g))+installTip(g)+'</div>';
+    // Today: greeting, one card with its Ember note, the week, then My Suite (Build 165). My Road: the candle dial,
+    // Today's plan as three slots and every step of the candle she tapped.
+    const road=period==='journey';
+    return '<div class="th-home" data-view="'+period+'">'+statusStrip(g,greeting,tabs,road)+
+      (road?'<div class="tj-journey mr-road" data-launch-journey>'+myRoad(g,t)+'</div>':(ui.launchOnboarding(g,true)||todayCard(g,t))+weekRow(g)+suiteCard(g))+installTip(g)+'</div>';
   };
 })(window.MMConnected);

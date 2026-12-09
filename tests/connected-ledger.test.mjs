@@ -29,7 +29,7 @@ test('Day-1 funding: $2,470 planned, $125 paid, $2,345 still to fund', () => {
   assert.deepEqual([s.known, s.allowances], [1270, 1200], 'her own estimate of the deposit is kept apart from prices she was given');
   assert.equal(s.unknown, 1, 'sharps disposal has no number yet, so the total is "at least"');
   assert.deepEqual(s.groups.map(g => [g.from, g.label, g.total, g.lines.map(l => l.id)]), [
-    ['milestone', 'From My Milestone', 1325, ['cost:business-registration', 'cost:location-deposit']],
+    ['milestone', 'From My Road', 1325, ['cost:business-registration', 'cost:location-deposit']],
     ['services', 'From Services', 1145, ['need:skincare', 'need:micro-device', 'need:sharps-disposal']],
     ['foundation', 'Credited from Foundation', 0, OWNS.map(id => 'need:' + id)]]);
   assert.equal(s.credited, 6, 'what she owns is credited, at no dollar value: the app does not know what a bed is worth');

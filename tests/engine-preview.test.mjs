@@ -97,11 +97,11 @@ test('each sample shows the state it is named for', () => {
   bench.press('Head start: business, bed and booking');
   assert.match(body('Today'), /3 steps credited · 2 things she already owns · owned value: never shown/);
   assert.match(head('My Milestone'), /^My Milestone 3 of \d+ done/);
-  assert.match(body('Today'), /04 My Milestone: unlit/, 'a credit is not her own action, so it does not start the candle');
+  assert.match(body('Today'), /04 My Road: unlit/, 'a credit is not her own action, so it does not start the candle');
   // In motion: her desk is hers, her commitments are on the calendar, and Money keeps paid apart from what is left.
   bench.press('In motion: desk, steps done, a wait');
   assert.match(head('Today'), /assigned/);
-  assert.match(body('Today'), /04 My Milestone: ember \(started\)/);
+  assert.match(body('Today'), /04 My Road: ember \(started\)/);
   assert.match(body('Today'), /Waits not started: 7 of 8/);
   assert.match(head('Calendar'), /4 events/);
   ['week', 'task', 'wait', 'opening'].forEach(kind => assert.match(body('Calendar'), new RegExp(' ' + kind + ' · [0-9]{4}-'), kind));

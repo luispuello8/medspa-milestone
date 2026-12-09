@@ -198,7 +198,7 @@ test('Foundation says what it already did for her, and never puts a dollar value
 
 test('four candles, in order, unlit on a new plan', () => {
   const g = guide(begin());
-  assert.deepEqual(g.candles.map(c => [c.id, c.n, c.label, c.state]), [['services', '01', 'Services', 'unlit'], ['menu', '02', 'My Menu', 'unlit'], ['money', '03', 'Money', 'unlit'], ['milestone', '04', 'My Milestone', 'unlit']]);
+  assert.deepEqual(g.candles.map(c => [c.id, c.n, c.label, c.state]), [['services', '01', 'Services', 'unlit'], ['menu', '02', 'My Menu', 'unlit'], ['money', '03', 'Money', 'unlit'], ['milestone', '04', 'My Road', 'unlit']]);
   assert.ok(g.candles.every(c => c.action === 'start'));
 });
 
@@ -280,7 +280,7 @@ test('Today is on one candle at a time: the first that is not lit, with the word
   f = guide(p).candleFocus; assert.deepEqual([f.lit, f.candle, f.action], [2, 'money', 'start']);
   p = G.setCapital(p, 5000); assert.equal(guide(p).candleFocus.action, 'review');
   p = G.reviewMoney(p, K, guide(p).money.review.rev, D); f = guide(p).candleFocus;
-  assert.deepEqual([f.lit, f.candle, f.action, f.kicker], [3, 'milestone', 'start', 'Candle 04 · My Milestone']);
+  assert.deepEqual([f.lit, f.candle, f.action, f.kicker], [3, 'milestone', 'start', 'Candle 04 · My Road']);
   assert.equal(guide(G.pinStep(p, K, 'step:sup-list', D)).candleFocus.action, 'continue');
 });
 

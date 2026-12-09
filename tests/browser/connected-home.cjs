@@ -8,7 +8,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright-core');
 // calendar" / Synced) went with Task options; her dates reach her calendar through View week › All dates.
 // Build 161 (Today | My Road): Today is the greeting, one card, three rows and the week. Waiting and Planned for this
 // week left Today; what she plans for the week is under View week, and Waiting is on My Road.
-const BLOCKS=['th-strip','tc-deck','tc-rows','th-calendar'];
+const BLOCKS=['th-strip','tc-deck','th-calendar','tc-row'];   // Build 165: the week, then one My Suite card
 (async()=>{
  const f=await import('../fixtures/connected-lib.mjs'), root=path.resolve(__dirname,'../../public'), browser=await chromium.launch({channel:process.env.PW_CHANNEL||'chrome'});
  try{for(const width of [320,390,1280]){
@@ -22,10 +22,10 @@ const BLOCKS=['th-strip','tc-deck','tc-rows','th-calendar'];
  const home=p.locator('.th-home'),modal=p.locator('.c-layer.is-open').last();
  const blocks=()=>home.locator(':scope > *').evaluateAll(els=>els.map(e=>e.classList[0]));
  const period=id=>p.locator('[data-cx=todayPeriod][data-id='+id+']').click();
- // Today: the greeting, one card, three rows and the week. The four candles stand on the staircase in the My Road
- // tab, and the old scene is not drawn.
+ // Today: the greeting, one card, the week and My Suite. The candles are a dial of four on the My Road tab, and the
+ // old scene is not drawn.
  assert.deepEqual(await blocks(),BLOCKS);assert(!await home.locator('.c-scene').count());
- await period('journey');assert.equal(await home.locator('.cinema-staircase.is-four .cinema-tier').count(),4);assert(!await home.locator('.c-scene').count());
+ await period('journey');assert.equal(await home.locator('.hs-dial .hs-pillar').count(),4);assert(!await home.locator('.c-scene, .cinema-staircase').count());
  await period('today');
  // View week: she adds a task to this week, and it is listed as flexible this week.
  await p.locator('[data-cx=todayWeek]').click();await modal.locator('summary',{hasText:'Add a task to this week'}).click();
@@ -46,8 +46,8 @@ const BLOCKS=['th-strip','tc-deck','tc-rows','th-calendar'];
  const planned=await blocks();assert.deepEqual(planned,BLOCKS);
  await home.locator('.th-launch-date[data-cx=date]').click();await modal.locator('[name=date]').fill('2026-12-15');await modal.getByRole('button',{name:'Save date'}).click();
  await p.waitForFunction(()=>document.querySelector('.th-launch-date').textContent.includes('Dec 15'));assert.deepEqual(await blocks(),planned);
- // Build 121 hides the hero's date pill in the Journey tab; its Timing fact counts down to the new date (12 days from Dec 3).
- await period('journey');assert.match(await home.locator('.tj-facts').innerText(),/12 days to go/);await period('today');
+ // Build 165: the dial's one line on My Road carries the new date.
+ await period('journey');assert.match(await home.locator('.hs-facts').innerText(),/Launch Dec 15$/);await period('today');
  await home.locator('.th-profile summary').click();await home.getByRole('button',{name:'Preview your Launch Blueprint'}).click();download=p.waitForEvent('download');await modal.getByRole('button',{name:'Download PDF'}).click();const pdf=fs.readFileSync(await (await download).path(),'latin1');assert(pdf.startsWith('%PDF-'));assert(pdf.split('/Type /Page ').length>4);assert(!/\bNaN\b/.test(pdf));await p.reload();
  await p.locator('nav [data-v=money]').click();await p.locator('[data-cx=moneyPane][data-id=monthly]').click();
  const net=p.locator('.ml-summary');assert.match(await net.innerText(),/est\.\/mo/);const rentRow=p.locator('.ml-row',{hasText:'Rent'});assert.match(await rentRow.innerText(),/\$1,200\/mo/);assert.match(await rentRow.innerText(),/Your quote/);assert.doesNotMatch(await rentRow.innerText(),/est\./);await p.locator(`[data-cx=editRow][data-id="cost:rent"]`).locator('xpath=ancestor::details/summary').click();

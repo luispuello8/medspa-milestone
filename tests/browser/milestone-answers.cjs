@@ -7,6 +7,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
+const R=require('./lib/road.cjs');
 const assets=path.resolve(__dirname,'../../public');
 const live=process.env.MM_TEST_STAGING==='1';
 async function walk(browser,width,f) {
@@ -24,12 +25,12 @@ async function walk(browser,width,f) {
   });
   const sheet=page.locator('.task-contract-sheet.is-open');
   const openTask=async id=>{
-    await page.locator('nav [data-v=milestone]').click();
-    // Build 137: no dropdowns. Open the task's milestone, then tap the step (a finished one sits under Done).
+    // Build 165: My Milestone retired into My Road. Open the task's candle, then tap the step (a finished one sits
+    // under Done in that candle).
     const tile=await page.evaluate(id=>MMConnected.G.milestoneItem(MMCompanionHost.guide(),id).tile,id);
     if(!tile){
-      // A practice record that belongs to no chapter (her own license) opens from the Service Safety side.
-      await page.locator('[data-cx=pane][data-id=safety]').click();
+      // A practice record that belongs to no chapter (her own license) opens from Service Safety, in My Suite.
+      await R.suite(page,'safety');
       // Build 138: her records sit under a fold below the one next safety step.
       const fold=page.locator('#stage details[data-safety-section=records]:not([open]) > summary');
       if(await fold.count())await fold.click();
@@ -42,9 +43,8 @@ async function walk(browser,width,f) {
       }
       await page.locator('#stage [data-cx=safetyItem][data-id="'+id+'"]:visible').first().click();
     } else {
-      await page.locator('[data-cx=tile][data-id="'+tile+'"]').click();
-      const step=page.locator('.mt-chapter [data-act=week-item][data-v="'+id+'"]').first();
-            await step.click();
+      const step=(await R.step(page,id,tile)).first();
+      await step.click();
     }
     await sheet.waitFor();
     assert.equal(await page.locator('.c-layer.is-open').count(),1,'one sheet');

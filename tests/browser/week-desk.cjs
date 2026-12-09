@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
+const {road, step} = require('./lib/road.cjs');   // Build 165: My Milestone retired into My Road
 const assets = path.resolve(__dirname, '../../public');
 async function check(browser, width, fixture) {
   const page=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce',acceptDownloads:true});
@@ -31,7 +32,7 @@ async function check(browser, width, fixture) {
     const card=page.locator('.tc-card:not([inert])'), modal=page.locator('.c-layer.is-open').last();
     const week=page.locator('.c-layer.is-open .td-body[data-day-sheet=week]');
     const read=()=>page.evaluate(()=>MMCompanionHost.guide());
-    const viewWeek=async()=>{await page.locator('nav [data-v="today"]').click();await page.locator('[data-cx=todayWeek]').click();await week.waitFor();};
+    const viewWeek=async()=>{await page.locator('nav [data-v="today"]').click();const today=page.locator('[data-cx=todayPeriod][data-id=today]');if(await today.getAttribute('aria-pressed')!=='true')await today.click();await page.locator('[data-cx=todayWeek]').click();await week.waitFor();};
     const closeAll=async()=>{for(let i=0;i<4&&await page.locator('.c-layer.is-open').count();i++){await page.locator('.c-layer.is-open').last().locator('.cx-close').first().click();await page.waitForTimeout(450);}};
     // Builds 146-151: a step opens its one task sheet; "Do this later" holds Tomorrow, This week and Next week.
     const sheetFor=async title=>{const s=page.locator('.task-contract-sheet.is-open');await s.waitFor();assert.match(await s.innerText(),title);return s;};
@@ -47,12 +48,12 @@ async function check(browser, width, fixture) {
     await closeAll();
     await page.reload();
     assert.equal((await read()).desk.steps.filter(x=>x.id===suggested.id).length,1);
-    // My Milestone has no week card, and its chapter opens the same step. (Build 137 removed the "On this week" pill
-    // from milestone rows: "This week and Add to Today stay in a step's Task options", now the sheet's Do this later.)
-    await page.locator('nav [data-v=milestone]').click();
+    // My Road has no week card, and the step's candle opens the same step. (Build 137 removed the "On this week" pill
+    // from milestone rows: "This week and Add to Today stay in a step's Task options", now the sheet's Do this later.
+    // Build 165: the milestone's steps live on My Road.)
+    await road(page);
     assert.equal(await page.locator('.wd-card').count(),0);
-    await page.locator('[data-cx=tile][data-id="'+suggested.tile+'"]').click();
-    await page.locator('.cx-list [data-act=week-item][data-v="'+suggested.id+'"]').first().click();
+    await (await step(page,suggested.id,suggested.tile)).first().click();
     await later(await sheetFor(title),'next');
     await page.waitForFunction(()=>MMCompanionHost.guide().desk.later.length>0);
     assert.equal((await read()).desk.steps.length,0);

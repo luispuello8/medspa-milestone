@@ -1,4 +1,4 @@
-/* One opening precheck, entered from Today and the milestone chapters. */
+/* One opening precheck, entered from My Suite, the Space & Room steps on My Road and a task sheet. */
 (function(ui){
   'use strict';
   const {esc,button}=ui;
@@ -55,6 +55,7 @@
       (!one && !groups.some(group=>group.group==='products')?button('Add my own product','openingCustom'):'');
 
   }
+  ui.inventoryContent=content;   // My Suite draws the same list in the page (Build 165)
   ui.actions.todayInventory=()=>{
     ui.host.openInventory();
     const sheet=ui.sheet('Opening inventory','<div data-inventory class="td-content oi-content"></div>', true);
@@ -75,7 +76,7 @@
     };
     sheet._render();
   };
-  ui.actions.openingServices=()=>{const sheet=document.querySelector('[data-inventory]')?.closest('.c-layer');if(sheet)ui.host.closeThen(sheet,()=>ui.host.showTab('services'));};
+  ui.actions.openingServices=()=>{const sheet=document.querySelector('.c-layer [data-inventory]')?.closest('.c-layer');if(sheet)ui.host.closeThen(sheet,()=>ui.host.showTab('services'));else ui.host.showTab('services');};
   ui.stagingBar=g=>{
     const s=ui.G.selectInventorySummary(g), group=s?.groups[0];
     return group?'<div class="oi-staging"><strong>Stage your room</strong><span>'+group.inSuite+' of '+group.items.length+' room items in '+esc(s.suiteName)+'</span><progress value="'+group.inSuite+'" max="'+(group.items.length || 1)+'"></progress>'+button('Opening essentials','todayInventory')+'</div>':'';
@@ -235,6 +236,7 @@
   ui.actions.safetyMenu=()=>{
     const sheet=document.querySelector('[data-safety-sheet].is-open');
     if(sheet)ui.host.closeThen(sheet,()=>ui.host.showTab('myMenu'));
+    else ui.host.showTab('myMenu');
   };
   ui.openingSafety=g=>{
     const binder=g.safety.binder, expiring=g.safety.expiringProducts || [];

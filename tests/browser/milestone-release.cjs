@@ -2,6 +2,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
+const R=require('./lib/road.cjs');
 (async()=>{
   const f=await import('../fixtures/connected-lib.mjs'),{G,K,D}=f;
   let plan=G.completeServiceVision(f.input(f.lockedMenu()),'know');
@@ -20,15 +21,17 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
       const key='mm-companion-sample-v2',s=JSON.parse(localStorage.getItem(key));
       localStorage.setItem(key,JSON.stringify({...s,guide:plan,answers}));
     },{plan,answers:f.A()});
-    await page.reload();await nav('milestone');
+    await page.reload();
     const progress=()=>page.evaluate(()=>{
       const g=MMCompanionHost.guide();return {score:g.homeJourney.readiness,done:g.tiles.find(t=>t.id==='vendors').done,lit:g.homeJourney.lit};
     });
     // Build 137 (inside a milestone, the page reads in one order): the "Open a task" dropdown is gone; a step opens
     // from its row. Builds 146-151: every task opens as one sheet.
     const sheet=page.locator('.task-contract-sheet.is-open');
-    const chapter=id=>page.locator('[data-cx=tile][data-id='+id+']').click();
-    const task=id=>page.locator('[data-act=week-item][data-v="'+id+'"]').first().click();
+    // Build 165: My Milestone retired into My Road; a milestone's steps are under its candle.
+    let tile='vendors';
+    const chapter=id=>{tile=id;return R.chapter(page,id);};
+    const task=async id=>(await R.step(page,id,tile)).first().click();
     const closeSheet=async()=>{await sheet.locator('.cx-close').click();await sheet.waitFor({state:'detached'});};
     const before=await progress();
     // Build 128: her menu answers the product list (completionSource 'menu'), so "List the products you will use first"
@@ -42,30 +45,28 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
     assert(await sheet.locator('[data-own-row] img').count());
     assert.deepEqual(await page.evaluate(()=>{const i=MMCompanionHost.guide().roadmap.items.find(x=>x.id==='step:sup-list');return [i.done,i.completionSource];}),[true,'menu']);
     await closeSheet();
-    // A vendor step she completes from My Milestone moves the chapter and readiness, and lights no candle by itself.
+    // A vendor step she completes from My Road moves the chapter and readiness, and lights no candle by itself.
     await task('step:fr-cert');
     await sheet.locator('[data-ts=answer][data-value=yes]').click();
     await closeSheet();
     await page.reload();
     const after=await progress();
     assert.equal(after.done,before.done+1);assert(after.score>before.score);assert.equal(after.lit,before.lit);
-    await nav('milestone');
-    await page.locator('[data-cx=tile][data-id=space]').click();
-    const list=page.locator('.cx-list');
+    const list=await chapter('space');
     // Build 137 removed the dropdowns (.ms-pickers) and Build 154 removed locks, so the locked-menu strip under them
     // (.ms-locked-context) is gone from the milestone page. Build 137 also replaced the short row labels ("Next after
     // quote") with the step a later row waits for ("After: Visit two spaces") and the queued marker with the Later group.
     const titles=await list.innerText();
-    const waits=(await list.locator('.cx-row-text small').allTextContents()).filter(label=>label.startsWith('After: '));
+    const waits=(await list.locator('.mr-task small span').allTextContents()).filter(label=>label.startsWith('After: '));
     assert(waits.length,'later steps name the step they wait for');
     assert(waits.every(label=>titles.includes(label.slice(7))),JSON.stringify({waits,titles}));
-    // Build 137 leads the milestone with one "Your next step" box and its one filled button; the rows follow under it
-    // (the founder's "one step large" picture), so the fifth row is no longer above the fold. The next step's button is.
-    const next=await list.locator('.cx-button.primary[data-act=week-item]').first().boundingBox(),bar=await page.locator('.c-nav').boundingBox();
+    // Build 165: the step Ember starts with leads the candle's list and says Up next; it is above the fold, under the
+    // dial and Today's plan.
+    const next=await list.locator('.mr-task:has(.mr-next) [data-act=week-item]').first().boundingBox(),bar=await page.locator('.c-nav').boundingBox();
     assert(next.y+next.height<=bar.y,JSON.stringify({next,bar}));
     // Build 146: "Ask about the first order and returns" is one Ask and wait sheet. The message we wrote is copied
     // from the sheet (the mailto link and the Message preview fold left with the old quote page).
-    const openQuote=async()=>{await nav('milestone');if(await page.locator('.cx-back:visible').count())await page.locator('.cx-back:visible').first().click();await chapter('vendors');
+    const openQuote=async()=>{await chapter('vendors');
       await task('step:sup-terms');await sheet.waitFor();};
     await openQuote();
     assert.match(await sheet.locator('.ts-who').innerText(),/Face Reality/);
@@ -91,7 +92,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
     await page.reload();
     for(const height of [812,667]){
       await page.setViewportSize({width:375,height});
-      for(const tab of ['today','services','myMenu','money','milestone']){
+      for(const tab of ['today','services','myMenu','money','suite']){
         await nav(tab);
         const bottom=page.locator('.c-nav');
         assert.equal(await bottom.locator('button[data-v]').count(),5);

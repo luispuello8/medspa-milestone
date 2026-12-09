@@ -111,16 +111,20 @@ async function journey(browser, embedded) {
     // Milestone at its recommended next move, which she puts on her week. It no longer adds a Business step to her
     // week by itself ("Start Step 1 on Today" left with Build 134; Today's This week list left with Build 121): Today's
     // one card (Build 142) recommends the Business task and the Business candle is the current one on the Journey.
-    await page.getByRole('button',{name:'Open My Milestone',exact:true}).click();
-    await page.waitForFunction(()=>document.documentElement.dataset.tab==='milestone');
+    // Build 165: My Milestone retired into My Road; the bridge opens My Road on the candle she is on.
+    await page.locator('.pf-today').getByRole('button',{name:/^Open My (Milestone|Road)$/}).click();
+    await page.waitForFunction(()=>document.documentElement.dataset.tab==='today');
+    await page.locator('.mr-chapter[data-chapter=business]').waitFor();
     assert.equal(await page.evaluate(()=>MMCompanionHost.guide().homeJourney.lit),3);
-    // Build 162: My Milestone opens on the milestone with her next step; its sheet plans it (Do this later, This week).
-    const first=page.locator('.mt-step [data-act=week-item]').first(), step=await first.getAttribute('data-v');
+    // Build 162: the milestone opens with her next step (Build 165: the Up next row on My Road); its sheet plans it
+    // (Do this later, This week).
+    const first=page.locator('.mr-chapter .mr-task:has(.mr-next) [data-act=week-item]').first(), step=await first.getAttribute('data-v');
     await first.click();
     await page.locator('.task-contract-sheet.is-open [data-ts=later]').click();
     await page.locator('.task-contract-sheet.is-open [data-ts=schedule][data-value=this]').click();
     await page.waitForFunction(id=>MMConnected.G.milestoneItem(MMConnected.guide(),id).week,step);
     await page.locator('.c-nav [data-v=today]').click();
+    await page.locator('[data-cx=todayPeriod][data-id=today]').click();   // Build 165: she was on My Road
     // Build 161: with nothing lined up, Today offers three ways to start, one per chapter, in Ember's order; the step
     // she planned for this week leads its chapter.
     assert.equal(await page.locator('.th-home .tc-starter[data-id="task:'+step+'"]').count(),1,'the step she planned is on Today once');

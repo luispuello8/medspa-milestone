@@ -2,6 +2,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const engines=require(process.env.PLAYWRIGHT_MODULE||'playwright-core');
+const {suite}=require('./lib/road.cjs');   // Build 165: Service Safety and My suppliers are parts of My Suite
 async function run(){
   const f=await import('../fixtures/connected-lib.mjs');
   const engine=process.env.PW_ENGINE||'chromium';
@@ -27,9 +28,10 @@ async function run(){
     await page.reload();
     const top=()=>page.locator('.c-layer.is-open').last();
     const close=async()=>{await page.keyboard.press('Escape');await page.waitForTimeout(380);};
-    await page.locator('nav [data-v=today]').click();
-    await page.locator('[data-cx=todaySuppliers]').click();
-    await top().getByRole('button',{name:'View arrangement'}).click();
+    // Service Safety and the suppliers list are drawn in the My Suite page, not a sheet.
+    const safety=()=>page.locator('#stage [data-suite-pane=safety]');
+    await suite(page,'suppliers');
+    await page.locator('#stage [data-suite-pane=suppliers]').getByRole('button',{name:'View arrangement'}).click();
     // Builds 148 to 151: the arrangement is a "Keep on file" task sheet (docs/contracts/engine-parts.md, Build 148).
     // Her provider is the record's own note once it is on file, and the monthly cost is the sheet's amount box
     // ("views[..].done.fields: the amount, when the record has a Money line").
@@ -63,30 +65,30 @@ async function run(){
     await fold('note');assert.equal(await box('note').inputValue(),'Suite pickup service');
     await fold('amount');assert.equal(await box('amount').inputValue(),'45');
     await sheet.locator('.cx-close').click();await sheet.waitFor({state:'detached'});
-    await page.locator('nav [data-v=today]').click();await page.locator('[data-cx=todaySafety]').click();
+    await suite(page,'safety');
     if(process.env.SHOTS && width===375)await page.screenshot({path:path.join(process.env.SHOTS,'safety-overview.png')});
-    await top().getByText('Practice records and notes',{exact:true}).click();
-    await top().getByRole('group',{name:'Safety views'}).getByRole('button',{name:'All',exact:true}).click();
+    await safety().getByText('Practice records and notes',{exact:true}).click();
+    await safety().getByRole('group',{name:'Safety views'}).getByRole('button',{name:'All',exact:true}).click();
     const expected=await page.evaluate(()=>{
       const c=window.MMCompanionHost.guide().safety.credentials;
       return [...c.general.items,...c.services.items].map(i=>i.id).sort();
     });
-    const recordIds=await top().locator('[data-ss-panel="records"] [data-cx=safetyItem]').evaluateAll(rows=>rows.map(r=>r.dataset.id).sort());
+    const recordIds=await safety().locator('[data-ss-panel="records"] [data-cx=safetyItem]').evaluateAll(rows=>rows.map(r=>r.dataset.id).sort());
     assert.deepEqual(recordIds,expected);
-    await top().getByText('Full safety guide',{exact:true}).click();
-    const guideIds=await top().locator('[data-safety-section="guide"] [data-cx=safetyItem]').evaluateAll(rows=>rows.map(r=>r.dataset.id));
+    await safety().getByText('Full safety guide',{exact:true}).click();
+    const guideIds=await safety().locator('[data-safety-section="guide"] [data-cx=safetyItem]').evaluateAll(rows=>rows.map(r=>r.dataset.id));
     assert(guideIds.length>0);
     assert(!guideIds.some(id=>recordIds.includes(id)));
-    await top().getByRole('button',{name:'My notes',exact:true}).click();
-    assert.match(await top().innerText(),/Suite pickup service/);
-    await top().getByRole('region',{name:'Your next safety step'}).getByRole('button',{name:'Open My Menu'}).click();
-    await top().waitFor({state:'hidden'});
+    await safety().getByRole('button',{name:'My notes',exact:true}).click();
+    assert.match(await safety().innerText(),/Suite pickup service/);
+    await safety().getByRole('region',{name:'Your next safety step'}).getByRole('button',{name:'Open My Menu'}).click();
+    await safety().waitFor({state:'detached'});
+    assert.equal(await page.evaluate(()=>document.documentElement.dataset.tab),'myMenu','Open My Menu leaves My Suite for My Menu');
     const vision=f.G.setIntent(f.vision(),f.K,'micro','open',f.D);
     const offering=f.G.setOffering(vision,f.K,{name:'Opening visit',service:'micro',kind:'treatment',minutes:45,amount:95,status:'ready'},f.D);
     await page.evaluate(plan=>window.MMCompanionHost.change(()=>plan),f.G.completeMenu(offering,f.K,f.D));
-    await page.locator('nav [data-v=today]').click();
-    await page.locator('[data-cx=todaySafety]').click();
-    const focus=()=>top().getByRole('region',{name:'Your next safety step'});
+    await suite(page,'safety');
+    const focus=()=>safety().getByRole('region',{name:'Your next safety step'});
     const question=await focus().getByRole('heading').textContent();
     await focus().getByRole('button',{name:'Answer this question'}).click();
     await top().getByRole('radio',{name:'I have an answer'}).check();
@@ -95,8 +97,7 @@ async function run(){
     else await top().getByRole('button',{name:'Save answer'}).click();
     await page.locator('.mq-form').waitFor({state:'detached'});
     assert.notEqual(await focus().getByRole('heading').textContent(),question);
-    await page.reload();await page.locator('nav [data-v=today]').click();
-    await page.locator('[data-cx=todaySafety]').click();
+    await page.reload();await suite(page,'safety');
     assert.notEqual(await focus().getByRole('heading').textContent(),question);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
     assert.deepEqual(errors,[]);

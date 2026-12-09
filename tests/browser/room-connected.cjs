@@ -14,6 +14,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
+const {chapter, step} = require('./lib/road.cjs');
 const assets = path.resolve(__dirname, '../../public');
 const live = process.env.MM_TEST_STAGING === '1';
 const shots = process.env.SHOTS || '';
@@ -69,16 +70,16 @@ async function check(browser, width, f) {
     const moneyBefore = await money(), openBefore = await page.evaluate(() => MMCompanionHost.guide().blueprint.openCount);
     const rent = 'step:space-included';
 
-    // 1. My Milestone: one tap on the task title opens it, with the questions her menu raises for Suite A.
-    await nav('milestone');
-    await page.locator('[data-cx=tile][data-id=space]').click();
+    // 1. My Road (Build 165: My Milestone retired into it): under the Space & Room candle, one tap on the task title
+    //    opens it, with the questions her menu raises for Suite A.
+    await chapter(page, 'space');
     await task(rent);
     assert.match(await sheet.locator('h2').innerText(), /Ask what the rent includes/);
     assert.equal(await sheet.locator('[data-ts=target][data-value=s1]').getAttribute('aria-pressed'), 'true');
     let text = await asks();
     assert.match(text, LAUNDRY, 'the laundry question');
     assert.match(text, HYDRO, 'the hydro sink and water question');
-    saw('My Milestone · Ask what the rent includes', 'open in one tap for Suite A; laundry and hydro sink/water questions shown');
+    saw('My Road · Ask what the rent includes', 'open in one tap for Suite A; laundry and hydro sink/water questions shown');
     if (shots && width === 375) await page.screenshot({path: path.join(shots, 'room-rent-task.png')});
 
     // 2. "This week" schedules it in one tap and does not complete it.
@@ -87,7 +88,7 @@ async function check(browser, width, f) {
     await sheet.waitFor({state: 'detached'});
     const scheduled = await page.evaluate(id => { const g = MMCompanionHost.guide(), i = g.roadmap.items.find(x => x.id === id); return {week: i.week === g.desk.weekOf, done: i.done}; }, rent);
     assert.deepEqual(scheduled, {week: true, done: false});
-    saw('My Milestone · Do this later › This week', 'on this week, not complete');
+    saw('My Road · Do this later › This week', 'on this week, not complete');
 
     // 3. Reload, Today opens the same task.
     await page.reload(); await nav('today');
@@ -129,13 +130,12 @@ async function check(browser, width, f) {
     assert.equal(await money(), moneyBefore, 'answers about a suite she has not chosen change no amount in Money');
     saw('Money after completion', 'unchanged ' + moneyBefore);
     // Her answers survive a reload.
-    await page.reload(); await nav('milestone'); await page.locator('[data-cx=tile][data-id=space]').click();
-    // Build 162: a finished step stays in the milestone's open Done list.
-    await task(rent);
+    // Build 162: a finished step stays in the milestone's Done list (Build 165: "Done in Space & Room" on My Road).
+    await page.reload(); await (await step(page, rent, 'space')).first().click();
     assert.equal(await sheet.locator('[data-ts=stand][data-value=done]').getAttribute('aria-pressed'), 'true');
     assert.equal(await sheet.locator('[data-ts="field:laundry"][data-value=included]').getAttribute('aria-pressed'), 'true');
     assert.equal(await sheet.locator('[data-ts="field:utilities"][data-value=included]').getAttribute('aria-pressed'), 'true');
-    saw('My Milestone after reload', 'Answered, laundry and utilities included');
+    saw('My Road after reload', 'Answered, laundry and utilities included');
     await close();
 
     // 6. The landlord follow-up and the lease review carry the answer and ask only what is open.
@@ -143,13 +143,13 @@ async function check(browser, width, f) {
     text = await asks();
     assert.ok(text.includes('Which parts of the rent quote still need written confirmation?'));
     assert.doesNotMatch(text, /Which utilities and shared fees are included in the rent/, 'the rent question is not asked again');
-    saw('My Milestone · Ask the landlord your questions', 'asks what still needs written confirmation');
+    saw('My Road · Ask the landlord your questions', 'asks what still needs written confirmation');
     await close();
     await task('step:space-review');
     text = await asks();
     assert.ok(text.includes('Does the lease say whether laundry is included in the rent or billed separately?'));
     assert.doesNotMatch(text, /water for your hydro facial machine/);
-    saw('My Milestone · Lease review', 'asks the lease to record laundry; no hydro question');
+    saw('My Road · Lease review', 'asks the lease to record laundry; no hydro question');
     if (shots && width === 375) await page.screenshot({path: path.join(shots, 'room-lease-review.png')});
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no sideways scrolling');
     assert.deepEqual(errors, []);
@@ -163,7 +163,7 @@ async function check(browser, width, f) {
     for (const width of live ? [375] : [375, 1280]) {
       const seen = await check(browser, width, f);
       if (live || process.env.VERBOSE) seen.forEach(line => console.log('  ' + line));
-      console.log(width + 'px' + (live ? ' on test' : '') + ': room guidance connected across My Milestone, Today, Money and the Blueprint passed');
+      console.log(width + 'px' + (live ? ' on test' : '') + ': room guidance connected across My Road, Today, Money and the Blueprint passed');
     }
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

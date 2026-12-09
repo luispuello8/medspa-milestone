@@ -147,14 +147,14 @@
     if(!next || (home && (g.vision.saved || g.completedSteps.some(i=>i.done && i.completionSource!=='foundation'))))return '';
     const copy={services:['Start your Vision','Which treatments do you want to offer on opening day?'],menu:['Build My Menu','Your opening treatments are ready to price.'],money:['Review my numbers','See what each treatment leaves after supplies.']};
     const [cta,why]=copy[next.id];
-    return '<section class="le-next'+(home?' fl-card fl-hero':'')+'"><small>Your opening plan</small><h2>'+cta+'</h2><p>'+why+'</p>'+button(home?'Open My Milestone':cta,home?'launchSteps':'homeChapter',home?'':next.id,home?'primary fl-primary':'primary')+'</section>';
+    return '<section class="le-next'+(home?' fl-card fl-hero':'')+'"><small>Your opening plan</small><h2>'+cta+'</h2><p>'+why+'</p>'+button(cta,'homeChapter',next.id,home?'primary fl-primary':'primary')+'</section>';
   };
   function finish(g){
     const opened=g.practiceOpening?.openedOn;
     const writable=ui.host.canWrite() && typeof ui.G.markPracticeOpen==='function';
     const candles=g.homeJourney.chapters.map(c=>window.MMCompanionRoad.candleSVG('finish-'+c.id,true,false)).join('');
-    const milestones=g.tiles.map(t=>'<li><button class="cx-back" data-cx="tile" data-id="'+esc(t.id)+'">'+esc(t.label)+'</button><span aria-label="Complete">&#10003;</span></li>').join('');
-    return '<section class="le-finish"><h1>Your opening plan is complete</h1><div class="le-candles" aria-label="All 7 candles lit">'+candles+'</div><ul>'+milestones+'</ul><form data-opening-form>'+
+    const milestones=g.tiles.map(t=>'<li><span>'+esc(t.label)+'</span><span aria-label="Complete">&#10003;</span></li>').join('');
+    return '<section class="le-finish"><h2>Your opening plan is complete</h2><div class="le-candles" aria-label="All 7 candles lit">'+candles+'</div><ul>'+milestones+'</ul><form data-opening-form>'+
       ui.field('Your opening day','day',opened || (writable?g.asOf:''),'type="date" required'+(writable?'':' disabled'))+
       (opened?'<p role="status">Practice marked open.</p>':'')+
       '<button class="cx-button primary" type="submit"'+(writable?'':' disabled')+'>'+(opened?'Save opening day':'Mark my practice open')+'</button>'+
@@ -180,10 +180,15 @@
   };
   /* The Launch Blueprint card. It sits on Today, as what her candles lead to. */
   ui.blueprintCard=g=>'<section class="cx-blueprint"><h2>Launch Blueprint</h2><p>'+(g.blueprint.ready?'Your current opening plan is ready.':'Your opening plan so far, including the details still to fill in.')+'</p>'+button('Preview my Blueprint','blueprint')+'</section>';
-  ui.openLaunchTile = (id, after) => {
-    pane='roadmap'; tileId=id;
-    ui.host.showTab('milestone',()=>{ui.host.refresh();after?.();});
-  };
+  /* My Milestone retired into My Road (Build 165, the founder's dial-pad brief). Everything that opened a milestone
+     opens My Road on that candle, scrolled to its steps. */
+  ui.openLaunchTile = (id, after) => ui.openRoad(id, () => {
+    const steps=id && document.querySelector('.mr-chapter[data-chapter="'+id+'"]');
+    if(steps)steps.scrollIntoView({block:'start'});
+    after?.();
+  });
+  ui.chapterFollowUps=followUps;
+  ui.finishCard=finish;
   ui.actions.pane=id=>{pane=id==='safety'?'safety':'roadmap';ui.host.refresh()};
   // A milestone tab only selects (Build 162): there is always one milestone open. An empty id is the default one.
   ui.actions.tile=id=>{

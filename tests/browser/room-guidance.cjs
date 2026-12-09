@@ -8,6 +8,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
+const {chapter} = require('./lib/road.cjs');
 const assets = path.resolve(__dirname, '../../public');
 const shots = process.env.SHOTS || '';
 async function check(browser, width, f) {
@@ -36,8 +37,8 @@ async function check(browser, width, f) {
     },{plan,answers:f.A()});
     await page.reload();
     const nav=id=>page.locator('nav [data-v="'+id+'"]').click();
-    await nav('milestone');
-    await page.locator('[data-cx=tile][data-id=space]').click();
+    // Build 165: the Space & Room steps live under its candle on My Road (My Milestone retired).
+    await chapter(page,'space');
     const rent='step:space-included';
     const task=id=>page.locator('[data-act=week-item][data-v="'+id+'"]').first().click();
     const sheet=page.locator('.task-contract-sheet.is-open');
@@ -66,7 +67,7 @@ async function check(browser, width, f) {
     assert.equal((await item(rent)).done,true);
     await sheet.locator('.ts-foot [data-act=close]').click();
     await sheet.waitFor({state:'detached'});
-    await nav('milestone'); await page.locator('[data-cx=tile][data-id=space]').click();
+    await chapter(page,'space');
     await task('step:space-review');
     assert.match(await sheet.locator('.ts-asks').innerText(),LEASE_LAUNDRY);
     assert.equal(await page.evaluate(()=>MMCompanionHost.guide().roadmap.items.find(i=>i.id==='step:space-included').done),true);

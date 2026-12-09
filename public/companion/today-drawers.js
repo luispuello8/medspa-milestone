@@ -14,20 +14,26 @@
   }
   const caption=text=>'<h3>'+esc(text)+'</h3>';
   const empty=text=>'<p class="td-empty">'+esc(text)+'</p>';
-  ui.actions.todaySuppliers=()=>drawer('My suppliers',g=>{
+  /* Her suppliers (Build 165: My Suite's third part, and the old sheet). Per brand: its link and a small tag for the
+     milestone it belongs to. No Save portal (the founder, December 8): her browser keeps her sign-ins, and we never
+     keep account details. A portal page saved before still opens. */
+  ui.supplierNames=g=>{
     const names=new Set(ui.G.lockedTaskContext(g).suppliers);
     for(const n of g.shop.needs)if(n.product?.record?.vendor)names.add(n.product.record.vendor.split(' / ')[0]);
     const task=g.roadmap.items.find(i=>i.id==='step:sup-apply');
     for(const t of task?.targets||[])names.add(t.label);
-    const links=[...names].map(name=>{
+    return [...names];
+  };
+  ui.suppliersContent=g=>{
+    const task=g.roadmap.items.find(i=>i.id==='step:sup-apply'), summary=g.today.shortcuts.suppliers;
+    const chapter=g.homeJourney.chapters.find(c=>c.id==='vendors'), tag=chapter?'<span class="su-tag">'+esc(String(chapter.n).padStart(2,'0')+' · '+(chapter.label||'Vendors'))+'</span>':'';
+    const links=ui.supplierNames(g).map(name=>{
       const brand=ui.K.brands.find(b=>b.name.toLowerCase()===name.toLowerCase());
       const saved=g.today.portals[brand?.id];
       const url=saved || brand?.source || g.shop.needs.find(n=>n.product?.record?.vendor.split(' / ')[0]===name)?.product?.record.source;
-      const summary=g.today.shortcuts.suppliers;
       const source=summary.brands.find(b=>b.name===name);
       const stage=source && source.status==='ordered'?'Ordered':'';
-      const milestone=summary.task?'<button class="cx-button" data-act="week-item" data-v="'+esc(summary.task)+'">Open milestone</button>':'';
-      return row(name,[source?.line,stage].filter(Boolean).join(' · '),'<div>'+ui.link(url,saved?'Open pro portal ↗':'Open supplier ↗')+(brand?button(saved?'Edit portal':'Save portal','todayPortal',brand.id):'')+milestone+'</div>');
+      return row(name,[source?.line,stage].filter(Boolean).join(' · '),'<div class="su-acts">'+(url?ui.link(url,saved?'Open pro portal ↗':'Open supplier ↗'):'')+tag+'</div>');
     });
     const waste=g.roadmap.items.find(i=>i.id==='comp:waste');
     const provider=waste && ui.G.milestoneAnswers(g,waste.id)?.questions.find(q=>q.id==='prompt-1' && q.state==='answered')?.answer;
@@ -35,7 +41,8 @@
       (waste?row('Sharps pickup',provider || 'Pickup or mail-back arrangement',button('View arrangement','safetyItem',waste.id)):'')+
       (task?caption('Wholesale application')+row(task.title,task.done?'On file':task.tileLabel,'<button class="cx-button" data-act="week-item" data-v="step:sup-apply">Open application</button>'):'')+
       (task?.followUps||[]).map(f=>row(f.targetLabel||task.title,'Waiting to hear back · Check in '+ui.date(f.date),button('Log reply','callbackReply',f.key))).join('');
-  });
+  };
+  ui.actions.todaySuppliers=()=>drawer('My suppliers',ui.suppliersContent);
   ui.actions.todayPortal=id=>{
     const brand=ui.K.brands.find(b=>b.id===id);
     if(!brand || !ui.host.canWrite())return;

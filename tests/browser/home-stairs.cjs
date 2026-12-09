@@ -1,7 +1,6 @@
-// A real tap on a chapter must leave what sits under the staircase where it was: the chapter glide never moves it.
-// Build 121 (Today in its final layout): the staircase lives in Today's second tab. Build 161 named it My Road: under
-// the staircase is Today's plan (.mr-tray, up to three tasks), then "Up next in" the candle she tapped (.mr-chapter);
-// a tap on a candle shows that candle, and its link opens the chapter in My Milestone.
+// A real tap on a candle must leave what sits under the candles where it was. Build 165 (the founder's dial-pad brief):
+// My Road is a compact candle dial (.hs-dial, four candles at a time), Today's plan as three slots (.mr-tray), then
+// every step of the candle she tapped (.mr-chapter). My Milestone retired into it.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -30,11 +29,9 @@ const liveStaging = process.env.MM_TEST_STAGING === '1';
       // Build 121: the window toggle is two segments, 01–04 and 04–07.
       const win=id=>page.locator('.hs-window [data-cx=homeWindow][data-id='+id+']').click();
       const journey=async()=>{await nav('today');await period('journey');await page.locator('.tj-journey').waitFor();};
-      // The promise kept: the strip and the nav stay put, and nothing inside or under the staircase moves relative to
-      // it (index 4 is Today's plan, directly under the staircase since Build 161).
-      const coords=()=>page.evaluate(()=>{const y=s=>document.querySelector(s).getBoundingClientRect().y, hero=y('.hs-hero');
-        return [y('.th-strip'),y('.tj-facts'),0,y('.hs-top')-hero,y('.mr-tray')-hero,y('.hs-hero h2')-hero,y('.c-nav')];});
-      const detailY=()=>page.evaluate(()=>document.querySelector('.mr-tray').getBoundingClientRect().y);
+      // The promise kept: the strip, the dial and Today's plan under it, and the nav stay put.
+      const coords=()=>page.evaluate(()=>{const box=s=>document.querySelector(s).getBoundingClientRect();
+        return [box('.th-strip').y,box('.hs-dial').y,Math.round(box('.hs-dial').height),box('.mr-tray').y,box('.c-nav').y];});
       const shot=async name=>{if(width===375&&out)await page.screenshot({path:path.join(out,name+'.png')})};
       const save=async (plan,answers=f.A({blocker:null}))=>{
         await page.evaluate(({plan,answers})=>{
@@ -49,41 +46,30 @@ const liveStaging = process.env.MM_TEST_STAGING === '1';
       plan=f.G.pinStep(plan,f.K,'step:sup-apply',f.MONDAY);
       await save(plan);
       await journey();
-      // Build 161: on My Road the facts row and the tab carry the count; the hero's own count and date pills are hidden.
-      const lit=async n=>{assert.match(await page.locator('.tj-facts').innerText(),new RegExp(n+' of 7 lit'));assert.match(await page.locator('[data-cx=todayPeriod][data-id=journey]').innerText(),new RegExp('^My Road\\s*'+n+'/7$'));};
+      // Build 165: the dial's one line and the tab carry the count; My Road has no greeting, date line or facts boxes.
+      const lit=async n=>{assert.match(await page.locator('.hs-facts').innerText(),new RegExp('^'+n+'/7 lit'));assert.match(await page.locator('[data-cx=todayPeriod][data-id=journey]').innerText(),new RegExp('^My Road\\s*'+n+'/7$'));};
       await lit(2);
-      assert.equal(await page.locator('[data-id=money] .hs-badge').innerText().then(x=>x.toLowerCase()),'continue');
+      assert.equal(await page.locator('.tj-facts, .th-date-line, .hs-hero').count(),0);
+      assert.match(await page.locator('.hs-pillar[data-id=money]').getAttribute('aria-label'),/^Money, .*Continue$/);
       // The public site loads its typefaces over the network before the first layout measurement.
       await page.evaluate(() => document.fonts.ready.then(() => true));
-      // The deployed address adds its build label (public/build-info.js, 24 px) after the page loads; measure after it.
       if (liveStaging) await page.locator('.mm-build').waitFor();
-      const before=await coords(), detail0=await detailY();
-      assert.equal((await page.locator('.hs-hero').boundingBox()).height,356);
-      const pivot=await page.locator('.hs-pillar[data-id=business]').boundingBox();
-      // Build 121 hid the hero's pace pill in the Journey tab (the facts row shows Timing), so the badge has nothing to clear.
-      assert.equal(await page.locator('.tj-journey .hs-pace').isVisible(),false);
+      const before=await coords();
+      // A compact dial: four candle buttons, each with a flame, a short name and its count.
+      assert.ok((await page.locator('.hs-dial').boundingBox()).height<=200,'the dial stays compact');
+      assert.equal(await page.locator('.hs-pillar').count(),4);
+      assert.match(await page.locator('.hs-stairs').innerText(),/^Services\s+Lit ✓\s+Menu\s+Lit ✓\s+Money\s+(To do|Started)\s+Business\s+\d+\/\d+$/);
       await shot('Card-2-Money');
-      await page.emulateMedia({reducedMotion:'no-preference'});
+      // The other four candles take the same place: nothing under the dial moves.
       await win('launch');
-      const motion=await page.locator('.hs-pillar[data-id=business]').evaluate(el=>{
-        const animation=el.getAnimations().find(a=>a.animationName==='hs-left');
-        animation.pause();
-        return [0,240,480].map(ms=>{
-          animation.currentTime=ms;
-          return {x:el.getBoundingClientRect().x, number:el.querySelector('.hs-index').textContent.trim(),
-            detail:document.querySelector('.mr-tray').getBoundingClientRect().y};
-        });
-      });
-      assert(motion[0].x>motion[1].x && motion[1].x>motion[2].x);
-      for (const frame of motion) {
-        assert.equal(frame.number,'04');
-        assert.equal(frame.detail,detail0,width+'px: the candle detail moved during the chapter glide');
-      }
-      await page.emulateMedia({reducedMotion:'reduce'});
+      assert.match(await page.locator('.hs-stairs').innerText(),/^Business\s.*Space\s.*Vendors\s.*Opening\s/s);
+      assert.deepEqual(await coords(),before,width+'px: the plan strip moved when the candles changed');
       await win('plan');
       // A tap on the Money candle shows it; its button opens Money, where she reviews her numbers.
       await page.locator('.hs-pillar[data-id=money]').click();
       assert.equal(await page.locator('.mr-chapter').getAttribute('data-chapter'),'money');
+      assert.equal(await page.locator('.hs-pillar[data-id=money]').getAttribute('aria-pressed'),'true');
+      assert.deepEqual(await coords(),before,width+'px: a candle tap moved the plan strip');
       await page.locator('.mr-chapter [data-cx=homeChapter][data-id=money]').click();
       await page.locator('[data-cx=review]').click();
       await journey();
@@ -91,32 +77,28 @@ const liveStaging = process.env.MM_TEST_STAGING === '1';
       assert.deepEqual(await coords(),before);
       assert.match(await page.locator('.hs-pillar.is-current').getAttribute('aria-label'),/Business.*Start/i);
       assert.equal(await page.locator('.hs-pillar.is-started[data-id=vendors]').count(),1);
-      assert((await page.locator('.hs-pillar[data-id=business]').boundingBox()).x<pivot.x);
       assert.equal(await page.locator('.hs-pillar').count(),4);
       await shot('Card-3-Business');
-      // The supplier step she queued for this week opens from Today's week (Build 161: Today is one card, three rows
-      // and the week; what she planned for the week is under View week).
+      // The supplier step she queued for this week opens from Today's week.
       await period('today');
       await page.locator('[data-cx=todayWeek]').click();
       await page.locator('.c-layer.is-open [data-ref="task:step:sup-apply"] [data-day-act=open]').click();
       assert.match(await page.locator('.c-layer.is-open').last().innerText(),/supplier account/i);
       await page.reload();
       await journey();
-      // Build 134: opening a task no longer moves "You are here"; she moves it herself with Focus here (handoff, Build 135
-      // rail). Build 161: Focus here is in the chapter in My Milestone, one tap from "See all steps in My Milestone".
       assert.match(await page.locator('.hs-pillar.is-current').getAttribute('aria-label'),/Business.*Start/i);
+      // The candle she taps stays on My Road after a reload, and its whole milestone is right under it (Build 165:
+      // My Milestone retired into My Road). Its steps open from here.
+      await win('launch');
       await page.locator('[data-id=vendors].hs-pillar').click();
-      await page.locator('.mr-chapter .mr-all-steps').click();
-      await page.locator('[data-cx=focusHere][data-id=vendors]').click();
       await page.reload();
       await journey();
-      assert.match(await page.locator('.hs-pillar.is-current').getAttribute('aria-label'),/Vendors.*Continue/i);
-      await win('plan');await win('launch');
-      assert.match(await page.locator('.hs-pillar.is-current').innerText(),/Vendors/);
-      await page.locator('[data-id=vendors].hs-pillar').click();
-      await page.locator('.mr-chapter').getByRole('button',{name:/See all \d+ steps in My Milestone/}).click();
-      // Build 137: the milestone's name is the page's one h1; the list's first h2 is now the next step.
-      await page.getByRole('heading',{level:1,name:/Vendors/}).waitFor();assert.equal(await page.locator('.cx-list').count(),1);
+      assert.equal(await page.locator('.hs-pillar[data-id=vendors]').getAttribute('aria-pressed'),'true');
+      const steps=page.locator('.mr-chapter[data-chapter=vendors]');
+      assert.match(await steps.innerText(),/^06 · Vendors & Backbar/);
+      await steps.locator('[data-act=week-item][data-v="step:sup-apply"]').click();
+      assert.match(await page.locator('.c-layer.is-open').last().innerText(),/supplier account/i);
+      while (await page.locator('.c-layer.is-open').count()) { await page.keyboard.press('Escape'); await page.waitForTimeout(450); }
       // Build 154: nothing locks, so there is no "review menu" stair to send her back to.
       await page.evaluate(()=>{const h=MMCompanionHost;h.change(p=>h.G.unlockMenu(p,h.today()))});
       await journey();assert.doesNotMatch(await page.locator('.hs-window').innerText(),/to review/);
@@ -127,18 +109,19 @@ const liveStaging = process.env.MM_TEST_STAGING === '1';
       // The page prices her opening list product by product, so its Money lines (and their review stamp) differ from
       // the Node fixture's; she reviews her numbers on the page, the way she does above.
       await journey();
-      assert.match(await page.locator('.tj-facts').innerText(),/6 of 7 lit/);
+      await lit(6);
       await win('plan');await page.locator('.hs-pillar[data-id=money]').click();
       await page.locator('.mr-chapter [data-cx=homeChapter][data-id=money]').click();
       await page.locator('[data-cx=review]').click();
       await journey();
-      assert.match(await page.locator('.tj-facts').innerText(),/7 of 7 lit/);
-      assert.match(await page.locator('.th-strip h1').innerText(),/Maya/);
-      // At seven candles My Road says the Blueprint is ready to preview (Build 161: the strip under the road).
-      assert.match(await page.locator('.th-blueprint').innerText(),/Your seven launch chapters are lit/);
-      assert.match(await page.locator('.th-blueprint').innerText(),/Preview your Blueprint/);
+      await lit(7);
+      assert.match(await page.locator('.hs-facts').innerText(),/^7\/7 lit ✓/);
       assert.equal(await page.locator('.hs-pillar.is-done').count(),4);
+      // At seven candles My Road says the plan is complete, with the opening-day form.
+      assert.match(await page.locator('.le-finish h2').innerText(),/Your opening plan is complete/);
       await shot('Card-7-Blueprint');
+      await period('today');
+      assert.match(await page.locator('.th-strip h1').innerText(),/Maya/);
       await page.locator('.th-tools summary').click();
       await page.locator('.th-tools [data-cx=blueprint]').click();
       const preview=page.locator('.c-layer.is-open').last();
@@ -148,7 +131,7 @@ const liveStaging = process.env.MM_TEST_STAGING === '1';
       const pdf=await download;
       assert.equal(pdf.suggestedFilename(),'launch-blueprint.pdf');
       assert.equal(fs.readFileSync(await pdf.path()).subarray(0,5).toString(),'%PDF-');
-      assert.deepEqual(errors,[]);console.log(width+'px: chapter glide, zero-pixel shift, queue, focus, deep link, review and quote passed');
+      assert.deepEqual(errors,[]);console.log(width+'px: candle dial, zero-pixel shift, queue, remembered candle, steps, review and quote passed');
       await page.close();
     }
   } finally { await browser.close() }

@@ -94,25 +94,33 @@ async function check(browser, width, fixture) {
     await page.locator('.ml-tabs [data-id=monthly]').click();
     await rule(costs, 'Money, Monthly');
 
-    // Opening inventory: one row; the have / need filter sits in the list, and the button says when it is on.
-    await page.locator('nav [data-v=today]').click();
-    await page.locator('[data-cx=todayInventory]').click();
-    await top().locator('.oi-views').waitFor();
-    assert.equal(await top().locator('[data-category-filter]:visible').count(), 1, 'one filter row in the sheet');
+    // Build 165: My Suite's three parts are one standard row: three pills, nothing behind a button.
+    await page.locator('nav [data-v=suite]').click();
+    const suite = await rule('My Suite', 'My Suite');
+    assert.deepEqual(suite.shown, ['Safety', 'Inventory', 'Suppliers']);
+    assert.ok(!suite.icon);
+    // Opening inventory (My Suite, Inventory): one row; the have / need filter sits in the list, and the button says
+    // when it is on.
+    await page.locator('[data-cx=suitePane][data-id=inventory]').click();
+    const stock = page.locator('#stage [data-suite-inventory]');
+    await stock.locator('.oi-views').waitFor();
+    assert.equal(await stock.locator('[data-category-filter]:visible').count(), 1, 'one filter row in the list');
     const inv = await rule('Show', 'Opening inventory');
     assert.equal(inv.shown[0], 'All');
     await row('Show').locator('.cf-more').click();
     await page.locator('.cf-pop').getByRole('button', {name: 'Still need', exact: true}).click();
     await page.locator('.cf-pop').waitFor({state: 'detached'});
     assert.equal(await row('Show').locator('.cf-more.is-on').count(), 1, 'the button shows a filter is on');
-    assert.ok(await top().locator('.oi-row').count() > 0);
-    assert.equal(await top().locator('.oi-row', {hasText: 'I own this'}).count(), 0, 'Still need hides what she owns');
+    assert.ok(await stock.locator('.oi-row').count() > 0);
+    assert.equal(await stock.locator('.oi-row', {hasText: 'I own this'}).count(), 0, 'Still need hides what she owns');
     await choose('Show', 'Opening products', 'Opening inventory, products');
-    await top().getByRole('button', {name: 'Close', exact: true}).first().click();
+    // The row starts at the page's edge, like every other row on the page (no bleed past the left margin).
+    const edges = await page.evaluate(() => [document.querySelector('#stage [data-suite-inventory] .oi-views').getBoundingClientRect().left, document.querySelector('#stage .su-panes').getBoundingClientRect().left]);
+    assert.ok(Math.abs(edges[0] - edges[1]) <= 1, 'inventory row lines up with the page: ' + edges);
 
     // Service Safety's three views fit on one row with no button.
-    await page.locator('[data-cx=todaySafety]').click();
-    await top().getByText('Practice records and notes', {exact: true}).click();
+    await page.locator('[data-cx=suitePane][data-id=safety]').click();
+    await page.locator('#stage').getByText('Practice records and notes', {exact: true}).click();
     const safety = await rule('Safety views', 'Safety views');
     assert.deepEqual(safety.shown, ['To check', 'All', 'My notes']);
     assert.ok(!safety.icon);

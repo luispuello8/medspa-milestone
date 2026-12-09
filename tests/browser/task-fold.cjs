@@ -3,6 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
+const {road}=require('./lib/road.cjs');   // Build 165: My Milestone retired into My Road
 async function run(){
   const f=await import('../fixtures/connected-lib.mjs'), {G,K,D}=f;
   const ids=new Set([...K.steps,...K.decisions,...K.compliance].map(x=>x.id));
@@ -62,7 +63,7 @@ async function run(){
       const home=await page.locator('.th-home .tc-actions,.th-home .tc-starter-list,.th-home .tc-clear,.th-home>.wd-card.th-plan,.th-home>.fl-hero').first().boundingBox();
       const nav=await page.locator('.c-nav').boundingBox();
       if(home.y+home.height>nav.y+1)failures.push(['Today',Math.round(home.y+home.height-nav.y)]);
-      if(tasks.length)await page.locator('nav [data-v=milestone]').click();
+      if(tasks.length)await road(page);
       for(const id of tasks){
         // Build 137 took the task dropdown off My Milestone, and Builds 144 to 151 open every task on her roadmap as
         // one task sheet (docs/contracts/task-sheet-standard.md). A decision that is not on her roadmap still opens

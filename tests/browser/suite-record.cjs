@@ -17,6 +17,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
+const {chapter, suite} = require('./lib/road.cjs');   // Build 165: the Space & Room steps are on My Road
 const assets = path.resolve(__dirname, '../../public');
 const live = process.env.MM_TEST_STAGING === '1';
 const shots = process.env.SHOTS || '';
@@ -71,8 +72,7 @@ function ruby(f) {
   return p;
 }
 const openSuite = async (page, id) => {
-  await page.locator('nav [data-v=milestone]').click();
-  if (!await page.locator('.sr-card').count()) await page.locator('.cx-tile[data-id=space]').click();
+  if (!await page.locator('.mr-chapter[data-chapter=space] .sr-card').count()) await chapter(page, 'space');
   await page.locator('.sr-card [data-cx=suite][data-id=' + id + ']').click();
   await page.suite(id).waitFor();
 };
@@ -82,8 +82,7 @@ async function gate(browser, width, f, seen) {
   const say = (label, what) => { if (width === 375) seen.push(label + ': ' + what); };
   try {
     // ---- 1. Tour Suite B
-    await page.locator('nav [data-v=milestone]').click();
-    await page.locator('.cx-tile[data-id=space]').click();
+    await chapter(page, 'space');
     const card = page.locator('.sr-card');
     assert.match(await page.text(card), /Your suites.*Suite A.*Comparing.*\$1,450 a month.*Suite B.*Comparing.*\$1,300 a month/i);
     await card.locator('[data-cx=suite][data-id=s2]').click();
@@ -180,9 +179,11 @@ async function gate(browser, width, f, seen) {
     // ---- 4. Opening essentials
     await page.locator('nav [data-v=today]').click();
     if (await page.locator('[data-cx=todayPeriod][data-id=today]').getAttribute('aria-pressed') !== 'true') await page.locator('[data-cx=todayPeriod][data-id=today]').click();
-    assert.match(await page.text(page.locator('.tc-row.tc-inventory')), /Opening essentials.*1 (delivery expected|arriving today)/i);
-    await page.locator('[data-cx=todayInventory]').click();
-    const inv = page.locator('.c-layer.is-open [data-inventory]');
+    // Build 165: Today's three rows became one My Suite card; the list is My Suite's Inventory part, in the page.
+    const suiteCard = async () => page.text(page.locator('.tc-row.tc-suite'));
+    assert.match(await suiteCard(), /My Suite.*\d+\/\d+ items/i);
+    await suite(page, 'inventory');
+    const inv = page.locator('#stage [data-suite-inventory]');
     await inv.waitFor();
     all = await page.text(inv);
     assert.match(all,/Room essentials.*Treatment bed.*Suite provides.*In Suite B.*Opening products/i);
@@ -201,8 +202,11 @@ async function gate(browser, width, f, seen) {
     assert.match(await page.text(order),/In Suite B/);
     await order.click();await page.sheet().getByText('More details',{exact:true}).click();
     assert.equal(await page.sheet().locator('[name=qty]').inputValue(),'3');await page.closeSheet();
-    await page.closeSheet();
-    assert.match(await page.text(page.locator('.tc-row.tc-inventory')),/3\/\d+ in Suite B/i);
+    // Today's card counts what she has the way the Inventory part does: had, out of had plus still needed.
+    await page.locator('nav [data-v=today]').click();
+    const counts = await page.evaluate(() => { const s = MMGuide.selectInventorySummary(MMCompanionHost.openInventory()); const have = s.items.filter(i => i.hasItem).length; return [have, have + s.items.filter(i => !i.hasItem && !i.optional).length]; });
+    assert.ok(counts[0] >= 3, 'the bed, the stool and the order she received');
+    assert.match(await suiteCard(), new RegExp(counts[0] + '/' + counts[1] + ' items'));
 
     // ---- 5. Later: the landlord's exact answer
     await page.locator('.fu-week button.current').click();
@@ -248,6 +252,7 @@ async function gate(browser, width, f, seen) {
     await page.reload();
     g = await page.g();
     assert.equal(g.room.suites.find(s => s.id === 's2').contact, 'Maria');
+    await chapter(page, 'space');
     assert.equal(g.format, 15);
     assert.deepEqual(page.errors, []);
   } finally { await page.close(); }
@@ -257,8 +262,7 @@ async function gate(browser, width, f, seen) {
 async function ways(browser, width, f) {
   const page = await open(browser, width, f, ruby(f));
   try {
-    await page.locator('nav [data-v=milestone]').click();
-    await page.locator('.cx-tile[data-id=space]').click();
+    await chapter(page, 'space');
     await page.locator('.sr-card [data-cx=suite][data-id=new]').click();
     const form = page.locator('.c-layer.is-open .sr-form form');
     await form.waitFor();

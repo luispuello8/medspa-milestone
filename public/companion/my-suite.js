@@ -1,0 +1,85 @@
+/* My Suite (Claude, Build 165, after the founder's "Compact Espresso Candle Dial-Pad & My Suite" brief, December 9).
+   The fifth tab, in place of My Milestone (its steps now live on My Road). Three parts on one standard filter row:
+   Safety, Inventory and Suppliers. Each part is the screen that already existed (Service Safety, Opening inventory,
+   My suppliers), drawn in the page instead of a sheet; nothing here reads or saves anything new. */
+(function (ui) {
+  'use strict';
+  const PANES=[['safety','Safety'],['inventory','Inventory'],['suppliers','Suppliers']];
+  let pane='safety';
+  const inv={filter:'all',view:'all'};
+
+  // Her practice records (licence, insurance, business and facility licences, service items), done or not.
+  function records(g){
+    const c=g.safety?.credentials||{};
+    return [c.general].concat(Array.isArray(c.services)?c.services:Object.values(c.services||{})).flatMap(x=>x?.items||[]);
+  }
+  /* The three numbers on Today's My Suite card. Each is real or missing, never a made-up zero. The items count is the
+     Inventory part's own: what she has, out of what she has plus what she still needs (optional items aside). */
+  ui.suiteCounts=g=>{
+    const items=records(g), stock=ui.G.selectInventorySummary(ui.host.openInventory?.()||g)?.items||[];
+    const have=stock.filter(i=>i.hasItem).length, need=stock.filter(i=>!i.hasItem&&!i.optional).length;
+    return {safety:{done:items.filter(i=>i.done).length,total:items.length},items:{have,total:have+need},suppliers:ui.supplierNames?ui.supplierNames(g).length:0};
+  };
+
+  /* A redraw keeps what she had open: a folded section, a longer list, the safety view she picked. */
+  function remembered(){
+    const body=document.querySelector('#stage [data-suite-pane]');
+    if(!body)return null;
+    return {pane:body.dataset.suitePane,
+      sections:[...body.querySelectorAll('[data-safety-section][open]')].map(el=>el.dataset.safetySection),
+      lists:[...body.querySelectorAll('.oi-more[open]')].map(el=>el.dataset.list),
+      view:body.querySelector('[data-ss-view][aria-pressed=true]')?.dataset.ssView||''};
+  }
+  function restore(before){
+    if(!before||before.pane!==pane)return;
+    queueMicrotask(()=>{
+      const body=document.querySelector('#stage [data-suite-pane="'+pane+'"]');
+      if(!body)return;
+      for(const el of body.querySelectorAll('[data-safety-section]'))el.open=before.sections.includes(el.dataset.safetySection);
+      for(const el of body.querySelectorAll('.oi-more'))el.open=before.lists.includes(el.dataset.list);
+      const view=before.view&&body.querySelector('[data-ss-view="'+before.view+'"]');
+      if(view&&view.getAttribute('aria-pressed')!=='true')view.click();
+    });
+  }
+
+  function body(g){
+    if(pane==='inventory'){
+      // The same precheck the Opening inventory sheet runs: her list is brought up to date with her plan first.
+      const fresh=ui.host.openInventory();
+      return '<div data-suite-inventory data-inventory class="td-content oi-content">'+ui.inventoryContent(ui.G.selectInventorySummary(fresh),inv.filter,inv.view)+'</div>';
+    }
+    if(pane==='suppliers')return '<div class="td-content su-suppliers">'+ui.suppliersContent(g)+'</div>';
+    return ui.openingSafety(g);
+  }
+  // No header repeating the tab name (the founder, December 3): the page title is for screen readers only.
+  ui.screens.suite=g=>{
+    const before=remembered();
+    const pills='<div data-category-filter class="cx-segments su-panes" role="group" aria-label="My Suite">'+PANES.map(([key,label])=>
+      '<button type="button" data-cx="suitePane" data-id="'+key+'" aria-pressed="'+(pane===key)+'">'+label+'</button>').join('')+'</div>';
+    const html=ui.page('<h1 class="rd-sr">My Suite</h1>'+pills+'<div class="su-body" data-suite-pane="'+pane+'">'+body(g)+'</div>');
+    restore(before);
+    return html;
+  };
+  ui.actions.suitePane=id=>{
+    if(!PANES.some(([key])=>key===id))return;
+    pane=id;ui.host.refresh();
+    document.querySelector('[data-cx=suitePane][aria-pressed=true]')?.focus({preventScroll:true});
+  };
+  /* Open My Suite from anywhere (Today's card, search, a safety link), on one part or where she left it. */
+  ui.actions.suiteOpen=(id,after)=>{
+    if(PANES.some(([key])=>key===id))pane=id;
+    ui.host.showTab('suite',()=>{ui.host.refresh();window.scrollTo?.(0,0);if(typeof after==='function')requestAnimationFrame(after);});
+  };
+  // Inventory's view and filter, in the page (the sheet keeps its own).
+  document.addEventListener('click',event=>{
+    const root=event.target.closest?.('#stage [data-suite-inventory]');
+    if(!root)return;
+    const filter=event.target.closest('[data-oi-filter]'), view=event.target.closest('[data-oi-view]');
+    if(!filter&&!view)return;
+    if(filter)inv.filter=filter.dataset.oiFilter;
+    if(view)inv.view=view.dataset.oiView;
+    ui.host.refresh();
+    const again=filter?'[data-oi-filter="'+CSS.escape(inv.filter)+'"]':'[data-oi-view="'+CSS.escape(inv.view)+'"]';
+    document.querySelector('#stage [data-suite-inventory] '+again)?.focus({preventScroll:true});
+  });
+})(window.MMConnected);

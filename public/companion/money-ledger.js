@@ -389,7 +389,7 @@
   ui.actions.moneySource=to=>{
     if(to==='foundation'){ui.actions.foundation();const owned=document.querySelector('.cx-foundation h3');if(owned&&ui.pulse)ui.pulse(owned);return;}
     if(to==='services'){ui.host.openServices();return;}
-    if(/^tile:/.test(to))ui.openLaunchTile(to.slice(5),()=>{const list=document.querySelector('.cx-list');if(list&&ui.pulse)ui.pulse(list);});
+    if(/^tile:/.test(to))ui.openLaunchTile(to.slice(5),()=>{const list=document.querySelector('.mr-chapter');if(list&&ui.pulse)ui.pulse(list);});
   };
   // A link inside a group's header opens its place without folding the group.
   document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.ml-money summary .ml-src'))e.preventDefault();},true);

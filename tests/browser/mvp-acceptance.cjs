@@ -8,7 +8,7 @@
 //     exactly once. Log the landlord's reply: the callback closes and the dated answer is in My Decision Log and
 //     its PDF.
 //  4. Receive a delivery. The quantity persists after a reload; the item under its treatment; My suppliers and
-//     Service Safety open from Today.
+//     Service Safety open from Today's My Suite card (Build 165: My Milestone retired into My Road; tab 5 is My Suite).
 //  5. Layout, PDF download, clearance above the five tabs, and Money, Profits Day / Week / Month with its sliders.
 //
 // Unlike the other walks this one does not stop at the first failure: every check is reported PASS or FAIL, because
@@ -20,6 +20,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const pw = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
+const {chapter, suite} = require('./lib/road.cjs');
 const assets = path.resolve(__dirname, '../../public');
 const live = process.env.MM_TEST_STAGING === '1';
 const engine = process.env.ENGINE === 'webkit' ? 'webkit' : 'chromium';
@@ -79,8 +80,7 @@ function founder(f) {
   };
   const amounts = guide => Object.fromEntries(Object.entries(guide.money.expenses).map(([k, v]) => [k, v.amount]));
   const openSuite = async id => {
-    await nav('milestone');
-    if (!await page.locator('.sr-card').count()) await page.locator('.cx-tile[data-id=space]').click();
+    await chapter(page, 'space');
     await page.locator('.sr-card [data-cx=suite][data-id=' + id + ']').click();
     await page.locator('.c-layer.is-open .sr-body[data-suite=' + id + ']').waitFor();
   };
@@ -107,8 +107,7 @@ function founder(f) {
 
     // ---------------------------------------------------------------- 1. Suite B, and a landlord callback
     await check(1, 'Save Suite B with a provided bed and a sink she pays to install', async () => {
-      await nav('milestone');
-      await page.locator('.cx-tile[data-id=space]').click();
+      await chapter(page, 'space');
       await page.locator('.sr-card [data-cx=suite][data-id=new]').click();
       const form = page.locator('.c-layer.is-open .sr-form form');
       await form.waitFor();
@@ -138,9 +137,8 @@ function founder(f) {
       return '$1,300 a month on the record';
     });
     await check(1, 'Schedule a landlord callback for Suite B', async () => {
-      await nav('milestone');
-      if (!await page.locator('[data-act=week-item][data-v="' + LANDLORD + '"]').count()) await page.locator('.cx-tile[data-id=space]').click();
-      await page.locator('[data-act=week-item][data-v="' + LANDLORD + '"]').first().click();
+      const space = await chapter(page, 'space');
+      await space.locator('[data-act=week-item][data-v="' + LANDLORD + '"]').first().click();
       // Build 146: the step opens as one sheet. She picks the suite, says she has asked, and picks the day to check back.
       const task = page.locator('.task-contract-sheet.is-open');
       await task.waitFor();
@@ -175,12 +173,14 @@ function founder(f) {
       assert.ok((await cardRef() || '').startsWith('callback:'), 'the callback is the card on Today');
       await shot('2-today-callback');
       await editToday();
-      await page.locator('.hs-pillar[data-id=business]').click();
+      await chapter(page, 'business');
       const add = page.locator('.mr-chapter .mr-add').first();
       picked = await add.getAttribute('data-id');
       assert.ok(picked && picked.startsWith('task:'), 'a task is offered');
       await add.click();
-      assert.match(await text(page.locator('.mr-slot.is-now')), /Slot 1 · Now/i);
+      // Build 165: the first of the three slots holds it, and its step says Slot 1.
+      assert.match(await text(page.locator('.mr-slot.is-now')), /^1·/);
+      assert.equal(await text(page.locator('.mr-chip.is-on[data-id="' + picked + '"]')), 'Slot 1 ✓');
       await shot('2-my-road');
       await backToToday();
       assert.equal(await cardRef(), picked);
@@ -227,10 +227,8 @@ function founder(f) {
       return 'Suite B is Chosen for opening';
     });
     await check(3, 'The bed shows Provided by Suite B; the towels stay Already own', async () => {
-      await today();
-      await page.locator('[data-cx=todayInventory]').click();
-      const inv = page.locator('.c-layer.is-open [data-inventory]');
-      await inv.waitFor();
+      await suite(page, 'inventory');
+      const inv = page.locator('#stage [data-suite-inventory]');
       await inv.locator('[data-list=gear] summary').click();
       assert.match(await text(inv.locator('[data-id="preset:gear_linens"]')),/Linens.*I own this.*At home/i);
       assert.match(await text(inv.locator('[data-id="preset:gear_bed"]')),/Treatment bed.*Suite provides.*In Suite B/i);
@@ -300,11 +298,12 @@ function founder(f) {
 
     // ---------------------------------------------------------------- 4. Receive a delivery
     await check(4, 'Receive the delivery from Opening essentials', async () => {
-      await closeAll(); await today();
-      await page.locator('[data-cx=todayInventory]').click();
-      const inv = page.locator('.c-layer.is-open [data-inventory]');
-      await inv.waitFor();
-      await inv.locator('[data-id="delivery:skincare"]').click();
+      await closeAll(); await suite(page, 'inventory');
+      const inv = page.locator('#stage [data-suite-inventory]');
+      const item = inv.locator('[data-id="delivery:skincare"]');
+      await item.waitFor({state:'attached'});
+      if(!await item.isVisible())await inv.locator('[data-list=products] summary').click();
+      await item.click();
       await sheet().locator('label:has([name=have][value=yes])').click();await sheet().locator('label:has([value=in_suite])').click();
       return 'Opened the delivery and selected Suite B';
     });
@@ -315,8 +314,8 @@ function founder(f) {
       return 'Received three units into Suite B';
     });
     await check(4, 'The quantity persists after a reload and is not double-counted', async () => {
-      await page.reload();await today();await page.locator('[data-cx=todayInventory]').click();
-      const inv=page.locator('[data-inventory]'), item=inv.locator('[data-id="delivery:skincare"]');
+      await page.reload();await suite(page, 'inventory');
+      const inv=page.locator('#stage [data-suite-inventory]'), item=inv.locator('[data-id="delivery:skincare"]');
       await item.waitFor({state:'attached'});
       if(!await item.isVisible())await inv.locator('[data-list=products] summary').click();
       assert.equal(await item.count(),1);
@@ -333,33 +332,31 @@ function founder(f) {
     });
     await check(4, 'My suppliers opens from Today', async () => {
       await closeAll(); await today();
-      await page.locator('[data-cx=todaySuppliers]').click();
-      await page.waitForTimeout(500);
-      const all = await text(sheet());
-      assert.match(all, /My suppliers/i); assert.match(all, /Circadia/i);
-      assert.ok(await sheet().locator('a[href^="https://"]').count(), 'a direct link to the supplier');
+      await page.locator('[data-cx=suiteOpen]').click();
+      await suite(page, 'suppliers');
+      const pane = page.locator('#stage [data-suite-pane=suppliers]'), all = await text(pane);
+      assert.match(all, /Circadia/i);
+      assert.ok(await pane.locator('a[href^="https://"]').count(), 'a direct link to the supplier');
       await shot('4-suppliers');
-      await closeAll();
-      return 'Circadia with a link to the supplier' + (/Open milestone|Open application/i.test(all) ? ' and its milestone' : '');
+      return 'Today, My Suite, Suppliers: Circadia with a link to the supplier' + (/\d\d · Vendors/i.test(all) ? ' and its milestone tag' : '');
     });
     await check(4, 'Service Safety opens from Today', async () => {
       await today();
-      await page.locator('[data-cx=todaySafety]').click();
-      await page.waitForTimeout(500);
-      const all = await text(sheet());
-      assert.match(all, /Service Safety/i);
+      await page.locator('[data-cx=suiteOpen]').click();
+      await suite(page, 'safety');
+      const all = await text(page.locator('#stage [data-suite-pane=safety]'));
+      assert.match(all, /safety/i);
       await shot('4-safety');
-      await closeAll();
-      return all.replace(/^.*?Service Safety\s*/i, '').slice(0, 80);
+      return 'Today, My Suite, Safety: ' + all.slice(0, 80);
     });
 
     // ---------------------------------------------------------------- 5. Layout, the tab bar, Profits
     await check(5, 'No sideways scroll on any of the five tabs', async () => {
-      for (const id of ['today', 'services', 'myMenu', 'money', 'milestone']) {
+      for (const id of ['today', 'services', 'myMenu', 'money', 'suite']) {
         await nav(id);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), id + ' scrolls sideways');
       }
-      return 'Today, Services, My Menu, Money, My Milestone';
+      return 'Today, Services, My Menu, Money, My Suite';
     });
     await check(5, 'Clearance above the five-tab bar', async () => {
       await today(); await oneCard();
@@ -367,7 +364,7 @@ function founder(f) {
       const box = await page.locator('.tc-card:not([inert]) :is(.tc-actions, .tc-starter-list)').first().boundingBox(), bar = await page.locator('.c-nav').boundingBox();
       assert.ok(box && bar && box.y + box.height <= bar.y + 1, 'Today\'s card actions sit above the tabs');
       const seen = [];
-      for (const id of ['today', 'money', 'milestone']) {
+      for (const id of ['today', 'money', 'suite']) {
         await nav(id);
         // Scroll first, measure after: a page still moving would be measured in the wrong place.
         // A long page can grow as it draws, so go to the end until it is the end.

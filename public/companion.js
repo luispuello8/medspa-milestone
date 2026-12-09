@@ -1751,7 +1751,7 @@
         '<div class="og-card-body">' + cover + '<div class="og-card-copy">' + info + '</div></div>' + source + '</section>';
     }
     var budget=state.answers.budget && window.MMModel?.label('budget',state.answers.budget);
-    return '<article class="og-intro"><header><p class="c-eyebrow">Your assessment '+(state.firstName?'· '+esc(state.firstName):'')+'</p><h1>Your opening guide is ready.</h1><p>Start with the services you want to offer. Your menu prices feed Money. In My Milestone, choose a launch step and it will appear on Today.</p></header>'+
+    return '<article class="og-intro"><header><p class="c-eyebrow">Your assessment '+(state.firstName?'· '+esc(state.firstName):'')+'</p><h1>Your opening guide is ready.</h1><p>Start with the services you want to offer. Your menu prices feed Money. On My Road, tap a candle and put a launch step on Today.</p></header>'+
       details+(result && !vision.saved?'<details class="og-budget"><summary>Plan the timing and budget</summary><p>'+(budget?'Your assessment budget: '+esc(budget)+'. ':'')+'Your timing applies to '+esc(result.name)+'.'+(need?.estimate!=null?' Your estimate for '+esc(need.title)+': '+money2(need.estimate)+'.':'')+'</p>'+
       '<button class="c-text" data-act="intro-keep" aria-pressed="'+(result.intent==='open')+'">Keep for opening</button><button class="c-text" data-act="intro-later" aria-pressed="'+(result.intent==='later')+'">Plan for later</button>'+
       (need?'<button class="c-text" data-act="intro-estimate">My estimate for '+esc(need.title)+'</button>':'')+'</details>':'')+
@@ -1772,7 +1772,7 @@
       stage.replaceChildren(workspace);
       window.MMCompanionFlows.candle01(host, tab === 'myMenu' ? 'myMenu' : servicesEntry, workspace);
       servicesEntry = undefined;
-    } else if (tab === 'milestone') stage.innerHTML = window.MMConnected.screens.milestone(current);
+    } else if (tab === 'suite') stage.innerHTML = window.MMConnected.screens.suite(current);
     else stage.innerHTML = tab === 'money' ? window.MMConnected.money(current) : tab === 'build' ? buildView() : tab === 'journey' ? journeyView() : tab === 'practice' ? practiceView() : todayView();
     doc.dataset.tab = tab;
 
@@ -1791,6 +1791,8 @@
     nav.style.setProperty('--x', on.offsetLeft + 'px'); nav.style.setProperty('--w', on.offsetWidth + 'px');
   }
   function show(next, afterRender) {
+    // Build 165: My Milestone retired into My Road (the second view of Today). An old link still lands there.
+    if (next === 'milestone') { window.MMConnected.todayTab('journey'); next = 'today'; if (tab === 'today') render(); }
     if (next === tab) { if (afterRender) afterRender(); window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }
     if (tab === 'openingGuide' && guideEntry) {
       var url = new URL(location.href);

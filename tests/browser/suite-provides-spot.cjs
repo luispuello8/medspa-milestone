@@ -10,6 +10,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const pw = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
+const {suite} = require('./lib/road.cjs');
 const assets = path.resolve(__dirname, '../../public');
 const live = process.env.MM_TEST_STAGING === '1';
 const engine = process.env.ENGINE === 'webkit' ? 'webkit' : 'chromium';
@@ -56,12 +57,10 @@ function founder(f, paidBed) {
     await page.reload();
     await page.locator('nav [data-v=today]').waitFor();
   };
+  // Build 165: her list is My Suite's Inventory part, drawn in the page.
   const inventory = async () => {
-    await nav('today');
-    const tab = page.locator('[data-cx=todayPeriod][data-id=today]');
-    if (await tab.getAttribute('aria-pressed') !== 'true') await tab.click();
-    await page.locator('[data-cx=todayInventory]').click();
-    const inv = page.locator('.c-layer.is-open [data-inventory]');
+    await suite(page, 'inventory');
+    const inv = page.locator('#stage [data-suite-inventory]');
     await inv.waitFor();
     const more = inv.locator('[data-list=gear]');
     if (await more.count() && !(await more.evaluate(el => el.open))) await more.locator('summary').click();

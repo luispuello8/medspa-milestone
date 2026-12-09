@@ -16,6 +16,38 @@
   },
   "builds": [
     {
+      "build": 165,
+      "date": "2026-12-09",
+      "by": "Claude",
+      "title": "My Road dial and My Suite",
+      "review": "founder",
+      "engine": "1.8.45",
+      "guide": "2026-12-09.guide.47",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "My Road opens on a compact espresso dial: seven candles in two windows (01 to 04 and 04 to 07), each with its short name and how far along it is. Tap a candle and its steps open right below.",
+        "Under the dial, Today's plan shows your three slots. \"+ Today\" on a step puts it in the next free slot, and the step then reads \"Slot 1 ✓\" (tap it to take it off). Reorder chooses which one is Now. \"Go to Today →\" takes you back.",
+        "A candle lists every step: what is ready first (the next one marked Up next), then what waits on someone, then what comes later. Optional steps and the steps you finished sit in two folds at the bottom. What you decided sits on one line at the top.",
+        "My Milestone is now part of My Road. Everything that used to open My Milestone opens the right candle on My Road.",
+        "The fifth tab is My Suite: Safety, Inventory and Suppliers on one page, switched with one row of pills.",
+        "Today is now three things: your card, your week, and one My Suite row with your counts (safety checks, items, suppliers).",
+        "Suppliers show a link to each supplier and a small tag for the candle it belongs to.",
+        "My Road and My Suite use the same two typefaces as Today, and switching between Today and My Road no longer changes the header or the tab bar."
+      ],
+      "known": [
+        "The ? spotlight walkthrough from the prototype is not part of this build.",
+        "Supplier account states (applied, approved) would need a new saved field, so they wait for your OK.",
+        "Inventory rows still open the item sheet; tapping a row to cycle Have and Need is not built.",
+        "Left out on purpose: the countdown on My Road (pace shows only when you are behind) and the Focus here button (the dial remembers the candle you looked at)."
+      ],
+      "toTest": [
+        "On your phone, Today, then My Road: tap Space on the dial, add two steps with + Today, then Reorder and make the second one Now.",
+        "Tap Go to Today and see the step you made Now on the Today card.",
+        "Open My Suite from the tab bar and switch between Safety, Inventory and Suppliers.",
+        "Back on Today, check that the My Suite row's numbers match what My Suite shows."
+      ]
+    },
+    {
       "build": 164,
       "date": "2026-12-09",
       "by": "Claude",

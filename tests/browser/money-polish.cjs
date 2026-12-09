@@ -54,11 +54,13 @@ async function check(browser, width, fixture, motion) {
     // What her answers say links to Foundation, and is not hers to take back here.
     assert.equal(await owned.locator('.ml-row[data-row="need:chair"] .ml-unown').count(),0);
     assert.match(await owned.locator('.ml-row[data-row="need:chair"] .ml-src').innerText(),/From your Foundation/);
-    // A source label goes to its milestone and marks the list there.
+    // A source label goes to its milestone and marks the list there. Build 165: the milestone is its candle on My Road.
     await money.locator('details[data-ledger-group="setup-space"] summary .ml-src').click();
-    await page.locator('.cx-list').waitFor();
-    assert.equal(await page.evaluate(()=>document.documentElement.dataset.tab),'milestone');
-    assert.equal(await page.locator('.cx-list.mm-target-pulse').count(),1);
+    await page.locator('.mr-chapter[data-chapter=space]').waitFor();
+    assert.equal(await page.evaluate(()=>document.documentElement.dataset.tab),'today');
+    assert.equal(await page.locator('[data-cx=todayPeriod][data-id=journey]').getAttribute('aria-pressed'),'true');
+    await page.locator('.mr-chapter.mm-target-pulse').waitFor();
+    assert.equal(await page.locator('.mr-chapter.mm-target-pulse').count(),1);
     // Monthly: the brief's eyebrow and lead.
     await page.evaluate(()=>MMConnected.showMoneyRow('monthly',''));
     await page.locator('.ml-tabs [data-id=monthly][aria-pressed=true]').waitFor();

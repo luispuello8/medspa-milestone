@@ -7,25 +7,25 @@
   const guidance = [
     ['Services & My Menu', 'Choose your opening treatments and give each visit a price.'],
     ['Money', 'See what each visit leaves after supplies and which costs still need a figure.'],
-    ['My Milestone', 'Choose a launch step to work on this week.'],
+    ['My Road', 'Tap a candle, then put a launch step on Today.'],
     ['Today', 'Come back here to open that step and record your progress.']
   ];
 
   ui.actions.launchGuide = () => {
     ui.sheet('How to use your plan', '<ol class="lp-guide">' + guidance.map(([title, description]) =>
       '<li><strong>' + title + '</strong><p>' + description + '</p></li>').join('') + '</ol>' +
-      '<button class="cx-button primary" data-cx="launchSteps">Open My Milestone</button>');
+      '<button class="cx-button primary" data-cx="launchSteps">Open My Road</button>');
   };
 
   ui.practiceLink = guide => '<aside class="lp-link"><span>' +
     (openSteps(guide).length ? 'Your launch week' : 'Your next launch step') +
-    '</span>' + practiceButton('Open My Milestone →') + '</aside>';
+    '</span>' + practiceButton('Open My Road →') + '</aside>';
 
   ui.profitsToday = (guide, synced) => {
     if (!guide.vision.myMenu.locked || !ui.host.canWrite()) return '';
     const review=guide.money.review;
     if (!review.canReview && !review.current) return '';
-    return '<aside class="lp-bridge pf-today" data-profits-today'+(synced?'':' hidden')+'><p>'+ (review.current?'Your numbers are reviewed. See what comes next in your opening plan.':'Review these numbers and continue to your opening plan.')+'</p>'+ui.button('Open My Milestone','startBusinessToday','','primary')+'</aside>';
+    return '<aside class="lp-bridge pf-today" data-profits-today'+(synced?'':' hidden')+'><p>'+ (review.current?'Your numbers are reviewed. See what comes next in your opening plan.':'Review these numbers and continue to your opening plan.')+'</p>'+ui.button('Open My Road','startBusinessToday','','primary')+'</aside>';
   };
   ui.actions.startBusinessToday = () => {
     if (!ui.host.canWrite() || !ui.profitsSynced()) return;
@@ -39,7 +39,7 @@
     const week = openSteps(guide);
     const next = guide.desk.suggested;
     const current = week[0] || next;
-    let title = 'Your launch plan', note = 'You can revisit your launch steps in My Milestone.';
+    let title = 'Your launch plan', note = 'You can revisit your launch steps on My Road.';
     if (week.length) {
       title = current.title;
       note = 'On your plan for this week. Open Today to pick up here.';

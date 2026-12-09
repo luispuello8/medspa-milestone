@@ -1,4 +1,4 @@
-// Build 136: the Finish Line saves her actual opening day. A founder with every step done opens My Milestone, picks a
+// Build 136: the Finish Line saves her actual opening day. A founder with every step done opens My Road, picks a
 // day, taps "Mark my practice open", reloads, changes the day, and her planned launch date never moves.
 //   MM_TEST_STAGING=1  run on https://test.medspamilestone.com
 //   ENGINE=webkit      a Safari-engine phone (iPhone 13) instead of a Chrome-engine one (375 x 812)
@@ -7,6 +7,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const pw = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
+const R = require('./lib/road.cjs');
 const assets = path.resolve(__dirname, '../../public');
 const live = process.env.MM_TEST_STAGING === '1';
 const engine = process.env.ENGINE === 'webkit' ? 'webkit' : 'chromium';
@@ -45,12 +46,13 @@ const shots = process.env.SHOTS || '';
       localStorage.setItem(key, JSON.stringify({...sample, firstName: 'Ruby', guide: plan, answers}));
     }, {plan, answers: f.A()});
     await page.reload();
-    await page.locator('nav [data-v=milestone]').click();
+    // Build 165: My Milestone retired into My Road; the finish card sits there once every step is done.
+    await R.road(page);
     const form = page.locator('[data-opening-form]');
     await form.waitFor();
     const start = await g(), target = start.openingDate;
     assert.deepEqual(start.practiceOpening, {openedOn: '', target, ready: true});
-    assert.equal(await page.locator('.le-finish h1').innerText(), 'Your opening plan is complete');
+    assert.equal(await page.locator('.le-finish h2').innerText(), 'Your opening plan is complete');
     // The field and the button are live now that the engine can save the day.
     const day = form.locator('[name=day]'), submit = form.locator('button[type=submit]');
     assert.equal(await day.isDisabled(), false); assert.equal(await submit.isDisabled(), false);
@@ -65,7 +67,7 @@ const shots = process.env.SHOTS || '';
     await shot('2-marked');
     // After a reload the day is still there, and the button now saves a change.
     await page.reload();
-    await page.locator('nav [data-v=milestone]').click();
+    await R.road(page);
     await form.waitFor();
     assert.equal(await day.inputValue(), '2026-12-03');
     assert.equal((await submit.innerText()).trim(), 'Save opening day');
@@ -77,6 +79,7 @@ const shots = process.env.SHOTS || '';
     assert.deepEqual(now.homeJourney.chapters.map(c => c.state), start.homeJourney.chapters.map(c => c.state), 'marking the day changes no candle');
     // Today still shows the date she planned for.
     await page.locator('nav [data-v=today]').click();
+    await page.locator('[data-cx=todayPeriod][data-id=today]').click();
     const launch = (await page.locator('.th-launch-date').innerText()).trim();
     assert.match(launch, /^Launch /);
     assert.deepEqual(errors, []);

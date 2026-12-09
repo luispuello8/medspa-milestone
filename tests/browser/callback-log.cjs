@@ -9,6 +9,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
+const R = require('./lib/road.cjs');
 const assets = path.resolve(__dirname, '../../public');
 const live = process.env.MM_TEST_STAGING === '1';
 const shots = process.env.SHOTS || '';
@@ -98,9 +99,8 @@ async function twoSuites(browser, width, f, seen) {
   const page = await open(browser, width, f, plan, seen);
   const say = (screen, what) => { if (width === 375) seen.push(screen + ': ' + what); };
   try {
-    // My Milestone > Space & Room > the landlord task: a follow-up for Suite A, then one for Suite B.
-    await page.nav('milestone');
-    await page.locator('[data-cx=tile][data-id=space]').click();
+    // My Road > Space & Room > the landlord task: a follow-up for Suite A, then one for Suite B.
+    await R.chapter(page, 'space');
     // (The free-text subject and "Follow up with someone else" went with the old form; her words go in the waiting
     // note, "Note who you sent them to", which stays on her device.)
     let ts = await page.task(LANDLORD);
@@ -161,8 +161,7 @@ async function twoSuites(browser, width, f, seen) {
     say('After reply and reload', 'Suite A follow-up kept for ' + g.roadmap.callbacks[0].date + '; task still open');
 
     // Suite terms: Suite B per load, no loads yet. Preview first, then choose.
-    await page.nav('milestone');
-    await page.locator('[data-cx=tile][data-id=space]').click();
+    await R.chapter(page, 'space');
     let record = await page.suite('s2');
     const budget = (await page.g()).money.monthly.total;
     await page.answer(record, INCLUDED + '#laundry@s2', async form => {
@@ -278,8 +277,7 @@ async function completed(browser, width, f, seen) {
   try {
     await page.nav('today');
     assert.equal(await page.locator('.tc-card:not([inert])[data-ref^="callback:"]').count(), 0);
-    await page.nav('milestone');
-    await page.locator('[data-cx=tile][data-id=space]').click();
+    await R.chapter(page, 'space');
     await page.locator('.th-strip .th-profile summary, .c-profile-slot .th-profile summary').first().click().catch(() => {});
     await page.nav('today');
     await page.locator('.th-strip .th-profile summary').click();

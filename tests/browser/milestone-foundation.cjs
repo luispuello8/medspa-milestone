@@ -2,6 +2,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
+const R=require('./lib/road.cjs');
 async function check(browser,width,f) {
   const page=await browser.newPage({viewport:{width,height:850},acceptDownloads:true,reducedMotion:'reduce'});
   const origin='https://companion.test',assets=path.resolve(__dirname,'../../public'),errors=[];
@@ -22,40 +23,41 @@ async function check(browser,width,f) {
     await page.goto(origin+'/companion?sample=1');await page.locator('.th-home').waitFor();
     let plan=f.G.setBuy(f.lockedMenu(),f.K,'microderm-device',{status:'ordered',paid:784,ref:'PROOF-80'},f.D);
     await page.evaluate(({plan,answers})=>{const k='mm-companion-sample-v2',s=JSON.parse(localStorage.getItem(k));s.guide=plan;s.answers=answers;localStorage.setItem(k,JSON.stringify(s));},{plan,answers:f.A()});await page.reload();
-    // Four candles stand on the staircase, and the plain row is not drawn. Build 121: the staircase lives in the Candle
-    // Journey tab on Today.
+    // Four candles at a time, and the plain row is not drawn. Build 165: the candle dial on My Road (Today's second
+    // view) has four candle buttons, and its one fact line carries the count.
     await page.locator('[data-cx=todayPeriod][data-id=journey]').click();
-    assert.equal(await page.locator('.th-home .cinema-staircase.is-four .cinema-tier').count(),4);assert.equal(await page.locator('.cx-workspaces').count(),0);
-    const focus=(await page.evaluate(()=>MMCompanionHost.guide())).candleFocus;assert.equal(await page.locator('.cinema-tier.is-current').count(),focus.candle?1:0);
+    assert.equal(await page.locator('.th-home .hs-dial .hs-pillar').count(),4);assert.equal(await page.locator('.cx-workspaces').count(),0);
+    const focus=(await page.evaluate(()=>MMCompanionHost.guide())).candleFocus;assert.equal(await page.locator('.hs-pillar.is-current').count(),focus.candle?1:0);
     assert.equal(await page.locator('.cinema-next').count(),0);
-    // Build 121 hides the hero's own count in the Journey tab; Build 161 (My Road): the facts row carries the count.
-    assert.match(await page.locator('.tj-facts').innerText(),new RegExp(focus.lit+' of 7 lit'));
+    assert.match(await page.locator('.hs-facts').innerText(),new RegExp(focus.lit+'/7 lit'));
     await page.locator('.th-tools summary').click();await page.locator('.th-tools [data-cx=foundation]').click();await top().locator('[data-foundation-field="region"]').click();
     await top().locator('select').selectOption('Rhode Island');await top().getByRole('button',{name:'Save answer'}).click();
     await page.waitForFunction(()=>MMCompanionHost.guide().foundation.answers.region==='Rhode Island');
     await page.reload();assert.equal((await read()).foundation.answers.region,'Rhode Island');
     assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mm-companion-sample-v2')).answers.region),'Massachusetts');
-    await nav('milestone');
-    assert.equal(await page.locator('.cx-tile').count(),4);
+    // Build 165: My Milestone retired into My Road. A candle opens that milestone as one list under the dial.
+    await R.road(page);
+    assert.equal(await page.locator('.hs-pillar').count(),4);
     // Build 137 (inside a milestone, the page reads in one order): a tile opens that milestone as one list, nothing is
     // listed twice, and "← All milestones" goes back to the tiles. The overview has no list of its own, and the
     // "+ This week" pill and the checkbox-like box left every row: This week is in the step's own sheet (Do this later).
-    // Build 162: the tab opens on one milestone; the four milestones are tabs above it (they keep .cx-tile).
-    assert.equal(await page.locator('.cx-list').count(),1);
-    assert.equal(await page.locator('.mt-pillar[aria-pressed=true]').count(),1);
+    // Build 162: one milestone is open at a time (Build 165: the candle she tapped on the dial).
+    assert.equal(await page.locator('.mr-chapter').count(),1);
+    assert.equal(await page.locator('.hs-pillar[aria-pressed=true]').count(),1);
     assert.equal(await page.getByText('This week',{exact:true}).count(),0);assert.equal(await page.getByRole('button',{name:'Preview your Launch Blueprint'}).count(),0);
-    const ids=()=>page.locator('.cx-list .cx-row-main').evaluateAll(rows=>rows.map(r=>r.dataset.v));
-    await page.locator('.cx-tile').first().click();let shown=await ids();assert(shown.length>0);assert.equal(new Set(shown).size,shown.length);
-    assert.equal(await page.locator('.cx-list').count(),1);
-    const pinned=shown[0];await page.locator('.cx-list .cx-row-main[data-v="'+pinned+'"]').click();
+    const ids=()=>page.locator('.mr-chapter .mr-task-open').evaluateAll(rows=>rows.map(r=>r.dataset.v));
+    await R.chapter(page,'business');let shown=await ids();assert(shown.length>0);assert.equal(new Set(shown).size,shown.length);
+    assert.equal(await page.locator('.mr-chapter').count(),1);
+    const pinned=shown[0];await page.locator('.mr-chapter .mr-task-open[data-v="'+pinned+'"]').click();
     await top().locator('[data-ts=later]').click();await top().locator('[data-ts=schedule][data-value=this]').click();
     await page.waitForFunction(id=>MMCompanionHost.guide().desk.steps.some(s=>s.id===id),pinned);
     assert.equal(await page.locator('.c-layer.is-open').count(),0);
     shown=await ids();assert.equal(new Set(shown).size,shown.length);
-    await page.locator('.cx-tile').nth(1).click();assert.equal(await page.locator('.cx-tile').count(),4);assert.equal(await page.locator('.cx-list').count(),1);
-    assert.equal(await page.locator('.cx-tile').nth(1).getAttribute('aria-pressed'),'true');
+    await R.chapter(page,'space');assert.equal(await page.locator('.hs-pillar').count(),4);assert.equal(await page.locator('.mr-chapter').count(),1);
+    assert.equal(await page.locator('.hs-pillar[data-id=space]').getAttribute('aria-pressed'),'true');
     if(process.env.MM_SCREEN_DIR && width===375){await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));await page.screenshot({path:path.join(process.env.MM_SCREEN_DIR,'milestone-phone.png')});}
-    await page.getByRole('button',{name:'Service Safety',exact:true}).click();
+    // Build 165: Service Safety is the first part of My Suite.
+    await R.suite(page,'safety');
     const s=(await read()).safety, row=s.general.items.find(i=>i.from==='requirement');
     assert(row);
     // Service Safety has two parts (47a2559, after Build 138): "Practice records and notes" (her records, one place)
@@ -65,7 +67,7 @@ async function check(browser,width,f) {
     const selectRow=state=>page.locator('[data-ss-panel="'+state+'"] [data-cx="safetyItem"][data-id="'+row.id+'"]').first();
     await records();await selectRow('attention').click();await top().locator('[data-ts=stand][data-value=done]').click();
     await page.waitForFunction(id=>MMCompanionHost.guide().comply.some(x=>x.id===id&&x.status==='onfile'),row.id);await close();
-    await page.reload();await nav('milestone');await page.getByRole('button',{name:'Service Safety',exact:true}).click();
+    await page.reload();await R.suite(page,'safety');
     await records();await page.getByRole('group',{name:'Safety views'}).getByRole('button',{name:'All',exact:true}).click();
     const group=page.locator('[data-ss-panel=records] details.task-service',{has:page.locator('[data-id="'+row.id+'"]')});await group.locator(':scope > summary').click();
     assert.match(await selectRow('records').innerText(),/On file/);

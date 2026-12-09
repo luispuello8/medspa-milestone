@@ -93,8 +93,9 @@ async function check(browser, width, fixture) {
     await sheet.waitFor();
     // Build 129: a safety item that is a milestone task opens its task sheet; her record is "Where does this stand?".
     assert.match(await sheet.innerText(),/Malpractice insurance[\s\S]*Where does this stand\?[\s\S]*On file/i);
-    // Build 122: Service Safety lives on Today (it left the My Milestone segments), so the item opens over Today.
-    assert.equal(await page.evaluate(()=>document.documentElement.dataset.tab),'today');
+    // Build 165: Service Safety is My Suite's first part, so the item opens over My Suite > Safety.
+    assert.equal(await page.evaluate(()=>document.documentElement.dataset.tab),'suite');
+    assert.equal(await page.locator('#stage [data-suite-pane=safety]').count(),1);
     await sheet.locator('.cx-close').click();
     await page.locator('.c-layer.is-open').waitFor({state:'detached'});
     // + Add: Microneedling joins her vision, the search stays open, the button says Added and the toast offers Undo.

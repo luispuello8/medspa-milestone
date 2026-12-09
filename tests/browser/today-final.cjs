@@ -79,7 +79,8 @@ async function layout(browser, width, f, seen) {
     assert.match(await page.text(home.locator('h1')), /^Good (morning|afternoon|evening), Ruby$/);
     assert.match(await page.text(home.locator('.th-date-line')), /^\w{3}, \w{3} \d+ • Launch \w{3} \d+$/);
     // The order down the page.
-    const tops = await page.evaluate(() => ['.th-mast .th-periods', '.th-strip h1', '.tc-card:not([inert])', '.tc-ember-note summary', '.tc-rows', '.th-calendar'].map(s => { const el = document.querySelector('.th-home ' + s); return el ? Math.round(el.getBoundingClientRect().top + scrollY) : -1; }));
+    // Build 165: the card, the week, then one My Suite card (the three rows moved into the My Suite tab).
+    const tops = await page.evaluate(() => ['.th-mast .th-periods', '.th-strip h1', '.tc-card:not([inert])', '.tc-ember-note summary', '.th-calendar', '.tc-suite'].map(s => { const el = document.querySelector('.th-home ' + s); return el ? Math.round(el.getBoundingClientRect().top + scrollY) : -1; }));
     assert.ok(tops.every(y => y >= 0), 'every block is on the page: ' + tops);
     assert.deepEqual(tops, tops.slice().sort((a, b) => a - b), 'in the approved order: ' + tops);
     const note=home.locator('.tc-card:not([inert]) .tc-ember-note');
@@ -107,12 +108,9 @@ async function layout(browser, width, f, seen) {
     // Build 142: Today shows one card. No count, no dots, no arrows.
     assert.equal(await page.locator('.tc-deck > article').count(), 1, 'one card');
     assert.equal(await page.locator('.tc-pos, .tc-dots, .tc-arrow, [data-slide-to]').count(), 0, 'no count, no dots, no arrows');
-    // Three rows with real lines.
-    const rows = page.locator('.tc-rows .tc-row');
-    assert.equal(await rows.count(), 3);
-    assert.match(await page.text(rows.nth(0)), /^Opening essentials 1 (delivery expected|arriving today)/);
-    assert.match(await page.text(rows.nth(1)), /^My suppliers Circadia · Open supplier account/);
-    assert.match(await page.text(rows.nth(2)), /^Service Safety /);
+    // One My Suite card with real counts: safety records, items she has, suppliers.
+    assert.equal(await page.locator('.tc-rows, .tc-row:not(.tc-suite)').count(), 0, 'the three rows are gone');
+    assert.match(await page.text(home.locator('.tc-suite')), /^My Suite \d+\/\d+ safety · \d+\/\d+ items · \d+ suppliers? ›$/);
     // The week: a range, View week, seven dates, today marked.
     assert.match(await page.text(page.locator('.th-calendar header')), /^\w{3} \d+ – \w{3} \d+ View week/);
     assert.equal(await page.locator('.fu-week button').count(), 7);
@@ -202,30 +200,32 @@ async function calendar(browser, width, f, seen) {
   } finally { await page.close(); }
 }
 
+// Build 165: Today's My Suite card opens the fifth tab: Safety, Inventory and Suppliers, the three old rows.
 async function rows(browser, width, f) {
   const page = await open(browser, width, f, ruby(f));
   try {
-    await page.locator('[data-cx=todaySuppliers]').click();
-    const list = page.locator('.td-content');
+    await page.locator('.th-home [data-cx=suiteOpen]').click();
+    await page.locator('#stage [data-suite-pane]').waitFor();
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.tab), 'suite');
+    assert.equal(await page.locator('nav [data-v=suite][aria-current=page]').count(), 1);
+    const pane = id => page.locator('#stage [data-suite-pane=' + id + ']');
+    assert.match(await page.text(pane('safety')), /safety/i);
+    await page.locator('[data-cx=suitePane][data-id=suppliers]').click();
+    const list = pane('suppliers');
     await list.waitFor();
     assert.match(await page.text(list), /Circadia/);
     // Build 154: her menu counts, so the brands it uses (Face Reality) come first; Circadia keeps its own row and link.
     const circadia = list.locator('.td-stock-row').filter({has: page.locator('strong', {hasText: /^Circadia$/})});
     assert.match(await circadia.locator('a').first().getAttribute('href'), /^https:\/\/circadia\.com\//);
-    await circadia.getByRole('button', {name: 'Open milestone'}).click();
-    await page.waitForTimeout(500);
-    assert.match(await page.text(page.sheet()), /Receive and check your first order/, 'the supplier leads to its milestone');
-    while (await page.locator('.c-layer.is-open').count()) { await page.keyboard.press('Escape'); await page.waitForTimeout(450); }
-    await page.locator('nav [data-v=today]').click();
-    await page.locator('[data-cx=todaySafety]').click();
-    await page.waitForTimeout(300);
-    assert.match(await page.text(page.sheet()), /Service Safety/);
-    await page.keyboard.press('Escape');await page.waitForTimeout(450);
-    await page.locator('nav [data-v=today]').click();
-    await page.locator('[data-cx=todayInventory]').click();
-    await page.locator('.c-layer.is-open [data-inventory]').waitFor();
-    assert.match(await page.text(page.sheet()), /Opening inventory.*Room essentials.*Opening products/i, 'Today opens the two pre-opening lists');
-    assert.doesNotMatch(await page.text(page.sheet()),/\$|price|cost/i);
+    // The founder, December 8: a small milestone tag, no Save portal and no Open milestone button.
+    assert.match(await page.text(circadia.locator('.su-tag')), /^06 · Vendors/i);
+    assert.equal(await list.getByRole('button', {name: /Save portal|Edit portal|Open milestone/}).count(), 0);
+    await page.locator('[data-cx=suitePane][data-id=inventory]').click();
+    const inv = page.locator('#stage [data-suite-inventory]');
+    await inv.waitFor();
+    assert.match(await page.text(inv), /Room essentials.*Opening products/i, 'the two pre-opening lists');
+    assert.doesNotMatch(await page.text(inv),/\$|price|cost/i);
+    await page.noOverflow();
     assert.deepEqual(page.errors, []);
   } finally { await page.close(); }
 }
@@ -238,26 +238,29 @@ async function journey(browser, width, f, seen) {
     const view = page.locator('.tj-journey');
     await view.waitFor();
     assert.equal(await page.locator('.tc-card:not([inert])').count(), 0, 'the card belongs to the Today tab');
-    const facts = await page.text(page.locator('.tj-facts'));
-    assert.match(facts, /^CANDLES \d of 7 lit READINESS \d+\/100 TIMING /i, 'candles, readiness and timing apart');
+    // Build 165: no greeting and no facts boxes; the dial's one line carries candles, readiness and the launch date.
+    assert.equal(await page.locator('.tj-facts, .th-date-line, .th-strip h1:not(.rd-sr)').count(), 0);
+    assert.match(await page.text(page.locator('.hs-facts')), /^\d\/7 lit · \d+\/100 · Launch \w{3} \d+$/);
     assert.equal(await view.locator('.hs-pillar').count(), 4, 'four candles at a time');
-    // 04 to 07, with the new chapter names.
+    // 04 to 07, with short names.
     await page.locator('.hs-window [data-id=launch]').click();
-    assert.match(await page.text(page.locator('.hs-stairs')), /Business 04 .*Space & Room 05 .*Vendors 06 .*Opening 07/);
+    assert.match(await page.text(page.locator('.hs-stairs')), /^Business .*Space .*Vendors .*Opening /);
     await page.locator('.hs-pillar[data-id=vendors]').click();
     const detail = page.locator('.mr-chapter');
     assert.equal(await detail.getAttribute('data-chapter'), 'vendors');
-    assert.match(await page.text(detail), /^Up next in Vendors & Backbar \d+ of \d+ done/i);
-    const rows = await detail.locator('.mr-task').count();
-    assert.ok(rows >= 1 && rows <= 3, 'two or three tasks, never the whole list: ' + rows);
-    assert.match(await page.text(detail), /See all \d+ steps in My Milestone/);
+    assert.match(await page.text(detail), /^06 · Vendors & Backbar (\d+ left|Lit ✓)/i);
+    // The whole milestone lives here now: every open step she can line up, not two or three.
+    const open = await page.evaluate(() => { const c = MMConnected.G.journeyChapter(MMCompanionHost.guide(), 'vendors'), items = MMCompanionHost.guide().roadmap.items;
+      return ['ready', 'waiting', 'later'].reduce((n, k) => n + c.steps[k].filter(r => items.find(i => i.id === r.id)?.required !== false).length, 0); });
+    assert.equal(await detail.locator('.mr-chapter > .mr-tasks > .mr-task, .mr-tasks:not(details .mr-tasks) > .mr-task').count(), open, 'every open step');
+    assert.doesNotMatch(await page.text(detail), /My Milestone/);
     assert.equal(await page.locator('.hs-pillar[data-id=vendors]').getAttribute('aria-pressed'), 'true');
     say('Candle 06: ' + await page.text(detail));
     await page.locator('.hs-pillar[data-id=space]').click();
-    assert.match(await page.text(detail), /^Up next in Space & Room/i);
-    assert.match(await page.text(detail), /What you decided\s*·?\s*A salon suite in a shared building/i, 'her saved choice');
+    assert.match(await page.text(detail), /^05 · Space & Room/i);
+    assert.match(await page.text(detail), /Decided:\s*A salon suite in a shared building/i, 'her saved choice');
     await page.locator('.hs-pillar[data-id=digital]').click();
-    assert.match(await page.text(detail), /^Up next in Booking & Opening/i);
+    assert.match(await page.text(detail), /^07 · Booking & Opening/i);
     await page.noOverflow();
     await page.evaluate(() => scrollTo(0, 0));
     await page.shot('today-final-4-journey');
@@ -265,17 +268,17 @@ async function journey(browser, width, f, seen) {
     await page.shot('today-final-5-candle');
     // 01 to 04.
     await page.locator('.hs-window [data-id=plan]').click();
-    assert.match(await page.text(page.locator('.hs-stairs')), /Services 01 .*My Menu 02 .*Money 03 .*Business 04/);
+    assert.match(await page.text(page.locator('.hs-stairs')), /^Services .*Menu .*Money .*Business /);
     await page.locator('.hs-pillar[data-id=menu]').click();
-    assert.match(await page.text(detail), /^(Up next in )?My Menu/i);
+    assert.match(await page.text(detail), /^02 · My Menu/i);
     assert.match(await page.text(detail), /2 treatments on your menu/);
-    // The same task and saved answers as My Milestone: the button goes to that chapter.
+    // A step opens its task sheet right here (My Milestone retired into My Road).
     await page.locator('.hs-window [data-id=launch]').click();
     await page.locator('.hs-pillar[data-id=space]').click();
-    await detail.getByRole('button', {name: /See all \d+ steps in My Milestone/}).click();
-    await page.waitForTimeout(400);
-    assert.equal(await page.evaluate(() => document.documentElement.dataset.tab), 'milestone');
-    assert.match(await page.text(page.locator('.cx-page')), /Space & Room/);
+    await detail.locator('.mr-task-open').first().click();
+    await page.locator('.c-layer.is-open').waitFor();
+    while (await page.locator('.c-layer.is-open').count()) { await page.keyboard.press('Escape'); await page.waitForTimeout(450); }
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.tab), 'today');
     // The tab she was on is remembered while she is in the app.
     await page.locator('nav [data-v=today]').click();
     assert.equal(await page.locator('[data-cx=todayPeriod][data-id=journey]').getAttribute('aria-pressed'), 'true');

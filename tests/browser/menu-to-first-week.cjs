@@ -3,6 +3,7 @@ const openMoneyFolds = require('./money-folds-open.cjs');
 const { existsSync, statSync } = require('node:fs');
 const path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
+const R = require('./lib/road.cjs');
 
 // A main action has to be readable wherever it is drawn: a filled button, never white words on the page behind it.
 // (Build 89 drew these three with no background outside the connected pages; fixed in Build 90.)
@@ -93,10 +94,12 @@ const liveStaging = process.env.MM_TEST_STAGING === '1';
       assert.match(await page.locator('.pf-card').first().innerText(), /\$77 per visit/);
       await page.getByRole('button',{name:'Mark numbers reviewed'}).click();
       assert.equal(await page.evaluate(()=>MMCompanionHost.guide().candles[2].state),'lit');
-      await filled(page.locator('[data-cx=startBusinessToday]'),'Open My Milestone');
+      await filled(page.locator('[data-cx=startBusinessToday]'),'Start on My Road');
       await page.locator('[data-cx=launchSteps]').click();
-      // Build 162: My Milestone opens on the milestone with her next step; its sheet plans it (Do this later, This week).
-      const recommendation=page.locator('.mt-step [data-act=week-item]').first();
+      // Build 165: My Milestone retired into My Road. It opens on the candle with her next step (Up next); its sheet
+      // plans it (Do this later, This week).
+      await page.locator('.mr-chapter').waitFor();
+      const recommendation=page.locator('.mr-chapter .mr-task:has(.mr-next) [data-act=week-item]').first();
       const step=await recommendation.getAttribute('data-v');
       await recommendation.click();
       await page.locator('.task-contract-sheet.is-open [data-ts=later]').click();
@@ -106,7 +109,7 @@ const liveStaging = process.env.MM_TEST_STAGING === '1';
       // A step that waits on someone (its card says Ask and wait): she asks, then sets a check-back for this week.
       const asked=await page.evaluate(()=>{const g=MMConnected.guide();return Object.values(g.sheet.tasks).find(s=>s.kind==='wait'&&s.state==='open'&&g.roadmap.items.find(i=>i.id===s.id)?.tile==='business')?.id;});
       assert.ok(asked,'a Business step that waits on someone');
-      await page.locator('.mt-chapter [data-act=week-item][data-v="'+asked+'"]').first().click();
+      await (await R.step(page,asked,'business')).first().click();
       const layer=page.locator('.task-contract-sheet.is-open');
       await layer.waitFor();
       assert.equal(await page.locator('.c-layer.is-open').count(),1);

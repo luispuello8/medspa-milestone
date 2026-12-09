@@ -1,6 +1,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright-core');
+const {chapter,suite}=require('./lib/road.cjs');
 async function run(){
   const f=await import('../fixtures/connected-lib.mjs');
   const browser=await chromium.launch({channel:process.env.PW_CHANNEL||undefined});
@@ -20,7 +21,9 @@ async function run(){
     const base=f.G.setSpace(f.lockedMenu(),'s1',{name:'Suite 204',picked:true});
     await page.evaluate(({p,a})=>{const key='mm-companion-sample-v2';localStorage.setItem(key,JSON.stringify({...JSON.parse(localStorage.getItem(key)),guide:p,answers:a}));},{p:base,a:f.A()});
     await page.reload();
-    const open=async()=>{await page.locator('nav [data-v=today]').click();await page.locator('[data-cx=todayInventory]').click();};
+    // Build 165: the sheet opens from the Space & Room candle on My Road (Opening essentials); My Suite > Inventory
+    // shows the same list in the page (checked below).
+    const open=async()=>{const space=await chapter(page,'space');await space.locator('.oi-staging [data-cx=todayInventory]').click();await page.locator('.c-layer.is-open [data-inventory]').waitFor();};
     const top=()=>page.locator('.c-layer.is-open').last();
     const row=id=>page.locator('.oi-row[data-id="'+id+'"]');
     const close=async()=>{const layer=top();await layer.getByRole('button',{name:'Close',exact:true}).first().click();await page.waitForTimeout(350);};
@@ -43,15 +46,25 @@ async function run(){
     const overflow=()=>page.evaluate(()=>document.documentElement.scrollWidth>innerWidth || [...document.querySelectorAll('.c-layer.is-open .c-panel')].some(p=>p.scrollWidth>p.clientWidth+1));
     assert.equal(await overflow(),false);
     if(width===375 && process.env.SHOTS){fs.mkdirSync(process.env.SHOTS,{recursive:true});await page.locator('.c-toast').waitFor({state:'detached',timeout:12000});await top().getByRole('heading',{name:'Opening inventory',exact:true}).scrollIntoViewIfNeeded();await top().evaluate(s=>{for(const el of s.querySelectorAll('*'))if(el.scrollTop)el.scrollTop=0;});await page.screenshot({path:path.join(process.env.SHOTS,'opening-precheck.png')});}
-    await close();await page.locator('.fu-week button.current').click();
+    await close();await page.locator('nav [data-v=today]').click();await page.locator('[data-cx=todayPeriod][data-id=today]').click();await page.locator('.fu-week button.current').click();
     await top().locator('[data-day-act=inventory]').click();await place('I own this');await place('In Suite 204');await top().getByText('More details',{exact:true}).click();
     await top().locator('[name=expiry]').fill('2027-01');await save();
     assert.equal(await page.locator('[data-day-act=inventory]').count(),0);
     await page.reload();await page.locator('nav [data-v=today]').click();
-    assert.match(await page.locator('[data-cx=todayInventory]').innerText(),/2\/13 in Suite 204/);
-    await page.locator('[data-cx=todaySafety]').click();assert.match(await top().innerText(),/Expiration reminders/);await close();
-    await page.locator('nav [data-v=milestone]').click();
-    await page.getByRole('button',{name:'Service Safety',exact:true}).click();
+    // Build 165: Today's My Suite card counts what she has out of her list: the same rows My Suite > Inventory shows
+    // under Have it. The bed and the cleanser are in Suite 204.
+    const card=(await page.locator('[data-cx=suiteOpen]').innerText()).match(/(\d+)\/(\d+) items/);
+    assert.ok(card,'the My Suite card counts her items');
+    await suite(page,'inventory');
+    const list=page.locator('#stage [data-suite-inventory]');
+    await list.locator('.oi-views .cf-more').click();await page.locator('.cf-pop').getByRole('button',{name:'Have it',exact:true}).click();
+    await list.locator('[data-oi-filter=have][aria-pressed=true]').waitFor({state:'attached'});
+    for(const more of await list.locator('.oi-more:not([open]) summary').all())await more.click();
+    assert.equal(await list.locator('.oi-row').count(),Number(card[1]),'the card and Have it agree');
+    assert.match(await list.locator('.oi-row[data-id="preset:gear_bed"]').innerText(),/In Suite 204/);
+    assert.match(await list.locator('.oi-row[data-id="vision:'+f.CLEANSER+'"]').innerText(),/In Suite 204/);
+    // Service Safety is My Suite's first part: the expiry she entered is a reminder there.
+    await suite(page,'safety');assert.match(await page.locator('#stage').innerText(),/Expiration reminders/);
     assert.match(await page.locator('#stage').innerText(),/2027-01/);
     await page.getByText('Full safety guide',{exact:true}).click();
     assert.equal(await page.locator('#stage select').count(),0);

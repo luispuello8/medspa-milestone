@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const playwright = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
+const {chapter} = require('./lib/road.cjs');
 const root = path.resolve(__dirname, '../../public');
 const origin = 'https://studio.test';
 const build = require('../../release-manifest.json').builds[0].build;
@@ -22,9 +23,11 @@ async function check(browser, width, fixture) {
   });
   const top = () => page.locator('.c-layer.is-open').last();
   const money = () => page.locator('nav [data-v=money]').click();
+  // Build 165: the Opening inventory sheet opens from the Space & Room candle on My Road (Stage your room), so the
+  // sheet gestures are still walked on a sheet; My Suite shows the same list in the page.
   const inventory = async () => {
-    await page.locator('nav [data-v=today]').click();
-    await page.locator('[data-cx=todayInventory]').click();
+    await chapter(page, 'space');
+    await page.locator('.mr-chapter .oi-staging [data-cx=todayInventory]').click();
     // Build 164: Content creation sits behind the row's filter button (the filter standard).
     await top().locator('.oi-views .cf-more').click(); await page.locator('.cf-pop').getByRole('button',{name:/^Content creation/}).click();
   };

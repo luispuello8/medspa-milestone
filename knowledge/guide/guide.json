@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-12-08.guide.46",
+  "id": "2026-12-09.guide.47",
   "reviewBy": "2027-05-29",
   "moneyExamples": {
     "facial": {
@@ -4279,7 +4279,7 @@
       "origins": [
         {
           "id": "milestone",
-          "label": "From My Milestone"
+          "label": "From My Road"
         },
         {
           "id": "services",
@@ -4565,7 +4565,7 @@
       },
       {
         "id": "milestone",
-        "label": "My Milestone"
+        "label": "My Road"
       }
     ],
     "candleFocus": {
@@ -4626,12 +4626,12 @@
           "start": {
             "title": "Start your opening steps.",
             "text": "Your steps are in a recommended order. Put the first one on your week.",
-            "cta": "Open My Milestone"
+            "cta": "Open My Road"
           },
           "continue": {
             "title": "Keep your opening steps moving.",
             "text": "Put the next step on your week, or mark what you finished.",
-            "cta": "Open My Milestone"
+            "cta": "Open My Road"
           }
         }
       },

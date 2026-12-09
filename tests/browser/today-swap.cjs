@@ -18,6 +18,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
+const {suite} = require('./lib/road.cjs');   // Build 165: Service Safety and Opening inventory are parts of My Suite
 const assets = path.resolve(__dirname, '../../public');
 const live = process.env.MM_TEST_STAGING === '1';
 const shots = process.env.SHOTS || '';
@@ -108,17 +109,19 @@ async function roadWalk(browser, width, f, seen) {
     await page.waitForFunction(() => document.activeElement && document.activeElement.id === 'mr-tray-title'); // focus on Today's plan
     assert.equal(await page.locator('.mr-slot.is-empty').count(), 3);
     assert.equal(await page.locator('[data-cx=todayPeriod][data-id=journey]').getAttribute('aria-pressed'), 'true');
-    // The Space & Room candle: Up next, two or three tasks, each with + Today; what she decided there.
+    // The Space & Room candle (Build 165): its name and steps left, what she decided there, then every open step,
+    // each ready one with + Today. She lines up the first three.
     await page.candle('space');
     const chapter = page.locator('.mr-chapter');
-    assert.match(await page.text(chapter), /^Up next in Space & Room \d+ of \d+ done/);
-    assert.match(await page.text(chapter), /What you decided\s*·?\s*A salon suite in a shared building/i);
-    const refs = await chapter.locator('.mr-add').evaluateAll(list => list.map(b => b.dataset.id));
-    assert.equal(refs.length, 3, 'three tasks to add');
+    assert.match(await page.text(chapter), /^05 · Space & Room \d+ left/);
+    assert.match(await page.text(chapter), /Decided:\s*A salon suite in a shared building/i);
+    const all = await chapter.locator('.mr-add').evaluateAll(list => list.map(b => b.dataset.id));
+    assert.ok(all.length >= 3, 'at least three tasks to add');
+    const refs = all.slice(0, 3);
     for (const ref of refs) await chapter.locator('.mr-add[data-id="' + ref + '"]').click();
     assert.deepEqual(await page.picks(), refs, 'Today\'s plan, in the order she added them');
     assert.equal(await chapter.locator('.mr-chip.is-on').count(), 3);
-    assert.match(await page.text(chapter.locator('.mr-chip.is-on').first()), /^On Today · #1$/);
+    assert.match(await page.text(chapter.locator('.mr-chip.is-on').first()), /^Slot 1 ✓$/);
     say('My Road: ' + await page.text(page.locator('.mr-tray')));
     if (shots && width === 375) { await page.locator('.mr-tray').scrollIntoViewIfNeeded(); await page.screenshot({path: path.join(shots, 'today-swap-2-road-375.png')}); }
     // A fourth: Today is full, so she chooses which one it replaces. The cross keeps Today as it is.
@@ -133,8 +136,9 @@ async function roadWalk(browser, width, f, seen) {
     await page.locator('.mr-chapter .mr-add').first().click();
     await page.locator('[data-cx=roadReplace][data-id="1"]').click();
     assert.deepEqual(await page.picks(), [refs[0], fourth, refs[2]], 'the fourth takes slot 2');
-    // The arrow moves slot 3 to Now; the cross takes slot 2 off.
-    await page.locator('.mr-slot').nth(2).locator('[data-cx=roadUp]').click();
+    // Reorder's Now moves slot 3 to the front; the cross on a slot takes it off.
+    await page.locator('[data-cx=roadReorder]').click();
+    await page.locator('.mr-reorder li').nth(2).locator('[data-cx=roadUp]').click();
     assert.deepEqual(await page.picks(), [refs[2], refs[0], fourth]);
     await page.locator('.mr-slot').nth(2).locator('[data-cx=roadRemove]').click();
     assert.deepEqual(await page.picks(), [refs[2], refs[0]]);
@@ -197,23 +201,24 @@ async function homeDrawers(browser,width,f) {
   try {
     // Build 154: nothing locks. Her priced menu opens her safety checks at once; no "Seal My Menu" step.
     assert.equal((await page.g()).safety.binder.locked,false);
-    await page.locator('[data-cx=todaySafety]').click();
-    assert.doesNotMatch(await top().innerText(),/Seal My Menu|lock/i);await close();
+    const safety=()=>page.locator('#stage [data-suite-pane=safety]');
+    await suite(page,'safety');
+    assert.doesNotMatch(await safety().innerText(),/Seal My Menu|lock/i);
     await page.reload();await page.locator('nav [data-v=today]').click();await page.oneCard();
-    await shot('today');await page.locator('[data-cx=todaySafety]').click();
-    assert(!/sharps|needle/i.test(await top().innerText()));
-    const focus=()=>top().getByRole('region',{name:'Your next safety step'});
+    await shot('today');await suite(page,'safety');
+    assert(!/sharps|needle/i.test(await safety().innerText()));
+    const focus=()=>safety().getByRole('region',{name:'Your next safety step'});
     const check=focus().getByRole('button',{name:'Mark checked today'});
     const first=await check.getAttribute('data-id');
     await check.click();
     assert((await page.g()).safety.binder.rules.find(r=>r.id===first).checked);
     assert.notEqual(await check.getAttribute('data-id'),first);
-    await page.reload();await page.locator('nav [data-v=today]').click();
-    await page.locator('[data-cx=todaySafety]').click();
+    await page.reload();await suite(page,'safety');
     assert.notEqual(await check.getAttribute('data-id'),first);
-    await top().locator('summary').filter({hasText:/today.s safety checks/i}).click();
-    const savedCheck=top().locator('[data-safety-section="checks"] [data-cx=todayRule][data-id="'+first+'"]');
-    assert.equal(await savedCheck.getAttribute('aria-pressed'),'true');await close();
+    await safety().locator('summary').filter({hasText:/today.s safety checks/i}).click();
+    const savedCheck=safety().locator('[data-safety-section="checks"] [data-cx=todayRule][data-id="'+first+'"]');
+    assert.equal(await savedCheck.getAttribute('aria-pressed'),'true');
+    await page.locator('nav [data-v=today]').click();
     await page.locator('[data-cx=todayWeek]').click();
     assert.equal(await top().locator('h3').count(),8);
     assert.match(await top().innerText(),/Flexible this week/i);await shot('week');
@@ -240,16 +245,16 @@ async function homeDrawers(browser,width,f) {
     assert.deepEqual(after.money,before.money);assert.deepEqual(after.roadmap.callbacks,before.roadmap.callbacks);
     assert.equal(after.safety.binder.checked,1);
     assert(after.roadmap.items.find(i=>i.id==='step:sup-receive').done);
-    await page.locator('[data-cx=todayInventory]').click();const delivery=top().locator('[data-id="delivery:skincare"]');if(!await delivery.isVisible())await top().locator('[data-list=products] summary').click();await delivery.click();await top().getByText('More details',{exact:true}).click();assert.equal(await top().locator('[name=qty]').inputValue(),'3');assert.equal(await top().locator('[name=expiry]').inputValue(),'2028-01');await close();await close();
+    await suite(page,'inventory');const inv=page.locator('#stage [data-suite-inventory]');const delivery=inv.locator('[data-id="delivery:skincare"]');if(!await delivery.isVisible())await inv.locator('[data-list=products] summary').click();await delivery.click();await top().getByText('More details',{exact:true}).click();assert.equal(await top().locator('[name=qty]').inputValue(),'3');assert.equal(await top().locator('[name=expiry]').inputValue(),'2028-01');await close();
+    await page.locator('nav [data-v=today]').click();
     await page.locator('.th-strip .th-profile summary').click();await page.locator('.th-strip [data-cx=decisionLog]').click();
     assert.match(await top().innerText(),/Maria confirmed the sink/);await shot('decision-log');await close();
     await page.locator('nav [data-v=myMenu]').click();
     await page.evaluate(()=>MMCompanionHost.change(p=>MMGuide.setOffering(p,MMGuideKnowledge,{name:'Dermaplaning',kind:'treatment',service:'skin',visit:'trt:dermaplaning',minutes:45,amount:95,status:'ready'},MMCompanionHost.today())));
     await page.waitForTimeout(350);
-    await page.reload();await page.locator('nav [data-v=today]').click();
-    await page.locator('[data-cx=todaySafety]').click();
-    await top().locator('summary').filter({hasText:/today.s safety checks/i}).click();
-    assert.match(await top().innerText(),/sharps/i);assert(!/syringe/i.test(await top().innerText()));
+    await page.reload();await suite(page,'safety');
+    await safety().locator('summary').filter({hasText:/today.s safety checks/i}).click();
+    assert.match(await safety().innerText(),/sharps/i);assert(!/syringe/i.test(await safety().innerText()));
     assert.deepEqual(page.errors,[]);
   } finally {await page.close();}
 }
@@ -291,7 +296,7 @@ async function received(browser, width, f) {
     assert.deepEqual(chapters, ['business', 'space', 'vendors']);
     assert.match(await page.text(start.locator('.tc-road-link')), /^Or pick on My Road/);
     await page.aboveNav(rows.last());
-    assert.match(await page.text(page.locator('.tc-inventory')), /1\/\d+ in (Suite A|my suite)/i);
+    assert.match(await page.text(page.locator('.tc-row.tc-suite')), /^My Suite .*\b[1-9]\d*\/\d+ items/, 'the received order counts on the My Suite card (Build 165)');
     // Start puts it on Today.
     const ref = await rows.first().getAttribute('data-id');
     await rows.first().click();

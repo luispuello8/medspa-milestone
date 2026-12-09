@@ -15,6 +15,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
+const {step} = require('./lib/road.cjs');
 const assets = path.resolve(__dirname, '../../public');
 const live = process.env.MM_TEST_STAGING === '1';
 const shots = process.env.SHOTS || '';
@@ -53,10 +54,8 @@ async function walk(browser, width, f, seen) {
   const nav = id => page.locator('nav [data-v="' + id + '"]').click();
   const sheet = page.locator('.task-contract-sheet.is-open');
   const openTask = async () => {
-    await nav('milestone');
-    await page.locator('[data-cx=tile][data-id=space]').click();
-    const step = page.locator('[data-act=week-item][data-v="' + TASK + '"]').first();
-    await step.click();
+    // Build 165: the task is a step under the Space & Room candle on My Road (My Milestone retired).
+    await (await step(page, TASK, 'space')).first().click();
     await sheet.waitFor();
     assert.equal(await page.locator('.c-layer.is-open').count(), 1, 'one sheet');
   };

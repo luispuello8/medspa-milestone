@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const engines = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
+const {road, chapter, step} = require('./lib/road.cjs');   // Build 165: My Milestone retired into My Road
 const assets = path.resolve(__dirname, '../../public');
 const live=process.env.MM_TEST_STAGING==='1';
 const shots = process.env.SHOTS || '';
@@ -70,8 +71,9 @@ async function run(){
       assert.deepEqual((await refs()).picks,[first,second]);
       assert.equal(await page.locator('.mr-chapter .mr-chip.is-on').count(),2);
       await capture(page,width,'my-road');
-      // The arrow moves the second task to Now; a reload keeps her order.
-      await page.locator('.mr-slot .mr-up').first().click();
+      // Reorder's Now moves the second task to the front; a reload keeps her order.
+      await page.locator('[data-cx=roadReorder]').click();
+      await page.locator('.mr-reorder .mr-up').first().click();
       assert.deepEqual((await refs()).picks,[second,first]);
       await page.reload();
       await nav('today');
@@ -83,9 +85,7 @@ async function run(){
       assert.equal(await planOf(),planBefore,'lining up tasks does not change her plan');
       // Build 146: the rent task opens as one "Ask and wait" sheet, on her chosen suite. Answered completes it and
       // the sheet's own line says so (task sheet standard: one true line after she acts, replacing the payoff card).
-      await nav('milestone');
-      await page.locator('[data-cx=tile][data-id=space]').click();
-      await page.locator('.cx-list [data-act=week-item][data-v="step:space-included"]').first().click();
+      await (await step(page,'step:space-included','space')).first().click();
       const sheet=page.locator('.task-contract-sheet.is-open');
       await sheet.waitFor();
       assert.equal(await page.locator('.c-layer.is-open').count(),1);
@@ -100,9 +100,8 @@ async function run(){
       // no longer asks it. Suite B provides the treatment bed, so the $749 bed leaves To open in Money.
       const bedCost=()=>page.evaluate(()=>MMCompanionHost.guide().money.expenses['need:chair']);
       assert.equal((await bedCost()).amount,749);
-      await nav('milestone');
-      await page.locator('[data-cx=tile][data-id=space]').click();
-      await page.locator('.sr-card [data-cx=suite][data-id=s2]').click();
+      await chapter(page,'space');
+      await page.locator('.mr-chapter[data-chapter=space] .sr-card [data-cx=suite][data-id=s2]').click();
       await top().locator('[data-sr=edit]').first().click();
       const form=page.locator('.c-layer.is-open .sr-form form');
       await form.locator('.sr-pick',{hasText:'Treatment bed'}).click();
@@ -116,22 +115,20 @@ async function run(){
       await page.evaluate(()=>MMConnected.actions.moneyPane('setup'));
       await page.locator('.ml-tabs').waitFor();
       assert.match((await page.locator('.ml-money').textContent()).replace(/\s+/g,' '),/Treatment bed\s*Provided by Suite B\s*\$0/i);
-      await nav('milestone');
-      // Build 162: My Milestone opens on a milestone, with the four milestones as tabs above it.
-      await page.locator('.mt-pillar[aria-pressed=true]').waitFor();
-      await page.locator('.mt-chapter .mt-step').waitFor();
-      await capture(page,width,'my-milestone');
-      await page.locator('[data-cx=tile][data-id=space]').click();
-      assert.equal(await page.evaluate(()=>MMCompanionHost.recall('home:focus')),'');
-      await page.getByRole('button',{name:'Focus here'}).click();
-      assert.equal(await page.evaluate(()=>MMCompanionHost.recall('home:focus')),'space');
+      // Build 165: My Road opens on the candle she last tapped (Space & Room), with its steps below the dial.
+      await road(page);
+      await page.locator('.hs-pillar[aria-pressed=true][data-id=space]').waitFor();
+      await page.locator('.mr-chapter[data-chapter=space]').waitFor();
+      await capture(page,width,'my-road-steps');
+      assert.equal(await page.evaluate(()=>MMCompanionHost.recall('home:view')),'space');
       await page.reload();
+      assert.equal(await page.evaluate(()=>MMCompanionHost.recall('home:view')),'space','the candle she tapped is remembered');
       assert.equal(await page.evaluate(()=>MMConnected.G.suiteRecord(MMConnected.guide(),'s2').provides.find(x=>x.id==='chair').on),true);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
       assert.deepEqual(page.errors,[]);
       await page.close();
       const finish=await open(browser,width,f,f.finished());
-      await finish.locator('.c-nav [data-v=milestone]').click();
+      await road(finish);   // Build 165: the finish card sits on My Road once every step is done
       await finish.getByRole('heading',{name:'Your opening plan is complete'}).waitFor();
       assert.equal(await finish.locator('.le-candles svg').count(),7);
       assert.equal(await finish.locator('.le-finish li').count(),4);

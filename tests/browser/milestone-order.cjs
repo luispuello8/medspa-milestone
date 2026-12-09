@@ -1,8 +1,8 @@
-// Build 162: My Milestone opens on a milestone, with the four milestones as tabs above it.
-// Build 137: inside a milestone the page reads in one order. A founder opens My Milestone, opens a milestone, and
-// sees its name as the title, her one next step with what to do and one filled button, then quieter rows for what
-// follows. No dropdowns. The text levels step down in size, in two typefaces only. Tapping a step opens its sheet,
-// which reads in the same order.
+// Build 165: My Milestone retired into My Road. A milestone is a candle on the dial; tapping it shows every step of
+// that milestone under Today's plan, in the engine's order: the step Ember starts with first (Up next), then the
+// other open steps once each as quiet rows with + Today, optional steps folded under Optional, finished ones under
+// Done. Tapping a step opens its sheet, which reads in one order.
+// (History: Build 162 opened My Milestone on a milestone with tabs above it; Build 137 read a milestone in one order.)
 //   MM_TEST_STAGING=1  run on https://test.medspamilestone.com
 //   ENGINE=webkit      a Safari-engine phone (iPhone 13) instead of a Chrome-engine one (375 x 812)
 //   SHOTS=<folder>     save screenshots
@@ -10,6 +10,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const pw = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
+const R = require('./lib/road.cjs');
 const assets = path.resolve(__dirname, '../../public');
 const live = process.env.MM_TEST_STAGING === '1';
 const engine = process.env.ENGINE === 'webkit' ? 'webkit' : 'chromium';
@@ -49,63 +50,70 @@ const shots = process.env.SHOTS || '';
       localStorage.setItem(key, JSON.stringify({...sample, firstName: 'Ruby', guide: plan, answers}));
     }, {plan, answers: f.A()});
     await page.reload();
-    await page.locator('nav [data-v=milestone]').click();
-    await page.locator('.cx-tile[data-id=business]').waitFor();
-    await shot('1-all-milestones');
+    await R.road(page);
+    await page.locator('.hs-dial').waitFor();
+    await shot('1-road');
 
     for (const id of ['business', 'space', 'vendors', 'digital']) {
-      await page.locator('.cx-tile[data-id=' + id + ']').click();
-      const chapter = page.locator('.mt-chapter');
-      await chapter.waitFor();
-      // What the engine says about this milestone: its name, its count, its one next step and what follows.
+      const chapter = await R.chapter(page, id);
+      // What the engine says about this milestone: its name, its count, the step Ember starts with and what follows.
       const want = await page.evaluate(id => {
         const g = MMCompanionHost.guide(), tile = g.tiles.find(t => t.id === id), ch = MMConnected.G.journeyChapter(g, id);
-        const item = g.roadmap.items.find(i => i.id === ch.now.step);
-        const required = r => g.roadmap.items.find(i => i.id === r.id)?.required !== false, open = ['ready', 'waiting', 'later'].flatMap(k => ch.steps[k]).filter(r => r.id !== ch.now.step);
-        return {label: tile.label, n: ch.n, open: tile.open, step: ch.now.step, title: item.title, how: item.how, cta: ch.now.cta,
-          rest: open.filter(required).map(r => r.id), optional: open.filter(r => !required(r)).map(r => r.id), done: ch.steps.done.length,
-          meta: Object.fromEntries(open.map(r => [r.id, g.sheet.tasks[r.id]?.meta || '']))};
+        const required = r => g.roadmap.items.find(i => i.id === r.id)?.required !== false;
+        const now = ch.steps.ready.some(r => r.id === ch.now?.step) ? ch.now.step : (ch.steps.ready.find(required) || {}).id;
+        const ready = ch.steps.ready.slice().sort((a, b) => (b.id === now) - (a.id === now));
+        const open = [...ready, ...ch.steps.waiting, ...ch.steps.later];
+        return {label: tile.label, n: ch.n, left: Math.max(0, ch.total - ch.done), lit: ch.state === 'lit', now, all: open.map(r => r.id),
+          rows: open.filter(required).map(r => r.id), optional: open.filter(r => !required(r)).map(r => r.id), done: ch.steps.done.length, short: ch.label,
+          title: now ? g.roadmap.items.find(i => i.id === now).title : '',
+          meta: Object.fromEntries(ch.steps.ready.map(r => [r.id, g.sheet.tasks[r.id]?.meta || (r.minutes ? 'About ' + r.minutes + ' min' : '')]))};
       }, id);
-      // Build 162 (the founder's "22 Master Questions" prototype): the four milestones are tabs above the page and
-      // this one is pressed; each step card carries the engine's short line; optional steps fold under Optional.
-      assert.equal(await page.locator('.mt-pillars .mt-pillar').count(), 4);
-      assert.equal(await page.locator('.mt-pillar[aria-pressed=true]').getAttribute('data-id'), id);
-      const chips = await chapter.locator('.mt-group .mt-row').evaluateAll(rows => rows.map(r => [r.querySelector('.cx-row-main').dataset.v, r.querySelector('.mt-format')?.textContent || '']));
-      for (const [step, chip] of chips) assert.equal(chip, want.meta[step], step);
-      assert.equal(await chapter.locator('.mt-optional').count(), want.optional.length ? 1 : 0);
-      assert.deepEqual(await chapter.locator('.mt-optional .cx-row-main').evaluateAll(list => list.map(b => b.dataset.v)), want.optional);
-      // 1. Where she is: the milestone's own name is the page title. The tab name and the plan count step aside.
-      assert.equal((await chapter.locator('.mt-head .mt-kicker').innerText()).trim().toLowerCase(), 'milestone ' + want.n);
-      assert.equal((await page.locator('#stage h1, .cx-page h1').allInnerTexts()).join('|'), want.label, 'one page title, the milestone');
-      assert.equal((await chapter.locator('.mt-head .mt-meta').innerText()).trim(), want.open + (want.open === 1 ? ' step left' : ' steps left'));
-      assert.equal(await page.locator('.cx-page .le-count').count(), 0);
-      assert.equal(await page.locator('.cx-page .cx-segments').count(), 1, 'the view switch (Launch milestones, Service Safety) stays above');
-      // 2. Her one next step: label, title, what to do, one filled button. It is the engine's step.
-      const step = chapter.locator('.mt-step');
-      assert.equal(await step.count(), 1);
-      assert.equal((await step.locator('.mt-kicker').innerText()).trim().toLowerCase(), 'your next step');
-      assert.equal((await step.locator('h2').innerText()).trim(), want.title);
-      if (want.how) assert.equal((await step.locator('.mt-lead').innerText()).trim(), want.how);
-      const filled = page.locator('.cx-page .cx-button.primary');
-      assert.equal(await filled.count(), 1, 'one filled button on the page');
-      assert.equal((await filled.innerText()).trim(), want.cta);
-      assert.equal(await filled.getAttribute('data-v'), want.step);
-      // 3. What follows: every other open step once, in the engine's order, as quiet rows. No dropdowns, no pills.
-      const rows = await chapter.locator('.mt-group .cx-row-main').evaluateAll(list => list.map(b => b.dataset.v));
-      assert.deepEqual(rows, want.rest);
+      // The dial shows four candles and this one is pressed.
+      assert.equal(await page.locator('.hs-dial .hs-pillar').count(), 4);
+      assert.equal(await page.locator('.hs-pillar[aria-pressed=true]').getAttribute('data-id'), id);
+      // 1. Where she is: the milestone's number and name head its steps, with what is left. The page has one title,
+      // My Road, for screen readers (no header repeating the tab name).
+      assert.equal((await chapter.locator('header h2').innerText()).trim(), String(want.n).padStart(2, '0') + ' · ' + want.label);
+      assert.equal((await page.locator('#stage h1').allInnerTexts()).join('|'), 'My Road');
+      assert.equal((await chapter.locator('header .mr-left').innerText()).trim(), want.lit ? 'Lit ✓' : want.left + ' left');
+      // 2. The step Ember starts with leads the list and says Up next.
+      const first = chapter.locator(':scope > .mr-tasks > .mr-task').first();
+      if (want.now && want.rows[0] === want.now) {
+        assert.equal(await first.locator('[data-act=week-item]').getAttribute('data-v'), want.now);
+        assert.equal((await first.locator('.mr-next').innerText()).trim().toLowerCase(), 'up next');
+        assert.equal((await first.locator('strong').innerText()).trim(), want.title);
+      }
+      assert.equal(await chapter.locator('.mr-next').count(), want.now && want.rows.includes(want.now) ? 1 : 0, 'one Up next');
+      // 3. What follows: every open step once, in the engine's order, as quiet rows. No dropdowns.
+      const rows = await chapter.locator(':scope > .mr-tasks [data-act=week-item]').evaluateAll(list => list.map(b => b.dataset.v));
+      assert.deepEqual(rows, want.rows);
+      assert.equal(await chapter.locator('.mr-fold:not(.mr-done)').count(), want.optional.length ? 1 : 0);
+      assert.deepEqual(await chapter.locator('.mr-fold:not(.mr-done) [data-act=week-item]').evaluateAll(list => list.map(b => b.dataset.v)), want.optional);
+      assert.equal(new Set([...rows, ...want.optional]).size, want.all.length, 'every open step once');
+      // Each ready step carries the engine's short line (a decision, about 15 minutes).
+      const lines = await chapter.locator(':scope > .mr-tasks > .mr-task.is-ready').evaluateAll(list => list.map(r => [r.querySelector('[data-act=week-item]').dataset.v, r.querySelector('small span:not(.mr-next)')?.textContent || '']));
+      for (const [step, line] of lines) assert.equal(line, want.meta[step], step);
       assert.equal(await chapter.locator('select').count(), 0, 'no dropdowns');
       assert.equal(await chapter.locator('.cx-week').count(), 0);
-      assert.equal(await chapter.locator('.mt-done').count(), want.done ? 1 : 0);
-      // The levels step down: title, step title, what to do, a row, a note. Labels are small capitals.
-      const title = await type('.mt-head h1'), stepTitle = await type('.mt-step h2'), row = await type('.mt-group .cx-row-text strong'), note = await type('.mt-head .mt-meta'), label = await type('.mt-step .mt-kicker');
-      const lead = want.how ? await type('.mt-step .mt-lead') : {size: 16, face: 'Inter'};
-      assert(title.size > stepTitle.size && stepTitle.size > lead.size && lead.size > row.size && row.size > note.size && note.size > label.size, JSON.stringify({title, stepTitle, lead, row, note, label}));
-      assert(label.caps && label.weight >= 700);
-      assert.equal(title.face, 'Playfair Display'); assert.equal(stepTitle.face, 'Playfair Display');
+      assert.equal(await chapter.locator('.mr-done').count(), want.done ? 1 : 0);
+      if (want.done) assert.equal((await chapter.locator('.mr-done > summary').innerText()).trim(), 'Done in ' + want.short + ' (' + want.done + ')');
+      // The levels step down: the milestone's name, a step's title, its line, the Up next label in small capitals.
+      const title = await type('.mr-chapter > header h2');
+      if (rows.length) {
+        const row = await type('.mr-chapter > .mr-tasks .mr-task-open strong'), note = await type('.mr-chapter > .mr-tasks .mr-task-open small span:not(.mr-next)');
+        assert(title.size > row.size && row.size > note.size, JSON.stringify({title, row, note}));
+        if (await chapter.locator('.mr-next').count()) {
+          const label = await type('.mr-chapter .mr-next');
+          assert(note.size > label.size && label.caps && label.weight >= 700, JSON.stringify({note, label}));
+        }
+      }
+      // The house pair (CLAUDE.md): Cormorant heads the milestone, Plus Jakarta draws the rest.
+      assert.equal(title.face, 'Floating Cormorant');
       const faces = await chapter.evaluate(root => { const out = new Set(), w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
         for (let n = w.nextNode(); n; n = w.nextNode()) { if (!n.nodeValue.trim()) continue; const el = n.parentElement, r = el.getBoundingClientRect(); if (r.width && r.height) out.add(getComputedStyle(el).fontFamily.split(',')[0].replace(/["']/g, '').trim()); }
         return [...out].sort(); });
-      assert.deepEqual(faces, ['Inter', 'Playfair Display'], 'two typefaces only');
+      // Two typefaces only.
+      assert.deepEqual(faces, ['Floating Cormorant', 'Floating Jakarta']);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, 'no sideways scroll');
       if (id === 'business' || id === 'space') await shot('2-' + id);
     }
@@ -113,8 +121,8 @@ const shots = process.env.SHOTS || '';
     // Tapping a row opens that step's sheet, in one order. Since Build 151 that is the task sheet standard
     // (docs/contracts/task-sheet-standard.md): the quiet chapter line, the title, then what to do, then the foot with
     // at most one filled button (none until she answers or a site is given; "Done" once she has answered).
-    await page.locator('.cx-tile[data-id=business]').click();
-    const second = page.locator('.mt-chapter .mt-group .cx-row-main').first();
+    await R.chapter(page, 'business');
+    const second = page.locator('.mr-chapter > .mr-tasks [data-act=week-item]').nth(1);
     const id = await second.getAttribute('data-v');
     const item = await page.evaluate(id => { const i = MMConnected.G.milestoneItem(MMCompanionHost.guide(), id); return {title: i.title, how: i.how, tile: i.tileLabel}; }, id);
     await second.click();
@@ -148,6 +156,6 @@ const shots = process.env.SHOTS || '';
     }
     await shot('3-step-sheet');
     assert.deepEqual(errors, []);
-    console.log('milestone-order (' + engine + (live ? ', live' : '') + '): four milestones and a step sheet read in one order');
+    console.log('milestone-order (' + engine + (live ? ', live' : '') + '): four candles on My Road and a step sheet read in one order');
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exit(1); });

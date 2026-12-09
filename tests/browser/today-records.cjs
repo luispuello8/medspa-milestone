@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
+const road = require('./lib/road.cjs');   // Build 165: My Milestone retired into My Road; Service Safety is in My Suite
 const assets = path.resolve(__dirname, '../../public');
 const shots = process.env.SHOTS || '';
 async function check(browser, width, f) {
@@ -32,19 +33,19 @@ async function check(browser, width, f) {
     },{plan,answers:f.A()});
     await page.reload();
     const nav=id=>page.locator('nav [data-v="'+id+'"]').click();
-    await nav('milestone');
-    const tiles=page.locator('.cx-tile');
+    const tiles=page.locator('.hs-pillar');
     for(const chapter of ['business','digital','vendors']){
-      await page.locator('[data-cx=tile][data-id="'+chapter+'"]').click();
-      // Build 162: the four milestones stay as tabs above the open one.
+      const section=await road.chapter(page,chapter);
+      // Build 165: four candles at a time on the dial, the tapped one pressed.
       assert.equal(await tiles.count(),4);
-      assert.equal(await page.locator('[data-cx=tile][data-id="'+chapter+'"]').getAttribute('aria-pressed'),'true');
-      // Build 137: no dropdowns inside a milestone; its own name is the page title.
-      assert.equal(await page.locator('.mt-chapter select').count(),0);
-      assert.equal((await page.locator('.mt-chapter h1').innerText()).trim(),await page.evaluate(id=>MMCompanionHost.guide().tiles.find(t=>t.id===id).label,chapter));
-      assert(await page.locator('.cx-list .cx-row-main').count()>0);
+      assert.equal(await page.locator('.hs-pillar[data-id="'+chapter+'"]').getAttribute('aria-pressed'),'true');
+      // Build 137: no dropdowns inside a milestone; its own name heads its steps ("04 · Business & Insurance").
+      assert.equal(await section.locator('select').count(),0);
+      const label=await page.evaluate(id=>MMCompanionHost.guide().tiles.find(t=>t.id===id).label,chapter);
+      assert.match((await section.locator('h2').first().innerText()).trim(),new RegExp('^\\d{2} · '+label.replace(/[&]/g,'\\$&')+'$'));
+      assert(await section.locator('.mr-task-open').count()>0);
       if(chapter==='vendors'){
-        const step=page.locator('.cx-list [data-act=week-item][data-v^="step:"]').first(), id=await step.getAttribute('data-v');
+        const id=await section.locator('[data-act=week-item][data-v^="step:"]').first().getAttribute('data-v'), step=section.locator('[data-act=week-item][data-v="'+id+'"]');
         // Builds 146-151: a step opens as one task sheet; "Do this later" puts it on This week or Next week. (Work on
         // this task, Task options and the "+ This week" toggle that took it back went with "One sheet per task".)
         const schedule=async when=>{
@@ -62,7 +63,7 @@ async function check(browser, width, f) {
       }
     }
     if(shots && width===375)await page.screenshot({path:path.join(shots,'my-milestone.png')});
-    await page.locator('[data-cx=tile][data-id=space]').click();
+    await road.chapter(page,'space');
     const rent='step:space-included';
     // Build 134: a step opens its task sheet first, from My Milestone too. The step's own sheet (the room guide, Set
     // follow-up, Record suite terms) is behind Task options, which is folded when the task has no suite yet.
@@ -106,8 +107,8 @@ async function check(browser, width, f) {
     await page.waitForTimeout(400);
     assert.match(await ts.locator('.ts-feedback').innerText(),/Check back/);
     await close();
-    await nav('milestone');
-    assert.match(await page.locator('.ms-callbacks').innerText(),/Suite A/);
+    await road.chapter(page,'space');
+    assert.match(await page.locator('.mr-chapter[data-chapter=space] .ms-callbacks').innerText(),/Suite A/);
     await nav('today');await page.reload();
     assert.match(await page.locator('.tc-card:not([inert])[data-ref^="callback:"]').innerText(),/Suite A/);
     const dateControl=page.locator('.th-launch-date');
@@ -140,10 +141,10 @@ async function check(browser, width, f) {
     assert.equal(fs.readFileSync(await download.path()).subarray(0,5).toString(),'%PDF-');
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.reload();
-    await nav('milestone');
-    // Build 124 brought the Launch milestones | Service Safety switch back to My Milestone (Build 122 had removed it).
+    // Build 165: Service Safety is the first part of My Suite (it was a view of My Milestone since Build 124).
     // The record itself still opens and saves.
-    assert.equal(await page.locator('[data-cx=pane][data-id=safety]').count(), 1);
+    await road.suite(page,'safety');
+    assert.equal(await page.locator('[data-cx=suitePane][data-id=safety]').getAttribute('aria-pressed'), 'true');
     await page.evaluate(()=>MMConnected.actions.safetyItem('comp:establishment'));
     // Builds 146-151: the record opens as its one task sheet (Edit record and its status dropdown went). Her answer
     // (the building's license covers the room) and "Not part of my setup" are saved on the same record.

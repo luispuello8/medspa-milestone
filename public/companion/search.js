@@ -162,16 +162,14 @@
       return;
     }
     if (a.kind === 'check-rules') {
-      host.showTab('today', () => {
-        if(a.id.startsWith('comp:'))ui.actions.safetyItem(a.id);
-        else ui.actions.todaySafety();
-      });
+      // Build 165: Service Safety is My Suite's first part.
+      ui.actions.suiteOpen('safety', () => { if (a.id.startsWith('comp:')) ui.actions.safetyItem(a.id); });
       return;
     }
     if (a.kind === 'open-tab') {
       if (a.tab === 'money') { ui.showMoneyRow(a.pane || 'setup', ''); return; }
-      if (a.pane === 'safety') { host.showTab('today', ui.actions.todaySafety); return; }
-      if (a.tab === 'milestone') { ui.actions.pane(a.pane || 'roadmap'); host.showTab('milestone'); return; }
+      if (a.pane === 'safety') { ui.actions.suiteOpen('safety'); return; }
+      if (a.tab === 'milestone') { ui.openLaunchTile(a.tile || ''); return; }
       if (a.tab === 'services') { host.openServices(); return; }
       host.showTab(a.tab);
     }
