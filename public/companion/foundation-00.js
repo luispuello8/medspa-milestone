@@ -11,10 +11,13 @@
                      G.setBlank(practice_name), G.setPlanningProfile(role, team), G.setFoundation(region | stage |
                      strategy | priority), G.choose / G.reopenDecision('dec:space-type'), G.setCapital, and
                      G.setBlank(opening_date). Her first name goes through host.setFirstName (her plan on this device).
-   ON THIS DEVICE  host.keep('foundation:00', { passed: [question numbers], litOn }): the questions she answered
+   ON THIS DEVICE  host.keep('foundation:00', { passed: [question numbers], litOn, met }): the questions she answered
                    "Still deciding", "Not sure yet" or "Still exploring" (the engine keeps no value for those), and the
-                   day Candle 00 lit here. Never part of her plan and never sent anywhere. On a new device those
-                   questions show once more and the ceremony can play once there.
+                   day Candle 00 lit here, and met once she has seen Ember's loading screen. Never part of her plan
+                   and never sent anywhere. On a new device those questions show once more and the ceremony can play
+                   once there.
+   EMBER'S LOADING SCREEN (Lu, December 9): Ember holds a tablet while her plan fills in, the first time she opens
+                   Candle 00 on this device and at the start of every walk-through. A tap skips it.
    The example founder (Emma, ?sample=1) reads as already set: her Today and My Road stay as they are.
    Nothing here does money arithmetic or decides what fits: Ember's line is the engine's (g.direction.lead.text). */
 (function (ui) {
@@ -40,6 +43,7 @@
   function keepRecord(r) {
     const passed = [...new Set((Array.isArray(r.passed) ? r.passed : []).filter(n => Number.isInteger(n) && n >= 1 && n <= TOTAL))].sort();
     const out = {}; if (passed.length) out.passed = passed; if (r.litOn && ui.G.isDate(r.litOn)) out.litOn = r.litOn;
+    if (r.met === true) out.met = true;
     host().keep(KEY, Object.keys(out).length ? JSON.stringify(out) : null);
   }
   function pass(n, on) {
@@ -246,7 +250,7 @@
     const rows = summary(g, f).map(([n, label, value]) => '<li><button type="button" class="f00-row' + (value ? '' : ' is-open') + '" data-f00-edit="' + n + '"><span><small>' + esc(label) + '</small><strong>' + esc(value || 'Add') + '</strong></span><span class="f00-row-edit" aria-hidden="true">' + (value ? 'Edit' : '›') + '</span></button></li>').join('');
     const left = TOTAL - f.count, all = left === 0;
     const line = g.direction && g.direction.lead ? g.direction.lead.text : '';
-    const cta = all ? (lit ? 'Done' : 'Complete my foundation') : 'Answer ' + left + ' more';
+    const cta = all ? (lit && !flow.walk ? 'Done' : 'Complete my foundation') : 'Answer ' + left + ' more';
     flow.page = host().swap(flow.body, '<div class="f00-page is-reveal" data-f00-scene="reveal"><div class="f00-body">' +
       '<p class="f00-kicker">' + FLAME(lit, 20) + ' Candle 00 · ' + (lit ? 'Lit' : f.count + ' of ' + TOTAL) + '</p>' +
       '<h2>Here is the practice you are building' + (f.name ? ', ' + esc(f.name) : '') + '.</h2>' +
@@ -279,7 +283,8 @@
     if (!commitTyped()) { flow.page.querySelector('[name=f00-name]')?.focus(); return; }
     const f = facts(host().guide());
     if (flow.from === 'reveal') return reveal(true);
-    const k = nextOpen(f, flow.at);
+    // A walk-through shows every question in order, answered or not.
+    const k = flow.walk ? (flow.at + 1 < TOTAL ? flow.at + 1 : -1) : nextOpen(f, flow.at);
     if (k < 0) return reveal(false);
     flow.trail.push(flow.at); go(k, false);
   }
@@ -294,8 +299,9 @@
   function complete() {
     const g = host().guide(), f = facts(g);
     if (f.count < TOTAL) { flow.trail = []; return go(firstOpen(f), false); }
-    if (isLit()) { host().close(); return; }
-    keepRecord({ ...record(), litOn: asOf() });
+    // A walk-through plays the ceremony again on purpose; otherwise it plays once.
+    if (isLit() && !flow.walk) { host().close(); return; }
+    if (!isLit()) keepRecord({ ...record(), litOn: asOf() });
     const C = window.MMCandleCeremony, layer = flow.layer;
     layer.classList.add('is-ceremony'); host().setSegs(layer, 0, 0); layer.querySelector('.c-flow-tag').textContent = '';
     const page = host().swap(flow.body, C.render(host(), {
@@ -449,6 +455,45 @@
     if (b && !b.disabled) next();
   }
 
+  /* ---------- Ember's loading screen ---------- */
+  /* A tablet with her plan filling in: four lines tick in, then the 00 candle lights. Drawn here, no picture to load. */
+  const ROWS = [[52, 92, .5], [70, 76, .9], [88, 100, 1.3], [106, 64, 1.7]];
+  const TABLET = '<svg viewBox="0 0 220 170" aria-hidden="true"><g transform="rotate(-4 110 80)">' +
+    '<rect x="22" y="14" width="176" height="132" rx="16" fill="#3b1424"/><rect x="22" y="14" width="176" height="132" rx="16" fill="none" stroke="#ffffff" stroke-opacity=".14"/>' +
+    '<rect x="32" y="24" width="156" height="112" rx="9" fill="#fffaf3"/>' +
+    '<text x="44" y="42" font-family="Cormorant Garamond, Georgia, serif" font-weight="600" font-size="15" fill="#541e32">My plan</text>' +
+    ROWS.map(([y, w, d]) => '<circle cx="48" cy="' + y + '" r="5.5" fill="none" stroke="#e3cfb6" stroke-width="1.5"/>' +
+      '<g class="f00-t-tick" style="animation-delay:' + (d + .35) + 's"><circle cx="48" cy="' + y + '" r="5.5" fill="#d4a35a"/><path d="M45.4 ' + y + 'l1.8 1.9 3.4-3.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>' +
+      '<rect x="60" y="' + (y - 3) + '" width="' + w + '" height="6" rx="3" fill="#f1e4d4"/>' +
+      '<rect class="f00-t-bar" style="animation-delay:' + d + 's" x="60" y="' + (y - 3) + '" width="' + w + '" height="6" rx="3" fill="#541e32" fill-opacity=".78"/>').join('') +
+    '<rect x="160" y="44" width="12" height="16" rx="3" fill="#f3e6d3" stroke="#e3cfb6"/><rect x="165.4" y="40" width="1.2" height="4" fill="#8c7b74"/>' +
+    '<g class="f00-t-flame"><ellipse cx="166" cy="36" rx="7" ry="7" fill="#e6a954" opacity=".3"/><path d="M166 29.5c1.9 2.5 2.8 4.4 2.8 6.2 0 1.6-1.2 2.8-2.8 2.8s-2.8-1.2-2.8-2.8c0-1.8.9-3.7 2.8-6.2z" fill="#e6a954"/></g>' +
+    '</g></svg>';
+  /* Ember's arms, drawn over Ember: one points at her plan, one waves. */
+  const ARMS = '<svg class="f00-intro-arms" viewBox="0 0 220 170" aria-hidden="true">' +
+    '<path d="M47 157Q64 152 75 133" fill="none" stroke="#f0a560" stroke-width="6" stroke-linecap="round"/><circle cx="76.5" cy="131" r="5" fill="#f6b872" stroke="#e08a45" stroke-width="1.2"/>' +
+    '<g class="f00-intro-wave"><path d="M2 156Q-10 150-11 135" fill="none" stroke="#f0a560" stroke-width="6" stroke-linecap="round"/><circle cx="-11" cy="132" r="5" fill="#f6b872" stroke="#e08a45" stroke-width="1.2"/></g></svg>';
+  function intro(then) {
+    const mine = flow, still = host().reduceMotion || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const name = host().firstName().trim();
+    flow.at = -3; flow.from = '';
+    flow.layer.classList.add('is-intro');
+    flow.page = host().swap(flow.body, '<div class="f00-page f00-intro" data-f00-scene="intro" role="status">' +
+      '<div class="f00-intro-art">' + TABLET + '<img class="f00-intro-ember" src="/images/ember/thoughtful.webp" width="112" height="112" alt="">' + ARMS + '</div>' +
+      '<h2>' + (name ? 'Hi, ' + esc(name) + '. ' : '') + 'Ember is getting your plan ready.</h2>' +
+      '<p class="f00-lead">Eight short questions, one at a time. About two minutes.</p>' +
+      '<span class="f00-intro-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>', false);
+    const page = flow.page;
+    let gone = false;
+    const done = () => {
+      if (gone) return; gone = true; clearTimeout(timer); page.removeEventListener('click', done);
+      if (flow !== mine || !mine.layer.isConnected) return;
+      mine.layer.classList.remove('is-intro'); then();
+    };
+    const timer = setTimeout(done, still ? 1400 : 3200);
+    page.addEventListener('click', done);
+  }
+
   /* Open the flow: at the summary ('reveal'), at one question (0 to 7), or where she left off. */
   function open(where) {
     if (flow && flow.layer.isConnected) return;
@@ -458,7 +503,7 @@
     const top = layer.querySelector('.c-flow-top');
     top.querySelector('.c-x')?.remove();
     top.insertAdjacentHTML('beforeend', '<button type="button" class="f00-exit" data-f00-exit>Save &amp; exit</button>');
-    flow = { layer, body: layer.querySelector('.c-flow-body'), at: 0, from: '', trail: [], fresh: new Set(SCENES.map((s, i) => f.done[s.id] ? i : -1).filter(i => i >= 0)) };
+    flow = { layer, body: layer.querySelector('.c-flow-body'), at: 0, from: '', trail: [], walk: where === 'walk', fresh: new Set(SCENES.map((s, i) => f.done[s.id] ? i : -1).filter(i => i >= 0)) };
     layer.addEventListener('click', onClick);
     layer.addEventListener('input', onInput);
     layer.addEventListener('change', onChange);
@@ -467,9 +512,13 @@
     new MutationObserver((_, o) => { if (!layer.isConnected || layer.classList.contains('is-closing')) { o.disconnect(); if (flow === mine) { mine.dispose && mine.dispose(); flow = null; } } }).observe(layers(), { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
     // A number opens that question; 'resume' the first one still open; nothing at all, the summary once Candle 00 is
     // lit. With all eight answered every way in lands on the summary.
+    // 'walk' starts at the first question and shows all eight in order, then the summary and the ceremony.
+    // Ember's loading screen comes first on a walk-through, and the first time she opens Candle 00 on this device.
+    if (where === 'walk') return intro(() => go(0, false));
     const k = typeof where === 'number' ? where : firstOpen(f);
-    if (where === 'reveal' || k < 0 || (where === undefined && isLit())) reveal(false);
-    else go(k, false);
+    const start = () => { if (where === 'reveal' || k < 0 || (where === undefined && isLit())) reveal(false); else go(k, false); };
+    if (!isLit() && !record().met && where !== 'reveal' && typeof where !== 'number') { keepRecord({ ...record(), met: true }); return intro(start); }
+    start();
   }
   const layers = () => document.getElementById('layers') || document.body;
 
@@ -500,8 +549,9 @@
     return '<button type="button" class="f00-badge' + (lit ? ' is-lit' : '') + '" data-cx="foundation00Badge" data-id="" aria-label="Candle 00, My Foundation, ' + esc(lit ? 'set' : p.answered + ' of ' + TOTAL + ' answered') + '">' +
       '<span class="f00-badge-flame">' + FLAME(lit, 18) + '</span><b>00</b><span class="f00-badge-name">Foundation</span><small>' + esc(state) + (lit ? ' ' + TICK : '') + '</small><span class="f00-badge-go" aria-hidden="true">›</span></button>';
   };
-  /* data-id: '' (the summary once lit, else the first open question), 'resume', 'reveal' or a question number 0-7. */
-  ui.actions.foundation00 = id => open(id === 'reveal' || id === 'resume' ? id : /^[0-7]$/.test(id || '') ? Number(id) : undefined);
+  /* data-id: '' (the summary once lit, else the first open question), 'resume', 'reveal', 'walk' (every question in
+     order, then the ceremony, even when lit) or a question number 0-7. */
+  ui.actions.foundation00 = id => open(id === 'reveal' || id === 'resume' || id === 'walk' ? id : /^[0-7]$/.test(id || '') ? Number(id) : undefined);
   ui.actions.foundation00Badge = () => { if (isLit() && ui.actions.foundation) ui.actions.foundation(); else open(); };
   ui.foundation00 = { open, isLit, facts: g => facts(g || host().guide()), scenes: SCENES.map(s => s.id) };
 })(window.MMConnected);

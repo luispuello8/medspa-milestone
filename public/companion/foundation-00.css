@@ -122,3 +122,33 @@
 .f00-exit{white-space:nowrap;flex:none}
 .f00-flow .c-flow-tag{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:370px){.f00-tag-more{display:none}}
+
+/* Ember's loading screen (Lu, December 9): Ember holds a tablet while her plan fills in, then the first question.
+   Four lines tick in, the 00 candle lights. A tap skips it. Still when she prefers reduced motion. */
+.f00-intro{align-items:center;justify-content:center;gap:12px;min-height:100%;padding:24px 24px 56px;box-sizing:border-box;text-align:center;cursor:pointer}
+.f00-intro h2{margin:0;max-width:15ch;font:600 clamp(30px,8.6vw,38px)/1.06 var(--font-display,"Cormorant Garamond",Georgia,serif);color:#2a1e23;letter-spacing:-.01em;text-wrap:balance}
+.f00-intro .f00-lead{margin:0;max-width:30ch}
+.f00-intro-art{position:relative;width:min(300px,76vw);aspect-ratio:220/170;margin:0 auto 46px;animation:f00-bob 2.6s ease-in-out .4s infinite alternate}
+.f00-intro-art svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 18px 24px #3b142426)}
+.f00-intro-ember{position:absolute;left:-9%;bottom:-13%;width:40%;height:auto;filter:drop-shadow(0 8px 12px #c2703a47);animation:f00-peek .8s cubic-bezier(.3,1.5,.5,1) both}
+.f00-intro-arms{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;animation:f00-peek .8s cubic-bezier(.3,1.5,.5,1) both}
+.f00-intro-wave{transform-box:fill-box;transform-origin:80% 100%;animation:f00-wave 1.4s ease-in-out .9s 2}
+.f00-t-bar{transform-box:fill-box;transform-origin:left center;transform:scaleX(0);animation:f00-fill .55s ease-out forwards}
+.f00-t-tick{opacity:0;animation:f00-tick .3s ease-out forwards}
+.f00-t-flame{opacity:0;transform-box:fill-box;transform-origin:50% 100%;animation:f00-light .7s ease-out 2.4s forwards}
+.f00-intro-dots{display:flex;gap:7px;margin-top:6px}
+.f00-intro-dots i{width:7px;height:7px;border-radius:50%;background:#d4a35a;opacity:.3;animation:f00-dot 1.2s ease-in-out infinite}
+.f00-intro-dots i:nth-child(2){animation-delay:.2s}.f00-intro-dots i:nth-child(3){animation-delay:.4s}
+@keyframes f00-bob{to{transform:translateY(-7px)}}
+@keyframes f00-peek{from{opacity:0;transform:translateY(22px) scale(.85)}}
+@keyframes f00-fill{to{transform:scaleX(1)}}
+@keyframes f00-tick{to{opacity:1}}
+@keyframes f00-light{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+@keyframes f00-wave{25%{transform:rotate(-14deg)}75%{transform:rotate(10deg)}}
+@keyframes f00-dot{50%{opacity:1;transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){
+  .f00-intro-art,.f00-intro-ember,.f00-intro-arms,.f00-intro-wave,.f00-intro-dots i{animation:none}
+  .f00-intro-dots i{opacity:.7}
+  .f00-t-bar{animation:none;transform:none}
+  .f00-t-tick,.f00-t-flame{animation:none;opacity:1}
+}

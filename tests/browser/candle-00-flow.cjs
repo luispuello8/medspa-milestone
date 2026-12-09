@@ -10,6 +10,10 @@
 //     this device only, and nothing is counted as $0. At 320 px nothing runs off the side.
 //  4. With motion on, the lit candle travels from the ceremony to the 00 line on My Road, by their places on screen.
 //  5. The example founder (Emma) reads as set: her Today is unchanged and the 00 line opens My Profile.
+//  6. Walk through onboarding (Lu, December 9): from My Profile, a set foundation shows Ember's loading screen, all eight
+//     questions in order (answered ones too), then the summary, and the ceremony plays again on purpose. Her answers do
+//     not change. Ember's loading screen also comes first the first time she opens Candle 00 on a device (part 1); a tap
+//     skips it (part 3), and it does not come back (part 3, resume).
 // ENGINE=webkit runs it in WebKit; MM_TEST_STAGING=1 runs it on the test site. MM_SHOT_DIR=<dir> saves screenshots.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -79,7 +83,13 @@ async function walk(browser, f) {
     // One count for Today, the dial and My Profile.
     assert.deepEqual(await page.evaluate(() => MMConnected.foundation00Progress()), {done: false, answered: 1, total: 8});
 
-    await card.locator('[data-cx=foundation00]').click(); await page.calm();
+    // Ember's loading screen first (Lu, December 9): Ember holds a tablet with her plan, then the first question on its own.
+    await card.locator('[data-cx=foundation00]').click();
+    await page.locator('.f00-flow .f00-intro').waitFor();
+    assert.equal(await page.locator('.f00-intro img[src*="/images/ember/"]').count(), 1, 'Ember is on the loading screen');
+    assert.match(await page.locator('.f00-intro h2').innerText(), /Ember is getting your plan ready/);
+    await page.shot('c00-intro');
+    await page.locator('.f00-flow [data-f00-scene=name]').waitFor({timeout: 4000}); await page.calm();
     assert.equal(await page.scene(), 'name', 'the first open question: her name');
     const go = page.locator('.f00-flow [data-f00-next]');
     assert.equal(await go.isDisabled(), true, 'no name, no Continue');
@@ -191,7 +201,9 @@ async function deciding(browser, f) {
     await page.fits('Today');
     assert.match(await page.locator('.f00-card').innerText(), /3 of 8[\s\S]*Next: practice name/i);
     await page.locator('.f00-card [data-cx=foundation00]').click(); await page.calm();
-    assert.equal(await page.scene(), 'practice', 'name, role and state are carried forward');
+    assert.equal(await page.scene(), 'intro', 'the first time on this device, Ember’s loading screen');
+    await page.locator('.f00-intro').click(); await page.calm();
+    assert.equal(await page.scene(), 'practice', 'a tap skips it; name, role and state are carried forward');
     await page.fits('practice name');
     const go = page.locator('.f00-flow [data-f00-next]');
     assert.equal(await go.isDisabled(), true);
@@ -254,6 +266,7 @@ async function flight(browser, f) {
   const page = await open(browser, f, {motion: true, plan: {...planFor(f, {role: 'np', region: 'Ohio', target: f.G.addDays(f.D, 120)}), firstName: 'Lia'}});
   try {
     await page.evaluate(() => MMConnected.actions.foundation00()); await page.calm();
+    await page.locator('.f00-intro').click(); await page.calm();
     await page.locator('[data-f00-practice]').click(); await page.calm(); await page.next();
     await page.locator('[data-f00-space=lease]').click(); await page.calm(); await page.next();
     await page.locator('[data-f00-strategy=elevated]').click(); await page.calm(); await page.next();
@@ -286,6 +299,41 @@ async function sample(browser, f) {
   } finally { await page.close(); }
 }
 
+// 6. Walk through onboarding, from My Profile.
+async function walkthrough(browser, f) {
+  const page = await open(browser, f, {plan: {...planFor(f, {role: 'np', region: 'Ohio', target: f.G.addDays(f.D, 120)}), firstName: 'Lia'}});
+  try {
+    const before = await page.evaluate(() => {
+      const h = MMCompanionHost, G = h.G, K = h.knowledge, d = h.today();
+      h.change(p => G.setBlank(p, K, 'practice_name', 'Glow Studio'), true);
+      h.change(p => G.choose(p, K, 'dec:space-type', 'suite', d), true);
+      h.change(p => G.setFoundation(p, K, 'strategy', 'lean'), true);
+      h.change(p => G.setCapital(p, 10000), true);
+      h.change(p => G.setFoundation(p, K, 'priority', 'startup'), true);
+      h.keep('foundation:00', {litOn: d});
+      return JSON.stringify(h.guide().foundation.answers);
+    });
+    await page.locator('.th-profile:visible summary').first().click();
+    await page.locator('.th-profile[open] [data-cx=foundation]').click(); await page.calm();
+    const walkLine = page.layer().locator('.cx-c00-walk');
+    assert.match(await walkLine.innerText(), /Walk through onboarding/);
+    await walkLine.click(); await page.calm();
+    assert.equal(await page.scene(), 'intro', 'a walk-through starts with Ember’s loading screen');
+    await page.locator('.f00-intro').click(); await page.calm();
+    const seen = [await page.scene()];
+    for (let i = 0; i < 8; i++) { await page.next(); seen.push(await page.scene()); }
+    assert.deepEqual(seen, ['name', 'practice', 'role', 'location', 'model', 'strategy', 'budget', 'date', 'reveal'], 'every question in order, answered ones too');
+    const done = page.locator('.f00-flow [data-f00-complete]');
+    assert.equal((await done.innerText()).trim(), 'Complete my foundation', 'a walk-through ends with the candle, even when set');
+    await done.click(); await page.calm();
+    assert.equal(await page.locator('.f00-flow .mmc-ceremony-page').count(), 1, 'the ceremony plays again on purpose');
+    await page.locator('[data-f00-road]').click(); await page.calm();
+    await page.locator('#stage .f00-badge.is-lit').waitFor();
+    assert.equal(await page.evaluate(() => JSON.stringify(MMCompanionHost.guide().foundation.answers)), before, 'her answers did not change');
+    assert.deepEqual(page.errors, []);
+  } finally { await page.close(); }
+}
+
 (async () => {
   const f = await import('../fixtures/connected-lib.mjs');
   if (shots) fs.mkdirSync(shots, {recursive: true});
@@ -297,5 +345,6 @@ async function sample(browser, f) {
     if (part('deciding')) { await deciding(browser, f); console.log(engine + ' 320px: Still deciding paths complete, kept on this device, nothing runs off the side'); }
     if (part('flight')) { await flight(browser, f); console.log(engine + ' 390px: the lit candle travels from the ceremony to My Road'); }
     if (part('sample')) { await sample(browser, f); console.log(engine + ' 390px: the example founder reads as set'); }
+    if (part('walkthrough')) { await walkthrough(browser, f); console.log(engine + ' 390px: Walk through onboarding shows all eight in order, then the candle again'); }
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exit(1); });
