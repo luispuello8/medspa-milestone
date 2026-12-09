@@ -1,0 +1,27 @@
+name: Founder staging audit
+on:
+  push:
+    branches: [chatgpt/founder-audit-168]
+permissions:
+  contents: read
+jobs:
+  sample-walk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Read staging version
+        run: curl -fsS --max-time 20 https://test.medspamilestone.com/build.json | tee /tmp/staging.json && node -e "const b=require('/tmp/staging.json'); console.log('Served build', b.build, 'commit', b.commit)"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix /tmp/audit-tools playwright@1.55.0 && /tmp/audit-tools/node_modules/.bin/playwright install --with-deps chromium webkit
+      - name: Exercise fresh browser contexts on staging
+        env:
+          PLAYWRIGHT_MODULE: /tmp/audit-tools/node_modules/playwright
+          MM_TEST_STAGING: '1'
+        run: |
+          node tests/browser/mvp-acceptance.cjs
+          ENGINE=webkit node tests/browser/mvp-acceptance.cjs
