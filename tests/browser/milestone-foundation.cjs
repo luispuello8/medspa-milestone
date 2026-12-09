@@ -28,8 +28,8 @@ async function check(browser,width,f) {
     assert.equal(await page.locator('.th-home .cinema-staircase.is-four .cinema-tier').count(),4);assert.equal(await page.locator('.cx-workspaces').count(),0);
     const focus=(await page.evaluate(()=>MMCompanionHost.guide())).candleFocus;assert.equal(await page.locator('.cinema-tier.is-current').count(),focus.candle?1:0);
     assert.equal(await page.locator('.cinema-next').count(),0);
-    // Build 121 hides the hero's own count in the Journey tab; the Ember line above it carries the count.
-    assert.match(await page.locator('.th-ember-line').innerText(),new RegExp('^'+focus.lit+' of 7 candles lit'));
+    // Build 121 hides the hero's own count in the Journey tab; Build 161 (My Road): the facts row carries the count.
+    assert.match(await page.locator('.tj-facts').innerText(),new RegExp(focus.lit+' of 7 lit'));
     await page.locator('.th-tools summary').click();await page.locator('.th-tools [data-cx=foundation]').click();await top().locator('[data-foundation-field="region"]').click();
     await top().locator('select').selectOption('Rhode Island');await top().getByRole('button',{name:'Save answer'}).click();
     await page.waitForFunction(()=>MMCompanionHost.guide().foundation.answers.region==='Rhode Island');

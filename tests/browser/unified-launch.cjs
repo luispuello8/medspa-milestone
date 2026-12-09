@@ -50,51 +50,43 @@ async function run(){
       const page=await open(browser,width,f,p);
       const top=()=>page.locator('.c-layer.is-open').last();
       const nav=id=>page.locator('.c-nav [data-v='+id+']').click();
-      const refs=()=>page.evaluate(()=>JSON.parse(MMCompanionHost.recall('today:cards')));
-      const before=await refs();
+      const refs=()=>page.evaluate(()=>JSON.parse(MMCompanionHost.recall('today:cards')||'{}'));
       await capture(page,width,'today');
-      // Build 142: Today shows one card, so Edit Today has no slot tabs. A staged choice is kept only on Save Today.
-      // Closing discards it and Undo restores the card after reload.
-      assert.equal(before.order.length,1);
+      // Build 161 (Today | My Road): Today shows one card. Edit Today goes to My Road, where she lines up to three tasks
+      // (Today's plan, kept on this device); the first is the card on Today. Lining up changes nothing in her plan.
       assert.equal(await page.locator('.tc-deck > article').count(),1);
-      assert.equal(await page.locator('.tc-pos, .tc-dots, .tc-arrow, [data-slide-to]').count(),0);
-      async function editTwo(){
-        await page.locator('.tc-card:not([inert]) [data-cx=todaySwap]').click();
-        assert.equal(await top().locator('[data-edit-slot]').count(),0);
-        assert.equal(await top().locator('[data-edit-filter]').count(),5);
-        await top().locator('[data-edit-filter=space]').click();
-        await top().locator('[data-pick*="step:space-included"]').first().click();
-        assert.deepEqual(await refs(),before);
-      }
-      await editTwo();
-      await top().getByRole('button',{name:'Close',exact:true}).first().click();
-      await page.locator('.le-editor').waitFor({state:'detached'});
-      assert.deepEqual(await refs(),before);
-      await editTwo();
-      await top().locator('[data-save-today]').click();
-      await page.locator('.le-editor').waitFor({state:'detached'});
-      const both=await refs();
-      assert.equal(both.order.length,1);
-      assert.notEqual(both.order[0],before.order[0]);
-      assert.match(both.picks[0],/space-included/);
+      assert.equal(await page.locator('.tc-dots, .tc-arrow, [data-slide-to]').count(),0);
+      assert.deepEqual((await refs()).picks||[],[]);
+      const planOf=()=>page.evaluate(()=>JSON.stringify(MMCompanionHost.guide().roadmap.items.map(i=>[i.id,i.done,i.week||''])));
+      const planBefore=await planOf();
+      await page.locator('.tc-card [data-cx=todayEdit]').first().click();
+      await page.locator('.mr-tray').waitFor();
+      await page.locator('.hs-window [data-cx=homeWindow][data-id=launch]').click();
+      await page.locator('.hs-pillar[data-id=space]').click();
+      const adds=page.locator('.mr-chapter .mr-add');
+      const first=await adds.nth(0).getAttribute('data-id'), second=await adds.nth(1).getAttribute('data-id');
+      await adds.nth(0).click();
+      await page.locator('.mr-chapter .mr-add').first().click();
+      assert.deepEqual((await refs()).picks,[first,second]);
+      assert.equal(await page.locator('.mr-chapter .mr-chip.is-on').count(),2);
+      await capture(page,width,'my-road');
+      // The arrow moves the second task to Now; a reload keeps her order.
+      await page.locator('.mr-slot .mr-up').first().click();
+      assert.deepEqual((await refs()).picks,[second,first]);
       await page.reload();
       await nav('today');
-      assert.deepEqual(await refs(),both);
-      await page.getByRole('button',{name:'Undo',exact:true}).click();
-      assert.deepEqual(await refs(),before);
-      await page.locator('.tc-card:not([inert]) [data-cx=todaySwap]').click();
-      await top().locator('[data-edit-filter="space"]').click();
-      await capture(page,width,'edit-today');
-      await top().locator('[data-pick*="step:space-included"]').first().click();
-      assert.deepEqual((await refs()).order,before.order);
-      await top().locator('[data-save-today]').click();
-      await page.locator('.le-editor').waitFor({state:'detached'});
-      const after=await refs();
-      assert.equal(after.order.length,1);
-      assert.match(after.picks[0],/space-included/);
-      // Build 146: the card opens the task as one "Ask and wait" sheet, on her chosen suite. Answered completes it and
+      assert.deepEqual((await refs()).picks,[second,first]);
+      const card=page.locator('.tc-card[data-state=pick]');
+      assert.match(await card.innerText(),/Your pick\s*1 of 2/);
+      assert.equal(await card.getAttribute('data-ref'),second);
+      assert.match(await page.locator('.tc-next').innerText(),/Next up:/);
+      assert.equal(await planOf(),planBefore,'lining up tasks does not change her plan');
+      // Build 146: the rent task opens as one "Ask and wait" sheet, on her chosen suite. Answered completes it and
       // the sheet's own line says so (task sheet standard: one true line after she acts, replacing the payoff card).
-      await page.locator('.tc-card:not([inert]) .tc-actions button').first().click();
+      await nav('milestone');
+      if(await page.locator('.mt-chapter').count())await page.locator('.mt-chapter .cx-back[data-cx=tile]').click();
+      await page.locator('[data-cx=tile][data-id=space]').click();
+      await page.locator('.cx-list [data-act=week-item][data-v="step:space-included"]').first().click();
       const sheet=page.locator('.task-contract-sheet.is-open');
       await sheet.waitFor();
       assert.equal(await page.locator('.c-layer.is-open').count(),1);
@@ -149,7 +141,7 @@ async function run(){
       assert.deepEqual(finish.errors,[]);
       await capture(finish,width,'finish-line');
       await finish.close();
-      console.log(width+'px: grouped edit, atomic save, stable slots, suite payoff, focus and reload passed');
+      console.log(width+'px: Today plan on My Road, order kept on reload, suite payoff, focus and reload passed');
     }
   }finally{await browser.close();}
 }

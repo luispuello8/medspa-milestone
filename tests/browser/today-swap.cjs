@@ -1,16 +1,19 @@
 // Build 120: the founder's approved Today card swap (December 7), walked as the brief asks.
 // Build 142: Today shows ONE card (the founder, December 7: "power of one, we are still showing 3 things here").
-// No count, no dots, no arrows, no slot tabs; Edit Today chooses another step for the one card.
-//  1. Ruby: Today is the one step Ember ranks first (her landlord follow-up). She swaps it for "Ask what the rent
-//     includes" for Suite B, sees Your pick and the confirmation, Undo, swaps again, opens the questions on Suite B,
-//     returns, reloads: Suite B is still her pick, the delivery is still on its calendar date, the follow-up is still
-//     on record, and Money and readiness have not moved.
-//  2. Mark received is its own action: she puts the delivery on Today, the order is received and joins her practice,
-//     and Ember's first step is the card again.
-//  3. (Retired with Task options in Build 151: Add to Today from a step in My Milestone. See below.)
-//  4. A founder with one task left: one card, no Edit Today.
+// Build 161 (Today | My Road, the founder's brief, December 8): Edit Today goes to My Road, where she lines up to
+// three tasks for Today (Today's plan, kept on this device). The first is the card on Today ("Your pick"), the next
+// wait their turn ("Next up"). Lining up only changes which tasks she sees first.
+//  1. Ruby: Today is her landlord follow-up, due today. Edit Today opens My Road with Today's plan in view; she lines
+//     up three Space & Room tasks, a fourth asks which one it replaces, the arrow moves one to Now, the cross takes one
+//     off. Back on Today: Your pick, 1 of 2, Next up. Reload: the same. Money, readiness, the follow-up and the
+//     delivery have not moved, and the delivery is still on its day.
+//  2. Mark received is its own action on the delivery card; with nothing lined up and nothing due, Today offers three
+//     ways to start, one per chapter, and Start puts one on Today.
+//  3. When the task she lined up is done and nothing else is lined up, Ember's next task shows as a preview: Start this
+//     task, or Skip to another.
+//  4. A founder with one task left: one way to start, no Edit Today.
 // At 375 x 812 (and 320 for the narrow check) and 1280. MM_TEST_STAGING=1 runs it on https://test.medspamilestone.com.
-// SHOTS=<folder> saves before / sheet / after at 375.
+// SHOTS=<folder> saves before / My Road / after at 375.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -48,22 +51,19 @@ async function open(browser, width, f, plan, height = 812) {
   page.text = async loc => (await loc.innerText()).replace(/\s+/g, ' ').trim();
   page.oneCard = async () => {
     assert.equal(await page.locator('.tc-deck > article').count(), 1, 'Today shows one card');
-    assert.equal(await page.locator('.tc-pos, .tc-dots, .tc-arrow, [data-slide-to]').count(), 0, 'no count, no dots, no arrows');
+    assert.equal(await page.locator('.tc-dots, .tc-arrow, [data-slide-to]').count(), 0, 'no dots, no arrows');
     assert.ok(await page.locator('.tc-deck').evaluate(el => el.scrollWidth <= el.clientWidth + 1), 'nothing to swipe to');
   };
-  // Edit Today > find the step under its milestone > Save Today.
-  page.putOnToday = async name => {
-    await page.card().locator('.tc-swap').click();
-    const sheet = page.locator('.c-layer.is-open').last();
-    for (const id of await sheet.locator('[data-edit-filter]').evaluateAll(list => list.map(b => b.dataset.editFilter))) {
-      await sheet.locator('[data-edit-filter="' + id + '"]').click();
-      const option = sheet.locator('[data-pick]').filter({hasText: name});
-      if (!await option.count()) continue;
-      await option.first().click(); await sheet.locator('[data-save-today]').click();
-      await page.locator('.le-editor').waitFor({state: 'detached'}); await page.waitForTimeout(350); return;
-    }
-    assert.fail(name + ' is not offered in Edit Today');
+  page.picks = () => page.evaluate(() => (JSON.parse(MMCompanionHost.recall('today:cards') || '{}').picks) || []);
+  // Edit Today (or Or pick on My Road) > a candle > + Today.
+  page.road = async () => { await page.locator('.tc-card:not([inert]) [data-cx=todayEdit]').first().click(); await page.locator('.mr-tray').waitFor(); };
+  page.candle = async id => {
+    const pillar = page.locator('.hs-pillar[data-id=' + id + ']');
+    if (!await pillar.count()) await page.locator('.hs-window [data-cx=homeWindow]:not([aria-pressed=true])').click();
+    await page.locator('.hs-pillar[data-id=' + id + ']').click();
+    await page.locator('.mr-chapter[data-chapter=' + id + ']').waitFor();
   };
+  page.back = async () => { await page.locator('[data-cx=todayBack]').click(); await page.waitForTimeout(350); };
   page.noOverflow = async () => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no sideways scroll');
   page.aboveNav = async loc => {
     const box = await loc.boundingBox(), nav = await page.locator('.c-nav').boundingBox();
@@ -87,16 +87,15 @@ function ruby(f) {
   return p;
 }
 
-async function swapWalk(browser, width, f, seen) {
+async function roadWalk(browser, width, f, seen) {
   const page = await open(browser, width, f, ruby(f));
   const say = (what) => { if (width === 375) seen.push(what); };
   try {
     const before = await page.g();
-    assert.equal(before.today.size, 1, 'the engine gives Today one card');
-    // Before: one card, the step Ember ranks first (her landlord follow-up). No count, no dots, no arrows.
+    // Before: one card, her landlord follow-up (due today). No dots, no arrows.
     await page.oneCard();
     let card = await page.text(page.card());
-    assert.match(card, /^Recommended Edit Today/);
+    assert.match(card, /^Follow up Edit Today/);
     assert.match(card, /Is laundry included in the rent\?/);
     assert.match(card, /Log reply/);
     await page.aboveNav(page.locator('.tc-card:not([inert]) .tc-actions'));
@@ -104,80 +103,86 @@ async function swapWalk(browser, width, f, seen) {
     say('Before: ' + card);
     if (shots && width === 375) await page.screenshot({path: path.join(shots, 'today-swap-1-before-375.png')});
 
-    // The sheet: what is on Today now, then ready steps by milestone. One card, so no slot tabs.
-    await page.locator('.tc-card:not([inert]) .tc-swap').click();
-    const sheet = page.locator('.c-layer.is-open').last();
-    assert.match(await page.text(sheet), /Edit Today/);
-    assert.match(await page.text(sheet.locator('.le-current')), /^On Today now: Is laundry included in the rent\?/);
-    assert.doesNotMatch(await page.text(sheet), /Card \d/);
-    await sheet.locator('[data-edit-filter=space]').click();
-    const suiteB = sheet.locator('[data-pick]').filter({hasText: 'Ask what the rent includes'}).filter({hasText: 'Suite B'});
-    assert.equal(await suiteB.count(), 1);
-    assert.equal(await sheet.locator('[data-edit-slot]').count(), 0, 'one card, so no slot tabs');
-    assert.equal(await sheet.locator('[data-edit-filter]').count(),5);
-    say('Sheet: ' + (await sheet.locator('[data-pick] span').allInnerTexts()).join(' | '));
-    if (shots && width === 375) await page.screenshot({path: path.join(shots, 'today-swap-2-sheet-375.png')});
-    // Dismissing it leaves the card in place.
-    await sheet.locator('.cx-close').click();
-    await page.waitForTimeout(350);
-    assert.match(await page.text(page.card()), /Is laundry included in the rent\?/);
+    // Edit Today: My Road, with Today's plan in view and three open slots.
+    await page.road();
+    await page.waitForFunction(() => document.activeElement && document.activeElement.id === 'mr-tray-title'); // focus on Today's plan
+    assert.equal(await page.locator('.mr-slot.is-empty').count(), 3);
+    assert.equal(await page.locator('[data-cx=todayPeriod][data-id=journey]').getAttribute('aria-pressed'), 'true');
+    // The Space & Room candle: Up next, two or three tasks, each with + Today; what she decided there.
+    await page.candle('space');
+    const chapter = page.locator('.mr-chapter');
+    assert.match(await page.text(chapter), /^Up next in Space & Room \d+ of \d+ done/);
+    assert.match(await page.text(chapter), /What you decided\s*·?\s*A salon suite in a shared building/i);
+    const refs = await chapter.locator('.mr-add').evaluateAll(list => list.map(b => b.dataset.id));
+    assert.equal(refs.length, 3, 'three tasks to add');
+    for (const ref of refs) await chapter.locator('.mr-add[data-id="' + ref + '"]').click();
+    assert.deepEqual(await page.picks(), refs, 'Today\'s plan, in the order she added them');
+    assert.equal(await chapter.locator('.mr-chip.is-on').count(), 3);
+    assert.match(await page.text(chapter.locator('.mr-chip.is-on').first()), /^On Today · #1$/);
+    say('My Road: ' + await page.text(page.locator('.mr-tray')));
+    if (shots && width === 375) { await page.locator('.mr-tray').scrollIntoViewIfNeeded(); await page.screenshot({path: path.join(shots, 'today-swap-2-road-375.png')}); }
+    // A fourth: Today is full, so she chooses which one it replaces. The cross keeps Today as it is.
+    await page.candle('business');
+    const fourth = await page.locator('.mr-chapter .mr-add').first().getAttribute('data-id');
+    await page.locator('.mr-chapter .mr-add').first().click();
+    const chooser = page.locator('.mr-replace');
+    assert.match(await page.text(chooser), /Replace which\? #1 #2 #3/);
+    assert.deepEqual(await page.picks(), refs, 'nothing changes until she chooses');
+    await page.locator('[data-cx=roadReplaceCancel]').click();
+    assert.equal(await page.locator('.mr-replace').count(), 0);
+    await page.locator('.mr-chapter .mr-add').first().click();
+    await page.locator('[data-cx=roadReplace][data-id="1"]').click();
+    assert.deepEqual(await page.picks(), [refs[0], fourth, refs[2]], 'the fourth takes slot 2');
+    // The arrow moves slot 3 to Now; the cross takes slot 2 off.
+    await page.locator('.mr-slot').nth(2).locator('[data-cx=roadUp]').click();
+    assert.deepEqual(await page.picks(), [refs[2], refs[0], fourth]);
+    await page.locator('.mr-slot').nth(2).locator('[data-cx=roadRemove]').click();
+    assert.deepEqual(await page.picks(), [refs[2], refs[0]]);
+    await page.noOverflow();
 
-    // Swap, then Undo straight away.
-    await page.locator('.tc-card:not([inert]) .tc-swap').click();
-    await sheet.locator('[data-edit-filter=space]').click();
-    await suiteB.click();
-    await sheet.locator('[data-save-today]').click();
-    await page.waitForTimeout(350);
+    // Back on Today: her pick, 1 of 2, and what is next.
+    await page.back();
+    await page.oneCard();
     card = await page.text(page.card());
-    assert.match(card, /^Your pick Edit Today/);
-    assert.match(card, /Ask what the rent includes/);
-    assert.match(card, /Suite B/);
-    assert.match(card, /Open questions/);
-    assert.match(card, /Suite B added to Today Undo/);
-    assert.match(await page.text(page.card().locator('.tc-done small')), /Your follow-up on Is laundry included in the rent\? is still on /);
-    await page.oneCard();
-    await page.locator('.tc-card:not([inert]) [data-cx=todayUndo]').click();
-    await page.waitForTimeout(200);
-    assert.match(await page.text(page.card()), /^Recommended Edit Today .*Is laundry included in the rent\?/, 'Undo puts her follow-up back');
-    await page.oneCard();
-
-    // Swap again and keep it.
-    await page.locator('.tc-card:not([inert]) .tc-swap').click();
-    await sheet.locator('[data-edit-filter=space]').click();
-    await suiteB.click();
-    await sheet.locator('[data-save-today]').click();
-    await page.waitForTimeout(350);
+    assert.match(card, /^Your pick 1 of 2 Edit Today/);
+    assert.equal(await page.card().getAttribute('data-ref'), refs[2]);
+    assert.match(await page.text(page.locator('.tc-next')), /^Next up: .+ View queue$/);
     await page.aboveNav(page.locator('.tc-card:not([inert]) .tc-actions'));
-    say('After: ' + (await page.text(page.card())) + ' · Ember: ' + (await page.text(page.card().locator('.tc-done small'))));
+    say('After: ' + card + ' · ' + await page.text(page.locator('.tc-next')));
     if (shots && width === 375) await page.screenshot({path: path.join(shots, 'today-swap-3-after-375.png')});
+    // Lining up changed nothing in her plan.
     const after = await page.g();
     assert.equal(after.homeJourney.readiness, before.homeJourney.readiness, 'readiness');
     assert.equal(JSON.stringify(after.money.monthly), JSON.stringify(before.money.monthly), 'Money');
     assert.equal(after.shop.needs.find(n => n.id === 'skincare').buy.status, 'ordered', 'the order is still waiting');
     assert.deepEqual(after.roadmap.callbacks.map(r => [r.key, r.date]), before.roadmap.callbacks.map(r => [r.key, r.date]), 'the follow-up');
+    assert.deepEqual(after.roadmap.items.map(i => [i.id, i.done, i.week || '']), before.roadmap.items.map(i => [i.id, i.done, i.week || '']), 'her steps');
+    // View queue goes back to My Road.
+    await page.locator('.tc-next [data-cx=todayEdit]').click();
+    await page.locator('.mr-tray').waitFor();
+    await page.locator('[data-cx=todayBack]').click();
 
-    // Open questions: the guided questions for Suite B. Back on Today and reload.
-    await page.locator('.tc-card:not([inert]) [data-cx=todayOpen]').click();
+    // Open task opens it; back on Today and reload.
+    await page.locator('.tc-card:not([inert]) .tc-actions .fl-primary').click();
     const task = page.locator('.c-layer.is-open').last();
-    assert.match(await page.text(task), /Suite B/);
-    assert.match(await page.text(task.locator('.rq-suites [aria-pressed=true], .rq-suites .is-on, .rq-suites [aria-current]').first()).catch(() => 'Suite B'), /Suite B/);
-    say('Open questions: ' + (await page.text(task)).slice(0, 160));
-    await task.getByRole('button',{name:'Close',exact:true}).first().click();
+    await task.waitFor();
+    say('Open task: ' + (await page.text(task)).slice(0, 120));
+    await task.getByRole('button', {name: 'Close', exact: true}).first().click();
     await page.waitForTimeout(350);
     await page.reload();
     await page.locator('nav [data-v=today]').click();
     await page.oneCard();
-    card = await page.text(page.card());
-    assert.match(card, /^Your pick Edit Today/, 'after reload, still her pick');
-    assert.match(card, /Ask what the rent includes/);
-    assert.match(card, /Undo/, 'the confirmation is for the moment of the swap');
+    assert.deepEqual(await page.picks(), [refs[2], refs[0]], 'after reload, Today\'s plan is the same');
+    assert.equal(await page.card().getAttribute('data-ref'), refs[2]);
     const g = await page.g();
     const delivery = g.calendar.events.find(e => e.kind === 'delivery' && e.ref === 'skincare');
     assert.ok(delivery && delivery.date === f.D, 'the delivery is still on its calendar date');
-    // The calendar sheet lists it on that day.
+    // The day sheet lists the delivery and the follow-up on their day.
     await page.locator('.fu-week button.current').click();
-    assert.match(await page.text(page.locator('.c-layer.is-open').last()), /Check Circadia delivery/, 'not on the Today card, still on its day (Build 121)');
-    say('After reload: ' + card + ' · calendar: Delivery: Circadia on ' + delivery.date);
+    const day = await page.text(page.locator('.c-layer.is-open').last());
+    assert.match(day, /Check Circadia delivery/, 'not on the Today card, still on its day (Build 121)');
+    assert.match(day, /Follow up/);
+    say('After reload: ' + await page.text(page.card()) + ' · calendar: Delivery: Circadia on ' + delivery.date);
     assert.deepEqual(page.errors, []);
   } finally { await page.close(); }
 }
@@ -249,14 +254,23 @@ async function homeDrawers(browser,width,f) {
   } finally {await page.close();}
 }
 
+// Her delivery is due today and she has nothing lined up.
+function delivery(f) {
+  const {G, K, D} = f;
+  let p = f.vision();
+  for (const [name, visit, amount] of [['Signature facial', 'signature', 95], ['Hydro facial', 'hydro', 165]])
+    p = G.setOffering(p, K, {name, service: 'skin', kind: 'treatment', approaches: ['hands-on'], visit: 'trt:' + visit, minutes: 60, amount, status: 'ready'}, D);
+  p = G.setSpace(p, 's1', {name: 'Suite A', rent: 1450});
+  return G.setBuy(p, K, 'skincare', {status: 'ordered', product: 'MMV-036', orderedOn: '2026-11-30', eta: D}, D);
+}
+
 async function received(browser, width, f) {
-  const page = await open(browser, width, f, ruby(f));
+  const page = await open(browser, width, f, delivery(f));
   try {
-    // The delivery is not Ember's first step, so she puts it on Today herself.
-    await page.putOnToday('Check Circadia delivery');
+    // The delivery is the card: it is due today.
     await page.oneCard();
     const card = await page.text(page.card());
-    assert.match(card, /^Your pick Edit Today/);
+    assert.match(card, /^Expected today Edit Today/);
     assert.match(card, /Check Circadia delivery/);
     assert.match(card, /Mark received/); assert.match(card, /Still waiting/);
     await page.card().locator('.tc-ember-note summary').click();
@@ -267,23 +281,67 @@ async function received(browser, width, f) {
     const g = await page.g();
     assert.equal(g.shop.needs.find(n => n.id === 'skincare').buy.status, 'received');
     assert.ok(!g.calendar.events.some(e => e.kind === 'delivery'));
-    assert.equal(await page.locator('.tc-card:not([inert])').filter({hasText: 'Circadia'}).count(), 0);
+    // Nothing due and nothing lined up: three ways to start, one per chapter, each with Start.
     await page.oneCard();
-    // Ember fills the card with her next step. The follow-up Ruby set aside today waits for tomorrow; it is still on record.
-    const next = await page.text(page.card());
-    assert.match(next, /^Recommended Edit Today /, 'Ember filled the card');
-    assert.doesNotMatch(next, /Is laundry included/, 'what she set aside today is not pushed back today');
-    assert.ok(g.roadmap.callbacks.some(r => r.date === f.D), 'her follow-up is still on record for today');
+    const start = page.locator('.tc-starters');
+    assert.match(await page.text(start), /^Where would you like to start\? Pick one small win for today, or plan on My Road\./);
+    const rows = start.locator('.tc-starter');
+    assert.equal(await rows.count(), 3);
+    const chapters = await rows.evaluateAll(list => list.map(b => b.querySelector('.tc-starter-icon').className.replace(/.*is-/, '')));
+    assert.deepEqual(chapters, ['business', 'space', 'vendors']);
+    assert.match(await page.text(start.locator('.tc-road-link')), /^Or pick on My Road/);
+    await page.aboveNav(rows.last());
     assert.match(await page.text(page.locator('.tc-inventory')), /1\/\d+ in (Suite A|my suite)/i);
+    // Start puts it on Today.
+    const ref = await rows.first().getAttribute('data-id');
+    await rows.first().click();
+    await page.oneCard();
+    assert.match(await page.text(page.card()), /^Your pick Edit Today/);
+    assert.equal(await page.card().getAttribute('data-ref'), ref);
+    assert.deepEqual(await page.picks(), [ref]);
     assert.deepEqual(page.errors, []);
   } finally { await page.close(); }
 }
 
-// Step 3 (Add to Today from a step in My Milestone) is gone: it lived in a step's Task options, which Round 3 /
-// Build 151 removed ("One sheet per task. Work on this task, Task options, Edit record ... all go", docs/handoff.md;
-// the sheet's own words are Done, Undo, Do this later, Tomorrow, This week, Next week, docs/contracts/
-// task-sheet-standard.md). Choose your business name opens as a confirm sheet with no Add to Today. Edit Today
-// (swapWalk, received) is where a step goes on Today now.
+// When the task she lined up is done and nothing else is lined up, Ember's next task is a preview.
+async function preview(browser, width, f) {
+  // Nothing due: her menu and one suite.
+  const {G, K, D} = f;
+  let p = f.vision();
+  for (const [name, visit, amount] of [['Signature facial', 'signature', 95], ['Hydro facial', 'hydro', 165]])
+    p = G.setOffering(p, K, {name, service: 'skin', kind: 'treatment', approaches: ['hands-on'], visit: 'trt:' + visit, minutes: 60, amount, status: 'ready'}, D);
+  p = G.setSpace(p, 's1', {name: 'Suite A', rent: 1450});
+  const page = await open(browser, width, f, p);
+  try {
+    await page.locator('.tc-starter').first().click();
+    const [ref] = await page.picks(), id = ref.replace(/^task:/, '').replace(/@.*$/, '');
+    // She finishes it (the same write the task sheet makes: a decision is answered, a step is ticked).
+    await page.evaluate(id => MMCompanionHost.change(p => {
+      const K = MMGuideKnowledge, on = MMCompanionHost.today(), d = K.decisions.find(x => x.id === id);
+      return d ? MMGuide.choose(p, K, id, d.options[0].id, on) : MMGuide.setStep(p, K, id, true, on);
+    }), id);
+    assert.ok(await page.evaluate(id => MMConnected.G.milestoneItem(MMConnected.guide(), id).done, id), 'her pick is done');
+    await page.locator('[data-cx=todayPeriod][data-id=journey]').click();
+    await page.locator('[data-cx=todayPeriod][data-id=today]').click();
+    await page.oneCard();
+    const card = page.locator('.tc-card[data-state=preview]');
+    assert.match(await page.text(card), /^Auto-suggested · Preview Pick on My Road/i);
+    assert.equal(await card.locator('.fl-primary').count(), 1, 'one filled button');
+    assert.match(await page.text(card.locator('.fl-primary')), /^Start this task$/);
+    const first = await card.getAttribute('data-ref');
+    assert.notEqual(first, ref);
+    if (shots && width === 375) await page.screenshot({path: path.join(shots, 'today-swap-4-preview-375.png')});
+    // Skip to another: Ember's next one. Start this task: it is her pick.
+    await card.locator('[data-cx=todaySkip]').click();
+    const second = await page.locator('.tc-card[data-state=preview]').getAttribute('data-ref');
+    assert.notEqual(second, first);
+    await page.locator('.tc-card[data-state=preview] [data-cx=todayStart]').click();
+    assert.match(await page.text(page.card()), /^Your pick Edit Today/);
+    assert.equal(await page.card().getAttribute('data-ref'), second);
+    assert.deepEqual(await page.picks(), [second]);
+    assert.deepEqual(page.errors, []);
+  } finally { await page.close(); }
+}
 
 async function oneTask(browser, width, f) {
   const {G, K, D} = f;
@@ -291,11 +349,11 @@ async function oneTask(browser, width, f) {
   p = G.setStep(p, K, 'step:open-soft', false, D);
   const page = await open(browser, width, f, p, width === 320 ? 640 : 812);
   try {
-    assert.equal(await page.locator('.tc-card:not([inert])').count(), 1);
     await page.oneCard();
+    assert.equal(await page.locator('.tc-starter').count(), 1, 'one way to start');
     assert.equal(await page.locator('.tc-card:not([inert]) .tc-swap').count(), 0, 'nothing to swap it for');
     assert.equal(await page.locator('.tc-arrow').count(), 0);
-    await page.aboveNav(page.locator('.tc-card:not([inert]) .tc-actions'));
+    await page.aboveNav(page.locator('.tc-starter').first());
     await page.noOverflow();
     assert.deepEqual(page.errors, []);
   } finally { await page.close(); }
@@ -319,10 +377,10 @@ async function narrow(browser, f) {
   const seen = [];
   try {
     for (const width of [375, 1280]) {
-      await swapWalk(browser, width, f, seen);
-      await homeDrawers(browser,width,f); await received(browser, width, f);
+      await roadWalk(browser, width, f, seen);
+      await homeDrawers(browser,width,f); await received(browser, width, f); await preview(browser, width, f);
       await oneTask(browser, width, f);
-      console.log(width + 'px Today swap passed');
+      console.log(width + 'px Today | My Road passed');
     }
     await oneTask(browser, 320, f);
     await narrow(browser, f);

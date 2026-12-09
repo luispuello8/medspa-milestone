@@ -51,14 +51,14 @@ async function check(browser, width, fixture) {
     await page.reload();
     const baseline = await amount();
     await page.locator('nav [data-v=today]').click();
-    await page.locator('[data-cx=todaySwap]').first().click();
-    const options = top().locator('.le-options');
-    const categories = top().getByRole('group',{name:'Milestones'});
-    await categories.getByRole('button',{name:'Space',exact:true}).click();
-    await options.evaluate(el=>{el.scrollTop=el.scrollHeight;});
-    const footer = await top().locator('footer').boundingBox();
-    const lastOption = await options.locator('button').last().boundingBox();
-    assert.ok(lastOption.y+lastOption.height <= footer.y+2, 'Last option clears the footer');
+    // Build 161 retired the Edit Today sheet (Edit Today goes to My Road). The week sheet is the long sheet on Today:
+    // its last row clears the bottom of the screen, and a drag on its title closes it.
+    await page.locator('[data-cx=todayWeek]').click();
+    const body = top().locator('.td-body');
+    await top().locator('.c-panel, .cx-sheet').first().evaluate(el=>{for(const s of [el,...el.querySelectorAll('*')])if(s.scrollHeight>s.clientHeight+1)s.scrollTop=s.scrollHeight;});
+    const lastRow = await body.locator('button').last().boundingBox();
+    assert.ok(lastRow && lastRow.y+lastRow.height <= (page.viewportSize().height)+2, 'Last row clears the bottom of the screen');
+    await top().locator('.c-panel, .cx-sheet').first().evaluate(el=>{for(const s of [el,...el.querySelectorAll('*')])s.scrollTop=0;});
     await drag(top().locator('.cx-sheet-head h2'),0,84);
     await page.waitForFunction(()=>!document.querySelector('.c-layer.is-open'));
     await inventory(); await item('camera').click();

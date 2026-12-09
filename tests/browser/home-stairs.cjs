@@ -1,7 +1,7 @@
 // A real tap on a chapter must leave what sits under the staircase where it was: the chapter glide never moves it.
-// Build 121 (Today in its final layout): the staircase lives in Today's Candle Journey tab. Under it is the candle she
-// tapped (.tj-detail), which takes the place of the weekly checkbox of the retired This Week card; a tap on a candle
-// shows that candle, and its button opens the chapter.
+// Build 121 (Today in its final layout): the staircase lives in Today's second tab. Build 161 named it My Road: under
+// the staircase is Today's plan (.mr-tray, up to three tasks), then "Up next in" the candle she tapped (.mr-chapter);
+// a tap on a candle shows that candle, and its link opens the chapter in My Milestone.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -30,12 +30,11 @@ const liveStaging = process.env.MM_TEST_STAGING === '1';
       // Build 121: the window toggle is two segments, 01–04 and 04–07.
       const win=id=>page.locator('.hs-window [data-cx=homeWindow][data-id='+id+']').click();
       const journey=async()=>{await nav('today');await period('journey');await page.locator('.tj-journey').waitFor();};
-      // Build 121: the Ember line above the staircase names the next chapter, so it can wrap to a second line when the
-      // chapter changes and push the hero down by a few pixels. The promise kept: the strip and the nav stay put, and
-      // nothing inside or under the staircase moves relative to it (index 4 is the candle detail, formerly .th-check).
+      // The promise kept: the strip and the nav stay put, and nothing inside or under the staircase moves relative to
+      // it (index 4 is Today's plan, directly under the staircase since Build 161).
       const coords=()=>page.evaluate(()=>{const y=s=>document.querySelector(s).getBoundingClientRect().y, hero=y('.hs-hero');
-        return [y('.th-strip'),y('.th-ember-line'),0,y('.hs-top')-hero,y('.tj-detail')-hero,y('.hs-hero h2')-hero,y('.c-nav')];});
-      const detailY=()=>page.evaluate(()=>document.querySelector('.tj-detail').getBoundingClientRect().y);
+        return [y('.th-strip'),y('.tj-facts'),0,y('.hs-top')-hero,y('.mr-tray')-hero,y('.hs-hero h2')-hero,y('.c-nav')];});
+      const detailY=()=>page.evaluate(()=>document.querySelector('.mr-tray').getBoundingClientRect().y);
       const shot=async name=>{if(width===375&&out)await page.screenshot({path:path.join(out,name+'.png')})};
       const save=async (plan,answers=f.A({blocker:null}))=>{
         await page.evaluate(({plan,answers})=>{
@@ -50,8 +49,8 @@ const liveStaging = process.env.MM_TEST_STAGING === '1';
       plan=f.G.pinStep(plan,f.K,'step:sup-apply',f.MONDAY);
       await save(plan);
       await journey();
-      // Build 121: in the Journey tab the Ember line and the facts row carry the count; the hero's own count and date pills are hidden.
-      const lit=async n=>{assert.match(await page.locator('.th-ember-line').innerText(),new RegExp('^'+n+' of 7 candles lit'));assert.match(await page.locator('.tj-facts').innerText(),new RegExp(n+' of 7 lit'));};
+      // Build 161: on My Road the facts row and the tab carry the count; the hero's own count and date pills are hidden.
+      const lit=async n=>{assert.match(await page.locator('.tj-facts').innerText(),new RegExp(n+' of 7 lit'));assert.match(await page.locator('[data-cx=todayPeriod][data-id=journey]').innerText(),new RegExp('^My Road\\s*'+n+'/7$'));};
       await lit(2);
       assert.equal(await page.locator('[data-id=money] .hs-badge').innerText().then(x=>x.toLowerCase()),'continue');
       // The public site loads its typefaces over the network before the first layout measurement.
@@ -72,7 +71,7 @@ const liveStaging = process.env.MM_TEST_STAGING === '1';
         return [0,240,480].map(ms=>{
           animation.currentTime=ms;
           return {x:el.getBoundingClientRect().x, number:el.querySelector('.hs-index').textContent.trim(),
-            detail:document.querySelector('.tj-detail').getBoundingClientRect().y};
+            detail:document.querySelector('.mr-tray').getBoundingClientRect().y};
         });
       });
       assert(motion[0].x>motion[1].x && motion[1].x>motion[2].x);
@@ -84,8 +83,8 @@ const liveStaging = process.env.MM_TEST_STAGING === '1';
       await win('plan');
       // A tap on the Money candle shows it; its button opens Money, where she reviews her numbers.
       await page.locator('.hs-pillar[data-id=money]').click();
-      assert.equal(await page.locator('.tj-detail').getAttribute('data-chapter'),'money');
-      await page.locator('.tj-detail [data-cx=homeChapter][data-id=money]').click();
+      assert.equal(await page.locator('.mr-chapter').getAttribute('data-chapter'),'money');
+      await page.locator('.mr-chapter [data-cx=homeChapter][data-id=money]').click();
       await page.locator('[data-cx=review]').click();
       await journey();
       await lit(3);
@@ -95,23 +94,27 @@ const liveStaging = process.env.MM_TEST_STAGING === '1';
       assert((await page.locator('.hs-pillar[data-id=business]').boundingBox()).x<pivot.x);
       assert.equal(await page.locator('.hs-pillar').count(),4);
       await shot('Card-3-Business');
-      // The supplier step she queued for this week opens from Today.
+      // The supplier step she queued for this week opens from Today's week (Build 161: Today is one card, three rows
+      // and the week; what she planned for the week is under View week).
       await period('today');
-      await page.locator('.th-home [data-act=week-item][data-v="step:sup-apply"]').click();
+      await page.locator('[data-cx=todayWeek]').click();
+      await page.locator('.c-layer.is-open [data-ref="task:step:sup-apply"] [data-day-act=open]').click();
       assert.match(await page.locator('.c-layer.is-open').last().innerText(),/supplier account/i);
       await page.reload();
       await journey();
-      // Build 134: opening a task no longer moves "You are here"; she moves it herself with Focus here (handoff, Build 135 rail).
+      // Build 134: opening a task no longer moves "You are here"; she moves it herself with Focus here (handoff, Build 135
+      // rail). Build 161: Focus here is in the chapter in My Milestone, one tap from "See all steps in My Milestone".
       assert.match(await page.locator('.hs-pillar.is-current').getAttribute('aria-label'),/Business.*Start/i);
       await page.locator('[data-id=vendors].hs-pillar').click();
-      await page.locator('.tj-detail [data-cx=focusHere][data-id=vendors]').click();
+      await page.locator('.mr-chapter .mr-all-steps').click();
+      await page.locator('[data-cx=focusHere][data-id=vendors]').click();
       await page.reload();
       await journey();
       assert.match(await page.locator('.hs-pillar.is-current').getAttribute('aria-label'),/Vendors.*Continue/i);
       await win('plan');await win('launch');
       assert.match(await page.locator('.hs-pillar.is-current').innerText(),/Vendors/);
       await page.locator('[data-id=vendors].hs-pillar').click();
-      await page.locator('.tj-detail').getByRole('button',{name:/Open in My Milestone/}).click();
+      await page.locator('.mr-chapter').getByRole('button',{name:/See all \d+ steps in My Milestone/}).click();
       // Build 137: the milestone's name is the page's one h1; the list's first h2 is now the next step.
       await page.getByRole('heading',{level:1,name:/Vendors/}).waitFor();assert.equal(await page.locator('.cx-list').count(),1);
       // Build 154: nothing locks, so there is no "review menu" stair to send her back to.
@@ -126,15 +129,14 @@ const liveStaging = process.env.MM_TEST_STAGING === '1';
       await journey();
       assert.match(await page.locator('.tj-facts').innerText(),/6 of 7 lit/);
       await win('plan');await page.locator('.hs-pillar[data-id=money]').click();
-      await page.locator('.tj-detail [data-cx=homeChapter][data-id=money]').click();
+      await page.locator('.mr-chapter [data-cx=homeChapter][data-id=money]').click();
       await page.locator('[data-cx=review]').click();
       await journey();
       assert.match(await page.locator('.tj-facts').innerText(),/7 of 7 lit/);
       assert.match(await page.locator('.th-strip h1').innerText(),/Maya/);
-      // Build 121 retired the This Week card (.th-plan) whose Ember tip counted the Blueprint details still open;
-      // at seven candles the Journey says the Blueprint is ready to preview.
-      assert.match(await page.locator('.th-ember-line').innerText(),/All seven candles are lit\. Your Launch Blueprint is ready to preview\./);
-      assert.doesNotMatch(await page.locator('.th-ember-line').innerText(),/safety/i);
+      // At seven candles My Road says the Blueprint is ready to preview (Build 161: the strip under the road).
+      assert.match(await page.locator('.th-blueprint').innerText(),/Your seven launch chapters are lit/);
+      assert.match(await page.locator('.th-blueprint').innerText(),/Preview your Blueprint/);
       assert.equal(await page.locator('.hs-pillar.is-done').count(),4);
       await shot('Card-7-Blueprint');
       await page.locator('.th-tools summary').click();

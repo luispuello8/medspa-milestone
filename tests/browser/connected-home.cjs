@@ -6,7 +6,9 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright-core');
 // from View week ("Add a task to this week"). Builds 146-151 (one sheet per task, handoff "What we agree on": "Task
 // options ... all go"): the per-task "Add to calendar" sheet (Google Calendar link, single-event file, "Added to my
 // calendar" / Synced) went with Task options; her dates reach her calendar through View week › All dates.
-const BLOCKS=['th-strip','tc-deck','le-week','tc-rows','th-calendar'];
+// Build 161 (Today | My Road): Today is the greeting, one card, three rows and the week. Waiting and Planned for this
+// week left Today; what she plans for the week is under View week, and Waiting is on My Road.
+const BLOCKS=['th-strip','tc-deck','tc-rows','th-calendar'];
 (async()=>{
  const f=await import('../fixtures/connected-lib.mjs'), root=path.resolve(__dirname,'../../public'), browser=await chromium.launch({channel:process.env.PW_CHANNEL||'chrome'});
  try{for(const width of [320,390,1280]){
@@ -20,8 +22,8 @@ const BLOCKS=['th-strip','tc-deck','le-week','tc-rows','th-calendar'];
  const home=p.locator('.th-home'),modal=p.locator('.c-layer.is-open').last();
  const blocks=()=>home.locator(':scope > *').evaluateAll(els=>els.map(e=>e.classList[0]));
  const period=id=>p.locator('[data-cx=todayPeriod][data-id='+id+']').click();
- // Today: the greeting, one card, Waiting (the machine on its way), three rows and the week. The four candles stand on
- // the staircase in the Candle Journey tab, and the old scene is not drawn.
+ // Today: the greeting, one card, three rows and the week. The four candles stand on the staircase in the My Road
+ // tab, and the old scene is not drawn.
  assert.deepEqual(await blocks(),BLOCKS);assert(!await home.locator('.c-scene').count());
  await period('journey');assert.equal(await home.locator('.cinema-staircase.is-four .cinema-tier').count(),4);assert(!await home.locator('.c-scene').count());
  await period('today');
@@ -40,8 +42,8 @@ const BLOCKS=['th-strip','tc-deck','le-week','tc-rows','th-calendar'];
  while(await p.locator('.c-layer.is-open').count()){await p.keyboard.press('Escape');await p.waitForTimeout(450);}
  await period('journey');await home.locator('.hs-window [aria-pressed=false]').click();assert(await home.locator('.hs-pillar.is-started').count()>0);await period('today');
  if(width===390 && process.env.MM_SCREEN_DIR)await p.screenshot({path:path.join(process.env.MM_SCREEN_DIR,'today-four-blocks.png')});
- // The task she added is now listed under "Planned for this week"; changing the launch date moves no block.
- const planned=await blocks();assert.deepEqual(planned,['th-strip','tc-deck','le-week','le-week','tc-rows','th-calendar']);assert.match(await home.locator('.le-week',{hasText:'Planned for this week'}).innerText(),new RegExp(title));
+ // The task she added is under View week (above); Today keeps its four blocks, and changing the launch date moves none.
+ const planned=await blocks();assert.deepEqual(planned,BLOCKS);
  await home.locator('.th-launch-date[data-cx=date]').click();await modal.locator('[name=date]').fill('2026-12-15');await modal.getByRole('button',{name:'Save date'}).click();
  await p.waitForFunction(()=>document.querySelector('.th-launch-date').textContent.includes('Dec 15'));assert.deepEqual(await blocks(),planned);
  // Build 121 hides the hero's date pill in the Journey tab; its Timing fact counts down to the new date (12 days from Dec 3).

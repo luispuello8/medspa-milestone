@@ -109,12 +109,13 @@ async function check(browser, width, fixture) {
     await viewWeek();
     assert.equal(await week.locator('.td-row[data-ref="task:'+id+'"]').count(),0);
     await closeAll();
-    assert.match(await card.innerText(),/Recommended/i);
+    // Build 161: nothing is lined up for Today, so the card offers three ways to start.
+    assert.match(await card.innerText(),/Where would you like to start\?/i);
     await page.reload();
     await viewWeek();
     assert.equal(await week.locator('.td-row[data-ref="task:'+id+'"]').count(),0);
     await closeAll();
-    assert.match(await card.innerText(),/Recommended/i);
+    assert.match(await card.innerText(),/Where would you like to start\?/i);
     assert.equal((await read()).calendar.events.filter(x=>x.ref===id).length,0);
     assert.deepEqual(errors,[]);
     console.log(width+' px passed: recommendation, pin, reload, move from Journey, calendar, return and remove.');

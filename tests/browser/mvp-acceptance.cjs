@@ -2,8 +2,8 @@
 // A founder who owns towels and is comparing two suites.
 //  1. Save Suite B with a provided bed, monthly rent and a pending sink quote. Schedule a landlord callback.
 //     Comparing suites leaves Money untouched.
-//  2. From Today, swap the callback card for another milestone. Reload: the chosen card stays put and the callback
-//     is still in View week. Undo on a fresh swap.
+//  2. From Today, Edit Today opens My Road; + Today puts a task on Today and it takes the card (Build 161). Reload:
+//     the chosen card stays put and the callback is still in View week. Taking it off Today brings the callback back.
 //  3. Choose Suite B. The bed is Provided by Suite B, the towels stay Already own, confirmed costs are in Money
 //     exactly once. Log the landlord's reply: the callback closes and the dated answer is in My Decision Log and
 //     its PDF.
@@ -62,9 +62,9 @@ function founder(f) {
   const sheet = () => page.locator('.c-layer.is-open').last();
   const layers = () => page.locator('.c-layer.is-open').count();
   const closeAll = async () => { for (let i = 0; i < 4 && await layers(); i++) { await sheet().locator('.cx-close').first().click(); await page.waitForTimeout(500); } };
-  // Build 134: "Swap task" is "Edit Today", one sheet for the three cards, saved together.
-  const editToday = async () => { await page.locator('.tc-card:not([inert]) .tc-swap').click(); const all = page.locator('.c-layer.is-open [data-edit-filter=all]'); await all.waitFor(); await all.click(); await page.locator('.c-layer.is-open [data-pick]').first().waitFor(); };
-  const pickToday = async ref => { await page.locator('.c-layer.is-open [data-pick="' + ref + '"]').click(); await page.locator('.c-layer.is-open [data-save-today]').click(); await page.waitForTimeout(500); };
+  // Build 161: Edit Today goes to My Road, where she lines up to three tasks for Today (Today's plan).
+  const editToday = async () => { await page.locator('.tc-card:not([inert]) [data-cx=todayEdit]').click(); await page.locator('.mr-tray').waitFor(); };
+  const backToToday = async () => { await page.locator('[data-cx=todayBack]').click(); await page.waitForTimeout(400); };
   const nav = async id => { await page.locator('nav [data-v=' + id + ']').click(); await page.waitForTimeout(250); };
   const today = async () => {
     await nav('today');
@@ -167,20 +167,22 @@ function founder(f) {
       return 'Every Money line and the monthly total are as before';
     });
 
-    // ---------------------------------------------------------------- 2. Swap the callback card
+    // ---------------------------------------------------------------- 2. Line up a task on My Road
     let picked = '';
-    await check(2, 'Swap the callback card for another milestone', async () => {
+    await check(2, 'Edit Today opens My Road; + Today puts a task on Today', async () => {
       await today();
       await oneCard();
       assert.ok((await cardRef() || '').startsWith('callback:'), 'the callback is the card on Today');
       await shot('2-today-callback');
       await editToday();
-      const options = page.locator('.c-layer.is-open [data-pick]:not([disabled])');
-      await shot('2-swap-task');
-      const refs = await options.evaluateAll(els => els.map(e => e.dataset.pick));
-      picked = refs.find(r => !/^(callback|delivery):/.test(r));
-      assert.ok(picked, 'a milestone is offered');
-      await pickToday(picked);
+      await page.locator('.hs-pillar[data-id=business]').click();
+      const add = page.locator('.mr-chapter .mr-add').first();
+      picked = await add.getAttribute('data-id');
+      assert.ok(picked && picked.startsWith('task:'), 'a task is offered');
+      await add.click();
+      assert.match(await text(page.locator('.mr-slot.is-now')), /Slot 1 · Now/i);
+      await shot('2-my-road');
+      await backToToday();
       assert.equal(await cardRef(), picked);
       return 'Today now shows ' + (await text(page.locator('.tc-card:not([inert]) h2, .tc-card:not([inert]) h3').first()));
     });
@@ -199,19 +201,13 @@ function founder(f) {
       await closeAll();
       return said.slice(0, 90);
     });
-    await check(2, 'Undo on a fresh swap', async () => {
+    await check(2, 'Taking the task off Today brings the callback back', async () => {
       await today();
-      const before = await cardRef();
       await editToday();
-      const options = page.locator('.c-layer.is-open [data-pick]:not([disabled])');
-      const refs = await options.evaluateAll(els => els.map(e => e.dataset.pick));
-      const pick = refs.find(r => r !== before && !/^callback:/.test(r)) || refs[0];
-      await pickToday(pick);
-      assert.equal(await cardRef(), pick);
-      await page.locator('.tc-card:not([inert]) [data-cx=todayUndo]').click();
-      await page.waitForTimeout(400);
-      assert.equal(await cardRef(), before);
-      return 'Undo put her card back';
+      await page.locator('.mr-slot.is-now .mr-x').click();
+      await backToToday();
+      assert.ok((await cardRef() || '').startsWith('callback:'), 'the callback is the card again');
+      return 'The follow-up is the card again';
     });
 
     // ---------------------------------------------------------------- 3. Choose Suite B
@@ -367,7 +363,8 @@ function founder(f) {
     });
     await check(5, 'Clearance above the five-tab bar', async () => {
       await today(); await oneCard();
-      const box = await page.locator('.tc-card:not([inert]) .tc-actions').first().boundingBox(), bar = await page.locator('.c-nav').boundingBox();
+      // Build 161: the card's controls are its buttons, or its three ways to start when nothing is lined up.
+      const box = await page.locator('.tc-card:not([inert]) :is(.tc-actions, .tc-starter-list)').first().boundingBox(), bar = await page.locator('.c-nav').boundingBox();
       assert.ok(box && bar && box.y + box.height <= bar.y + 1, 'Today\'s card actions sit above the tabs');
       const seen = [];
       for (const id of ['today', 'money', 'milestone']) {

@@ -14,6 +14,12 @@
     remember('window', launchIds.includes(id) ? 'launch' : 'plan');
     remember('review', '');
   }
+  // Opening a task in a launch chapter marks that chapter begun (its candle reads Continue). Build 161: Today's plan
+  // and the week sheet open tasks without a week-item button, so they say so here.
+  ui.homeBegan=id=>{
+    const tile=ui.guide().roadmap.items.find(item=>item.id===id)?.tile;
+    if(launchIds.includes(tile))remember('began:'+tile,true);
+  };
   ui.actions.focusHere=id=>{
     if(!launchIds.includes(id))return;
     focusChapter(id);
@@ -104,6 +110,6 @@
       <div class="hs-date"><button data-cx="date">${g.openingDate?'Target: '+esc(ui.host.fmt(g.openingDate,'short'))+' ›':'Set opening date ›'}</button>
       ${pace?'<button class="hs-pace" data-tone="'+esc(done?'on-track':g.pace.status)+'" data-cx="date">✦ '+esc(pace)+'</button>':''}</div>
       ${art.roomArt}<div class="cinema-staircase is-four hs-stairs" role="group" aria-label="Chapters ${launch?'4 to 7':'1 to 4'}">${shown.map((c,i)=>pillar(c,focus,review,i,viewed)).join('')}</div>
-      <small class="hs-foot">Tap a candle to see what you decided there</small></section>`;
+      <small class="hs-foot">Tap a candle to see what is coming up next</small></section>`;
   };
 })(window.MMConnected);

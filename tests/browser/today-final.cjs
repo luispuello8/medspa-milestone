@@ -1,14 +1,16 @@
 // Build 121: Today in its final layout (the founder's picture and calendar addendum, December 7).
-//  1. The order on a phone: Today | Journey n/7, greeting and launch date, the task card and its optional Ember note,
+// Build 161 renamed Journey to My Road (Today | My Road, the founder's brief, December 8) and retired the Edit Today
+// sheet: Edit Today goes to My Road, where she lines up to three tasks for Today.
+//  1. The order on a phone: Today | My Road n/7, greeting and launch date, the task card and its optional Ember note,
 //     three rows (Opening essentials, My suppliers, Service Safety), the week with View week. No This Week or
 //     This Month tab, no staircase on the Today tab.
-//  2. The calendar acceptance check: Ruby swaps her Suite B follow-up off Today, taps its day, still finds it,
+//  2. The calendar acceptance check: Ruby lines up a task on My Road (her pick takes the card), taps the day, still finds her follow-up,
 //     logs the reply there. The sheet comes back without it, the follow-up is closed, the answer is in My Decision
 //     Log under Suite B, and closing the sheet returns her to the card she was on.
 //  3. View week groups by day and lists "Flexible this week"; an empty day says so and links to View week.
 //  4. Each row opens its place in one tap. My suppliers links to the supplier and its milestone.
-//  5. Candle Journey: candles, readiness and timing apart; 01–04 and 04–07; a tap shows that candle's decisions
-//     and what is open; Open in My Milestone goes to that chapter. Chapters 06 and 07 carry their new names.
+//  5. My Road: candles, readiness and timing apart; 01–04 and 04–07; a tap shows "Up next in" that candle, with what
+//     she decided there; See all steps in My Milestone goes to that chapter. Chapters 06 and 07 carry their new names.
 // At 375 x 812, 320 and 1280. MM_TEST_STAGING=1 runs it on https://test.medspamilestone.com.
 // SHOTS=<folder> saves Today, the swap sheet, the day sheet and Candle Journey at 375.
 const assert = require('node:assert/strict');
@@ -91,7 +93,7 @@ async function layout(browser, width, f, seen) {
     const tabs = page.locator('.th-periods [data-cx=todayPeriod]');
     assert.equal(await tabs.count(), 2);
     assert.match(await page.text(tabs.nth(0)), /^Today$/);
-    assert.match(await page.text(tabs.nth(1)), /^Journey \d\/7$/);
+    assert.match(await page.text(tabs.nth(1)), /^My Road \d\/7$/);
     assert.doesNotMatch(all, /This Week|This Month/);
     assert.equal(await home.locator('.cinema-staircase').count(), 0, 'no staircase on the Today tab');
     // The card and its controls sit above the fold on a phone.
@@ -132,17 +134,18 @@ async function calendar(browser, width, f, seen) {
   const say = what => { if (width === 375) seen.push(what); };
   try {
     const key = LANDLORD + '@s2';
-    // She swaps the follow-up off Today.
+    // The follow-up is due today, so it is the card. Edit Today goes to My Road; she lines up a task, and her pick
+    // takes the card (Build 161).
     const card = page.locator('.tc-card:not([inert])');
     assert.match(await page.text(card), /Is laundry included in the rent\?/);
     await page.locator('.tc-card:not([inert]) .tc-swap').click();
-    await page.shot('today-final-2-swap');
-    // Build 134: Edit Today. Pick another ready task for this card under Recommended, then Save Today.
-    { const edit = page.locator('.c-layer.is-open').last();
-      await edit.locator('[data-edit-filter=all]').click();
-      await edit.locator('[data-pick]:enabled[aria-pressed=false]').first().click();
-      await edit.locator('[data-save-today]').click(); }
-    await page.waitForTimeout(450);
+    await page.locator('.mr-tray').waitFor();
+    await page.locator('.hs-pillar[data-id=business]').click();
+    await page.locator('.mr-chapter .mr-add').first().click();
+    await page.shot('today-final-2-road');
+    await page.locator('[data-cx=todayBack]').click();
+    await page.waitForTimeout(300);
+    assert.match(await page.text(card), /^Your pick/);
     assert.equal(await page.locator('.tc-card:not([inert])[data-ref="callback:' + key + '"]').count(), 0, 'the follow-up is off Today');
     // She taps its day, and it is still there.
     await page.locator('.fu-week button.current').click();
@@ -242,18 +245,19 @@ async function journey(browser, width, f, seen) {
     await page.locator('.hs-window [data-id=launch]').click();
     assert.match(await page.text(page.locator('.hs-stairs')), /Business 04 .*Space & Room 05 .*Vendors 06 .*Opening 07/);
     await page.locator('.hs-pillar[data-id=vendors]').click();
-    const detail = page.locator('.tj-detail');
+    const detail = page.locator('.mr-chapter');
     assert.equal(await detail.getAttribute('data-chapter'), 'vendors');
-    assert.match(await page.text(detail), /^06 · VENDORS & BACKBAR/i);
-    assert.match(await page.text(detail), /WHAT YOU DECIDED .*STILL OPEN FOR YOUR OPENING/i);
+    assert.match(await page.text(detail), /^Up next in Vendors & Backbar \d+ of \d+ done/i);
+    const rows = await detail.locator('.mr-task').count();
+    assert.ok(rows >= 1 && rows <= 3, 'two or three tasks, never the whole list: ' + rows);
+    assert.match(await page.text(detail), /See all \d+ steps in My Milestone/);
     assert.equal(await page.locator('.hs-pillar[data-id=vendors]').getAttribute('aria-pressed'), 'true');
     say('Candle 06: ' + await page.text(detail));
     await page.locator('.hs-pillar[data-id=space]').click();
-    assert.match(await page.text(detail), /^05 · SPACE & ROOM/i);
-    assert.match(await page.text(detail), /Follow-up Is laundry included in the rent\? · Suite B/i, 'the unresolved follow-up shows on its candle');
-    assert.match(await page.text(detail), /A salon suite in a shared building/, 'and her saved choice');
+    assert.match(await page.text(detail), /^Up next in Space & Room/i);
+    assert.match(await page.text(detail), /What you decided\s*·?\s*A salon suite in a shared building/i, 'her saved choice');
     await page.locator('.hs-pillar[data-id=digital]').click();
-    assert.match(await page.text(detail), /^07 · BOOKING & OPENING/i);
+    assert.match(await page.text(detail), /^Up next in Booking & Opening/i);
     await page.noOverflow();
     await page.evaluate(() => scrollTo(0, 0));
     await page.shot('today-final-4-journey');
@@ -263,12 +267,12 @@ async function journey(browser, width, f, seen) {
     await page.locator('.hs-window [data-id=plan]').click();
     assert.match(await page.text(page.locator('.hs-stairs')), /Services 01 .*My Menu 02 .*Money 03 .*Business 04/);
     await page.locator('.hs-pillar[data-id=menu]').click();
-    assert.match(await page.text(detail), /^02 · MY MENU/i);
+    assert.match(await page.text(detail), /^(Up next in )?My Menu/i);
     assert.match(await page.text(detail), /2 treatments on your menu/);
     // The same task and saved answers as My Milestone: the button goes to that chapter.
     await page.locator('.hs-window [data-id=launch]').click();
     await page.locator('.hs-pillar[data-id=space]').click();
-    await detail.getByRole('button', {name: /Open in My Milestone/}).click();
+    await detail.getByRole('button', {name: /See all \d+ steps in My Milestone/}).click();
     await page.waitForTimeout(400);
     assert.equal(await page.evaluate(() => document.documentElement.dataset.tab), 'milestone');
     assert.match(await page.text(page.locator('.cx-page')), /Space & Room/);

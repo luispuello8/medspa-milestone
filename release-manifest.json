@@ -16,6 +16,38 @@
   },
   "builds": [
     {
+      "build": 161,
+      "date": "2026-12-08",
+      "by": "Claude",
+      "title": "Today | My Road",
+      "review": "founder",
+      "engine": "1.8.45",
+      "guide": "2026-12-08.guide.46",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Journey is now My Road (with the flame and n/7). Today is for doing: one card, three rows and the week. My Road is for planning: candles, readiness and timing, the candle road, Today's plan, and what is next in the candle you tap.",
+        "Today's plan on My Road: line up to three tasks with + Today. The first is the card on Today (Your pick, 1 of 2, Next up). The arrow moves a task to Now, the cross takes it off. When Today is full, + Today asks which task it replaces.",
+        "Edit Today on the card now opens My Road with Today's plan in view. The Edit Today sheet and its Undo are gone.",
+        "With nothing lined up and nothing due, Today asks Where would you like to start? with three small wins, one each from Business, Space & Room and Vendors, each with Start. A step you planned for this week leads its chapter.",
+        "When a task you lined up is done and nothing else is lined up, Ember's next task shows as a preview: Start this task, or Skip to another.",
+        "Something with a date still comes first when nothing is lined up: a follow-up that is due, a delivery expected today, a timing risk.",
+        "Tap a candle on My Road: Up next in that chapter (two or three tasks, each with + Today), What you decided there, and See all steps in My Milestone.",
+        "Today no longer lists Waiting and Planned for this week. What you planned is under View week; a waiting task shows on its candle."
+      ],
+      "known": [
+        "Today's plan is kept on this device, as Today's cards were before. It is not part of the saved plan (no saved-data change).",
+        "Up next in shows ready tasks first; a waiting task shows only when fewer than three are ready. Follow-ups show on the Today card when due and in View week.",
+        "Focus here (moving You are here) is in My Milestone, one tap from See all steps.",
+        "No drag to reorder (the prototype had it): the arrow moves a task to Now."
+      ],
+      "toTest": [
+        "On your phone, Today: tap Edit Today, or Or pick on My Road. My Road opens at Today's plan.",
+        "Tap the Business candle and + Today on two tasks. Back on Today: Your pick, 1 of 2, and Next up.",
+        "Add a fourth task: choose which one it replaces. Try the arrow and the cross.",
+        "Finish the task on the card: Today shows Ember's preview with Start this task and Skip to another."
+      ]
+    },
+    {
       "build": 160,
       "date": "2026-12-08",
       "by": "Claude",

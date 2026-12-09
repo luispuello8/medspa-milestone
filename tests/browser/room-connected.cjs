@@ -54,7 +54,12 @@ async function check(browser, width, f) {
     }, {plan, answers: f.A()});
     await page.reload();
     const nav = id => page.locator('nav [data-v="' + id + '"]').click();
-    const task = id => page.locator('[data-act=week-item][data-v="' + id + '"]').first().click();
+    // On Today the task is her pick (Build 161): its card opens the questions for the suite.
+    const task = async id => {
+      const row = page.locator('[data-act=week-item][data-v="' + id + '"]');
+      if (await row.count()) return row.first().click();
+      return page.locator('.tc-card[data-state=pick][data-ref^="task:' + id + '"] :is([data-cx=todayOpen],[data-act=week-item])').first().click();
+    };
     const sheet = page.locator('.task-contract-sheet.is-open');
     const asks = () => sheet.locator('.ts-asks').innerText();
     const close = async () => { await sheet.locator('.cx-close').click(); await sheet.waitFor({state: 'detached'}); };
@@ -86,8 +91,12 @@ async function check(browser, width, f) {
 
     // 3. Reload, Today opens the same task.
     await page.reload(); await nav('today');
-    assert.ok(await page.locator('.th-home [data-act=week-item][data-v="' + rent + '"]').count(), 'the task is on Today');
-    await task(rent);
+    // Build 161: Today offers it as the Space & Room way to start (she planned it for this week); Start puts it on Today.
+    const start = page.locator('.th-home .tc-starter[data-id^="task:' + rent + '"]');
+    assert.ok(await start.count(), 'the task is on Today');
+    await start.first().click();
+    await page.locator('.tc-card[data-state=pick] [data-cx=todayOpen]').click();
+    await sheet.waitFor();
     assert.match(await sheet.locator('h2').innerText(), /Ask what the rent includes/);
     assert.equal(await sheet.locator('[data-ts=stand][data-value=none]').getAttribute('aria-pressed'), 'true', 'still to ask');
     saw('Today after reload', 'task listed under this week; opens the same sheet, still To ask');

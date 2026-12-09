@@ -55,7 +55,10 @@ async function check(browser, width, f) {
     await sheet.locator('[data-ts=schedule][data-value=this]').click();
     await sheet.waitFor({state:'detached'});
     assert.deepEqual(await item(rent),{week:true,done:false});
-    await page.reload(); await nav('today'); await task(rent);
+    // Build 161: Today offers it as the Space & Room way to start; Start puts it on Today, Open task opens it.
+    await page.reload(); await nav('today');
+    await page.locator('.th-home .tc-starter[data-id="task:'+rent+'"]').click();
+    await task(rent);
     assert.match(await sheet.locator('h2').innerText(),/Ask what the rent includes/);
     assert.equal(await sheet.locator('[data-ts=stand][data-value=none]').getAttribute('aria-pressed'),'true');
     // Completing is its own tap.

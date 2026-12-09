@@ -58,8 +58,8 @@ async function run(){
       await page.reload();
       await page.locator('nav [data-v=today]').click();
       // Build 120: the card's actions stay above the nav. Since Build 141 a plan with no task card (a new plan, a finished
-      // one) shows one hero card in its place.
-      const home=await page.locator('.th-home .tc-actions,.th-home>.wd-card.th-plan,.th-home>.fl-hero').first().boundingBox();
+      // one) shows one hero card in its place. Build 161: with nothing lined up, the ways to start are the actions.
+      const home=await page.locator('.th-home .tc-actions,.th-home .tc-starter-list,.th-home .tc-clear,.th-home>.wd-card.th-plan,.th-home>.fl-hero').first().boundingBox();
       const nav=await page.locator('.c-nav').boundingBox();
       if(home.y+home.height>nav.y+1)failures.push(['Today',Math.round(home.y+home.height-nav.y)]);
       if(tasks.length)await page.locator('nav [data-v=milestone]').click();

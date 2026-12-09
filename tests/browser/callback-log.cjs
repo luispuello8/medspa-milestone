@@ -124,7 +124,7 @@ async function twoSuites(browser, width, f, seen) {
     assert.match(await card.innerText(), /Questions for the landlord/);
     assert.match(await card.innerText(), /Suite B/);
     assert.equal(await page.locator('.th-home .cinema-staircase').count(), 0, 'the staircase is not on the Today tab (Build 121)');
-    assert.match(await page.locator('[data-cx=todayPeriod][data-id=journey]').innerText(), /Journey\s*\d\/7/, 'Candle Journey is the second tab, with the candles lit');
+    assert.match(await page.locator('[data-cx=todayPeriod][data-id=journey]').innerText(), /My Road\s*\d\/7/, 'My Road is the second tab, with the candles lit (Build 161)');
     assert.equal(await page.locator('.fu-week').count(), 1, 'the week strip');
     say('Today', (await card.innerText()).replace(/\s+/g, ' ').trim());
     const home=page.locator('.th-home');

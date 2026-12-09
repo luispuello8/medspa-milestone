@@ -118,8 +118,10 @@ async function journey(browser, embedded) {
     await page.locator('.le-next [data-cx=week][data-id="'+step+'"]').click();
     await page.waitForFunction(id=>MMConnected.G.milestoneItem(MMConnected.guide(),id).week,step);
     await page.locator('.c-nav [data-v=today]').click();
-    assert.equal(await page.locator('.th-home [data-act=week-item][data-v="'+step+'"]').count(),1,'the step she planned is on Today once');
-    const card=(await page.locator('.th-home .tc-card:not([inert])').getAttribute('data-ref')).replace(/^task:/,'');
+    // Build 161: with nothing lined up, Today offers three ways to start, one per chapter, in Ember's order; the step
+    // she planned for this week leads its chapter.
+    assert.equal(await page.locator('.th-home .tc-starter[data-id="task:'+step+'"]').count(),1,'the step she planned is on Today once');
+    const card=(await page.locator('.th-home .tc-starter').first().getAttribute('data-id')).replace(/^task:/,'').replace(/@.*$/,'');
     assert.equal(await page.evaluate(id=>MMConnected.G.milestoneItem(MMConnected.guide(),id).tile,card),'business','one Business task on Today');
     await page.locator('[data-cx=todayPeriod][data-id=journey]').click();
     await page.locator('.hs-pillar[data-id=business][aria-current=step]').waitFor();
