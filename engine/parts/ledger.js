@@ -376,10 +376,11 @@
       const records=Object.values(guide.openingInventory.records);
       const previous=new Map(setupLines.filter(l=>l.need).map(l=>[l.need,l]));
       const represented=new Set(records.map(r=>r.need).filter(Boolean));
-      // Replace the old uncommitted room allowances and skincare placeholder with the selected inventory.
+      // Replace the old uncommitted room allowances and skincare placeholder with the selected inventory. A machine she
+      // picked, or one her menu uses, is never a placeholder: it keeps its row until the inventory holds it (Build 158).
       for(let i=setupLines.length-1;i>=0;i--){
         const l=setupLines[i], n=knowledgeNeed[l.need];
-        const placeholder=n && ['room','skincare','devices'].includes(n.group) && !['paid','quote','ordered'].includes(l.evidence);
+        const placeholder=n && ['room','skincare'].includes(n.group) && !['paid','quote','ordered'].includes(l.evidence);
         if(represented.has(l.need) || placeholder)setupLines.splice(i,1);
       }
       const used=new Set();
@@ -403,7 +404,8 @@
           else if(item.estPrice!==null && line.evidence!=='quote')Object.assign(line,{amount:item.estPrice,evidence:'listed',state:'planned',source:item.source||'Planning estimate',sourceUrl:item.sourceUrl||'',checkedOn:item.checkedOn||''});
           else if(line.evidence==='owned' && item.variant)Object.assign(line,{amount:item.estPrice,evidence:'listed',state:'planned'});
         }
-        if(!line.tasks.length)line.tasks=[item.group==='products'?'step:sup-order':'step:room-own'];
+        // Build 153: content creation gear belongs with telling people you are open (Booking & Opening).
+        if(!line.tasks.length)line.tasks=[item.group==='products'?'step:sup-order':item.group==='content'?'step:open-announce':'step:room-own'];
         setupLines.push(line);
       }
     }

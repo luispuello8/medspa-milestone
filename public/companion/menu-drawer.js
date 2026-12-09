@@ -2,7 +2,7 @@
 (function(root){
   'use strict';
   function open(host,c,vision,service,existing,onSave,onDetails){
-    if(!existing || !service.inVision || vision.myMenu.locked || !host.canWrite())return;
+    if(!existing || !service.inVision || !host.canWrite())return;
     const e=c.e, initial=JSON.stringify(host.offeringState(existing.id));
     let items,chosen,eligible,extras,top,brands,devices,products,presets,shelf,brand,expanded,visit,preset,serial=0;
     let share=existing?.sharedExtras, visits=existing?.seriesVisits||1;
@@ -36,7 +36,7 @@
       '<label data-series-field>Visits in series<input name="visits" type="number" min="2" max="20" step="1" value="'+(visits>1?visits:3)+'"></label>'+
       '<div class="tm-terms"><div class="md-price"><label>Price per visit ($)<span class="md-money"><input type="number" name="amount" required min="0" max="10000000" step=".01" inputmode="decimal" aria-describedby="md-rate" value="'+(existing?.amount??'')+'"></span></label><small id="md-rate">Your local rate</small></div><label>Time per visit (min)<input type="number" name="minutes" required min="5" max="600" inputmode="numeric" value="'+(existing?.minutes??'')+'"></label></div>'+
       '<p class="md-net" data-net aria-live="polite"></p></fieldset>'+
-      '<fieldset class="md-from"><legend>From your Services</legend><div class="md-cards"></div><div class="md-filters" aria-label="Filter by brand"></div><div class="md-picker-summary"><small aria-live="polite" data-selected-count></small><button type="button" data-expand-items hidden></button></div><div class="md-strip" role="group" aria-label="Products and devices"></div></fieldset>'+
+      '<fieldset class="md-from"><legend>From your Services</legend><div class="md-cards"></div><div data-category-filter class="md-filters" aria-label="Filter by brand"></div><div class="md-picker-summary"><small aria-live="polite" data-selected-count></small><button type="button" data-expand-items hidden></button></div><div class="md-strip" role="group" aria-label="Products and devices"></div></fieldset>'+
       '<details class="md-enhancements"><summary>Optional enhancements</summary><div class="md-grid"></div><div class="md-chips"></div><div class="md-extra-editor"></div><label class="md-share"><input type="checkbox" role="switch"> Show as shared menu enhancements</label></details>'+
       '<footer><button type="submit" class="tm-quick-add"></button></footer><button type="button" class="mmv-text" data-details>More treatment options</button></form>',true);
     const form=sheet.querySelector('form'),field=name=>form.elements.namedItem(name),box=sel=>form.querySelector(sel);
@@ -170,7 +170,7 @@
       ev.preventDefault();if(!host.canWrite())return;
       const name=field('name').value.trim();if(!name){field('name').focus();return;}
       const current=host.guide().vision;
-      if (!current.services.some(s=>s.id===service.id && s.inVision) || current.myMenu.locked || JSON.stringify(host.offeringState(existing.id))!==initial) {
+      if (!current.services.some(s=>s.id===service.id && s.inVision) || JSON.stringify(host.offeringState(existing.id))!==initial) {
         host.toast('Your menu changed. Reopen this treatment.');return;
       }
       const uses=[...chosen], upgrades=[],customExtras=[];

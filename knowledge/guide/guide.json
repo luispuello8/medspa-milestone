@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-12-08.guide.43",
+  "id": "2026-12-08.guide.46",
   "reviewBy": "2027-05-29",
   "moneyExamples": {
     "facial": {
@@ -4405,6 +4405,19 @@
         "tightDays": 90,
         "shortDays": 45
       },
+      "pace": {
+        "minutesPerDay": 45,
+        "paperworkMinutes": 30,
+        "waitDays": {
+          "approval": 21,
+          "shipping": 14,
+          "inspection": 45
+        },
+        "aheadDays": 28,
+        "aheadShare": 0.75,
+        "bufferShare": 0.25,
+        "note": "Cautious planning guesses, not researched figures: about 45 minutes a day on her opening, a quarter more time for real life, and typical outside waits when she has not been told the days. Her own told days always replace them."
+      },
       "copy": {
         "waitTag": "Has a wait you don't control",
         "whyWait": "Start this now. {party} decides how long it takes, and that clock is not yours.",
@@ -4424,7 +4437,8 @@
     "desk": {
       "copy": {
         "onTrack": "On track",
-        "behind": "Pace: {weeks} wk behind",
+        "behind": "Behind",
+        "ahead": "Ahead",
         "tight": "Your date is tight",
         "adjust": "Adjust my launch date"
       }
@@ -4725,6 +4739,8 @@
         "pick": "Pick date",
         "waiting": "On Today under Waiting. Check back {date}.",
         "pickDate": "Pick a date to check back.",
+        "replyLabel": "Their reply",
+        "replied": "Reply logged {date}. Tap {last} when it is settled.",
         "done": "Step complete.",
         "doneOpens": "Step complete. {title} is open now.",
         "saved": "Saved for {suite}.",
@@ -5797,6 +5813,12 @@
               "label": "Add a note for your records",
               "placeholder": "Renews every January"
             }
+          }
+        },
+        "comp:waste": {
+          "done": {
+            "amount": { "label": "Add what it costs a month", "cost": "cost:waste", "action": "quote" },
+            "note": { "label": "Add a note for your records", "placeholder": "Where the paper copy is kept" }
           }
         },
         "comp:establishment": {

@@ -41,7 +41,7 @@ test('completing Vision lights Candle 01 with facials alone, while the microneed
   const before = rubysVision(), p = G.saveVision(before, K, D, 'know'), built = g(p);
   assert.equal(built.vision.saved, true, 'Candle 01: her vision is saved');
   assert.ok(built.shop.needs.some(n => n.id === 'micro-device' && n.state !== 'owned'), 'her microneedling device still needs research, and that does not hold Vision back');
-  assert.deepEqual(built.vision.myMenu, { completed: false, completedOn: '', canComplete: false, locked: false }, 'My Menu is open and not done; nothing to complete before a facial exists');
+  assert.deepEqual(built.vision.myMenu, { counts: false, completed: false, completedOn: '', canComplete: false, locked: false }, 'My Menu does not count yet: no facial is priced and timed');
   assert.equal(p.v, 3, 'nothing of format 5 yet');
 });
 
@@ -159,19 +159,17 @@ test('money: reusing a product adds no opening purchase, and an optional upgrade
   assert.deepEqual(G.scenario(input(p), { visits: { 'off:1': 10 } }), { monthly: 950, lines: [{ offering: 'off:1', label: 'Haven Hydration Facial', amount: 95, visits: 10, revenue: 950 }], unpriced: [] }, 'ten facials at $95; the $20 upgrade is not assumed');
 });
 
-test('Done with menu is a later, explicit step: it locks her offers until Unlock menu', () => {
-  assert.equal(JSON.stringify(G.completeMenu(rubysVision(), K, D)), JSON.stringify(G.normalize(rubysVision())), 'not before her vision is saved and a facial exists');
-  let p = G.completeMenu(haven(), K, LATER);
-  assert.deepEqual(g(p).vision.myMenu, { completed: true, completedOn: LATER, canComplete: false, locked: true });
-  assert.equal(p.v, 5);
-  assert.equal(JSON.stringify(G.setOffering(p, K, { id: 'off:1', amount: 99 }, LATER)), JSON.stringify(G.normalize(p)), 'locked: no edit');
-  assert.equal(JSON.stringify(G.removeOffering(p, 'off:1', LATER)), JSON.stringify(G.normalize(p)));
-  assert.equal(JSON.stringify(G.useInOffering(p, K, 'off:1', CLAY, {}, LATER)), JSON.stringify(G.normalize(p)));
-  assert.equal(G.collect(p, K, CLAY, { state: 'interested' }, LATER).collect[CLAY].state, 'interested', 'her Vision stays open');
+test('nothing locks her menu (Build 154): it counts once a treatment is priced and timed, and she edits it any time', () => {
+  assert.equal(JSON.stringify(G.completeMenu(rubysVision(), K, D)), JSON.stringify(G.normalize(rubysVision())), 'completeMenu changes nothing');
+  let p = haven();
+  assert.equal(JSON.stringify(G.completeMenu(p, K, LATER)), JSON.stringify(G.normalize(p)), 'completeMenu changes nothing');
+  assert.equal(JSON.stringify(G.unlockMenu(p, LATER)), JSON.stringify(G.normalize(p)), 'unlockMenu changes nothing');
+  p = G.setOffering(p, K, { id: 'off:1', minutes: 45, amount: 65, status: 'ready' }, LATER);
+  assert.deepEqual(g(p).vision.myMenu, { counts: true, completed: true, completedOn: '', canComplete: false, locked: true });
+  assert.equal(G.setOffering(p, K, { id: 'off:1', amount: 99 }, LATER).offerings.find(o => o.id === 'off:1').amount, 99, 'she edits it whenever she wants');
+  assert.equal(G.removeOffering(p, 'off:1', LATER).offerings.some(o => o.id === 'off:1'), false, 'and removes it');
+  assert.equal(G.useInOffering(p, K, 'off:1', CLAY, {}, LATER) !== null, true);
   assert.equal(G.menuPreview(input(p)).completed, true);
-  p = G.unlockMenu(p, LATER);
-  assert.equal(g(p).vision.myMenu.completed, false);
-  assert.equal(G.setOffering(p, K, { id: 'off:1', amount: 99 }, LATER).offerings[0].amount, 99, 'unlocked: she can edit again');
 });
 
 test('format 5 is protected and private: an older plan reads as before, a newer one is untouched, her names stay out of the shared copy', () => {
@@ -282,29 +280,25 @@ test('saved vision uses the active license and exact picks, including considerin
   assert.equal(g(G.setPlanningProfile(p,'np','solo')).vision.reviewSnapshot.flags.length,0);
 });
 
-test('locked treatment rates use visit minutes and exclude later services from opening rates', () => {
+test('menu rates use visit minutes, count as soon as a treatment is priced and timed, and exclude later services', () => {
   let p=G.setOffering(haven(),K,{id:'off:1',minutes:45,amount:65,status:'ready'},D);
-  assert.deepEqual(g(p).vision.lockedRates,[]);
-  const locked=G.completeMenu(p,K,D);
-  assert.deepEqual(g(locked).vision.lockedRates.map(r=>[r.amount,r.minutes,r.hourly]),[[65,45,86.67]]);
-  p=G.setIntent(locked,K,'skin','later',D);
+  assert.deepEqual(g(p).vision.lockedRates.map(r=>[r.amount,r.minutes,r.hourly]),[[65,45,86.67]],'no lock to wait for');
+  p=G.setIntent(p,K,'skin','later',D);
   assert.deepEqual(g(p).vision.lockedRates,[]);
 });
 
-test('vision completion is explicit, durable and independent of the menu lock', () => {
+test('her vision is saved once and never locked (Build 154)', () => {
   assert.equal(g(G.completeServiceVision(input(null),'know')).vision.completionMode,'draft');
   let p=G.setPreference(rubysVision(),K,'micro',{later:true},D);
-  p=G.saveVision(p,K,D,'know');
   assert.equal(g(p).vision.completionMode,'draft');
-  const locked=G.completeServiceVision(input(p),'know');
-  assert.equal(g(G.shareable(locked)).vision.completionMode,'locked');
-  assert.equal(g(locked).vision.myMenu.locked,false);
-  assert.deepEqual(G.completeServiceVision(input(locked),'know'),locked);
-  const opened=G.unlockServiceVision(locked);
-  assert.equal(g(opened).vision.completionMode,'editing');
-  assert.equal(g(opened).vision.saved,true);
-  assert.deepEqual(g(opened).vision.collection,g(locked).vision.collection);
-  assert.equal(g(G.completeServiceVision(input(opened),'know')).vision.completionMode,'locked');
+  const fresh=G.completeServiceVision(input(p),'know');
+  assert.equal(g(fresh).vision.completionMode,'saved','completing a draft saves it');
+  p=G.saveVision(p,K,D,'know');
+  assert.equal(g(p).vision.completionMode,'saved');
+  assert.equal(g(G.shareable(p)).vision.completionMode,'saved');
+  assert.equal(JSON.stringify(G.completeServiceVision(input(p),'know')),JSON.stringify(G.normalize(p)),'saving again changes nothing');
+  assert.equal(JSON.stringify(G.unlockServiceVision(p)),JSON.stringify(G.normalize(p)),'nothing to unlock');
+  assert.equal(g(p).vision.myMenu.counts,false);
 });
 
 test('a series keeps its inputs, enhancement settings and individual refill estimates after reopening', () => {
@@ -320,7 +314,7 @@ test('a series keeps its inputs, enhancement settings and individual refill esti
   assert.equal(G.scenario(input(p),{visits:{'off:1':2}}).monthly,480);
   const rows=G.refillForecast(g(p).vision,{'off:1':2},{[CLEANSER]:4},{[ENZYME]:3});
   assert.deepEqual(rows.map(r=>[r.id,r.uses,r.units]),[[CLEANSER,6,2],[MASK,6,null],[ENZYME,3,null]]);
-  assert.deepEqual(G.setOffering(p,K,{id:'off:1',seriesVisits:2},D),p);
+  assert.equal(one(G.setOffering(p,K,{id:'off:1',seriesVisits:2},D),'off:1').seriesAmount,160,'nothing locks it: she changes the series any time');
   assert.equal(G.refillForecast(g(G.setIntent(p,K,'skin','later',D)).vision,{'off:1':3},{},{}).length,0);
   assert.equal(G.scenario(input(G.setIntent(p,K,'skin','later',D)),{visits:{'off:1':3}}).monthly,0);
 });

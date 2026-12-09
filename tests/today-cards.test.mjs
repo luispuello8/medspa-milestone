@@ -122,7 +122,10 @@ test('the three rows say something real: a delivery on its way, the brand in her
   assert.match(s.suppliers.brands[0].link, /^https:\/\//);
   assert.equal(s.suppliers.text, 'Circadia · Open supplier account');
   assert.ok(s.suppliers.task.startsWith('step:sup-') || s.suppliers.task === 'dec:skincare', 'the Vendors & Backbar milestone that is open now');
-  assert.deepEqual([s.safety.state, s.safety.text], ['draft', 'Opens when you seal My Menu']);
+  // Build 154: her two priced facials count, so Service Safety is open for her menu.
+  assert.equal(s.safety.state, 'locked');
+  assert.match(s.safety.text, /^For your facial menu/);
+  assert.deepEqual([f.guide(f.vision()).today.shortcuts.safety.state, f.guide(f.vision()).today.shortcuts.safety.text], ['draft', 'Opens once a treatment is priced']);
   const locked = f.guide(f.lockedMenu(f.menu(f.vision(), { single: 65 }))).today.shortcuts;
   assert.equal(locked.safety.state, 'locked');
   assert.match(locked.safety.text, /^For your facial menu/);
@@ -204,7 +207,7 @@ test('a candle on the Candle Journey: what she decided there, what is still open
   const menu = G.journeyChapter(g, 'menu');
   assert.equal(menu.kind, 'plan');
   assert.match(menu.decisions[0].label, /^2 treatments on your menu/);
-  assert.equal(menu.open[0].kind, 'todo');
+  assert.equal(menu.open.length, 0, 'a menu that counts is lit: nothing open (Build 154)');
   assert.equal(G.journeyChapter(g, 'nope'), null);
 });
 

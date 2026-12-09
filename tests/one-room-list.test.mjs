@@ -116,23 +116,20 @@ test('an order for her whole skincare line covers its products: no product is co
   assert.equal(lines(guide(sync(suiteA()))).filter(l => /cleanser|mask|peel/i.test(l.label)).length, 3);
 });
 
-test('a sealed menu she reopens keeps its Service Safety binder while she edits; a menu never sealed has none yet', () => {
-  const never = guide(menu()).safety.binder;
-  assert.deepEqual([never.locked, never.editing, never.rules.length], [true, false, 0], 'before the first seal the row explains itself');
-  let p = lockedMenu();
-  const sealed = guide(p).safety.binder, first = sealed.rules[0].id;
-  assert.deepEqual([sealed.locked, sealed.editing], [false, false]);
-  assert.ok(sealed.rules.length > 0);
+test('Service Safety follows her menu as it stands: none before a treatment is priced, kept while she edits (Build 154)', () => {
+  const unpriced = ['off:1', 'off:2'].reduce((q, id) => G.setOffering(q, K, { id, amount: null }, D), menu());
+  const never = guide(unpriced).safety.binder;
+  assert.deepEqual([never.locked, never.editing, never.rules.length], [true, false, 0], 'before a treatment is priced the row explains itself');
+  let p = menu();
+  const counts = guide(p).safety.binder, first = counts.rules[0].id;
+  assert.deepEqual([counts.locked, counts.editing], [false, false]);
+  assert.ok(counts.rules.length > 0);
+  assert.deepEqual(guide(lockedMenu()).safety.binder.rules.map(r => r.id), counts.rules.map(r => r.id), 'completeMenu changes nothing');
   p = G.checkSafety(p, K, first, true, D);
   assert.equal(guide(p).safety.binder.checked, 1);
-  // She reopens her menu to change a price: her rules and today's check are still there.
-  p = G.unlockMenu(p, D);
-  const editing = guide(p).safety.binder;
-  assert.deepEqual([editing.locked, editing.editing], [false, true]);
-  assert.deepEqual(editing.rules.map(r => r.id), sealed.rules.map(r => r.id));
-  assert.equal(editing.checked, 1);
-  // Sealed again: read again from the menu she saved.
-  const again = guide(G.completeMenu(p, K, D)).safety.binder;
-  assert.deepEqual([again.locked, again.editing, again.checked], [false, false, 1]);
-  assert.deepEqual(again.rules.map(r => r.id), sealed.rules.map(r => r.id));
+  // She changes a price: her rules and today's check are still there.
+  p = G.setOffering(p, K, { id: 'off:1', amount: 95 }, D);
+  const after = guide(p).safety.binder;
+  assert.deepEqual([after.locked, after.editing, after.checked], [false, false, 1]);
+  assert.deepEqual(after.rules.map(r => r.id), counts.rules.map(r => r.id));
 });

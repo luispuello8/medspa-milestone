@@ -110,11 +110,11 @@
   // Older offers may have several linked products or upgrades. Their detailed editor preserves every link.
   function editSavedExtra(host, c, vision, offer, onSave) {
     if (!offer || offer.kind!=='enhancement' || offer.uses.length>1 || offer.missing || offer.status!=='ready' ||
-        offer.uses.some(r=>r.role==='optional') || offer.customExtras?.length || offer.seriesVisits || vision.myMenu.locked) return false;
+        offer.uses.some(r=>r.role==='optional') || offer.customExtras?.length || offer.seriesVisits) return false;
     const family = vision.services.find(s=>s.id===offer.service && s.inVision);
     if (!family || !host.canWrite()) return false;
     const snapshot=JSON.stringify(host.offeringState(offer.id));
-    const current=()=>host.canWrite() && !host.guide().vision.myMenu.locked && JSON.stringify(host.offeringState(offer.id))===snapshot;
+    const current=()=>host.canWrite() && JSON.stringify(host.offeringState(offer.id))===snapshot;
     const device=offer.uses.some(i=>i.kind==='system');
     const spec=(family.id==='skin' && facialExtras.find(x=>sameName(x.name,offer.label))) ||
       {name:offer.label,resource:device?'device':'product',matches:item=>(item.kind==='system')===device};
@@ -142,27 +142,31 @@
   }
 
   function open(host, c, vision, first, onSave, extrasOnly = false) {
-    if (!first?.inVision || vision.myMenu.locked || !host.canWrite()) return;
+    if (!first?.inVision || !host.canWrite()) return;
     const e = c.e, rows = new Map(), guide = host.guide(), cache = new Map();
     let family = first, serial = 0, showAll = false;
-    const firstPricedMenu = !vision.offerings.some(o=>o.kind==='treatment') && vision.offerings.every(o=>o.status==='ready' && !o.missing);
     const familyRank = s => familyOrder.get(s.id) ?? familyOrder.size;
     const families = [...vision.services].sort((a,b) => familyRank(a)-familyRank(b));
     const title = extrasOnly ? 'Add an add-on' : 'Add a service';
     const sheet = host.openSheet(title,
       '<form class="md-form tm-inline-form md-add mq-batch"><header><div><small data-eyebrow></small><h2>'+title+'</h2></div>'+c.menuClose()+'</header>'+
-      '<section class="md-families"><p class="md-label">Service family</p><div class="mq-family"><div class="mq-rail" role="group" aria-label="Service families"></div>'+
+      '<section class="md-families"><p class="md-label">Service family</p><div class="mq-family"><div data-category-filter class="mq-rail" role="group" aria-label="Service families"></div>'+
       '<button type="button" data-filter-families aria-expanded="false">Filter</button></div><div class="mq-filter-list" hidden></div></section>'+
       (extrasOnly?'':'<section class="md-quick"><p class="md-label">Quick add · Tap multiple</p><div class="md-names" lang="en"></div><button type="button" class="mmv-text" data-more></button></section>'+
       '<section><div class="mq-section-head"><h3 data-selected>Selected treatments</h3><button type="button" class="mmv-text" data-jump-extras>Add-ons ↓</button></div><div data-records></div><button type="button" class="mmv-text" data-custom>+ My own treatment</button></section>')+
-      '<section class="mq-extras"><h3 tabindex="-1">Quick add-ons</h3><div class="mq-grid"></div><button type="button" class="mmv-text" data-custom-extra>+ My own add-on</button>'+
-      '<div class="mq-summary" aria-label="Selected add-ons"></div></section><p data-family-note hidden></p>'+
-      '<footer><small data-first-lock hidden>Your first priced treatment locks My Menu for Profits. Tap Ember to edit it later.</small><button class="tm-quick-add" type="submit">Add to menu</button></footer></form>', true);
+      '<section class="mq-extras"><h3 tabindex="-1">Quick add-ons</h3><div class="mq-grid"></div><div class="mq-addons" aria-label="Selected add-ons"></div><button type="button" class="mmv-text" data-custom-extra>+ My own add-on</button>'+
+      '</section><p data-family-note hidden></p>'+
+      '<footer><button class="tm-quick-add" type="submit">Add to menu</button></footer></form>', true);
     const form = sheet.querySelector('form'), box = sel => form.querySelector(sel);
     const available = id => (vision.collection.byService[id]?.items || []).filter(i => !i.unavailable && !i.outOfView);
     const group = id => vision.services.find(s => s.id === id);
-    const menuHas = (kind, visit, name) => vision.offerings.some(o => o.service === family.id && o.kind === kind &&
+    const savedOffer = (kind, visit, name) => vision.offerings.find(o => o.service === family.id && o.kind === kind &&
       (visit ? o.visit === visit : sameName(o.label, name)));
+    const cardFor = key => [...form.querySelectorAll('[data-record]')].find(el => el.dataset.record === key);
+    // From Services: the products and devices she chose in Services, as pictures. One tap links or unlinks one.
+    const tiles = (items, uses) => '<div class="mq-tiles" role="group" aria-label="From Services">'+items.map(item =>
+      '<button type="button" class="mq-tile" data-use="'+e(item.id)+'" aria-pressed="'+uses.includes(item.id)+'"><i>'+c.pic(item,item.kind==='system'?'device':'skincare')+'</i><span>'+
+      (item.brandName?'<small>'+e(item.brandName)+'</small>':'')+'<strong>'+e(item.name)+'</strong></span></button>').join('')+'</div>';
     const baseRow = kind => ({service:family.id, kind, name:'', amount:'', minutes:'', visit:'', uses:[], own:'', productLabel:''});
     function familyData() {
       if (!cache.has(family.id)) {
@@ -199,6 +203,7 @@
       const idea = ideas.find(x => x.kind === 'treatment' && x.visit === row.visit && !x.missing.length);
       const need = (host.knowledge.treatments || []).find(t => t.id === row.visit)?.need;
       row.uses = [...new Set([...(idea?.uses || []).map(i => i.id), ...items.filter(i => need && i.need === need).map(i => i.id)])];
+      row.uses = [...new Set([...row.uses, ...items.filter(i => i.kind !== 'system').map(i => i.id)])];
       if (!row.uses.length && items.length === 1) row.uses = [items[0].id];
       return row;
     }
@@ -217,9 +222,9 @@
     function renderPresets() {
       const presets = familyData().presets;
       box('.md-names').innerHTML = (showAll ? presets : presets.slice(0, 4)).map(t => {
-        const saved = menuHas('treatment', t === family ? '' : t.id, t.name);
+        const saved = savedOffer('treatment', t === family ? '' : t.id, t.name);
         const name = e(t.name).replace(/^(Hydro|Micro|Electro|Radio|Photo|Cryo)(?=[a-z]{6,})/,'$1&shy;');
-        return '<button type="button" data-name="'+e(t.name)+'" data-visit="'+e(t.id)+'" aria-pressed="'+(saved || rows.has(t.id))+'"'+(saved?' disabled':'')+'><i>'+c.pic(t)+'</i><span>'+name+(saved?'<small>On your menu</small>':'')+'</span></button>';
+        return '<button type="button" data-name="'+e(t.name)+'" data-visit="'+e(t.id)+'" aria-pressed="'+Boolean(saved || rows.has(t.id))+'"'+(saved?' data-saved="'+e(saved.id)+'"':'')+'><i>'+c.pic(t)+'</i><span>'+name+(saved?'<small>On your menu</small>':'')+'</span></button>';
       }).join('');
       box('[data-more]').hidden = presets.length <= 4;
       box('[data-more]').textContent = showAll ? 'Show fewer treatments' : 'See all '+presets.length+' treatments';
@@ -231,19 +236,21 @@
         const key = specKey(spec), row = rows.get(key);
         const saved = vision.offerings.find(o => o.service === family.id && o.kind === 'enhancement' && sameName(o.label,spec.name));
         const matches = familyData().items.filter(spec.matches);
-        const link = row ? row.productLabel : saved ? saved.uses.map(productLabel).join(', ') : matches.length===1 ? productLabel(matches[0]) : '';
-        return '<button type="button" data-extra-index="'+index+'" aria-pressed="'+Boolean(row||saved)+'"'+(saved?' disabled':'')+'><span><strong>'+e(row?.name || spec.name)+'</strong>'+
+        const link = row ? linkLabel(row) : saved ? saved.uses.map(productLabel).join(', ') : matches.length===1 ? productLabel(matches[0]) : '';
+        return '<button type="button" data-extra-index="'+index+'" aria-pressed="'+Boolean(row||saved)+'"'+(saved?' data-saved="'+e(saved.id)+'"':'')+'><span><strong>'+e(row?.name || spec.name)+'</strong>'+
           (link?'<small>'+e(link)+'</small>':'')+(saved?'<small>On your menu</small>':'')+'</span><b aria-hidden="true">'+(row||saved?'✓':'+')+'</b></button>';
       }).join('');
-      box('.mq-summary').innerHTML = [...rows].filter(([,r]) => r.kind === 'enhancement').map(([key,r]) =>
-        '<button type="button" data-edit-extra="'+e(key)+'">'+e(r.name)+' · '+e(c.money(Number(r.amount)))+(r.minutes!==''?' · '+(Number(r.minutes)===0?'During visit':'+'+e(r.minutes)+' min'):'')+'</button>').join('');
+    }
+    function linkLabel(row) {
+      if (row.own.trim()) return row.own.trim();
+      const item = available(row.service).find(i => i.id === row.uses[0]);
+      return item ? productLabel(item) : '';
     }
     function count() {
       const n = rows.size;
       const footer = box('footer button');
       footer.textContent = n ? 'Add '+n+' to menu' : 'Add to menu';
       footer.setAttribute('aria-disabled', String(!n));
-      box('[data-first-lock]').hidden=!(firstPricedMenu && [...rows.values()].some(r=>r.kind==='treatment'));
       if (!extrasOnly) box('[data-selected]').textContent = 'Selected treatments ('+[...rows.values()].filter(r => r.kind==='treatment').length+')';
     }
     function net(row, el) {
@@ -272,18 +279,12 @@
         '<label>Time per visit (min)<input type="number" name="minutes" min="5" max="600" step="1" inputmode="numeric" required value="'+e(row.minutes)+'"></label></div>'+
         (evidence?'<details class="mq-sources"><summary>Suggested '+e(c.money(evidence.suggested))+' · '+e(evidence.basis)+'</summary><ul>'+evidence.items.map(item=>'<li><a target="_blank" rel="noopener" href="'+e(item.source)+'">'+e(item.where)+'</a> · '+e(c.money(item.amount))+' · '+e(item.checkedOn)+'</li>').join('')+'</ul></details>':'')+
         '<p class="md-net" data-net></p>'+
-        (items.length?'<details class="mq-uses"><summary>Linked products &amp; devices <span></span></summary>'+items.map(item=>'<label><input type="checkbox" value="'+e(item.id)+'" data-use'+(row.uses.includes(item.id)?' checked':'')+'>'+e(productLabel(item))+'</label>').join('')+'</details>':'')+
+        (items.length?'<div class="mq-uses"><p class="md-label">From Services</p>'+tiles([...items].sort((a,b)=>Number(row.uses.includes(b.id))-Number(row.uses.includes(a.id))),row.uses)+'</div>':'')+
         '<button type="button" class="mmv-text" data-as-extra>Also offer as an add-on</button>';
       box('[data-records]').append(card);
-      function updateUses() {
-        const label = card.querySelector('.mq-uses summary span');
-        if (label) label.textContent = row.uses.length ? ' · '+items.filter(i=>row.uses.includes(i.id)).map(productLabel).join(', ') : '';
-      }
       card.oninput = event => {
         const input = event.target;
-        if (input.hasAttribute('data-use')) {
-          row.uses = [...card.querySelectorAll('[data-use]:checked')].map(i=>i.value); updateUses();
-        } else if (['name','amount','minutes'].includes(input.name)) {
+        if (['name','amount','minutes'].includes(input.name)) {
           row[input.name] = input.value;
           if (input.name==='name') {
             input.setCustomValidity(input.value.trim()?'':'Enter a treatment name.');
@@ -291,8 +292,89 @@
           } else net(row,card.querySelector('[data-net]'));
         }
       };
-      updateUses(); net(row,card.querySelector('[data-net]'));
+      net(row,card.querySelector('[data-net]'));
       return card;
+    }
+    // An add-on is the same card as a treatment: name, price, time, and one product from Services.
+    function extraChoices(row) {
+      const pool = available(row.service), spec = row.spec;
+      let list = pool.filter(i => spec.matches(i) || row.uses.includes(i.id));
+      return list.length ? list : pool.filter(i => (spec.resource === 'device') === (i.kind === 'system'));
+    }
+    function syncExtra(card, row) {
+      for (const t of card.querySelectorAll('[data-use]')) t.setAttribute('aria-pressed', String(row.uses.includes(t.dataset.use)));
+      for (const b of card.querySelectorAll('[data-min]')) b.setAttribute('aria-pressed', String(row.minutes !== '' && b.dataset.min === String(row.minutes)));
+      const own = card.querySelector('[data-own]'), input = own.querySelector('input');
+      own.hidden = !row.ownOpen; input.disabled = !row.ownOpen; input.required = Boolean(row.ownOpen);
+      card.querySelector('[data-own-product]').setAttribute('aria-expanded', String(Boolean(row.ownOpen)));
+    }
+    function mountExtra(key, row) {
+      const card = document.createElement('fieldset');
+      card.dataset.record = key;
+      card.className = 'mq-addon';
+      const choices = extraChoices(row);
+      card.innerHTML = '<legend>Add-on</legend><button type="button" class="mq-remove" data-remove-row aria-label="Remove '+e(row.name || 'add-on')+'">×</button>'+
+        '<label>Name<input name="name" required maxlength="60" value="'+e(row.name)+'"></label>'+
+        '<div class="tm-terms"><label>Add-on price ($)<input type="number" name="amount" min="0" max="10000000" step=".01" inputmode="decimal" required value="'+e(row.amount)+'"></label>'+
+        '<label>Added time (min)<input type="number" name="minutes" min="0" max="600" step="1" inputmode="numeric" value="'+e(row.minutes)+'"></label></div>'+
+        '<div class="mq-times" role="group" aria-label="Added time"><button type="button" data-min="0">During visit</button><button type="button" data-min="10">+10 min</button><button type="button" data-min="15">+15 min</button></div>'+
+        '<div class="mq-uses"><p class="md-label">From Services</p>'+(choices.length?tiles(choices,row.uses):'<p class="mq-none">Nothing in Services fits this yet.</p>')+
+        '<button type="button" class="mmv-text" data-own-product aria-expanded="false">+ My own '+(row.spec.resource==='device'?'device':'product')+'</button>'+
+        '<label data-own hidden>'+(row.spec.resource==='device'?'Device name':'Product name')+'<input name="own" maxlength="60" value="'+e(row.own)+'"></label></div>';
+      box('.mq-addons').append(card);
+      card.oninput = event => {
+        const input = event.target;
+        if (!['name','amount','minutes','own'].includes(input.name)) return;
+        row[input.name] = input.value;
+        if (input.name === 'name') {
+          input.setCustomValidity(input.value.trim()?'':'Enter an add-on name.');
+          card.querySelector('[data-remove-row]').setAttribute('aria-label','Remove '+(input.value.trim() || 'add-on'));
+        }
+        if (input.name === 'own' && input.value.trim()) row.uses = [];
+        syncExtra(card,row); renderExtras();
+      };
+      syncExtra(card,row);
+      return card;
+    }
+    function toggleExtra(key, spec, service, starter) {
+      if (rows.has(key)) { rows.delete(key); cardFor(key)?.remove(); }
+      else {
+        const matches = available(service.id).filter(spec.matches);
+        const row = {...baseRow('enhancement'), service:service.id, name:spec.name, spec, ownOpen:false,
+          uses:matches.length===1?[matches[0].id]:[], ...starter};
+        rows.set(key,row);
+        mountExtra(key,row).scrollIntoView({block:'nearest'});
+      }
+      renderExtras(); count();
+    }
+    function pickUse(key, id) {
+      const row = rows.get(key), card = cardFor(key);
+      if (!row || !card) return;
+      if (row.kind === 'enhancement') {
+        row.uses = row.uses[0] === id ? [] : [id];
+        row.own = ''; row.ownOpen = false; card.querySelector('[name=own]').value = '';
+        syncExtra(card,row); renderExtras();
+      } else {
+        row.uses = row.uses.includes(id) ? row.uses.filter(x => x !== id) : [...row.uses, id];
+        for (const t of card.querySelectorAll('[data-use]')) t.setAttribute('aria-pressed', String(row.uses.includes(t.dataset.use)));
+      }
+    }
+    // Something already on her menu: one tap asks once, then takes it off. Her products stay in Services.
+    function removeSaved(id) {
+      const offer = vision.offerings.find(o => o.id === id);
+      if (!offer || !host.canWrite()) return;
+      host.confirmSheet({kicker:'My Menu', title:'Take '+offer.label+' off your menu?',
+        message:'Your products stay in Services. You can add it again any time.', acceptLabel:'Take it off', cancelLabel:'Keep it'}, accepted => {
+        if (!accepted || !host.canWrite()) return;
+        host.change(plan => host.G.removeOffering(plan, id, host.today()), true);
+        vision = host.guide().vision;
+        if (vision.offerings.some(o => o.id === id)) { host.toast(offer.label+' is still on your menu. Try again.'); return; }
+        family = group(family.id) || family;
+        cache.delete(family.id);
+        renderFamily(); count();
+        host.refresh?.();
+        host.toast(offer.label+' is off your menu.');
+      });
     }
     function toggleTreatment(key, preset) {
       const current = rows.get(key);
@@ -307,19 +389,25 @@
       }
       renderPresets(); count();
     }
-    function editExtra(key, spec, service, starter) {
-      const existing = rows.get(key);
-      const matches = available(service.id).filter(spec.matches);
-      const initial = existing || {...baseRow('enhancement'), service:service.id, name:spec.name, spec,
-        uses:matches.length===1?[matches[0].id]:[], ...starter};
-      extraEditor(host,c,service,spec,initial, row => { rows.set(key,row); renderExtras(); count(); },
-        existing ? () => { rows.delete(key); renderExtras(); count(); } : null);
-    }
     form.addEventListener('click', event => {
       const b = event.target.closest('button');
       if (!b) return;
       const key = b.closest('[data-record]')?.dataset.record;
       const familyId = b.dataset.family || b.dataset.filterFamily;
+      if (b.dataset.saved) { removeSaved(b.dataset.saved); return; }
+      if (b.hasAttribute('data-use')) { pickUse(key, b.dataset.use); return; }
+      if (b.hasAttribute('data-min') && key) {
+        const row = rows.get(key); row.minutes = b.dataset.min; cardFor(key).querySelector('[name=minutes]').value = b.dataset.min;
+        syncExtra(cardFor(key),row); renderExtras(); return;
+      }
+      if (b.hasAttribute('data-own-product') && key) {
+        const row = rows.get(key), card = cardFor(key);
+        row.ownOpen = !row.ownOpen;
+        if (row.ownOpen) row.uses = []; else { row.own = ''; card.querySelector('[name=own]').value = ''; }
+        syncExtra(card,row); renderExtras();
+        if (row.ownOpen) card.querySelector('[name=own]').focus();
+        return;
+      }
       if(b.hasAttribute('data-package')){
         if(rows.size){host.toast('Save your selected treatments before adding a package.');return;}
         host.closeThen(sheet,()=>root.MMConnected.actions.createPackage());return;
@@ -343,20 +431,23 @@
         const heading=box('.mq-extras h3'); heading.focus({preventScroll:true});heading.scrollIntoView({block:'start'});
       }
       else if (b.hasAttribute('data-custom')) toggleTreatment('custom-'+(++serial),null);
+      else if (b.hasAttribute('data-remove-row') && rows.get(key)?.kind === 'enhancement') {
+        toggleExtra(key); box('.mq-extras h3').focus({preventScroll:true});
+      }
       else if (b.hasAttribute('data-remove-row')) {
         toggleTreatment(key,null);
         const preset=[...form.querySelectorAll('[data-visit]')].find(p=>p.dataset.visit===key);
         (preset || box('[data-custom]')).focus({preventScroll:true});
       }
       else if (b.hasAttribute('data-extra-index')) {
-        const spec = familyData().extras[Number(b.dataset.extraIndex)]; editExtra(specKey(spec),spec,family);
-      } else if (b.hasAttribute('data-edit-extra')) {
-        const row = rows.get(b.dataset.editExtra); editExtra(b.dataset.editExtra,row.spec,group(row.service));
+        const spec = familyData().extras[Number(b.dataset.extraIndex)]; toggleExtra(specKey(spec),spec,family);
       } else if (b.hasAttribute('data-custom-extra') || b.hasAttribute('data-as-extra')) {
         const treatment = rows.get(key);
-        const spec = {name:treatment?.name.trim() || 'Custom add-on',resource:'product',matches:i=>i.kind!=='system'};
         const id = treatment ? 'extra-'+key : 'extra-'+(++serial);
-        editExtra(id,spec,group(treatment?.service || family.id), treatment ? {uses:treatment.uses.filter(use=>available(treatment.service).some(i=>i.id===use && i.kind!=='system')).slice(0,1)} : {name:'',uses:[]});
+        if (rows.has(id)) { cardFor(id).querySelector('[name=amount]').focus(); return; }
+        const spec = {name:treatment?.name.trim() || '',resource:'product',matches:i=>i.kind!=='system'};
+        toggleExtra(id,spec,group(treatment?.service || family.id), treatment ? {uses:treatment.uses.filter(use=>available(treatment.service).some(i=>i.id===use && i.kind!=='system')).slice(0,1)} : {name:'',uses:[]});
+        if (!treatment) cardFor(id).querySelector('[name=name]').focus();
       }
     });
 
@@ -365,7 +456,6 @@
       if (!rows.size) { host.toast('Choose a treatment or add-on first.'); return; }
       if (box('footer button').disabled || !host.canWrite() || !form.reportValidity()) return;
       const current = host.guide().vision, day = host.today(), G = host.G, K = host.knowledge;
-      if (current.myMenu.locked) { host.toast('Your menu was locked. Reopen it to add these items.'); return; }
       const ids = [], draft = [...rows.values()];
       let failure = '';
       host.change(original => {
@@ -391,11 +481,6 @@
             failure='A linked product or device is unavailable. Review the selection.'; break;
           }
           ids.push(id);
-        }
-        if (!failure && firstPricedMenu && draft.some(row=>row.kind==='treatment') &&
-            !current.offerings.some(o=>o.kind==='treatment') && current.offerings.every(o=>o.status==='ready' && !o.missing)) {
-          plan = G.completeMenu(plan,K,day);
-          if (!plan.vision.menuDoneOn) failure='Your menu could not be locked. Review your Vision and try again.';
         }
         return failure ? original : plan;
       },true);

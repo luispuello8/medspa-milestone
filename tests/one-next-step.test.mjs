@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { G, K, D, A, input, guide, begin, vision, lockedMenu, finished } from './fixtures/connected-lib.mjs';
 
 const next = (p, more) => guide(p, more).homeJourney.next;
-/* The three planning chapters lit: services complete, menu locked, numbers reviewed as they stand. */
+/* The three planning chapters lit: vision saved, a menu that counts, numbers reviewed as they stand. */
 function planned(p = lockedMenu()) {
   p = G.completeServiceVision(input(p), 'know'); p = G.setCapital(p, 5000);
   return G.reviewMoney(p, K, guide(p).money.review.rev, D);
@@ -21,13 +21,14 @@ test('day one: the next step is Services, in the candle card\'s own words', () =
   assert.deepEqual([n.title, n.text, n.cta], [WORDS.next.services.start.title, WORDS.next.services.start.text, WORDS.next.services.start.cta]);
 });
 
-test('a vision she started asks her to finish it; a finished vision moves the next step to My Menu, then Money', () => {
-  assert.deepEqual([next(vision()).chapter, next(vision()).title], ['services', WORDS.next.services.complete.title]);
-  const done = G.completeServiceVision(input(vision()), 'know');
+test('a vision she started asks her to finish it; a saved vision moves the next step to My Menu, then Money', () => {
+  let started = G.setApproaches(G.setIntent(begin(), K, 'skin', 'open', D), K, 'skin', ['hands-on'], D);
+  assert.deepEqual([next(started).chapter, next(started).title], ['services', WORDS.next.services.complete.title]);
+  const done = vision();
   assert.deepEqual([next(done).chapter, next(done).kind, next(done).cta], ['menu', 'plan', WORDS.next.menu.start.cta]);
-  const sealed = G.completeServiceVision(input(lockedMenu()), 'know');
-  assert.deepEqual([next(sealed).chapter, next(sealed).kind], ['money', 'plan']);
-  assert.equal(next(sealed).kicker, 'Candle 03 · Money');
+  const priced = lockedMenu();
+  assert.deepEqual([next(priced).chapter, next(priced).kind], ['money', 'plan']);
+  assert.equal(next(priced).kicker, 'Candle 03 · Money');
 });
 
 test('with planning lit, the next step is a real launch step she can open now', () => {
@@ -94,13 +95,13 @@ test('the all-lit words and the step button come from the guide and follow the c
 test('Today\'s three rows stay quiet until one of them has something of hers to say', () => {
   const rows = (p, more) => guide(p, more).today.rows;
   assert.deepEqual(rows(begin()), { quiet: true, note: K.connect.today.rowsNote });
-  assert.equal(rows(vision()).quiet, true);                                  // a vision alone: nothing ordered, owned or sealed
+  assert.equal(rows(vision()).quiet, true);                                  // a vision alone: nothing ordered, owned or priced
   assert.deepEqual(rows(begin(), { answers: A({ owned: ['linens'] }) }), { quiet: false, note: '' });   // she owns something for the room
-  assert.deepEqual(rows(lockedMenu()), { quiet: false, note: '' });          // a sealed menu opens Service Safety
+  assert.deepEqual(rows(lockedMenu()), { quiet: false, note: '' });          // a menu that counts opens Service Safety
   const ordered = G.setBuy(vision(), K, 'skincare', { status: 'ordered', product: 'MMV-036', orderedOn: D, eta: G.addDays(D, 3) }, D);
   assert.equal(rows(ordered).quiet, false);                                  // an order on its way
-  // The Service Safety row's line fits a phone while her menu is still open.
-  assert.equal(guide(vision()).today.shortcuts.safety.text, 'Opens when you seal My Menu');
+  // The Service Safety row's line fits a phone while no treatment is priced yet.
+  assert.equal(guide(vision()).today.shortcuts.safety.text, 'Opens once a treatment is priced');
 });
 
 test('nothing new is saved: the plan format and her saved plan are as they were', () => {

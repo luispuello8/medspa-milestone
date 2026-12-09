@@ -48,7 +48,7 @@
    WHAT LIGHTS EACH ONE
      services   lit: she completed her service vision (and has not unlocked it). ember: she saved a vision or chose
                 anything herself. Services that only came from the questionnaire do not start the candle
-     menu       lit: she completed My Menu (locked). ember: she has any offering
+     menu       lit: her menu counts (a treatment ready, priced and timed; Build 154). ember: she has any offering
      money      lit: she reviewed her numbers as they stand today (G.reviewMoney, the visit part); `note` is
                 'paused' while a finished menu is open and nothing she reviewed has changed. ember: she
                 reviewed them and they have changed since (`note: 'changed'`, the screen says "Review updated
@@ -99,14 +99,15 @@
   const RULES = {
     services(c, guide, t) {
       const v = t.obj(guide.vision), chose = t.arr(t.obj(guide.menu).items).some(m => m.chosen);
-      if (v.completionMode === 'locked') return ['lit', 'complete', ''];
-      if (v.completionMode === 'editing') return ['ember', 'editing', 'complete'];
+      // Build 154: nothing is locked. Saved once, her vision lights the candle and stays open.
+      if (v.completionMode === 'saved') return ['lit', 'complete', ''];
       if (v.saved || chose) return ['ember', 'started', 'complete'];
       return ['unlit', '', 'start'];
     },
     menu(c, guide, t) {
       const v = t.obj(guide.vision), mine = t.obj(v.myMenu), any = t.arr(v.offerings).length > 0;
-      if (mine.locked) return ['lit', 'complete', ''];
+      // Build 154: lit as soon as her menu counts (a priced, timed treatment); nothing to seal.
+      if (mine.counts) return ['lit', 'complete', ''];
       if (any) return ['ember', 'editing', 'complete'];
       return ['unlit', '', 'start'];
     },
@@ -155,9 +156,7 @@
     const nextChapter = launch.find(x => x.state !== 'lit');
     const nextPlan = planning.find(x => x.state !== 'lit');
     const review = [];
-    if (guide.vision.completionMode === 'editing') review.push('services');
-    // A finished menu she unlocked: the flag her unlock leaves, or (a plan from before the flag) a review of these very numbers.
-    if (!guide.vision.myMenu?.locked && (c.progress.blanks.menu_reopened === 'yes' || guide.money.review?.paused)) review.push('menu');
+    // Build 154: nothing is locked, so nothing is reopened and nothing waits for a review here. `review` stays for screens.
     const planningPoints = planning.reduce((sum, candle) => sum + (candle.state === 'lit' ? (candle.id === 'services' ? 10 : 15) : 0), 0);
     const launchPoints = guide.tiles.reduce((sum, tile) => sum + (tile.total ? 15 * (tile.done + tile.waiting / 2) / tile.total : 0), 0);
     const readiness = Math.min(chapters.every(chapter => chapter.state === 'lit') ? 100 : 99, Math.round(planningPoints + launchPoints));

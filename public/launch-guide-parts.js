@@ -26,6 +26,19 @@
     ['gear_steamer','Facial steamer','','Facial steamers'],['gear_linens','Linens and covers','linens'],
     ['gear_speaker','Speaker','','Speakers'],['gear_trash','Covered trash can','','Covered trash cans']
   ].map(([id,name,need,kind])=>({sourceRefId:'preset:'+id,name,need,group:'gear',kind:kind || ''}));
+  /* Build 153 (engine 1.8.42): content creation, from ChatGPT's research of 2026-12-08. Each row is optional: it is
+     shown in the Content creation group, and it is on her list (and in Money) only once she says she has it or will get
+     it. Taken off again, it is optional again. Nothing new is saved: a row she keeps is a record like any other, its id
+     keeps the `preset:gear_` form and it is saved under the group 'gear'; the group is read from here. A suite never
+     provides these, and no room task asks for them. `use` is what the row is for, said on its sheet. */
+  const contentRows=[
+    ['gear_camera','Filming phone or camera','Filming cameras','Film a room tour, an introduction or a short service explainer. The phone you have counts.'],
+    ['gear_tripod','Phone tripod','Phone tripods','Holds your phone at the same height so you can film with both hands free.'],
+    ['gear_video_light','Video light','Video lights','Lights a product label or a tabletop demo when the room light is uneven. A ring light you have counts.'],
+    ['gear_phone_mic','Phone microphone','Phone microphones','Records a short explanation or a voiceover close to the phone.'],
+    ['gear_overhead','Overhead phone stand','Overhead phone stands','Films from above for unboxings, product textures or a facial tray. Many also stand as a tripod, so you may only need one.']
+  ].map(([id,name,kind,use])=>({sourceRefId:'preset:'+id,name,need:'',group:'content',kind,use}));
+  const contentRow=id=>contentRows.find(r=>r.sourceRefId===id) || null;
   /* The bed types she can pick on her list, each read from the library's example of that type. */
   const bedType={hydraulic:'MMV-028',mechanical:'MMV-029'};
   /* An estimate for gear on her list is a library record whose price was read on its own page within the last
@@ -90,12 +103,14 @@
   }
   function reconcileInventory(state){
     const base=clean({...state,initialized:true}), records={}, active=new Set();
-    const sources=[...preset,...(state.vision?.openingProducts || []),...(state.vision?.openingDevices || [])];
+    // Build 153: a content creation row is on her list only while she keeps a record of it.
+    const sources=[...preset,...contentRows.filter(r=>base.records[r.sourceRefId]),...(state.vision?.openingProducts || []),...(state.vision?.openingDevices || [])];
     for(const input of sources){
       const seed=cleanItem(input);if(!seed || active.has(seed.id) || base.dismissed_preset_ids.includes(seed.id))continue;
+      if(input.group==='content')seed.group='content';
       active.add(seed.id);
       const saved=base.records[seed.id];
-      records[seed.id]=saved?{...seed,...saved,name:seed.name}:seed;
+      records[seed.id]=saved?{...seed,...saved,name:seed.name,group:seed.group}:seed;
       if(Object.hasOwn(input,'need')){if(input.need)records[seed.id].need=input.need;else delete records[seed.id].need;}
       if(seed.id.startsWith('vision:') && saved){records[seed.id].estPrice=seed.estPrice;if(seed.confirmedPrice!==null && saved.confirmedPrice===null)records[seed.id].confirmedPrice=seed.confirmedPrice;}
     }
@@ -181,7 +196,7 @@
     const catalog=K?.catalog?.records || [];
     const bedEstimate=type=>libraryEstimate(catalog,g.asOf,r=>r.id===bedType[type]);
     for(const item of Object.values(state.records)){
-      const row=preset.find(p=>p.sourceRefId===item.id);
+      const row=preset.find(p=>p.sourceRefId===item.id) || contentRow(item.id);
       if(!row)continue;
       const est=item.id==='preset:gear_bed'?(item.variant?bedEstimate(item.variant):null):row.need?null:libraryEstimate(catalog,g.asOf,r=>r.category===row.kind);
       for(const key of ['source','sourceUrl','checkedOn','estNote'])delete item[key];
@@ -226,14 +241,23 @@
         timingRisk:!!(rehearsal && item.requiredForRehearsal && ['still_need','ordered','arriving_today'].includes(status) && arrival && arrival>rehearsal)};
     });
     const isStaged=i=>i.status==='in_suite' && (i.provided || !suite || !i.suiteId || i.suiteId===suite.id);
-    const groups=['gear','products'].map(group=>{
+    /* Build 153: the content creation rows she has not put on her list. They are shown in the content group, after the
+       rows she has, and in `optional`; `items` stays her list. An optional row is not hers yet: no amount, no place,
+       nothing missing, and no line in Money. The group comes last, so a screen reading the groups by place still
+       finds the room first and her products second; the screen chooses the order it shows them in. */
+    const optional=contentRows.filter(r=>!data.records[r.sourceRefId]).map(r=>({id:r.sourceRefId,sourceRefId:r.sourceRefId,name:r.name,group:'content',use:r.use,
+      optional:true,whereStatus:'',owned:false,confirmedPrice:null,estPrice:null,spot:'',suiteOption:null,covered:false,hasItem:false,onHand:0,neededFor:[],provided:null,
+      status:'optional',place:'Optional',amount:null,evidence:'optional',expiryAlert:false,timingRisk:false}));
+    for(const i of items)if(contentRow(i.id))i.use=contentRow(i.id).use;
+    const groups=['gear','products','content'].map(group=>{
       const rows=items.filter(i=>i.group===group).sort((a,b)=>Number(b.status==='arriving_today')-Number(a.status==='arriving_today'));
+      if(group==='content')rows.push(...optional);
       return {group,items:rows,inSuite:rows.filter(isStaged).length,
-        total:G.tools.cents(rows.reduce((n,i)=>n+(i.amount??0),0)),missing:rows.filter(i=>i.amount===null && !i.covered).length};
+        total:G.tools.cents(rows.reduce((n,i)=>n+(i.amount??0),0)),missing:rows.filter(i=>i.amount===null && !i.covered && !i.optional).length};
     });
     // Build 128: which rows still have no amount, by name, so a screen can say what would complete her estimate.
-    const unpriced=items.filter(i=>i.amount===null && !i.covered).map(i=>({id:i.id,name:i.name,group:i.group}));
-    return {items,groups,unpriced,bedTypes:data.bedTypes || [],suite:suite?{id:suite.id,label:suite.name || 'Space '+(spaces.indexOf(suite)+1)}:null,suiteName:suite?.name || 'my suite',inSuite:items.filter(isStaged).length,
+    const unpriced=items.filter(i=>i.amount===null && !i.covered && !i.optional).map(i=>({id:i.id,name:i.name,group:i.group}));
+    return {items,groups,optional,unpriced,bedTypes:data.bedTypes || [],suite:suite?{id:suite.id,label:suite.name || 'Space '+(spaces.indexOf(suite)+1)}:null,suiteName:suite?.name || 'my suite',inSuite:items.filter(isStaged).length,
       arriving:items.filter(i=>i.status==='arriving_today' && (!i.eta || i.eta===g.asOf)).length,total:G.tools.cents(groups.reduce((n,x)=>n+x.total,0)),missing:groups.reduce((n,x)=>n+x.missing,0),rehearsalDate:rehearsal};
   }
   function syncOpeningInventory(input){
@@ -363,10 +387,13 @@
     syncInventoryRecords(ctx,state){const next=clean(state);if(next)Object.assign(ctx.slice,next);},
     editOpeningItem(ctx,id,patch,on){
       if(!G.isDate(on) || !validId(id) || !ctx.slice.initialized || !patch)return;
-      const old=ctx.slice.records[id];if(!old && !id.startsWith('custom:'))return;
+      // Build 153: an optional content creation row joins her list the first time she says she has it or will get it.
+      const row=contentRow(id), old=ctx.slice.records[id] || (row && !patch.remove?{sourceRefId:id,name:row.name}:undefined);
+      if(!old && !id.startsWith('custom:'))return;
       if(patch.remove){
         if(!old || !['still_need','at_home'].includes(old.whereStatus) || old.paid || old.confirmedPrice!==null)return;
-        if(id.startsWith('preset:') && !ctx.slice.dismissed_preset_ids.includes(id))ctx.slice.dismissed_preset_ids.push(id);
+        // Build 153: a content creation row taken off her list is optional again, so it is never dismissed.
+        if(id.startsWith('preset:') && !contentRow(id) && !ctx.slice.dismissed_preset_ids.includes(id))ctx.slice.dismissed_preset_ids.push(id);
         if(id.startsWith('vision:'))return;
         delete ctx.slice.records[id];return;
       }
@@ -763,10 +790,11 @@
       const records=Object.values(guide.openingInventory.records);
       const previous=new Map(setupLines.filter(l=>l.need).map(l=>[l.need,l]));
       const represented=new Set(records.map(r=>r.need).filter(Boolean));
-      // Replace the old uncommitted room allowances and skincare placeholder with the selected inventory.
+      // Replace the old uncommitted room allowances and skincare placeholder with the selected inventory. A machine she
+      // picked, or one her menu uses, is never a placeholder: it keeps its row until the inventory holds it (Build 158).
       for(let i=setupLines.length-1;i>=0;i--){
         const l=setupLines[i], n=knowledgeNeed[l.need];
-        const placeholder=n && ['room','skincare','devices'].includes(n.group) && !['paid','quote','ordered'].includes(l.evidence);
+        const placeholder=n && ['room','skincare'].includes(n.group) && !['paid','quote','ordered'].includes(l.evidence);
         if(represented.has(l.need) || placeholder)setupLines.splice(i,1);
       }
       const used=new Set();
@@ -790,7 +818,8 @@
           else if(item.estPrice!==null && line.evidence!=='quote')Object.assign(line,{amount:item.estPrice,evidence:'listed',state:'planned',source:item.source||'Planning estimate',sourceUrl:item.sourceUrl||'',checkedOn:item.checkedOn||''});
           else if(line.evidence==='owned' && item.variant)Object.assign(line,{amount:item.estPrice,evidence:'listed',state:'planned'});
         }
-        if(!line.tasks.length)line.tasks=[item.group==='products'?'step:sup-order':'step:room-own'];
+        // Build 153: content creation gear belongs with telling people you are open (Booking & Opening).
+        if(!line.tasks.length)line.tasks=[item.group==='products'?'step:sup-order':item.group==='content'?'step:open-announce':'step:room-own'];
         setupLines.push(line);
       }
     }
@@ -1043,7 +1072,7 @@
      guide.money.supplyBasis   what that preview reads: { earlier, own, byService } (1.8.16)
 
    ONE RULE FOR WHAT COUNTS (eligibility)
-     Her menu is finished (locked), AND the offer is ready, priced and has a length, AND its service is in her
+     Her menu counts (a treatment is ready, priced and timed), AND the offer is ready, priced and has a length, AND its service is in her
      vision as "opening". A service she moved to Considering or For later leaves the projection, and `excluded`
      says why, so a screen never shows a total for something she set aside.
      While she is editing her menu `state` is 'editing' and `message` says what to do, and (1.8.11, the founder,
@@ -1058,19 +1087,11 @@
      `money.neededFor` maps a line of To open or Monthly that a service needs to the names of the treatments in her
      menu (locked, or the draft) that belong to that service, so a screen can say "Needed for Signature Facial".
 
-   HER REVIEW WHILE SHE EDITS A MENU SHE HAD FINISHED (engine 1.8.6; the founder, December 4, register E-56)
-     Unlocking her menu pauses the projection and keeps her review. `money.review.rev` then names her numbers as
-     they would stand with her menu locked again, so:
-       - unlocking alone changes nothing: the review stays `current` and Money keeps its light
-       - locking again with the same numbers needs no second review
-       - a price, a supply cost or a treatment that counts differently makes the review `stale`, and she
-         reviews once, after she locks her menu
-     `paused` is true for as long as that menu is open. `canReview` is false then, because a review is always of
-     numbers she can see, and `message` says what to do. Her quotes and receipts are the ledger's and never move.
-     A menu she is building for the first time is not paused: she may review her costs, and finishing the menu
-     changes her numbers, so Money asks once more.
-     "Finished and reopened" is the flag her unlock leaves (`blanks.menu_reopened`, since 1.8.5), or a review on
-     record of exactly these numbers with the menu locked, which also recognises a plan unlocked before the flag.
+   HER MENU IS NEVER LOCKED (engine 1.8.43, Build 154; the founder, December 8)
+     She adds and removes treatments whenever she wants. Her menu counts (`vision.myMenu.counts`, with `locked`
+     kept as the same value for older readers) once a treatment is ready, priced and timed. `paused` is always
+     false, so a review is never held for a menu she reopened. Old plans may still carry `menuDoneOn` or
+     `blanks.menu_reopened`; nothing reads them for the projection any more.
 
    WORDS
      visits      how many appointments one sale delivers: 1, or the count of a series
@@ -1119,8 +1140,8 @@
   const OFFER_ID = /^off:[1-9][0-9]{0,3}$/;
   const WEEKS_PER_MONTH = 52 / 12;
   const MESSAGES = {
-    editing: 'Finish editing My Menu to update your numbers.',
-    paused: 'Finish editing My Menu, then review your numbers.',
+    editing: 'Give a treatment a price and visit time to see your numbers.',
+    paused: 'Give a treatment a price and visit time to see your numbers.',
     none: 'Finish your menu to see what it takes to cover your costs.',
     incomplete: 'Give a treatment a price and a length to see your numbers.'
   };
@@ -1355,7 +1376,8 @@
     const revOf = v => fingerprint([setup.total, setup.unknown, monthly.total, monthly.unknown, money.capital, v.state, v.treatments.map(x => [x.id, x.amount, x.visits, x.supplies]), v.mix ? v.mix.sales.map(x => [x.id, x.sales]) : null]);
     // A finished menu she has reopened: the projection is paused and her review is read against the menu as locked.
     const asLocked = out.state === 'editing' ? out.draft : null;
-    const paused = !!asLocked && (t.obj(t.obj(c.progress).blanks).menu_reopened === 'yes' || done.rev === revOf(asLocked));
+    // Build 154: her menu is never locked, so a projection is never paused for a reopened menu.
+    const paused = false;
     const reviewVisit = paused ? asLocked : out;
     const rev = revOf(reviewVisit);
     // A known contribution also qualifies. Use the same menu snapshot as the review fingerprint during edits.
@@ -2514,20 +2536,19 @@
     return result;
   }
 
-  /* The sandbox's prices and times into My Menu: G.saveProfits(plan, K, profits(...).changes, asOf). A menu she
-     had finished is reopened, changed and finished again in one step, so her menu is never left open by Money. */
+  /* The sandbox's prices and times into My Menu: G.saveProfits(plan, K, profits(...).changes, asOf). Build 154: her
+     menu is never locked, so the change is simply saved. */
   function saveProfits(raw, knowledge, changes, asOf) {
     const t = G.tools, list = t.arr(changes).filter(ch => ch && /^off:[1-9][0-9]{0,3}$/.test(ch.id));
     if (!t.isDate(asOf) || !list.length) return raw;
-    const locked = !!t.obj(t.obj(raw).vision).menuDoneOn;
-    let p = locked ? G.unlockMenu(raw, asOf) : raw;
+    let p = raw;
     list.forEach(ch => {
       const patch = { id: ch.id };
       if (t.own(ch, 'amount') && price(t, ch.amount) !== null) patch.amount = price(t, ch.amount);
       if (t.own(ch, 'minutes') && minutesOf(ch.minutes) !== null) patch.minutes = ch.minutes;
       if (Object.keys(patch).length > 1) p = G.setOffering(p, knowledge, patch, asOf);
     });
-    return locked ? G.completeMenu(p, knowledge, asOf) : p;
+    return p;
   }
 
   /* "Need to buy": a purchase she marked owned goes back to her opening list as it was before, with her quote
@@ -2601,14 +2622,24 @@
      this week (`carried: true`), so her desk never silently empties. A step she is waiting on someone for stays
      on her desk as "Waiting on ...", so her desk does not look stalled while she is doing everything right.
 
-   PACE (guide.pace.status), always measured against her own commitments, never a count of tasks
-     'none'      no date (planning mode), or a date that cannot work: the honest message is guide.feasibility
-     'on-track'  nothing she committed to is overdue
-     'tight'     nothing overdue, and her date is tight (see guide.feasibility)
-     'behind'    something she put on a week or gave a date is past. `weeksBehind` counts whole weeks from the oldest
-   The pill is sage or sand, never red: that is the screen's rule, and `status` is all it needs.
+   PACE (guide.pace), engine 1.8.44 (Build 156, the founder, December 8: "1 week to go and it says on track ... the
+   engine needs to factor the weight of all the tasks ... better be more conservative than eager"):
+     { status, text, weeksBehind, weeksShort, overdue, neededDays, daysLeft, slackDays, estimated, action }
+     'none'      no date (planning mode): no pace at all
+     'behind'    something she committed to is past (`weeksBehind`), her date has passed, or the work still open
+                 does not fit the days left (`weeksShort`)
+     'on-track'  the work still open fits the days left
+     'ahead'     it fits with real room to spare: at least `connect.roadmap.pace.aheadDays` AND `aheadShare` of
+                 the work itself. Said rarely, on purpose.
+   THE WEIGHT OF THE WORK (`neededDays`), a cautious best guess, never a promise:
+     Every required task still open counts. Its hands-on minutes become days at `minutesPerDay` (a task is at
+     least one day). A wait outside her control counts the days she was told, less the days already gone;
+     with nothing told, a cautious estimate for its kind (`waitDays`), and `estimated` is true. A task that
+     waits on another starts after it (the longest chain decides), and she is one person, so all the hands-on
+     days together must also fit. `neededDays` is the larger of the two, plus `bufferShare` for real life.
+   The pill is sage, sand or green, never red: that is the screen's rule, and `status` is all it needs.
 
-   To extend: the words are in guide.json `connect.desk.copy`. */
+   To extend: the words are in guide.json `connect.desk.copy`, the numbers in `connect.roadmap.pace`. */
 (function (root, install) {
   'use strict';
   // Under Node the engine installs this part (engine/parts/index.js). In a page or the server it installs itself.
@@ -2617,12 +2648,52 @@
 })(typeof globalThis === 'object' ? globalThis : this, function (G) {
   'use strict';
 
-  const COPY = ['onTrack', 'behind', 'tight', 'adjust'];
+  const COPY = ['onTrack', 'behind', 'ahead', 'adjust'];
+  const WAIT_KINDS = ['approval', 'shipping', 'inspection'];
 
   function validate(k, check, t) {
     const copy = t.obj(t.obj(t.obj(k.connect).desk).copy);
     COPY.forEach(key => check.text(copy[key], 'desk copy ' + key, 60));
     if (/—/.test(JSON.stringify(copy))) check.errors.push('desk: no em dashes in customer copy');
+    const p = t.obj(t.obj(t.obj(k.connect).roadmap).pace), whole = (n, lo, hi) => Number.isInteger(n) && n >= lo && n <= hi;
+    if (!whole(p.minutesPerDay, 15, 480) || !whole(p.paperworkMinutes, 5, 240) || !whole(p.aheadDays, 1, 120) ||
+        !(typeof p.aheadShare === 'number' && p.aheadShare > 0 && p.aheadShare <= 2) ||
+        !(typeof p.bufferShare === 'number' && p.bufferShare >= 0 && p.bufferShare <= 1) ||
+        !WAIT_KINDS.every(kind => whole(t.obj(p.waitDays)[kind], 1, 180)))
+      check.errors.push('desk: connect.roadmap.pace needs minutesPerDay, paperworkMinutes, aheadDays, aheadShare, bufferShare and waitDays for ' + WAIT_KINDS.join(', '));
+  }
+
+  /* The weight of the work still open, in days: the longest chain of tasks (with their waits), or all her
+     hands-on days back to back, whichever is longer. Cautious on purpose. */
+  function weigh(items, asOf, cfg, t) {
+    const open = items.filter(i => i.required && (i.state === 'open' || i.state === 'waiting'));
+    const byId = Object.create(null); open.forEach(i => { byId[i.id] = i; });
+    let estimated = false, handsOn = 0;
+    const own = Object.create(null);
+    open.forEach(i => {
+      const minutes = i.state === 'waiting' ? 0 : (Number(i.minutes) > 0 ? Number(i.minutes) : cfg.paperworkMinutes);
+      handsOn += minutes;
+      let wait = 0;
+      const w = i.wait;
+      if (w && w.state !== 'over') {
+        const gone = w.startedOn ? Math.max(0, t.daysBetween(w.startedOn, asOf)) : 0;
+        if (w.toldDays) wait = Math.max(0, w.toldDays - gone);
+        else { estimated = true; const est = t.obj(cfg.waitDays)[w.kind] || cfg.waitDays.approval; wait = Math.max(Math.ceil(est / 3), est - gone); }
+      }
+      own[i.id] = Math.max(1, Math.ceil(minutes / cfg.minutesPerDay)) + wait;
+    });
+    const finish = Object.create(null);
+    const chain = (i, seen) => {
+      if (finish[i.id] !== undefined) return finish[i.id];
+      if (seen.has(i.id)) return own[i.id];
+      seen.add(i.id);
+      const before = t.arr(i.waitsOn).map(p => byId[p.id]).filter(Boolean).map(p => chain(p, seen));
+      seen.delete(i.id);
+      return (finish[i.id] = Math.max(0, ...before) + own[i.id]);
+    };
+    const longest = open.reduce((m, i) => Math.max(m, chain(i, new Set())), 0);
+    const allHands = Math.ceil(handsOn / cfg.minutesPerDay);
+    return { neededDays: open.length ? Math.ceil(Math.max(longest, allHands) * (1 + cfg.bufferShare)) : 0, estimated: estimated, open: open.length };
   }
 
   function read(c, guide, t) {
@@ -2648,15 +2719,22 @@
       workspaceFirst: c.menuFirst || t.obj(guide.menu).needsServices ? 'services' : ''
     };
 
-    /* Pace. The oldest thing she committed to and has not done decides how far behind she is. */
+    /* Pace (1.8.44): her commitments first, then the weight of all the work still open against the days left. */
     const f = t.obj(guide.feasibility), overdue = items.filter(i => i.overdue);
-    const pace = { status: 'none', weeksBehind: null, overdue: overdue.map(i => i.id), text: '', action: '' };
-    if (f.mode === 'dated' && f.status !== 'not-reachable') {
+    const pace = { status: 'none', weeksBehind: null, weeksShort: null, overdue: overdue.map(i => i.id), neededDays: null,
+      daysLeft: null, slackDays: null, estimated: false, text: '', action: '' };
+    if (f.mode === 'dated') {
+      const pc = t.obj(cfg.pace), load = weigh(items, asOf, pc, t), daysLeft = Math.max(0, Number(f.daysLeft) || 0);
+      Object.assign(pace, { neededDays: load.neededDays, daysLeft: daysLeft, slackDays: daysLeft - load.neededDays, estimated: load.estimated });
+      const behind = () => { pace.status = 'behind'; pace.text = copy.behind || ''; pace.action = copy.adjust || ''; };
       if (overdue.length) {
         const oldest = overdue.map(i => t.monday(i.due || i.week)).sort()[0];
-        pace.status = 'behind'; pace.weeksBehind = Math.max(1, Math.round(t.daysBetween(oldest, weekOf) / 7));
-        pace.text = String(copy.behind || '').replace('{weeks}', pace.weeksBehind); pace.action = copy.adjust || '';
-      } else if (f.status === 'tight') { pace.status = 'tight'; pace.text = copy.tight || ''; pace.action = copy.adjust || ''; }
+        pace.weeksBehind = Math.max(1, Math.round(t.daysBetween(oldest, weekOf) / 7));
+      }
+      if (load.neededDays > daysLeft) pace.weeksShort = Math.max(1, Math.ceil((load.neededDays - daysLeft) / 7));
+      if (!load.open) { pace.status = daysLeft > 0 ? 'ahead' : 'on-track'; pace.text = (daysLeft > 0 ? copy.ahead : copy.onTrack) || ''; }
+      else if (overdue.length || f.reason === 'past' || f.reason === 'told' || load.neededDays > daysLeft) behind();
+      else if (pace.slackDays >= Math.max(pc.aheadDays, Math.ceil(load.neededDays * pc.aheadShare))) { pace.status = 'ahead'; pace.text = copy.ahead || ''; }
       else { pace.status = 'on-track'; pace.text = copy.onTrack || ''; }
     }
     guide.pace = pace;
@@ -2784,11 +2862,9 @@
 
     // The Today binder follows only approved offerings. Roadmap credentials keep their own applicability.
     const menu = guide.vision;
-    // Build 126: a sealed menu she has reopened keeps its binder while she edits, read from her menu as it stands, and
-    // it is read again when she seals. Only a menu that was never sealed has nothing to show yet (`locked`).
-    const reopened = !menu.myMenu.locked && t.obj(t.obj(c.progress).blanks).menu_reopened === 'yes';
-    const sealed = menu.myMenu.locked || reopened;
-    const approved = sealed ? menu.offerings.filter(o => o.kind !== 'bundle' && o.status === 'ready' && !o.missing) : [];
+    // Build 154: nothing is sealed. The binder reads her menu as it stands once it counts (a priced, timed treatment).
+    const counts = !!menu.myMenu.counts;
+    const approved = counts ? menu.offerings.filter(o => o.kind !== 'bundle' && o.status === 'ready' && !o.missing) : [];
     const serviceIds = new Set(approved.map(o => o.service)), visitIds = new Set(approved.map(o => o.visit));
     const rules = approved.length ? t.arr(k.safety).filter(rule =>
       t.evaluate(rule.appliesWhen, c.facts) && (rule.suite || t.arr(rule.services).some(s => serviceIds.has(s)) ||
@@ -2796,7 +2872,8 @@
         id: rule.id, title: rule.title, note: rule.note, phase: rule.phase, source: rule.source,
         checked: checks[rule.id] === c.asOf
       })) : [];
-    const binder = { locked: !sealed, editing: reopened, rules, checked: rules.filter(r => r.checked).length };
+    // `locked` now only says her menu does not count yet; `editing` is always false (Build 154).
+    const binder = { locked: !counts, editing: false, rules, checked: rules.filter(r => r.checked).length };
     const items = [];
     /* 1. Requirements the engine already applies to her. */
     t.arr(guide.comply).forEach(row => {
@@ -3059,7 +3136,7 @@
    WHAT LIGHTS EACH ONE
      services   lit: she completed her service vision (and has not unlocked it). ember: she saved a vision or chose
                 anything herself. Services that only came from the questionnaire do not start the candle
-     menu       lit: she completed My Menu (locked). ember: she has any offering
+     menu       lit: her menu counts (a treatment ready, priced and timed; Build 154). ember: she has any offering
      money      lit: she reviewed her numbers as they stand today (G.reviewMoney, the visit part); `note` is
                 'paused' while a finished menu is open and nothing she reviewed has changed. ember: she
                 reviewed them and they have changed since (`note: 'changed'`, the screen says "Review updated
@@ -3110,14 +3187,15 @@
   const RULES = {
     services(c, guide, t) {
       const v = t.obj(guide.vision), chose = t.arr(t.obj(guide.menu).items).some(m => m.chosen);
-      if (v.completionMode === 'locked') return ['lit', 'complete', ''];
-      if (v.completionMode === 'editing') return ['ember', 'editing', 'complete'];
+      // Build 154: nothing is locked. Saved once, her vision lights the candle and stays open.
+      if (v.completionMode === 'saved') return ['lit', 'complete', ''];
       if (v.saved || chose) return ['ember', 'started', 'complete'];
       return ['unlit', '', 'start'];
     },
     menu(c, guide, t) {
       const v = t.obj(guide.vision), mine = t.obj(v.myMenu), any = t.arr(v.offerings).length > 0;
-      if (mine.locked) return ['lit', 'complete', ''];
+      // Build 154: lit as soon as her menu counts (a priced, timed treatment); nothing to seal.
+      if (mine.counts) return ['lit', 'complete', ''];
       if (any) return ['ember', 'editing', 'complete'];
       return ['unlit', '', 'start'];
     },
@@ -3166,9 +3244,7 @@
     const nextChapter = launch.find(x => x.state !== 'lit');
     const nextPlan = planning.find(x => x.state !== 'lit');
     const review = [];
-    if (guide.vision.completionMode === 'editing') review.push('services');
-    // A finished menu she unlocked: the flag her unlock leaves, or (a plan from before the flag) a review of these very numbers.
-    if (!guide.vision.myMenu?.locked && (c.progress.blanks.menu_reopened === 'yes' || guide.money.review?.paused)) review.push('menu');
+    // Build 154: nothing is locked, so nothing is reopened and nothing waits for a review here. `review` stays for screens.
     const planningPoints = planning.reduce((sum, candle) => sum + (candle.state === 'lit' ? (candle.id === 'services' ? 10 : 15) : 0), 0);
     const launchPoints = guide.tiles.reduce((sum, tile) => sum + (tile.total ? 15 * (tile.done + tile.waiting / 2) / tile.total : 0), 0);
     const readiness = Math.min(chapters.every(chapter => chapter.state === 'lit') ? 100 : 99, Math.round(planningPoints + launchPoints));
@@ -4368,7 +4444,7 @@
   };
 
   function lockedTaskContext(g){
-    const vision=g.vision, visionLocked=vision.completionMode==='locked', menuLocked=vision.myMenu?.locked;
+    const vision=g.vision, visionLocked=vision.completionMode==='saved', menuLocked=vision.myMenu?.counts;   // Build 154: saved and counts; nothing is locked
     const picks=[], products=new Set(), suppliers=new Set();
     for(const service of vision.services.filter(s=>s.intent==='open')){
       const offers=menuLocked?vision.offerings.filter(o=>o.service===service.id && o.kind==='treatment' && o.status==='ready' && !o.missing && !service.treatments.some(t=>t.id===o.visit && t.intent && t.intent!=='open')):[];
@@ -4389,7 +4465,7 @@
   function taskConfirmation(g,id){
     if(id==='step:sup-list'){
       const context=lockedTaskContext(g);
-      if(context.products.length)return {answers:context.products,tab:g.vision.completionMode==='locked'?'services':'myMenu'};
+      if(context.products.length)return {answers:context.products,tab:g.vision.completionMode==='saved'?'services':'myMenu'};
     }
     if(id==='step:room-own' && g.foundation.owned.length)return {answers:g.foundation.owned.map(o=>o.title),tab:'foundation'};
     if(id==='step:biz-name' && g.practiceName)return {answers:[g.practiceName],tab:'practice'};
@@ -4521,7 +4597,8 @@
                                 supplier's own page the record was read on; `task` is the Vendors & Backbar
                                 milestone that is open now ('' when none is)
                      safety     { state, total, done, services[], text }   state: 'none' (no service yet),
-                                'draft' (her menu is not locked) or 'locked'
+                                'draft' (her menu does not count yet) or 'locked' (it counts:
+                                a treatment is priced and timed; the word stays for older screens, Build 154)
 
    Functions
      G.todayCards(guide, saved) -> { cards, next, saved }
@@ -4682,7 +4759,7 @@
       suppliers: { brands: brands, task: step ? step.id : '', taskTitle: step ? step.title : '',
         text: names.length ? names.slice(0, 2).join(', ') + (names.length > 2 ? ' +' + (names.length - 2) : '') + ' · Open supplier account' : step ? step.title : '' },
       safety: { state: state, total: total, done: done, services: services,
-        text: state === 'none' ? 'Choose your services to start your guide' : state === 'draft' ? 'Opens when you seal My Menu'
+        text: state === 'none' ? 'Choose your services to start your guide' : state === 'draft' ? 'Opens once a treatment is priced'
           : 'For your ' + menu + (total ? ' · ' + done + ' of ' + total + ' in place' : '') }
     };
   }
@@ -4709,7 +4786,8 @@
       if(legacy && !i.timingRisk)continue;
       const incoming=!i.timingRisk;
       const card={ref:'inventory:'+i.id,kind:'openingInventory',id:i.id,key:i.id,title:incoming?i.name:'Check timing for '+i.name,
-        chapter:i.group==='products'?'vendors':'space',chapterLabel:i.group==='products'?'Vendors & Backbar':'Space & Room',
+        // Build 153: content creation gear is for telling people you are open.
+        chapter:i.group==='products'?'vendors':i.group==='content'?'digital':'space',chapterLabel:i.group==='products'?'Vendors & Backbar':i.group==='content'?'Booking & Opening':'Space & Room',
         status:i.timingRisk?'timing':i.eta<guide.asOf?'expected-late':'expected-today',date:i.timingRisk?inventory.rehearsalDate:i.eta || guide.asOf,need:'',service:'',art:''};
       inventoryCards.push(card);
       if(i.timingRisk || i.status==='arriving_today')queue.unshift(card);
@@ -4720,7 +4798,7 @@
       flexible: t.arr(t.obj(guide.desk).steps).filter(i => live(i) && !i.due).map(i => itemCard(i, i.state === 'waiting' ? 'waiting' : 'this-week')) };
     /* 1.8.33: while none of the three rows has anything of hers to say, the screen shows one quiet line in their
        place (the founder's approved day-one Today, December 7). A row speaks once she has ordered, received, owns or
-       is provided something, has a supplier brand in her plan, or has sealed her menu. */
+       is provided something, has a supplier brand in her plan, or has a menu that counts. */
     const sc = guide.today.shortcuts, room = sc.inventory.room;
     const held = !!(inventory && (inventory.inSuite || inventory.arriving));
     const quiet = !sc.inventory.ordered && !sc.inventory.received && !room.own && !room.provided && !held && !sc.suppliers.brands.length && sc.safety.state !== 'locked';
@@ -4774,7 +4852,7 @@
         const list = vision.offerings || [], mine = vision.myMenu || {};
         if (list.length) out.decisions.push({ on: mine.completedOn || '', label: plural(list.length, 'treatment', 'treatments') + ' on your menu',
           text: list.slice(0, 3).map(o => o.label || o.name).join(', ') + (list.length > 3 ? ' +' + (list.length - 3) : ''), id: '' });
-        if (c.state !== 'lit') out.open.push({ kind: 'todo', id: '', key: '', label: list.length ? 'Lock your menu when the prices feel right' : 'Price your first treatment', text: '', date: '' });
+        if (c.state !== 'lit') out.open.push({ kind: 'todo', id: '', key: '', label: list.length ? 'Give a treatment a price and visit time' : 'Price your first treatment', text: '', date: '' });
       } else {
         const review = (guide.money && guide.money.review) || {};
         if (review.reviewedOn) out.decisions.push({ on: review.reviewedOn, label: 'Numbers reviewed', text: review.current ? 'Still current' : 'Changed since your review', id: '' });
@@ -5586,16 +5664,21 @@
 
       const view = at => {
         const mine = t.arr(i.followUps).filter(f => (f.target || '') === at), first = mine.find(f => f.key === keyOf(i.id, at, waitQ)) || mine[0] || null;
-        const started = !!(kwait && i.wait && i.wait.startedOn), value = i.done || (staged && ticked) ? 'done' : first || started ? 'wait' : 'none';
+        const started = !!(kwait && i.wait && i.wait.startedOn);
+        // A reply she logged (Log reply on Today) closes that follow-up but never completes the task: she asked and heard
+        // back, so the sheet stays on Asked and shows what they said until she taps the last pill (Build 158).
+        const heard = hasQ && !first ? t.obj(answers[keyOf(i.id, at, waitQ)]) : {}, reply = heard.state === 'answered' && heard.answer ? heard : null;
+        const value = i.done || (staged && ticked) ? 'done' : first || started || reply ? 'wait' : 'none';
         const soon = t.addDays(c.asOf, days.soonDays), week = t.addDays(c.asOf, days.weekDays), date = first ? first.date : '';
         const saved = q => t.obj(answers[keyOf(i.id, at, q)]);
         const suite = suites.find(s => s.id === at), name = suite ? suite.label : '';
-        const asked = hasQ && note.label ? { id: ASKED, type: 'note', label: note.label, placeholder: note.placeholder || '', small: copy.noteSmall, closed: true,
+        const asked = hasQ && note.label ? { id: ASKED, type: 'note', label: reply && copy.replyLabel ? copy.replyLabel : note.label, placeholder: note.placeholder || '', small: copy.noteSmall, closed: !reply,
           value: saved(waitQ).answer || '', keep: { with: 'answer', question: waitQ } } : null;
         const suiteQuestion = id => t.arr(t.obj(t.arr(tg.suites).find(s => s.id === at)).questions).find(q => q.id === id) || null;
         const fields = t.arr(dn.fields).map(f => {
           if (f.type === 'amount') {
-            const line = base.money.find(m => m.id === f.cost);
+            // The total that completes a purchase step always has a home: the purchase itself (Build 158, as fieldOf).
+            const line = base.money.find(m => m.id === f.cost) || (staged && f.cost === 'need:' + stage.need ? orderLine(f.cost) : null);
             if (!line) return null;       // her plan has no such Money line, so there is nowhere true for an amount to go
             if (f.suite) { const q = suiteQuestion(f.suite); return q ? { id: f.id, type: 'amount', label: f.label, to: line.to, closed: true, value: typeof q.deposit === 'number' ? q.deposit : null, keep: { with: 'suite', question: f.suite } } : null; }
             // The amount that completes a purchase step is shown open: it is the one thing left to do.
@@ -5628,7 +5711,7 @@
           followUps: mine.map(f => ({ key: f.key, question: f.question || '', date: f.date })),
           waiting: { title: title, counts: wt.counts || copy.counts, fields: asked ? [asked] : [], keep: waitQ ? { with: 'answer', question: waitQ } : { with: 'follow-up' } },
           done: { fields: fields },
-          said: { none: '', wait: date ? fill(wt.said || copy.waiting, { date: day(date) }) : copy.pickDate,
+          said: { none: '', wait: date ? fill(wt.said || copy.waiting, { date: day(date) }) : reply && copy.replied ? fill(copy.replied, { date: day(reply.on), last: stand[2] || '' }) : copy.pickDate,
             done: !i.done && dn.needs ? dn.needs : any && fits(dn.said) ? said(dn.said) : !any && fits(dn.empty) ? said(dn.empty) : plain, next: base.said.next },
           after: value === 'wait' ? { label: copy.labelWaiting, title: title, line: date ? fill(wt.line || copy.checkBack, { date: day(date) }) : copy.noDate, moved: copy.today + ' ' + (wt.counts || copy.counts) }
             : i.done ? { label: copy.labelDone, title: i.title, line: stand[2] || '', moved: base.said.next } : null
@@ -5716,6 +5799,8 @@
     const realFor = id => { const ids = G.hasMilestoneQuestions(id) ? t.arr(t.obj(G.milestoneTaskGuide(guide, id)).questionIds) : []; return q => (q === 'prompt-1' ? ids[0] || q : q === 'prompt-2' ? ids[1] || q : q); };
     /* One thing a sheet asks, with what her plan holds for it now and where it is kept. `completes` marks the amount
        that completes a purchase step: it is shown open, because it is the one thing left to do. */
+    /* The purchase a step completes, as a Money line, when Money lists her products one by one instead (1.8.40, 158). */
+    const orderLine = cost => { const n = t.arr(t.obj(guide.shop).needs).find(x => 'need:' + x.id === cost && x.state !== 'owned'); return n ? { id: cost, label: n.title || '', cadence: 'once', amount: null, evidence: 'needed', to: fill(copy.money, { tab: copy.once, label: n.title || '' }) } : null; };
     const fieldOf = (i, base, f, real, completes) => {
       if (f.type === 'small') return { id: f.id, type: 'small', text: f.text || '' };
       if (f.type === 'amount') {
@@ -5723,7 +5808,6 @@
            started, Money shows her products one by one in place of the one line for her order, so the step no longer
            lists that line. Her order total still goes to the purchase, and Money shows it as her order (1.8.40:
            before this the box was gone and "Place your first order" could not be finished from its sheet). */
-        const orderLine = cost => { const n = t.arr(t.obj(guide.shop).needs).find(x => 'need:' + x.id === cost && x.state !== 'owned'); return n ? { id: cost, label: n.title || '', cadence: 'once', amount: null, evidence: 'needed', to: fill(copy.money, { tab: copy.once, label: n.title || '' }) } : null; };
         const line = base.money.find(m => m.id === f.cost) || (completes ? orderLine(f.cost) : null);
         // Her plan has no such line, or she already owns the thing: there is nowhere true for an amount to go.
         if (!line || line.evidence === 'owned' || line.evidence === 'skipped') return null;
@@ -6028,6 +6112,9 @@
       if (view.stand === 'done') untick();
       if (sheet.waits) next = G.startWait(next, K, id, '');
       close();
+      // Back to the start: an answer she heard (a reply she logged, or the note kept with Answered) no longer holds the
+      // sheet on Asked. My Decision Log keeps what was said; it is history (Build 158).
+      if (q && t.obj(t.obj(t.obj(guide.roadmap).questionAnswers)[keyOf(id, target, q)]).state === 'answered') next = G.clearMilestoneAnswer(next, K, id, q, target);
     } else if (typed && (note || asked.value)) {
       if (view.stand === 'done' || !(note || view.check.date)) answered();
       else keep(view.check.date);

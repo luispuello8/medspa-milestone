@@ -42,17 +42,21 @@ async function check(browser, width, f) {
       assert.equal((await page.locator('.mt-chapter h1').innerText()).trim(),await page.evaluate(id=>MMCompanionHost.guide().tiles.find(t=>t.id===id).label,chapter));
       assert(await page.locator('.cx-list .cx-row-main').count()>0);
       if(chapter==='vendors'){
-        const step=page.locator('.cx-list [data-act=week-item][data-v^="step:"]').first();
-        await step.click();
-        // Build 129: a step opens its task sheet first; Work on this task opens the step with "+ This week".
-        await page.locator('.c-layer.is-open [data-task-work]').last().click();
-        const pin=page.locator('[data-step-week]');
-        await pin.click();
-        assert.equal(await pin.getAttribute('aria-pressed'),'true');
-        await pin.click();
-        assert.equal(await pin.getAttribute('aria-pressed'),'false');
-        // The step sits on top of its task sheet: close both.
-        for(let i=0;i<3 && await page.locator('.c-layer.is-open').count();i++){await page.locator('.c-layer.is-open').last().locator('button.c-x, .cx-close').first().click();await page.waitForTimeout(400);}
+        const step=page.locator('.cx-list [data-act=week-item][data-v^="step:"]').first(), id=await step.getAttribute('data-v');
+        // Builds 146-151: a step opens as one task sheet; "Do this later" puts it on This week or Next week. (Work on
+        // this task, Task options and the "+ This week" toggle that took it back went with "One sheet per task".)
+        const schedule=async when=>{
+          await step.click();
+          const ts=page.locator('.task-contract-sheet.is-open');
+          await ts.locator('[data-ts=later]').click();
+          await ts.locator('[data-ts=schedule][data-value='+when+']').click();
+          await ts.waitFor({state:'detached'});
+          return page.evaluate(id=>{const g=MMCompanionHost.guide();return [g.roadmap.items.find(i=>i.id===id).week,g.desk.weekOf];},id);
+        };
+        let [week,weekOf]=await schedule('this');
+        assert.equal(week,weekOf);
+        [week,weekOf]=await schedule('next');
+        assert.equal(week,f.G.addDays(weekOf,7));
       }
       await page.locator('.cx-back[data-cx=tile]').click();
     }
@@ -61,31 +65,46 @@ async function check(browser, width, f) {
     const rent='step:space-included';
     // Build 134: a step opens its task sheet first, from My Milestone too. The step's own sheet (the room guide, Set
     // follow-up, Record suite terms) is behind Task options, which is folded when the task has no suite yet.
-    const task=async id=>{
-      await page.locator('[data-act=week-item][data-v="'+id+'"]').first().click();
-      const top=page.locator('.c-layer.is-open').last(), options=top.locator('[data-task-options]');
-      await options.first().waitFor({state:'attached'});
-      if(!await options.first().isVisible())await top.locator('details:not([open]) > summary').filter({hasText:/task options/i}).first().click();
-      await options.first().click();
-    };
-    await task(rent);
-    const sheet=page.locator('.rg-sheet');
+    // Builds 146-151: the rent task is one sheet (Task options and its room guide went). The suite's own record in
+    // Space & Room (Your suites) carries the same tour questions, the terms and Choose this suite.
+    const close=async()=>{for(let i=0;i<4 && await page.locator('.c-layer.is-open').count();i++){await page.locator('.c-layer.is-open').last().locator('.cx-close').first().click();await page.waitForTimeout(400);}};
+    await page.locator('.sr-card [data-cx=suite][data-id=new]').click();
+    await page.locator('.c-layer.is-open .sr-form [name=name]').fill('Suite A');
+    await page.locator('.c-layer.is-open .sr-form button[type=submit]').click();
+    const sheet=page.locator('.c-layer.is-open .sr-body[data-suite=s1]');
+    await sheet.waitFor();
     assert.match(await sheet.innerText(),/Laundry for client towels/);
     assert.match(await sheet.innerText(),/hydro facial machine/);
-    assert.equal(await sheet.locator('.rg-chip').count(),2);
-    await sheet.locator('.rq-more > summary').click(); // Sprint 2: the note is in the folded row
-    await sheet.locator('textarea').fill('Washer and dryer included in rent.');
-    { const more = page.locator('.c-layer.is-open .rq-more:not([open]) > summary'); if (await more.count()) await more.last().click(); } await page.getByRole('button',{name:'Record suite terms'}).click();
-    await page.locator('[name=name]').last().fill('Suite A');
-    await page.locator('[name=rent]').fill('1450');
-    await page.locator('.fu-chips label').filter({hasText:'Included in rent'}).click();
-    await page.getByRole('button',{name:'Choose this suite'}).click();
-    await page.getByRole('button',{name:'Choose Suite A'}).click();
-    await task(rent);
-    { const more = page.locator('.c-layer.is-open .rq-more:not([open]) > summary'); if (await more.count()) await more.last().click(); } await page.getByRole('button',{name:'Set follow-up',exact:true}).click();
-    await page.locator('[name=subject]').fill('Ask who pays for Suite A’s sink');
-    await page.locator('[name=day]').fill(f.D);
-    await page.getByRole('button',{name:'Save follow-up'}).click();
+    const answer=async(q,fill)=>{
+      await sheet.locator('.sr-q[data-key="'+rent+'#'+q+'@s1"]').click();
+      const form=page.locator('.c-layer.is-open .rq-form');
+      await form.waitFor();
+      await fill(form);
+      await form.locator('button[type=submit]').click();
+      await sheet.waitFor();
+    };
+    await answer('rent',form=>form.locator('[name=rent]').fill('1450'));
+    await answer('laundry',form=>form.locator('.fu-chips label').filter({hasText:'Included in rent'}).click());
+    await sheet.getByRole('button',{name:'Choose this suite'}).click();
+    const confirm=page.locator('.c-layer.is-open .sr-choose[data-suite-choose=s1]');
+    await confirm.waitFor();
+    assert.match(await page.locator('.c-layer.is-open').last().innerText(),/Choose Suite A\?/);
+    await confirm.locator('[data-sr-yes]').click();
+    await confirm.waitFor({state:'detached'});
+    await close();
+    // The follow-up: on the rent task's sheet she picks Suite A, says she has asked, and picks the day to check back.
+    await page.locator('[data-act=week-item][data-v="'+rent+'"]').first().click();
+    const ts=page.locator('.task-contract-sheet.is-open');
+    await ts.waitFor();
+    const suiteA=ts.locator('[data-ts=target]',{hasText:'Suite A'});
+    await suiteA.click();
+    await ts.locator('[data-ts=stand][data-value=wait]').click();
+    await ts.locator('[data-ts=check][data-value=pick]').click();
+    const day=ts.locator('input[data-day=check]');
+    await day.fill(f.D);await day.dispatchEvent('change');
+    await page.waitForTimeout(400);
+    assert.match(await ts.locator('.ts-feedback').innerText(),/Check back/);
+    await close();
     await nav('milestone');
     assert.match(await page.locator('.ms-callbacks').innerText(),/Suite A/);
     await nav('today');await page.reload();
@@ -125,15 +144,18 @@ async function check(browser, width, f) {
     // The record itself still opens and saves.
     assert.equal(await page.locator('[data-cx=pane][data-id=safety]').count(), 1);
     await page.evaluate(()=>MMConnected.actions.safetyItem('comp:establishment'));
-    // Build 129: a record that is also a milestone task opens its task sheet first; Edit record opens the form.
-    await page.locator('.c-layer.is-open [data-task-work]').last().click();
-    await page.locator('[name=status]').selectOption('na');
-    await page.locator('[name=note]').fill('The licensing office confirmed coverage for this suite.');
-    await page.getByRole('button',{name:'Save record',exact:true}).click();
+    // Builds 146-151: the record opens as its one task sheet (Edit record and its status dropdown went). Her answer
+    // (the building's license covers the room) and "Not part of my setup" are saved on the same record.
+    const record=page.locator('.task-contract-sheet.is-open');
+    await record.waitFor();
+    await record.locator('[data-ts="field:cover"][data-value=building]').click();
+    await page.waitForTimeout(300);
+    await record.locator('[data-ts=skip]').click();
+    await page.waitForTimeout(300);
     await page.reload();
     const savedRecord=await page.evaluate(()=>MMCompanionHost.guide().comply.find(r=>r.id==='comp:establishment'));
     assert.equal(savedRecord.status,'na');
-    assert.match(savedRecord.savedNote,/coverage/);
+    assert.equal(await page.evaluate(()=>MMCompanionHost.guide().sheet.tasks['comp:establishment'].plan.fields.find(x=>x.id==='cover').value),'building');
     assert.deepEqual(errors,[]);
   } finally {await page.close();}
 }

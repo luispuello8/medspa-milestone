@@ -9,7 +9,9 @@
     return '<details class="th-profile"><summary aria-label="Profile menu">'+portrait+'</summary>'+
       '<div class="th-profile-list"><button data-cx="foundation">My Profile <small>'+g.foundation.answered+'/'+g.foundation.total+'</small></button>'+
       '<button data-cx="decisionLog">My Decision Log <small>PDF</small></button>'+
-      '<button data-cx="blueprint" aria-label="Preview your Launch Blueprint">My Opening Plan <small>PDF</small></button></div></details>';
+      '<button data-cx="blueprint" aria-label="Preview your Launch Blueprint">My Opening Plan <small>PDF</small></button>'+
+      // My Practice (opening guide, brand kit, documents, online copy) lost its only way in with Build 134 (Build 158).
+      '<button data-cx="tab" data-id="practice">My Practice</button></div></details>';
   };
   document.addEventListener('click', event => {
     for(const menu of document.querySelectorAll('.th-profile[open]')){
@@ -190,7 +192,7 @@
     const stock=s.inventory.text||(inv.count?inv.count+' '+(inv.count===1?'item':'items')+' in your practice':'What you have and what is on its way');
     return '<nav class="tc-rows fl-card fl-bento" aria-label="Shortcuts">'+row('todayInventory','box','Opening essentials',stock,'tc-inventory')+
       row('todaySuppliers','link','My suppliers',s.suppliers.text||'The brands you choose appear here')+
-      row('todaySafety','shield','Service Safety',g.safety.binder.locked?'Seal My Menu to unlock your custom safety rules':g.safety.binder.checked+' of '+g.safety.binder.rules.length+' checked today','tc-safety')+'</nav>';
+      row('todaySafety','shield','Service Safety',g.safety.binder.locked?'Price a treatment in My Menu to see your safety rules':g.safety.binder.checked+' of '+g.safety.binder.rules.length+' checked today','tc-safety')+'</nav>';
   }
   /* The week, slim, above the five tabs. View week lists what is dated or planned for these seven days. */
   const short=d=>ui.host.fmt(d,'short');
@@ -297,12 +299,14 @@
       '<div class="tc-actions">'+ui.button(go+' →','homeChapter',c.id,'primary')+(launch?ui.button('Focus here','focusHere',id):'')+(launch && c.next?'<button class="cx-button" data-act="week-item" data-v="'+esc(c.next.id)+'">Open task</button>':'')+ui.button('My Decision Log','decisionLog')+'</div></article>';
   }
   function journey(g){
-    const j=g.homeJourney, weeks=g.openingDate&&g.weeksToOpening!=null?g.weeksToOpening+(g.weeksToOpening===1?' week to go':' weeks to go'):'';
+    // Build 156: under two weeks the countdown is in days ("3 days to go", never "1 week to go").
+    const daysLeft=g.feasibility?.daysLeft, j=g.homeJourney;
+    const weeks=!g.openingDate||g.weeksToOpening==null?'':daysLeft!=null&&daysLeft<14?(daysLeft<=0?'Launch day':daysLeft+(daysLeft===1?' day to go':' days to go')):g.weeksToOpening+(g.weeksToOpening===1?' week to go':' weeks to go');
     const stairs=staircase(g), next=ui.G.journeyChapter(g,j.suggested);
     const line=j.lit===7?'All seven candles are lit. Your Launch Blueprint is ready to preview.':j.lit+' of 7 candles lit.'+(next?' Next: '+next.title+'.':'');
     const fact=(label,value,more)=>'<span><small>'+esc(label)+'</small><b>'+esc(value)+'</b>'+(more?'<i>'+esc(more)+'</i>':'')+'</span>';
     return '<p class="th-ember-line">'+EMBER+'<span>'+esc(line)+'</span></p>'+
-      '<div class="tj-facts">'+fact('Candles',j.lit+' of 7 lit')+fact('Readiness',j.readiness+'/100')+'<button type="button" data-cx="date">'+fact('Timing',g.openingDate?g.pace.text||'On track':'Set a date',weeks)+'</button></div>'+
+      '<div class="tj-facts">'+fact('Candles',j.lit+' of 7 lit')+fact('Readiness',j.readiness+'/100')+'<button type="button" data-cx="date" data-tone="'+esc(g.openingDate?g.pace.status:'none')+'">'+fact('Timing',g.openingDate?g.pace.text||'Set a date':'Set a date',weeks)+'</button></div>'+
       stairs+journeyDetail(g,ui.homeStairs.viewed||j.suggested||j.chapters[0].id)+blueprintStrip(g);
   }
   // The position is view state. Native scrolling never writes a task, date or choice.
@@ -365,7 +369,7 @@
     let s=Number(slot), filter;
     const original=Array.from({length:g.today.size},(_,i)=>initial.cards.find(c=>c.slot===i));
     const draft=original.slice();
-    const sheet=ui.sheet('Edit Today','<div class="le-editor"></div>');
+    const sheet=ui.sheet('Edit Today','<div class="le-editor"></div>',true);
     const region=sheet.querySelector('.le-editor');
     const choices=g.today.choices.filter(c=>ready(g,c));
     const changed=()=>draft.map((c,i)=>c?.ref!==original[i]?.ref?i:-1).filter(i=>i>=0);
@@ -380,14 +384,14 @@
         const name=[titleOf(c),c.targetLabel].filter(Boolean).join(' · ');
         return '<button type="button" class="le-option" data-pick="'+esc(c.ref)+'" aria-pressed="'+(active?.ref===c.ref)+'"'+(other>=0?' disabled':'')+'><span>'+esc(name)+'</span><small>'+esc(other>=0?ui.todayLabel(g,other):c.id==='step:space-included'?'Updates Inventory and Money':c.chapterLabel)+'</small></button>';
       }).join('');
-      region.innerHTML=(draft.length>1?'<div class="le-slots" role="group" aria-label="Today slots">'+slotTabs+'</div>':'')+'<p class="le-current">'+(draft.length>1?'Card '+(s+1)+' now':'On Today now')+': <strong>'+esc(current?titleOf(current):'Empty')+'</strong></p><div class="le-filters" role="group" aria-label="Milestones">'+filterTabs+'</div><div class="le-options">'+(options||'<p>No ready tasks in this milestone.</p>')+'</div><footer><button type="button" class="cx-button primary wide" data-save-today'+(changed().length?'':' disabled')+'>Save Today</button></footer>';
+      region.innerHTML=(draft.length>1?'<div class="le-slots" role="group" aria-label="Today slots">'+slotTabs+'</div>':'')+'<p class="le-current">'+(draft.length>1?'Card '+(s+1)+' now':'On Today now')+': <strong>'+esc(current?titleOf(current):'Empty')+'</strong></p><div data-category-filter class="le-filters" role="group" aria-label="Milestones">'+filterTabs+'</div><div class="le-options">'+(options||'<p>No ready tasks in this milestone.</p>')+'</div><footer><button type="button" class="cx-button primary wide" data-save-today'+(changed().length?'':' disabled')+'>Save Today</button></footer>';
     }
     function selectSlot(i){s=i;filter=chapters[draft[i]?.chapter]?draft[i].chapter:'all';draw();}
     selectSlot(s);
     region.onclick=e=>{
       const b=e.target.closest('button');if(!b || b.disabled)return;
       if(b.hasAttribute('data-edit-slot')){selectSlot(Number(b.dataset.editSlot));region.querySelector('[data-edit-slot="'+s+'"]').focus();return;}
-      if(b.hasAttribute('data-edit-filter')){filter=b.dataset.editFilter;draw();region.querySelector('[data-edit-filter="'+filter+'"]').focus();return;}
+      if(b.hasAttribute('data-edit-filter')){filter=b.dataset.editFilter;draw();region.querySelector('[data-edit-filter="'+filter+'"]').focus({preventScroll:true});return;}
       if(b.hasAttribute('data-pick')){draft[s]=choices.find(c=>c.ref===b.dataset.pick);draw();region.querySelector('[data-pick][aria-pressed=true]')?.focus();return;}
       if(!b.hasAttribute('data-save-today') || !ui.host.canWrite())return;
       const now=ui.guide(), before=deck(now), changes=new Map();

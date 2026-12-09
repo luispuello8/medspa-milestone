@@ -4,7 +4,7 @@
 // Parts: engine/parts/safety.js, foundation.js, candles.js, blueprint.js, calendar.js.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { G, K, D, MONDAY, OPENING, clone, A, input, guide, begin, vision, menu, lockedMenu, FIVE_VISITS, finished } from './fixtures/connected-lib.mjs';
+import { G, K, D, MONDAY, OPENING, clone, A, input, guide, begin, vision, menu, lockedMenu, FIVE_VISITS, finished, CLEANSER, MASK, ENZYME } from './fixtures/connected-lib.mjs';
 
 const item = (g, id) => g.roadmap.items.find(i => i.id === id);
 const candle = (g, id) => g.candles.find(c => c.id === id);
@@ -202,22 +202,34 @@ test('four candles, in order, unlit on a new plan', () => {
   assert.ok(g.candles.every(c => c.action === 'start'));
 });
 
-test('01 Services: ember once she saves a vision, lit when she completes it, ember again if she reopens it', () => {
-  let p = vision();
+/* Her vision as in vision(), not saved yet. */
+function draftVision() {
+  let p = G.setApproaches(G.setIntent(begin(), K, 'skin', 'open', D), K, 'skin', ['hands-on'], D);
+  [CLEANSER, MASK, ENZYME].forEach(id => { p = G.collect(p, K, id, { state: 'planned' }, D); });
+  return p;
+}
+
+test('01 Services: ember while she builds her vision, lit once she saves it, and lit while she changes it (Build 154)', () => {
+  let p = draftVision();
   assert.deepEqual([candle(guide(p), 'services').state, candle(guide(p), 'services').action], ['ember', 'complete']);
   p = G.completeServiceVision(input(p), 'know');
   assert.deepEqual([candle(guide(p), 'services').state, candle(guide(p), 'services').note], ['lit', 'complete']);
-  p = G.unlockServiceVision(p);
-  assert.deepEqual([candle(guide(p), 'services').state, candle(guide(p), 'services').note], ['ember', 'editing']);
+  assert.equal(candle(guide(G.unlockServiceVision(p)), 'services').state, 'lit', 'nothing to unlock');
+  assert.equal(candle(guide(G.setIntent(p, K, 'micro', 'considering', D)), 'services').state, 'lit', 'she changes her vision and it stays lit');
+  assert.equal(candle(guide(vision()), 'services').state, 'lit');
   // Services that only came from the questionnaire do not start the candle.
   assert.equal(candle(guide(begin(), { answers: MICRO }), 'services').state, 'unlit');
 });
 
-test('02 My Menu: ember with any offer, lit when the menu is complete, ember again when unlocked', () => {
-  assert.equal(candle(guide(menu()), 'menu').state, 'ember');
-  const locked = lockedMenu();
-  assert.equal(candle(guide(locked), 'menu').state, 'lit');
-  assert.equal(candle(guide(G.unlockMenu(locked)), 'menu').state, 'ember');
+test('02 My Menu: ember with an offer still to price, lit once a treatment is priced and timed, and lit while she edits (Build 154)', () => {
+  const draft = G.setOffering(vision(), K, { name: 'Classic Facial', service: 'skin', kind: 'treatment', approaches: ['hands-on'], visit: 'trt:hydrating', uses: [], status: 'ready' }, D);
+  assert.equal(candle(guide(draft), 'menu').state, 'ember');
+  const p = menu();
+  assert.equal(candle(guide(p), 'menu').state, 'lit');
+  assert.equal(candle(guide(lockedMenu()), 'menu').state, 'lit');
+  assert.equal(candle(guide(G.unlockMenu(p)), 'menu').state, 'lit', 'nothing to unlock');
+  const first = guide(p).vision.offerings.find(o => o.kind === 'treatment');
+  assert.equal(candle(guide(G.setOffering(p, K, { id: first.id, amount: 95 }, D)), 'menu').state, 'lit', 'a new price keeps it lit');
 });
 
 test('03 Money: lit only by her review of her numbers as they stand, and it goes back to ember when they change', () => {
@@ -249,7 +261,7 @@ test('04 My Milestone: started by her own action, never by credit; lit when ever
   assert.deepEqual([candle(g, 'milestone').state, candle(g, 'milestone').note], ['lit', 'complete']);
   assert.ok(g.tiles.every(t => t.state === 'complete' && t.percent === 100));
   assert.equal(g.desk.state, 'complete'); assert.equal(g.desk.suggested, null);
-  assert.equal(g.pace.status, 'on-track'); assert.equal(g.feasibility.status, 'reachable'); assert.deepEqual(g.feasibility.waiting, []);
+  assert.equal(g.pace.status, 'ahead', 'everything done with days left is ahead (1.8.44)'); assert.equal(g.feasibility.status, 'reachable'); assert.deepEqual(g.feasibility.waiting, []);
 });
 
 test('Today is on one candle at a time: the first that is not lit, with the words for what to do there', () => {
@@ -260,7 +272,7 @@ test('Today is on one candle at a time: the first that is not lit, with the word
   assert.deepEqual(g.candles.map(c => c.current), [true, false, false, false]);
   assert.deepEqual(g.candles.map(c => c.status), Array(4).fill(W.states.unlit));
   // A candle she has started says Continue.
-  f = guide(vision()).candleFocus;
+  f = guide(draftVision()).candleFocus;
   assert.deepEqual([f.candle, f.action, f.hint, f.title], ['services', 'complete', W.hints.continue, W.next.services.complete.title]);
   // Services and My Menu complete: she is on Money, then on My Milestone once she has reviewed her numbers.
   let p = G.completeServiceVision(input(lockedMenu()), 'know');
@@ -277,8 +289,8 @@ test('a candle that opens again is the one she is on again, and with all four li
   let p = G.setCapital(G.completeServiceVision(input(lockedMenu()), 'know'), 5000);
   p = G.reviewMoney(p, K, guide(p).money.review.rev, D);
   assert.equal(guide(p).candleFocus.candle, 'milestone');
-  // She unlocks her menu: My Menu comes back in front of My Milestone. Nothing is locked while it is open.
-  assert.equal(guide(G.unlockMenu(p)).candleFocus.candle, 'menu');
+  // Nothing is locked (Build 154): unlocking changes nothing, and she stays on My Milestone.
+  assert.equal(guide(G.unlockMenu(p)).candleFocus.candle, 'milestone');
   // Her numbers change after her review: Money says so in its own words.
   const moved = guide(G.setCost(p, K, 'cost:rent', { amount: 900, kind: 'quote' })).candleFocus;
   assert.deepEqual([moved.candle, moved.action, moved.title, moved.hint], ['money', 'changed', W.next.money.changed.title, W.hints.continue]);

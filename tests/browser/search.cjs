@@ -22,7 +22,7 @@ async function check(browser, width, fixture) {
   });
   try {
     await page.goto(origin+'/companion?sample=1');
-    await page.locator('.wd-card').waitFor();
+    await page.locator('.th-home').waitFor();
     const answers=fixture.A({role:'rn',services:['skin','inject'],region:'Rhode Island',owned:['chair']});
     await page.evaluate(({plan,answers})=>{
       const key='mm-companion-sample-v2',sample=JSON.parse(localStorage.getItem(key));
@@ -91,8 +91,10 @@ async function check(browser, width, fixture) {
     await rows().filter({has:page.locator('.ms-thumb .ms-c-safety')}).first().locator('.ms-main').click();
     const sheet=page.locator('.c-layer.is-open').last();
     await sheet.waitFor();
-    assert.match(await sheet.innerText(),/My record/);
-    assert.equal(await page.locator('.cx-segments [data-id=safety]').getAttribute('aria-pressed'),'true');
+    // Build 129: a safety item that is a milestone task opens its task sheet; her record is "Where does this stand?".
+    assert.match(await sheet.innerText(),/Malpractice insurance[\s\S]*Where does this stand\?[\s\S]*On file/i);
+    // Build 122: Service Safety lives on Today (it left the My Milestone segments), so the item opens over Today.
+    assert.equal(await page.evaluate(()=>document.documentElement.dataset.tab),'today');
     await sheet.locator('.cx-close').click();
     await page.locator('.c-layer.is-open').waitFor({state:'detached'});
     // + Add: Microneedling joins her vision, the search stays open, the button says Added and the toast offers Undo.

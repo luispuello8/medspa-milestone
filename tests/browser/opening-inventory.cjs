@@ -27,7 +27,7 @@ async function run(){
     const save=async()=>{await top().getByRole('button',{name:'Save changes'}).click();await page.locator('.oi-form').waitFor({state:'detached'});};
     const place=async text=>top().locator('.fu-chips label').filter({hasText:text}).click();
     await open();
-    assert.equal(await page.locator('.oi-group').count(),2);
+    assert.equal(await page.locator('.oi-group').count(),3);
     assert.doesNotMatch(await top().textContent(),/\$|cost|price|estimate/i);
     await row('preset:gear_bed').click();await place('I own this');await place('At home');await save();
     assert.match(await row('preset:gear_bed').innerText(),/At home/);
@@ -56,6 +56,16 @@ async function run(){
     await page.getByText('Full safety guide',{exact:true}).click();
     assert.equal(await page.locator('#stage select').count(),0);
     assert.equal(await overflow(),false);assert.deepEqual(errors,[]);
+    // Build 153: Content creation. Every row is optional until one tap; nothing on the sheet but the two answers.
+    await open();await top().locator('[data-oi-view=content]').click();
+    assert.deepEqual(await top().locator('.oi-row .oi-state').allInnerTexts(),['Optional','Optional','Optional','Optional','Optional']);
+    await row('preset:gear_camera').click();assert.equal(await top().locator('.oi-form [type=submit]').count(),0);
+    assert.match(await top().innerText(),/The phone you have counts/);
+    await place('I own this');await page.locator('.oi-form').waitFor({state:'detached'});
+    await row('preset:gear_tripod').click();await place('I’ll get it');await page.locator('.oi-form').waitFor({state:'detached'});
+    assert.match(await row('preset:gear_camera').innerText(),/I own this/);assert.match(await row('preset:gear_tripod').innerText(),/Still need/);
+    await top().locator('[data-oi-filter=need]').click();assert.deepEqual(await top().locator('.oi-row').evaluateAll(r=>r.map(x=>x.dataset.id)),['preset:gear_tripod']);
+    assert.equal(await overflow(),false);await close();
     await open();await top().getByRole('button',{name:'Add my own product',exact:true}).click();
     assert.doesNotMatch(await top().textContent(),/\$|price|estimate|cost/i);
     assert.equal(await top().getByRole('radio',{name:'My own product'}).isChecked(),true);
@@ -72,6 +82,9 @@ async function run(){
     assert.ok(await top().locator('[data-bed-source] a').isVisible());
     await top().getByRole('button',{name:'Save cost'}).click();await page.locator('[name=bed]').first().waitFor({state:'detached'});
     assert.equal(await page.evaluate(()=>MMGuide.selectInventorySummary(MMCompanionHost.guide()).items.find(i=>i.id==='preset:gear_bed').amount),749);
+    // The tripod she will get is in To open with an amount to add; the five optional rows are not.
+    const money=await page.evaluate(()=>MMCompanionHost.guide().money.board.setup.groups.flatMap(g=>g.lines.map(l=>[l.sourceEntityId,l.status])).filter(([id])=>/gear_(camera|tripod|video_light|phone_mic|overhead)/.test(id||'')));
+    assert.deepEqual(money.sort(),[['preset:gear_camera','owned'],['preset:gear_tripod','missing']]);
     assert.deepEqual(errors,[]);
     await page.close();console.log(width+'px opening precheck, delivery, safety tab and hard reload passed');
   }}finally{await browser.close();}

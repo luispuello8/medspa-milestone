@@ -22,7 +22,7 @@
     const suites=g.room.suites;
     const r=ui.G.suiteRecord(g,target||suites.find(s=>s.state==='chosen')?.id||suites[0]?.id);
     if(!r)return ui.button('Add a suite','suite','new');
-    const switcher=suites.length>1?'<div class="le-filters" aria-label="Suites">'+suites.map(s=>'<button type="button" data-rent-target="'+esc(s.id)+'" aria-pressed="'+(s.id===r.id)+'">'+esc(s.label)+'</button>').join('')+'</div>':'';
+    const switcher=suites.length>1?'<div data-category-filter class="le-filters" aria-label="Suites">'+suites.map(s=>'<button type="button" data-rent-target="'+esc(s.id)+'" aria-pressed="'+(s.id===r.id)+'">'+esc(s.label)+'</button>').join('')+'</div>':'';
     return switcher+suiteForm(g,item,r);
   };
   function inventory(g){return ui.G.selectInventorySummary(g)?.items||[];}

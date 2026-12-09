@@ -2,7 +2,8 @@
    real engine. Written during Claude's review of Build 87 (engine 1.8.5); the rules the founder settled on
    December 4 are engine 1.8.6. A test that names a register number (docs/engine-register.md) is the proof of that
    entry: E-56 (Money keeps its light while her menu is open), E-57 (an ember for any scheduled week), E-58 (a first
-   menu is never a review), E-59 (seven of seven and what her Blueprint still has open). */
+   menu is never a review), E-59 (seven of seven and what her Blueprint still has open). Build 154 (engine 1.8.43)
+   removed the lock: nothing pauses Money now, and a change to her menu asks for one review at once. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { G, K, D, MONDAY, A, clone, input, guide, begin, menu, lockedMenu, finished } from './fixtures/connected-lib.mjs';
@@ -11,7 +12,7 @@ const NEXT_WEEK = G.addDays(MONDAY, 7), LAST_WEEK = G.addDays(MONDAY, -7);
 const J = (p, more) => guide(p, more).homeJourney;
 const chapter = (p, id, more) => J(p, more).chapters.find(c => c.id === id);
 const receipts = p => guide(p).money.verified.receipts.map(r => r.expense + '=' + r.amount);
-/* The three planning chapters lit: services complete, menu locked, numbers reviewed as they stand. */
+/* The three planning chapters lit: vision saved, a menu that counts, numbers reviewed as they stand. */
 function planned(p = lockedMenu()) {
   p = G.completeServiceVision(input(p), 'know'); p = G.setCapital(p, 5000);
   return G.reviewMoney(p, K, guide(p).money.review.rev, D);
@@ -106,96 +107,61 @@ test('E-59: seven of seven does not mean her Blueprint has nothing open; the eng
   assert.equal(/safety/i.test(G.blueprintText(input(all))), false);
 });
 
-test('reopening her menu asks for one review and keeps her quote and her receipt', () => {
+test('no lock (Build 154): unlocking her menu or Services changes nothing, and her quote and receipt stay', () => {
   let p = lockedMenu();
   p = G.setCost(p, K, 'cost:rent', { amount: 1200, kind: 'quote' }, D);
   p = G.payCost(p, K, 'cost:business-registration', { id: 'receipt-1', amount: 40, on: D, settles: true });
   p = planned(p);
   assert.deepEqual([J(p).review, J(p).lit, J(p).suggested], [[], 3, 'business']);
-  const open = G.unlockMenu(p, D), g = guide(open);
-  assert.deepEqual([g.homeJourney.review, g.homeJourney.suggested, open.blanks.menu_reopened], [['menu'], 'menu', 'yes']);
-  assert.deepEqual(receipts(open), ['cost:business-registration=40']);
-  assert.deepEqual([g.money.expenses['cost:rent'].evidence, g.money.expenses['cost:rent'].amount], ['quote', 1200]);
-  // Locked again with nothing changed: no review left, her numbers are the ones she reviewed, and the flag is gone.
-  const closed = G.completeMenu(open, K, D);
-  assert.deepEqual([J(closed).review, J(closed).lit, guide(closed).money.review.current, closed.blanks.menu_reopened], [[], 3, true, undefined]);
-  assert.deepEqual(receipts(closed), ['cost:business-registration=40']);
+  for (const open of [G.unlockMenu(p, D), G.unlockServiceVision(p)]) {
+    const g = guide(open);
+    assert.deepEqual([g.homeJourney.review, g.homeJourney.lit, g.homeJourney.suggested, open.blanks.menu_reopened], [[], 3, 'business', undefined]);
+    assert.deepEqual([g.money.review.current, g.money.review.paused, g.money.visit.state], [true, false, 'ready']);
+    assert.deepEqual(receipts(open), ['cost:business-registration=40']);
+    assert.deepEqual([g.money.expenses['cost:rent'].evidence, g.money.expenses['cost:rent'].amount], ['quote', 1200]);
+  }
 });
 
-test('E-56: unlocking a finished menu pauses Money and keeps its light; locking it unchanged resumes at once', () => {
-  // The founder, December 4: "Money should stay lit when she opens My Menu to look. If she taps Unlock to edit,
-  // pause the projection. Relocking with the same numbers should resume it immediately."
-  const p = planned(), before = guide(p), open = G.unlockMenu(p, D), g = guide(open), r = g.money.review;
-  assert.deepEqual([before.homeJourney.lit, g.homeJourney.lit, g.homeJourney.review, g.homeJourney.suggested], [3, 2, ['menu'], 'menu']);
-  assert.deepEqual([g.candles[2].state, g.candles[2].note, g.money.visit.state], ['lit', 'paused', 'editing']);
-  assert.deepEqual([r.current, r.stale, r.paused, r.canReview, r.message, r.rev], [true, false, true, false, '', before.money.review.rev]);
-  const closed = guide(G.completeMenu(open, K, D));
-  assert.deepEqual([closed.homeJourney.lit, closed.money.review.current, closed.money.review.paused, closed.money.review.canReview, closed.money.visit.state], [3, true, false, true, 'ready']);
-});
-
-test('E-56: a price changed while her menu was open asks for one review, after she locks it', () => {
-  // "If she changes a price, supply cost, or eligible treatment, ask her to review Money once."
-  const open = G.unlockMenu(planned(), D), first = open.offerings.find(o => o.id === 'off:1');
-  const edited = G.setOffering(open, K, Object.assign({}, first, { amount: 95 }), D), during = guide(edited), r = during.money.review;
-  // While it is open: Money says its numbers changed, and the review waits for numbers she can see.
-  assert.deepEqual([during.candles[2].state, during.candles[2].note, r.stale, r.paused, r.canReview], ['ember', 'changed', true, true, false]);
-  assert.match(r.message, /^Finish editing My Menu/);
-  assert.equal(during.homeJourney.lit, 1);
+test('E-56 (Build 154): a price she changes at any time asks for one review, right away', () => {
+  const p = planned(), first = p.offerings.find(o => o.id === 'off:1');
+  const edited = G.setOffering(p, K, Object.assign({}, first, { amount: 95 }), D), g = guide(edited), r = g.money.review;
+  assert.deepEqual([g.candles[2].state, g.candles[2].note, r.stale, r.paused, r.canReview, r.message], ['ember', 'changed', true, false, true, '']);
+  assert.deepEqual([g.homeJourney.review, g.homeJourney.lit, g.homeJourney.suggested], [[], 2, 'money']);
   // Putting the price back is no change at all.
   assert.equal(guide(G.setOffering(edited, K, Object.assign({}, first), D)).money.review.current, true);
-  const closed = G.completeMenu(edited, K, D), g = guide(closed);
-  assert.deepEqual([g.homeJourney.review, g.homeJourney.lit, g.homeJourney.suggested, g.candles[2].note], [[], 2, 'money', 'changed']);
-  assert.deepEqual([g.money.review.canReview, g.money.review.paused, g.money.review.message], [true, false, '']);
-  assert.equal(g.money.review.rev, r.rev, 'the numbers she is asked to review are the ones named while her menu was open');
-  const again = G.reviewMoney(closed, K, g.money.review.rev, D);
+  const again = G.reviewMoney(edited, K, r.rev, D);
   assert.deepEqual([J(again).lit, J(again).suggested], [3, 'business']);
 });
 
-test('E-56: a supply cost, or a treatment that no longer counts, changed while her menu was open asks too', () => {
-  const open = G.unlockMenu(planned(), D);
-  assert.equal(guide(open).money.review.current, true);
-  const supplies = guide(G.setSupplyCost(open, K, 'off:1', 18)).money.review;
-  assert.deepEqual([supplies.current, supplies.stale, supplies.paused], [false, true, true]);
-  const fewer = guide(G.removeOffering(open, 'off:1', D)).money.review;
+test('E-56 (Build 154): a supply cost, or a treatment that no longer counts, asks too', () => {
+  const p = planned();
+  const supplies = guide(G.setSupplyCost(p, K, 'off:1', 18)).money.review;
+  assert.deepEqual([supplies.current, supplies.stale, supplies.paused], [false, true, false]);
+  const fewer = guide(G.removeOffering(p, 'off:1', D)).money.review;
   assert.deepEqual([fewer.current, fewer.stale], [false, true]);
-  // A cost that has nothing to do with her menu is a change as it always was.
-  assert.equal(guide(G.setCost(open, K, 'cost:rent', { amount: 1300, kind: 'quote' }, D)).money.review.stale, true);
-});
-
-test('reopening Services is its own review, and both can be open at once', () => {
-  const services = G.unlockServiceVision(planned());
-  assert.deepEqual([J(services).review, J(services).suggested, chapter(services, 'menu').state], [['services'], 'services', 'lit']);
-  assert.deepEqual(J(G.unlockMenu(services, D)).review, ['services', 'menu']);
+  assert.equal(guide(G.setCost(p, K, 'cost:rent', { amount: 1300, kind: 'quote' }, D)).money.review.stale, true);
 });
 
 test('a second device reads the same chapters from the plan that is shared', () => {
-  const here = G.unlockMenu(G.pinStep(planned(), K, 'step:sup-apply', D), D), there = G.shareable(here);
-  assert.equal(there.blanks.menu_reopened, 'yes');
+  const here = G.pinStep(planned(), K, 'step:sup-apply', D), there = G.shareable(here);
   assert.deepEqual(J(there), J(here));
   assert.deepEqual(guide(there).money.review, guide(here).money.review);
 });
 
-test('an older saved plan whose menu was unlocked before the flag existed', () => {
-  // She had reviewed her numbers with the menu locked: a review of these very numbers stands in for the flag,
-  // and Money keeps its light exactly as it does for a plan that has the flag.
-  const reviewed = clone(planned()); delete reviewed.vision.menuDoneOn;
-  const g = guide(reviewed);
-  assert.deepEqual([g.homeJourney.review, g.homeJourney.suggested, g.homeJourney.lit, reviewed.blanks.menu_reopened], [['menu'], 'menu', 2, undefined]);
-  assert.deepEqual([g.money.review.paused, g.money.review.current], [true, true]);
-  // She had not: nothing says it was ever complete. Her menu is simply the chapter she is on.
-  const never = clone(G.completeServiceVision(input(lockedMenu()), 'know')); delete never.vision.menuDoneOn;
-  assert.deepEqual([J(never).review, J(never).suggested, chapter(never, 'menu').state, guide(never).money.review.paused], [[], 'menu', 'ember', false]);
+test('an older saved plan that was unlocked, or never completed, reads like any other (Build 154)', () => {
+  const older = clone(planned()); older.blanks.menu_reopened = 'yes'; delete older.vision.menuDoneOn;
+  const g = guide(older);
+  assert.deepEqual([g.homeJourney.review, g.homeJourney.lit, g.money.review.paused, g.money.review.current], [[], 3, false, true]);
+  const never = clone(G.completeServiceVision(input(menu()), 'know')); delete never.vision.menuDoneOn;
+  assert.deepEqual([J(never).review, chapter(never, 'menu').state, guide(never).money.review.paused], [[], 'lit', false]);
 });
 
-test('E-58: a menu she is building for the first time is never a review, also once her numbers are reviewed', () => {
+test('E-58 (Build 154): her first menu counts as soon as it is priced, and she reviews it like any numbers', () => {
   let p = G.setCapital(menu(), 5000);
-  // Nothing is paused: she may review her costs before her menu is finished.
   assert.deepEqual([guide(p).money.review.canReview, guide(p).money.review.paused], [true, false]);
   p = G.reviewMoney(p, K, guide(p).money.review.rev, D);
-  assert.deepEqual([J(p).review, chapter(p, 'menu').state, chapter(p, 'money').state, p.blanks.menu_reopened], [[], 'ember', 'lit', undefined]);
-  // Finishing the menu brings her prices into her numbers, so Money asks once.
-  const done = guide(G.completeMenu(G.completeServiceVision(input(p), 'know'), K, D));
-  assert.deepEqual([done.homeJourney.review, done.candles[2].note], [[], 'changed']);
+  assert.deepEqual([J(p).review, chapter(p, 'menu').state, chapter(p, 'money').state, p.blanks.menu_reopened], [[], 'lit', 'lit', undefined]);
+  assert.equal(guide(G.completeMenu(p, K, D)).money.review.current, true, 'nothing to finish: her numbers stay reviewed');
 });
 
 test('a receipt outlives the treatment that needed the purchase', () => {

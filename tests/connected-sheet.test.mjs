@@ -90,7 +90,8 @@ test('"X is open now" follows the real order of steps, before and after she fini
 
 test('the supplier account: her supplier comes from My Menu, and waiting is not done', () => {
   let p = sample(), g = guide(p), s = sheet(g, 'step:sup-apply'), v = view(g, 'step:sup-apply');
-  assert.deepEqual(s.plan.who, { name: 'Face Reality', tag: 'Signature facial', from: 'My Menu', more: [] });
+  // Build 154: her saved vision counts too, so the Christina peel she planned names a second supplier.
+  assert.deepEqual(s.plan.who, { name: 'Face Reality', tag: 'Signature facial', from: 'My Menu', more: ['Christina'] });
   assert.equal(s.plan.eyebrow, 'Your first supplier');
   assert.equal(s.plan.text, 'Have your license and business details ready.');
   assert.deepEqual(s.plan.chips, s.before);

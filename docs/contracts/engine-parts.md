@@ -499,7 +499,7 @@ Build 128 uses engine 1.8.31 and plan format 12. Nothing new is saved. It closes
 
 - **Estimates come from the research library.** No amount for her opening list is written in engine code. A row with no need of its own takes the lowest listed price of its kind in `knowledge/research/vendor-ledger.json` (categories `Towel warmers`, `Facial steamers`, `Covered trash cans`, `Speakers`), and only from a record whose price was read on its own page (`onPage`) within `freshDays`. Its Money row then has `status: 'estimate'` and `source: { label, url, checkedOn, note }`. A row of a kind with no such record (the speaker today) has `amount: null` and `status: 'missing'`: adding a checked record of that kind gives it an estimate with no engine change.
 - **Bed types.** A bed type on `preset:gear_bed` (`variant: 'hydraulic'` or `'mechanical'`) takes its estimate from the library example of that type (MMV-028, MMV-029). G.selectInventorySummary(guide) returns `bedTypes: [{ id, amount, source, sourceUrl, checkedOn, note }]` so a screen shows each type's amount from the engine. `note` is a sentence from the library ("This example is listed with a matching stool.") and is also the `source.note` of the bed's Money row. An amount saved on the bed record by an earlier build is ignored.
-- **What still has no amount.** G.selectInventorySummary(guide) returns `unpriced: [{ id, name, group }]`: every row with no amount that is not covered by a line order. `missing` is its length. When every entry has `group: 'products'`, what would complete her estimate is her skincare prices.
+- **What still has no amount.** G.selectInventorySummary(guide) returns `unpriced: [{ id, name, group }]`: every row with no amount that is not covered by a line order. An optional content creation row (Build 153) is never in it. `missing` is its length. When every entry has `group: 'products'`, what would complete her estimate is her skincare prices.
 - **One name.** A row joined to a need is named as the need is titled in `knowledge/guide/guide.json`: Treatment bed, Practitioner stool, Treatment trolley, Task lighting, Closed storage, Linens and covers. The suite record, her opening list and Money read the same name. `tests/opening-estimates.test.mjs` holds the two together.
 - **Her menu answers the skincare question.** When a treatment on her menu (`guide.vision.offerings`) uses a skincare product, the roadmap items `dec:skincare` and `step:sup-list` read `done: true`, `completionSource: 'menu'` and `answeredBy`. They leave Today's queue, count in their chapter, and do not light its ember (the candles treat `menu` as they treat `foundation`). G.journeyChapter(guide, 'vendors') lists both with `answeredBy` as their text. It is read from her menu each time and never saved: products in her vision alone do not answer it, taking them off her menu brings both back, and her own answer (G.choose, G.setStep) stands above it. The decision itself stays open in `guide.areas`, so she can still record a line and get the steps that follow from it.
 
@@ -907,3 +907,68 @@ Build 151 uses engine 1.8.41, guide 43 and plan format 15. Nothing new is saved.
 **A row's group.** Every row of a `have`, `order` or `receive` list now carries `group`, `'gear'` or `'products'`, from her opening list. The screen uses it to choose the row's picture, the same picture her inventory shows. Rows on the checks and the tour have none.
 
 The worked examples under Build 149 are read again from engine 1.8.41, so they show `group` and Pick date.
+
+## Build 153: a Content creation group on her opening list
+
+Build 153 uses engine 1.8.42, guide 44 and plan format 15. Nothing new is saved. On December 8 the founder asked for a Content creation group (camera, tripod) as one of the first groups of Opening inventory. ChatGPT researched the items (`design/research/opening-content-creation-2026-12-08.json`).
+
+**Five optional rows.** `preset:gear_camera` Filming phone or camera, `preset:gear_tripod` Phone tripod, `preset:gear_video_light` Video light, `preset:gear_phone_mic` Phone microphone, `preset:gear_overhead` Overhead phone stand. Each is optional: browsing the group adds nothing to her plan and nothing to Money.
+
+- G.selectInventorySummary(guide) has a third group, `content`, after `gear` and `products`, so a screen that reads the groups by place still finds the room first and her products second. The screen chooses the order it shows them in (Room essentials, Content creation, Opening products).
+- A row she has not put on her list is in the content group's `items` and in `optional[]`, never in `items` (her list). It reads `optional: true`, `status: 'optional'`, `place: 'Optional'`, `amount: null`, `hasItem: false`, `suiteOption: null`. It is not counted in `missing`, `unpriced` or `total`, and it has no line in Money.
+- Every content row carries `use`: one sentence on what it is for, shown on its sheet. The filming row says the phone she has counts.
+
+**One tap puts a row on her list.** G.updateOpeningInventory(input, id, patch) with `whereStatus: 'still_need'` ("I'll get it") or `whereStatus: 'at_home', owned: true` ("I own this") makes the record. G.editOpeningItem accepts a content id with no record yet. From then on the row is a record like the room's:
+
+- Saved as `{ id, sourceRefId, name, group: 'gear', whereStatus, owned, confirmedPrice, estPrice }` plus the fields a room row can have. The id keeps the `preset:gear_` form. The group `content` is read from the engine, never saved, so an older engine reads the record as room gear.
+- Money: "I own this" is $0 in You already own. "I'll get it" is a line in Booking & Opening (`tasks: ['step:open-announce']`) with no amount until a library record of its kind was read on its page (categories `Filming cameras`, `Phone tripods`, `Video lights`, `Phone microphones`, `Overhead phone stands`) or she gives her own. Unknown is not zero.
+- Today: an order she is waiting on is a card in `digital`, Booking & Opening.
+- `remove: true` deletes the record and the row is optional again. It is never added to `dismissed_preset_ids`.
+- A suite never provides these: they are not in G.openingPresets(), `suiteOption` is null and `suiteProvides` changes nothing. The Have or need sheets list only `gear` and `products` rows.
+
+**Prices.** The video light has a checked estimate: Ulanzi VL49, $22.95, read on Ulanzi's own page (MMV-108, category `Video lights`, guide 44). The other four are held. ChatGPT's first sources (B&H 403, NEEWER 429) and its second (procam.com and ulanzi.com 429 to two reads a minute apart, sweetwater.com 403) refused the page check on December 8. Those rows have no estimate until a page that can be checked shows the price, as with the speaker in Build 128.
+
+## Build 154: nothing is locked
+
+Build 154 uses engine 1.8.43, guide 44 and plan format 15. Nothing new is saved. On December 8 the founder said the lock and unlock on Services and My Menu were unnecessary: she adds and removes whenever she wants.
+
+**Her vision.** `guide.vision.completionMode` is `'draft'` until she saves her vision once, then `'saved'`. It is never `'locked'` or `'editing'` again.
+
+- G.completeServiceVision(input) saves her vision the first time and returns the plan unchanged after that. It no longer writes `vision_mode`.
+- G.unlockServiceVision(plan) changes nothing. A `vision_mode` saved by an earlier engine is kept and not read.
+- Candle 01 is lit while `completionMode === 'saved'`.
+
+**Her menu.** `guide.vision.myMenu.counts` is true as soon as her vision is saved and one treatment is ready, has no missing item, has a price and a visit time longer than zero. `completed` and `locked` give the same value for older readers. `canComplete` is always false.
+
+- G.setOffering, G.removeOffering and G.useInOffering work at any time; nothing refuses an edit because a menu was finished.
+- G.completeMenu(plan) and G.unlockMenu(plan) change nothing. A `menuDoneOn` or `blanks.menu_reopened` saved by an earlier engine is kept; `completedOn` still reads `menuDoneOn`.
+- Candle 02 is lit while `counts` is true. The review steps for Services and My Menu are gone from the candle card.
+- Money: `money.review.paused` is always false. While nothing counts yet the projection is `'editing'` with its live `draft`, as before.
+- Service Safety: `binder.locked` is `!counts`, and `binder.editing` is always false.
+- G.saveProfits(plan, knowledge, changes) writes the prices and times and no longer unlocks or relocks the menu.
+
+**Screens (ChatGPT's, changed by Claude for this build).** Services shows her saved vision with Adjust, the pencil on each pick and "+ Add or edit services"; its main button goes to My Menu. My Menu is always the working menu; the payback slip and "Candle 02 · Menu ready" show once it counts; a treatment still missing a price or time is named once with the way to it. The lock seal, "Unlock to edit", "Complete and lock my menu", "Build my menu" and the unlock animation are removed, and every "lock" or "seal" in the copy now says what to do instead.
+
+## Build 156: the pace weighs the work
+
+Build 156 uses engine 1.8.44, guide 45 and plan format 15. Nothing new is saved. On December 8 the founder saw "On track · 1 week to go" three days before her launch with 0 of 7 candles lit, and asked that the engine weigh all the tasks, with best-guess estimates, and be more conservative than eager.
+
+**guide.pace** is `{ status, text, weeksBehind, weeksShort, overdue, neededDays, daysLeft, slackDays, estimated, action }`.
+
+- `status` is `'none'` (no date), `'behind'`, `'on-track'` or `'ahead'`. `'tight'` is no longer a pace status; `guide.feasibility` still says when her date is tight.
+- `neededDays` is the weight of every required task still open: hands-on minutes at `connect.roadmap.pace.minutesPerDay` (a task is at least one day; a task without minutes counts `paperworkMinutes`), plus its outside wait (the days she was told less the days gone, or `waitDays` for its kind when nothing was told, and then `estimated` is true). Tasks that wait on others are chained, the longest chain counts, and all her hands-on days back to back must also fit. The larger of the two, plus `bufferShare`.
+- Behind: something she committed to is past (`weeksBehind`), her date has passed or her told days put it out of reach, or `neededDays` is more than `daysLeft` (`weeksShort`). Ahead: `slackDays` is at least `aheadDays` and at least `aheadShare` of `neededDays`, or everything is done with days left. Otherwise On track.
+- The numbers are planning guesses, in guide.json `connect.roadmap.pace` with a note saying so: 45 minutes a day, approvals 21 days, shipping 14, inspections 45, a quarter more for real life, Ahead at 28 days and three quarters of the work.
+
+**Screens.** The Today Timing tile shows `pace.text` (never a fallback "On track") with `data-tone` for green Ahead and clay Behind, and the countdown in days under two weeks ("3 days to go"). The road's pace pill does the same. Profits names each treatment on her opening menu that is not counted yet (unpriced, unfinished or missing a product) under the counted cards, with its picture and one button that opens it in My Menu.
+
+## Build 157: Add a service tiles, and six fixes from the full browser check
+
+Build 157 uses engine 1.8.45, guide 46 and plan format 15. Nothing new is saved.
+
+- **Ledger.** With an opening inventory, only room and skincare lines without a paid, quoted or ordered figure are placeholders. A `devices` line (a machine she picked, or one her menu uses: the Build 103 rule) keeps its row until an inventory record holds the same need.
+- **Ask and wait sheet.** A reply she logged (`G.saveMilestoneAnswer` state `answered` on the waiting question) with no open follow-up keeps `stand` on `'wait'`; the waiting field is labelled `connect.sheet.copy.replyLabel` ("Their reply") and shown open, and `said.wait` is `copy.replied`. A reply never completes the task. `sheetSave` with `stand: 'none'` clears that answered entry (back to the start); My Decision Log keeps it.
+- **Purchase total.** The Ask and wait sheet's done amount that completes a staged purchase step falls back to the purchase itself (`orderLine`, as `fieldOf` since 1.8.40) when Money lists her products one by one.
+- **File sheets.** `connect.sheet.file['comp:waste']` gives the sharps arrangement its monthly cost box (`cost:waste`, action `quote`).
+
+**Screens.** Add a service (ChatGPT's `menu-quick-add.js`, adapted by Claude): From Services picture tiles replace the linked-items checklist, add-ons open inline in the same card, saved items tap off through one confirm (`G.removeOffering`). `menu-drawer.js` and `follow-up.js` no longer check `myMenu.locked`. `undo-toast.js` compares against the plan as saved (the save step returns a synced copy). The profile menu has My Practice. All 39 browser walks are current and pass.

@@ -39,26 +39,25 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
 
       await page.locator('.has-layer').waitFor({state:'detached'});
       await nav('myMenu');
-      await button('Build my menu').click();
-      const seal=page.locator('[data-v-action=menu-unlock]');
-      const card=page.locator('.tm-sheet.is-final');
-      await seal.waitFor();
+      // Build 154: nothing locks. Her priced facial counts at once: the payback estimate sits on top of her menu.
+      const slip=page.locator('.tm-payback');
+      await slip.waitFor();
+      assert.equal(await page.locator('[data-v-action=menu-unlock],[data-v-action=menu-done],.vf-ember').count(),0,'no lock or seal');
       assert.equal(await page.getByText(/save & sync my plan/i).count(),0);
-      assert(await seal.locator('img').evaluate(el=>el.getBoundingClientRect().width>=70));
-      assert.equal(await card.locator('.tm-cat').first().evaluate(el=>getComputedStyle(el).filter),'grayscale(1)');
-      await shot('Locked-menu',card);
-      await seal.click();
-      if(width===375)assert(await page.locator('.vf-unlocking .vf-ember span').evaluate(el=>el.getAnimations().some(a=>a.animationName==='tm-turn-key')));
-      await button('Build my menu').click();
-      assert.equal(await page.locator('[id="mm-hint-menu-unlock"]').count(),0);
-      const setup=page.locator('[data-cx=menuBudgetPane][data-id=setup]');
-      const startCost=await setup.locator('strong').innerText();
-      await setup.click();
-      assert.equal(await page.locator('.ml-summary h2').innerText(),startCost);
+      assert.match(await page.locator('.tm-seal').innerText(),/Candle 02 · Menu ready/);
+      await shot('Menu-ready',page.locator('.tm-sheet'));
+      await nav('money');
+      await page.locator('[data-cx=moneyPane][data-id=setup]').click();
+      await page.locator('[data-cx=moneyPane][data-id=setup][aria-pressed=true]').waitFor();
+      assert.match(await page.locator('.ml-summary h2').innerText(),/[$][0-9]/);
       // Build 96: groups by milestone, open; her skincare line is a first order with its products named (Build 103 words).
-      const skin=page.locator('.ml-row').filter({has:page.locator('[data-id="need:skincare"]')});
-      assert.match(await skin.innerText(),/First order/);
-      assert.match(await skin.innerText(),/Face Reality/);
+      // Build 124: the one skincare placeholder row became a row per product from her vision (the opening inventory),
+      // each a first purchase. A product with no price reads "No figure yet", never $0.
+      const skin=page.locator('.ml-row[data-row="inv:vision:'+f.CLEANSER+'"]');
+      assert.match(await skin.innerText(),/Ultra Gentle Gel Cleanser[\s\S]*First time purchase/);
+      assert.match(await skin.innerText(),/No figure yet/);
+      assert.doesNotMatch(await skin.innerText(),/\$0(?![.,]?\d)/);
+      assert.match(await page.locator('.ml-row[data-row="inv:vision:'+f.MASK+'"]').innerText(),/HydraCalm Mask[\s\S]*First time purchase/);
       assert.match(await page.locator('details.ml-group').filter({has:skin}).locator('summary').first().innerText(),/M1 · Services[\s\S]*For your services/);
       await button('+ Add a cost').click();
       const form=page.locator('.c-layer.is-open form').last();
@@ -74,8 +73,9 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
       await button('Save this change').click();
       await page.waitForFunction(()=>MMCompanionHost.guide().money.capital===5000);
       await page.locator('.has-layer').waitFor({state:'detached'});
-      await nav('myMenu');
-      await page.locator('[data-cx=menuBudgetPane][data-id=monthly]').click();
+      // My Menu's To open / Monthly money card was replaced by the payback slip on Dec 6 (7bad1e8); open Monthly in Money.
+      await page.locator('[data-cx=moneyPane][data-id=monthly]').click();
+      await page.locator('[data-cx=moneyPane][data-id=monthly][aria-pressed=true]').waitFor();
       // Rent is under Space & Room, and her own figure replaces any estimate in the same row.
       const rentRow=()=>page.locator('.ml-row').filter({has:page.locator('[data-id="cost:rent"]')});
       assert.match(await page.locator('details.ml-group').filter({has:rentRow()}).locator('summary').first().innerText(),/M5 · Space & Room[\s\S]*Space & Room/);

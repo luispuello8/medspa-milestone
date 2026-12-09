@@ -23,9 +23,9 @@ async function check(browser, width, checkMenu) {
     catch { return route.fulfill({status:404,body:''}); }
   });
   const tab = name => page.locator('nav [data-v="' + name + '"]').click();
-  const reloadMoney = async () => { await page.reload(); await tab('money'); await page.locator('.ml-money').waitFor(); await page.locator('[data-cx=moneyPane][data-id=setup]').click(); const row=page.locator('[data-cx=ledgerItem][data-id="need:microderm-device"]'); if(await row.count()&&!(await row.isVisible())) await row.locator('xpath=ancestor::details/summary').click(); };
-  // Build 96: the row that holds the purchase (its Edit button keeps the ledger id).
-  const purchase = page.locator('.ml-row').filter({has: page.locator('[data-cx=ledgerItem][data-id="need:microderm-device"]')});
+  const reloadMoney = async () => { await page.reload(); await tab('money'); await page.locator('.ml-money').waitFor(); await page.locator('[data-cx=moneyPane][data-id=setup]').click(); const row=page.locator('.ml-row[data-row="need:microderm-device"]'); if(await row.count()&&!(await row.isVisible())) await row.locator('xpath=ancestor::details/summary').click(); };
+  // Build 97: the row that holds the purchase carries the ledger id (its Edit button opens the order once one is placed).
+  const purchase = page.locator('.ml-row[data-row="need:microderm-device"]');
   const updateCost = values => page.evaluate(values => {
     const h=MMCompanionHost;
     h.change(p=>h.G.setBuy(p,h.knowledge,'microderm-device',values,h.today()),true);
@@ -92,13 +92,15 @@ async function check(browser, width, checkMenu) {
       await supplies.fill('15');
       await saveNumbers();
       await menu();
-      assert.match(await cards.first().innerText(), /Leaves \$80\/visit/);
-      assert.doesNotMatch(await cards.first().innerText(), /Leaves \$80\/visit est/);
+      // The Profits card says it as an equation since the Day/Week/Month planner (5d09f08); her own supplies carry no "est.".
+      assert.match(await cards.first().innerText(), /\$95 price − \$15 supplies = \$80 per visit/);
+      assert.doesNotMatch(await cards.first().innerText(), /\$80 per visit est/);
       await editNumbers();
       await sales.fill('5');
       await saveNumbers();
       await reloadMoney(); await menu();
-      assert.match(await card.innerText(), /Using your expected mix of visits/);
+      // Build 111 (6e9ec8c) dropped the "Using your expected mix" note: Profits projects her mix onto the month's working days.
+      assert.match(await card.innerText(), /working days in December · 5 visits/);
       const mix = () => page.evaluate(() => MMCompanionHost.guide().money.visit.mix);
       assert.equal((await mix()).revenue, 475);
       assert.equal((await mix()).visits, 5);
@@ -110,9 +112,8 @@ async function check(browser, width, checkMenu) {
       assert.equal(await mix(),null);
       assert.deepEqual(await savedPurchase(),receipt);
       await intent('open'); await tab('myMenu');
-      await page.getByRole('button',{name:'Unlock menu to edit'}).click();
-      await page.waitForFunction(()=>!MMCompanionHost.guide().vision.myMenu.locked);
-      // While she edits, Profits shows her draft live: never a blank "Menu unlocked" screen.
+      // Build 154: nothing locks; Profits always shows her menu as it is, never a blank "Menu unlocked" screen.
+      assert.equal(await page.locator('[data-v-action=menu-unlock],[data-v-action=menu-done],.vf-ember').count(),0,'no lock or seal');
       await tab('money'); await menu(); assert.equal(await cards.count(),1);
       assert.doesNotMatch(await card.innerText(),/Menu unlocked/);
       await page.getByRole('button',{name:/Receipts/}).click();const receipts=page.locator('.cx-sheet');assert.match(await receipts.innerText(),/\$784/);await receipts.getByRole('button',{name:'Close'}).click();await receipts.waitFor({state:'detached'});
@@ -122,8 +123,7 @@ async function check(browser, width, checkMenu) {
       await service.getByLabel('Price per visit ($)',{exact:true}).fill('107');
       await service.getByRole('button',{name:'Save changes'}).click();
       await page.waitForFunction(()=>MMCompanionHost.guide().vision.offerings.some(o=>o.label==='Opening facial' && o.amount===107));
-      await page.getByRole('button',{name:'Build my menu',exact:true}).click();
-      await page.waitForFunction(()=>MMCompanionHost.guide().vision.myMenu.locked);
+      assert.ok(await page.evaluate(()=>MMCompanionHost.guide().vision.myMenu.counts));
       await reloadMoney(); await menu();
       assert.equal(await cards.count(),1);
       assert.equal(await cards.first().locator('[data-pf=amount]').inputValue(),'107');
@@ -136,15 +136,16 @@ async function check(browser, width, checkMenu) {
       await saveNumbers();
       await reloadMoney(); await menu();
       assert.equal(await mix(),null);
-      assert.match(await cards.first().innerText(), /Leaves \$92\/visit/);
-      // The sandbox saves to My Menu only when she asks.
+      assert.match(await cards.first().innerText(), /\$107 price − \$15 supplies = \$92 per visit/);
+      // The sandbox saves to My Menu only when she asks. The price sits under "Edit price, time & supplies" (5d09f08).
+      await cards.first().locator('details.pc-edit > summary').click();
       await cards.first().locator('[data-pf=amount]').fill('110');
       assert.equal(await page.evaluate(()=>MMCompanionHost.guide().vision.offerings.find(o=>o.label==='Opening facial').amount),107);
-      // Build 108: Profits sends her to My Menu to confirm; the menu relocks with the new price.
+      // Build 108/154: Profits asks once before changing her menu; nothing relocks.
       await page.getByRole('button',{name:'Review changes in My Menu →'}).click();
-      await page.getByRole('button',{name:'Update and relock menu'}).click();
+      await page.getByRole('button',{name:'Save menu changes'}).click();
       await page.waitForFunction(()=>MMCompanionHost.guide().vision.offerings.some(o=>o.label==='Opening facial' && o.amount===110));
-      assert.ok(await page.evaluate(()=>MMCompanionHost.guide().vision.myMenu.locked));
+      assert.ok(await page.evaluate(()=>MMCompanionHost.guide().vision.myMenu.counts));
       if (process.env.MM_PROOF_SCREENSHOT && width === 375) {
         await card.screenshot({path:process.env.MM_PROOF_SCREENSHOT});
       }

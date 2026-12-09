@@ -1,5 +1,9 @@
 # Medspa Milestone: product brief
 
+## Editable Services and My Menu (December 8)
+
+Founders can add, update, and remove services and menu items whenever they like. Saving an eligible opening treatment updates Money, Today and Service Safety immediately. The client preview stays read-only. The first Vision save still leads into My Menu. This decision supersedes earlier lock and unlock guidance.
+
 ## MVP launch standard
 
 The founder should be able to go from “I want to offer this treatment” to “I know what to do next” without keeping her whole opening plan in her head. The premium experience is that each answer makes the next decision easier. She can act on something that needs her attention and return to what she was doing.

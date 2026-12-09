@@ -3,7 +3,9 @@
   'use strict';
   const {esc,button}=ui;
   const summary=()=>ui.G.selectInventorySummary(ui.guide());
-  function groupName(key){return key==='gear'?'Room essentials':'Opening products';}
+  // Build 153: the order Lu asked for. Content creation is one of the first groups, after the room.
+  const ordered=groups=>['gear','content','products'].map(key=>groups.find(group=>group.group===key)).filter(Boolean);
+  function groupName(key){return key==='gear'?'Room essentials':key==='content'?'Content creation':'Opening products';}
   const productThumb='<img class="oi-product-thumb" src="/images/candle-01/illustrations/skincare.webp" width="40" height="40" alt="">';
   function ownProduct(item){
     return item.group==='products' && (item.id.startsWith('custom:') || item.id.startsWith('vision:my:'));
@@ -18,18 +20,19 @@
   }
   ui.itemThumb=thumbnail; // the task sheet shows the same picture on a Have or need row
   function line(i){
-    const have=i.hasItem, status=i.provided?'Suite provides':have?'I own this':i.place;
+    // Build 153: a content creation row she has not put on her list says Optional, in a quiet tone.
+    const have=i.hasItem, status=i.provided?'Suite provides':have?'I own this':i.place, tone=i.optional?'optional':i.provided?'suite':have?'owned':'need';
     const unit=({'preset:gear_bed':'bed','preset:gear_chair':'stool','preset:gear_trolley':'trolley','vision:prod:face-reality-ultra-gentle-cleanser':'bottle'})[i.id];
     const qty=i.onHand==null?'Qty to confirm':unit?i.onHand+' '+unit+(i.onHand===1?'':'s'):'Qty '+i.onHand;
     const location=have?[qty,i.spot||i.place].filter(Boolean).join(' · '):'';
     return '<button type="button" class="oi-row" data-cx="openingItem" data-id="'+esc(i.id)+'">'+thumbnail(i)+
-      '<span class="oi-copy"><strong>'+esc(i.name)+'</strong><span class="oi-state" data-tone="'+(i.provided?'suite':have?'owned':'need')+'">'+esc(status)+'</span>'+
+      '<span class="oi-copy"><strong>'+esc(i.name)+'</strong><span class="oi-state" data-tone="'+tone+'">'+esc(status)+'</span>'+
       (location?'<small>'+esc(location)+'</small>':'')+'</span><span class="oi-edit">Edit</span></button>';
   }
   function groupRows(group){
     const items=group.items, visible=items.slice(0,3).map(line).join('');
     if(items.length<=3)return visible;
-    const more=items.length-3, label=group.group==='gear'?'room item':'product';
+    const more=items.length-3, label=group.group==='gear'?'room item':group.group==='content'?'content item':'product';
     return visible+'<details class="oi-more" data-list="'+group.group+'"><summary><span>'+more+' more '+label+(more===1?'':'s')+'</span><span>Show fewer</span></summary>'+items.slice(3).map(line).join('')+'</details>';
   }
   /* Two controls on top. The view picks a group (Everything, Room essentials, Opening products); the filter picks
@@ -39,11 +42,11 @@
     if(!s)return '<p>Open your launch plan to see your essentials.</p>';
     if(view!=='all' && !s.groups.some(group=>group.group===view))view='all';
     const one=view!=='all';
-    const matches=i=>filter==='all' || (filter==='have'?i.hasItem:!i.hasItem);
-    const groups=s.groups.filter(group=>!one||group.group===view).map(group=>({...group,items:group.items.filter(matches)})).filter(group=>filter==='all'||one||group.items.length);
-    const views=[['all','Everything']].concat(s.groups.map(group=>[group.group,groupName(group.group)])).map(([key,label])=>'<button type="button" data-oi-view="'+key+'" aria-pressed="'+(view===key)+'">'+label+'</button>').join('');
+    const matches=i=>filter==='all' || (filter==='have'?i.hasItem:!i.hasItem && !i.optional);   // optional is neither had nor needed
+    const groups=ordered(s.groups).filter(group=>!one||group.group===view).map(group=>({...group,items:group.items.filter(matches)})).filter(group=>filter==='all'||one||group.items.length);
+    const views=[['all','Everything']].concat(ordered(s.groups).map(group=>[group.group,groupName(group.group)])).map(([key,label])=>'<button type="button" data-oi-view="'+key+'" aria-pressed="'+(view===key)+'">'+label+'</button>').join('');
     const filters=[['all','All'],['have','Have it'],['need','Still need']].map(([key,label])=>'<button type="button" data-oi-filter="'+key+'" aria-pressed="'+(filter===key)+'">'+label+'</button>').join('');
-    return '<p class="oi-lead">What you have and where it is.</p><div class="oi-views" role="group" aria-label="Show">'+views+'</div><div class="oi-filters" role="group" aria-label="Filter inventory">'+filters+'</div>'+
+    return '<p class="oi-lead">What you have and where it is.</p><div data-category-filter class="oi-views" role="group" aria-label="Show">'+views+'</div><div data-category-filter class="oi-filters" role="group" aria-label="Filter inventory">'+filters+'</div>'+
       (groups.some(group=>group.items.length)||(!one&&groups.length)?'':'<p class="oi-none">No items match this filter.</p>')+groups.map(group=>'<section class="oi-group">'+(one?'':'<header><h3>'+groupName(group.group)+'</h3></header>')+
         (one?group.items.map(line).join(''):groupRows(group))+(group.group==='products'?button('Add my own product','openingCustom')+(!group.items.length && filter==='all'?button('Open Services','openingServices'):''):'')+'</section>').join('')+
       (!one && !groups.some(group=>group.group==='products')?button('Add my own product','openingCustom'):'');
@@ -51,7 +54,7 @@
   }
   ui.actions.todayInventory=()=>{
     ui.host.openInventory();
-    const sheet=ui.sheet('Opening inventory','<div data-inventory class="td-content oi-content"></div>');
+    const sheet=ui.sheet('Opening inventory','<div data-inventory class="td-content oi-content"></div>', true);
     sheet.dataset.homeList='';
     let filter='all', view='all';
     sheet.addEventListener('click',e=>{
@@ -62,6 +65,9 @@
     sheet._render=()=>{
       const body=sheet.querySelector('.oi-content'), expanded=new Set([...body.querySelectorAll('.oi-more[open]')].map(el=>el.dataset.list));
       body.innerHTML=content(summary(),filter,view);
+      // The chip row scrolls sideways: keep the lit chip in full view after the list is drawn again.
+      const row=body.querySelector('.oi-views'), lit=row?.querySelector('[aria-pressed=true]');
+      if(row && lit && lit.offsetLeft+lit.offsetWidth>row.clientWidth)row.scrollLeft=lit.offsetLeft+lit.offsetWidth-row.clientWidth+20;
       for(const group of body.querySelectorAll('.oi-more'))group.open=expanded.has(group.dataset.list);
     };
     sheet._render();
@@ -78,7 +84,7 @@
   }
   function openItem(id){
     const g=ui.host.openInventory(), s=ui.G.selectInventorySummary(g);
-    const item=id?s?.items.find(x=>x.id===id):{hasItem:true,status:'at_home',whereStatus:'at_home',group:'products'};
+    const item=id?s?.items.find(x=>x.id===id) || s?.optional?.find(x=>x.id===id):{hasItem:true,status:'at_home',whereStatus:'at_home',group:'products'};
     if(!item)return;
     const canWrite=ui.host.canWrite(), incoming=['ordered','arriving_today'].includes(item.status);
     const supplied=!!item.provided, suite=g.spaces.items.find(x=>x.picked);
@@ -92,8 +98,12 @@
     const preview=(!id || ownProduct(item))?'<div class="oi-product-preview" data-oi-preview>'+productThumb+'</div>':'';
     const identity=id?'':ui.field('Item name','name','','type="text" required maxlength="100"')+
       ui.chips('What are you adding?','group',[['products','My own product'],['gear','Room gear']],item.group);
-    const choices=[['yes','I own this'],...(canProvide?[['suite','Suite provides']]:[]),['no',incoming?'Still on order':'Still need']];
-    const possession=fixed?'<p>I own this</p>':ui.chips('Do you have it?','have',choices,supplied?'suite':item.hasItem?'yes':'no');
+    /* Build 153: an optional content creation row says what it is for, and nothing is chosen for her: one tap on
+       "I own this" or "I'll get it" puts it on her list. */
+    const optional=!!item.optional;
+    const choices=[['yes','I own this'],...(canProvide?[['suite','Suite provides']]:[]),['no',incoming?'Still on order':optional?'I’ll get it':'Still need']];
+    const possession=(item.use?'<p class="oi-lead">'+esc(item.use)+'</p>':'')+
+      (fixed?'<p>I own this</p>':ui.chips('Do you have it?','have',choices,optional?'':supplied?'suite':item.hasItem?'yes':'no'));
     const reasons={paid:'You already paid for this item.',ordered:'You already ordered this item.',received:'You already received this item.',answers:'You recorded this item as yours in My Profile.'};
     const suites=g.room.suites;
     const selectSuite=option?.state==='no-suite' && canWrite?'<details class="oi-suite-picker"><summary>Choose your suite first</summary>'+
@@ -116,8 +126,8 @@
       (canWrite && item.whereStatus==='still_need' && item.confirmedPrice===null && !item.paid?button('Remove from opening','openingRemove',id):'')+'</details>';
     const sheet=ui.sheet(id?item.name:'Add an item','<form class="oi-form">'+preview+identity+possession+protectedNote+selectSuite+
       '<div data-oi-held>'+quantity+location+'</div>'+details+
-      (canWrite?'<button class="cx-button primary wide" type="submit">'+(id?'Save changes':'Add item')+'</button>':'')+'</form>');
-    if(id)sheet.querySelector('h2')?.insertAdjacentHTML('beforebegin','<small class="oi-eyebrow">Edit item</small>');
+      (canWrite && !optional?'<button class="cx-button primary wide" type="submit">'+(id?'Save changes':'Add item')+'</button>':'')+'</form>', optional ? 'compact' : undefined);
+    if(id)sheet.querySelector('h2')?.insertAdjacentHTML('beforebegin','<small class="oi-eyebrow">'+(optional?'Content creation':'Edit item')+'</small>');
     const form=sheet.querySelector('form'), fields=form.elements;
     const suiteSelected=()=>fields.have?.value==='suite';
     const hasItem=()=>fixed || suiteSelected() || fields.have?.value==='yes';
@@ -134,17 +144,19 @@
       fields.eta.closest('label').hidden=!incoming && !fields.onOrder?.checked;
       form.querySelector('[data-oi-rehearsal]').hidden=have;
       form.querySelector('[data-oi-timing]').hidden=have || !fields.rehearsal.checked;
-      form.querySelector('.oi-options').hidden=have && group!=='products' && !item.neededFor?.length;
+      form.querySelector('.oi-options').hidden=have && group!=='products' && !item.neededFor?.length || optional;
+      if(optional)form.querySelector('[data-oi-held]').hidden=true;
     }
     if(!canWrite)for(const control of form.querySelectorAll('input,button,select'))control.disabled=true;
     form.addEventListener('click',e=>{
       const step=e.target.closest('[data-qty-step]');
       if(step && canWrite){if(step.dataset.qtyStep==='up')fields.qty.stepUp();else fields.qty.stepDown();}
     });
-    form.onchange=sync;sync();
+    // Build 153: on an optional row her one tap is the answer. It is saved and the sheet closes.
+    form.onchange=()=>{sync();if(optional && fields.have?.value)form.requestSubmit();};sync();
     form.onsubmit=e=>{
       e.preventDefault();
-      if(sheet._closeRequested || !ui.host.canWrite())return;
+      if(sheet._closeRequested || !ui.host.canWrite() || optional && !fields.have?.value)return;
       if(id && (suiteSelected() || supplied)){
         const latest=summary();
         const current=latest?.items.find(i=>i.id===id);
@@ -178,7 +190,7 @@
       }
       edit(id || 'custom:'+crypto.randomUUID(),patch);
       sheet._closeRequested=true;
-      ui.host.closeThen(sheet,()=>{ui.host.refresh();ui.host.toast(incoming && have?'Delivery received':'Item saved');});
+      ui.host.closeThen(sheet,()=>{ui.host.refresh();ui.host.toast(incoming && have?'Delivery received':optional?'Added to your list':'Item saved');});
     };
   }
   ui.actions.openingCustom=()=>{if(ui.host.canWrite())openItem();};
@@ -198,7 +210,7 @@
       return '<section class="le-next ss-focus fl-card fl-hero" aria-label="Your next safety step">'+(label?'<p class="mt-kicker"><span class="fl-medallion fl-sage" aria-hidden="true"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 3v5c0 4.6-3 8.2-8 10-5-1.8-8-5.4-8-10V6z"/><path d="m8.5 12 2.4 2.4 4.6-5"/></svg></span>'+esc(label)+'</p>':'')+'<h2>'+esc(title)+'</h2>'+
         (lead?'<p class="mt-lead">'+esc(lead)+'</p>':'')+(note?'<p class="mt-meta">'+esc(note)+'</p>':'')+action+source+'</section>';
     }
-    if (binder.locked) return card('Your next safety step','Finish your opening menu','Seal My Menu to see safety checks for the treatments you chose.','',button('Open My Menu','safetyMenu','','primary fl-primary'));
+    if (binder.locked) return card('Your next safety step','Price your first treatment','Give a treatment a price and visit time in My Menu to see safety checks for the treatments you chose.','',button('Open My Menu','safetyMenu','','primary fl-primary'));
     const services = new Set(g.vision.offerings.filter(o=>o.kind!=='bundle' && o.status==='ready' && !o.missing).map(o=>o.service));
     const questions = [];
     for (const record of g.safety.credentials.services.items) {
@@ -224,7 +236,7 @@
   ui.openingSafety=g=>{
     const binder=g.safety.binder, expiring=g.safety.expiringProducts || [];
     const reminders=expiring.length?'<section class="oi-group"><h3>Expiration reminders</h3>'+expiring.map(i=>button(i.name+' · '+i.expiryYm,'openingItem',i.id)).join('')+'</section>':'';
-    const checks=binder.locked?'<p>Seal My Menu to unlock your custom safety rules.</p>'+button('Open My Menu','tab','myMenu'):
+    const checks=binder.locked?'<p>Price a treatment in My Menu to see your safety rules.</p>'+button('Open My Menu','tab','myMenu'):
       ['before','during','after'].map(phase=>{
         const rows=binder.rules.filter(r=>r.phase===phase);if(!rows.length)return '';
         return '<section class="oi-group"><h3>'+esc(phase[0].toUpperCase()+phase.slice(1))+'</h3>'+rows.map(r=>'<div class="oi-rule">'+

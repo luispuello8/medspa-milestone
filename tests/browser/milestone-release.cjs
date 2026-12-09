@@ -5,7 +5,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
 (async()=>{
   const f=await import('../fixtures/connected-lib.mjs'),{G,K,D}=f;
   let plan=G.completeServiceVision(f.input(f.lockedMenu()),'know');
-  const browser=await chromium.launch({channel:'chrome'});
+  const browser=await chromium.launch({channel:process.env.PW_CHANNEL||'chrome'});
   try{
     const page=await browser.newPage({viewport:{width:375,height:812},reducedMotion:'reduce'});
     await page.clock.setFixedTime(new Date(D+'T18:00:00Z'));
@@ -24,45 +24,69 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
     const progress=()=>page.evaluate(()=>{
       const g=MMCompanionHost.guide();return {score:g.homeJourney.readiness,done:g.tiles.find(t=>t.id==='vendors').done,lit:g.homeJourney.lit};
     });
+    // Build 137 (inside a milestone, the page reads in one order): the "Open a task" dropdown is gone; a step opens
+    // from its row. Builds 146-151: every task opens as one sheet.
+    const sheet=page.locator('.task-contract-sheet.is-open');
+    const chapter=id=>page.locator('[data-cx=tile][data-id='+id+']').click();
+    const task=id=>page.locator('[data-act=week-item][data-v="'+id+'"]').first().click();
+    const closeSheet=async()=>{await sheet.locator('.cx-close').click();await sheet.waitFor({state:'detached'});};
     const before=await progress();
-    await page.locator('[data-ms-task]').selectOption('step:sup-list');
-    assert.match(await page.getByRole('dialog').innerText(),/Face Reality/);
-    assert(await page.getByRole('dialog').locator('.rg-chip img').count());
-    await page.getByRole('button',{name:'Yes, mark done'}).click();
+    // Build 128: her menu answers the product list (completionSource 'menu'), so "List the products you will use first"
+    // is already done and sits under Done in this milestone. Its sheet (Build 149, Have or need) lists her menu's
+    // Face Reality products with their pictures.
+    await chapter('vendors');
+    await page.locator('.mt-done > summary').click();
+    await task('step:sup-list');
+    assert.match(await sheet.innerText(),/Ultra Gentle Gel Cleanser/);
+    assert.match(await sheet.innerText(),/HydraCalm Mask/);
+    assert(await sheet.locator('[data-own-row] img').count());
+    assert.deepEqual(await page.evaluate(()=>{const i=MMCompanionHost.guide().roadmap.items.find(x=>x.id==='step:sup-list');return [i.done,i.completionSource];}),[true,'menu']);
+    await closeSheet();
+    // A vendor step she completes from My Milestone moves the chapter and readiness, and lights no candle by itself.
+    await task('step:fr-cert');
+    await sheet.locator('[data-ts=answer][data-value=yes]').click();
+    await closeSheet();
     await page.reload();
     const after=await progress();
     assert.equal(after.done,before.done+1);assert(after.score>before.score);assert.equal(after.lit,before.lit);
     await nav('milestone');
     await page.locator('[data-cx=tile][data-id=space]').click();
     const list=page.locator('.cx-list');
-    assert.match(await list.locator('.ms-pickers + .ms-locked-context').innerText(),/Face Reality/);
-    const labels=await list.locator('.cx-row-text small').allTextContents();
-    assert(labels.every(label=>label.trim().split(/\s+/).length<=5));
-    assert(await list.locator('.cx-queued').count());
-    const fifth=await list.locator('.cx-row').nth(4).boundingBox(),bar=await page.locator('.c-nav').boundingBox();
-    assert(fifth.y+fifth.height<=bar.y,JSON.stringify({fifth,bar}));
-    const openQuote=async()=>{await nav('milestone');await page.locator('[data-cx=tile][data-id=vendors]').count() && await page.locator('[data-cx=tile][data-id=vendors]').click();
-      if(await page.locator('[data-ms-chapter]').count())await page.locator('[data-ms-chapter]').selectOption('vendors');
-      await page.locator('[data-ms-task]').selectOption('step:sup-terms');};
+    // Build 137 removed the dropdowns (.ms-pickers) and Build 154 removed locks, so the locked-menu strip under them
+    // (.ms-locked-context) is gone from the milestone page. Build 137 also replaced the short row labels ("Next after
+    // quote") with the step a later row waits for ("After: Visit two spaces") and the queued marker with the Later group.
+    const titles=await list.innerText();
+    const waits=(await list.locator('.cx-row-text small').allTextContents()).filter(label=>label.startsWith('After: '));
+    assert(waits.length,'later steps name the step they wait for');
+    assert(waits.every(label=>titles.includes(label.slice(7))),JSON.stringify({waits,titles}));
+    // Build 137 leads the milestone with one "Your next step" box and its one filled button; the rows follow under it
+    // (the founder's "one step large" picture), so the fifth row is no longer above the fold. The next step's button is.
+    const next=await list.locator('.cx-button.primary[data-act=week-item]').first().boundingBox(),bar=await page.locator('.c-nav').boundingBox();
+    assert(next.y+next.height<=bar.y,JSON.stringify({next,bar}));
+    // Build 146: "Ask about the first order and returns" is one Ask and wait sheet. The message we wrote is copied
+    // from the sheet (the mailto link and the Message preview fold left with the old quote page).
+    const openQuote=async()=>{await nav('milestone');if(await page.locator('.cx-back:visible').count())await page.locator('.cx-back:visible').first().click();await chapter('vendors');
+      await task('step:sup-terms');await sheet.waitFor();};
     await openQuote();
-    const quote=page.locator('.ms-quote-page').last();
-    assert.match(await quote.locator('[data-mail]').getAttribute('href'),/^mailto:.*body=/);
-    assert(await quote.getByRole('button',{name:'Copy message'}).isVisible());
-    assert(!await quote.locator('[name=quote]').isVisible());
-    await quote.getByText('Message preview',{exact:true}).click();
-    await quote.locator('summary').filter({hasText:'Prepared message and instructions'}).click();
-    const lastAsk=quote.locator('.s-asks li').last();
-    await lastAsk.scrollIntoViewIfNeeded();
-    const ask=await lastAsk.boundingBox(),foot=await quote.locator('footer').boundingBox();
-    assert(ask.y+ask.height<=foot.y+1);
-    await quote.getByText('Already sent? Enter quote').click();
+    assert.match(await sheet.locator('.ts-who').innerText(),/Face Reality/);
+    assert(await sheet.getByRole('button',{name:'Copy the message'}).isVisible());
+    assert.equal(await sheet.locator('[data-field=total]').count(),0,'no total box before she has an answer');
+    const foot=await sheet.locator('.ts-foot').boundingBox(),stand=await sheet.locator('[data-ts=stand][data-value=done]').boundingBox();
+    assert(stand.y+stand.height<=foot.y+1);
+    // Already sent: Asked · Waiting with a day to check back. It is still waiting after a reload.
+    await sheet.locator('[data-ts=stand][data-value=wait]').click();
+    await sheet.locator('[data-ts=check][data-value=soon]').click();
     await page.reload();await openQuote();
-    assert.match(await quote.innerText(),/Message sent · Waiting on/);
-    const input=quote.locator('[name=quote]'),save=quote.getByRole('button',{name:'Save my quote'});
-    for(const el of [input,save]){
-      const box=await el.boundingBox();assert(box.y>=0 && box.y+box.height<=812);
-    }
-    await input.fill('245');await save.click();
+    assert.equal(await sheet.locator('[data-ts=stand][data-value=wait]').getAttribute('aria-pressed'),'true');
+    assert.match(await sheet.innerText(),/On Today under Waiting/);
+    // The reply: Answered, then the opening order total, which completes the step.
+    await sheet.locator('[data-ts=stand][data-value=done]').click();
+    const input=sheet.locator('[data-field=total]');
+    assert.equal(await input.count(),1,'Answered shows the opening order total box ("'+(await sheet.locator('.ts-feedback span').innerText())+'")');
+    // Looks over the fold: the box may sit below the first screen, but she reaches it by scrolling the sheet, never under the foot.
+    await input.scrollIntoViewIfNeeded();
+    const box=await input.boundingBox(),under=await sheet.locator('.ts-foot').boundingBox();assert(box.y>=0 && box.y+box.height<=under.y+1,JSON.stringify({box,under}));
+    await input.fill('245');await input.press('Tab');
     await page.waitForFunction(()=>MMCompanionHost.guide().shop.needs.some(n=>n.buy?.quote===245));
     await page.reload();
     for(const height of [812,667]){
@@ -79,6 +103,6 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),tab);
       }
     }
-    console.log('Confirmed locked product list, vendor progress and readiness after reload',before,after);
+    console.log('Confirmed menu product list, vendor progress and readiness after reload',before,after);
   }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});

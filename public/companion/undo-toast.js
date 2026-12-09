@@ -46,9 +46,12 @@
     let before = null, after = null;
     host.change(p => { before = p; after = write(p); return after; });
     if (!after || after === before) return false;
+    /* Saving can hand back a fresh copy (the opening inventory sync, Build 124), so Undo compares against the plan as saved. */
+    let saved = after;
+    host.change(p => { saved = p; return null; }, true);
     ui.toastUndo(message, () => {
       let undone = false;
-      host.change(p => { if (p !== after) return p; undone = true; return before; });
+      host.change(p => { if (p !== saved) return p; undone = true; return before; });
       if (undone) { host.refresh(); document.dispatchEvent(new CustomEvent('mm:plan')); }
     });
     return true;

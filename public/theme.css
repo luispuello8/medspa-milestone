@@ -98,3 +98,5 @@ html[data-tab=today].has-layer .c-nav {transform:translate(-50%,110%)}
 @media(min-width:900px){html:not([data-tab=today]) .c-nav{width:min(720px,calc(100% - 32px));max-width:none}
  html:not([data-tab=today]) .c-nav button{padding-inline:3px}}
 @media(max-width:350px){.c-nav{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(72px,1.18fr)}}
+/* Build 156: the pace pill is green when Ahead, warm clay when Behind. */
+.hs-pace[data-tone=ahead] {background:#3d6b3a}.hs-pace[data-tone=behind] {background:#9a4b2f}

@@ -16,6 +16,194 @@
   },
   "builds": [
     {
+      "build": 159,
+      "date": "2026-12-08",
+      "by": "Claude",
+      "title": "Replace, own or remove anything in your vision",
+      "review": "founder",
+      "engine": "1.8.45",
+      "guide": "2026-12-08.guide.46",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Each product and machine in your saved vision has a ⋯ button with three choices: Replace, I already own this, and Remove.",
+        "Replace opens the Facials shelf on that type, for example Cleansers, across every brand. The type chips and brand picker still work. Replace puts the new one in the same spot, and treatments in My Menu that used the old one use the new one.",
+        "I already own this moves it to You already own in Money at $0. It shows Already yours on your vision. Turn it off to take that back.",
+        "Remove has Undo. If a treatment on your menu uses the product, it asks first.",
+        "While you are adding to a service from your vision, the bottom button counts what is in it."
+      ],
+      "known": [
+        "Replace works on Facials products. Machines and other services offer See other equipment or products, which opens their shelf.",
+        "If you ordered a whole skincare line, Money counts that order, so an owned product from it does not get its own row."
+      ],
+      "toTest": [
+        "Services: tap ⋯ on your cleanser, then Replace with another cleanser. Pick one from another brand: it takes the same spot and a toast offers Undo.",
+        "Open My Menu: a treatment that used the old cleanser now uses the new one.",
+        "Tap ⋯ on a product, turn on I already own this: it shows Already yours · $0, and Money lists it under You already own.",
+        "Tap ⋯, Remove from Facials, then Undo: it comes back."
+      ]
+    },
+    {
+      "build": 158,
+      "date": "2026-12-08",
+      "by": "Claude",
+      "title": "Services is your vision, My Menu opens on your menu",
+      "review": "founder",
+      "engine": "1.8.45",
+      "guide": "2026-12-08.guide.46",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Services no longer repeats your menu under From My Menu. Your treatments and add-ons live in My Menu.",
+        "The Adjust sheet on a service is gone. Tap Opening with on the service to change now or later, and + Add to facials to add products and equipment.",
+        "My Menu opens on your menu. The payback card now sits under it, and the Your vision is saved card only shows before your first treatment.",
+        "Editing an add-on from My Menu shows the change right away.",
+        "An add-on done during the visit says During visit instead of 0 min."
+      ],
+      "known": [
+        "Hydrating facial and Acne-focused facial start without a suggested price or time until sourced numbers are in.",
+        "The waiting times behind Timing are still planning guesses."
+      ],
+      "toTest": [
+        "Open Services: Facials shows its products, then + Add to facials. No From My Menu, no Adjust.",
+        "Tap Opening with on Facials: the now or later choice opens straight away.",
+        "Open My Menu: the menu is the first thing you see; the payback card is below it.",
+        "Tap the pencil on an add-on, change its name and save: My Menu shows the new name at once."
+      ]
+    },
+    {
+      "build": 157,
+      "date": "2026-12-08",
+      "by": "Claude",
+      "title": "Add a service: tap, price, add. Six fixes found by the full check",
+      "review": "founder",
+      "engine": "1.8.45",
+      "guide": "2026-12-08.guide.46",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Add a service: a treatment shows the products and devices it uses as picture tiles under From Services. Your skincare starts selected; one tap links or unlinks.",
+        "Add-ons open right in place with the same card: name, price, time, and From Services tiles. No second sheet.",
+        "Anything marked On your menu can be tapped off. It asks once, then takes it off and keeps your other choices.",
+        "The pencil on a treatment in Services opens it in My Menu again, and Add a package works on older plans.",
+        "Undo works again after adding a service from search, adding to This week, and saving a price in Profits.",
+        "A machine you picked, or one your menu uses, stays in To open and in your total.",
+        "A reply you log from Today stays on the task as Their reply. The task stays on Asked until you tap Answered.",
+        "The sharps pickup arrangement has a box for its monthly cost, and Ask about the first order has its order total box again.",
+        "My Practice (your opening guide, brand kit and documents) is in the profile menu."
+      ],
+      "known": [
+        "Hydrating facial and Acne-focused facial start without a suggested price or time until sourced numbers are in.",
+        "The waiting times behind Timing are still planning guesses.",
+        "Money rows for insurance, rent and utilities still show a plain symbol instead of a picture."
+      ],
+      "toTest": [
+        "My Menu, Add a service: tap Signature facial. Your products show as picture tiles, already selected. Tap one off and on.",
+        "Tap an add-on such as LED Light: its card opens in place. Add a price and tap Add to menu.",
+        "Tap something marked On your menu, answer Take it off, and check it is gone from My Menu.",
+        "Search for a service, tap + Add, then Undo on the message: it comes back off.",
+        "Open your profile picture, top right: My Practice is in the list."
+      ]
+    },
+    {
+      "build": 156,
+      "date": "2026-12-08",
+      "by": "Claude",
+      "title": "Honest timing, and Profits names what is not counted",
+      "review": "founder",
+      "engine": "1.8.44",
+      "guide": "2026-12-08.guide.45",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Timing on Today now weighs all the work still open against the days left: Behind, On track, or Ahead in green. It never says On track when the work does not fit.",
+        "The estimate is cautious on purpose: about 45 minutes a day of your time, typical waits for approvals, shipping and inspections when you have not been told the days, and a quarter more for real life. Days you were told replace the guesses.",
+        "Under two weeks the countdown is in days, so three days before launch it says 3 days to go.",
+        "Profits names any treatment on your menu that is not counted yet, with its picture, why, and Set price. One tap opens it in My Menu, ready to fix."
+      ],
+      "known": [
+        "The waiting times and the 45 minutes a day are planning guesses, not researched figures. They will be replaced by checked numbers.",
+        "Money rows for insurance, rent and utilities still show a plain symbol instead of a picture."
+      ],
+      "toTest": [
+        "Open Today. With your launch three days away and most steps open, Timing says Behind and 3 days to go.",
+        "Tap Timing and move your launch date a few months out. Timing changes to On track, and further out to Ahead in green.",
+        "Add a treatment without a price in My Menu, then open Money, Profits. It is named under your treatments with Set price. Tap it: My Menu opens on that treatment."
+      ]
+    },
+    {
+      "build": 155,
+      "date": "2026-12-08",
+      "by": "ChatGPT",
+      "title": "Mobile inputs, quick choices and tester reports",
+      "review": "founder",
+      "engine": "1.8.43",
+      "guide": "2026-12-08.guide.44",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Short decisions open in a compact pop-up. Pull down from a sheet handle or heading to close it.",
+        "Category filters share a single style. To open and Monthly can filter by cost category.",
+        "Testers can copy or share a bug report from the test build bar."
+      ],
+      "known": [
+        "On an iPhone, verify the keyboard closes at the original zoom level."
+      ],
+      "toTest": [
+        "Enter an amount in Profits, close the keyboard, and check that the full navigation stays visible.",
+        "Open the camera question from Inventory, then dismiss it with a short downward swipe.",
+        "Filter Monthly by category and copy a report from the test build bar."
+      ]
+    },
+    {
+      "build": 154,
+      "date": "2026-12-08",
+      "by": "Claude",
+      "title": "No more locks on Services and My Menu",
+      "review": "founder",
+      "engine": "1.8.43",
+      "guide": "2026-12-08.guide.44",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Services and My Menu have no lock. Add, change or remove a service or a treatment whenever you want.",
+        "Services: once your vision is saved, Candle 01 is lit and stays lit. Adjust, the pencil on each pick and + Add or edit services are always there. The main button is a slim Finished pill: the first tap saves your vision, after that it opens My Menu.",
+        "My Menu: Candle 02 lights as soon as one treatment has a price and a visit time. The payback estimate shows at the top from then on.",
+        "Under Candle 02, Preview client menu shows your menu the way a client reads it, with no tools on it (from ChatGPT's Build 154).",
+        "A treatment still missing a price or a time is named once at the bottom, with a button to fix it. It stays out of your numbers until it is finished.",
+        "Money, Service Safety and Today follow your menu as it stands. Change a price and Money asks you to review your numbers once, right away."
+      ],
+      "known": [
+        "Plans saved before this build keep their old finish date. Nothing reads it as a lock any more.",
+        "The pictures of the lock and its animation are gone from the screens; some of their styles are still in the style files and do nothing."
+      ],
+      "toTest": [
+        "Open Services. There is no Lock my vision or Unlock to edit. Tap Adjust on a service, change something, and come back: it is saved.",
+        "Open My Menu. There is no lock seal. Change a price, then open Money: your numbers use the new price and ask for one review.",
+        "Add a new treatment without a price. The bottom of My Menu names it with Set price. Remove it and the note goes away.",
+        "In My Menu, tap Preview client menu under Candle 02. The sheet shows your menu with no pencils or buttons."
+      ]
+    },
+    {
+      "build": 153,
+      "date": "2026-12-08",
+      "by": "Claude",
+      "title": "Content creation in Opening inventory",
+      "review": "founder",
+      "engine": "1.8.42",
+      "guide": "2026-12-08.guide.44",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Opening inventory has a Content creation group, right after Room essentials: filming phone or camera, phone tripod, video light, phone microphone and overhead phone stand.",
+        "Each one is optional. Looking at the group adds nothing to your plan or to Money.",
+        "One tap puts an item on your list. I own this counts $0 in Money. I'll get it adds it to Money under Booking & Opening, with an amount to add.",
+        "Take an item off your list and it is optional again."
+      ],
+      "known": [
+        "The video light has a checked estimate ($22.95 est., Ulanzi). The other four ask for your amount until a page that can be checked shows the price: their stores refused the price check.",
+        "The five rows show the plain picture mark for now, like the speaker and the steamer."
+      ],
+      "toTest": [
+        "From Today, open Opening essentials and tap Content creation. Each row says Optional.",
+        "Tap Filming phone or camera, then I own this. The sheet closes and the row says I own this.",
+        "Tap Phone tripod, then I'll get it. Open Money, To open: Phone tripod is under Booking & Opening with an amount to add."
+      ]
+    },
+    {
       "build": 152,
       "date": "2026-12-08",
       "by": "Claude",

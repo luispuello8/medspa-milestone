@@ -195,11 +195,9 @@ def walk(browser, width):
     expect(page.locator(".tm-edit")).to_have_count(0)
     expect(package).to_contain_text("$325")
     act("menu-preview").click()
-    act("menu-done").click()
-    expect(page.get_by_text("Menu completed", exact=True).first).to_be_visible()
+    # Build 154: nothing locks; the package is still editable after a reload.
     page.reload()
     nav.get_by_role("button", name="My Menu", exact=True).click()
-    act("menu-unlock").click()
     expect(page.get_by_role("button", name="Edit Facial series", exact=True)).to_be_visible()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert not errors, errors

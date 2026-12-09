@@ -128,7 +128,7 @@
     // Inside a milestone its own name is the page title: the tab name, the plan count and the pane switch step aside.
     if(tileId && pane==='roadmap')return ui.page(list(g)+followUps(g));
     return ui.page('<h1>My Milestone</h1><p class="le-count">'+stepsLeft(steps)+' in your opening plan</p>'+
-      '<div class="cx-segments">'+['roadmap','safety'].map(k=>'<button type="button" data-cx="pane" data-id="'+k+'" aria-pressed="'+(pane===k)+'">'+(k==='roadmap'?'Launch milestones':'Service Safety')+'</button>').join('')+'</div>'+
+      '<div data-category-filter role="group" aria-label="Milestone views" class="cx-segments">'+['roadmap','safety'].map(k=>'<button type="button" data-cx="pane" data-id="'+k+'" aria-pressed="'+(pane===k)+'">'+(k==='roadmap'?'Launch milestones':'Service Safety')+'</button>').join('')+'</div>'+
       (pane==='safety'?ui.openingSafety(g):overview+tiles(g)+followUps(g)+completed(g)));
   };
   /* The Launch Blueprint card. It sits on Today, as what her candles lead to. */
@@ -170,7 +170,7 @@
     if(pane==='profits')return {text:'Add a monthly bill or a consumable cost in Monthly to review your numbers.',action:ui.host.canWrite()?'<button class="cx-button" data-cx="moneyNext" data-id="monthly">Open Monthly →</button>':''};
     return {text:'Enter a supply cost for a priced treatment, an opening budget, or a cost in Money to review your numbers.',action:ui.host.canWrite()?'<button class="cx-button" data-act="plan-capital">Add opening budget</button>':''};
   };
-  ui.review=(r,pane,g)=>{const help=reviewHelp(pane,g);return '<section class="cx-review"><h2>Review my numbers</h2><p>'+(r.current?'Reviewed '+esc(ui.date(r.reviewedOn))+'.':r.message?esc(r.message):!r.canReview?help.text:r.stale?'Your figures have changed since your last review.':'Review this version of your costs and menu figures to light your Money candle.')+'</p>'+(r.canReview&&!r.current?button('Mark numbers reviewed','review',r.rev):!r.current&&r.paused?'<button class="cx-button primary" data-act="tab" data-v="myMenu">Lock menu to review numbers →</button>':!r.current&&!r.canReview&&!r.paused?help.action:'')+'</section>'};
+  ui.review=(r,pane,g)=>{const help=reviewHelp(pane,g);return '<section class="cx-review"><h2>Review my numbers</h2><p>'+(r.current?'Reviewed '+esc(ui.date(r.reviewedOn))+'.':r.message?esc(r.message):!r.canReview?help.text:r.stale?'Your figures have changed since your last review.':'Review this version of your costs and menu figures to light your Money candle.')+'</p>'+(r.canReview&&!r.current?button('Mark numbers reviewed','review',r.rev):!r.current&&r.paused?'<button class="cx-button primary" data-act="tab" data-v="myMenu">Open My Menu →</button>':!r.current&&!r.canReview&&!r.paused?help.action:'')+'</section>'};
   ui.actions.review=rev=>{
     if(!ui.host.canWrite())return;
     const r=ui.guide().money.review;

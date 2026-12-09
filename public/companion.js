@@ -335,6 +335,8 @@
       if (top._closeRequested) return;
       top._closeRequested = true;
     }
+    if (top._historyClosing) return;
+    top._historyClosing = true;
     history.back();
   }
   /* Reuse the same sheet, history, focus trap and dismissal path as the rest of the companion.
@@ -346,7 +348,7 @@
       '<p class="mmv-confirm-kicker">' + esc(o.kicker || 'Your vision') + '</p><h2>' + esc(o.title || 'Review change') + '</h2>' +
       '<p class="mmv-confirm-message">' + esc(o.message || '') + '</p>' +
       '<div class="mmv-confirm-actions"><button type="button" class="c-btn" data-mm-confirm="yes">' + esc(o.acceptLabel || 'Continue') + '</button>' +
-      '<button type="button" class="c-btn is-quiet" data-mm-confirm="no">' + esc(o.cancelLabel || 'Keep as is') + '</button></div></div>', 'mmv-confirm');
+      '<button type="button" class="c-btn is-quiet" data-mm-confirm="no">' + esc(o.cancelLabel || 'Keep as is') + '</button></div></div>', 'mmv-confirm is-compact');
     wrap._mmConfirm = true;
     wrap._then = function () {
       if (resolved) return;
@@ -387,16 +389,33 @@
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
   function dragToDismiss(wrap) {
-    var panel = wrap.querySelector('.c-panel'), grab = wrap.querySelector('.c-grab-zone'), startY = 0, dy = 0, t0 = 0, active = false;
-    if (!grab) return;
-    grab.addEventListener('pointerdown', function (e) { active = true; startY = e.clientY; dy = 0; t0 = e.timeStamp; panel.style.transition = 'none'; grab.setPointerCapture(e.pointerId); });
-    grab.addEventListener('pointermove', function (e) { if (!active) return; dy = Math.max(0, e.clientY - startY); panel.style.transform = 'translateY(' + dy + 'px)'; });
-    function end(e) {
-      if (!active) return; active = false; panel.style.transition = '';
-      var fast = dy / Math.max(1, e.timeStamp - t0) > 0.6;
-      if (dy > 120 || (fast && dy > 30)) { panel.style.transform = ''; close(); } else panel.style.transform = '';
+    var panel = wrap.querySelector('.c-panel'), pointer = null, x, y, started;
+    panel.addEventListener('pointerdown', function (e) {
+      if (pointer !== null || !e.isPrimary || e.button !== 0 || stack[stack.length - 1] !== wrap) return;
+      if (!e.target.closest('.c-grab-zone,.cx-sheet-head,.c-sheet-head') ||
+          e.target.closest('button,a,input,select,textarea,label,summary')) return;
+      pointer = e.pointerId;
+      x = e.clientX;
+      y = e.clientY;
+      started = e.timeStamp;
+      panel.setPointerCapture(pointer);
+    });
+    panel.addEventListener('pointermove', function (e) {
+      if (e.pointerId !== pointer) return;
+      var distance = Math.max(0, e.clientY - y);
+      panel.style.translate = distance > Math.abs(e.clientX - x) ? '0 ' + distance + 'px' : '';
+    });
+    function finish(e) {
+      if (e.pointerId !== pointer) return;
+      pointer = null;
+      panel.style.translate = '';
+      var distance = e.clientY - y;
+      if (e.type !== 'pointerup' || stack[stack.length - 1] !== wrap || distance <= Math.abs(e.clientX - x)) return;
+      if (distance >= 72 || (distance >= 32 && distance / Math.max(1, e.timeStamp - started) >= 0.55)) close();
     }
-    grab.addEventListener('pointerup', end); grab.addEventListener('pointercancel', end);
+    panel.addEventListener('pointerup', finish);
+    panel.addEventListener('pointercancel', finish);
+    panel.addEventListener('lostpointercapture', finish);
   }
   /* Slide one page of a flow out and the next one in. */
   function swap(body, html, back) {
@@ -1330,7 +1349,7 @@
       '<section class="m-hero"><button type="button" class="m-capital vm-invest" data-act="plan-capital"><span>What you can invest</span><strong>' + (b.capital == null ? 'Add amount' : money2(b.capital)) + ' · Edit</strong></button>' +
       '<p class="m-big"><span data-out="big" data-n="0"></span><small data-out="bigLabel"></small></p><div class="m-bar" data-out="bar" aria-hidden="true"></div><div class="m-legend" data-out="legend"></div><div class="m-gaps" data-out="gaps"></div></section>' +
       window.MMVisionMoney.overview(host,g) + (g.vision.saved ? '<button type="button" class="p-add" data-act="vision">Edit my vision</button>' : '') + budgetNotices(g) + (notes.length ? '<section class="t-block"><h2>Worth a look</h2><div class="t-list">' + notes.map(insightRow).join('') + '</div></section>' : '') +
-      (!visit && g.vision.lockedRates.length ? '<section class="c-card m-month"><header class="c-card-head"><h2>Locked menu rates</h2></header>'+g.vision.lockedRates.map(function (r) { return '<p class="m-sub"><span>'+esc(r.name)+'<small>'+money2(r.amount)+' per visit · '+r.minutes+' min</small></span><b>'+money2(r.hourly)+'/hr</b></p>'; }).join('')+'<p class="c-fine">Gross treatment rates before supplies and overhead.</p></section>' : '') +
+      (!visit && g.vision.lockedRates.length ? '<section class="c-card m-month"><header class="c-card-head"><h2>Menu rates</h2></header>'+g.vision.lockedRates.map(function (r) { return '<p class="m-sub"><span>'+esc(r.name)+'<small>'+money2(r.amount)+' per visit · '+r.minutes+' min</small></span><b>'+money2(r.hourly)+'/hr</b></p>'; }).join('')+'<p class="c-fine">Gross treatment rates before supplies and overhead.</p></section>' : '') +
       (visit ? '' : revenueCard(g.vision) + refillCard(g.vision)) +
       '<section class="c-card m-plan"><header class="c-card-head"><h2>Your purchases</h2><button type="button" class="c-text" data-act="tab" data-v="build">Open my list</button></header>' + (plan || '<p class="c-muted m-empty">Nothing yet. Choose items from your opening list and they appear here: planned first, then quoted, then spent.</p>') + '</section>' +
       '<section class="c-card m-month"><header class="c-card-head"><h2>Each month</h2></header><p class="m-big is-small"><span data-out="monthly" data-n="0"></span><small data-out="monthlyLabel"></small></p>' +
@@ -1890,7 +1909,7 @@
     },
     inventory: function () { var stock = INV ? INV.summary(state.inventory) : { count: 0, low: [] }; return { count: stock.count || 0, low: (stock.low || []).length }; },
     openFlow: function (label, tag, reuseEntry) { return openLayer('flow', label, flowShell(tag || '', 0, 0), '', reuseEntry); },
-    openSheet: function (label, html, tall) { return openLayer('sheet', label, '<div class="c-grab-zone"><span class="c-grab"></span></div><div class="c-sheet-body">' + (html || '') + '</div>', tall ? 'is-tall' : ''); },
+    openSheet: function (label, html, tall) { return openLayer('sheet', label, '<div class="c-grab-zone"><span class="c-grab"></span></div><div class="c-sheet-body">' + (html || '') + '</div>', tall === 'compact' ? 'is-compact' : tall ? 'is-tall' : ''); },
     swap: swap, setSegs: setSegs, close: close, closeThen: closeThen, confirmSheet: confirmSheet, toast: toast, buzz: buzz, after: after, refresh: refresh,
     esc: esc, fmt: fmt, money: money, candle: candle, art: art, icon: icon, thumb: thumb, vmark: vmark,
     nextCta: nextCta, startDecision: function (id, layer) { decisionFlow(id, layer); }, startSteps: function (areaId, stepId, layer) { stepFlow(areaId, stepId, layer); }, openArea: function (id) { areaSheet(id); }, openNeed: function (id) { needSheet(id); }, showTab: function (t, afterRender) { show(t, afterRender); }

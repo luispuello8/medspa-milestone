@@ -1,3 +1,9 @@
+// The rent task follows her opening menu, scheduling it does not complete it, Today opens the same task, and the
+// lease review carries the answered topic forward.
+// Builds 146 and 151 (the one-sheet standard Lu approved, docs/contracts/task-sheet-standard.md): the rent task opens
+// as one Ask and wait sheet (.task-contract-sheet). Its menu chips, its free-text note and its own "+ This week" /
+// "Mark complete" buttons left with the old .rg-sheet room guide; the sheet lists her questions, schedules through
+// "Do this later", and completes on "Answered" (docs/contracts/engine-parts.md, "Build 144: one sheet per task").
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -34,22 +40,32 @@ async function check(browser, width, f) {
     await page.locator('[data-cx=tile][data-id=space]').click();
     const rent='step:space-included';
     const task=id=>page.locator('[data-act=week-item][data-v="'+id+'"]').first().click();
+    const sheet=page.locator('.task-contract-sheet.is-open');
+    const item=id=>page.evaluate(id=>{const g=MMCompanionHost.guide(),i=g.roadmap.items.find(x=>x.id===id);return {week:i.week===g.desk.weekOf,done:i.done};},id);
+    const reviewAsks=()=>page.evaluate(()=>MMCompanionHost.guide().sheet.tasks['step:space-review'].plan.list.join('\n'));
+    const LEASE_LAUNDRY=/Does the lease say whether laundry is included in the rent or billed separately\?/;
+    assert.doesNotMatch(await reviewAsks(),LEASE_LAUNDRY,'the lease review waits for the rent answer');
     await task(rent);
-    const sheet=page.locator('.rg-sheet');
-    assert.match(await sheet.innerText(),/Laundry for client towels/);
-    assert.match(await sheet.innerText(),/hydro facial machine/);
-    assert.equal(await sheet.locator('.rg-chip').count(),2);
-    await sheet.locator('.rq-more > summary').click(); // Sprint 2: the note is in the folded row
-    await sheet.locator('textarea').fill('Washer and dryer included in rent.');
+    assert.match(await sheet.locator('h2').innerText(),/Ask what the rent includes/);
+    assert.match(await sheet.locator('.ts-asks').innerText(),/washer and dryer for client towels/);
+    assert.match(await sheet.locator('.ts-asks').innerText(),/hydro facial machine/);
     if(shots && width===375) await page.screenshot({path:path.join(shots,'space-room-task.png')});
-    await sheet.locator('[data-room-week]').click();
-    assert.equal(await sheet.locator('[data-room-week]').getAttribute('aria-pressed'),'true');
+    // Scheduling it for this week does not complete it.
+    await sheet.locator('[data-ts=later]').click();
+    await sheet.locator('[data-ts=schedule][data-value=this]').click();
+    await sheet.waitFor({state:'detached'});
+    assert.deepEqual(await item(rent),{week:true,done:false});
     await page.reload(); await nav('today'); await task(rent);
-    assert.equal(await sheet.locator('textarea').inputValue(),'Washer and dryer included in rent.');
-    await sheet.locator('[data-room-done]').click();
+    assert.match(await sheet.locator('h2').innerText(),/Ask what the rent includes/);
+    assert.equal(await sheet.locator('[data-ts=stand][data-value=none]').getAttribute('aria-pressed'),'true');
+    // Completing is its own tap.
+    await sheet.locator('[data-ts=stand][data-value=done]').click();
+    assert.equal((await item(rent)).done,true);
+    await sheet.locator('.ts-foot [data-act=close]').click();
+    await sheet.waitFor({state:'detached'});
     await nav('milestone'); await page.locator('[data-cx=tile][data-id=space]').click();
     await task('step:space-review');
-    assert.match(await sheet.innerText(),/Washer and dryer included in rent/);
+    assert.match(await sheet.locator('.ts-asks').innerText(),LEASE_LAUNDRY);
     assert.equal(await page.evaluate(()=>MMCompanionHost.guide().roadmap.items.find(i=>i.id==='step:space-included').done),true);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     assert.deepEqual(errors,[]);

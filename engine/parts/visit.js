@@ -11,7 +11,7 @@
      guide.money.supplyBasis   what that preview reads: { earlier, own, byService } (1.8.16)
 
    ONE RULE FOR WHAT COUNTS (eligibility)
-     Her menu is finished (locked), AND the offer is ready, priced and has a length, AND its service is in her
+     Her menu counts (a treatment is ready, priced and timed), AND the offer is ready, priced and has a length, AND its service is in her
      vision as "opening". A service she moved to Considering or For later leaves the projection, and `excluded`
      says why, so a screen never shows a total for something she set aside.
      While she is editing her menu `state` is 'editing' and `message` says what to do, and (1.8.11, the founder,
@@ -26,19 +26,11 @@
      `money.neededFor` maps a line of To open or Monthly that a service needs to the names of the treatments in her
      menu (locked, or the draft) that belong to that service, so a screen can say "Needed for Signature Facial".
 
-   HER REVIEW WHILE SHE EDITS A MENU SHE HAD FINISHED (engine 1.8.6; the founder, December 4, register E-56)
-     Unlocking her menu pauses the projection and keeps her review. `money.review.rev` then names her numbers as
-     they would stand with her menu locked again, so:
-       - unlocking alone changes nothing: the review stays `current` and Money keeps its light
-       - locking again with the same numbers needs no second review
-       - a price, a supply cost or a treatment that counts differently makes the review `stale`, and she
-         reviews once, after she locks her menu
-     `paused` is true for as long as that menu is open. `canReview` is false then, because a review is always of
-     numbers she can see, and `message` says what to do. Her quotes and receipts are the ledger's and never move.
-     A menu she is building for the first time is not paused: she may review her costs, and finishing the menu
-     changes her numbers, so Money asks once more.
-     "Finished and reopened" is the flag her unlock leaves (`blanks.menu_reopened`, since 1.8.5), or a review on
-     record of exactly these numbers with the menu locked, which also recognises a plan unlocked before the flag.
+   HER MENU IS NEVER LOCKED (engine 1.8.43, Build 154; the founder, December 8)
+     She adds and removes treatments whenever she wants. Her menu counts (`vision.myMenu.counts`, with `locked`
+     kept as the same value for older readers) once a treatment is ready, priced and timed. `paused` is always
+     false, so a review is never held for a menu she reopened. Old plans may still carry `menuDoneOn` or
+     `blanks.menu_reopened`; nothing reads them for the projection any more.
 
    WORDS
      visits      how many appointments one sale delivers: 1, or the count of a series
@@ -87,8 +79,8 @@
   const OFFER_ID = /^off:[1-9][0-9]{0,3}$/;
   const WEEKS_PER_MONTH = 52 / 12;
   const MESSAGES = {
-    editing: 'Finish editing My Menu to update your numbers.',
-    paused: 'Finish editing My Menu, then review your numbers.',
+    editing: 'Give a treatment a price and visit time to see your numbers.',
+    paused: 'Give a treatment a price and visit time to see your numbers.',
     none: 'Finish your menu to see what it takes to cover your costs.',
     incomplete: 'Give a treatment a price and a length to see your numbers.'
   };
@@ -323,7 +315,8 @@
     const revOf = v => fingerprint([setup.total, setup.unknown, monthly.total, monthly.unknown, money.capital, v.state, v.treatments.map(x => [x.id, x.amount, x.visits, x.supplies]), v.mix ? v.mix.sales.map(x => [x.id, x.sales]) : null]);
     // A finished menu she has reopened: the projection is paused and her review is read against the menu as locked.
     const asLocked = out.state === 'editing' ? out.draft : null;
-    const paused = !!asLocked && (t.obj(t.obj(c.progress).blanks).menu_reopened === 'yes' || done.rev === revOf(asLocked));
+    // Build 154: her menu is never locked, so a projection is never paused for a reopened menu.
+    const paused = false;
     const reviewVisit = paused ? asLocked : out;
     const rev = revOf(reviewVisit);
     // A known contribution also qualifies. Use the same menu snapshot as the review fingerprint during edits.

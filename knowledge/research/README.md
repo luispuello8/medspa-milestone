@@ -2,7 +2,7 @@
 
 Two files, described in [docs/contracts/knowledge-library.md](../../docs/contracts/knowledge-library.md):
 
-- `vendor-ledger.json`: 107 things she can buy and the plan can track, each with its source page, the recorded price, and the result of a check of that page. Stable `MMV-` ids.
+- `vendor-ledger.json`: 108 things she can buy and the plan can track, each with its source page, the recorded price, and the result of a check of that page. Stable `MMV-` ids.
 - `library.json`: the relational library. Sources, brands, products, what each is for, what fits what, per-visit supplies and public menu prices, linked by id.
 
 - `audits/`: one file per audit run. Proposals only: an audit never changes the two files above. `2026-11-30-live.json` is the first run with the monitors, and the one December compares against (`npm run research:audit -- --previous knowledge/research/audits/2026-11-30-live.json`).

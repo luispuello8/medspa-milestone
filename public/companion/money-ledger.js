@@ -13,6 +13,7 @@
   const currency=n=>n==null?'':n.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:Number.isInteger(n)?0:2});
   const whole=n=>n==null?'':n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
   const panes={setup:'To open',monthly:'Monthly',profits:'Profits'};
+  const categoryByPane = {setup:'', monthly:''};
   const colors=['#541e32','#ab6579','#c39a75','#7f9483','#d8b9a3','#9c7f8d','#e2cdb3'];
   /* Folds (Build 104): what she opened or closed, by section. A section she has not touched starts folded; a part inside
      an open section starts open. Kept on this device only. */
@@ -96,7 +97,7 @@
     if(l.note&&l.status!=='owned'&&!(l.item&&l.item.buy))parts.push(esc(l.note));
     if(l.status==='owned'&&l.ownedFrom==='suite')parts.push('<button type="button" class="ml-src" data-cx="suite" data-id="'+esc(l.fromSpace)+'">'+esc(l.note)+'</button>');
     else if(l.status==='owned')parts.push(l.ownedFrom==='services'?sourceLink('services','Owned in Services'):l.ownedFrom==='you'?'Marked by you':sourceLink('foundation','From your Foundation'));
-    else if(l.status==='estimate')parts.push('Auto-estimated'+(l.source&&l.source.url?' · '+ui.link(l.source.url,'Source').replace('<a ','<a title="'+esc([l.source.label,l.source.checkedOn].filter(Boolean).join(' · '))+'" '):''));
+    else if(l.status==='estimate')parts.push('Auto-estimated'+(l.source&&l.source.url?' · '+ui.link(l.source.url,l.source.label || 'Source').replace('<a ','<a title="'+esc([l.source.label,l.source.checkedOn].filter(Boolean).join(' · '))+'" '):''));
     else if(l.status==='mine')parts.push(l.evidence==='paid'?'Paid':l.evidence==='quote'?'Your quote':'Your figure');
     else parts.push('No figure yet');
     if(!inTreatment&&l.neededFor&&l.neededFor.length&&l.neededFor.length<menuSize)parts.push(sourceLink('services','Needed for '+l.neededFor.join(', ')));
@@ -131,7 +132,14 @@
     const lead=monthly?'Simple monthly estimates · Consumables auto-estimated per visit':'Simple opening estimates · Edit any amount anytime';
     const counts=[b.estimated?b.estimated+' estimated':'',b.mine?b.mine+' yours':'',b.missing?b.missing+' to add':''].filter(Boolean).join(' · ');
     const hero='<div class="ml-summary">'+donut(groups.map(x=>({amount:x.total,color:x.color})),pane)+'<div><span class="ml-eyebrow">'+(monthly?'Monthly bills':'To open')+'</span><h2>'+head+'</h2><p>'+esc(lead)+'</p>'+(counts?'<p class="ml-counts">'+esc(counts)+'</p>':'')+'</div></div>';
-    const list=groups.map(group=>{
+    const categories = groups.map(group => [group.key, group.chapter?.label || group.label]);
+    if (cons.length) categories.push(['consumables', 'Consumables']);
+    if (!categories.some(([key]) => key === categoryByPane[pane])) categoryByPane[pane] = '';
+    const selected = categoryByPane[pane];
+    const filters = categories.length > 1 ? '<div data-category-filter role="group" aria-label="Filter costs by category">' +
+      [['', 'All'], ...categories].map(([key, label]) => '<button type="button" data-cx="moneyCategory" data-id="'+esc(key)+'" aria-pressed="'+(selected === key)+'">'+esc(label)+'</button>').join('') + '</div>' : '';
+    const visibleGroups = groups.filter(group => !selected || selected === group.key);
+    const list=visibleGroups.map(group=>{
       const key=pane+'-'+group.key, [title,lead]=TITLES[pane][group.key]||[group.label,''], n=group.lines.length;
       const unit=group.key==='services'&&!monthly?(n===1?'purchase':'purchases'):(n===1?'item':'items');
       const sum=group.key==='owned'?'<span class="ml-g-sum">$0 needed<small>'+n+' '+unit+'</small></span>':
@@ -146,9 +154,9 @@
       }).join(''):group.lines.map(l=>row(l,group.key,monthly)).join('');
       return '<details class="ml-group" data-ledger-group="'+esc(key)+'"'+(isOpen(key,false)?' open':'')+'><summary><span class="ml-g-title">'+chap+'<strong>'+sourceLink(sourceOf(group.key),title)+'</strong>'+(lead?'<small>'+esc(lead)+'</small>':'')+peek+'</span>'+sum+'<span class="ml-chev" aria-hidden="true"></span></summary><div class="ml-card">'+body+'</div></details>';
     }).join('');
-    const anyOpen=groups.some(group=>isOpen(pane+'-'+group.key,false));
-    const foldAll=groups.length>1?'<p class="ml-folds"><button type="button" class="ml-link" data-cx="moneyFolds" data-id="'+(anyOpen?'close':'open')+'">'+(anyOpen?'Close all':'Open all')+'</button></p>':'';
-    const consumables=cons.length?'<details class="ml-group" data-ledger-group="monthly-consumables"'+(isOpen('monthly-consumables',false)?' open':'')+'><summary><span class="ml-g-title"><span class="ml-chap is-services">M1 · Services</span><strong>Consumables per visit</strong><small>Auto-estimated from your Services picks</small></span><span class="ml-g-sum">Per visit</span><span class="ml-chev" aria-hidden="true"></span></summary><div class="ml-card">'+cons.map(c=>{
+    const anyOpen=visibleGroups.some(group=>isOpen(pane+'-'+group.key,false));
+    const foldAll=visibleGroups.length>1?'<p class="ml-folds"><button type="button" class="ml-link" data-cx="moneyFolds" data-id="'+(anyOpen?'close':'open')+'">'+(anyOpen?'Close all':'Open all')+'</button></p>':'';
+    const consumables=cons.length && (!selected || selected==='consumables')?'<details class="ml-group" data-ledger-group="monthly-consumables"'+(isOpen('monthly-consumables',false)?' open':'')+'><summary><span class="ml-g-title"><span class="ml-chap is-services">M1 · Services</span><strong>Consumables per visit</strong><small>Auto-estimated from your Services picks</small></span><span class="ml-g-sum">Per visit</span><span class="ml-chev" aria-hidden="true"></span></summary><div class="ml-card">'+cons.map(c=>{
       const write=ui.host.canWrite(), open=editing.has('supply:'+c.id);
       const l={status:c.status,amount:c.amount,source:c.source,note:'',neededFor:[],remaining:null};
       const edit=write?'<button type="button" class="ml-edit" data-cx="editRow" data-id="supply:'+esc(c.id)+'">'+(open?'Close':c.status==='missing'?'Add amount':'Edit')+'</button>':'';
@@ -162,7 +170,7 @@
       : cta('Add your own opening cost or continue',(write?button('+ Add a cost','newLedgerCost','setup'):'')+review+'<button class="cx-button primary" data-cx="moneyNext" data-id="monthly">Next: Monthly →</button>');
     const budget=monthly?'':'<button class="ml-secondary" data-act="plan-capital">Opening budget · '+(g.money.capital===null?'Add amount':esc(currency(g.money.capital)))+'</button>';
     settle();
-    return '<section>'+hero+foldAll+list+consumables+budget+end+'</section>';
+    return '<section>'+hero+filters+foldAll+list+consumables+budget+end+'</section>';
   }
   // Profits: the sandbox. Nothing is saved until "Save changes to My Menu".
   const calendar = {view:'week', month:'', workdays:[1,2,3,4,5], rates:{}, monthlyRates:{}};
@@ -258,12 +266,29 @@
         adjust+'<p class="pc-equation" data-equation="'+esc(r.id)+'">'+equation(r)+'</p><details class="pc-edit"'+(r.supplies===null||editing.has('supply:'+r.id)?' open':'')+'><summary>Edit price, time &amp; supplies</summary><small>'+esc(supplyText)+source+edit+'</small>'+supplyForm+'<div class="pf-controls">'+price+'<label>Time <input type="number" data-pf="minutes" data-offer="'+esc(r.id)+'" min="5" max="480" step="5" value="'+esc(r.minutes)+'"'+(write?'':' disabled')+'> min</label></div></details></article>';
 
     }).join('');
+    // Build 156 (the founder, December 8: "nothing told me something was incomplete"): a treatment on her opening menu
+    // that is not counted yet is named here, with its picture, why, and one tap to fix it in My Menu.
+    const why={unpriced:'Not counted yet: add a price and visit time',draft:'Not counted yet: finish it in My Menu','missing-product':'Not counted yet: a product it uses is missing'};
+    const waiting=(g.money.visit.excluded||[]).filter(x=>why[x.reason]);
+    const nudge=waiting.length?'<section class="pf-waiting" aria-label="Not counted yet">'+waiting.map(x=>{
+      const offer=g.vision.offerings.find(o=>o.id===x.id), service=g.vision.services.find(s=>s.id===offer?.service);
+      const art=service?.treatments?.find(t=>t.id===offer?.visit)?.image||service?.image;
+      const image=art?.src?.startsWith('/images/')?art.src:'/images/candle-01/illustrations/facial.webp';
+      return '<div class="pf-waiting-row"><img src="'+esc(image)+'" alt=""><span><strong>'+esc(x.name||'A treatment')+'</strong><small>'+esc(why[x.reason])+'</small></span>'+
+        (write?'<button type="button" class="cx-button" data-cx="fixInMenu" data-id="'+esc(x.id)+'">'+(x.reason==='unpriced'?'Set price':'Open')+'</button>':'')+'</div>';
+    }).join('')+'</section>':'';
     // Her expected mix (ChatGPT's visit-mix sheet) still sets the mix Profits uses.
     const mix='<p class="ml-counts">'+(write?'<button type="button" class="ml-link" data-act="opening-visits">Set your expected visit mix</button>':'')+'</p>';
     const save=write?'<section class="ml-cta"><p>Like these numbers?</p><small id="pf-note">'+esc(saveNote(pf))+'</small><div><button class="cx-button primary" data-cx="saveProfits" id="pf-save"'+(pf.changes.length?'':' disabled')+'>'+esc(saveLabel(pf))+'</button></div></section>':'';
     settle();
-    return '<section class="pc-plan pc-'+calendar.view+'">'+calendarHeader(projection)+'<div id="pc-heading">'+heading(projection)+'</div>'+cards+'<div id="pc-recap">'+recap(projection)+'</div>'+workdayEditor()+mix+save+ui.review(g.money.review,'profits',g)+(g.vision.myMenu.locked?ui.practiceLink(g):'')+ui.profitsToday(g,!pf.changes.length)+'</section>';
+    return '<section class="pc-plan pc-'+calendar.view+'">'+calendarHeader(projection)+'<div id="pc-heading">'+heading(projection)+'</div>'+cards+nudge+'<div id="pc-recap">'+recap(projection)+'</div>'+workdayEditor()+mix+save+ui.review(g.money.review,'profits',g)+(g.vision.myMenu.locked?ui.practiceLink(g):'')+ui.profitsToday(g,!pf.changes.length)+'</section>';
   }
+  // Opens My Menu, then presses that treatment's own Set price (or its card) once the menu is drawn.
+  ui.actions.fixInMenu=id=>ui.host.showTab('myMenu',()=>setTimeout(()=>{
+    const scope=document.querySelector('.tm-menu'), sel=a=>'[data-v-action="'+a+'"][data-v-id="'+CSS.escape(id)+'"]';
+    const button=scope?.querySelector(sel('menu-set-price'))||scope?.querySelector(sel('edit-offering'));
+    if(button){button.scrollIntoView({block:'center'});button.click();}
+  },60));
   ui.profitsSynced=()=>!profitsData(ui.guide()).changes.length;
   const saveNote=pf=>pf.changes.length?'Your new prices and times stay here until you save them.':'Try a price or time here. Save it in My Menu.';
   const saveLabel=pf=>pf.changes.length?'Review changes in My Menu →':'Synced with My Menu ✓';
@@ -324,11 +349,10 @@
       return row.name+' · '+[ch.amount!=null?currency(ch.amount):'',ch.minutes!=null?ch.minutes+' min':''].filter(Boolean).join(' · ');
     }).join('. ');
     ui.host.showTab('myMenu',()=>{
-      const locked=ui.guide().vision.myMenu.locked;
       ui.host.confirmSheet({kicker:'My Menu',title:'Save changes to My Menu?',message:summary,
-        acceptLabel:locked?'Update and relock menu':'Save menu changes',cancelLabel:'Back to Profits'},accepted=>{
+        acceptLabel:'Save menu changes',cancelLabel:'Back to Profits'},accepted=>{
         if(!accepted){ui.host.showTab('money');return;}
-        if(!ui.host.canWrite() || ui.guide().vision.myMenu.locked!==locked ||
+        if(!ui.host.canWrite() ||
            pf.changes.some((ch,i)=>JSON.stringify(ui.host.offeringState(ch.id))!==before[i])){
           ui.host.toast('Your menu changed. Review these prices again in Profits.');return;
         }
@@ -384,6 +408,7 @@
     keepFolds();ui.host.refresh();
     document.querySelector('.ml-money [data-cx=moneyFolds]')?.focus({preventScroll:true});
   };
+  ui.actions.moneyCategory = id => { categoryByPane[pane] = id; ui.host.refresh(); };
   ui.actions.moneyPane=id=>{if(id==='menu')id='profits';if(!panes[id])return;pane=id;ui.host.refresh();window.scrollTo(0,0);document.querySelector('.ml-tabs [aria-pressed=true]')?.focus({preventScroll:true})};
   document.addEventListener('submit', event=>{
     const form=event.target;
@@ -425,6 +450,7 @@
   /* Search (search.js): open a pane, and when a row is named, scroll to it, open its group and mark it for a moment. */
   ui.showMoneyRow=(to,id)=>{
     if(panes[to])pane=to;
+    if(id && pane in categoryByPane) categoryByPane[pane]='';
     const after=()=>{
       window.scrollTo(0,0);
       if(!id)return;

@@ -4,17 +4,14 @@ import {G,K,D,menu,guide,lockedMenu} from './fixtures/connected-lib.mjs';
 
 test('Today binder uses only the approved offerings and unique published rules',()=>{
   let p=G.setTreatmentIntent(menu(),K,'trt:dermaplaning','open',D);
-  assert.deepEqual(guide(p).safety.binder.rules,[]);
-  p=lockedMenu(p);
   const facial=guide(p).safety.binder;
   assert(!facial.locked && facial.rules.length);
-  assert(!facial.rules.some(r=>r.id==='safe:blade'));
-  p=G.unlockMenu(p,D);
+  assert(!facial.rules.some(r=>r.id==='safe:blade'),'a treatment she has not priced brings no rules');
   p=G.setOffering(p,K,{name:'Dermaplaning',service:'skin',kind:'treatment',visit:'trt:dermaplaning',status:'ready',minutes:45,amount:95},D);
-  // Build 126: a sealed menu she reopened keeps its binder while she edits, read from her menu as it stands.
-  const editing=guide(p).safety.binder;
-  assert(!editing.locked && editing.editing && editing.rules.length>=facial.rules.length);
-  const rules=guide(lockedMenu(p)).safety.binder.rules;
+  // Build 154: nothing is sealed. The binder reads her menu as it stands.
+  const now=guide(p).safety.binder;
+  assert(!now.locked && !now.editing && now.rules.length>=facial.rules.length);
+  const rules=now.rules;
   assert(rules.some(r=>r.id==='safe:blade'));
   assert(!rules.some(r=>r.id==='safe:one-needle'));
   assert.equal(new Set(rules.map(r=>r.id)).size,rules.length);

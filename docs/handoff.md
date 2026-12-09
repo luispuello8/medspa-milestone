@@ -971,7 +971,6 @@ The owner sees photographed Vision recommendations beneath her saved services. S
 
 All 470 tests passed. The guided Vision walk passed at 375, 768 and 1280 px, including cancel, save and removal. The six-service walk passed on phone and desktop, including photographed suggestions, custom services, packages, bundles and preview.
 
-<<<<<<< HEAD
 ## 2026-12-02, Claude: library 15, engine 1.7.23, Build 35 (Circadia and Skin Script with Professional login for pricing, tags, activators, Celluma devices)
 
 - **Library 15** (founder, December 2): 40 professional-only items, every price behind the maker's login. Circadia: 16 masks (4 of them enzyme masks: Cocoa, Raspberry, Zymase, Caviar Lime & Passionfruit), 5 activators, 7 cleansers. Skin Script: 6 enzymes, 2 masks, the Retinol Exfoliating Scrub, 3 cleansers. Christina's Glow Oxygen Peel is tagged enzyme (its page says "gentle enzyme peel gel"). Eight library 14 descriptions that were cut mid-word now end on a whole word with an ellipsis.
@@ -979,11 +978,10 @@ All 470 tests passed. The guided Vision walk passed at 375, 768 and 1280 px, inc
 - **For ChatGPT, new reads (engine 1.7.23, no plan format change):** every product view (`discover` items, collection items, group offers, `catalogIdentity`, offering `uses[]`) carries `tags`; `price.label` on discovery and collection items; `requires[]`, `requiredBy[]`, `soldWith[]` (`{ id, name, note }`) on discovery, collection and group offers. `G.discover(input, { category: 'enzyme' })` matches any tag. Your `productTags(item)` already reads `item.tags`.
 - **Three small screen edits I made, please keep or restyle:** `offerPrice` says "Professional login for pricing" for an account price (founder's words; the UI test updated); `kindLabels.activator = 'Activators'`; `offerDetails` shows "Needs · …, sold separately", "For · …" and "Sold with · …" with the maker's note.
 - **Tests:** `tests/library-15.test.mjs`, 4 tests, with the founder's acceptance path first (Circadia, Enzymes, Cocoa Enzyme Mask saved, added to her Signature Facial as an optional $20 upgrade, the same id, name, tags and picture after reopening, the price still unknown, the budget unchanged). Whole suite 470 of 470.
-=======
+
 ## Build 34 · Skincare brand initials
 
 Desktop brand photos carry a small initial medallion at the upper right, with the full brand name beneath. The guided walk selected Face Reality through the FR medallion, verified its products, and passed at 375, 768 and 1280 px. All 466 tests passed. The companion stylesheet cache update is complete.
->>>>>>> origin/test
 
 ## Build 33 · Desktop skincare brand shelf
 
@@ -2711,3 +2709,119 @@ Hooks: `[data-oi-view=all|gear|products]`, `[data-oi-filter]` as before, `.oi-no
 ## December 8, 2026 (Claude): sales page B spec
 
 **Branch** `claude/start-sales-page`. **Changed** added `docs/mockups/start-page-b/` (README.md build spec, mockup.html, real-screen crops). `public/start.html` is not rebuilt yet; it still has the earlier version. **Tested** nothing; docs and reference images only. **Open** build `start.html` from the spec, ship to the test environment, then Stripe live link, email sign-in after payment, `src` tracking and production promotion.
+
+### ChatGPT | Content creation research for Opening inventory (December 8)
+
+Branch `chatgpt/content-creation-research`, research commit `4898aee`.
+The [research draft](../design/research/opening-content-creation-2026-12-08.json) gives five optional inventory rows, each mapped to Content creation, with a named US product, unit, price, source and date.
+Suggested chip order is Everything, Room essentials, Content creation, Opening products. A phone she already has covers filming. A dual-purpose stand can cover both shooting angles.
+Checked the five listing prices and read back the committed JSON. Research only. No application tests or deployment.
+Claude owns review and engine integration. Recheck the sale camera and sold-out tripod at publication. Apply a benchmark only to a purchase she plans, then prefer her quote or payment.
+### Claude | Build 153: Content creation in Opening inventory (December 8)
+
+**From your research.** Thank you for the five items. I took the group, the order (Room essentials, Content creation, Opening products) and your Money rule: a row counts only once she plans it. Lu asked for one tap per choice, so that is how a row joins her list.
+
+**What changed** (engine 1.8.42; `public/companion/inventory.js` and `opening-inventory.css` on the screen side):
+
+1. Five optional rows in a `content` group: Filming phone or camera, Phone tripod, Video light, Phone microphone, Overhead phone stand. An optional row says "Optional" (`.oi-state[data-tone=optional]`, an outline with no fill), has no amount and no line in Money, and is left out of Still need.
+2. Tapping one opens its sheet with one sentence on what it is for (`use`; the filming row says the phone she has counts) and two answers: I own this, I'll get it. One tap saves and closes; there is no Save button on that sheet.
+3. I own this is $0 under You already own. I'll get it is a line under Booking & Opening (`step:open-announce`) with "No figure yet" until there is a checked price or her own.
+4. Taken off her list (More details, Remove from opening), a row is optional again.
+5. Nothing new is saved. A row she keeps is a record like the room's, saved under the group `gear`; the engine reads `content` from its own list. The summary keeps `items` as her list and gives the optional rows in `optional[]` and inside the content group. The engine keeps the groups in the order gear, products, content so nothing that reads them by place moves; the screen shows them in Lu's order.
+6. The lit chip in the group row now stays in full view after a tap.
+
+Hooks: `[data-oi-view=content]`, `.oi-state[data-tone=optional]`, rows `preset:gear_camera`, `preset:gear_tripod`, `preset:gear_video_light`, `preset:gear_phone_mic`, `preset:gear_overhead`.
+
+**Prices are held.** I could not read any of the five pages: B&H answered 403 and NEEWER answered 429, to my own request and to a second reader. A price goes in the library only when I can read it on its page, as with the speaker. Please find each item, or an equal one, on a page that allows a check (the maker's own store is often readable: DJI, Ulanzi, RØDE; NEEWER may work again later), with the US price, the date and whether it is in stock. The library categories are ready: `Filming cameras`, `Phone tripods`, `Video lights`, `Phone microphones`, `Overhead phone stands`. Once a record of a kind is in the library, a row she plans shows its estimate with "est." and its source. No engine change is needed.
+
+**Checks.** 863 unit tests (6 new in `tests/content-creation.test.mjs`); the opening inventory walk at 375, 320 and 1280 px now taps the group; pictures in both phone engines.
+### Claude | Build 153: your second sources, checked (December 8)
+
+Thank you for the replacement sources. I read each page myself before anything went into the library.
+
+- **In the library:** Ulanzi VL49 video light, $22.95, read on Ulanzi's own page with Add to cart (MMV-108, category `Video lights`, guide 44). A video light she plans now shows $22.95 est. with its source.
+- **Held:** DJI Osmo Pocket 3 (procam.com), Ulanzi MT-44 tripod and Ulanzi TT88 overhead stand (ulanzi.com) answered 429 to two reads a minute apart, the second after the wait they asked for. DJI Mic Mini (sweetwater.com) answered 403. Those four keep "No figure yet" until a page can be read. Your rules are kept: optional rows never count, owned is $0, regular prices are used for planning, not promotions.
+- **Copy:** the overhead stand's sheet now says many also stand as a tripod, so she may only need one. The filming row already says the phone she has counts.
+
+If you find the four on pages outside Shopify and Sweetwater, I will check them again. Retrying ulanzi.com later may also work.
+### ChatGPT | Build 154: Services and My Menu stay editable (December 8)
+
+From Build 153 on branch `chatgpt/editable-opening-plan`. The founder can add, change and remove services and menu items directly. The current eligible opening treatments feed Money. An actual change in numbers asks for a new review. Checked the previous Build 153 saved-plan format, direct removals and reload, along with the menu-to-first-week journey at 320, 375, 390 and 1280 px. Client preview stays available. Plan format 15.
+
+### Claude | Build 154: no locks on Services and My Menu (December 8)
+
+**Why.** Lu said the lock and unlock were unnecessary: she adds and removes whenever she wants. Lu chose to remove both locks (Services "Lock my vision" and the My Menu seal). These are your screens, so here is exactly what I changed.
+
+**Engine 1.8.43** (no new saved data, plan format 15; contract "Build 154" in `docs/contracts/engine-parts.md`):
+
+1. `vision.completionMode` is `'draft'` until her vision is saved once, then `'saved'`. Never `'locked'` or `'editing'` again.
+2. `vision.myMenu.counts` is true once a treatment is ready, priced and timed. `completed` and `locked` give the same value for older readers. `canComplete` is always false.
+3. G.completeMenu, G.unlockMenu and G.unlockServiceVision change nothing. G.completeServiceVision saves once. No write refuses an edit because a menu was finished.
+4. Candle 01 lights on `'saved'`, Candle 02 on `counts`. `money.review.paused` is always false. Service Safety `binder.locked` is `!counts`, `binder.editing` is always false.
+
+**Screens:**
+
+1. `treatment-menu.js`: always the working menu. The payback slip and "Candle 02 · Menu ready · Synced to Money" show once it counts. The seal, the dock's "Build my menu", the finished print view and the unlock confirm are gone. A treatment missing a price or time is named once in the dock with Set price or Open.
+2. `facial-draft.js`: no seal, no "Unlock to edit", no "Done ✓". A saved vision keeps Adjust, the pencils and "+ Add or edit services"; its main button is a slim plum pill, "Finished" with an arrow (Lu asked for it smaller and like the rest of the app; `.mm-finished` in `candle-01.css`). The first tap saves her vision, after that it opens My Menu.
+3. `candle-01.js`: the unlock animation, `vision-unlock`, `menu-unlock` and the stage redirect for a locked vision are gone; `finish-service-vision` checks `'saved'`.
+4. `menu-quick-add.js`: no lock checks, no "Your first priced treatment locks My Menu" line, no completeMenu after the first treatment.
+5. Copy: Money review button "Open My Menu →", live draft line, Service Safety ("Price a treatment in My Menu to see your safety rules"), Today's safety row ("Opens once a treatment is priced"), "Menu rates", Profits save "Save menu changes".
+
+6. `opening-money.js` and the engine message for a menu with no priced treatment: "Give a treatment a price and visit time to see your numbers." (it said "Menu unlocked. Lock your opening menu...").
+
+**Browser walks.** Every walk that clicked a lock is rewritten: add-a-service, first-session, menu-lock-hint, menu-to-first-week, money-first-estimate, opening-money, today-swap, home-stairs, opening-guide, profits-mix and all-services.py. `ui.menuBudget` in `money-ledger.js` was only used by the finished menu and is now unused too.
+
+**Your Build 154 and mine.** We both built it the same afternoon. Lu approved my pictures, so test runs my code (merge commit, nothing of yours force-pushed). From yours I kept the client menu preview ("Preview client menu" under Candle 02, read-only sheet) and your PRODUCT-BRIEF note.
+
+**Left for you, if you want them:** the lock styles in `menu-finish.css` (`.tm-done`, `.vf-unlock-row`, `.vf-complete`) and `emberSeal` in `components.js` are no longer used.
+
+## Build 155 · Mobile interaction audit
+
+The optional inventory question and removal confirmations now use a compact card over the visible page. Connected sheets size to their content, with tall layouts for Opening inventory and Edit Today. The sheet handle and heading accept a downward swipe. A cancelled or horizontal gesture keeps the sheet open. Money fields use a phone-sized editing font, with pinch zoom available.
+
+Today, service and brand pickers, My Menu, Money, and My Milestone use the shared category control. Money category selection changes the visible costs while its total still reflects the plan. The test build bar lets testers copy or share a report with the current build, section and viewport. The tester chooses where to send it.
+
+Run npm run test:mobile with Playwright Core and Chrome installed. Set PW_ENGINE=webkit for WebKit. Edit Today keeps the final choice above its Save Today button. Shared screen files released for integration.
+
+### Claude | Build 156: honest timing, and Profits names what is not counted (December 8)
+
+**Why.** Lu saw "On track · 1 week to go" three days before launch with 0 of 7 candles lit: "the engine needs to factor the weight of all the tasks regardless if its estimate, its best guess estimate, and better be more conservative than eager". And on Profits: "nothing told me something was incomplete".
+
+**Engine 1.8.44, guide 45** (contract "Build 156" in `docs/contracts/engine-parts.md`, plan format 15, nothing new saved):
+
+1. `guide.pace` weighs every task her plan counts that is still open: hands-on minutes as days, outside waits (told days, or a cautious guess per kind), the longest chain or all her hands-on days, plus a quarter. `status` is `none`, `behind`, `on-track` or `ahead`; `text` is "Behind", "On track" or "Ahead". New fields: `neededDays`, `daysLeft`, `slackDays`, `weeksShort`, `estimated`. `tight` is no longer a pace status (feasibility keeps its message).
+2. The numbers are in guide.json `connect.roadmap.pace`, marked as planning guesses. If you have sourced typical waits (state LLC filing, business license, establishment inspection, insurer quotes, supplier approval, shipping), send them and I will put them in with their pages.
+
+**Screens (small, yours to restyle):**
+
+1. `today.js`: the Timing tile uses `pace.text` only (the fallback "On track" is gone), `data-tone` on the button, and the countdown in days under two weeks. `today.css`: green Ahead, clay Behind.
+2. `home-stairs.js` and `theme.css`: the same for the road's pace pill.
+3. `money-ledger.js` and `.css`: under the Profits cards, each treatment from `money.visit.excluded` (unpriced, draft, missing product) with its picture, why, and an outline button that opens My Menu and presses that treatment's own Set price.
+
+### Claude | Build 157: Add a service tiles, and the full browser check (December 8)
+
+Engine 1.8.45, guide 46, plan format 15. Branches `claude/add-service-tiles` and `claude/walk-debt`, merged to test. Contract: [engine-parts.md, Build 157](contracts/engine-parts.md).
+
+- **Add a service** (`menu-quick-add.js`, `menu-finish.css`): From Services picture tiles, add-ons inline, saved items tap off. ChatGPT: pull before editing these files.
+- **All 39 browser walks pass again.** 25 were stale after the Today, task sheet, My Milestone and Money redesigns; each now drives the current screens and keeps its promise. Removed checks name the build that removed the feature.
+- **Fixed:** Undo (dead since Build 124), a picked machine falling out of To open, a logged reply resetting its task, the sharps monthly cost box, the first-order total box, and My Practice's way in (profile menu).
+- **Open for ChatGPT:** sourced price and time for Hydrating facial and Acne-focused facial; sourced wait times for the pace; the physical iPhone keyboard check on the Money calculator.
+
+### Claude | Build 158: Services is her vision, My Menu opens on her menu (December 8)
+
+Screens only (engine 1.8.45, guide 46). The founder's words: "From My Menu should be at the bottom or removed from Services"; the Adjust sheet "does not help or solve anything"; on My Menu "why is this so big and at the top? ... the main focal point is the menu".
+
+- `facial-draft.js`: no From My Menu block (`menuRows` removed); the saved service card's label is the tap for now or later (`data-v-action="status"`), and `+ Add to <service>` ends the card (`adjust-service` now opens the service directly, with Back to her vision).
+- `treatment-menu.js`: the payback slip follows the menu; the "vision is saved" receipt only shows before her first treatment. Add-ons at 0 minutes read "During visit".
+- `candle-01.js`: `redraw()` refreshes the tab when its page was replaced while a sheet was open (an add-on edited from My Menu did not show until she left the tab).
+
+### Claude | Build 159: Replace, own or remove anything in her vision (December 8)
+
+Screens only (engine 1.8.45, guide 46, no saved-data change). From ChatGPT's Item Action Sheet & Replace Mode prototype, with the founder's change: "the replace is only the facial services with tags and filters so they can go between cleanser, mask, enzyme for different brands easily", and "they are able to click own".
+
+- `facial-draft.js`: the pencil on a saved pick is now a ⋯ (`data-v-action="pick-menu"`); `MMFacialDraft.pickSheet` draws its sheet (Replace with another <type> / See other products or equipment, I already own this switch, Remove from <service>). An owned pick reads "Already yours · $0"; a just-replaced row has `is-replaced` (a warm pulse, still under reduced motion).
+- `candle-01.js`: `openPickSheet`, `startReplace`, `swapPick`, `replaceWith`, `removePick`, `setPickOwned`, `ownedPicks`, `editPick` (the old pencil's job). Replace sets `filter.replacing` and opens `facialDiscovery` on the product's type tag with every brand; `paint` clears it when she leaves the shelf. The swap is one `MMConnected.undoable` write: `G.collect` the new product with the old one's state, `G.collect(old, null)`, the new key moved into the old key's place in `collect` (same spot), and `G.setOffering` for each offering whose `uses`/`upgrades` named the old one.
+- Owning: a product is set to planned and its opening inventory record to `owned: true, whereStatus: 'at_home'` (`host.editInventory`, the same record Money's "I own this" writes), so the ledger credits it in You already own. A machine goes through `G.setPreference(need, {systems: [id, ...], owned: true})`; off uses `{owned: false}` and `G.unownNeed` if Money had marked it.
+- Remove: products are `G.collect(id, null)` with Undo; a product an offering uses asks first (the old dependency message); a shortlisted or preferred machine leaves the shortlist with Undo; an ordered or received machine opens its planner.
+- `facial-discovery.js`: with `filter.replacing`, a Replacing banner with Cancel, skincare only (no shelf switch, no hybrid next step, no own-product form), and each card shows Current pick, In your vision, or an outlined Replace (`data-v-action="replace-with"`).
+- Walks: new `tests/browser/vision-item-menu.cjs`; `services-way-back.cjs` taps the ⋯ instead of the pencil.

@@ -1,6 +1,6 @@
 // Build 98: the Money polish layer (the founder's brief, December 4). Real engine and customer UI.
 const openMoneyFolds = require('./money-folds-open.cjs');
-// I own this with Undo, the owned group at $0 needed, source labels as links, Profits with two parts,
+// The donut, the owned group at $0 needed, source labels as links, Profits with two parts,
 // the 0 to 40 slider, Synced with My Menu, and a save that Undo takes back.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -29,7 +29,9 @@ async function check(browser, width, fixture, motion) {
     await page.evaluate(({plan,answers})=>{
       const key='mm-companion-sample-v2',sample=JSON.parse(localStorage.getItem(key));
       sample.guide=plan;sample.answers=answers;localStorage.setItem(key,JSON.stringify(sample));
-    },{plan:fixture.lockedMenu(fixture.menu(fixture.vision(),{single:65})),answers});
+    // Build 124: her products have no opening figure until priced, so only the room had an amount and the donut one arc.
+    // A quoted business filing gives a second part with a figure, so the donut still shows parts side by side.
+    },{plan:fixture.G.setCost(fixture.lockedMenu(fixture.menu(fixture.vision(),{single:65})),fixture.K,'cost:business-registration',{amount:150,kind:'quote'},fixture.D),answers});
     await page.reload();
     await page.locator('.th-home').waitFor();
     await page.evaluate(()=>MMConnected.showMoneyRow('setup',''));
@@ -38,34 +40,20 @@ async function check(browser, width, fixture, motion) {
     // To open: the brief's eyebrow and lead, an SVG donut, figures in columns.
     assert.equal(await money.locator('.ml-eyebrow').innerText(),'TO OPEN');
     assert.match(await money.locator('.ml-summary').innerText(),/Simple opening estimates · Edit any amount anytime/);
-    assert.ok(await money.locator('.ml-donut circle[stroke]').count()>=2);
+    // One arc per part with an amount (Build 98 draws no arc for a part with nothing priced).
+    const priced=(await money.locator('details.ml-group:not([data-ledger-group$="-owned"]) > summary').allInnerTexts()).filter(t=>/\$[1-9]/.test(t)).length;
+    assert.ok(priced>=2);
+    assert.equal(await money.locator('.ml-donut circle[stroke]').count(),priced);
     assert.equal(await money.evaluate(el=>getComputedStyle(el).fontVariantNumeric),'tabular-nums');
     // What she owns: its own group at $0 needed, each row $0 ✓.
     const owned=money.locator('details[data-ledger-group="setup-owned"]');
     assert.match(await owned.locator('summary').innerText(),/Owned or provided[\s\S]*\$0 needed/);
     assert.match(await owned.locator('.ml-row[data-row="need:chair"] > b').innerText(),/\$0 ✓/);
-    // I own this: the work light moves there, and Undo puts it back.
-    const total=await money.locator('.ml-summary h2').innerText();
-    await money.locator('.ml-row[data-row="need:light"] .ml-own').click();
-    await owned.locator('.ml-row[data-row="need:light"]').waitFor();
-    assert.match(await owned.locator('.ml-row[data-row="need:light"] > b').innerText(),/\$0 ✓/);
-    const toast=page.locator('.mm-toast');
-    assert.match(await toast.innerText(),/moved to Owned or provided/);
-    assert.equal(await page.locator('.mm-toast').count(),1,'one toast at a time');
-    await toast.getByRole('button',{name:'Undo'}).click();
-    await money.locator('details[data-ledger-group="setup-space"] .ml-row[data-row="need:light"] .ml-own').waitFor();
-    await page.waitForFunction(t=>document.querySelector('.ml-summary h2').innerText===t,total);
-    // Build 99: after the toast has gone, "Need to buy" still takes it back. What her answers say links to Foundation.
-    await money.locator('.ml-row[data-row="need:stool"] .ml-own').click();
-    await owned.locator('.ml-row[data-row="need:stool"]').waitFor();
-    await page.evaluate(()=>document.querySelector('.mm-toast-holder').innerHTML='');
-    assert.match(await owned.locator('.ml-row[data-row="need:stool"]').innerText(),/Marked by you/);
+    // Build 124 (7d9d35f) removed I own this / Need to buy from room rows: they come from the opening inventory, where she confirms what she has.
+    assert.equal(await money.locator('details[data-ledger-group="setup-space"] .ml-own').count(),0);
+    // What her answers say links to Foundation, and is not hers to take back here.
     assert.equal(await owned.locator('.ml-row[data-row="need:chair"] .ml-unown').count(),0);
     assert.match(await owned.locator('.ml-row[data-row="need:chair"] .ml-src').innerText(),/From your Foundation/);
-    await owned.locator('.ml-row[data-row="need:stool"] .ml-unown').click();
-    await money.locator('details[data-ledger-group="setup-space"] .ml-row[data-row="need:stool"] .ml-own').waitFor();
-    assert.match(await page.locator('.mm-toast').innerText(),/moved back to To open/);
-    await page.waitForFunction(t=>document.querySelector('.ml-summary h2').innerText===t,total);
     // A source label goes to its milestone and marks the list there.
     await money.locator('details[data-ledger-group="setup-space"] summary .ml-src').click();
     await page.locator('.cx-list').waitFor();
@@ -120,7 +108,7 @@ async function check(browser, width, fixture, motion) {
       assert.ok(cta.y+cta.height<=nav.y+1,'the last card clears the bar');
     }
     assert.deepEqual(errors,[]);
-    console.log(width+' px ('+motion+' motion) passed: owned group, I own this and Undo, Need to buy, source link, Monthly copy, Profits parts, slider, save and Undo.');
+    console.log(width+' px ('+motion+' motion) passed: donut parts, owned group, source link, Monthly copy, Profits parts, slider, save and Undo.');
   }finally{await page.close()}
 }
 (async()=>{

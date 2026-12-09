@@ -83,7 +83,7 @@ test('each sample shows the state it is named for', () => {
   assert.match(body('Today'), /6 weeks to opening · not-reachable/);
   assert.match(body('Today'), /Delays here are normal and outside your control/);
   assert.match(body('Today'), /Waits not started: 8 of 8/);
-  assert.match(body('Today'), /Pace: none/, 'her date is one thing and her pace this week another: nothing is behind on day one');
+  assert.match(body('Today'), /Pace: behind · Behind/, '1.8.44: six weeks out with all of the work still open is behind, said in plain words');
   // A nurse with injectables and microneedling: both cards have items, and what they share is counted once.
   bench.press('Nurse: injectables and microneedling');
   assert.match(head('Service Safety'), /2 services with items · 25 open/);

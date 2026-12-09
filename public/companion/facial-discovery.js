@@ -16,6 +16,8 @@
     const { e, action, pic, mark, visualLabel, offerPrice, systemPrice, source } = components;
     const collectLabel = collected => collected ? '✓ Collected' : 'Add to collection';
     const collectButton = (id,collected) => action(collectLabel(collected),'facial-item',id,{pressed:collected,disabled:!host.canWrite()});
+    /* Build 159: set while she replaces a pick from her vision (filter.replacing). */
+    let replacing = null;
     function artKey(item) {
       if(item.kind!=='system')return ['bundle','kit','sample'].includes(item.productKind)?'kit':'skincare';
       return item.need==='hydro'?'hydro':item.need==='led'?'led':item.need==='micro-device'?'micro':'device';
@@ -40,17 +42,23 @@
     }
     function catalogCard(item) {
       if(item.custom)return ownCard(item);
-      const device=item.kind==='system',saved=device?item.shortlisted:item.collected;
+      const device=item.kind==='system',saved=device?item.shortlisted:item.collected,swap=!!replacing && !device;
       const price=device?systemPrice(item):offerPrice({amount:item.price.amount,priceKind:item.price.kind,per:item.price.per});
       const destination=device?'equipment shortlist':'collection';
       /* In a service with several kinds of treatment, each card says which kind it is for (Build 51). */
       const modes=item.medicalPen?'<span class="fd-pen-mode">Medical microneedling</span>'+(item.nanoSource?'<span class="fd-pen-mode">Nanoinfusion option</span>':''):'';
       const supplies=item.medicalPen && saved?'<div class="fd-pen-supplies"><strong>Supplies for this pen</strong><p>'+e(item.supplies.join(', ')||'Confirm the cartridge for this model.')+'</p>'+item.supplyDetails.filter(s=>s.package).map(s=>'<p>'+e(s.package)+'</p>').join('')+'<p>Check the maker’s instructions for glide and aftercare before choosing a product.</p>'+source(item.nanoSource||item.source,'Device reference')+'<button type="button" class="mmv-text" data-vision-preview>View my skincare shelf</button></div>':'';
       const kind=item.partName?action(item.partName,'service-kind',item.part):'';
-      return '<article class="fd-catalog-card"><button type="button" class="fd-inspect" data-v-action="'+(device?'facial-device-detail':'offer-detail')+'" data-v-id="'+e(item.id)+'" aria-label="'+e('View notes for '+item.name)+'">'+
+      return '<article class="fd-catalog-card'+(swap?' is-replace':'')+'"><button type="button" class="fd-inspect" data-v-action="'+(device?'facial-device-detail':'offer-detail')+'" data-v-id="'+e(item.id)+'" aria-label="'+e('View notes for '+item.name)+'">'+
         '<span class="fd-tile-photo" aria-hidden="true">'+pic(item,artKey(item))+'</span><span class="fd-tile-copy">'+(item.kicker?'<small class="fd-tile-maker">'+e(item.kicker)+'</small>':'')+'<strong>'+e(item.name)+'</strong><small>'+e(price)+'</small>'+
         (item.priceStale?'<small>Price needs checking again.</small>':'')+'<small class="fd-art-caption">'+e(visualLabel(item))+'</small></span></button>'+
-        '<button type="button" class="fd-plus" data-v-action="'+(device?'facial-device-add':'facial-item')+'" data-v-id="'+e(item.id)+'" data-destination="'+destination+'" data-name="'+e(item.name)+'" aria-label="'+e((saved?'Remove ':'Add ')+item.name+(saved?' from ':' to ')+destination)+'" aria-pressed="'+Boolean(saved)+'"'+(!host.canWrite()?' disabled':'')+'>'+(saved?'✓':'+')+'</button>'+(!device||kind||modes?'<div class="fd-tags">'+modes+kind+(device?'':components.productTags(item).map(tag=>action(kindLabels[tag]||tag,'facial-tag',tag)).join(''))+'</div>':'')+supplies+'</article>';
+        (swap?swapControl(item,saved):'<button type="button" class="fd-plus" data-v-action="'+(device?'facial-device-add':'facial-item')+'" data-v-id="'+e(item.id)+'" data-destination="'+destination+'" data-name="'+e(item.name)+'" aria-label="'+e((saved?'Remove ':'Add ')+item.name+(saved?' from ':' to ')+destination)+'" aria-pressed="'+Boolean(saved)+'"'+(!host.canWrite()?' disabled':'')+'>'+(saved?'✓':'+')+'</button>')+(!device||kind||modes?'<div class="fd-tags">'+modes+kind+(device?'':components.productTags(item).map(tag=>action(kindLabels[tag]||tag,'facial-tag',tag)).join(''))+'</div>':'')+supplies+'</article>';
+    }
+    /* Replace on the shelf: her current pick, what is already in her vision, or Replace (an outline, not a filled button). */
+    function swapControl(item, saved) {
+      if (item.id === replacing.id) return '<span class="fd-swap-state">Current pick</span>';
+      if (saved) return '<span class="fd-swap-state is-in">In your vision</span>';
+      return '<button type="button" class="fd-swap" data-v-action="replace-with" data-v-id="' + e(item.id) + '" aria-label="' + e('Replace ' + replacing.name + ' with ' + item.name) + '"' + (!host.canWrite() ? ' disabled' : '') + '>Replace</button>';
     }
     function deviceNotes(item){
       return '<div class="vm-card fd-detail"><header class="fd-detail-head"><div>'+pic(item,artKey(item))+'<small>'+e(visualLabel(item))+'</small></div><div><p class="mmv-kicker">'+e(item.brandName)+'</p><h2>'+e(item.name)+'</h2></div></header>'+
@@ -97,7 +105,7 @@
       const browsing = !brand && !filter.category;
       const brandBar = browsing || brand ? '' : '<button type="button" class="fd-brand-bar" data-v-action="brand-pick" aria-label="'+e('Brand: '+(brand?brand.name:'All brands')+'. Change')+'">'+
         (brand?components.brandMark(brand.name):'')+'<span><strong>'+e(brand?brand.name:'All brands')+'</strong><small>'+(brand?inBrand.length+(inBrand.length===1?' product':' products'):brands.length+' brands')+'</small></span><em>Change</em></button>';
-      const filters = '<div class="fd-filters">' + brandBar + '<div class="fd-type-options" role="group" aria-label="Filter by product type">' + chips +
+      const filters = '<div class="fd-filters">' + brandBar + '<div data-category-filter class="fd-type-options" role="group" aria-label="Filter by product type">' + chips +
         (more ? '<button type="button" class="fd-filter-icon" data-v-action="type-pick" aria-label="More product types"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 7h8m5 0h5M3 17h3m5 0h10"/><circle cx="13.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button>' : '') +
         '</div></div>';
       const limit = filter.batch * shelfPageSize;
@@ -113,11 +121,11 @@
       const total = browsingBrands ? brands.length : items.length;
       return '<section class="fd-section" aria-label="Professional skincare">' + filters +
         (brand ? '<div class="fd-brand-crumb"><button type="button" data-v-action="discover-back"><span aria-hidden="true">←</span> All brands</button><span aria-hidden="true">·</span><strong>'+e(brand.name)+'</strong></div>' : '') +
-        (browsingBrands ? (yours.length ? '<div class="fd-yours"><h2>Your products</h2><div class="fd-items">' + yours.map(ownCard).join('') + '</div></div>' : '') +
+        (browsingBrands ? (yours.length && !replacing ? '<div class="fd-yours"><h2>Your products</h2><div class="fd-items">' + yours.map(ownCard).join('') + '</div></div>' : '') +
           '<div class="fd-brands">' + brandList + '</div>' :
           '<div class="fd-items">' + (shelfCards(items,limit,catalogCard) ||
             '<p>Nothing here yet. Add your own product below.</p>') + '</div>') +
-        shelfMore(total,limit,browsingBrands?'brand':'product','facial-more') + addOwn(vision, filter, false) + '</section>';
+        shelfMore(total,limit,browsingBrands?'brand':'product','facial-more') + (replacing ? '' : addOwn(vision, filter, false)) + '</section>';
     }
     const deviceLimits=new Map();
     function moreDevices(brand){deviceLimits.set(brand,(deviceLimits.get(brand)||shelfPageSize)+shelfPageSize);}
@@ -131,13 +139,14 @@
       }).join('') || '<p>Equipment research is pending.</p>') + '</section>';
     }
     function discovery(vision, filter) {
+      replacing = filter.replacing || null;
       const path = paths.find(p => p.id === filter.path);
       if (!path) return approach();
       /* The way she works decides the shelf she starts on (the founder, Build 54): hands-on is skincare, device-assisted is
          equipment, hybrid is both. The other shelf is one tap away on every approach, so nothing she picked is out of reach
          (the founder, Build 105: no one gets lost when they come back to edit or add). */
       const hybrid=path.id==='hybrid';
-      const shelf=filter.shelf||(path.id==='device-assisted'?'equipment':'skincare');
+      const shelf=replacing?'skincare':filter.shelf||(path.id==='device-assisted'?'equipment':'skincare');
       const equipment=shelf==='equipment';
       /* A hybrid facial is two steps: each half shows its number until she has chosen for it, then a check (Build 64). */
       const halves=vision.buildProgress?.facial||{};
@@ -148,11 +157,11 @@
         (hybrid?'<p class="fd-hybrid-note">Hybrid facial: choose one of each.</p>':'');
       const inBrand=!equipment && !!filter.brand;
       /* Hybrid means skincare and a machine, so skincare leads to equipment (Build 44). Build My Vision is the one button that stays in view on every Services screen (Build 46). */
-      const next=path.id==='hybrid' && !equipment
+      const next=!replacing && path.id==='hybrid' && !equipment
         ? '<p>A hybrid facial pairs skincare with a machine.</p>'+action('Next: choose your equipment','facial-shelf','equipment',{primary:true})
         : '';
-      return '<div class="mmv-content fd-content"><header class="mmv-head fd-head"><button type="button" class="fd-back" data-v-action="discover-back"><span aria-hidden="true">‹</span> '+(inBrand?'All brands':'Approach')+'</button><h1>Facials <span>· Discover</span></h1></header>'+
-        selector+(equipment?devices(catalog):skincare(vision,filter,catalog))+
+      return '<div class="mmv-content fd-content"><header class="mmv-head fd-head"><button type="button" class="fd-back" data-v-action="'+(replacing?'replace-cancel':'discover-back')+'"><span aria-hidden="true">‹</span> '+(replacing?'My vision':inBrand?'All brands':'Approach')+'</button><h1>Facials <span>· Discover</span></h1></header>'+
+        (replacing?'<div class="fd-replacing" role="status"><span><small>Replacing</small><strong>'+e(replacing.name)+'</strong></span><button type="button" data-v-action="replace-cancel">Cancel</button></div>':selector)+(equipment?devices(catalog):skincare(vision,filter,catalog))+
         (next?'<div class="fd-next">'+next+'</div>':'')+'</div>';
     }
     /* ---- Every other service in the Facials look (the founder, Build 48) ----
@@ -217,7 +226,7 @@
     }
     const filterIcon = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 7h8m5 0h5M3 17h3m5 0h10"/><circle cx="13.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg>';
     function kindChips(c, state) {
-      return '<div class="fd-filters"><div class="fd-brand-row"><div class="fd-type-options fd-kind-chips" role="group" aria-label="Filter by treatment">' +
+      return '<div class="fd-filters"><div class="fd-brand-row"><div data-category-filter class="fd-type-options fd-kind-chips" role="group" aria-label="Filter by treatment">' +
         [{id:'',name:'All'},...c.parts].map(x => action(shortKind(x.name),'service-kind',x.id,{pressed:x.id === (state.kind || '')})).join('') + '</div>' +
         (c.brands.length > 1 ? '<button type="button" class="fd-filter-icon'+(state.brand?' is-on':'')+'" data-v-action="service-brand-pick" aria-label="'+e(state.brand?'Brand: '+(c.brands.find(b => b.id === state.brand)?.name||'')+'. Change':'Filter by brand')+'">'+filterIcon+'</button>' : '') + '</div></div>';
     }
@@ -232,7 +241,7 @@
       if (brands.length < 2) return '';
       const shown = brands.slice(0,3), current = brands.find(b => b.id === state.brand);
       if (current && !shown.includes(current)) shown.splice(2,1,current);
-      return '<div class="fd-filters"><div class="fd-brand-row"><div class="fd-type-options fd-brand-chips" role="group" aria-label="Filter by brand">' +
+      return '<div class="fd-filters"><div class="fd-brand-row"><div data-category-filter class="fd-type-options fd-brand-chips" role="group" aria-label="Filter by brand">' +
         [{id:'',name:'All'},...shown].map(b => action(b.name,'service-brand',b.id,{pressed:b.id === (state.brand || '')})).join('') + '</div>' +
         (brands.length > shown.length ? '<button type="button" class="fd-filter-icon" data-v-action="service-brand-pick" aria-label="More brands"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 7h8m5 0h5M3 17h3m5 0h10"/><circle cx="13.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button>' : '') + '</div></div>';
     }
@@ -290,7 +299,7 @@
       if(!items.some(item=>keyOf(item)===chosen))chosen='';
       for(const item of items)counts.set(keyOf(item),(counts.get(keyOf(item))||0)+1);
       const filter=(label,id,count)=>action(label+' ('+count+')','collection-category',id,{pressed:id===chosen});
-      const filters=counts.size>1 ? '<div class="fd-shelf-filters" role="group" aria-label="Filter saved skincare">'+filter('All','',items.length)+
+      const filters=counts.size>1 ? '<div data-category-filter class="fd-shelf-filters" role="group" aria-label="Filter saved skincare">'+filter('All','',items.length)+
         Array.from(counts,([key,count])=>filter(kindLabels[key]||key,key,count)).join('')+'</div>' : '';
       const matching=items.filter(item=>!chosen || keyOf(item)===chosen);
       const rows=matching.map((item,index)=>{

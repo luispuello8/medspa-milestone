@@ -194,3 +194,10 @@ html[data-tab=money] body{background:#faf6f0}.ml-money{max-width:680px;margin:au
   .ml-ledger .ml-donut { width: 72px; }
   .ml-ledger .ml-folds { margin: 0; }
 }
+/* Build 156: a treatment not counted yet, named under the Profits cards with one way to fix it. */
+.pf-waiting{display:grid;gap:8px;margin:10px 0 4px}
+.pf-waiting-row{display:flex;align-items:center;gap:12px;padding:12px;border:1px dashed #d9b9a7;border-radius:14px;background:#fffaf6}
+.pf-waiting-row img{flex:none;width:46px;height:46px;object-fit:cover;border-radius:50%;filter:saturate(.7)}
+.pf-waiting-row span{flex:1;min-width:0}.pf-waiting-row strong{display:block;color:#3f2a33;font:600 15px/1.25 var(--serif,Georgia,serif)}
+.pf-waiting-row small{display:block;margin-top:2px;color:#8a4b5f;font-size:12.5px;line-height:1.35}
+.pf-waiting-row .cx-button{flex:none;min-height:44px;border-radius:99px;padding:0 16px;background:#fffdfb;border:1px solid #5a2a41;color:#5a2a41;font-weight:600}
