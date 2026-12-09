@@ -2907,3 +2907,7 @@ Branch: chatgpt/phone-menu-fix, based on test 34b3429 (Build 167).
 The phone tab bar sticks to the document scrollport across tabs. The menu renders one treatment entry and opens the selected family when filtering. Other families remain accessible inside the sheet.
 Checked locally: 866 unit tests, guide and manifest checks, the Add a service walk, and the mobile interaction walk including scroll and viewport resizing on all five tabs. The mobile walkthrough also passed in WebKit at 320, 375, 390 and 1280 px. Local acceptance passed 26/26. GitHub deployment run 216 stopped on the missing Cloudflare credential while the live site reported Build 167.
 Physical iPhone verification of the reported floating bar is pending.
+
+## Build 169 | Add a treatment stays in My Menu
+
+On Build 168, a rapid double-click on the final Add button could activate My Suite beneath the sheet on desktop Chromium with reduced motion. The treatment itself saved once. The new regression failed on 168 and passed after the fix. My Menu ignores the repeated pointer click at the submit position as the treatment sheet closes. The menu, Today, Inventory and Money audit used disposable sample plans. A physical iPhone check after keyboard dismissal is still open.

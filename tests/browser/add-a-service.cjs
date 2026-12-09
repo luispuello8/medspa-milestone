@@ -111,8 +111,15 @@ async function check(browser, width, motion = 'reduce') {
     await shot('Menu-drawer');
     assert.equal((await offers()).length,0,'picking has not written any offers');
     assert.equal(await cta.innerText(),'Add Signature facial · $95 · 60m ✓');
-    await tap(cta);
+    if (width === 1280 && motion === 'reduce') {
+      // A real second click can hit the tab underneath the disappearing Save button.
+      await cta.scrollIntoViewIfNeeded();
+      const box = await cta.boundingBox();
+      await page.mouse.dblclick(box.x + box.width / 2, box.y + box.height / 2, {delay:30});
+    } else await tap(cta);
     await drawer.waitFor({state:'detached'});
+    assert.equal(await page.locator('nav [aria-current=page]').getAttribute('data-v'),'myMenu','Save stays in My Menu');
+    assert.equal((await offers()).length,1,'Save creates the treatment once');
 
     assert.equal(await page.locator('.tm-sheet [data-v-action=menu-add-service]:visible, .tm-sheet [data-v-action=menu-pick-service]:visible').count(),1);
     // The second treatment: the sheet again from My Menu. Her TruHydro device is one tap, not ticked for her.
@@ -279,6 +286,6 @@ async function check(browser, width, motion = 'reduce') {
 
 (async()=>{
   const browser=await chromium.launch({channel:process.env.PW_CHANNEL || 'chrome'});
-  try { for (const width of liveStaging?[375]:[375,320,768,1280]) await check(browser,width,width>=768?'no-preference':'reduce'); await check(browser,375,'no-preference'); }
+  try { for (const width of liveStaging?[375]:[375,320,768,1280]) await check(browser,width,width>=768?'no-preference':'reduce'); await check(browser,375,'no-preference'); await check(browser,1280,'reduce'); }
   finally { await browser.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1;});

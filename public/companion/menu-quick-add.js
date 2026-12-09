@@ -369,9 +369,14 @@
         host.toast(offer.label+' is off your menu.');
       });
     }
+    let submitPoint;
     form.addEventListener('click', event => {
       const b = event.target.closest('button');
-      if (!b || b.type === 'submit') return;
+      if (!b) return;
+      if (b.type === 'submit') {
+        submitPoint = event.detail ? {x:event.clientX, y:event.clientY} : null;
+        return;
+      }
       const familyId = b.dataset.family || b.dataset.filterFamily;
       if (b.dataset.saved) removeSaved(b.dataset.saved);
       else if (b.hasAttribute('data-use')) {
@@ -412,11 +417,24 @@
       if (!draft) { box('.md-names button')?.focus(); return; }
       if (!draft.name.trim()) { field('name').focus(); return; }
       if (!ready()) { toPrice(); return; }
-      if (!host.canWrite() || !form.reportValidity()) return;
+      if (box('footer button').disabled || !host.canWrite() || !form.reportValidity()) return;
       const {ids, failure} = saveRows(host, [draft], vision);
       if (failure || !ids.length || !host.offeringState(ids[0])) { host.toast(failure || 'Your menu changed. Reopen the drawer.'); return; }
       box('footer button').disabled = true;
       root.MMEmber.learn(host,'first-treatment');
+      // After the sheet closes, a second tap at Save's position can hit the page underneath.
+      if (submitPoint) {
+        const stopRepeat = ev => {
+          if (!ev.isTrusted || !ev.detail) return;
+          window.removeEventListener('click', stopRepeat, true);
+          if (!sheet.contains(ev.target) && Math.hypot(ev.clientX-submitPoint.x, ev.clientY-submitPoint.y) <= 10) {
+            ev.preventDefault();
+            ev.stopImmediatePropagation();
+          }
+        };
+        window.addEventListener('click', stopRepeat, true);
+        setTimeout(() => window.removeEventListener('click', stopRepeat, true), 350);
+      }
       host.closeThen(sheet,()=>onSave(ids[0]));
     };
     renderFamily(); renderDraft();

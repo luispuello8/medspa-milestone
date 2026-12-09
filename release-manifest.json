@@ -16,6 +16,25 @@
   },
   "builds": [
     {
+      "build": 169,
+      "date": "2026-12-09",
+      "by": "ChatGPT",
+      "title": "Stay in My Menu after saving a treatment",
+      "review": "founder",
+      "engine": "1.8.45",
+      "guide": "2026-12-09.guide.47",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "A quick second tap on Add treatment keeps you on the menu you just updated."
+      ],
+      "known": [
+        "The physical iPhone keyboard and bottom tab bar still need a device check."
+      ],
+      "toTest": [
+        "Add a treatment and tap its final Add button twice quickly. My Menu should show one saved treatment. Then open another tab."
+      ]
+    },
+    {
       "build": 168,
       "date": "2026-12-09",
       "by": "ChatGPT",
