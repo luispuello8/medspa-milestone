@@ -180,7 +180,7 @@ function founder(f, paidBed) {
     assert.deepEqual(sent.filter(x => x.includes('Backbar')), [], 'and in no request the page made');
     inv = await inventory();
     assert.match(await text(inv.locator('[data-id="' + PRODUCT + '"]')), /2 bottles · Backbar cabinet/i, 'the current list shows how many and where');
-    await inv.getByRole('button',{name:'Have it',exact:true}).click();
+    await inv.locator('.oi-views .cf-more').click(); await page.locator('.cf-pop').getByRole('button',{name:'Have it',exact:true}).click();   // Build 164: inside the filter list
     assert.equal(await inv.locator('[data-id="'+BED+'"]').count(),0);
     assert.match(await text(inv.locator('[data-id="'+PRODUCT+'"]')),/2 bottles · Backbar cabinet/);
     await shot('2-inventory');

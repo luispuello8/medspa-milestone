@@ -16,6 +16,34 @@
   },
   "builds": [
     {
+      "build": 164,
+      "date": "2026-12-09",
+      "by": "Claude",
+      "title": "One filter standard",
+      "review": "founder",
+      "engine": "1.8.45",
+      "guide": "2026-12-08.guide.46",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Every category row in the app follows one rule: at most three pills, each with its whole name, on one line. Nothing runs off the side of the phone any more.",
+        "When a row has more choices, a filter button sits at the end of it (the same one Services already uses). It opens a short list of every choice with how many items each holds, and a tick on the one you chose.",
+        "The choice you made always stays on the row: pick one from the list and it takes the last place.",
+        "Opening inventory has one row now. All / Have it / Still need moved into the list under \"What you have\", and the button turns plum while that filter is on. \"Everything\" is now \"All\", like every other row.",
+        "Money (To open and Monthly), My Menu and the Add a service brand filter follow the same rule.",
+        "Service Safety's records views are now To check, All and My notes, so all three fit on one row.",
+        "Fixed: Opening inventory's row started left of the sheet's text."
+      ],
+      "known": [
+        "Services keeps its own filter row (All and three types, then the filter button that opens the full picker). It already followed this rule.",
+        "The ? spotlight walkthrough from the filter prototype is not part of this build."
+      ],
+      "toTest": [
+        "On your phone, Money: tap the filter button at the end of the category row, pick You already own, and see it take its place on the row.",
+        "My Menu: open the list from the filter button and pick Packages.",
+        "Today, Opening inventory: one row of pills; open the list, tap Still need, and see the button turn plum."
+      ]
+    },
+    {
       "build": 163,
       "date": "2026-12-09",
       "by": "Claude",

@@ -57,14 +57,14 @@ async function run(){
     assert.equal(await page.locator('#stage select').count(),0);
     assert.equal(await overflow(),false);assert.deepEqual(errors,[]);
     // Build 153: Content creation. Every row is optional until one tap; nothing on the sheet but the two answers.
-    await open();await top().locator('[data-oi-view=content]').click();
+    await open();await top().locator('.oi-views .cf-more').click();await page.locator('.cf-pop').getByRole('button',{name:/^Content creation/}).click();   // Build 164: behind the filter button
     assert.deepEqual(await top().locator('.oi-row .oi-state').allInnerTexts(),['Optional','Optional','Optional','Optional','Optional']);
     await row('preset:gear_camera').click();assert.equal(await top().locator('.oi-form [type=submit]').count(),0);
     assert.match(await top().innerText(),/The phone you have counts/);
     await place('I own this');await page.locator('.oi-form').waitFor({state:'detached'});
     await row('preset:gear_tripod').click();await place('I’ll get it');await page.locator('.oi-form').waitFor({state:'detached'});
     assert.match(await row('preset:gear_camera').innerText(),/I own this/);assert.match(await row('preset:gear_tripod').innerText(),/Still need/);
-    await top().locator('[data-oi-filter=need]').click();assert.deepEqual(await top().locator('.oi-row').evaluateAll(r=>r.map(x=>x.dataset.id)),['preset:gear_tripod']);
+    await top().locator('.oi-views .cf-more').click();await page.locator('.cf-pop').getByRole('button',{name:'Still need',exact:true}).click();assert.deepEqual(await top().locator('.oi-row').evaluateAll(r=>r.map(x=>x.dataset.id)),['preset:gear_tripod']);
     assert.equal(await overflow(),false);await close();
     await open();await top().getByRole('button',{name:'Add my own product',exact:true}).click();
     assert.doesNotMatch(await top().textContent(),/\$|price|estimate|cost/i);

@@ -66,7 +66,7 @@ async function run(){
     await page.locator('nav [data-v=today]').click();await page.locator('[data-cx=todaySafety]').click();
     if(process.env.SHOTS && width===375)await page.screenshot({path:path.join(process.env.SHOTS,'safety-overview.png')});
     await top().getByText('Practice records and notes',{exact:true}).click();
-    await top().getByRole('button',{name:'All records',exact:true}).click();
+    await top().getByRole('group',{name:'Safety views'}).getByRole('button',{name:'All',exact:true}).click();
     const expected=await page.evaluate(()=>{
       const c=window.MMCompanionHost.guide().safety.credentials;
       return [...c.general.items,...c.services.items].map(i=>i.id).sort();

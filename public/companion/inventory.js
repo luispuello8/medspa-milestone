@@ -35,8 +35,8 @@
     const more=items.length-3, label=group.group==='gear'?'room item':group.group==='content'?'content item':'product';
     return visible+'<details class="oi-more" data-list="'+group.group+'"><summary><span>'+more+' more '+label+(more===1?'':'s')+'</span><span>Show fewer</span></summary>'+items.slice(3).map(line).join('')+'</details>';
   }
-  /* Two controls on top. The view picks a group (Everything, Room essentials, Opening products); the filter picks
-     what she has or still needs inside it. Everything keeps each group short behind "more"; a group's own view shows
+  /* Two controls on top. The view picks a group (All, Room essentials, Opening products); the filter picks
+     what she has or still needs inside it. All keeps each group short behind "more"; a group's own view shows
      every row, and its name is already on the view, so the group has no heading there. */
   function content(s,filter,view){
     if(!s)return '<p>Open your launch plan to see your essentials.</p>';
@@ -44,9 +44,12 @@
     const one=view!=='all';
     const matches=i=>filter==='all' || (filter==='have'?i.hasItem:!i.hasItem && !i.optional);   // optional is neither had nor needed
     const groups=ordered(s.groups).filter(group=>!one||group.group===view).map(group=>({...group,items:group.items.filter(matches)})).filter(group=>filter==='all'||one||group.items.length);
-    const views=[['all','Everything']].concat(ordered(s.groups).map(group=>[group.group,groupName(group.group)])).map(([key,label])=>'<button type="button" data-oi-view="'+key+'" aria-pressed="'+(view===key)+'">'+label+'</button>').join('');
+    /* The filter standard (Build 164): one row. The view shows at most three pills; the rest of the groups, with a
+       count each, and the have / need filter sit behind the row's filter button (filter-standard.js). */
+    const count=key=>s.groups.filter(group=>key==='all'||group.group===key).reduce((n,group)=>n+group.items.filter(matches).length,0);
+    const views=[['all','All']].concat(ordered(s.groups).map(group=>[group.group,groupName(group.group)])).map(([key,label])=>'<button type="button" data-oi-view="'+key+'" data-count="'+count(key)+'" aria-pressed="'+(view===key)+'">'+label+'</button>').join('');
     const filters=[['all','All'],['have','Have it'],['need','Still need']].map(([key,label])=>'<button type="button" data-oi-filter="'+key+'" aria-pressed="'+(filter===key)+'">'+label+'</button>').join('');
-    return '<p class="oi-lead">What you have and where it is.</p><div data-category-filter class="oi-views" role="group" aria-label="Show">'+views+'</div><div data-category-filter class="oi-filters" role="group" aria-label="Filter inventory">'+filters+'</div>'+
+    return '<p class="oi-lead">What you have and where it is.</p><div data-category-filter class="oi-views" role="group" aria-label="Show">'+views+'</div><div data-category-filter data-filter-into="Show" data-filter-title="What you have" class="oi-filters" role="group" aria-label="Filter inventory">'+filters+'</div>'+
       (groups.some(group=>group.items.length)||(!one&&groups.length)?'':'<p class="oi-none">No items match this filter.</p>')+groups.map(group=>'<section class="oi-group">'+(one?'':'<header><h3>'+groupName(group.group)+'</h3></header>')+
         (one?group.items.map(line).join(''):groupRows(group))+(group.group==='products'?button('Add my own product','openingCustom')+(!group.items.length && filter==='all'?button('Open Services','openingServices'):''):'')+'</section>').join('')+
       (!one && !groups.some(group=>group.group==='products')?button('Add my own product','openingCustom'):'');

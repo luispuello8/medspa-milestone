@@ -1,0 +1,42 @@
+/* The filter standard (Build 164): at most three pills, then a sliders button that opens every choice.
+   The button looks like the one Services already uses (.fd-filter-icon). See filter-standard.js. */
+:is(#app,#layers) [data-category-filter].cf-row { overflow: visible; }
+:is(#app,#layers) [data-category-filter] > button[hidden] { display: none !important; }
+:is(#app,#layers) [data-category-filter][data-filter-into] { display: none; }
+:is(#app,#layers) [data-category-filter] > button.cf-more {
+  display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; min-height: 44px;
+  margin: 0 0 0 auto; padding: 0; border: 1px solid #dcc2ca; border-radius: 50%;
+  background: #f8edf0; color: #82465d; cursor: pointer;
+}
+:is(#app,#layers) [data-category-filter] > button.cf-more svg { width: 20px; height: 20px; pointer-events: none; }
+:is(#app,#layers) [data-category-filter] > button.cf-more:is(.is-on, [aria-expanded="true"]) { background: #7c3f58; border-color: #7c3f58; color: #fff; }
+
+.cf-pop {
+  position: fixed; z-index: 80; box-sizing: border-box; width: min(18rem, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain; padding: 6px;
+  background: #fff; border: 1px solid #e8ddd4; border-radius: 20px;
+  box-shadow: 0 18px 40px -16px rgb(38 30 27 / 38%), 0 2px 6px rgb(38 30 27 / 8%);
+  font: 500 15px/1.3 var(--sans, Inter, system-ui, sans-serif); color: #261e1b;
+  animation: cf-in .16s ease-out;
+}
+.cf-pop .cf-section + .cf-section { margin-top: 4px; padding-top: 4px; border-top: 1px solid #efe7df; }
+.cf-pop .cf-title { margin: 8px 10px 4px; font: 700 11px/1.2 var(--sans, Inter, system-ui, sans-serif); letter-spacing: .12em; text-transform: uppercase; color: #7e4f67; }
+.cf-pop .cf-option {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto 16px; align-items: center; gap: 10px;
+  box-sizing: border-box; width: 100%; min-height: 44px; margin: 0; padding: 8px 10px;
+  border: 0; border-radius: 14px; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer;
+}
+.cf-pop .cf-option[aria-pressed="true"] { background: #f4eaef; color: #52233b; font-weight: 700; }
+.cf-pop .cf-option small { color: #786b65; font: 600 13px/1 var(--sans, Inter, system-ui, sans-serif); font-variant-numeric: tabular-nums; }
+.cf-pop .cf-option i { font-style: normal; font-weight: 700; color: #52233b; }
+.cf-pop .cf-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 6px 6px; }
+.cf-pop .cf-chips button {
+  min-height: 44px; margin: 0; padding: 8px 14px; border: 1px solid #cbbdb3; border-radius: 999px;
+  background: #fffaf4; color: #53313f; font: 600 14px/1.3 var(--sans, Inter, system-ui, sans-serif); cursor: pointer;
+}
+.cf-pop .cf-chips button[aria-pressed="true"] { background: #552537; border-color: #552537; color: #fff; }
+.cf-pop button:focus-visible { outline: 2px solid #714353; outline-offset: 1px; }
+@keyframes cf-in { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .cf-pop { animation: none; } }
+/* Opening inventory's row was a sideways-scrolling rail that bled to the sheet's edges; it no longer scrolls, so it lines up with the text. */
+#layers .oi-views[data-category-filter] { margin-inline: 0; }

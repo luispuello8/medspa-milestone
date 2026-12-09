@@ -3,7 +3,7 @@
   'use strict';
   document.addEventListener('click', function (event) {
     const button = event.target.closest('[data-category-filter] > button');
-    if (!button) return;
+    if (!button || button.classList.contains('cf-more')) return;
     const label = button.parentElement.getAttribute('aria-label');
     const layer = button.closest('.c-layer') || document.getElementById('stage');
     const wasFocused = document.activeElement === button;

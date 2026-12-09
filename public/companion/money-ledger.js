@@ -136,8 +136,11 @@
     if (cons.length) categories.push(['consumables', 'Consumables']);
     if (!categories.some(([key]) => key === categoryByPane[pane])) categoryByPane[pane] = '';
     const selected = categoryByPane[pane];
+    /* How many rows each choice shows, for the list behind the filter button (the filter standard, Build 164). */
+    const lineCount = key => key === 'consumables' ? cons.length : key ? (groups.find(group => group.key === key)?.lines.length || 0) :
+      groups.reduce((n, group) => n + group.lines.length, 0) + cons.length;
     const filters = categories.length > 1 ? '<div data-category-filter role="group" aria-label="Filter costs by category">' +
-      [['', 'All'], ...categories].map(([key, label]) => '<button type="button" data-cx="moneyCategory" data-id="'+esc(key)+'" aria-pressed="'+(selected === key)+'">'+esc(label)+'</button>').join('') + '</div>' : '';
+      [['', 'All'], ...categories].map(([key, label]) => '<button type="button" data-cx="moneyCategory" data-id="'+esc(key)+'" data-count="'+lineCount(key)+'" aria-pressed="'+(selected === key)+'">'+esc(label)+'</button>').join('') + '</div>' : '';
     const visibleGroups = groups.filter(group => !selected || selected === group.key);
     const list=visibleGroups.map(group=>{
       const key=pane+'-'+group.key, [title,lead]=TITLES[pane][group.key]||[group.label,''], n=group.lines.length;

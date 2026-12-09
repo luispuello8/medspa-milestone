@@ -66,7 +66,7 @@ async function check(browser,width,f) {
     await records();await selectRow('attention').click();await top().locator('[data-ts=stand][data-value=done]').click();
     await page.waitForFunction(id=>MMCompanionHost.guide().comply.some(x=>x.id===id&&x.status==='onfile'),row.id);await close();
     await page.reload();await nav('milestone');await page.getByRole('button',{name:'Service Safety',exact:true}).click();
-    await records();await page.getByRole('button',{name:'All records',exact:true}).click();
+    await records();await page.getByRole('group',{name:'Safety views'}).getByRole('button',{name:'All',exact:true}).click();
     const group=page.locator('[data-ss-panel=records] details.task-service',{has:page.locator('[data-id="'+row.id+'"]')});await group.locator(':scope > summary').click();
     assert.match(await selectRow('records').innerText(),/On file/);
     assert.equal(await page.locator('[data-safety-section=records]').count(),1);assert.equal(await page.getByText('Full safety guide',{exact:true}).count(),1);

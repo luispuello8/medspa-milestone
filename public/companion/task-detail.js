@@ -155,10 +155,11 @@
     for(const [key,q] of Object.entries(g.roadmap.questionAnswers||{})){
       if(q.answer && items.some(i=>key.startsWith(i.id+'#')))notes.push(fact(q.label || 'Saved answer',q.answer));
     }
-    const views=[['attention','Needs attention',unresolved || '<p>No open items in your current list.</p>'],['records','All records',allRecords || '<p>Your practice records will appear here.</p>'],['notes','My notes',notes.join('') || '<p>Your saved safety notes and answers will appear here.</p>']];
+    /* Short names so the three views fit on one row at phone width (the filter standard, Build 164). */
+    const views=[['attention','To check',unresolved || '<p>No open items in your current list.</p>'],['records','All',allRecords ||'<p>Your practice records will appear here.</p>'],['notes','My notes',notes.join('') || '<p>Your saved safety notes and answers will appear here.</p>']];
     return '<section class="task-record task-safety"><p class="oi-lead">What to confirm before your first client.</p>'+
       '<div data-category-filter class="oi-filters" role="group" aria-label="Safety views">'+views.map(([key,label])=>'<button type="button" data-ss-view="'+key+'" aria-pressed="'+(key==='attention')+'">'+label+'</button>').join('')+'</div>'+
-      views.map(([key,label,body])=>'<section aria-label="'+label+'" data-ss-panel="'+key+'"'+(key==='attention'?'':' hidden')+'>'+body+'</section>').join('')+'</section>';
+      views.map(([key,label,body])=>'<section aria-label="'+({attention:'Needs attention',records:'All records'}[key]||label)+'" data-ss-panel="'+key+'"'+(key==='attention'?'':' hidden')+'>'+body+'</section>').join('')+'</section>';
   };
   document.addEventListener('click',event=>{
     const tab=event.target.closest('[data-ss-view]');

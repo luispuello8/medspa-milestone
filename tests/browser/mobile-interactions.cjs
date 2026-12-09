@@ -25,7 +25,8 @@ async function check(browser, width, fixture) {
   const inventory = async () => {
     await page.locator('nav [data-v=today]').click();
     await page.locator('[data-cx=todayInventory]').click();
-    await top().locator('[data-oi-view=content]').click();
+    // Build 164: Content creation sits behind the row's filter button (the filter standard).
+    await top().locator('.oi-views .cf-more').click(); await page.locator('.cf-pop').getByRole('button',{name:/^Content creation/}).click();
   };
   const close = async () => {
     const count = await page.locator('.c-layer.is-open').count();
@@ -127,7 +128,9 @@ async function check(browser, width, fixture) {
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1));
     await page.locator('nav [data-menu-slot]').click();
     const menuFilter=page.getByRole('group',{name:'Filter menu by category'});
-    await menuFilter.getByRole('button',{name:'Add-ons',exact:true}).click();
+    // Build 164: at 320 px Add-ons may sit behind the row's filter button.
+    if (await menuFilter.getByRole('button',{name:'Add-ons',exact:true}).isVisible()) await menuFilter.getByRole('button',{name:'Add-ons',exact:true}).click();
+    else { await menuFilter.locator('.cf-more').click(); await page.locator('.cf-pop').getByRole('button',{name:/^Add-ons/}).click(); }
     assert.equal(await page.locator('.tm-studio .tm-cat:visible').count(),1);
     await money();
     await page.getByRole('button',{name:'Report a bug'}).click();

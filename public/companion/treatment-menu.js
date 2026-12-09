@@ -222,7 +222,7 @@
       const categories=[...populated.map(service=>service.name),'Add-ons',...(treatments.length?['Packages']:[])];
       if (added || !categories.includes(menuCategory)) menuCategory='';
       const filters=categories.length>1?'<div data-category-filter role="group" aria-label="Filter menu by category">'+
-        ['',...categories].map(category=>'<button type="button" data-menu-category="'+e(category)+'" aria-pressed="'+(menuCategory===category)+'">'+e(category || 'All')+'</button>').join('')+'</div>':'';
+        ['',...categories].map(category=>'<button type="button" data-menu-category="'+e(category)+'" aria-pressed="'+(menuCategory===category)+'">'+e(category || 'All')+'</button>').join('')+'</div>':'';   // at most three show; the rest open from the filter button (filter-standard.js)
       const cats=populated.map(s=>{
         const items=treatments.filter(o=>o.service===s.id);
         return section(s.name,items.map(o=>card(o,vision,true)).join('')+add('menu-add-service',s.id,'Add a service','Add a service to '+s.name),items.length);
