@@ -218,8 +218,11 @@ async function rows(browser, width, f) {
     // Build 154: her menu counts, so the brands it uses (Face Reality) come first; Circadia keeps its own row and link.
     const circadia = list.locator('.td-stock-row').filter({has: page.locator('strong', {hasText: /^Circadia$/})});
     assert.match(await circadia.locator('a').first().getAttribute('href'), /^https:\/\/circadia\.com\//);
-    // The founder, December 8: a small milestone tag, no Save portal and no Open milestone button.
-    assert.match(await page.text(circadia.locator('.su-tag')), /^06 · Vendors/i);
+    // The founder, December 8: a small milestone tag, no Save portal and no Open milestone button. Build 178: the tag
+    // shows once above the list, and each row asks "Account open?" (No, Pending, Yes) instead.
+    assert.match(await page.text(list.locator('.su-head .su-tag')), /^06 · Vendors/i);
+    assert.equal(await list.locator('.su-row .su-tag').count(), 0);
+    assert.match(await page.text(circadia.locator('.su-account')), /Account open\?\s*No\s*Pending\s*Yes/);
     assert.equal(await list.getByRole('button', {name: /Save portal|Edit portal|Open milestone/}).count(), 0);
     await page.locator('[data-cx=suitePane][data-id=inventory]').click();
     const inv = page.locator('#stage [data-suite-inventory]');

@@ -21,7 +21,8 @@
                        purchasing ledger shows it happened), 'choice' (a decision made), 'record' (on file),
                        'inventory' (her opening list shows it happened), 'menu' (her menu already answers it;
                        `answeredBy` then says how, in words for a screen), 'records' (the step that checks her
-                       records: every one is on file or set aside, so it completed itself)
+                       records: every one is on file or set aside, so it completed itself), 'suppliers' (the first
+                       supplier account step: a supplier she marked Yes on My Suite; `answeredBy` names them)
      tile, group, phase   where it is shown. `phase: 'opening-week'` is a time, not a tile: the item still has one tile
      why               what it makes possible. whyFirst: why it stands where it does in the order
      waitsOn[]         open items that usually come first. With `headsUp`, a warning. NEVER a lock: she may pin anything
@@ -94,6 +95,9 @@
   const FOLLOW_UP = ['step:space-included', 'step:space-landlord', 'step:space-review', 'step:space-zoning', 'step:sup-terms', 'step:room-device',
     'step:adviser-call', 'step:biz-register', 'step:sup-apply', 'step:fr-cert', 'step:open-test'];
   const MAX_CALLBACKS = 200, MAX_REPLIES = 250;
+  /* Build 178: her account with each supplier (My Suite › Suppliers) is the answer to one question of the first supplier
+     account step, per supplier: 'step:sup-apply#account@brand:circadia'. See G.setSupplierAccount. */
+  const SUPPLY = 'step:sup-apply', ACCOUNT = 'account', ACCOUNT_LABEL = 'Account open?';
   const QUESTION = /^[a-z][a-z0-9-]{0,65}$/;
   const keyOf = (id, target, question) => id + (question ? '#' + question : '') + (target ? '@' + target : '');
   const splitKey = key => {
@@ -334,6 +338,12 @@
     const menuLines = menuSkincare.map(u => u.brandName).filter((name, i, all) => name && all.indexOf(name) === i);
     const menuCount = menuSkincare.length + (menuSkincare.length === 1 ? ' product' : ' products');
     const menuAnswers = !menuSkincare.length ? {} : { 'dec:skincare': 'On your menu: ' + (menuLines.length ? menuLines.join(', ') : menuCount), 'step:sup-list': 'On your menu: ' + menuCount };
+    /* Build 178: a supplier she marked Yes (account open) on My Suite › Suppliers means she has her first supplier
+       account. Read from her answers each time and never saved: marking it No again opens the step again. Her own
+       tick, if she made one, still stands. */
+    const accountAnswers = t.obj(slice.questionAnswers), accountsOpen = Object.keys(accountAnswers)
+      .filter(key => key.indexOf(SUPPLY + '#' + ACCOUNT + '@') === 0 && accountAnswers[key].state === 'answered' && accountAnswers[key].answer === 'Yes')
+      .map(key => accountAnswers[key].party || splitKey(key).target);
     const recordRows = t.arr(guide.comply), recordsSettled = recordRows.length > 0 && recordRows.every(r => r.status === 'na' || (r.status === 'onfile' && !r.expired));
     t.arr(guide.areas).forEach(a => {
       // The look of her brand is chosen in Candle 01 Vision, not as a launch task (the founder, Ember brief).
@@ -354,8 +364,9 @@
            she has is on file (and not expired) or set aside, and open again the moment one of them is not. Read
            from her records each time and never saved. Her own tick, if she made one, still stands. */
         const byRecords = !s.done && !inventoryDone && !byMenu && s.id === cfg.recordsStep && recordsSettled;
-        add(def, { kind: 'step', title: s.title, how: s.how, minutes: s.minutes, areaId: a.id, required: !s.canWait, done: s.done || inventoryDone || !!byMenu || byRecords, completionSource: inventoryDone?'inventory':byMenu ? 'menu' : byRecords ? 'records' : !s.done ? '' : staged ? 'purchase' : s.fromAssessment ? 'foundation' : 'you', completedOn: s.doneOn || '',
-          ...(byMenu ? { answeredBy: byMenu } : {}),
+        const byAccount = !s.done && !inventoryDone && !byMenu && !byRecords && s.id === SUPPLY && accountsOpen.length > 0;
+        add(def, { kind: 'step', title: s.title, how: s.how, minutes: s.minutes, areaId: a.id, required: !s.canWait, done: s.done || inventoryDone || !!byMenu || byRecords || byAccount, completionSource: inventoryDone?'inventory':byMenu ? 'menu' : byRecords ? 'records' : byAccount ? 'suppliers' : !s.done ? '' : staged ? 'purchase' : s.fromAssessment ? 'foundation' : 'you', completedOn: s.doneOn || '',
+          ...(byMenu ? { answeredBy: byMenu } : byAccount ? { answeredBy: 'Account open: ' + accountsOpen.join(', ') } : {}),
           // Her own date, exactly as she gave it. The earlier journey capped it at her opening day; here it is kept.
           due: t.obj(progress.steps[s.id]).due || '', link: s.link, linkLabel: s.linkLabel, decisionId: s.decisionId, who: s.who, usual: typeof def.offsetDays === 'number' ? def.offsetDays : 14 });
       });
@@ -647,6 +658,23 @@
         addReply(ctx, entry);
       });
       if (ctx.slice.callbacks && !Object.keys(ctx.slice.callbacks).length) delete ctx.slice.callbacks;
+    },
+    /* Build 178: her account with one supplier, as she says on My Suite › Suppliers:
+       G.setSupplierAccount(plan, K, target, state, on, name). `target` is the supplier: 'brand:circadia', or
+       'vendor:<name>' for one that is not in the brand list. state 'yes' (the account is open), 'pending' (she applied
+       and is waiting: a check-back on the day the Ask and wait sheet calls "In a week", shown on Today when due), 'no'
+       (no account with them), or '' (Undo: no answer). Kept as the answer to the question 'account' of the first
+       supplier account step for that supplier, the record every task's answers use, so it stays on her device like
+       them. Nothing new is saved. */
+    setSupplierAccount(ctx, target, state, on, name) {
+      const t = ctx.tools, K = ctx.knowledge;
+      if (typeof target !== 'string' || !TARGET.test(target) || !t.isDate(on)) return;
+      if (!state) { commands.clearMilestoneAnswer(ctx, SUPPLY, ACCOUNT, target); return; }
+      const answer = { yes: 'Yes', no: 'No' }[state], week = t.obj(t.obj(t.obj(K.connect).sheet).check).weekDays;
+      if (!answer && (state !== 'pending' || !Number.isInteger(week))) return;
+      const values = answer ? { label: ACCOUNT_LABEL, state: 'answered', answer: answer } : { label: ACCOUNT_LABEL, state: 'confirm', date: t.addDays(on, week) };
+      if (typeof name === 'string' && name.trim()) values.party = name;
+      commands.saveMilestoneAnswer(ctx, SUPPLY, ACCOUNT, target, values, on);
     },
     /* What the person said: G.logCallbackReply(plan, K, taskId, on, answer, target). It closes that one follow-up
        and keeps the answer in her log. It does not complete the task: that stays her tick. */

@@ -16,6 +16,31 @@
   },
   "builds": [
     {
+      "build": 178,
+      "date": "2026-12-09",
+      "by": "Claude",
+      "title": "Account open? No, Pending or Yes on each supplier",
+      "review": "founder",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "My Suite, Suppliers: each supplier asks \"Account open?\" with No, Pending and Yes. One tap saves it; tap it again to undo.",
+        "Pending shows when to check in (a week later). Today reminds you that day.",
+        "Yes counts: \"Apply for your first supplier account\" is done, and the Vendors milestone moves.",
+        "The Vendors tag shows once at the top, with how many accounts are open or pending, instead of on every row."
+      ],
+      "known": [
+        "Not checked on a physical iPhone.",
+        "Like your other task answers, what you mark stays on the device you marked it on."
+      ],
+      "toTest": [
+        "My Suite, Suppliers: tap Pending on one supplier and Yes on another. The top says \"1 open · 1 pending\".",
+        "My Road, Vendors: \"Apply for your first supplier account\" shows as done.",
+        "Tap the Yes again: it comes off and the step opens again."
+      ]
+    },
+    {
       "build": 177,
       "date": "2026-12-09",
       "by": "Claude",

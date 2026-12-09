@@ -24,28 +24,62 @@
     for(const t of task?.targets||[])names.add(t.label);
     return [...names];
   };
+  /* Build 178 (the founder, December 9: "we need to have an option yes no pending"). Per supplier: Account open?
+     No · Pending · Yes. One tap saves (G.setSupplierAccount); a tap on the pressed one is Undo. Nothing is pressed until
+     she says: not knowing is not No. Pending brings a check-back a week later, on Today when it is due. A Yes completes
+     "Apply for your first supplier account". The milestone tag shows once, above the list, not on every row. */
+  const ACCOUNT=[['no','No'],['pending','Pending'],['yes','Yes']];
+  ui.supplierTarget=name=>{
+    const brand=ui.K.brands.find(b=>b.name.toLowerCase()===String(name).toLowerCase());
+    return brand?brand.id:'vendor:'+String(name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,33);
+  };
+  ui.supplierAccount=(g,target)=>{
+    const a=(g.roadmap.questionAnswers||{})['step:sup-apply#account@'+target];
+    return !a?'':a.state==='confirm'?'pending':a.answer==='Yes'?'yes':a.answer==='No'?'no':'';
+  };
   ui.suppliersContent=g=>{
-    const task=g.roadmap.items.find(i=>i.id==='step:sup-apply'), summary=g.today.shortcuts.suppliers;
+    const task=g.roadmap.items.find(i=>i.id==='step:sup-apply'), summary=g.today.shortcuts.suppliers, write=ui.host.canWrite();
     const chapter=g.homeJourney.chapters.find(c=>c.id==='vendors'), tag=chapter?'<span class="su-tag">'+esc(String(chapter.n).padStart(2,'0')+' · '+(chapter.label||'Vendors'))+'</span>':'';
-    const links=ui.supplierNames(g).map(name=>{
-      const brand=ui.K.brands.find(b=>b.name.toLowerCase()===name.toLowerCase());
+    const names=ui.supplierNames(g), states=names.map(name=>ui.supplierAccount(g,ui.supplierTarget(name)));
+    const links=names.map((name,at)=>{
+      const brand=ui.K.brands.find(b=>b.name.toLowerCase()===name.toLowerCase()), target=ui.supplierTarget(name), state=states[at];
       const saved=g.today.portals[brand?.id];
       const url=saved || brand?.source || g.shop.needs.find(n=>n.product?.record?.vendor.split(' / ')[0]===name)?.product?.record.source;
       const source=summary.brands.find(b=>b.name===name);
       const stage=source && source.status==='ordered'?'Ordered':'';
-      return row(name,[source?.line,stage].filter(Boolean).join(' · '),'<div class="su-acts">'+(url?ui.link(url,saved?'Open pro portal ↗':'Open supplier ↗'):'')+tag+'</div>');
+      const back=state==='pending'?(task?.followUps||[]).find(f=>f.key==='step:sup-apply#account@'+target):null;
+      const detail=[source?.line,stage].filter(Boolean).join(' · ');
+      return '<div class="td-stock-row su-row" data-supplier="'+esc(target)+'"><div><strong>'+esc(name)+'</strong>'+(detail?'<small>'+esc(detail)+'</small>':'')+'</div>'+
+        '<div class="su-acts">'+(url?ui.link(url,saved?'Open pro portal ↗':'Open supplier ↗'):'')+'</div>'+
+        '<div class="su-account" role="group" aria-label="'+esc(name)+': account open?"><span>Account open?</span><div>'+ACCOUNT.map(([id,label])=>
+          '<button type="button" data-cx="supplierAccount" data-id="'+esc(target)+'" data-state="'+id+'" aria-pressed="'+(state===id)+'"'+(write?'':' disabled')+'>'+label+'</button>').join('')+'</div></div>'+
+        (back?'<small class="su-check">Waiting to hear back · Check in '+esc(ui.date(back.date))+'</small>':'')+'</div>';
     });
+    const open=states.filter(s=>s==='yes').length, waiting=states.filter(s=>s==='pending').length;
+    const tally=[open?open+' open':'',waiting?waiting+' pending':''].filter(Boolean).join(' · ');
+    const head=links.length&&(tag||tally)?'<div class="su-head">'+tag+(tally?'<small>'+esc(tally)+'</small>':'')+'</div>':'';
     const waste=g.roadmap.items.find(i=>i.id==='comp:waste');
     const provider=waste && ui.G.milestoneAnswers(g,waste.id)?.questions.find(q=>q.id==='prompt-1' && q.state==='answered')?.answer;
     // No suppliers yet: they come from the products she picks in Services, so the empty state goes there (Build 174).
     const none='<div class="su-empty">'+empty('Your suppliers come from the products you pick in Services. Each one shows here with its link.')+
       (ui.host.canWrite()?button('Choose products in Services','suppliersServices','','primary'):'')+'</div>';
-    return (links.join('')||none)+
+    return head+(links.join('')||none)+
       (waste?row('Sharps pickup',provider || 'Pickup or mail-back arrangement',button('View arrangement','safetyItem',waste.id)):'')+
-      (task?caption('Wholesale application')+row(task.title,task.done?'On file':task.state==='waiting'?'Waiting to hear back':task.tileLabel,'<button class="cx-button" data-act="week-item" data-v="step:sup-apply">Open application</button>'):'')+
-      (task?.followUps||[]).map(f=>row(f.targetLabel||task.title,'Waiting to hear back · Check in '+ui.date(f.date),button('Log reply','callbackReply',f.key))).join('');
+      (task?caption('Wholesale application')+row(task.title,task.done?(task.answeredBy||'On file'):task.state==='waiting'?'Waiting to hear back':task.tileLabel,'<button class="cx-button" data-act="week-item" data-v="step:sup-apply">Open application</button>'):'')+
+      (task?.followUps||[]).filter(f=>f.question!=='account').map(f=>row(f.targetLabel||task.title,'Waiting to hear back · Check in '+ui.date(f.date),button('Log reply','callbackReply',f.key))).join('');
   };
   ui.actions.todaySuppliers=()=>drawer('My suppliers',ui.suppliersContent);
+  ui.actions.supplierAccount=(target,button)=>{
+    if(!ui.host.canWrite())return;
+    const g=ui.guide(), name=ui.supplierNames(g).find(n=>ui.supplierTarget(n)===target), pick=button?.dataset.state||'';
+    if(!name||!ACCOUNT.some(([id])=>id===pick))return;
+    const next=ui.supplierAccount(g,target)===pick?'':pick;
+    ui.host.change(p=>ui.G.setSupplierAccount(p,ui.K,target,next,ui.host.today(),name));
+    ui.host.refresh();
+    document.querySelector('[data-home-list].is-open')?._render();
+    const again=[...document.querySelectorAll('[data-cx=supplierAccount]')].find(b=>b.dataset.id===target&&b.dataset.state===pick);
+    again?.focus({preventScroll:true});
+  };
   // From the empty Suppliers part (My Suite, or its sheet): Services, with the sheet closed first.
   ui.actions.suppliersServices=()=>{
     const sheet=[...document.querySelectorAll('.c-layer.is-open')].pop();

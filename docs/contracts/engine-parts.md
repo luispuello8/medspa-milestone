@@ -470,6 +470,7 @@ One follow-up is one answer she is owed by one party. Its key is the task id, or
 | `G.nudgeCallback(plan, K, key, on, nextDate)` | She tried and heard nothing: counts the try once that day and moves that follow-up to the next date. Other parties are untouched |
 | `G.deferOpeningService(plan, K, catalogId, on)` | Moves a service or treatment to For later and closes the follow-ups that were only about it |
 | `G.logCallbackReply(plan, K, taskId, on, answer, target, question)` | Keeps what the person said and closes that one follow-up. The task stays open until she ticks it. A second tap with the same words is one reply |
+| `G.setSupplierAccount(plan, K, target, state, on, name)` | Her account with one supplier, from My Suite › Suppliers: `state` 'yes', 'pending' (a check-back a week later), 'no', or '' (Undo). Saved as the answer to question `account` of `step:sup-apply` for that supplier (Build 178) |
 | `G.answerSuiteQuestions(plan, K, taskId, suiteId, answers, on)` | Sprint 2. Answers to the questions of "Ask what the rent includes" for one suite: `{ rent: { rent, deposit }, utilities: { choice, rate }, laundry: { choice, unit, rate, loads }, sink: { choice }, license: { choice } }`, any with `followUp: date` when the choice is `confirm`. Questions she did not answer stay as they were. Each answer is dated in her log once (as the reply that closed its follow-up when there was one). Never completes the task |
 | `G.recordSuiteTerms(plan, K, suiteId, values, on, summary, question)` | Saves a suite's terms (`G.setSpace`) and a dated `terms` entry in her log. Nothing changes if the terms are the same |
 | `G.spacePickPreview(input, suiteId)` | What choosing that suite would change in Money, before she chooses: `{ space, rows[{ id, label, before, after, conflict }], monthlyBefore, monthlyAfter, changes }`. Saves nothing |
@@ -1013,3 +1014,12 @@ Build 175 uses engine 1.8.48, guide 49 and plan format 15. On December 9 the fou
 - **Two new Foundation answers.** `strategy` and `priority` in `connect.foundation.fields`, both `edit: 'answer'`, written with `G.setFoundation(plan, K, id, value)` and kept as choice ids in `plan.ext.foundation`. Each field gives its words as `choices`. My Profile now counts 14.
 - **The direction part** (section 3.6a): `g.direction`, her treatments in her strategy's order with one reason each for Ember. It reads `money.left`; it computes nothing new about money.
 - The screens, the 8 questions and the ceremony are in `docs/contracts/candle-00.md`.
+
+## Build 178: her account with each supplier
+
+Build 178 uses engine 1.8.49, guide 49 and plan format 15. Nothing new is saved. On December 9 the founder asked for "an option yes no pending" on each supplier in My Suite › Suppliers.
+
+- **The write.** `G.setSupplierAccount(plan, K, target, state, on, name)`. `target` is the supplier: its brand id (`brand:circadia`), or `vendor:<name>` for a supplier that is not in the brand list. `state` is `'yes'`, `'pending'`, `'no'` or `''` (Undo, no answer). It is the answer to the question `account` of `step:sup-apply` for that supplier, kept where every task's answers are (`plan.ext.roadmap.questionAnswers`, key `step:sup-apply#account@<target>`, label "Account open?", answer "Yes" or "No", or state `confirm` for Pending). Like those answers it stays on her device and is left out of the shareable plan.
+- **Pending** schedules a check-back on the day the Ask and wait sheet calls "In a week" (`connect.sheet.check.weekDays`). It is a follow-up on `step:sup-apply` for that supplier, so Today shows it when it is due, and the step reads Applied · Waiting (the Ask and wait sheet, when it is not asked per suite, now counts every party's follow-up).
+- **Yes** completes "Apply for your first supplier account", read from her answers each time: `completionSource: 'suppliers'`, `answeredBy: 'Account open: Circadia, …'`. Marking every supplier No or Undo opens the step again; her own tick still stands. The Vendors candle counts it like any finished step.
+- **Unknown is not No.** A supplier she has not answered has no pill pressed and is not counted.

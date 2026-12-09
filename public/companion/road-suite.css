@@ -142,3 +142,25 @@ button.mr-chip{border:1px solid #c9dccb;background:var(--tint-sage-card);color:v
 #stage .th-home[data-view=journey] .th-profile summary>:is(img,span){display:none}
 #stage .th-home[data-view=journey] .th-profile summary::before{content:"";width:23px;height:23px;background:var(--plum-primary);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='3.5'/%3E%3Cpath d='M4.5 20a7.5 7.5 0 0 1 15 0Z'/%3E%3C/svg%3E") center/contain no-repeat}
 html:has(.th-home[data-view=journey]) .c-nav button,html[data-tab=suite] .c-nav button{font-family:var(--font-ui)}
+
+/* Build 178: per supplier, "Account open?" No · Pending · Yes, one tap each. The milestone tag shows once, above. */
+.su-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 2px}
+.su-head small{font:600 12.5px/1.3 var(--font-ui);color:#6e5d64}
+.td-stock-row.su-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:10px 12px;padding:14px 0}
+.td-stock-row.su-row>div:first-child{min-width:0}
+.su-row .su-account{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.su-account>span{font:600 12.5px/1.2 var(--font-ui);color:#6e5d64}
+.su-account>div{display:inline-flex;gap:6px}
+.su-account button{min-height:36px;min-width:62px;padding:0 12px;border:1px solid var(--border-whisper,#e5d8ce);border-radius:99px;background:#fffdf8;color:#4a2c3a;font:600 12.5px/1 var(--font-ui);cursor:pointer}
+.su-account button[aria-pressed=true]{border-width:1.5px}
+.su-account button[data-state=yes][aria-pressed=true]{background:#e3eddf;border-color:#789178;color:#24553a}
+.su-account button[data-state=pending][aria-pressed=true]{background:#fbf0d9;border-color:#d9b66f;color:#7c5311}
+.su-account button[data-state=no][aria-pressed=true]{background:#efe7ec;border-color:#a98b9a;color:#541e32}
+.su-account button:disabled{opacity:.55;cursor:default}
+.su-row .su-check{grid-column:1/-1;margin-top:-4px;font:500 12px/1.35 var(--font-ui);color:#7c5311}
+@media(min-width:720px){
+  .td-stock-row.su-row{grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px 18px}
+  .su-row .su-account{grid-column:2;grid-row:1;justify-content:flex-end}
+  .su-row .su-acts{grid-column:3;grid-row:1}
+  .su-row .su-check{margin-top:0}
+}

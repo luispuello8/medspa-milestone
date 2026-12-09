@@ -621,7 +621,9 @@
       const answers = t.obj(road.questionAnswers);
 
       const view = at => {
-        const mine = t.arr(i.followUps).filter(f => (f.target || '') === at), first = mine.find(f => f.key === keyOf(i.id, at, waitQ)) || mine[0] || null;
+        // A sheet that is not asked per suite waits on every party she asked (Build 178: a supplier she marked Pending
+        // on My Suite is a follow-up for that supplier, and the step reads Applied · Waiting).
+        const mine = t.arr(i.followUps).filter(f => (f.target || '') === at || (!suites.length && !at)), first = mine.find(f => f.key === keyOf(i.id, at, waitQ)) || mine[0] || null;
         const started = !!(kwait && i.wait && i.wait.startedOn);
         // A reply she logged (Log reply on Today) closes that follow-up but never completes the task: she asked and heard
         // back, so the sheet stays on Asked and shows what they said until she taps the last pill (Build 158).
