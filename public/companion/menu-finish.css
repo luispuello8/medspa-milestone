@@ -316,3 +316,20 @@
 .tm-payback [aria-pressed]{border-radius:8px;min-width:44px}
 .tm-payback [aria-pressed=true]{color:#30211f;background:#f2e3cd}
 .tm-payback button:focus-visible{outline:2px solid #fddfaf;outline-offset:1px}
+/* Build 157, Add a service: From Services as picture tiles, open and one tap each; add-ons use the treatment card. */
+.mq-batch .mq-uses{display:grid;gap:8px;padding:8px 0 4px}
+.mq-batch .mq-uses .md-label{margin:0}
+.mq-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.md-form.mq-batch .mq-tile{position:relative;display:flex;align-items:center;gap:9px;min-width:0;min-height:56px;padding:6px 10px 6px 6px;border:1px solid #d6cebf;border-radius:14px;background:#fffdf8;color:#384b3c;text-align:left;font:inherit}
+.mq-tile>i{flex:0 0 42px;width:42px;height:42px;border-radius:10px;overflow:hidden;display:grid;background:#f3eee4}
+.mq-tile>i>*{width:100%!important;height:100%!important;min-width:0!important}
+.mq-tile img{object-fit:cover}
+.mq-tile span{min-width:0}
+.mq-tile small{display:block;font:500 .72rem/1.3 var(--sans);color:#6b6350}
+.mq-tile strong{display:block;font:600 .8rem/1.3 var(--sans);overflow-wrap:anywhere}
+.md-form.mq-batch .mq-tile[aria-pressed=true]{background:#e6eee3;border-color:#80977d;color:#234638}
+.mq-tile[aria-pressed=true]:after{content:'\2713';position:absolute;left:38px;top:2px;width:17px;height:17px;border-radius:50%;background:#335446;color:#fff;font:700 10px/17px var(--sans);text-align:center}
+.mq-batch .mq-uses [data-own-product]{justify-self:start;min-height:40px}
+.mq-batch .mq-addon .mq-times{margin:2px 0}
+.mq-addons:empty{display:none}
+.mq-batch .mq-none{margin:0;color:#6b6350;font:400 .84rem/1.4 var(--sans)}
