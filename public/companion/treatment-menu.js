@@ -281,7 +281,7 @@
         ? '<button type="button" class="cx-button primary" data-v-action="'+(choices.length===1?'menu-add-service':'menu-pick-service')+'" data-v-id="'+(choices.length===1?c.e(choices[0].id):'')+'">Price my first treatment</button>' : '';
       return '<aside class="mm-menu-receipt"><strong>Your vision is saved · '+qty(services.length,'service')+'</strong><span>'+services.map(s=>c.e(s.name)).join(' · ')+'</span><small>'+qty(snap.products,'product')+' and '+qty(snap.devices,'device')+' carried over.</small><p>'+(firstTreatment?'Give your first treatment a price and visit time. Money uses it as soon as you save it.':'Review your treatments. Money shows what each visit leaves after supplies.')+'</p>'+start+'<button class="mmv-text" type="button" data-v-action="edit-review-services">Back to Services</button></aside>'+view;
     }
-    /* Build 172: one editor per treatment. The pencil, Set price, Set time, the lock hint and Money's "Set price" all open
+    /* Build 173: one editor per treatment. The pencil, Set price, Set time, the lock hint and Money's "Set price" all open
        this sheet (menu-drawer.js); the older offering editor (facial-draft.js) stays for add-ons, packages and bundles.
        `focus` is 'missing' when she came to set the price or time: the box still empty takes the cursor. */
     function inlineEditor(vision,redraw,existing,focus=''){
@@ -315,7 +315,7 @@
         const slip=button.closest('.tm-payback');
         slip.querySelectorAll('[data-v-action="menu-pace"]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
         slip.querySelector('.tm-payback-result').innerHTML=paybackFigures();
-        // Build 172: "My Profits →" opens Profits at the pace she just picked.
+        // Build 173: "My Profits →" opens Profits at the pace she just picked.
         slip.querySelector('[data-cx="menuNumbers"]').dataset.id=String(pace);
       }
       else if(cmd==='menu-reorder'){

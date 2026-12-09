@@ -327,7 +327,7 @@ test('Profits: the founder\'s check (Build 98): $1,200 bills, a $65 facial with 
   assert.ok(at65.defaultPerWeek<=40, 'the default fits the 0 to 40 slider');
   const at95=G.profits(only,{edits:{[SINGLE]:{amount:95}}});
   assert.deepEqual([at95.treatments[0].leaves, at95.breakEvenPerWeek, at95.changes], [77, 4, [{id:SINGLE,amount:95}]]);
-  // The donut's two parts: fixed bills and projected profit, at 8 a week (the pace this check was written at; Build 172
+  // The donut's two parts: fixed bills and projected profit, at 8 a week (the pace this check was written at; Build 173
   // starts on 5, where $1,200 of bills is more than the month brings in and the donut draws only what it covers).
   const at8=G.profits(only,{perWeek:8}), split=Object.fromEntries(at8.split.map(s=>[s.key,s.amount]));
   assert.equal(split.bills, 1200);
@@ -336,7 +336,7 @@ test('Profits: the founder\'s check (Build 98): $1,200 bills, a $65 facial with 
   assert.deepEqual([at65.perWeek, at5.bills < 1200, at5.profit, at65.profit < 0], [5, true, 0, true], 'bills beyond the revenue are not drawn');
 });
 
-test('Profits default (Build 172): 5 visits a week, the pace My Menu starts on, whatever her bills or a missing supply cost', () => {
+test('Profits default (Build 173): 5 visits a week, the pace My Menu starts on, whatever her bills or a missing supply cost', () => {
   const base=G.setSupplyCost(lockedMenu(menu(vision(),{single:65})),K,SINGLE,18), g=guide(base,{answers:A({region:'Rhode Island'})});
   const only=JSON.parse(JSON.stringify(g)), v=only.money.verified.visit.draft||only.money.verified.visit;
   v.treatments=v.treatments.filter(r=>r.id===SINGLE); delete v.mix;

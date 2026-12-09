@@ -74,7 +74,7 @@ async function check(browser, width, motion = 'reduce') {
     } else await tap(button(ceremony,'Price my first treatment →'));
 
     const drawer = page.locator('.mq-batch'), detail = page.locator('.mq-detail');
-    // Build 172: the family names are the services' own, the same as in Services and My Menu.
+    // Build 173: the family names are the services' own, the same as in Services and My Menu.
     assert.match(await drawer.locator('.mq-filter-list').textContent(),/Chemical peels/);
     assert.doesNotMatch(await drawer.locator('.mq-filter-list').textContent(),/Exfoliation & Peels|Laser & Energy|Body Treatments/);
     assert.equal(await drawer.locator('.mq-rail [aria-pressed=true]').getAttribute('data-family'),'skin');

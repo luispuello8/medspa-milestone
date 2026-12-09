@@ -16,6 +16,38 @@
   },
   "builds": [
     {
+      "build": 173,
+      "date": "2026-12-09",
+      "by": "Claude",
+      "title": "Drag your plan, back to Today in a double tap, and the audit ideas",
+      "review": "founder",
+      "engine": "1.8.47",
+      "guide": "2026-12-09.guide.48",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "My Road, Today's plan: hold a slot and drag it onto another to change the order. The first slot is Now. With a mouse it moves as soon as you drag; with a finger, hold it for a moment first, so a swipe still scrolls. A tap still opens the task.",
+        "A double tap on Today in the bottom bar takes you from My Road back to Today. One tap still takes you to the top.",
+        "Taking a step off Today (the × on a slot, or its Slot ✓) says so, with Undo.",
+        "When your pick is on Today, a delivery or follow-up due today shows under the card (\"Also today\"), with View today.",
+        "Slots show whole task names, at every phone size.",
+        "My Menu: every way into a treatment opens the same editor, which can also take it off your menu. Add a service asks for the visit time before adding (\"Set time for ...\"); a second tap adds it with \"time later\". Its families use the same names as Services.",
+        "Profits starts at your own visit mix, or 5 visits a week, the same pace as My Menu's payback line. \"My Profits\" opens on the 3, 5 or 8 a week you picked.",
+        "My Suite: Today's row says what Safety leads with (for example \"7 checks left\") and moves when you tick a check. \"Choose your suite first\" brings you back to the item. An empty Suppliers page has a button to Services. My Suite remembers your open lists and the part you were on. Messages sit just above the tab bar, never over the header."
+      ],
+      "known": [
+        "Not checked on a physical iPhone: dragging with a finger, the double tap on Today, the keyboard, and the tab bar in landscape.",
+        "The treatment editor no longer saves a treatment as a draft: it saves with a price and a time.",
+        "Some dropdowns remain: the state picker, the Money cost kind and update choices, and a few Services pickers."
+      ],
+      "toTest": [
+        "My Road: line up three steps, then hold the third slot and drag it onto the first. It becomes Now, and Today shows it.",
+        "On My Road, double tap Today in the bottom bar. You land on Today.",
+        "Take a step off Today with its ×, then tap Undo. It comes back in the same place.",
+        "My Menu: add a treatment with a price and no time. The button asks for the time first.",
+        "Today: the My Suite row counts the same checks as Safety. Tick one and come back."
+      ]
+    },
+    {
       "build": 172,
       "date": "2026-12-09",
       "by": "ChatGPT",

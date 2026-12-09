@@ -64,7 +64,7 @@ async function check(browser, width, f) {
       await page.screenshot({path:path.join(shots,'menu-payback.png')});
     }
     await slip.getByRole('button',{name:'See my monthly profit'}).click();
-    // Build 172: My Profits opens on a typical week at the pace she picked last on the slip (5 a week); it was the month.
+    // Build 173: My Profits opens on a typical week at the pace she picked last on the slip (5 a week); it was the month.
     assert.equal(await page.locator('[data-cx=profitPeriod][data-id=week]').getAttribute('aria-pressed'),'true');
     assert.match(await page.locator('#pc-heading').innerText(),/· 5 visits/);
     const moneyViews=page.getByRole('group',{name:'Money views'});

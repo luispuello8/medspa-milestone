@@ -1,4 +1,4 @@
-// Build 172 (the founder's live test, December 9): My Menu and Money, walked on a returning founder's plan.
+// Build 173 (the founder's live test, December 9): My Menu and Money, walked on a returning founder's plan.
 //  1. Add a service: with a price and no visit time the button first says "Set time for …" and takes her to the time
 //     box; nothing is added until she sets a time or taps again (then it says "time later"). Build 171 added it at once.
 //  2. One editor per treatment: Set time on My Menu, Set time in Money and the pencil all open the same sheet. It

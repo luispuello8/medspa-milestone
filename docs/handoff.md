@@ -2943,3 +2943,31 @@ On Build 168, a rapid double-click on the final Add button could activate My Sui
 ### Build 172 | Responsive sales page
 
 The sales page at /start uses a two-column offer and product preview at 1000 CSS pixels and wider. Tablets get wider features and calculator layouts from 700 pixels. Phones keep the original page order and full-width call to action. Desktop navigation jumps to the plan, calculator and questions. The same form uses the existing profit engine at every width. The page walk checks stacking and side-by-side placement alongside the existing price, attribution, comparison and calculator checks.
+
+### Claude | Build 173: drag and drop on Today's plan, the Today tab double tap, the audit ideas (December 9)
+
+**Spec** Lu (December 9): "when on home and my journey make things in the slot moveable drag and drop"; "if i double click on the home button it goes back to today"; and "go ahead and fix these" for the ideas list in the Build 171 audit report.
+**Base** Build 172 (ChatGPT's /start layout, 1a2695d), published by me the same day because its deploy stopped on the missing Cloudflare credential.
+**My Road** (`today.js`, `road-suite.css`, `today.css`)
+- Drag and drop on Today's plan: pointer events on `.mr-slot.is-movable`.
+  - A mouse or pen lifts after 6 px.
+  - A finger lifts after a 280 ms hold; moving first cancels, so the page scrolls.
+  - A non-passive touchmove stops the page scrolling once a slot is lifted.
+  - The click that ends a drag is swallowed.
+  - The order is kept in `today:cards` (this device), as before. Reorder stays for keyboard and screen reader use.
+- A double tap on `.c-nav [data-v=today]` while on My Road switches to Today (a capture listener; one tap is unchanged).
+- Undo on taking a step off Today (`roadRemove`, `roadUnpick`). "Also today" (`.tc-also`) under her pick, for a delivery, follow-up or item due today, opens today's day sheet.
+- Slots show whole names (no line clamp; the "1·" number hides at 360 px and below).
+**My Menu** (`menu-quick-add.js`, `menu-drawer.js`, `treatment-menu.js`, `money-ledger.js`, `engine/parts/profits.js`, engine 1.8.47)
+- Add a service asks for the time before adding.
+- One editor (`menu-drawer.js`) from every entry, with Remove from My Menu. The older sheet stays for add-ons, packages and bundles.
+- Profits' default visit pace is her mix, or 5 a week. "My Profits" carries the slip's 3, 5 or 8 a week.
+- Family names follow Services.
+**My Suite** (`inventory.js`, `my-suite.js`, `suite-record.js`, `today-drawers.js`, `undo-toast.js`, `search.css`, `road-suite.css`)
+- `ui.safetyLead` feeds both Safety's next step and Today's row.
+- "Choose your suite first" returns to the item (`ui.suiteFrom`).
+- The empty Suppliers page has "Choose products in Services".
+- Open lists survive tab changes, and the part she was on survives a reload (device memory).
+- Toasts sit above the tab bar, and at the top while a sheet is open.
+**Checks** `tests/browser/road-172.cjs`, `suite-172.cjs` and `menu-172.cjs`; each part fails on Build 171. Plus a unit test for the Profits default.
+**Not saved** No plan shape change; plan format 15.

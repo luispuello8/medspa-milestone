@@ -37,7 +37,7 @@
     });
     const waste=g.roadmap.items.find(i=>i.id==='comp:waste');
     const provider=waste && ui.G.milestoneAnswers(g,waste.id)?.questions.find(q=>q.id==='prompt-1' && q.state==='answered')?.answer;
-    // No suppliers yet: they come from the products she picks in Services, so the empty state goes there (Build 172).
+    // No suppliers yet: they come from the products she picks in Services, so the empty state goes there (Build 173).
     const none='<div class="su-empty">'+empty('Your suppliers come from the products you pick in Services. Each one shows here with its link.')+
       (ui.host.canWrite()?button('Choose products in Services','suppliersServices','','primary'):'')+'</div>';
     return (links.join('')||none)+
