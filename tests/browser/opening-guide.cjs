@@ -95,13 +95,15 @@ async function journey(browser, embedded) {
     await page.getByRole('button',{name:/^Build my vision/i}).click();
     await action('finish-service-vision').last().click();
     await page.getByRole('button',{name:'Price my first treatment →'}).click();
+    // Build 166: one treatment at a time; the second opens from My Menu's Add a service.
     const drawer=page.locator('.mq-batch');
     for(const [id,price] of [['trt:signature','95'],['trt:hydro','165']]) {
+      if(id==='trt:hydro')await page.locator('[data-v-action=menu-add-service][data-v-id=skin]').first().click();
       await drawer.locator('[data-visit="'+id+'"]').click();
-      const row=drawer.locator('[data-record="'+id+'"]');
-      await row.locator('[name=amount]').fill(price);await row.locator('[name=minutes]').fill('60');
+      await drawer.locator('[name=amount]').fill(price);await drawer.locator('[name=minutes]').fill('60');
+      await drawer.locator('footer button.is-ready').click();
+      await drawer.waitFor({state:'detached'});
     }
-    await drawer.getByRole('button',{name:'Add 2 to menu'}).click();
     await page.getByRole('button',{name:'See my monthly profit',exact:true}).click();
     await page.locator('[data-pf=calendar]:visible').first().fill('6');
     const sig=page.locator('.pf-card').filter({hasText:'Signature facial'});if(!await sig.locator('.pc-edit').evaluate(d=>d.open))await sig.locator('summary').first().click();

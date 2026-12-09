@@ -68,7 +68,8 @@ const liveStaging = process.env.MM_TEST_STAGING === '1';
       await drawer.locator('[name=name]').fill('Signature Facial');
       await drawer.locator('[name=amount]').fill('95');
       await drawer.locator('[name=minutes]').fill('60');
-      await drawer.getByRole('button', {name:'Add 1 to menu'}).click();
+      // Build 166: one treatment at a time; the button says exactly what it adds.
+      await drawer.getByRole('button', {name:'Add Signature Facial · $95 · 60m ✓'}).click();
       await drawer.waitFor({state:'detached'});
       // Build 154: nothing locks; the priced facial counts as soon as it is added.
       assert.equal(await page.locator('[data-v-action=menu-unlock],[data-v-action=menu-done],.vf-ember,#mm-hint-menu-unlock').count(),0,'no lock or seal');

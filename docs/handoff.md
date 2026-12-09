@@ -2869,3 +2869,19 @@ Screens only (engine 1.8.45, guide 46, no saved-data change). From ChatGPT's Ite
 **For ChatGPT (screens)** the nav's fifth button is `data-v="suite"`. To send her to a launch candle call `ui.openLaunchTile(id)`; to My Suite call `ui.actions.suiteOpen('safety'|'inventory'|'suppliers')`. Inventory and Safety still open as sheets from the Space candle's staging bar.
 **Not built** the ? spotlight; supplier account states (a new saved field, founder's OK first); inventory tap-to-cycle; the countdown and Focus here (left out on purpose).
 **Tested** `npm test` (866). All browser walks updated and passing in Chrome; `mvp-acceptance` and `filter-standard` also in Safari's engine. New walk helper `tests/browser/lib/road.cjs` (`road`, `chapter`, `step`, `suite`). `milestone-order` checks two typefaces only on every candle. Pictures in `docs/builds/165/`.
+
+### Claude | Build 166: Add a treatment, tap, tap, price (December 9)
+
+**Spec** ChatGPT's "My Menu: Tap, Tap, Price, Voilà" prototype, which the founder sent with "we just have to polish the menu" (December 9). **Changed**
+- `public/companion/menu-quick-add.js`: new `openTreatment` for Add a service, one treatment per sheet.
+  - The picker (families, treatment tiles, + My own treatment) folds to `.mq-picked` ("✓ Name · Change") once she picks.
+  - The editable name input comes next.
+  - `.mq-what`: her Services tiles, none pressed at start, with an "n picked" count.
+  - `.mq-price`: price and time boxes, and `[data-price]` / `[data-min]` chips. Price chips step by $25 around the published suggested price and always include it; that price is never prefilled. Her own saved price (`preset.price`) is prefilled.
+  - One footer button with three states: `aria-disabled` "Pick a treatment above"; "Set price for X ↓", which scrolls to the price, pulses `.is-pulse` and focuses the box; and `.is-ready` "Add X · $175 · 60m ✓".
+  - Her choices, price and time carry over when she picks again in the same family.
+  - `open()` keeps the add-ons-only sheet ("Add an add-on"). Shared helpers: `extrasFor`, `saveRows` (one write for treatments and add-ons), `quickAddons(host, vision)`, `saveQuickAddon(host, key, amount)`.
+- `public/companion/treatment-menu.js`: once a treatment is on her menu, the Add-ons section opens with `.tm-quick-addons` ("Want to offer quick add-ons?"). A row (`menu-quick-addon`) opens +$25/35/45/55 and a custom price; `menu-quick-addon-price` saves it (no time: unknown is not zero).
+- New `public/companion/menu-add-one.css`. The sheet is on the house pair; the card follows My Menu's type.
+**For ChatGPT (screens)** the add sheet no longer has `[data-record]` cards, `.mq-extras` or "Also offer as an add-on". Address its fields by name (`[name=name]`, `[name=amount]`, `[name=minutes]`).
+**Tested** `npm test`; all browser walks. `add-a-service` was rewritten for the new sheet: button states, nothing pre-ticked, published price as a chip only, the quick add-on, own product linked in the add-on's Edit, a saved treatment taken off, and nothing written past the 24-item limit. `menu-to-first-week` and `opening-guide` add one treatment at a time. Pictures in `docs/builds/166/` (375 px; checked at 320).

@@ -229,7 +229,7 @@
       }).join('');
       const quickAdd=unused.length===1?add('menu-add-service',unused[0].id,'Add a service','Add a service from '+unused[0].name):
         unused.length?add('menu-pick-service','','Add a service','Add a service from your vision'):'';
-      const extras=section('Add-ons',addons.map(o=>card(o,vision,true)).join('')+add('menu-add-extra','','Add an add-on','Add an add-on'),addons.length);
+      const extras=section('Add-ons',quickAddons(vision,treatments)+addons.map(o=>card(o,vision,true)).join('')+add('menu-add-extra','','Add an add-on','Add an add-on'),addons.length);
       const savedSets=treatments.length?section('Packages',sets.map(o=>card(o,vision,true)).join('')+'<button type="button" class="tm-cat-add" data-cx="createPackage">+ Add a package</button>',sets.length):'';
       // Build 154: nothing is locked. Her menu counts once one treatment is ready, priced and timed; anything not
       // finished yet is named once, quietly, with the way to it, and stays out of her numbers until it is.
@@ -247,6 +247,19 @@
       // ChatGPT's Build 154: her client menu, read-only, one tap away once her menu counts.
       const seal=counts?'<div class="tm-seal">'+host.candle(true,'is-mini')+'<strong>Candle 02 · Menu ready</strong><small>Synced to Money</small><button type="button" class="mmv-text tm-preview" data-v-action="menu-preview">Preview client menu</button></div>':'';
       return '<div class="mmv-content tm-menu tm-studio tm-bound vf-editing"><div class="vf-binding"><div class="tm-sheet">'+plate(host.canWrite())+filters+cats+(quickAdd?'<div data-menu-section=""'+(menuCategory?' hidden':'')+'>'+quickAdd+'</div>':'')+extras+savedSets+seal+'</div></div>'+(counts?paybackSlip():'')+(hint?'<div class="mm-vision-dock vf-build-dock has-hint">'+hint+'</div>':'')+'</div>';
+    }
+    /* Build 166: once a treatment is on her menu, the add-on ideas wait here (not in the add sheet). One tap opens a
+       few prices; one more tap adds it. "Add an add-on" below stays the way to make her own. */
+    const ADDON_PRICES=[25,35,45,55];
+    function quickAddons(vision,treatments){
+      if(!treatments.length||!host.canWrite())return '';
+      const ideas=root.MMMenuQuickAdd.quickAddons(host,vision);
+      if(!ideas.length)return '';
+      const e=c.e;
+      return '<div class="tm-quick-addons"><p class="md-label">Optional upgrades</p><h3>Want to offer quick add&#8209;ons?</h3><p>Tap one to set a quick price.</p><ul>'+ideas.map(x=>
+        '<li><button type="button" class="tm-qa-row" data-v-action="menu-quick-addon" data-v-id="'+e(x.key)+'" aria-expanded="false"><span><strong>'+e(x.name)+'</strong>'+(x.sub?'<small>'+e(x.sub)+'</small>':'')+'</span><b aria-hidden="true">+</b></button>'+
+        '<div class="tm-qa-prices" role="group" aria-label="Price for '+e(x.name)+'" hidden>'+ADDON_PRICES.map(p=>'<button type="button" data-v-action="menu-quick-addon-price" data-v-id="'+e(x.key)+'" data-price="'+p+'">+$'+p+'</button>').join('')+
+        '<span class="tm-qa-own"><b aria-hidden="true">+$</b><input type="number" min="1" max="10000" step="1" inputmode="numeric" placeholder="Custom" aria-label="Your price for '+e(x.name)+'"><button type="button" data-v-action="menu-quick-addon-price" data-v-id="'+e(x.key)+'">Add</button></span></div></li>').join('')+'</ul></div>';
     }
     function render(raw){
       const vision=menuVision(raw);
@@ -315,6 +328,19 @@
         addItems(vision,service,redraw);
       }
       else if(cmd==='menu-inline-edit')inlineEditor(vision,redraw,vision.offerings.find(o=>o.id===button.dataset.vId));
+      else if(cmd==='menu-quick-addon'){
+        const open=button.getAttribute('aria-expanded')!=='true';
+        for(const row of button.closest('ul').querySelectorAll('.tm-qa-row')){row.setAttribute('aria-expanded','false');row.querySelector('b').textContent='+';row.nextElementSibling.hidden=true;}
+        button.setAttribute('aria-expanded',String(open));button.querySelector('b').textContent=open?'−':'+';button.nextElementSibling.hidden=!open;
+        if(open)button.nextElementSibling.querySelector('button').focus({preventScroll:true});
+      }
+      else if(cmd==='menu-quick-addon-price'){
+        const input=button.closest('.tm-qa-prices').querySelector('input'), amount=button.dataset.price?Number(button.dataset.price):Number(input.value);
+        if(!button.dataset.price&&!(input.value!==''&&amount>0)){input.focus();host.toast('Enter a price for this add-on.');return true;}
+        const saved=root.MMMenuQuickAdd.saveQuickAddon(host,button.dataset.vId,amount);
+        if(saved.failure||!saved.ids.length){host.toast(saved.failure||'Your menu changed. Try again.');return true;}
+        justAdded=saved.ids[0];redraw();settle(root.document);
+      }
       else return false;
       return true;
     }

@@ -71,58 +71,78 @@ async function check(browser, width, motion = 'reduce') {
       await tap(action('menu-add-service','skin').first());
     } else await tap(button(ceremony,'Price my first treatment →'));
 
-    const drawer = page.locator('.mq-batch');
+    const drawer = page.locator('.mq-batch'), detail = page.locator('.mq-detail');
     assert.match(await drawer.locator('.mq-filter-list').textContent(),/Exfoliation & Peels/);
     assert.equal(await drawer.locator('.mq-rail [aria-pressed=true]').getAttribute('data-family'),'skin');
-    const signature = drawer.locator('[data-record="trt:signature"]');
-    const hydro = drawer.locator('[data-record="trt:hydro"]');
+    // Build 166 ("Tap, Tap, Price, Voilà"): one treatment at a time. The one button says what is missing until it says
+    // exactly what it adds; the picker folds to one line; nothing starts ticked; a published price is never filled in.
+    const cta = drawer.locator('footer button');
+    assert.equal(await cta.innerText(),'Pick a treatment above');
+    assert.equal(await cta.getAttribute('aria-disabled'),'true');
     await tap(drawer.locator('[data-visit="trt:signature"]'));
-    assert.equal(await signature.locator('[name=amount]').inputValue(),'120');
-    assert.match(await signature.locator('.mq-sources').innerText(),/60-minute visit/);
-    await signature.locator('[name=amount]').fill('95');
-    assert.match(await signature.locator('[data-net]').innerText(),/After supplies: \$85/);
-    await tap(drawer.locator('[data-visit="trt:hydro"]'));
-    assert.equal(await hydro.locator('[name=amount]').inputValue(),'');
-    await hydro.locator('[name=amount]').fill('165');
-    await hydro.locator('[name=minutes]').fill('60');
+    assert(await drawer.locator('.mq-pick').isHidden(),'the picker folds once she picks');
+    assert.match(await drawer.locator('.mq-picked').innerText(),/Signature facial[\s\S]*Change/);
+    assert.equal(await drawer.locator('[name=name]').inputValue(),'Signature facial');
+    assert.equal(await drawer.locator('[name=amount]').inputValue(),'','a published price is never filled in for her');
+    assert.match(await drawer.locator('.mq-sources').innerText(),/Suggested \$120 · A 60-minute visit/);
+    assert.equal(await drawer.locator('[data-price="120"]').count(),1,'the published price is one tap away');
+    assert.equal(await drawer.locator('.mq-tile[aria-pressed=true]').count(),0,'nothing starts ticked');
+    assert.equal(await drawer.locator('details.mq-uses').count(),0,'products are open, not folded');
+    assert.match(await cta.innerText(),/^Set price for Signature facial ↓$/);
+    await tap(drawer.locator('.mq-tile[data-use="prod:face-reality-ultra-gentle-cleanser"]'));
+    assert.equal(await drawer.locator('[data-count]').innerText(),'1 picked');
+    await drawer.locator('.mq-next').waitFor();
+    await tap(cta);
+    await page.waitForFunction(()=>document.activeElement?.name==='amount');
+    await drawer.locator('[name=amount]').fill('95');
+    assert.match(await drawer.locator('[data-net]').innerText(),/After supplies: \$85/);
+    await tap(drawer.locator('[data-min="60"]'));
+    // Change opens the picker again; another family's note; her price and time stay when she picks again here.
+    await tap(button(drawer,'Change'));
     await tap(button(drawer,'Filter'));
     await tap(drawer.locator('[data-filter-family=micro]'));
     assert.match(await drawer.locator('[data-family-note]').innerText(),/joins your vision as Opening/);
-    await tap(drawer.locator('[data-visit=micro]'));
-    await tap(drawer.locator('[data-record=micro] [data-remove-row]'));
     await tap(button(drawer,'Filter')); await tap(drawer.locator('[data-filter-family=skin]'));
-    assert.equal(await signature.locator('[name=amount]').inputValue(),'95');
-    assert.equal(await hydro.locator('[name=minutes]').inputValue(),'60');
+    await tap(drawer.locator('[data-visit="trt:signature"]'));
+    assert.equal(await drawer.locator('[name=amount]').inputValue(),'95');
+    assert.equal(await drawer.locator('[name=minutes]').inputValue(),'60');
+    assert.equal(await drawer.locator('.mq-tile[aria-pressed=true]').count(),1);
+    assert.equal(await drawer.locator('.mq-extras, .mq-grid').count(),0,'add-ons are not in the add sheet');
     await shot('Menu-drawer');
-
-    const detail = page.locator('.mq-detail');
-    await tap(button(drawer,'Add-ons ↓'));
-    await tap(button(drawer,'Hydrojelly Mask'));
-    // Build 157: an add-on opens the same card as a treatment, in place. No second sheet.
-    assert.equal(await detail.count(),0,'no add-on sheet');
-    const mask = drawer.locator('fieldset.mq-addon').first();
-    assert.equal(await mask.locator('[name=name]').inputValue(),'Hydrojelly Mask');
-    await tap(button(mask,'+ My own product'));
-    await mask.getByLabel('Product name').fill('Studio rose mask');
-    await mask.getByLabel('Add-on price ($)').fill('25');
-    await tap(button(mask,'During visit'));
-    assert.match(await drawer.locator('.mq-grid').innerText(),/Studio rose mask/);
-    // From Services: her chosen products as picture tiles, already selected on a new treatment.
-    assert(await signature.locator('.mq-tile[aria-pressed=true]').count()>0,'Signature facial starts with her products from Services');
-    assert.equal(await signature.locator('details.mq-uses').count(),0,'products are open, not folded');
-    assert.equal((await offers()).length,0,'selection has not written any offers');
-    await tap(button(drawer,'Add 3 to menu'));
+    assert.equal((await offers()).length,0,'picking has not written any offers');
+    assert.equal(await cta.innerText(),'Add Signature facial · $95 · 60m ✓');
+    await tap(cta);
     await drawer.waitFor({state:'detached'});
+
+    // The second treatment: the sheet again from My Menu. Her TruHydro device is one tap, not ticked for her.
+    await tap(action('menu-add-service','skin').first());
+    await tap(drawer.locator('[data-visit="trt:hydro"]'));
+    assert.equal(await drawer.locator('[name=amount]').inputValue(),'');
+    await drawer.locator('[name=amount]').fill('165');
+    await drawer.locator('[name=minutes]').fill('60');
+    await tap(drawer.locator('.mq-tile[data-use="MMV-001"]'));
+    await tap(button(drawer,'Add Hydrodermabrasion · $165 · 60m ✓'));
+    await drawer.waitFor({state:'detached'});
+
+    // Quick add-ons wait on My Menu once a treatment is there: one tap opens prices, one more adds it.
+    const quick = page.locator('.tm-quick-addons');
+    assert.match(await quick.innerText(),/Want to offer quick add.ons\?[\s\S]*Hydrojelly Mask/);
+    const mask = quick.locator('li').filter({hasText:'Hydrojelly Mask'});
+    await tap(mask.locator('.tm-qa-row'));
+    assert.equal(await mask.locator('.tm-qa-row').getAttribute('aria-expanded'),'true');
+    await tap(mask.locator('[data-price="25"]'));
+    await page.waitForFunction(()=>MMCompanionHost.guide().vision.offerings.some(o=>o.label==='Hydrojelly Mask'));
+    assert.equal(await quick.locator('li').filter({hasText:'Hydrojelly Mask'}).count(),0,'an add-on on her menu leaves the ideas');
     let items = await offers();
-    assert.deepEqual(items.map(o=>[o.service,o.label,o.amount,o.minutes]),[
-      ['skin','Signature facial',95,60],['skin','Hydrodermabrasion',165,60],['skin','Hydrojelly Mask',25,0]
+    assert.deepEqual(items.map(o=>[o.service,o.label,o.amount,o.minutes ?? null]),[
+      ['skin','Signature facial',95,60],['skin','Hydrodermabrasion',165,60],['skin','Hydrojelly Mask',25,null]
     ]);
-    assert(items[0].uses.some(i=>i.id==='prod:face-reality-ultra-gentle-cleanser'));
+    assert.deepEqual(items[0].uses.map(i=>i.id),['prod:face-reality-ultra-gentle-cleanser']);
     assert(items[1].uses.some(i=>i.id==='MMV-001'));
     const device=await page.evaluate(()=>MMCompanionHost.guide().shop.needs.find(n=>n.id==='hydro'));
     assert.equal(device.menuProduct.id,'MMV-001');assert.equal(device.cost.value,2950);
     const extra = items[2], treatment = items[0];
-    assert.deepEqual(extra.uses.map(i=>i.name),['Studio rose mask']);
+    assert.deepEqual(extra.uses,[],'no product fits a hydrojelly mask yet, so none is linked for her');
     assert(!await page.evaluate(()=>MMCompanionHost.guide().vision.services.find(s=>s.id==='micro').inVision));
     await page.locator('.tm-payback').waitFor();
     assert(await page.evaluate(()=>MMCompanionHost.guide().vision.myMenu.counts));
@@ -151,7 +171,8 @@ async function check(browser, width, motion = 'reduce') {
     await tap(line(extra.id).locator('.tm-edit'));
     await detail.waitFor();
     assert.equal(await page.locator('nav [aria-current=page]').getAttribute('data-v'),'myMenu');
-    assert.match(await detail.locator('.mq-products').innerText(),/Studio rose mask/);
+    await detail.getByLabel('Add my own product').check();
+    await detail.getByLabel('Product name').fill('Studio rose mask');
     await detail.getByLabel('Menu name').fill('Rose mask upgrade');
     await detail.getByLabel('Add-on price ($)').fill('30');
     await tap(button(detail,'+10 min'));
@@ -178,44 +199,41 @@ async function check(browser, width, motion = 'reduce') {
       // Build 157: add-ons offer what she chose in Services, so she picks the LED device there first.
       await page.evaluate(()=>{const h=MMCompanionHost;h.change(p=>h.G.setPreference(p,h.knowledge,'led',{systems:['MMV-020']},h.today()),true);});
       await tap(page.locator('nav [data-v=myMenu]'));
+      const led = page.locator('.tm-quick-addons li').filter({hasText:/^LED Light/});
+      await tap(led.locator('.tm-qa-row'));
+      await led.locator('input').fill('35');
+      await tap(button(led,'Add'));
+      await page.waitForFunction(()=>MMCompanionHost.guide().vision.offerings.some(o=>o.label==='LED Light'));
       await tap(action('menu-add-service','skin').first());
-      await tap(drawer.locator('[data-extra-index]').filter({hasText:/^LED Light/}));
-      const ledCard = drawer.locator("fieldset.mq-addon").first();
-      const device = ledCard.locator(`[data-use="MMV-020"]`);
-      if (await device.getAttribute('aria-pressed')!=='true') await tap(device);
-      await ledCard.getByLabel("Add-on price ($)").fill("35");
-      await tap(button(ledCard,"+15 min"));
       await tap(button(drawer,'Filter'));
       await tap(drawer.locator('[data-filter-family=micro]'));
       await tap(drawer.locator('[data-visit=micro]'));
-      const micro=drawer.locator('[data-record=micro]');
-      await micro.locator('[name=amount]').fill('250');
-      await micro.locator('[name=minutes]').fill('50');
-      await tap(button(micro,'Also offer as an add-on'));
-      const microExtra = drawer.locator('[data-record="extra-micro"]');
-      await microExtra.getByLabel('Add-on price ($)').fill('40');
-      await tap(button(microExtra,'+10 min'));
-      await tap(button(drawer,'Add 3 to menu'));
+      await drawer.locator('[name=amount]').fill('250');
+      await drawer.locator('[name=minutes]').fill('50');
+      await tap(drawer.locator('footer button'));
       await drawer.waitFor({state:'detached'});
       await page.reload();
       const saved=await offers();
-      const led=saved.find(o=>o.label==='LED Light');
-      assert.deepEqual(led.uses.map(i=>[i.id,i.kind]),[['MMV-020','system']]);
-      assert.deepEqual(saved.filter(o=>o.service==='micro').map(o=>[o.kind,o.amount,o.minutes]),[['treatment',250,50],['enhancement',40,10]]);
+      const ledOffer=saved.find(o=>o.label==='LED Light');
+      assert.deepEqual(ledOffer.uses.map(i=>[i.id,i.kind]),[['MMV-020','system']]);
+      assert.equal(ledOffer.amount,35);
+      assert.deepEqual(saved.filter(o=>o.service==='micro').map(o=>[o.kind,o.amount,o.minutes]),[['treatment',250,50]]);
       assert(await page.evaluate(()=>MMCompanionHost.guide().vision.services.find(s=>s.id==='micro').inVision));
       // Build 157: something already on her menu taps off, after one question.
       await tap(page.locator('nav [data-v=myMenu]'));
       await tap(action('menu-add-service','skin').first());
-      await tap(drawer.locator('[data-extra-index][data-saved]').filter({hasText:/^LED Light/}));
+      await tap(button(drawer,'Filter'));
+      await tap(drawer.locator('[data-filter-family=micro]'));
+      await tap(drawer.locator('[data-visit=micro][data-saved]'));
       const ask = page.locator('.mmv-confirm');
-      assert.match(await ask.innerText(),/Take LED Light off your menu?/);
+      assert.match(await ask.innerText(),/Take .+ off your menu\?/);
       await tap(ask.locator('[data-mm-confirm=yes]'));
-      await page.waitForFunction(()=>!MMCompanionHost.guide().vision.offerings.some(o=>o.label==='LED Light'));
-      assert.equal(await drawer.locator('[data-extra-index][data-saved]').filter({hasText:/^LED Light/}).count(),0);
+      await page.waitForFunction(()=>!MMCompanionHost.guide().vision.offerings.some(o=>o.service==='micro'));
+      assert.equal(await drawer.locator('[data-visit=micro][data-saved]').count(),0);
       await tap(drawer.locator('header button').first());
       await drawer.waitFor({state:'detached'});
 
-      // Put this sample one slot below the engine limit, then exercise the regular drawer and a retry.
+      // One slot below the engine limit: her own treatment fills it; the next one is refused with nothing written.
       const newFamily=await page.evaluate(()=>{
         const h=MMCompanionHost;
         h.change(plan=>{
@@ -224,27 +242,30 @@ async function check(browser, width, motion = 'reduce') {
         },true);
         return h.guide().vision.services.find(s=>!s.inVision).id;
       });
-      await tap(page.locator('nav [data-v=myMenu]'));
-      await tap(action('menu-add-service','skin').first());
-      await tap(button(drawer,'Filter'));
-      await tap(drawer.locator('[data-filter-family="'+newFamily+'"]'));
-      for (const name of ['First custom','Second custom']) {
+      const own = async (familyId, name) => {
+        await tap(page.locator('nav [data-v=myMenu]'));
+        await tap(action('menu-add-service','skin').first());
+        await tap(button(drawer,'Filter'));
+        await tap(drawer.locator('[data-filter-family="'+familyId+'"]'));
         await tap(button(drawer,'+ My own treatment'));
-        const draftRow=drawer.locator('[data-record]').last();
-        await draftRow.locator('[name=name]').fill(name);
-        await draftRow.locator('[name=amount]').fill('100');
-        await draftRow.locator('[name=minutes]').fill('45');
-      }
-      await tap(button(drawer,'Add 2 to menu'));
-      await page.getByText(/Your menu holds up to 24 items/).waitFor();
-      assert.equal((await offers()).length,23);
-      assert(!await page.evaluate(id=>MMCompanionHost.guide().vision.services.find(s=>s.id===id).inVision,newFamily));
-      await tap(button(drawer,'Remove Second custom'));
-      await tap(button(drawer,'Add 1 to menu'));
+        assert.equal(await drawer.locator('footer button').innerText(),'Name your treatment ↑');
+        await drawer.locator('[name=name]').fill(name);
+        await drawer.locator('[name=amount]').fill('100');
+        await drawer.locator('[name=minutes]').fill('45');
+        await tap(button(drawer,'Add '+name+' · $100 · 45m ✓'));
+      };
+      await own(newFamily,'First custom');
       await drawer.waitFor({state:'detached'});
       assert.equal((await offers()).length,24);
       assert.equal((await offers()).filter(o=>o.service===newFamily && o.label==='First custom').length,1);
-      console.log('375 px passed: catalog LED device, new service family and matching add-on, and no partial writes at the 24-item limit.');
+      const another=await page.evaluate(()=>MMCompanionHost.guide().vision.services.find(s=>!s.inVision).id);
+      await own(another,'Second custom');
+      await page.getByText(/Your menu holds up to 24 items/).waitFor();
+      assert.equal((await offers()).length,24);
+      assert(!await page.evaluate(id=>MMCompanionHost.guide().vision.services.find(s=>s.id===id).inVision,another),'a refused save writes nothing');
+      await tap(drawer.locator('header button').first());
+      await drawer.waitFor({state:'detached'});
+      console.log('375 px passed: LED add-on from the quick card, a new service family, a saved treatment taken off, and nothing written past the 24-item limit.');
     }
     assert.deepEqual(errors,[]);
     console.log(width+' × 812 ('+motion+') passed: first ceremony, automatic drawer, no lock, TruHydro in opening costs, later edits and reload.');

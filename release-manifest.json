@@ -16,6 +16,34 @@
   },
   "builds": [
     {
+      "build": 166,
+      "date": "2026-12-09",
+      "by": "Claude",
+      "title": "Add a treatment: tap, tap, price",
+      "review": "founder",
+      "engine": "1.8.45",
+      "guide": "2026-12-09.guide.47",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Add a service now adds one treatment at a time. Tap a treatment and the list folds to one line (\"✓ Hydrating facial · Change\").",
+        "Its name sits at the top and you can type over it.",
+        "\"1. What's in this treatment?\" shows your products from Services as pictures. Nothing starts ticked: tap what you use and it turns green.",
+        "\"2. Set your price & time\" has two clear boxes and one-tap prices and times. When a published price exists for that kind of visit, it is one of the price buttons and the source sits underneath. It is never filled in for you.",
+        "The button at the bottom always says what happens next: \"Pick a treatment above\", then \"Set price for Hydrating facial ↓\" (it takes you to the price, which glows once), then a green \"Add Hydrating facial · $175 · 60m ✓\".",
+        "Add-ons moved out of the sheet. Once a treatment is on your menu, My Menu shows \"Want to offer quick add-ons?\": tap one, then tap +$25, +$35, +$45, +$55 or type your own price. It is added right away.",
+        "\"Add an add-on\" at the end of your add-ons is still there for your own add-ons and for linking a product."
+      ],
+      "known": [
+        "A quick add-on is saved without a time; open it from My Menu to add one and link a product.",
+        "\"Also offer as an add-on\" left the add sheet with the add-ons; make the same add-on with \"Add an add-on\"."
+      ],
+      "toTest": [
+        "On your phone, My Menu, Add a service: pick a treatment, tap one product, then tap the button and see it take you to the price.",
+        "Tap a price and a time: the button turns green and reads Add … · $ · m ✓. Tap it.",
+        "Under Add-ons, tap a quick add-on and then +$35, and see it join your add-ons."
+      ]
+    },
+    {
       "build": 165,
       "date": "2026-12-09",
       "by": "Claude",

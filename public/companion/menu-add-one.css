@@ -1,0 +1,72 @@
+/* Build 166: Add a service, one treatment at a time ("Tap, Tap, Price, Voilà"), and the quick add-ons card on My Menu.
+   The sheet reads in the house pair (Cormorant for her treatment's name, Plus Jakarta for the rest). */
+.md-form.mq-one{gap:14px;font-family:var(--font-ui)}
+.md-form.mq-one :is(button,input,small,label,p,h3,summary){font-family:var(--font-ui)}
+.md-form.mq-one header h2{font-family:var(--font-display)}
+
+/* The picker folds to one line once she picks. */
+.mq-one .mq-picked{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:6px 6px 6px 14px;border:1px solid #b8d4be;border-radius:16px;background:#eaf3ec;color:#234737;font:650 14px/1.3 var(--font-ui)}
+.mq-one .mq-picked>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mq-one .mq-picked b{color:#234737}
+.mq-one .mq-picked button{flex:none;min-height:36px;padding:0 12px;border-radius:99px;background:#fff;border:1px solid #d7e6da;color:#234737;font:650 13px/1 var(--font-ui);text-decoration:none}
+
+.mq-one .mq-draft{display:grid;gap:12px}
+.mq-one .mq-name{display:flex;align-items:center;gap:8px;padding:2px 2px 6px;border-bottom:1px dashed #d8ccc0;color:#746368}
+.mq-one .mq-name input{flex:1;min-width:0;min-height:40px;padding:0;border:0;background:none;color:var(--ink-primary);font:600 25px/1.15 var(--font-display)}
+.mq-one .mq-name input:focus{outline:none}
+.mq-one .mq-name:focus-within{border-bottom-color:var(--plum-primary)}
+
+.mq-one .mq-part{display:grid;gap:10px;padding:14px;border:1px solid #e5ddd3;border-radius:18px;background:#fff}
+.mq-one .mq-part-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.mq-one .mq-part h3{margin:0;color:var(--ink-primary);font:700 11.5px/1.3 var(--font-ui);letter-spacing:.1em;text-transform:uppercase}
+.mq-one .mq-part-head small{display:block;margin-top:3px;color:var(--ink-muted);font:500 12.5px/1.35 var(--font-ui)}
+.mq-one .mq-count{flex:none;padding:3px 10px;border:1px solid #e5ddd3;border-radius:99px;background:#faf5f0;color:var(--ink-muted);font:700 11px/1.3 var(--font-ui)}
+.mq-one .mq-count.is-on{border-color:#b8d4be;background:#eaf3ec;color:#234737}
+
+/* Price and time: two clear boxes, then one-tap chips. The part glows warm when the price is what is left. */
+.mq-one .mq-price{background:#faf5f0;transition:background .2s,border-color .2s}
+.mq-one .mq-price.is-next{border:1.5px solid #d9a76a;background:#fdf6ec}
+.mq-one .mq-next{flex:none;color:#87571c;font:700 12px/1.3 var(--font-ui)}
+.mq-one .mq-boxes{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px}
+.mq-one .mq-boxes label{display:grid;gap:5px;color:var(--ink-muted);font:600 12px/1.2 var(--font-ui)}
+.mq-one .mq-box{display:flex;align-items:center;gap:4px;min-height:50px;padding:0 12px;border:1px solid #d8ccc0;border-radius:14px;background:#fff;color:var(--ink-muted)}
+.mq-one .mq-box:focus-within{border-color:var(--plum-primary);box-shadow:0 0 0 3px #541e3214}
+.mq-one .mq-box b{font:600 15px/1 var(--font-ui)}
+.mq-one .mq-box input{flex:1;min-width:0;width:100%;min-height:46px;padding:0;border:0;background:none;color:var(--ink-primary);font:650 19px/1 var(--font-ui)}
+.mq-one .mq-box input:focus{outline:none}
+.mq-one .mq-chips{display:flex;flex-wrap:wrap;gap:6px}
+.mq-one .mq-chips button{min-height:36px;padding:0 13px;border:1px solid #e5ddd3;border-radius:99px;background:#fff;color:var(--ink-primary);font:700 12.5px/1 var(--font-ui);cursor:pointer}
+.mq-one .mq-chips.is-time button{color:var(--ink-muted);font-weight:600}
+.mq-one .mq-chips button[aria-pressed=true]{border-color:#234737;background:#234737;color:#fff}
+.mq-one .mq-sources summary{color:var(--ink-muted);font:500 12px/1.4 var(--font-ui)}
+@keyframes mq-glow{0%,100%{box-shadow:0 0 0 0 #d9a76a00}35%{box-shadow:0 0 0 6px #d9a76a59}}
+@media (prefers-reduced-motion:no-preference){.mq-one .mq-price.is-pulse{animation:mq-glow .85s ease-in-out 2}}
+
+/* One button, three states: nothing picked (quiet, off), picked but no price (quiet, takes her to the price), ready (green). */
+.md-form.mq-one footer .tm-quick-add{width:100%;min-height:52px;border:1px solid #e5ddd3;border-radius:99px;background:#e9e2d9;color:var(--ink-primary);font:650 14px/1.2 var(--font-ui);justify-content:center}
+.md-form.mq-one footer .tm-quick-add[aria-disabled=true]{background:#e9e2d9;border-color:#e5ddd3;color:#746368;cursor:not-allowed;opacity:1}
+.md-form.mq-one footer .tm-quick-add.is-ready{border-color:#234737;background:#234737;color:#fff;box-shadow:0 8px 20px -6px #23473773}
+@keyframes mq-voila{0%{transform:scale(1)}40%{transform:scale(1.03)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:no-preference){.md-form.mq-one footer .tm-quick-add.is-ready{animation:mq-voila .32s ease-out}}
+
+/* My Menu: quick add-ons, once a treatment is on her menu. */
+.tm-quick-addons{display:grid;gap:6px;margin:4px 0 14px;padding:16px;border:1px solid #e5ddd3;border-radius:20px;background:#fffdfb}
+.tm-quick-addons .md-label{margin:0;color:#775d37;font:650 11px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.tm-quick-addons h3{margin:0;font:600 21px/1.2 var(--serif);color:var(--ink-primary,#2b1a20)}
+.tm-quick-addons>p{margin:0 0 6px;color:#746368;font:500 13px/1.4 var(--sans)}
+.tm-quick-addons ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.tm-quick-addons li{border:1px solid #e5ddd3;border-radius:14px;background:#fff;overflow:hidden}
+.tm-qa-row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:52px;padding:8px 12px 8px 14px;border:0;background:none;color:inherit;text-align:left;cursor:pointer}
+.tm-qa-row strong{display:block;font:650 14px/1.3 var(--sans);color:var(--ink-primary,#2b1a20)}
+.tm-qa-row small{display:block;margin-top:2px;color:#746368;font:500 12px/1.35 var(--sans)}
+.tm-qa-row b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f4eaef;color:#541e32;font:600 17px/1 var(--sans)}
+.tm-qa-prices{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:0 12px 12px 14px}
+.tm-qa-prices>button,.tm-qa-own button{min-height:36px;padding:0 13px;border:1px solid #b8d4be;border-radius:99px;background:#eaf3ec;color:#234737;font:700 12.5px/1 var(--sans);cursor:pointer}
+.tm-qa-own{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 4px 0 10px;border:1px solid #e5ddd3;border-radius:99px;background:#fff}
+.tm-qa-own b{color:#746368;font:600 12.5px/1 var(--sans)}
+.tm-qa-own input{width:84px;min-height:32px;border:0;background:none;font:600 13px/1 var(--sans)}
+.tm-qa-own input:focus{outline:none}
+.tm-qa-own button{min-height:30px;padding:0 12px}
+.mq-one .mq-box input{-moz-appearance:textfield;appearance:textfield}
+.mq-one .mq-box input::-webkit-inner-spin-button,.mq-one .mq-box input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+@media (max-width:360px){.mq-one .mq-tiles{grid-template-columns:minmax(0,1fr)}.mq-one .mq-part{padding:12px}}

@@ -141,8 +141,293 @@
     return true;
   }
 
+  // The add-on ideas for one family: the facial set, then the engine's ready ideas that the set does not already cover.
+  function extrasFor(host, family, items) {
+    const ideas = family.inVision ? host.menuSuggestions(family.id, true) : [];
+    const extras = family.id === 'skin' ? [...facialExtras] : [];
+    for (const idea of ideas.filter(x => x.kind === 'enhancement' && !x.missing.length)) {
+      if (extras.some(spec => idea.uses.some(ref => items.some(i => i.id === ref.id && spec.matches(i))))) continue;
+      const ids = new Set(idea.uses.map(r => r.id));
+      extras.push({name:idea.name, resource:'product', matches:item => ids.has(item.id)});
+    }
+    return extras;
+  }
+  const usable = (vision, id) => (vision.collection.byService[id]?.items || []).filter(i => !i.unavailable && !i.outOfView);
+
+  // Saves draft rows (treatments or add-ons) in one change. `known` is the vision the sheet opened on: if her services
+  // changed since, nothing is saved. Returns the new offering ids, or why nothing was saved.
+  function saveRows(host, draft, known) {
+    const current = host.guide().vision, day = host.today(), G = host.G, K = host.knowledge;
+    const ids = [];
+    let failure = '';
+    host.change(original => {
+      let plan = original;
+      for (const row of draft) {
+        const service = known.services.find(s => s.id === row.service), fresh = current.services.find(s => s.id === row.service);
+        if (!service || !fresh || fresh.inVision !== service.inVision) { failure = 'Your service choices changed. Reopen the drawer.'; break; }
+        if (!fresh.inVision) plan = G.setIntent(plan,K,service.id,'open',day);
+        if ((plan.offerings || []).some(o=>o.service===service.id && o.kind===row.kind && (row.visit && row.visit===o.visit || sameName(o.name||'',row.name)))) {
+          failure = row.name+' is already on your menu.'; break;
+        }
+        const patch = {service:row.service,kind:row.kind,visit:row.visit,name:row.name.trim(),amount:Number(row.amount),
+          minutes:row.minutes===''||row.minutes==null?null:Number(row.minutes),approaches:fresh.approaches.chosen,status:'ready',uses:row.kind==='treatment'?row.uses:[]};
+        const before = (plan.offerings || []).length;
+        plan = G.setOffering(plan,K,patch,day);
+        if (plan.offerings.length!==before+1) { failure='Your menu holds up to 24 items. Remove an item or reduce this selection.'; break; }
+        const id = plan.offerings[before].id;
+        if (row.kind==='enhancement') {
+          const linked = linkExtra(host,plan,id,row,day);
+          if (!linked) { failure='A linked product or device could not be saved. Review the selection.'; break; }
+          plan = linked;
+        } else if (row.uses.some(item=>!(plan.offerings[before].uses||[]).includes(item))) {
+          failure='A linked product or device is unavailable. Review the selection.'; break;
+        }
+        ids.push(id);
+      }
+      return failure ? original : plan;
+    },true);
+    return {ids: failure ? [] : ids, failure};
+  }
+
+  // Build 166: quick add-ons live on My Menu once a treatment is there, not in the add sheet. Each idea not yet on her
+  // menu, with the one product from Services it links to when exactly one fits.
+  function quickAddons(host, vision) {
+    const out = [];
+    for (const family of vision.services.filter(s => s.inVision && vision.offerings.some(o => o.kind === 'treatment' && o.service === s.id))) {
+      const items = usable(vision, family.id);
+      for (const spec of extrasFor(host, family, items)) {
+        if (vision.offerings.some(o => o.service === family.id && o.kind === 'enhancement' && sameName(o.label || o.name || '', spec.name))) continue;
+        const matches = items.filter(spec.matches);
+        out.push({key: family.id + ':' + spec.name, service: family.id, name: spec.name,
+          uses: matches.length === 1 ? [matches[0].id] : [], sub: matches.length === 1 ? productLabel(matches[0]) : ''});
+      }
+    }
+    return out;
+  }
+  // One tap on a +$ price saves that add-on. Time stays open (unknown is not zero); she can add it from the add-on's Edit.
+  function saveQuickAddon(host, key, amount) {
+    const vision = host.guide().vision, idea = quickAddons(host, vision).find(x => x.key === key);
+    if (!idea) return {ids: [], failure: 'That add-on is already on your menu.'};
+    if (!(amount > 0)) return {ids: [], failure: 'Enter a price for this add-on.'};
+    return saveRows(host, [{service: idea.service, kind: 'enhancement', visit: '', name: idea.name, amount, minutes: '', uses: idea.uses, own: ''}], vision);
+  }
+
+  const PRICE_STEPS = [125,150,175,200,225], TIME_STEPS = [45,60,75,90];
+  // Price chips step by $25 around the published price for this kind of visit when there is one, and that price is
+  // always one of them (it takes the place of the nearest step).
+  function priceSteps(suggested) {
+    if (!(suggested > 0)) return PRICE_STEPS;
+    const steps = [-50,-25,0,25,50].map(d => Math.max(75, Math.round(suggested / 25) * 25) + d);
+    if (!steps.includes(suggested)) steps[steps.reduce((best, s, i) => Math.abs(s - suggested) < Math.abs(steps[best] - suggested) ? i : best, 0)] = suggested;
+    return steps;
+  }
+  const timeSteps = minutes => minutes > 0 && !TIME_STEPS.includes(minutes) ? [...TIME_STEPS, minutes].sort((a,b) => a-b) : TIME_STEPS;
+  const dollars = n => '$' + Number(n).toLocaleString('en-US', {maximumFractionDigits: 2});
+  const pencil = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+
+  // Build 166, the founder's "Tap, Tap, Price, Voilà": one treatment at a time. She picks it (the picker folds to one
+  // line), taps what is in it (nothing starts ticked), sets a price and time, and the one button says what it will add.
+  function openTreatment(host, c, vision, first, onSave) {
+    const e = c.e, guide = host.guide();
+    const families = [...vision.services].sort((a,b) => (familyOrder.get(a.id) ?? familyOrder.size) - (familyOrder.get(b.id) ?? familyOrder.size));
+    const group = id => vision.services.find(s => s.id === id);
+    let family = first, showAll = false, draft = null, picking = true;
+    const title = 'Add a service';
+    const sheet = host.openSheet(title,
+      '<form class="md-form tm-inline-form md-add mq-batch mq-one" novalidate><header><div><small data-eyebrow></small><h2>'+title+'</h2></div>'+c.menuClose()+'</header>'+
+      '<div class="mq-pick"><section class="md-families"><p class="md-label">Service family</p><div class="mq-family"><div data-category-filter class="mq-rail" role="group" aria-label="Service families"></div>'+
+      '<button type="button" data-filter-families aria-expanded="false">Filter</button></div><div class="mq-filter-list" hidden></div></section>'+
+      '<section class="md-quick"><p class="md-label">Pick a treatment</p><div class="md-names" lang="en"></div><button type="button" class="mmv-text" data-more></button>'+
+      '<button type="button" class="mmv-text" data-custom>+ My own treatment</button></section></div>'+
+      '<div class="mq-picked" hidden><span><b aria-hidden="true">✓</b> <span data-picked></span></span><button type="button" class="mmv-text" data-change>Change</button></div>'+
+      '<section class="mq-draft" hidden aria-label="Your treatment">'+
+      '<label class="mq-name"><input name="name" maxlength="60" aria-label="Treatment name" placeholder="Name your treatment">'+pencil+'</label>'+
+      '<div class="mq-part mq-what"><div class="mq-part-head"><div><h3 tabindex="-1">1. What’s in this treatment?</h3><small>Tap what you use from Services</small></div><span class="mq-count" data-count aria-live="polite"></span></div><div data-uses></div></div>'+
+      '<div class="mq-part mq-price"><div class="mq-part-head"><h3 data-price-title></h3><span class="mq-next" hidden>Next: tap a price</span></div>'+
+      '<div class="mq-boxes"><label><span>Price per visit</span><span class="mq-box"><b aria-hidden="true">$</b><input name="amount" type="number" min="1" max="10000000" step=".01" inputmode="decimal"></span></label>'+
+      '<label><span>Time</span><span class="mq-box"><input name="minutes" type="number" min="5" max="600" step="1" inputmode="numeric"><b aria-hidden="true">min</b></span></label></div>'+
+      '<div class="mq-chips" role="group" aria-label="Quick prices" data-prices></div><div class="mq-chips is-time" role="group" aria-label="Quick times" data-times></div>'+
+      '<div data-evidence></div><p class="md-net" data-net hidden></p></div></section>'+
+      '<p data-family-note hidden></p><footer><button class="tm-quick-add" type="submit"></button></footer></form>', true);
+    const form = sheet.querySelector('form'), box = sel => form.querySelector(sel), field = name => form.elements.namedItem(name);
+    const savedOffer = (visit, name) => vision.offerings.find(o => o.service === family.id && o.kind === 'treatment' && (visit ? o.visit === visit : sameName(o.label, name)));
+    const presetsOf = s => s.treatments.length ? s.treatments.slice().sort((a,b) => Number(b.selected) - Number(a.selected)) : [s];
+    const ready = () => Boolean(draft && draft.name.trim() && draft.amount !== '' && Number(draft.amount) > 0);
+
+    function renderFamily() {
+      box('[data-eyebrow]').textContent = 'My Menu · '+familyName(family);
+      const pill = (s, attr) => '<button type="button" '+attr+'="'+e(s.id)+'" class="'+(s.inVision?'':'is-new')+'" aria-pressed="'+(s.id===family.id)+'">'+(s.inVision?'':'+ ')+e(familyName(s))+'</button>';
+      box('.mq-rail').innerHTML = pill(family,'data-family');
+      box('.mq-filter-list').innerHTML = families.map(s => pill(s,'data-filter-family')).join('')+(vision.offerings.some(o=>o.kind==='treatment' && o.status==='ready')?'<button type="button" data-package>Packages</button>':'');
+      const note = box('[data-family-note]');
+      note.hidden = family.inVision;
+      note.textContent = family.inVision ? '' : familyName(family)+' joins your vision as Opening when you save a menu item in this family.';
+      const presets = presetsOf(family);
+      box('.md-names').innerHTML = (showAll ? presets : presets.slice(0, 6)).map(t => {
+        const saved = savedOffer(t === family ? '' : t.id, t.name);
+        const name = e(t.name).replace(/^(Hydro|Micro|Electro|Radio|Photo|Cryo)(?=[a-z]{6,})/,'$1&shy;');
+        return '<button type="button" data-name="'+e(t.name)+'" data-visit="'+e(t.id)+'" aria-pressed="'+Boolean(saved || (draft && draft.service === family.id && draft.preset === t))+'"'+(saved?' data-saved="'+e(saved.id)+'"':'')+'><i>'+c.pic(t)+'</i><span>'+name+(saved?'<small>On your menu</small>':'')+'</span></button>';
+      }).join('');
+      box('[data-more]').hidden = presets.length <= 6;
+      box('[data-more]').textContent = showAll ? 'Show fewer treatments' : 'See all '+presets.length+' treatments';
+      box('[data-more]').setAttribute('aria-expanded',String(showAll));
+    }
+    function newTreatment(preset) {
+      const row = {service:family.id, kind:'treatment', name:'', amount:'', minutes:'', visit:'', uses:[], own:'', preset, example:null};
+      if (!preset) return row;
+      row.name = preset.name;
+      row.visit = preset === family ? '' : preset.id;
+      if (preset.price?.amount != null) row.amount = String(preset.price.amount);   // her own saved price, never a suggestion
+      if (preset.price?.minutes != null) row.minutes = String(preset.price.minutes);
+      row.example = (preset.examples || []).find(g => g.suggested != null && g.items[0]?.minutes && g.items.every(x => x.minutes === g.items[0].minutes)) || null;
+      return row;
+    }
+    // Her draft (choices, price and time) stays when she changes to another treatment in the same family.
+    function pick(preset) {
+      const next = newTreatment(preset);
+      if (draft && draft.service === next.service) {
+        next.uses = draft.uses;
+        if (next.amount === '') next.amount = draft.amount;
+        if (next.minutes === '') next.minutes = draft.minutes;
+      }
+      draft = next; picking = false;
+      renderFamily(); renderDraft();
+      sheet.querySelector('.c-panel')?.scrollTo?.({top: 0});
+      if (!preset) field('name').focus();
+      else box('.mq-what h3').focus({preventScroll:true});
+    }
+    function renderDraft() {
+      box('.mq-pick').hidden = Boolean(draft) && !picking;
+      box('.mq-picked').hidden = !draft || picking;
+      box('.mq-draft').hidden = !draft;
+      if (draft) {
+        const items = usable(vision, draft.service);
+        box('[data-picked]').textContent = draft.name.trim() || 'My own treatment';
+        if (field('name').value !== draft.name) field('name').value = draft.name;
+        if (field('amount').value !== draft.amount) field('amount').value = draft.amount;
+        if (field('minutes').value !== draft.minutes) field('minutes').value = draft.minutes;
+        box('.mq-what').hidden = !items.length;
+        box('[data-uses]').innerHTML = '<div class="mq-tiles" role="group" aria-label="From Services">'+items.map(item =>
+          '<button type="button" class="mq-tile" data-use="'+e(item.id)+'" aria-pressed="'+draft.uses.includes(item.id)+'"><i>'+c.pic(item,item.kind==='system'?'device':'skincare')+'</i><span>'+
+          (item.brandName?'<small>'+e(item.brandName)+'</small>':'')+'<strong>'+e(item.name)+'</strong></span></button>').join('')+'</div>';
+        box('[data-price-title]').textContent = (items.length ? '2. ' : '')+'Set your price & time';
+        box('[data-prices]').innerHTML = priceSteps(draft.example?.suggested).map(p => '<button type="button" data-price="'+p+'">'+dollars(p)+'</button>').join('');
+        box('[data-times]').innerHTML = timeSteps(draft.example?.items[0]?.minutes).map(m => '<button type="button" data-min="'+m+'">'+m+'m</button>').join('');
+        const ex = draft.example;
+        box('[data-evidence]').innerHTML = ex ? '<details class="mq-sources"><summary>Suggested '+e(dollars(ex.suggested))+' · '+e(ex.basis)+'</summary><ul>'+
+          ex.items.map(item=>'<li><a target="_blank" rel="noopener" href="'+e(item.source)+'">'+e(item.where)+'</a> · '+e(dollars(item.amount))+' · '+e(item.checkedOn)+'</li>').join('')+'</ul></details>' : '';
+      }
+      sync();
+    }
+    // The light update while she types: counts, pressed chips, the price hint, what the visit leaves, the button.
+    function sync() {
+      if (draft) {
+        const n = draft.uses.length;
+        box('[data-count]').textContent = n+' picked';
+        box('[data-count]').classList.toggle('is-on', n > 0);
+        for (const t of form.querySelectorAll('[data-use]')) t.setAttribute('aria-pressed', String(draft.uses.includes(t.dataset.use)));
+        for (const b of form.querySelectorAll('[data-price]')) b.setAttribute('aria-pressed', String(draft.amount !== '' && Number(b.dataset.price) === Number(draft.amount)));
+        for (const b of form.querySelectorAll('[data-min]')) b.setAttribute('aria-pressed', String(draft.minutes !== '' && Number(b.dataset.min) === Number(draft.minutes)));
+        const hint = n > 0 && !ready() && Boolean(draft.name.trim());
+        box('.mq-next').hidden = !hint;
+        box('.mq-price').classList.toggle('is-next', hint);
+        box('[data-picked]').textContent = draft.name.trim() || 'My own treatment';
+        const el = box('[data-net]');
+        const p = host.G.visitPreview(guide,{service:draft.service,amount:draft.amount===''?null:Number(draft.amount),minutes:draft.minutes===''?null:Number(draft.minutes)});
+        el.hidden = p.state === 'no-price';
+        const estimate = p.supplies?.from==='estimate' ? ' est.' : '';
+        el.classList.toggle('is-loss',p.state==='ready' && p.leaves<0);
+        el.textContent = p.state === 'ready' ? 'After supplies: '+c.money(p.leaves)+' / visit'+estimate+(p.perHour!==null?' · '+c.money(p.perHour)+' / hr'+estimate:'') :
+          'Add a supply cost in Money to see what this visit leaves.';
+      }
+      const b = box('footer button'), name = draft?.name.trim() || '';
+      b.classList.toggle('is-ready', ready());
+      b.setAttribute('aria-disabled', String(!draft));
+      b.textContent = !draft ? 'Pick a treatment above' : !name ? 'Name your treatment ↑' : !ready() ? 'Set price for '+name+' ↓' :
+        'Add '+name+' · '+dollars(draft.amount)+(Number(draft.minutes) > 0 ? ' · '+Number(draft.minutes)+'m' : '')+' ✓';
+    }
+    // "Set price for …": she is taken to the price, which glows once, and the price box is ready to type in.
+    function toPrice() {
+      const part = box('.mq-price'), still = root.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      part.scrollIntoView({behavior: still ? 'auto' : 'smooth', block: 'center'});
+      part.classList.remove('is-pulse'); void part.offsetWidth; part.classList.add('is-pulse');
+      setTimeout(() => part.classList.remove('is-pulse'), 1700);
+      setTimeout(() => field('amount').focus({preventScroll:true}), still ? 0 : 260);
+    }
+    function removeSaved(id) {
+      const offer = vision.offerings.find(o => o.id === id);
+      if (!offer || !host.canWrite()) return;
+      host.confirmSheet({kicker:'My Menu', title:'Take '+offer.label+' off your menu?',
+        message:'Your products stay in Services. You can add it again any time.', acceptLabel:'Take it off', cancelLabel:'Keep it'}, accepted => {
+        if (!accepted || !host.canWrite()) return;
+        host.change(plan => host.G.removeOffering(plan, id, host.today()), true);
+        vision = host.guide().vision;
+        if (vision.offerings.some(o => o.id === id)) { host.toast(offer.label+' is still on your menu. Try again.'); return; }
+        family = group(family.id) || family;
+        renderFamily();
+        host.refresh?.();
+        host.toast(offer.label+' is off your menu.');
+      });
+    }
+    form.addEventListener('click', event => {
+      const b = event.target.closest('button');
+      if (!b || b.type === 'submit') return;
+      const familyId = b.dataset.family || b.dataset.filterFamily;
+      if (b.dataset.saved) removeSaved(b.dataset.saved);
+      else if (b.hasAttribute('data-use')) {
+        const id = b.dataset.use;
+        draft.uses = draft.uses.includes(id) ? draft.uses.filter(x => x !== id) : [...draft.uses, id];
+        sync();
+      }
+      else if (b.hasAttribute('data-price')) { draft.amount = b.dataset.price; field('amount').value = draft.amount; sync(); }
+      else if (b.hasAttribute('data-min')) { draft.minutes = b.dataset.min; field('minutes').value = draft.minutes; sync(); }
+      else if (b.hasAttribute('data-change')) {
+        picking = true; family = group(draft.service) || family; renderFamily(); renderDraft();
+        (box('.md-names [aria-pressed=true]') || box('.md-names button'))?.focus({preventScroll:true});
+        sheet.querySelector('.c-panel')?.scrollTo?.({top: 0});
+      }
+      else if (b.hasAttribute('data-package')) host.closeThen(sheet,()=>root.MMConnected.actions.createPackage());
+      else if (familyId) {
+        family = group(familyId); showAll = false; renderFamily();
+        box('.mq-filter-list').hidden = true; box('[data-filter-families]').setAttribute('aria-expanded','false');
+        box('.mq-rail [aria-pressed=true]').focus({preventScroll:true});
+      }
+      else if (b.hasAttribute('data-filter-families')) {
+        const list = box('.mq-filter-list'); list.hidden = !list.hidden;
+        b.setAttribute('aria-expanded',String(!list.hidden));
+        if (!list.hidden) list.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+      }
+      else if (b.hasAttribute('data-more')) { showAll = !showAll; renderFamily(); }
+      else if (b.hasAttribute('data-name')) pick(presetsOf(family).find(t => t.id === b.dataset.visit));
+      else if (b.hasAttribute('data-custom')) pick(null);
+    });
+    form.addEventListener('input', event => {
+      const input = event.target;
+      if (!draft || !['name','amount','minutes'].includes(input.name)) return;
+      draft[input.name] = input.value;
+      sync();
+    });
+    form.onsubmit = event => {
+      event.preventDefault();
+      if (!draft) { box('.md-names button')?.focus(); return; }
+      if (!draft.name.trim()) { field('name').focus(); return; }
+      if (!ready()) { toPrice(); return; }
+      if (!host.canWrite() || !form.reportValidity()) return;
+      const {ids, failure} = saveRows(host, [draft], vision);
+      if (failure || !ids.length || !host.offeringState(ids[0])) { host.toast(failure || 'Your menu changed. Reopen the drawer.'); return; }
+      box('footer button').disabled = true;
+      root.MMEmber.learn(host,'first-treatment');
+      host.closeThen(sheet,()=>onSave(ids[0]));
+    };
+    renderFamily(); renderDraft();
+    root.MMEmber.controlHint(host,'first-treatment','Pick a treatment, tap what you use, set your price, then add it to My Menu.',box('footer button'),box('footer'));
+    const heading = box('h2'); heading.tabIndex = -1; heading.focus({preventScroll:true});
+  }
+
+  // Since Build 166 this sheet opens for add-ons only ("Add an add-on"); a new treatment opens openTreatment above.
   function open(host, c, vision, first, onSave, extrasOnly = false) {
     if (!first?.inVision || !host.canWrite()) return;
+    if (!extrasOnly) return openTreatment(host, c, vision, first, onSave);
     const e = c.e, rows = new Map(), guide = host.guide(), cache = new Map();
     let family = first, serial = 0, showAll = false;
     const familyRank = s => familyOrder.get(s.id) ?? familyOrder.size;
@@ -172,12 +457,7 @@
       if (!cache.has(family.id)) {
         const items = available(family.id);
         const ideas = family.inVision ? host.menuSuggestions(family.id, true) : [];
-        const extras = family.id === 'skin' ? [...facialExtras] : [];
-        for (const idea of ideas.filter(x => x.kind === 'enhancement' && !x.missing.length)) {
-          if (extras.some(spec => idea.uses.some(ref => items.some(i => i.id === ref.id && spec.matches(i))))) continue;
-          const ids = new Set(idea.uses.map(r => r.id));
-          extras.push({name:idea.name, resource:'product', matches:item => ids.has(item.id)});
-        }
+        const extras = extrasFor(host, family, items);
         const presets = family.treatments.length ? family.treatments.slice().sort((a,b) => Number(b.selected) - Number(a.selected)) : [family];
         cache.set(family.id, {items, ideas, extras, presets});
       }
@@ -455,35 +735,7 @@
       event.preventDefault();
       if (!rows.size) { host.toast('Choose a treatment or add-on first.'); return; }
       if (box('footer button').disabled || !host.canWrite() || !form.reportValidity()) return;
-      const current = host.guide().vision, day = host.today(), G = host.G, K = host.knowledge;
-      const ids = [], draft = [...rows.values()];
-      let failure = '';
-      host.change(original => {
-        let plan = original;
-        for (const row of draft) {
-          const service = group(row.service), fresh = current.services.find(s=>s.id===row.service);
-          if (!fresh || fresh.inVision !== service.inVision) { failure = 'Your service choices changed. Reopen the drawer.'; break; }
-          if (!fresh.inVision) plan = G.setIntent(plan,K,service.id,'open',day);
-          if ((plan.offerings || []).some(o=>o.service===service.id && o.kind===row.kind && (row.visit && row.visit===o.visit || sameName(o.name||'',row.name)))) {
-            failure = row.name+' is already on your menu.'; break;
-          }
-          const patch = {service:row.service,kind:row.kind,visit:row.visit,name:row.name.trim(),amount:Number(row.amount),
-            minutes:row.minutes===''?null:Number(row.minutes),approaches:fresh.approaches.chosen,status:'ready',uses:row.kind==='treatment'?row.uses:[]};
-          const before = (plan.offerings || []).length;
-          plan = G.setOffering(plan,K,patch,day);
-          if (plan.offerings.length!==before+1) { failure='Your menu holds up to 24 items. Remove an item or reduce this selection.'; break; }
-          const id = plan.offerings[before].id;
-          if (row.kind==='enhancement') {
-            const linked = linkExtra(host,plan,id,row,day);
-            if (!linked) { failure='A linked product or device could not be saved. Review the selection.'; break; }
-            plan = linked;
-          } else if (row.uses.some(item=>!(plan.offerings[before].uses||[]).includes(item))) {
-            failure='A linked product or device is unavailable. Review the selection.'; break;
-          }
-          ids.push(id);
-        }
-        return failure ? original : plan;
-      },true);
+      const {ids, failure} = saveRows(host, [...rows.values()], vision);
       if (failure || !ids.length || !host.offeringState(ids[0])) { host.toast(failure || 'Your menu changed. Reopen the drawer.'); return; }
       box('footer button').disabled = true;
       root.MMEmber.learn(host,'first-treatment');
@@ -493,5 +745,5 @@
     if (!extrasOnly) root.MMEmber.controlHint(host,'first-treatment','Choose one or more treatments, enter your prices and times, then add them to My Menu.',box('footer button'),box('footer'));
     const heading = box('h2'); heading.tabIndex = -1; heading.focus({preventScroll:true});
   }
-  root.MMMenuQuickAdd = {open,editSavedExtra};
+  root.MMMenuQuickAdd = {open,editSavedExtra,quickAddons,saveQuickAddon};
 })(window);
