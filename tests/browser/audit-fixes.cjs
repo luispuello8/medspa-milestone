@@ -6,8 +6,8 @@
 //  4. Inventory: after saving a row deep in the gear list she is where she was (Safari used to jump away).
 //  5. Money: a treatment with a price but no visit time says "add a visit time", and Set time opens it on the time box
 //     (the button used to say Set price and open nothing).
-//  6. My Menu: a quick add-on's prices open fully above the tab bar, and the page ends close to the bar (Build 168 had
-//     left about 60 px more empty page above it).
+//  6. My Menu: no add-on ideas card (Build 176: they live in "Add an add-on"), and the page ends close to the bar
+//     (Build 168 had left about 60 px more empty page above it).
 //  7. A suite record: a quick answer to one of its questions brings back the record alone, never the step sheet on
 //     top of it as well (a busy phone is simulated).
 // 375 x 667, touch on. ENGINE=webkit runs it in WebKit; MM_TEST_STAGING=1 runs it on the test site.
@@ -155,18 +155,10 @@ async function menuMoney(browser, f) {
     assert.equal(await page.evaluate(() => document.activeElement?.name), 'minutes', 'Set time opens on the time box');
     await page.keyboard.press('Escape'); await page.calm();
 
-    // 6. My Menu: a quick add-on just above the bar opens its prices above the bar.
+    // 6. My Menu: no add-on ideas card; the Add-ons section ends with its one "Add an add-on" row.
     await page.locator('nav [data-v=myMenu]').click(); await page.calm();
-    const qa = page.locator('.tm-quick-addons .tm-qa-row').first();
-    if (await qa.count()) {
-      const navTop = await page.locator('.c-nav').first().evaluate(n => n.getBoundingClientRect().top);
-      await qa.evaluate((el, navTop) => { const r = el.getBoundingClientRect(); scrollBy(0, r.bottom - (navTop - 8)); }, navTop);
-      await page.calm();
-      await qa.click(); await page.calm();
-      const prices = page.locator('.tm-quick-addons .tm-qa-prices:not([hidden])').first();
-      const box = await prices.boundingBox(), nav = await page.locator('.c-nav').first().boundingBox();
-      assert.ok(box.y + box.height <= nav.y + 1, 'the prices open above the bar: ' + JSON.stringify({box, nav}));
-    }
+    assert.equal(await page.locator('.tm-quick-addons').count(), 0, 'no add-on ideas card on My Menu');
+    assert.equal(await page.locator('[data-menu-section="Add-ons"] > :last-child').getAttribute('data-v-action'), 'menu-add-extra');
     // The page ends close to the bar: no more than its own height of empty page above it.
     await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)); await page.calm();
     const gap = await page.evaluate(() => {
