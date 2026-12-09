@@ -948,3 +948,16 @@ Build 154 uses engine 1.8.43, guide 44 and plan format 15. Nothing new is saved.
 - G.saveProfits(plan, knowledge, changes) writes the prices and times and no longer unlocks or relocks the menu.
 
 **Screens (ChatGPT's, changed by Claude for this build).** Services shows her saved vision with Adjust, the pencil on each pick and "+ Add or edit services"; its main button goes to My Menu. My Menu is always the working menu; the payback slip and "Candle 02 · Menu ready" show once it counts; a treatment still missing a price or time is named once with the way to it. The lock seal, "Unlock to edit", "Complete and lock my menu", "Build my menu" and the unlock animation are removed, and every "lock" or "seal" in the copy now says what to do instead.
+
+## Build 156: the pace weighs the work
+
+Build 156 uses engine 1.8.44, guide 45 and plan format 15. Nothing new is saved. On December 8 the founder saw "On track · 1 week to go" three days before her launch with 0 of 7 candles lit, and asked that the engine weigh all the tasks, with best-guess estimates, and be more conservative than eager.
+
+**guide.pace** is `{ status, text, weeksBehind, weeksShort, overdue, neededDays, daysLeft, slackDays, estimated, action }`.
+
+- `status` is `'none'` (no date), `'behind'`, `'on-track'` or `'ahead'`. `'tight'` is no longer a pace status; `guide.feasibility` still says when her date is tight.
+- `neededDays` is the weight of every required task still open: hands-on minutes at `connect.roadmap.pace.minutesPerDay` (a task is at least one day; a task without minutes counts `paperworkMinutes`), plus its outside wait (the days she was told less the days gone, or `waitDays` for its kind when nothing was told, and then `estimated` is true). Tasks that wait on others are chained, the longest chain counts, and all her hands-on days back to back must also fit. The larger of the two, plus `bufferShare`.
+- Behind: something she committed to is past (`weeksBehind`), her date has passed or her told days put it out of reach, or `neededDays` is more than `daysLeft` (`weeksShort`). Ahead: `slackDays` is at least `aheadDays` and at least `aheadShare` of `neededDays`, or everything is done with days left. Otherwise On track.
+- The numbers are planning guesses, in guide.json `connect.roadmap.pace` with a note saying so: 45 minutes a day, approvals 21 days, shipping 14, inspections 45, a quarter more for real life, Ahead at 28 days and three quarters of the work.
+
+**Screens.** The Today Timing tile shows `pace.text` (never a fallback "On track") with `data-tone` for green Ahead and clay Behind, and the countdown in days under two weeks ("3 days to go"). The road's pace pill does the same. Profits names each treatment on her opening menu that is not counted yet (unpriced, unfinished or missing a product) under the counted cards, with its picture and one button that opens it in My Menu.

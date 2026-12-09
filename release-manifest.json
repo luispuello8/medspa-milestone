@@ -16,6 +16,31 @@
   },
   "builds": [
     {
+      "build": 156,
+      "date": "2026-12-08",
+      "by": "Claude",
+      "title": "Honest timing, and Profits names what is not counted",
+      "review": "founder",
+      "engine": "1.8.44",
+      "guide": "2026-12-08.guide.45",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Timing on Today now weighs all the work still open against the days left: Behind, On track, or Ahead in green. It never says On track when the work does not fit.",
+        "The estimate is cautious on purpose: about 45 minutes a day of your time, typical waits for approvals, shipping and inspections when you have not been told the days, and a quarter more for real life. Days you were told replace the guesses.",
+        "Under two weeks the countdown is in days, so three days before launch it says 3 days to go.",
+        "Profits names any treatment on your menu that is not counted yet, with its picture, why, and Set price. One tap opens it in My Menu, ready to fix."
+      ],
+      "known": [
+        "The waiting times and the 45 minutes a day are planning guesses, not researched figures. They will be replaced by checked numbers.",
+        "Money rows for insurance, rent and utilities still show a plain symbol instead of a picture."
+      ],
+      "toTest": [
+        "Open Today. With your launch three days away and most steps open, Timing says Behind and 3 days to go.",
+        "Tap Timing and move your launch date a few months out. Timing changes to On track, and further out to Ahead in green.",
+        "Add a treatment without a price in My Menu, then open Money, Profits. It is named under your treatments with Set price. Tap it: My Menu opens on that treatment."
+      ]
+    },
+    {
       "build": 154,
       "date": "2026-12-08",
       "by": "Claude",

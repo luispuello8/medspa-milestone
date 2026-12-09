@@ -326,7 +326,7 @@ test('an earliest date is named only from her own numbers, when every open wait 
   assert.equal(g.feasibility.earliest, G.addDays(D, 60)); assert.equal(g.feasibility.gapDays, 20);
   assert.equal(g.feasibility.status, 'not-reachable'); assert.equal(g.feasibility.reason, 'told');
   assert.match(g.feasibility.message, /^From what you were told, the earliest this can be done is [A-Z][a-z]+ \d{1,2}, \d{4}\.$/);
-  assert.equal(g.pace.status, 'none', 'no pace pill against a date that cannot work');
+  assert.equal(g.pace.status, 'behind', 'a date her own numbers say cannot work is behind (1.8.44)'); assert.equal(g.pace.text, 'Behind');
 });
 
 test('a delivery starts waiting the day she ordered: the purchasing ledger already knows', () => {
@@ -357,10 +357,11 @@ test('her date is said honestly: reachable, tight, or not reachable, from the wa
   const limits = K.connect.roadmap.feasibility;
   const far = guide(dated(limits.tightDays + 8)), tight = guide(dated(limits.shortDays + 15)), short = guide(dated(limits.shortDays - 15)), past = guide(dated(-3));
   assert.equal(far.feasibility.status, 'reachable'); assert.equal(far.pace.status, 'on-track'); assert.equal(far.pace.text, 'On track');
+  // 1.8.44: the pace weighs the work, so a tight or short date with everything still ahead of her is behind.
   assert.equal(tight.feasibility.status, 'tight'); assert.equal(tight.feasibility.reason, 'waits');
   assert.match(tight.feasibility.message, /depend on other people's timing/); assert.match(tight.feasibility.message, /outside your control/);
-  assert.equal(tight.pace.status, 'tight'); assert.equal(tight.pace.action, 'Adjust my launch date');
-  assert.equal(short.feasibility.status, 'not-reachable'); assert.equal(short.feasibility.reason, 'waits'); assert.equal(short.pace.status, 'none');
+  assert.equal(tight.pace.status, 'behind'); assert.equal(tight.pace.action, 'Adjust my launch date');
+  assert.equal(short.feasibility.status, 'not-reachable'); assert.equal(short.feasibility.reason, 'waits'); assert.equal(short.pace.status, 'behind');
   assert.equal(short.feasibility.weeksLeft, Math.ceil((limits.shortDays - 15) / 7));
   assert.equal(past.feasibility.status, 'not-reachable'); assert.equal(past.feasibility.reason, 'past'); assert.equal(past.feasibility.weeksLeft, 0);
   // Never a red word, never a promise.
@@ -375,21 +376,36 @@ test('a tight date eases once the waits are under way', () => {
   assert.equal(g.roadmap.waiting.length, g.feasibility.waiting.length);
 });
 
-test('pace is measured against what she committed to, in weeks, and never against a count of tasks', () => {
-  // Nothing committed: on track, however much is left.
-  assert.equal(guide(begin()).pace.status, 'on-track');
-  // A step she put on her desk two weeks ago and has not done.
-  let p = G.pinStep(begin(), K, 'step:sup-list', G.addDays(MONDAY, -14));
+test('pace weighs all the work still open against the days left, and is cautious (1.8.44, the founder, December 8)', () => {
+  const cfg = K.connect.roadmap.pace;
+  const three = guide(dated(3)), month = guide(dated(30)), fits = guide(dated(98)), far = guide(dated(160));
+  // Three days out with everything still to do: behind, by whole weeks short, never "on track".
+  assert.deepEqual([three.pace.status, three.pace.text], ['behind', 'Behind']);
+  assert.ok(three.pace.weeksShort >= 6, 'weeks short: ' + three.pace.weeksShort);
+  assert.equal(month.pace.status, 'behind');
+  // Fourteen weeks out with nothing started fits, but is not ahead: ahead needs real room to spare.
+  assert.deepEqual([fits.pace.status, fits.pace.text], ['on-track', 'On track']);
+  assert.ok(fits.pace.slackDays < Math.max(cfg.aheadDays, Math.ceil(fits.pace.neededDays * cfg.aheadShare)));
+  assert.deepEqual([far.pace.status, far.pace.text], ['ahead', 'Ahead']);
+  // The waits nobody has given days for are cautious guesses, and say so.
+  assert.equal(fits.pace.estimated, true);
+  assert.equal(fits.pace.neededDays, far.pace.neededDays, 'the weight of the work does not depend on her date');
+  assert.equal(fits.pace.daysLeft, 98); assert.equal(fits.pace.slackDays, 98 - fits.pace.neededDays);
+  // Days she was told replace the guess.
+  let p = dated(98);
+  guide(p).feasibility.waiting.forEach(w => { p = G.setWaitDays(p, K, w.id, 2); });
+  assert.ok(guide(p).pace.neededDays < fits.pace.neededDays);
+  // Something she committed to is past: behind, with the weeks, however far her date is.
+  p = G.pinStep(dated(200), K, 'step:sup-list', G.addDays(MONDAY, -14));
   let g = guide(p);
-  assert.equal(g.pace.status, 'behind'); assert.equal(g.pace.weeksBehind, 2); assert.equal(g.pace.text, 'Pace: 2 wk behind');
+  assert.equal(g.pace.status, 'behind'); assert.equal(g.pace.weeksBehind, 2); assert.equal(g.pace.text, 'Behind');
   assert.deepEqual(g.pace.overdue, ['step:sup-list']); assert.equal(item(g, 'step:sup-list').overdue, true);
-  // A date she chose that has passed.
-  p = G.dateStep(begin(), K, 'step:biz-name', G.addDays(D, -9));
-  g = guide(p);
-  assert.equal(g.pace.status, 'behind'); assert.equal(g.pace.weeksBehind, 1);
-  // Waiting on someone else is not being behind.
-  p = G.startWait(G.pinStep(begin(), K, 'step:biz-register', G.addDays(MONDAY, -14)), K, 'step:biz-register', G.addDays(D, -14));
-  assert.equal(guide(p).pace.status, 'on-track');
+  p = G.dateStep(dated(200), K, 'step:biz-name', G.addDays(D, -9));
+  assert.equal(guide(p).pace.weeksBehind, 1);
+  // No date: no pace.
+  assert.equal(guide(G.begin({}, D)).pace.status, 'none');
+  // Never red words, never a promise.
+  [three, month, fits, far].forEach(x => assert.doesNotMatch(x.pace.text, /impossible|fail|guarantee|will open/i));
 });
 
 /* ---------- what is done, and how ---------- */

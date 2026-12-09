@@ -258,12 +258,29 @@
         adjust+'<p class="pc-equation" data-equation="'+esc(r.id)+'">'+equation(r)+'</p><details class="pc-edit"'+(r.supplies===null||editing.has('supply:'+r.id)?' open':'')+'><summary>Edit price, time &amp; supplies</summary><small>'+esc(supplyText)+source+edit+'</small>'+supplyForm+'<div class="pf-controls">'+price+'<label>Time <input type="number" data-pf="minutes" data-offer="'+esc(r.id)+'" min="5" max="480" step="5" value="'+esc(r.minutes)+'"'+(write?'':' disabled')+'> min</label></div></details></article>';
 
     }).join('');
+    // Build 156 (the founder, December 8: "nothing told me something was incomplete"): a treatment on her opening menu
+    // that is not counted yet is named here, with its picture, why, and one tap to fix it in My Menu.
+    const why={unpriced:'Not counted yet: add a price and visit time',draft:'Not counted yet: finish it in My Menu','missing-product':'Not counted yet: a product it uses is missing'};
+    const waiting=(g.money.visit.excluded||[]).filter(x=>why[x.reason]);
+    const nudge=waiting.length?'<section class="pf-waiting" aria-label="Not counted yet">'+waiting.map(x=>{
+      const offer=g.vision.offerings.find(o=>o.id===x.id), service=g.vision.services.find(s=>s.id===offer?.service);
+      const art=service?.treatments?.find(t=>t.id===offer?.visit)?.image||service?.image;
+      const image=art?.src?.startsWith('/images/')?art.src:'/images/candle-01/illustrations/facial.webp';
+      return '<div class="pf-waiting-row"><img src="'+esc(image)+'" alt=""><span><strong>'+esc(x.name||'A treatment')+'</strong><small>'+esc(why[x.reason])+'</small></span>'+
+        (write?'<button type="button" class="cx-button" data-cx="fixInMenu" data-id="'+esc(x.id)+'">'+(x.reason==='unpriced'?'Set price':'Open')+'</button>':'')+'</div>';
+    }).join('')+'</section>':'';
     // Her expected mix (ChatGPT's visit-mix sheet) still sets the mix Profits uses.
     const mix='<p class="ml-counts">'+(write?'<button type="button" class="ml-link" data-act="opening-visits">Set your expected visit mix</button>':'')+'</p>';
     const save=write?'<section class="ml-cta"><p>Like these numbers?</p><small id="pf-note">'+esc(saveNote(pf))+'</small><div><button class="cx-button primary" data-cx="saveProfits" id="pf-save"'+(pf.changes.length?'':' disabled')+'>'+esc(saveLabel(pf))+'</button></div></section>':'';
     settle();
-    return '<section class="pc-plan pc-'+calendar.view+'">'+calendarHeader(projection)+'<div id="pc-heading">'+heading(projection)+'</div>'+cards+'<div id="pc-recap">'+recap(projection)+'</div>'+workdayEditor()+mix+save+ui.review(g.money.review,'profits',g)+(g.vision.myMenu.locked?ui.practiceLink(g):'')+ui.profitsToday(g,!pf.changes.length)+'</section>';
+    return '<section class="pc-plan pc-'+calendar.view+'">'+calendarHeader(projection)+'<div id="pc-heading">'+heading(projection)+'</div>'+cards+nudge+'<div id="pc-recap">'+recap(projection)+'</div>'+workdayEditor()+mix+save+ui.review(g.money.review,'profits',g)+(g.vision.myMenu.locked?ui.practiceLink(g):'')+ui.profitsToday(g,!pf.changes.length)+'</section>';
   }
+  // Opens My Menu, then presses that treatment's own Set price (or its card) once the menu is drawn.
+  ui.actions.fixInMenu=id=>ui.host.showTab('myMenu',()=>setTimeout(()=>{
+    const scope=document.querySelector('.tm-menu'), sel=a=>'[data-v-action="'+a+'"][data-v-id="'+CSS.escape(id)+'"]';
+    const button=scope?.querySelector(sel('menu-set-price'))||scope?.querySelector(sel('edit-offering'));
+    if(button){button.scrollIntoView({block:'center'});button.click();}
+  },60));
   ui.profitsSynced=()=>!profitsData(ui.guide()).changes.length;
   const saveNote=pf=>pf.changes.length?'Your new prices and times stay here until you save them.':'Try a price or time here. Save it in My Menu.';
   const saveLabel=pf=>pf.changes.length?'Review changes in My Menu →':'Synced with My Menu ✓';

@@ -297,12 +297,14 @@
       '<div class="tc-actions">'+ui.button(go+' →','homeChapter',c.id,'primary')+(launch?ui.button('Focus here','focusHere',id):'')+(launch && c.next?'<button class="cx-button" data-act="week-item" data-v="'+esc(c.next.id)+'">Open task</button>':'')+ui.button('My Decision Log','decisionLog')+'</div></article>';
   }
   function journey(g){
-    const j=g.homeJourney, weeks=g.openingDate&&g.weeksToOpening!=null?g.weeksToOpening+(g.weeksToOpening===1?' week to go':' weeks to go'):'';
+    // Build 156: under two weeks the countdown is in days ("3 days to go", never "1 week to go").
+    const daysLeft=g.feasibility?.daysLeft, j=g.homeJourney;
+    const weeks=!g.openingDate||g.weeksToOpening==null?'':daysLeft!=null&&daysLeft<14?(daysLeft<=0?'Launch day':daysLeft+(daysLeft===1?' day to go':' days to go')):g.weeksToOpening+(g.weeksToOpening===1?' week to go':' weeks to go');
     const stairs=staircase(g), next=ui.G.journeyChapter(g,j.suggested);
     const line=j.lit===7?'All seven candles are lit. Your Launch Blueprint is ready to preview.':j.lit+' of 7 candles lit.'+(next?' Next: '+next.title+'.':'');
     const fact=(label,value,more)=>'<span><small>'+esc(label)+'</small><b>'+esc(value)+'</b>'+(more?'<i>'+esc(more)+'</i>':'')+'</span>';
     return '<p class="th-ember-line">'+EMBER+'<span>'+esc(line)+'</span></p>'+
-      '<div class="tj-facts">'+fact('Candles',j.lit+' of 7 lit')+fact('Readiness',j.readiness+'/100')+'<button type="button" data-cx="date">'+fact('Timing',g.openingDate?g.pace.text||'On track':'Set a date',weeks)+'</button></div>'+
+      '<div class="tj-facts">'+fact('Candles',j.lit+' of 7 lit')+fact('Readiness',j.readiness+'/100')+'<button type="button" data-cx="date" data-tone="'+esc(g.openingDate?g.pace.status:'none')+'">'+fact('Timing',g.openingDate?g.pace.text||'Set a date':'Set a date',weeks)+'</button></div>'+
       stairs+journeyDetail(g,ui.homeStairs.viewed||j.suggested||j.chapters[0].id)+blueprintStrip(g);
   }
   // The position is view state. Native scrolling never writes a task, date or choice.

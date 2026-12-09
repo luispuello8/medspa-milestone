@@ -261,7 +261,7 @@ test('04 My Milestone: started by her own action, never by credit; lit when ever
   assert.deepEqual([candle(g, 'milestone').state, candle(g, 'milestone').note], ['lit', 'complete']);
   assert.ok(g.tiles.every(t => t.state === 'complete' && t.percent === 100));
   assert.equal(g.desk.state, 'complete'); assert.equal(g.desk.suggested, null);
-  assert.equal(g.pace.status, 'on-track'); assert.equal(g.feasibility.status, 'reachable'); assert.deepEqual(g.feasibility.waiting, []);
+  assert.equal(g.pace.status, 'ahead', 'everything done with days left is ahead (1.8.44)'); assert.equal(g.feasibility.status, 'reachable'); assert.deepEqual(g.feasibility.waiting, []);
 });
 
 test('Today is on one candle at a time: the first that is not lit, with the words for what to do there', () => {

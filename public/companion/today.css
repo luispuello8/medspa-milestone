@@ -361,3 +361,6 @@ html[data-tab=today],html[data-tab=today] body{background:#FAF5F0}
 .tc-done {display:grid;grid-template-columns:20px minmax(0,1fr) auto;column-gap:8px;row-gap:2px}
 .tc-done small {grid-column:2 / -1}
 .tc-done small {display:block;flex-basis:100%;font-size:13px}
+/* Build 156: the Timing tile says Behind, On track or Ahead. Ahead is green; Behind is a warm clay, never red. */
+.tj-facts>button[data-tone=ahead]{background:#eef4ea;border-color:#bfd3b5}.tj-facts>button[data-tone=ahead] b{color:#3d6b3a}
+.tj-facts>button[data-tone=behind]{background:#fbf1ea;border-color:#e6c6b1}.tj-facts>button[data-tone=behind] b{color:#9a4b2f}

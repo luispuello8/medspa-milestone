@@ -94,7 +94,8 @@
     ui.homeStairs.viewed=viewed;
     const changed=previousWindow && previousWindow!==windowId;
     previousWindow=windowId;
-    const pace=done?'Launch plan complete':[g.openingDate && g.weeksToOpening!=null?g.weeksToOpening+' wks':'',g.pace.text].filter(Boolean).join(' · ');
+    const left=g.feasibility?.daysLeft, count=!g.openingDate||g.weeksToOpening==null?'':left!=null&&left<14?left+(left===1?' day':' days'):g.weeksToOpening+' wks';
+    const pace=done?'Launch plan complete':[count,g.pace.text].filter(Boolean).join(' · ');
     const label='<span class="hs-kicker">Your launch journey</span>';
     return `<section class="hs-hero ${changed?'glide-'+windowId:''}" aria-label="Your launch journey">
       <div class="hs-top">${label+windowButton}</div>
