@@ -165,7 +165,15 @@
       '<div class="tc-body"><div class="tc-text"><h2>'+esc(titleOf(c))+'</h2><p>'+esc(subOf(c,g))+'</p></div>'+photoOf(c)+'</div>'+
       '<div class="tc-actions">'+actionsOf(c)+'</div>'+emberNote(g,c)+'</article>';
     const nextUp=next?'<p class="tc-next"><span><b>Next up:</b> '+esc(titleOf(next))+'</span><button type="button" data-cx="todayEdit">View queue</button></p>':'';
-    return deckOf(article,'Today’s task')+nextUp;
+    return deckOf(article,'Today’s task')+alsoToday(g)+nextUp;
+  }
+  /* Her pick leads, but something dated today (a delivery, a follow-up, an item to receive) is not hidden behind it
+     (audit, December 9): one line under the card opens today's sheet, where each has its own action. */
+  function alsoToday(g){
+    const due=g.today.queue.filter(c=>['delivery','callback','openingInventory'].includes(c.kind));
+    if(!due.length)return '';
+    const more=due.length>1?' and '+(due.length-1)+' more':'';
+    return '<p class="tc-also"><span><b>Also today:</b> '+esc(rowTitle(due[0])+more)+'</span><button type="button" data-cx="todayDay" data-id="'+esc(g.asOf)+'">View today</button></p>';
   }
   function urgentCard(g,c){
     const status=statusOf(c);
@@ -325,7 +333,7 @@
       const c=t.picks[i];
       if(!c)return '<li class="mr-slot is-empty"><span>'+(i+1)+' · Empty</span></li>';
       const name=titleOf(c)+(c.targetLabel?' · '+c.targetLabel:'');
-      return '<li class="mr-slot'+(i===0?' is-now':'')+(i===pulse?' is-new':'')+'"><button type="button" class="mr-open" data-cx="todayOpen" data-id="'+esc(c.ref)+'" aria-label="'+esc((i===0?'Now: ':'Slot '+(i+1)+': ')+name)+'"><span aria-hidden="true">'+(i+1)+'·</span> '+esc(name)+'</button>'+
+      return '<li class="mr-slot'+(i===0?' is-now':'')+(i===pulse?' is-new':'')+(write&&n>1?' is-movable':'')+'" data-slot="'+i+'"><button type="button" class="mr-open" data-cx="todayOpen" data-id="'+esc(c.ref)+'" aria-label="'+esc((i===0?'Now: ':'Slot '+(i+1)+': ')+name)+'"><span aria-hidden="true">'+(i+1)+'·</span> '+esc(name)+'</button>'+
         (write?'<button type="button" class="mr-x" data-cx="roadRemove" data-id="'+i+'" aria-label="'+esc('Take off Today: '+titleOf(c))+'">×</button>':'')+'</li>';
     }).join('');
     // Fewer than two left (a task finished on Today, or one taken off) closes Reorder, so it never opens by itself later.
@@ -423,14 +431,25 @@
     savePicks(g,[...t.picks.map(p=>p.ref),c.ref]);
     settle('.mr-chip.is-on[data-id="'+CSS.escape(ref)+'"]');
   };
+  // Taking a step off Today says so, with Undo (Lu, December 9). Undo puts her slots back as they were, but only while
+  // nothing else has changed them since.
+  function takenOff(c,before){
+    const after=JSON.stringify(tray(ui.guide()).model.picks);
+    ui.toastUndo?.(titleOf(c)+' is off Today.',()=>{
+      const now=tray(ui.guide());
+      if(!writable()||JSON.stringify(now.model.picks)!==after)return;
+      keepCards({...now.model,picks:before});settle('#mr-tray-title');
+    });
+  }
   // Her slot on a step's row takes it off Today again, and + Today comes back in its place.
   ui.actions.roadUnpick=ref=>{
     const g=ui.guide(), t=tray(g), id=String(ref||'').replace(/^task:/,'').replace(/@[^@]*$/,'');
-    const keep=t.picks.filter(p=>p.id!==id);
+    const keep=t.picks.filter(p=>p.id!==id), gone=t.picks.find(p=>p.id===id);
     if(!writable()||keep.length===t.picks.length)return;
     savePicks(g,keep.map(p=>p.ref));
     if(keep.length<2)reordering=false;
     settle('.mr-add[data-id="'+CSS.escape(ref)+'"]');
+    takenOff(gone,t.picks.map(p=>p.ref));
   };
   ui.actions.roadReorder=()=>{reordering=!reordering;settle('.mr-reorder-toggle');};
   ui.actions.roadReplace=slot=>{
@@ -455,7 +474,79 @@
     savePicks(g,t.picks.filter((_,n)=>n!==i).map(p=>p.ref));
     if(t.picks.length-1<2)reordering=false;
     settle('#mr-tray-title');
+    takenOff(t.picks[i],t.picks.map(p=>p.ref));
   };
+  // Move a slot to another place (drag and drop below). The first slot is Now.
+  function moveSlot(from,to){
+    const g=ui.guide(), t=tray(g);
+    if(!writable()||!(from>=0&&from<t.picks.length)||!(to>=0)||from===Math.min(to,t.picks.length-1))return false;
+    const refs=t.picks.map(p=>p.ref), [moved]=refs.splice(from,1);
+    refs.splice(Math.min(to,refs.length),0,moved);
+    savePicks(g,refs);pulse=Math.min(to,refs.length-1);settle();
+    return true;
+  }
+  /* Drag and drop on Today's plan (Lu, December 9: "make things in the slot moveable drag and drop"). She picks up a slot
+     and drops it on another; the order changes and the first slot is Now. A mouse or pen drags after a small move. A
+     finger holds still for a moment first, so a swipe that starts on a slot still scrolls the page. A tap still opens
+     the task, and Reorder stays for keyboard and screen reader use. Only which tasks she lined up changes (this device). */
+  const drag={now:null};
+  function dragStop(commit){
+    const d=drag.now;drag.now=null;
+    if(!d)return;
+    clearTimeout(d.timer);
+    document.documentElement.classList.remove('mr-dragging');
+    d.li.classList.remove('is-lifted');d.li.style.transform='';
+    d.tray.querySelectorAll('.mr-slot.is-drop').forEach(el=>el.classList.remove('is-drop'));
+    if(!d.lifted)return;
+    // The click that ends a drag is not a tap on the task.
+    const swallow=e=>{e.preventDefault();e.stopImmediatePropagation();};
+    document.addEventListener('click',swallow,true);setTimeout(()=>document.removeEventListener('click',swallow,true),400);
+    if(commit&&d.to!=null)moveSlot(d.from,d.to);
+  }
+  function lift(d){
+    d.lifted=true;clearTimeout(d.timer);
+    d.li.classList.add('is-lifted');
+    document.documentElement.classList.add('mr-dragging');
+    if(d.touch)navigator.vibrate?.(8);
+  }
+  document.addEventListener('pointerdown',e=>{
+    if(drag.now||e.button>0)return;
+    const li=e.target.closest?.('.mr-tray .mr-slot.is-movable');
+    if(!li||e.target.closest('.mr-x')||!writable())return;
+    const d={li,tray:li.closest('.mr-tray'),from:Number(li.dataset.slot),x:e.clientX,y:e.clientY,id:e.pointerId,touch:e.pointerType==='touch',lifted:false,to:null,timer:0};
+    drag.now=d;
+    if(d.touch)d.timer=setTimeout(()=>{if(drag.now===d&&!d.lifted)lift(d);},280);
+  },true);
+  document.addEventListener('pointermove',e=>{
+    const d=drag.now;if(!d||e.pointerId!==d.id)return;
+    const dx=e.clientX-d.x, dy=e.clientY-d.y;
+    if(!d.lifted){
+      if(d.touch){if(Math.hypot(dx,dy)>8)dragStop(false);return;}   // moved before the hold: she is scrolling
+      if(Math.hypot(dx,dy)<6)return;
+      lift(d);
+    }
+    d.li.style.transform='translate('+dx+'px,'+dy+'px) scale(1.04)';
+    const hit=document.elementFromPoint(e.clientX,e.clientY), over=hit&&hit.closest?.('.mr-slot');
+    const target=over&&over!==d.li&&d.tray.contains(over)?over:null;
+    d.tray.querySelectorAll('.mr-slot.is-drop').forEach(el=>{if(el!==target)el.classList.remove('is-drop');});
+    if(target)target.classList.add('is-drop');
+    // An empty slot means "last".
+    d.to=!target?null:target.dataset.slot!=null?Number(target.dataset.slot):d.tray.querySelectorAll('.mr-slot[data-slot]').length-1;
+  },true);
+  document.addEventListener('pointerup',e=>{if(drag.now&&e.pointerId===drag.now.id)dragStop(true);},true);
+  document.addEventListener('pointercancel',e=>{if(drag.now&&e.pointerId===drag.now.id)dragStop(false);},true);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drag.now)dragStop(false);},true);
+  // Once a slot is lifted the page does not scroll under her finger, and a long press opens no menu.
+  document.addEventListener('touchmove',e=>{if(drag.now&&drag.now.lifted)e.preventDefault();},{passive:false});
+  document.addEventListener('contextmenu',e=>{if(drag.now&&e.target.closest?.('.mr-tray .mr-slot'))e.preventDefault();},true);
+  /* The Today tab in the bottom bar (Lu, December 9): a double tap brings her back to Today from My Road. One tap
+     still only takes her to the top. */
+  let homeTap=0;
+  document.addEventListener('click',e=>{
+    if(!e.target.closest?.('.c-nav [data-v=today]'))return;
+    const quick=e.timeStamp-homeTap<450||e.detail>1;homeTap=e.timeStamp;
+    if(quick&&period==='journey'&&document.documentElement.dataset.tab==='today'){homeTap=0;ui.actions.todayPeriod('today');}
+  },true);
   ui.actions.todayOpen=ref=>{
     const c=resolve(ui.guide(),ref);if(!c)return;
     if(c.kind==='openingInventory')return ui.actions.openingItem(c.id);

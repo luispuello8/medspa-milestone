@@ -49,7 +49,13 @@
 .mr-tray .mr-slot{min-width:0;min-height:52px;gap:0;padding:0 0 0 9px;border-radius:12px;border:1px solid #52233b33;background:var(--tint-blush-band)}
 .mr-tray .mr-slot.is-now{border-color:var(--plum-primary);background:var(--plum-primary)}
 .mr-tray .mr-slot.is-empty{justify-content:center;padding:0 6px;border:1.5px dashed #c9b5bf;background:#fffdfbbf;font:500 12.5px/1.2 var(--font-ui);color:var(--ink-muted);text-align:center}
-.mr-tray .mr-open{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;min-height:0;margin:7px 0;padding:0;overflow:hidden;overflow-wrap:anywhere;color:var(--plum-primary);font:600 12px/1.3 var(--font-ui)}
+.mr-tray .mr-open{display:block;min-height:0;margin:7px 0;padding:0;overflow-wrap:anywhere;color:var(--plum-primary);font:600 12px/1.3 var(--font-ui);text-align:left}
+/* Full task names (audit, December 9): a slot grows to hold its name instead of cutting it after two lines. */
+/* Drag and drop (Lu, December 9): a held slot lifts and follows her finger; the slot under it shows where it lands. */
+.mr-tray .mr-slot.is-movable{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;cursor:grab}
+.mr-tray .mr-slot.is-lifted{position:relative;z-index:5;pointer-events:none;cursor:grabbing;box-shadow:0 10px 24px #2a131f40;transition:none}
+.mr-tray .mr-slot.is-drop{outline:2px dashed var(--plum-primary);outline-offset:2px}
+html.mr-dragging,html.mr-dragging *{cursor:grabbing}
 .mr-tray .mr-open>span{opacity:.75}
 .mr-tray .mr-slot.is-now .mr-open,.mr-tray .mr-slot.is-now .mr-x{color:#fff}
 .mr-tray .mr-x{flex:none;align-self:stretch;width:28px;height:auto;min-height:44px;padding:0;border:0;border-radius:0 12px 12px 0;background:none;color:var(--plum-primary);font-size:18px;opacity:.8}
@@ -117,6 +123,8 @@ button.mr-chip{border:1px solid #c9dccb;background:var(--tint-sage-card);color:v
   .mr-tray-tools button>[aria-hidden]{display:none}
   .mr-tray .mr-chips{grid-template-columns:repeat(2,minmax(0,1fr))}
   .mr-tray .mr-slot:first-child{grid-column:1/-1}
+  /* The slot's place reads from the layout (Now is the plum row); its number gives the name the room (audit, Dec 9). */
+  .mr-tray .mr-open>span[aria-hidden]{display:none}
 }
 
 /* One type pair (CLAUDE.md: Cormorant for titles, Plus Jakarta for the rest). My Road is Today's second view, so it keeps

@@ -415,10 +415,10 @@ html[data-tab=today],html[data-tab=today] body{background:#FAF5F0}
 .mr-chapter .tc-actions .cx-button{min-height:46px;border-radius:99px;border:1px solid var(--plum-primary);background:var(--plum-primary);color:#fff;font-weight:600}
 .mr-all-steps{justify-self:center;min-height:40px;padding:4px 8px;border:0;background:none;color:var(--plum-primary);font:600 13px/1 var(--font-ui);cursor:pointer}
 /* Today: the card states. */
-.tc-next{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 2px 0;font:450 13px/1.35 var(--font-ui);color:var(--ink-muted)}
-.tc-next span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tc-next b{font-weight:650;color:var(--ink-primary)}
-.tc-next button{flex:none;min-height:40px;padding:4px 2px;border:0;background:none;color:var(--plum-primary);font:600 13px/1 var(--font-ui);cursor:pointer}
+.tc-next,.tc-also{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 2px 0;font:450 13px/1.35 var(--font-ui);color:var(--ink-muted)}
+.tc-next span,.tc-also span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tc-next b,.tc-also b{font-weight:650;color:var(--ink-primary)}
+.tc-next button,.tc-also button{flex:none;min-height:40px;padding:4px 2px;border:0;background:none;color:var(--plum-primary);font:600 13px/1 var(--font-ui);cursor:pointer}
 #stage .th-home[data-view=today] .tc-deck>article.tc-preview{background:var(--surface-card);border:1.5px dashed #c9b5bf;box-shadow:0 8px 20px -16px #4e233c24}
 #stage .th-home[data-view=today] .tc-card .tc-status.is-preview{background:none;padding-inline:0;color:var(--ink-muted);letter-spacing:.08em;text-transform:uppercase}
 .tc-hint{margin:6px 0 0!important;font:450 13px/1.4 var(--font-ui);color:var(--ink-muted)}
