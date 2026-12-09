@@ -79,8 +79,8 @@
   const OFFER_ID = /^off:[1-9][0-9]{0,3}$/;
   const WEEKS_PER_MONTH = 52 / 12;
   const MESSAGES = {
-    editing: 'Finish editing My Menu to update your numbers.',
-    paused: 'Finish editing My Menu, then review your numbers.',
+    editing: 'Give a treatment a price and visit time to see your numbers.',
+    paused: 'Give a treatment a price and visit time to see your numbers.',
     none: 'Finish your menu to see what it takes to cover your costs.',
     incomplete: 'Give a treatment a price and a length to see your numbers.'
   };

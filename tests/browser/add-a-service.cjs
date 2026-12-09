@@ -1,4 +1,5 @@
-// Walk a new anonymous founder from service selection to a locked menu, then edit a specific item from Vision.
+// Walk a new anonymous founder from service selection to a menu that counts (Build 154: nothing locks), then edit a
+// specific item from Vision.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -116,15 +117,11 @@ async function check(browser, width, motion = 'reduce') {
     const extra = items[2], treatment = items[0];
     assert.deepEqual(extra.uses.map(i=>i.name),['Studio rose mask']);
     assert(!await page.evaluate(()=>MMCompanionHost.guide().vision.services.find(s=>s.id==='micro').inVision));
-    await action('menu-unlock').waitFor();
-    assert(await page.evaluate(()=>MMCompanionHost.guide().vision.myMenu.locked));
-    await shot('Locked-menu');
-    for(const [key,label] of [['setup','To open'],['monthly','Monthly']]) {
-      await tap(page.locator('[data-cx=menuBudgetPane][data-id='+key+']'));
-      await page.locator('.ml-tabs [aria-pressed=true]').filter({hasText:label}).waitFor();
-      await tap(page.locator('nav [data-v=myMenu]'));
-    }
-    await tap(button(page,'See my monthly profit →'));
+    await page.locator('.tm-payback').waitFor();
+    assert(await page.evaluate(()=>MMCompanionHost.guide().vision.myMenu.counts));
+    assert.equal(await page.locator('[data-v-action=menu-unlock],[data-v-action=menu-done],.vf-ember').count(),0,'no lock or seal');
+    await shot('Menu-ready');
+    await tap(button(page,'See my monthly profit'));
     await page.locator('.ml-money .pc-plan').waitFor();
     const todayButton=button(page,'Start Step 1 on Today →');
     await todayButton.waitFor();
@@ -166,9 +163,10 @@ async function check(browser, width, motion = 'reduce') {
     await page.reload();
     assert.equal(await page.evaluate(()=>MMCompanionHost.guide().desk.steps[0].id),business);
     await tap(page.locator('nav [data-v=services]'));
-    await tap(action('vision-unlock'));
-    await tap(action('finish-service-vision').last());
-    await page.getByText('Vision updated',{exact:true}).waitFor();
+    // Build 154: her saved vision is never locked; Finished opens My Menu with no second ceremony.
+    assert.equal(await action('vision-unlock').count(),0);
+    await tap(page.locator('.mm-vision-dock .mm-finished'));
+    await page.waitForFunction(()=>document.querySelector('nav [aria-current=page]')?.dataset.v==='myMenu');
     assert.equal(await ceremony.count(),0);
     await page.reload();
     await tap(page.locator('nav [data-v=services]'));
@@ -179,11 +177,6 @@ async function check(browser, width, motion = 'reduce') {
     if (process.env.SHOTS && width===375) await vision.evaluate(section=>section.scrollIntoView({block:'center'}));
     await shot('Menu-in-Vision');
     await tap(action('menu-edit-from-vision',extra.id));
-    await tap(button(page,'Keep menu locked'));
-    assert(await page.evaluate(()=>MMCompanionHost.guide().vision.myMenu.locked));
-    await tap(page.locator('nav [data-v=services]'));
-    await tap(action('menu-edit-from-vision',extra.id));
-    await tap(button(page,'Unlock and edit'));
     await detail.waitFor();
     assert.equal(await page.locator('nav [aria-current=page]').getAttribute('data-v'),'myMenu');
     assert.match(await detail.locator('.mq-products').innerText(),/Studio rose mask/);
@@ -199,18 +192,16 @@ async function check(browser, width, motion = 'reduce') {
     await edit.locator('[name=amount]').fill('98');
     await tap(button(edit,'Save changes'));
     await edit.waitFor({state:'detached'});
-    await tap(button(page,'Build my menu'));
-    await action('menu-unlock').waitFor();
+    await page.waitForFunction(()=>MMCompanionHost.guide().vision.offerings.some(o=>o.amount===98));
     await page.reload();
     await tap(page.locator('nav [data-v=services]'));
     assert.match(await vision.innerText(),/Signature facial[\s\S]*\$98[\s\S]*60 min/);
     assert.match(await vision.innerText(),/Rose mask upgrade[\s\S]*\$30[\s\S]*Studio rose mask/);
     items = await offers();
     assert.deepEqual(items.map(o=>o.id),[treatment.id,'off:2',extra.id]);
-    assert(await page.evaluate(()=>MMCompanionHost.guide().vision.myMenu.locked));
+    assert(await page.evaluate(()=>MMCompanionHost.guide().vision.myMenu.counts));
     if (width===375 && !liveStaging) {
       await tap(page.locator('nav [data-v=myMenu]'));
-      await tap(action('menu-unlock'));
       await tap(action('menu-add-service','skin').first());
       await tap(button(drawer,'LED Light'));
       const device = detail.locator('[name=product][value="MMV-020"]');
@@ -272,7 +263,7 @@ async function check(browser, width, motion = 'reduce') {
       console.log('375 px passed: catalog LED device, new service family and matching add-on, and no partial writes at the 24-item limit.');
     }
     assert.deepEqual(errors,[]);
-    console.log(width+' × 812 ('+motion+') passed: first ceremony, automatic drawer and lock, TruHydro in opening costs, Profits to Business on Today, later edits and reload.');
+    console.log(width+' × 812 ('+motion+') passed: first ceremony, automatic drawer, no lock, TruHydro in opening costs, Profits to Business on Today, later edits and reload.');
   } finally { await page.close(); }
 }
 

@@ -102,7 +102,7 @@ async function journey(browser, embedded) {
       await row.locator('[name=amount]').fill(price);await row.locator('[name=minutes]').fill('60');
     }
     await drawer.getByRole('button',{name:'Add 2 to menu'}).click();
-    await page.getByRole('button',{name:'See my monthly profit →'}).click();
+    await page.getByRole('button',{name:'See my monthly profit',exact:true}).click();
     await page.locator('[data-pf=calendar]:visible').first().fill('6');
     const sig=page.locator('.pf-card').filter({hasText:'Signature facial'});if(!await sig.locator('.pc-edit').evaluate(d=>d.open))await sig.locator('summary').first().click();
     const supply=sig.locator('form[data-kind=supply]');

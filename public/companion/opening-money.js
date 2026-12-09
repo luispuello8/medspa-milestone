@@ -113,7 +113,7 @@
     const ordered = [...rows.filter(item => number(item.leaves)), ...rows.filter(item => !number(item.leaves))];
     const mixButton = '<button type="button" class="om-edit" data-act="opening-visits">Edit visit mix and supply costs</button>';
     const body = draftLine + (ready ? '<ul class="om-treatments">' + ordered.map(treatment).join('') + waiting.map(unpriced).join('') +
-      '</ul>'+nextStep+'<details class="om-overhead"'+(visit.range || visit.mix ? ' open' : '')+'><summary>Weekly break-even</summary>'+breakEven()+fixed+fieldsToCheck()+mixButton+'</details>' : '<p class="om-message">' + esc(visit.state === 'editing' ? 'Menu unlocked. Lock your opening menu to refresh projections.' : visit.message) + '</p>' +
+      '</ul>'+nextStep+'<details class="om-overhead"'+(visit.range || visit.mix ? ' open' : '')+'><summary>Weekly break-even</summary>'+breakEven()+fixed+fieldsToCheck()+mixButton+'</details>' : '<p class="om-message">' + esc(visit.state === 'editing' ? 'Give a treatment a price and visit time to see your numbers.' : visit.message) + '</p>' +
         (visit.state === 'incomplete' ? nextStep + fieldsToCheck() : ''));
     return '<section class="om-projection" aria-labelledby="om-heading"><header><p class="om-origin">From My Menu</p>' +
       '<h2 id="om-heading" tabindex="-1">What each visit leaves</h2></header><div class="om-body">' + body +

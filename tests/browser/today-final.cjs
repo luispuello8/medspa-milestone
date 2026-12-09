@@ -206,8 +206,10 @@ async function rows(browser, width, f) {
     const list = page.locator('.td-content');
     await list.waitFor();
     assert.match(await page.text(list), /Circadia/);
-    assert.match(await list.locator('a').first().getAttribute('href'), /^https:\/\/circadia\.com\//);
-    await list.getByRole('button', {name: 'Open milestone'}).click();
+    // Build 154: her menu counts, so the brands it uses (Face Reality) come first; Circadia keeps its own row and link.
+    const circadia = list.locator('.td-stock-row').filter({has: page.locator('strong', {hasText: /^Circadia$/})});
+    assert.match(await circadia.locator('a').first().getAttribute('href'), /^https:\/\/circadia\.com\//);
+    await circadia.getByRole('button', {name: 'Open milestone'}).click();
     await page.waitForTimeout(500);
     assert.match(await page.text(page.sheet()), /Receive and check your first order/, 'the supplier leads to its milestone');
     while (await page.locator('.c-layer.is-open').count()) { await page.keyboard.press('Escape'); await page.waitForTimeout(450); }

@@ -39,7 +39,6 @@ async function check(browser, width, f) {
     await page.evaluate(({plan, answers}) => { const key = 'mm-companion-sample-v2', s = JSON.parse(localStorage.getItem(key)); Object.assign(s, {guide: plan, answers}); localStorage.setItem(key, JSON.stringify(s)); }, {plan, answers: f.A()});
     await page.reload();
     await page.locator('nav [data-v=myMenu]').click();
-    await page.getByRole('button', {name: 'Build my menu', exact: true}).click();
     const slip=page.getByRole('region',{name:'Opening cost payback estimate'});
     const results=[];
     for(const pace of [3,8,5]){

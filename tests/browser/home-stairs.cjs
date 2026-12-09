@@ -85,9 +85,9 @@ const liveStaging = process.env.MM_TEST_STAGING === '1';
       assert.match(await page.locator('.hs-pillar.is-current').innerText(),/Vendors/);
       await page.locator('[data-id=vendors].hs-pillar').click();
       assert.match(await page.locator('.cx-list h2').innerText(),/Vendors/);
+      // Build 154: nothing locks, so there is no "review menu" stair to send her back to.
       await page.evaluate(()=>{const h=MMCompanionHost;h.change(p=>h.G.unlockMenu(p,h.today()))});
-      await nav('today');assert.match(await page.locator('.hs-window').innerText(),/1 to review/);
-      await page.locator('.hs-window').click();assert.match(await page.locator('.hs-badge').innerText(),/review menu/i);
+      await nav('today');assert.doesNotMatch(await page.locator('.hs-window').innerText(),/to review/);
       assert.equal(await page.evaluate(()=>MMCompanionHost.guide().money.expenses['cost:rent'].amount),1200);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       let complete=f.finished(f.G.completeServiceVision(f.input(f.lockedMenu()),'know'));

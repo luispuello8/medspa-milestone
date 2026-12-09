@@ -110,9 +110,8 @@ async function check(browser, width, checkMenu) {
       assert.equal(await mix(),null);
       assert.deepEqual(await savedPurchase(),receipt);
       await intent('open'); await tab('myMenu');
-      await page.getByRole('button',{name:'Unlock menu to edit'}).click();
-      await page.waitForFunction(()=>!MMCompanionHost.guide().vision.myMenu.locked);
-      // While she edits, Profits shows her draft live: never a blank "Menu unlocked" screen.
+      // Build 154: nothing locks; Profits always shows her menu as it is, never a blank "Menu unlocked" screen.
+      assert.equal(await page.locator('[data-v-action=menu-unlock],[data-v-action=menu-done],.vf-ember').count(),0,'no lock or seal');
       await tab('money'); await menu(); assert.equal(await cards.count(),1);
       assert.doesNotMatch(await card.innerText(),/Menu unlocked/);
       await page.getByRole('button',{name:/Receipts/}).click();const receipts=page.locator('.cx-sheet');assert.match(await receipts.innerText(),/\$784/);await receipts.getByRole('button',{name:'Close'}).click();await receipts.waitFor({state:'detached'});
@@ -122,8 +121,7 @@ async function check(browser, width, checkMenu) {
       await service.getByLabel('Price per visit ($)',{exact:true}).fill('107');
       await service.getByRole('button',{name:'Save changes'}).click();
       await page.waitForFunction(()=>MMCompanionHost.guide().vision.offerings.some(o=>o.label==='Opening facial' && o.amount===107));
-      await page.getByRole('button',{name:'Build my menu',exact:true}).click();
-      await page.waitForFunction(()=>MMCompanionHost.guide().vision.myMenu.locked);
+      assert.ok(await page.evaluate(()=>MMCompanionHost.guide().vision.myMenu.counts));
       await reloadMoney(); await menu();
       assert.equal(await cards.count(),1);
       assert.equal(await cards.first().locator('[data-pf=amount]').inputValue(),'107');
@@ -140,11 +138,11 @@ async function check(browser, width, checkMenu) {
       // The sandbox saves to My Menu only when she asks.
       await cards.first().locator('[data-pf=amount]').fill('110');
       assert.equal(await page.evaluate(()=>MMCompanionHost.guide().vision.offerings.find(o=>o.label==='Opening facial').amount),107);
-      // Build 108: Profits sends her to My Menu to confirm; the menu relocks with the new price.
+      // Build 108/154: Profits asks once before changing her menu; nothing relocks.
       await page.getByRole('button',{name:'Review changes in My Menu →'}).click();
-      await page.getByRole('button',{name:'Update and relock menu'}).click();
+      await page.getByRole('button',{name:'Save menu changes'}).click();
       await page.waitForFunction(()=>MMCompanionHost.guide().vision.offerings.some(o=>o.label==='Opening facial' && o.amount===110));
-      assert.ok(await page.evaluate(()=>MMCompanionHost.guide().vision.myMenu.locked));
+      assert.ok(await page.evaluate(()=>MMCompanionHost.guide().vision.myMenu.counts));
       if (process.env.MM_PROOF_SCREENSHOT && width === 375) {
         await card.screenshot({path:process.env.MM_PROOF_SCREENSHOT});
       }

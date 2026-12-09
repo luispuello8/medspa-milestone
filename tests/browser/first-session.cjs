@@ -73,15 +73,17 @@ async function check(browser, width, fx, motion) {
     await page.getByRole('button', {name: 'Stay in Services'}).click();
     await page.locator('[data-mmc-ceremony]').waitFor({state: 'detached'});
     assert.equal(await page.locator('nav [aria-current=page]').getAttribute('data-v'), 'services');
-    // A later edit, saved again, skips the ceremony.
-    await page.locator('[data-v-action=vision-unlock]').first().click();
-    await page.waitForFunction(() => MMCompanionHost.guide().vision.completionMode === 'editing');
-    await page.locator('[data-v-action=finish-service-vision]').last().click();
-    await page.locator('.c-toast', {hasText: 'Vision updated'}).waitFor();
+    // Build 154: the saved vision is never locked. Its pencils stay, and Finished opens My Menu with no second ceremony.
+    await page.locator('.mm-review-head .mmv-kicker', {hasText: 'Candle 01 · Lit'}).waitFor();
+    assert.equal(await page.locator('[data-v-action=vision-unlock],.vf-ember').count(), 0, 'no lock on her vision');
+    assert(await page.locator('.mm-edit-services').isVisible(), 'she can add or edit services any time');
+    const finished = page.locator('.mm-vision-dock .mm-finished');
+    assert.match(await finished.innerText(), /^Finished/);
+    assert((await finished.boundingBox()).height <= 48, 'a slim pill');
+    await finished.click();
+    await page.waitForFunction(() => document.querySelector('nav [aria-current=page]')?.dataset.v === 'myMenu');
     assert.equal(await page.locator('[data-mmc-ceremony]').count(), 0);
-    // Build 109 (founder): the locked vision keeps its title in a short band so the menu shows.
-    await page.locator('.vf-complete .vf-cover h1', {hasText: 'My service vision'}).waitFor();
-    assert((await page.locator('.vf-complete .vf-cover').boundingBox()).height <= 120, 'the vision header is a short band');
+    assert.equal(await page.evaluate(() => MMCompanionHost.guide().vision.completionMode), 'saved');
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     assert.deepEqual(errors, []);
   } finally { await page.close(); }
@@ -92,7 +94,7 @@ async function check(browser, width, fx, motion) {
   try {
     for (const [width, motion] of [[320, 'reduce'], [375, 'no-preference'], [1280, 'reduce']]) {
       await check(browser, width, fx, motion);
-      console.log(width + 'px (' + motion + '): ceremony, stay in Services and Vision updated passed.');
+      console.log(width + 'px (' + motion + '): ceremony, stay in Services, no lock and Finished to My Menu passed.');
     }
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

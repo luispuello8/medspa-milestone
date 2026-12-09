@@ -190,13 +190,10 @@ async function homeDrawers(browser,width,f) {
   const close=async()=>{await top().getByRole('button',{name:'Close',exact:true}).first().click();await page.waitForTimeout(350);};
   const shot=async name=>{if(shots)await page.screenshot({path:path.join(shots,name+'-'+width+'.png')});};
   try {
-    await page.locator('[data-cx=todaySafety]').click();
-    await top().locator('summary').filter({hasText:/today.s safety checks/i}).click();
-    assert.match(await top().innerText(),/Seal My Menu/);await close();
-    await page.locator('nav [data-v=myMenu]').click();
-    await page.locator('[data-tm="menu-done"],[data-v-action="menu-done"]').last().click();
-    await page.waitForTimeout(600);
+    // Build 154: nothing locks. Her priced menu opens her safety checks at once; no "Seal My Menu" step.
     assert.equal((await page.g()).safety.binder.locked,false);
+    await page.locator('[data-cx=todaySafety]').click();
+    assert.doesNotMatch(await top().innerText(),/Seal My Menu|lock/i);await close();
     await page.reload();await page.locator('nav [data-v=today]').click();await page.oneCard();
     await shot('today');await page.locator('[data-cx=todaySafety]').click();
     assert(!/sharps|needle/i.test(await top().innerText()));
@@ -242,9 +239,8 @@ async function homeDrawers(browser,width,f) {
     await page.locator('.th-strip .th-profile summary').click();await page.locator('.th-strip [data-cx=decisionLog]').click();
     assert.match(await top().innerText(),/Maria confirmed the sink/);await shot('decision-log');await close();
     await page.locator('nav [data-v=myMenu]').click();
-    await page.locator('[data-v-action="menu-unlock"]').first().click();
     await page.evaluate(()=>MMCompanionHost.change(p=>MMGuide.setOffering(p,MMGuideKnowledge,{name:'Dermaplaning',kind:'treatment',service:'skin',visit:'trt:dermaplaning',minutes:45,amount:95,status:'ready'},MMCompanionHost.today())));
-    await page.locator('[data-v-action="menu-done"]').last().click();await page.waitForTimeout(350);
+    await page.waitForTimeout(350);
     await page.reload();await page.locator('nav [data-v=today]').click();
     await page.locator('[data-cx=todaySafety]').click();
     await top().locator('summary').filter({hasText:/today.s safety checks/i}).click();

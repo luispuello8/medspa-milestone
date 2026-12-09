@@ -101,7 +101,7 @@ test('a service moved to Considering or For later leaves the opening numbers, an
 test('while nothing on her menu counts yet there are no numbers, and what she paid and planned stays in view', () => {
   const base = G.setVisitMix(costed(), K, FIVE_VISITS);
   const p = [SINGLE, SERIES].reduce((q, id) => G.setOffering(q, K, { id, amount: null }, D), base), g = guide(p), v = g.money.visit;
-  assert.deepEqual([v.state, v.message], ['editing', 'Finish editing My Menu to update your numbers.']);
+  assert.deepEqual([v.state, v.message], ['editing', 'Give a treatment a price and visit time to see your numbers.']);
   assert.deepEqual([v.treatments, v.range, v.mix], [[], null, null]);
   assert.equal(v.fixedMonthly, 1300, 'her monthly costs stay visible');
   assert.equal(g.money.actualPaid, 430);

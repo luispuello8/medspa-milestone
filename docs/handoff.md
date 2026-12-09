@@ -2756,9 +2756,13 @@ If you find the four on pages outside Shopify and Sweetwater, I will check them 
 **Screens:**
 
 1. `treatment-menu.js`: always the working menu. The payback slip and "Candle 02 · Menu ready · Synced to Money" show once it counts. The seal, the dock's "Build my menu", the finished print view and the unlock confirm are gone. A treatment missing a price or time is named once in the dock with Set price or Open.
-2. `facial-draft.js`: no seal, no "Unlock to edit", no "Done ✓". A saved vision keeps Adjust, the pencils and "+ Add or edit services"; its main button is My Menu.
+2. `facial-draft.js`: no seal, no "Unlock to edit", no "Done ✓". A saved vision keeps Adjust, the pencils and "+ Add or edit services"; its main button is a slim plum pill, "Finished" with an arrow (Lu asked for it smaller and like the rest of the app; `.mm-finished` in `candle-01.css`). The first tap saves her vision, after that it opens My Menu.
 3. `candle-01.js`: the unlock animation, `vision-unlock`, `menu-unlock` and the stage redirect for a locked vision are gone; `finish-service-vision` checks `'saved'`.
 4. `menu-quick-add.js`: no lock checks, no "Your first priced treatment locks My Menu" line, no completeMenu after the first treatment.
 5. Copy: Money review button "Open My Menu →", live draft line, Service Safety ("Price a treatment in My Menu to see your safety rules"), Today's safety row ("Opens once a treatment is priced"), "Menu rates", Profits save "Save menu changes".
+
+6. `opening-money.js` and the engine message for a menu with no priced treatment: "Give a treatment a price and visit time to see your numbers." (it said "Menu unlocked. Lock your opening menu...").
+
+**Browser walks.** Every walk that clicked a lock is rewritten: add-a-service, first-session, menu-lock-hint, menu-to-first-week, money-first-estimate, opening-money, today-swap, home-stairs, opening-guide, profits-mix and all-services.py. `ui.menuBudget` in `money-ledger.js` was only used by the finished menu and is now unused too.
 
 **Left for you, if you want them:** the lock styles in `menu-finish.css` (`.tm-done`, `.vf-unlock-row`, `.vf-complete`) and `emberSeal` in `components.js` are no longer used.
