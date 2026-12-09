@@ -31,7 +31,7 @@ Question 07 says "After the cash you keep aside." The reserve itself is not aske
 
 ### What is kept on her device only
 
-`host.keep('foundation:00', { passed: [sceneIds], litOn })`:
+`host.keep('foundation:00', { passed: [sceneIds], litOn, met })`:
 
 - `passed`: the questions she moved past with Still deciding, Not sure or Still exploring.
 - `litOn`: the day she completed Candle 00, so the ceremony plays once.
@@ -54,6 +54,13 @@ One count is used everywhere: `ui.foundation00Progress(guide)` returns `{ done, 
 - **Reveal:** "Here is the practice you are building, {name}." One Ember card with `direction.lead.text`, a summary row per question (tap to edit), and one filled button, "Complete my foundation".
 - **Ceremony:** the shared `MMCandleCeremony` ([candle-ceremony.md](candle-ceremony.md)) with Candle 00 words: "Your foundation is set." Then Home, My Road, and the lit candle travels to the 00 badge. No travel when she prefers reduced motion. Never replays after a reload or an edit.
 - **Leaving:** "Save & exit" at the top of every question (in place of the close button) keeps what she answered; it is hidden during the ceremony.
+
+## Build 176 additions (Lu, December 9)
+
+- **Ember's loading screen.** Ember holds a tablet while a small plan fills in (four lines tick in, the 00 candle lights), with "Ember is getting your plan ready." It comes first the first time she opens Candle 00 on a device (`met` in the device record) and at the start of every walk-through. It moves on by itself after about three seconds (sooner with reduced motion); a tap skips it. Drawn in code around `/images/ember/thoughtful.webp`; no new picture.
+- **Walk through onboarding.** A line in My Profile under My Foundation (`data-c00="walk"`, `ui.actions.foundation00('walk')`): the loading screen, all eight questions in order (answered ones too), the summary, and the ceremony again on purpose. Her answers change only if she changes them.
+- **One question from another screen.** `ui.actions.foundation00('0'` to `'7')` opens that question alone: the button says Save and brings her back where she was; no Back. My Menu's practice name uses it (`data-id="1"`).
+- **Her practice name on My Menu** is print from `g.practiceName`, never a typing field there. Empty, it reads "Add your practice name"; a tap opens question 02.
 
 ## Screen modules
 

@@ -129,7 +129,7 @@
     const cons=monthly?g.money.board.monthly.consumables:[];
     const any=b.groups.some(x=>x.lines.some(l=>l.amount!==null&&l.status!=='owned'));
     // Lu (December 9): the amount is the point of this page, so it is large; "est." and "/mo" stay small beside it.
-    const tail=(b.estimated?'est.':'')+(monthly?(b.estimated?' ':'')+'/mo':'');
+    const tail=(b.estimated?'est.':'')+(monthly?'/mo':'');
     const head=any?roll(pane,b.total,whole)+(tail?'<small>'+esc(tail)+'</small>':''):esc('Add your first figure');
     const lead=monthly?'Simple monthly estimates · Consumables auto-estimated per visit':'Simple opening estimates · Edit any amount anytime';
     const counts=[b.estimated?b.estimated+' estimated':'',b.mine?b.mine+' yours':'',b.missing?b.missing+' to add':''].filter(Boolean).join(' · ');

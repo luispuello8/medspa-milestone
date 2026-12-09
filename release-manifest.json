@@ -16,6 +16,34 @@
   },
   "builds": [
     {
+      "build": 176,
+      "date": "2026-12-09",
+      "by": "Claude",
+      "title": "Ember's loading screen, Walk through onboarding, a cleaner My Menu and a bigger Money total",
+      "review": "founder",
+      "engine": "1.8.48",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "Candle 00 opens with Ember holding a tablet while your plan fills in, then the first question. It shows the first time on each device, and a tap skips it.",
+        "My Profile: Walk through onboarding shows all eight questions in order, your summary and the candle again. Your answers stay as they are unless you change them.",
+        "My Menu: the top keeps only the logo, and your menu starts right under it.",
+        "My Menu: your practice name comes from My Foundation. Tap it to add or change it, then Save brings you back to your menu.",
+        "My Menu, Add-ons: your add-ons come first, each with its picture, then Add an add-on. The ideas card is gone. In Add an add-on, the last tile is Add-on for your own (name, price and time, nothing else).",
+        "Money: the To open and Monthly totals are much larger, with clear numbers."
+      ],
+      "known": [
+        "Not checked on a physical iPhone: the loading screen, the bigger Money total at the smallest widths, and the add-on sheet with the keyboard open.",
+        "Your practice name stays on the device it was typed on, as before."
+      ],
+      "toTest": [
+        "My Profile, Walk through onboarding: Ember's loading screen, then all eight questions, then the candle.",
+        "My Menu: only the logo at the top. Tap your practice name, type it, Save. It is on your menu.",
+        "My Menu: tap Add an add-on, pick LED Light and the Add-on tile, give each a price, Add to menu. They show under Add-ons with their pictures.",
+        "Money: the To open total is the biggest thing on the page."
+      ]
+    },
+    {
       "build": 175,
       "date": "2026-12-09",
       "by": "Claude",
