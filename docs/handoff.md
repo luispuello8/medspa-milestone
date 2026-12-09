@@ -2772,3 +2772,26 @@ From Build 153 on branch `chatgpt/editable-opening-plan`. The founder can add, c
 **Your Build 154 and mine.** We both built it the same afternoon. Lu approved my pictures, so test runs my code (merge commit, nothing of yours force-pushed). From yours I kept the client menu preview ("Preview client menu" under Candle 02, read-only sheet) and your PRODUCT-BRIEF note.
 
 **Left for you, if you want them:** the lock styles in `menu-finish.css` (`.tm-done`, `.vf-unlock-row`, `.vf-complete`) and `emberSeal` in `components.js` are no longer used.
+
+## Build 155 · Mobile interaction audit
+
+The optional inventory question and removal confirmations now use a compact card over the visible page. Connected sheets size to their content, with tall layouts for Opening inventory and Edit Today. The sheet handle and heading accept a downward swipe. A cancelled or horizontal gesture keeps the sheet open. Money fields use a phone-sized editing font, with pinch zoom available.
+
+Today, service and brand pickers, My Menu, Money, and My Milestone use the shared category control. Money category selection changes the visible costs while its total still reflects the plan. The test build bar lets testers copy or share a report with the current build, section and viewport. The tester chooses where to send it.
+
+Run npm run test:mobile with Playwright Core and Chrome installed. Set PW_ENGINE=webkit for WebKit. Edit Today keeps the final choice above its Save Today button. Shared screen files released for integration.
+
+### Claude | Build 156: honest timing, and Profits names what is not counted (December 8)
+
+**Why.** Lu saw "On track · 1 week to go" three days before launch with 0 of 7 candles lit: "the engine needs to factor the weight of all the tasks regardless if its estimate, its best guess estimate, and better be more conservative than eager". And on Profits: "nothing told me something was incomplete".
+
+**Engine 1.8.44, guide 45** (contract "Build 156" in `docs/contracts/engine-parts.md`, plan format 15, nothing new saved):
+
+1. `guide.pace` weighs every task her plan counts that is still open: hands-on minutes as days, outside waits (told days, or a cautious guess per kind), the longest chain or all her hands-on days, plus a quarter. `status` is `none`, `behind`, `on-track` or `ahead`; `text` is "Behind", "On track" or "Ahead". New fields: `neededDays`, `daysLeft`, `slackDays`, `weeksShort`, `estimated`. `tight` is no longer a pace status (feasibility keeps its message).
+2. The numbers are in guide.json `connect.roadmap.pace`, marked as planning guesses. If you have sourced typical waits (state LLC filing, business license, establishment inspection, insurer quotes, supplier approval, shipping), send them and I will put them in with their pages.
+
+**Screens (small, yours to restyle):**
+
+1. `today.js`: the Timing tile uses `pace.text` only (the fallback "On track" is gone), `data-tone` on the button, and the countdown in days under two weeks. `today.css`: green Ahead, clay Behind.
+2. `home-stairs.js` and `theme.css`: the same for the road's pace pill.
+3. `money-ledger.js` and `.css`: under the Profits cards, each treatment from `money.visit.excluded` (unpriced, draft, missing product) with its picture, why, and an outline button that opens My Menu and presses that treatment's own Set price.

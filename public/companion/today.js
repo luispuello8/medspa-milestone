@@ -367,7 +367,7 @@
     let s=Number(slot), filter;
     const original=Array.from({length:g.today.size},(_,i)=>initial.cards.find(c=>c.slot===i));
     const draft=original.slice();
-    const sheet=ui.sheet('Edit Today','<div class="le-editor"></div>');
+    const sheet=ui.sheet('Edit Today','<div class="le-editor"></div>',true);
     const region=sheet.querySelector('.le-editor');
     const choices=g.today.choices.filter(c=>ready(g,c));
     const changed=()=>draft.map((c,i)=>c?.ref!==original[i]?.ref?i:-1).filter(i=>i>=0);
@@ -382,14 +382,14 @@
         const name=[titleOf(c),c.targetLabel].filter(Boolean).join(' · ');
         return '<button type="button" class="le-option" data-pick="'+esc(c.ref)+'" aria-pressed="'+(active?.ref===c.ref)+'"'+(other>=0?' disabled':'')+'><span>'+esc(name)+'</span><small>'+esc(other>=0?ui.todayLabel(g,other):c.id==='step:space-included'?'Updates Inventory and Money':c.chapterLabel)+'</small></button>';
       }).join('');
-      region.innerHTML=(draft.length>1?'<div class="le-slots" role="group" aria-label="Today slots">'+slotTabs+'</div>':'')+'<p class="le-current">'+(draft.length>1?'Card '+(s+1)+' now':'On Today now')+': <strong>'+esc(current?titleOf(current):'Empty')+'</strong></p><div class="le-filters" role="group" aria-label="Milestones">'+filterTabs+'</div><div class="le-options">'+(options||'<p>No ready tasks in this milestone.</p>')+'</div><footer><button type="button" class="cx-button primary wide" data-save-today'+(changed().length?'':' disabled')+'>Save Today</button></footer>';
+      region.innerHTML=(draft.length>1?'<div class="le-slots" role="group" aria-label="Today slots">'+slotTabs+'</div>':'')+'<p class="le-current">'+(draft.length>1?'Card '+(s+1)+' now':'On Today now')+': <strong>'+esc(current?titleOf(current):'Empty')+'</strong></p><div data-category-filter class="le-filters" role="group" aria-label="Milestones">'+filterTabs+'</div><div class="le-options">'+(options||'<p>No ready tasks in this milestone.</p>')+'</div><footer><button type="button" class="cx-button primary wide" data-save-today'+(changed().length?'':' disabled')+'>Save Today</button></footer>';
     }
     function selectSlot(i){s=i;filter=chapters[draft[i]?.chapter]?draft[i].chapter:'all';draw();}
     selectSlot(s);
     region.onclick=e=>{
       const b=e.target.closest('button');if(!b || b.disabled)return;
       if(b.hasAttribute('data-edit-slot')){selectSlot(Number(b.dataset.editSlot));region.querySelector('[data-edit-slot="'+s+'"]').focus();return;}
-      if(b.hasAttribute('data-edit-filter')){filter=b.dataset.editFilter;draw();region.querySelector('[data-edit-filter="'+filter+'"]').focus();return;}
+      if(b.hasAttribute('data-edit-filter')){filter=b.dataset.editFilter;draw();region.querySelector('[data-edit-filter="'+filter+'"]').focus({preventScroll:true});return;}
       if(b.hasAttribute('data-pick')){draft[s]=choices.find(c=>c.ref===b.dataset.pick);draw();region.querySelector('[data-pick][aria-pressed=true]')?.focus();return;}
       if(!b.hasAttribute('data-save-today') || !ui.host.canWrite())return;
       const now=ui.guide(), before=deck(now), changes=new Map();

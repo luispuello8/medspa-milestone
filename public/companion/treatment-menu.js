@@ -22,6 +22,15 @@
   function create(host,c,onEdit){
 
     let paybackPace=5;
+    let menuCategory='';
+    root.document.addEventListener?.('click', event => {
+      const choice=event.target.closest?.('[data-menu-category]');
+      if (!choice) return;
+      menuCategory=choice.dataset.menuCategory;
+      const sheet=choice.closest('.tm-sheet');
+      for (const filter of sheet.querySelectorAll('[data-menu-category]')) filter.setAttribute('aria-pressed',String(filter===choice));
+      for (const section of sheet.querySelectorAll('[data-menu-section]')) section.hidden=!!menuCategory && section.dataset.menuSection!==menuCategory;
+    });
 
     function ready(o){return o.status==='ready'&&!o.missing}
     /* What goes into a service, named by what it is (cleanser, enzyme mask, LED device), never by product name:
@@ -204,12 +213,16 @@
       if(!services.length)return '<div class="mmv-content tm-menu tm-studio">'+head+
         '<div class="tm-start"><h2>Your menu starts with your vision.</h2><p>Choose the services you would love to offer. They appear here, ready for a price and a time.</p><button type="button" class="tm-add-main" data-act="vision">Choose my services</button></div></div>';
       const add=(action,id,text,label)=>'<button type="button" class="tm-cat-add" data-v-action="'+action+'" data-v-id="'+e(id)+'" aria-label="'+e(label)+'"><span aria-hidden="true">+</span> '+text+'</button>';
-      const section=(title,body,count,extra='')=>{
+      const section=(title,body,count)=>{
         const toggle=count>1?'<button type="button" class="tm-reorder" data-v-action="menu-reorder" aria-label="Reorder '+e(title)+'" aria-pressed="false">Reorder</button>':'';
-        return '<section class="tm-cat'+extra+'"><div class="tm-cat-head"><h2>'+e(title)+'</h2>'+toggle+'</div>'+body+'</section>';
+        return '<section class="tm-cat" data-menu-section="'+e(title)+'"'+(menuCategory && menuCategory!==title?' hidden':'')+'><div class="tm-cat-head"><h2>'+e(title)+'</h2>'+toggle+'</div>'+body+'</section>';
       };
       const populated=services.filter(s=>treatments.some(o=>o.service===s.id));
       const unused=services.filter(s=>!populated.includes(s));
+      const categories=[...populated.map(service=>service.name),'Add-ons',...(treatments.length?['Packages']:[])];
+      if (added || !categories.includes(menuCategory)) menuCategory='';
+      const filters=categories.length>1?'<div data-category-filter role="group" aria-label="Filter menu by category">'+
+        ['',...categories].map(category=>'<button type="button" data-menu-category="'+e(category)+'" aria-pressed="'+(menuCategory===category)+'">'+e(category || 'All')+'</button>').join('')+'</div>':'';
       const cats=populated.map(s=>{
         const items=treatments.filter(o=>o.service===s.id);
         return section(s.name,items.map(o=>card(o,vision,true)).join('')+add('menu-add-service',s.id,'Add a service','Add a service to '+s.name),items.length);
@@ -233,7 +246,7 @@
       else if(!counts)hint='<p class="tm-lock-hint" id="tm-lock-hint">Save a treatment with a price and visit time to see your numbers.</p>';
       // ChatGPT's Build 154: her client menu, read-only, one tap away once her menu counts.
       const seal=counts?'<div class="tm-seal">'+host.candle(true,'is-mini')+'<strong>Candle 02 · Menu ready</strong><small>Synced to Money</small><button type="button" class="mmv-text tm-preview" data-v-action="menu-preview">Preview client menu</button></div>':'';
-      return '<div class="mmv-content tm-menu tm-studio tm-bound vf-editing">'+(counts?paybackSlip():'')+'<div class="vf-binding"><div class="tm-sheet">'+plate(host.canWrite())+cats+quickAdd+extras+savedSets+seal+'</div></div>'+(hint?'<div class="mm-vision-dock vf-build-dock has-hint">'+hint+'</div>':'')+'</div>';
+      return '<div class="mmv-content tm-menu tm-studio tm-bound vf-editing">'+(counts?paybackSlip():'')+'<div class="vf-binding"><div class="tm-sheet">'+plate(host.canWrite())+filters+cats+(quickAdd?'<div data-menu-section=""'+(menuCategory?' hidden':'')+'>'+quickAdd+'</div>':'')+extras+savedSets+seal+'</div></div>'+(hint?'<div class="mm-vision-dock vf-build-dock has-hint">'+hint+'</div>':'')+'</div>';
     }
     function render(raw){
       const vision=menuVision(raw);

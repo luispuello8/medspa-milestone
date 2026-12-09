@@ -20,6 +20,7 @@
     d.head.appendChild(s);
     d.body.insertBefore(a, d.body.firstChild);
     w.MMBuild = b;
+    if (!wrong && b.environment === 'test') d.dispatchEvent(new Event('mm-test-build'));
   }
   function start() {
     w.fetch('/build.json', { cache: 'no-store' }).then(function (r) { return r.ok && /json/.test(r.headers.get('content-type') || '') ? r.json() : null; })

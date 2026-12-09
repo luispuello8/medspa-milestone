@@ -128,7 +128,7 @@
     // Inside a milestone its own name is the page title: the tab name, the plan count and the pane switch step aside.
     if(tileId && pane==='roadmap')return ui.page(list(g)+followUps(g));
     return ui.page('<h1>My Milestone</h1><p class="le-count">'+stepsLeft(steps)+' in your opening plan</p>'+
-      '<div class="cx-segments">'+['roadmap','safety'].map(k=>'<button type="button" data-cx="pane" data-id="'+k+'" aria-pressed="'+(pane===k)+'">'+(k==='roadmap'?'Launch milestones':'Service Safety')+'</button>').join('')+'</div>'+
+      '<div data-category-filter role="group" aria-label="Milestone views" class="cx-segments">'+['roadmap','safety'].map(k=>'<button type="button" data-cx="pane" data-id="'+k+'" aria-pressed="'+(pane===k)+'">'+(k==='roadmap'?'Launch milestones':'Service Safety')+'</button>').join('')+'</div>'+
       (pane==='safety'?ui.openingSafety(g):overview+tiles(g)+followUps(g)+completed(g)));
   };
   /* The Launch Blueprint card. It sits on Today, as what her candles lead to. */

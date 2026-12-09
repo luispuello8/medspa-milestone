@@ -2621,7 +2621,7 @@
      this week (`carried: true`), so her desk never silently empties. A step she is waiting on someone for stays
      on her desk as "Waiting on ...", so her desk does not look stalled while she is doing everything right.
 
-   PACE (guide.pace), engine 1.8.44 (Build 155, the founder, December 8: "1 week to go and it says on track ... the
+   PACE (guide.pace), engine 1.8.44 (Build 156, the founder, December 8: "1 week to go and it says on track ... the
    engine needs to factor the weight of all the tasks ... better be more conservative than eager"):
      { status, text, weeksBehind, weeksShort, overdue, neededDays, daysLeft, slackDays, estimated, action }
      'none'      no date (planning mode): no pace at all

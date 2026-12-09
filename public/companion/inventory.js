@@ -46,7 +46,7 @@
     const groups=ordered(s.groups).filter(group=>!one||group.group===view).map(group=>({...group,items:group.items.filter(matches)})).filter(group=>filter==='all'||one||group.items.length);
     const views=[['all','Everything']].concat(ordered(s.groups).map(group=>[group.group,groupName(group.group)])).map(([key,label])=>'<button type="button" data-oi-view="'+key+'" aria-pressed="'+(view===key)+'">'+label+'</button>').join('');
     const filters=[['all','All'],['have','Have it'],['need','Still need']].map(([key,label])=>'<button type="button" data-oi-filter="'+key+'" aria-pressed="'+(filter===key)+'">'+label+'</button>').join('');
-    return '<p class="oi-lead">What you have and where it is.</p><div class="oi-views" role="group" aria-label="Show">'+views+'</div><div class="oi-filters" role="group" aria-label="Filter inventory">'+filters+'</div>'+
+    return '<p class="oi-lead">What you have and where it is.</p><div data-category-filter class="oi-views" role="group" aria-label="Show">'+views+'</div><div data-category-filter class="oi-filters" role="group" aria-label="Filter inventory">'+filters+'</div>'+
       (groups.some(group=>group.items.length)||(!one&&groups.length)?'':'<p class="oi-none">No items match this filter.</p>')+groups.map(group=>'<section class="oi-group">'+(one?'':'<header><h3>'+groupName(group.group)+'</h3></header>')+
         (one?group.items.map(line).join(''):groupRows(group))+(group.group==='products'?button('Add my own product','openingCustom')+(!group.items.length && filter==='all'?button('Open Services','openingServices'):''):'')+'</section>').join('')+
       (!one && !groups.some(group=>group.group==='products')?button('Add my own product','openingCustom'):'');
@@ -54,7 +54,7 @@
   }
   ui.actions.todayInventory=()=>{
     ui.host.openInventory();
-    const sheet=ui.sheet('Opening inventory','<div data-inventory class="td-content oi-content"></div>');
+    const sheet=ui.sheet('Opening inventory','<div data-inventory class="td-content oi-content"></div>', true);
     sheet.dataset.homeList='';
     let filter='all', view='all';
     sheet.addEventListener('click',e=>{
@@ -126,7 +126,7 @@
       (canWrite && item.whereStatus==='still_need' && item.confirmedPrice===null && !item.paid?button('Remove from opening','openingRemove',id):'')+'</details>';
     const sheet=ui.sheet(id?item.name:'Add an item','<form class="oi-form">'+preview+identity+possession+protectedNote+selectSuite+
       '<div data-oi-held>'+quantity+location+'</div>'+details+
-      (canWrite && !optional?'<button class="cx-button primary wide" type="submit">'+(id?'Save changes':'Add item')+'</button>':'')+'</form>');
+      (canWrite && !optional?'<button class="cx-button primary wide" type="submit">'+(id?'Save changes':'Add item')+'</button>':'')+'</form>', optional ? 'compact' : undefined);
     if(id)sheet.querySelector('h2')?.insertAdjacentHTML('beforebegin','<small class="oi-eyebrow">'+(optional?'Content creation':'Edit item')+'</small>');
     const form=sheet.querySelector('form'), fields=form.elements;
     const suiteSelected=()=>fields.have?.value==='suite';

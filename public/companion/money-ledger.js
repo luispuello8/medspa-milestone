@@ -13,6 +13,7 @@
   const currency=n=>n==null?'':n.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:Number.isInteger(n)?0:2});
   const whole=n=>n==null?'':n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
   const panes={setup:'To open',monthly:'Monthly',profits:'Profits'};
+  const categoryByPane = {setup:'', monthly:''};
   const colors=['#541e32','#ab6579','#c39a75','#7f9483','#d8b9a3','#9c7f8d','#e2cdb3'];
   /* Folds (Build 104): what she opened or closed, by section. A section she has not touched starts folded; a part inside
      an open section starts open. Kept on this device only. */
@@ -96,7 +97,7 @@
     if(l.note&&l.status!=='owned'&&!(l.item&&l.item.buy))parts.push(esc(l.note));
     if(l.status==='owned'&&l.ownedFrom==='suite')parts.push('<button type="button" class="ml-src" data-cx="suite" data-id="'+esc(l.fromSpace)+'">'+esc(l.note)+'</button>');
     else if(l.status==='owned')parts.push(l.ownedFrom==='services'?sourceLink('services','Owned in Services'):l.ownedFrom==='you'?'Marked by you':sourceLink('foundation','From your Foundation'));
-    else if(l.status==='estimate')parts.push('Auto-estimated'+(l.source&&l.source.url?' · '+ui.link(l.source.url,'Source').replace('<a ','<a title="'+esc([l.source.label,l.source.checkedOn].filter(Boolean).join(' · '))+'" '):''));
+    else if(l.status==='estimate')parts.push('Auto-estimated'+(l.source&&l.source.url?' · '+ui.link(l.source.url,l.source.label || 'Source').replace('<a ','<a title="'+esc([l.source.label,l.source.checkedOn].filter(Boolean).join(' · '))+'" '):''));
     else if(l.status==='mine')parts.push(l.evidence==='paid'?'Paid':l.evidence==='quote'?'Your quote':'Your figure');
     else parts.push('No figure yet');
     if(!inTreatment&&l.neededFor&&l.neededFor.length&&l.neededFor.length<menuSize)parts.push(sourceLink('services','Needed for '+l.neededFor.join(', ')));
@@ -131,7 +132,14 @@
     const lead=monthly?'Simple monthly estimates · Consumables auto-estimated per visit':'Simple opening estimates · Edit any amount anytime';
     const counts=[b.estimated?b.estimated+' estimated':'',b.mine?b.mine+' yours':'',b.missing?b.missing+' to add':''].filter(Boolean).join(' · ');
     const hero='<div class="ml-summary">'+donut(groups.map(x=>({amount:x.total,color:x.color})),pane)+'<div><span class="ml-eyebrow">'+(monthly?'Monthly bills':'To open')+'</span><h2>'+head+'</h2><p>'+esc(lead)+'</p>'+(counts?'<p class="ml-counts">'+esc(counts)+'</p>':'')+'</div></div>';
-    const list=groups.map(group=>{
+    const categories = groups.map(group => [group.key, group.chapter?.label || group.label]);
+    if (cons.length) categories.push(['consumables', 'Consumables']);
+    if (!categories.some(([key]) => key === categoryByPane[pane])) categoryByPane[pane] = '';
+    const selected = categoryByPane[pane];
+    const filters = categories.length > 1 ? '<div data-category-filter role="group" aria-label="Filter costs by category">' +
+      [['', 'All'], ...categories].map(([key, label]) => '<button type="button" data-cx="moneyCategory" data-id="'+esc(key)+'" aria-pressed="'+(selected === key)+'">'+esc(label)+'</button>').join('') + '</div>' : '';
+    const visibleGroups = groups.filter(group => !selected || selected === group.key);
+    const list=visibleGroups.map(group=>{
       const key=pane+'-'+group.key, [title,lead]=TITLES[pane][group.key]||[group.label,''], n=group.lines.length;
       const unit=group.key==='services'&&!monthly?(n===1?'purchase':'purchases'):(n===1?'item':'items');
       const sum=group.key==='owned'?'<span class="ml-g-sum">$0 needed<small>'+n+' '+unit+'</small></span>':
@@ -146,9 +154,9 @@
       }).join(''):group.lines.map(l=>row(l,group.key,monthly)).join('');
       return '<details class="ml-group" data-ledger-group="'+esc(key)+'"'+(isOpen(key,false)?' open':'')+'><summary><span class="ml-g-title">'+chap+'<strong>'+sourceLink(sourceOf(group.key),title)+'</strong>'+(lead?'<small>'+esc(lead)+'</small>':'')+peek+'</span>'+sum+'<span class="ml-chev" aria-hidden="true"></span></summary><div class="ml-card">'+body+'</div></details>';
     }).join('');
-    const anyOpen=groups.some(group=>isOpen(pane+'-'+group.key,false));
-    const foldAll=groups.length>1?'<p class="ml-folds"><button type="button" class="ml-link" data-cx="moneyFolds" data-id="'+(anyOpen?'close':'open')+'">'+(anyOpen?'Close all':'Open all')+'</button></p>':'';
-    const consumables=cons.length?'<details class="ml-group" data-ledger-group="monthly-consumables"'+(isOpen('monthly-consumables',false)?' open':'')+'><summary><span class="ml-g-title"><span class="ml-chap is-services">M1 · Services</span><strong>Consumables per visit</strong><small>Auto-estimated from your Services picks</small></span><span class="ml-g-sum">Per visit</span><span class="ml-chev" aria-hidden="true"></span></summary><div class="ml-card">'+cons.map(c=>{
+    const anyOpen=visibleGroups.some(group=>isOpen(pane+'-'+group.key,false));
+    const foldAll=visibleGroups.length>1?'<p class="ml-folds"><button type="button" class="ml-link" data-cx="moneyFolds" data-id="'+(anyOpen?'close':'open')+'">'+(anyOpen?'Close all':'Open all')+'</button></p>':'';
+    const consumables=cons.length && (!selected || selected==='consumables')?'<details class="ml-group" data-ledger-group="monthly-consumables"'+(isOpen('monthly-consumables',false)?' open':'')+'><summary><span class="ml-g-title"><span class="ml-chap is-services">M1 · Services</span><strong>Consumables per visit</strong><small>Auto-estimated from your Services picks</small></span><span class="ml-g-sum">Per visit</span><span class="ml-chev" aria-hidden="true"></span></summary><div class="ml-card">'+cons.map(c=>{
       const write=ui.host.canWrite(), open=editing.has('supply:'+c.id);
       const l={status:c.status,amount:c.amount,source:c.source,note:'',neededFor:[],remaining:null};
       const edit=write?'<button type="button" class="ml-edit" data-cx="editRow" data-id="supply:'+esc(c.id)+'">'+(open?'Close':c.status==='missing'?'Add amount':'Edit')+'</button>':'';
@@ -162,7 +170,7 @@
       : cta('Add your own opening cost or continue',(write?button('+ Add a cost','newLedgerCost','setup'):'')+review+'<button class="cx-button primary" data-cx="moneyNext" data-id="monthly">Next: Monthly →</button>');
     const budget=monthly?'':'<button class="ml-secondary" data-act="plan-capital">Opening budget · '+(g.money.capital===null?'Add amount':esc(currency(g.money.capital)))+'</button>';
     settle();
-    return '<section>'+hero+foldAll+list+consumables+budget+end+'</section>';
+    return '<section>'+hero+filters+foldAll+list+consumables+budget+end+'</section>';
   }
   // Profits: the sandbox. Nothing is saved until "Save changes to My Menu".
   const calendar = {view:'week', month:'', workdays:[1,2,3,4,5], rates:{}, monthlyRates:{}};
@@ -400,6 +408,7 @@
     keepFolds();ui.host.refresh();
     document.querySelector('.ml-money [data-cx=moneyFolds]')?.focus({preventScroll:true});
   };
+  ui.actions.moneyCategory = id => { categoryByPane[pane] = id; ui.host.refresh(); };
   ui.actions.moneyPane=id=>{if(id==='menu')id='profits';if(!panes[id])return;pane=id;ui.host.refresh();window.scrollTo(0,0);document.querySelector('.ml-tabs [aria-pressed=true]')?.focus({preventScroll:true})};
   document.addEventListener('submit', event=>{
     const form=event.target;
@@ -441,6 +450,7 @@
   /* Search (search.js): open a pane, and when a row is named, scroll to it, open its group and mark it for a moment. */
   ui.showMoneyRow=(to,id)=>{
     if(panes[to])pane=to;
+    if(id && pane in categoryByPane) categoryByPane[pane]='';
     const after=()=>{
       window.scrollTo(0,0);
       if(!id)return;

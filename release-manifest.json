@@ -41,6 +41,29 @@
       ]
     },
     {
+      "build": 155,
+      "date": "2026-12-08",
+      "by": "ChatGPT",
+      "title": "Mobile inputs, quick choices and tester reports",
+      "review": "founder",
+      "engine": "1.8.43",
+      "guide": "2026-12-08.guide.44",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Short decisions open in a compact pop-up. Pull down from a sheet handle or heading to close it.",
+        "Category filters share a single style. To open and Monthly can filter by cost category.",
+        "Testers can copy or share a bug report from the test build bar."
+      ],
+      "known": [
+        "On an iPhone, verify the keyboard closes at the original zoom level."
+      ],
+      "toTest": [
+        "Enter an amount in Profits, close the keyboard, and check that the full navigation stays visible.",
+        "Open the camera question from Inventory, then dismiss it with a short downward swipe.",
+        "Filter Monthly by category and copy a report from the test build bar."
+      ]
+    },
+    {
       "build": 154,
       "date": "2026-12-08",
       "by": "Claude",
