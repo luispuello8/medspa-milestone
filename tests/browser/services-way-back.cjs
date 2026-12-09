@@ -1,6 +1,7 @@
 // Build 105 (proposal): coming back to Services to edit or add, no one gets lost (the founder, December 4). Facials
-// Discover has the Skincare | Equipment switch on every approach; the pencil on a machine opens Equipment with it, the
-// pencil on a product opens Skincare; Adjust says "Opening now or later". Real engine and customer UI. SHOTS=dir saves.
+// Discover has the Skincare | Equipment switch on every approach. Build 159: the ⋯ on a machine opens Equipment with it
+// (See other equipment); on a product, Replace opens Skincare on its type under a Replacing banner, and Cancel comes
+// back. The label says "Opening now or later". Real engine and customer UI. SHOTS=dir saves.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -35,8 +36,9 @@ async function check(browser, width, fx) {
     await page.locator('.th-home').waitFor();
     const services = () => page.locator('.c-nav button:has-text("Services")').first().click();
     await services();
-    // The pencil on the machine: Equipment, with the TruHydro on screen.
-    await page.locator('[data-v-action=edit-pick][data-type=device]').first().click();
+    // The ⋯ on the machine, then See other equipment: Equipment, with the TruHydro on screen.
+    await page.locator('.fa-done-row[data-done-id="MMV-001"] .fa-pick-more').click();
+    await page.locator('.c-layer.is-open [data-pick-act=browse]').click();
     const switcher = page.locator('.fd-shelf-switch');
     await switcher.waitFor();
     assert.equal(await switcher.locator('[data-v-id=equipment]').getAttribute('aria-pressed'), 'true');
@@ -47,11 +49,16 @@ async function check(browser, width, fx) {
     await page.locator('.fd-shelf-switch [data-v-id=skincare][aria-pressed=true]').waitFor();
     assert.ok(await page.locator('.fd-brand').count() > 0, 'skincare brands show');
     if (shots) await page.screenshot({path: path.join(shots, 'Switch-to-skincare-' + width + '.png')});
-    // Back to the vision; the pencil on a product opens Skincare.
+    // Back to the vision; Replace on a product opens Skincare on its type, every brand, and Cancel comes back.
     await page.locator('.mmv-pill-back').first().click();
-    await page.locator('[data-v-action=edit-pick][data-type=cleanser]').first().click();
-    await page.locator('.fd-shelf-switch [data-v-id=skincare][aria-pressed=true]').waitFor();
-    await page.locator('.mmv-pill-back').first().click();
+    await page.locator('.fa-done-row:has(.fa-pick-type[data-type=cleanser]) .fa-pick-more').first().click();
+    await page.locator('.c-layer.is-open [data-pick-act=replace]').click();
+    await page.locator('.fd-replacing').waitFor();
+    assert.equal(await page.locator('[data-v-action=facial-tag][aria-pressed=true]').first().innerText(), 'Cleansers');
+    assert.equal(await page.locator('.fd-shelf-switch').count(), 0, 'Replace stays on skincare');
+    assert.ok(await page.locator('.fd-swap').count() > 0, 'other cleansers offer Replace');
+    await page.locator('.fd-replacing [data-v-action=replace-cancel]').click();
+    await page.locator('.fa-world-done').first().waitFor();
     // Build 158: no Adjust sheet. The label is the tap for now or later, and + Add to facials opens what the service can use.
     await page.locator('.fa-world-done .fa-timing').first().click();
     await page.getByText('When would you offer facials?').waitFor();
@@ -61,7 +68,7 @@ async function check(browser, width, fx) {
     await page.locator('.mmv-pill-back').first().waitFor();
     if (shots) await page.screenshot({path: path.join(shots, 'Adjust-' + width + '.png')});
     assert.deepEqual(errors, []);
-    console.log(width + ' px passed: pencil on a machine opens Equipment, on a product Skincare; switch on every approach; the label changes now or later; Add to facials opens the shelf.');
+    console.log(width + ' px passed: ⋯ on a machine opens Equipment, Replace on a product opens its type on Skincare; switch on every approach; the label changes now or later; Add to facials opens the shelf.');
   } finally { await page.close(); }
 }
 (async () => {

@@ -37,10 +37,11 @@
       const body='<span class="fa-pick-thumb" aria-hidden="true">'+c.pic(p)+'</span><span><small class="fa-pick-type" data-type="'+c.e(type.key)+'"><b>'+c.e(type.label)+'</b>'+(p.brandName?' · '+c.e(p.brandName):'')+'</small><strong>'+c.e(name)+'</strong>'+
         (does?'<small class="fa-pick-does">'+c.e(does)+'</small>':'')+
         (p.supplyNotes||[]).map(s=>'<small class="fa-pick-does">Supply to plan for · '+c.e(s.name)+(s.package?'. '+c.e(s.package):'')+'</small>').join('')+(p.unavailable?'<small>Unavailable</small>':'')+
-        vision.offerings.filter(o=>(p.usedBy||[]).includes(o.id)).map(o=>'<small>Used by '+c.e(o.label)+'</small>').join('')+(flag?'<button type="button" class="mm-state-check" data-v-action="review-requirements" data-v-id="'+c.e(serviceId)+'">Check state rules →</button>':'')+'</span>';
-      /* A pencil on each thing in her saved vision opens the service where that thing lives, on its brand and type. */
-      const pencil=serviceId?'<button type="button" class="mmv-status-edit fa-pick-edit" data-v-action="edit-pick" data-v-id="'+c.e(serviceId)+'" data-brand="'+c.e(p.brand||'')+'" data-type="'+c.e(p.kind==='system'?'device':p.category||'')+'" data-part="'+c.e(p.part||'')+'" aria-label="'+c.e('Edit '+name)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h3.2L18.6 8.6a1.8 1.8 0 0 0 0-2.5l-.7-.7a1.8 1.8 0 0 0-2.5 0L5 15.8V19Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m13.8 7 3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>':'';
-      if(finished)return '<li class="fa-done-row" title="'+c.e(name)+'">'+body+pencil+'</li>';
+        vision.offerings.filter(o=>(p.usedBy||[]).includes(o.id)).map(o=>'<small>Used by '+c.e(o.label)+'</small>').join('')+(flag?'<button type="button" class="mm-state-check" data-v-action="review-requirements" data-v-id="'+c.e(serviceId)+'">Check state rules →</button>':'')+(state.owned&&state.owned.has(p.id)?'<small class="fa-pick-owned">Already yours · $0</small>':'')+'</span>';
+      /* Build 159 (the founder): one ⋯ on each thing in her saved vision opens a short sheet: replace it with another of
+         its type, say she already owns it, or take it out with Undo. */
+      const more=serviceId?'<button type="button" class="fa-pick-more" data-v-action="pick-menu" data-v-id="'+c.e(p.id)+'" data-service="'+c.e(serviceId)+'" aria-haspopup="dialog" aria-label="'+c.e('Options for '+name)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></button>':'';
+      if(finished)return '<li class="fa-done-row'+(state.flash===p.id?' is-replaced':'')+'" data-done-id="'+c.e(p.id)+'" title="'+c.e(name)+'">'+body+more+'</li>';
       const manage=p.kind==='system' && !['shortlisted','preferred'].includes(p.state);
       return '<li class="fa-swipe" data-pick-id="'+c.e(p.id)+'" title="'+c.e(name)+'">'+swipeContent(c,p.id,name,body,manage?'manage-device':'remove-vision-pick',manage)+'</li>';
     }
@@ -259,5 +260,19 @@
     }));
     update();
   }
-  root.MMFacialDraft={open,menu,typeOf};
+  /* Build 159: the sheet behind a pick's ⋯ (the founder's item sheet). `replace` is 'type' where Replace swaps it for
+     another of its type on the Facials shelf, any brand, in the same spot; elsewhere 'browse' opens the shelf it lives on. */
+  const lower=s=>String(s).replace(/\b[A-Z][a-z]+\b/g,w=>w.toLowerCase());
+  function pickSheet(c,p,{owned=false,replace='browse',serviceName='',ownable=true}={}){
+    const type=typeOf(p),name=p.name||'Unavailable item';
+    const noun=type.key==='product'||!type.key||/^Your /.test(type.label)?'product':lower(type.label),arrow='<i aria-hidden="true">›</i>';
+    const head='<div class="fa-sheet-head"><span class="fa-pick-thumb" aria-hidden="true">'+c.pic(p)+'</span><span><small class="fa-pick-type" data-type="'+c.e(type.key)+'"><b>'+c.e(type.label)+'</b>'+(p.brandName?' · '+c.e(p.brandName):'')+'</small><strong>'+c.e(name)+'</strong></span></div>';
+    const swap=replace==='type'
+      ?'<button type="button" class="fa-sheet-action" data-pick-act="replace"><span><b>⇄ Replace with another '+c.e(noun)+'</b><small>Any brand, same spot. My Menu follows the swap.</small></span>'+arrow+'</button>'
+      :'<button type="button" class="fa-sheet-action" data-pick-act="browse"><span><b>⇄ See other '+(p.kind==='system'?'equipment':'products')+'</b><small>Opens '+c.e(serviceName||'this service')+' on its shelf.</small></span>'+arrow+'</button>';
+    const own=ownable?'<button type="button" class="fa-sheet-action fa-sheet-own" data-pick-act="own" role="switch" aria-checked="'+(owned?'true':'false')+'"><span><b>I already own this</b><small>Money will not count it as a purchase.</small></span><i class="fa-switch" aria-hidden="true"></i></button>':'';
+    const remove='<button type="button" class="fa-sheet-action fa-sheet-remove" data-pick-act="remove"><span><b>Remove from '+c.e(serviceName||'my vision')+'</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9.5 7V5h5v2M6.5 7l1 12.5h9L17.5 7M10 11v5.5M14 11v5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+    return '<div class="fa-pick-sheet">'+head+'<div class="fa-sheet-actions">'+swap+own+remove+'</div></div>';
+  }
+  root.MMFacialDraft={open,menu,typeOf,pickSheet};
 })(window);

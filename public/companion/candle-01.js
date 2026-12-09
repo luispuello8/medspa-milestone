@@ -155,7 +155,7 @@ function visionWorld(v){
 /* The makers she chose for a service: a pick like any other, shown in her vision and counted (Build 51). */
 function makerPicks(v,s){return s.id==='skin'||!facial?[]:facial.serviceItems(v,s.id).makers.filter(m=>m.on)}
 let visionReturn=null;
-let adjustingService='';
+let adjustingService='',flash='';
 let previouslyReady = null;
 /* Guide her to a real control on the current shelf. Only the engine decides what counts. */
 function currentPickHint(progress){
@@ -216,7 +216,9 @@ function updateVisionCount(v){
  else if(progress.ready)label='Build my vision';
  else if(hint)label=hint.label;
  else if(next)label=stage==='define'?'Personalize my services':'Continue to '+next.name;
- const detail=v.deferredPen?progress.complete+' of '+progress.total+' reviewed · Pen deferred':progress.total?progress.complete+' of '+progress.total+(progress.facial?' steps complete':' services complete'):'Choose your first service'; /* a hybrid facial is two steps (Build 64) */
+ const adjustingIn=adjustingService && v.services.find(s=>s.id===adjustingService),inThere=adjustingIn?(v.collection.byService[adjustingIn.id]?.items||[]).filter(i=>!i.unavailable).length:0;
+ workspace.classList.toggle('is-replacing',!!filter.replacing);
+ const detail=adjustingIn?inThere+(inThere===1?' item in ':' items in ')+adjustingIn.name:v.deferredPen?progress.complete+' of '+progress.total+' reviewed · Pen deferred':progress.total?progress.complete+' of '+progress.total+(progress.facial?' steps complete':' services complete'):'Choose your first service'; /* a hybrid facial is two steps (Build 64) */
  /* The two halves of a hybrid facial show a check as soon as she picks, without redrawing the page. */
  if(progress.facial)page?.querySelectorAll('.fd-shelf-switch [data-v-action="facial-shelf"]').forEach(tab=>{const key=tab.dataset.vId,text=(progress.facial[key]?'✓':key==='skincare'?'1':'2')+(key==='skincare'?' Skincare':' Equipment');if(tab.textContent!==text)tab.textContent=text});
  button.dataset.direction=(finished && next) || (stage==='define' && progress.total)?'forward':'';
@@ -266,6 +268,7 @@ function continueOn(){
 }
 function paint(next,id,back=false,keepScroll=false){
  const v=M.vision();if(!stages.includes(next))next='welcome';
+ if(next!=='facialDiscovery')filter.replacing=null; /* Build 159: Replace ends when she leaves the shelf */
  /* In the workspace the list of services is home (Build 42): no welcome page in front of it, and an empty vision returns to it. */
  if(workspace && (next==='welcome'||next==='service'))next='define';
  /* A service's kinds of treatment are on its one Discover screen now (Build 51); the page between is gone from the Services tab. */
@@ -331,7 +334,7 @@ function paint(next,id,back=false,keepScroll=false){
   }else if(back)back.remove();
  }
  const html=stage==='myMenu'?treatmentMenu.render(v):
-   stage==='offerings'?root.MMFacialDraft.menu(v,C,...visionWorld(v),{workspace:!!workspace,practiceName:host.guide().practiceName,candle:host.candle(v.completionMode!=='draft','is-mini')}):stage==='facialApproach'?facial.approach():
+   stage==='offerings'?root.MMFacialDraft.menu(v,C,...visionWorld(v),{workspace:!!workspace,practiceName:host.guide().practiceName,candle:host.candle(v.completionMode!=='draft','is-mini'),owned:ownedPicks(v),flash}):stage==='facialApproach'?facial.approach():
    stage==='facialDiscovery'?facial.discovery(v,filter):stage==='discover'?facial.serviceDiscovery(v,active,serviceFilter):V.render(stage,v,active,productBrand,modelId,reviewSection,!!collectionEdit,selectionWorkspace);
  if(same&&keepScroll){
   const top=page.scrollTop,rail=page.querySelector('.mmv-rail'),left=rail?.scrollLeft||0,focus=root.document.activeElement;
@@ -353,7 +356,7 @@ function paint(next,id,back=false,keepScroll=false){
   }
  }
  const inspect=page.querySelector('.fd-inspect[data-v-action="offer-detail"],.fd-inspect[data-v-action="facial-device-detail"]');
- if(inspect){
+ if(inspect && !filter.replacing){
   root.MMEmber.controlHint(host,'details','Tap a photo or name for details. Tap + to add it to your picks.',inspect,inspect.closest('.fd-items,.fd-device-list'));
  }
  updateVisionCount(v);
@@ -455,6 +458,138 @@ function toggleFacialItem(id,button,confirmed=false){
  for(const quick of page.querySelectorAll('.fd-plus'))if(quick.dataset.vId===id)quickState(quick,collected);
  if(collected)ensureInVision(service,stage==='discover'?facial.serviceItems(M.vision(),service).products.find(i=>i.id===id)?.part:'');
  updateVisionCount(M.vision());
+}
+/* Build 159: open a pick where it lives, on its brand and type (the pencil's old job; "See other" in the ⋯ sheet). */
+function editPick(id,brand,type,part){
+ const service=M.vision().services.find(s=>s.id===id && s.inVision);
+ if(!service || !host.canWrite())return;
+ adjustingService=id;
+ if(id==='skin' && workspace && facial && filter.path){
+  filter.shelf=type==='device'?'equipment':'skincare';filter.brand=type==='device'?'':brand;filter.category=type==='device'?'':type;filter.batch=1;
+  paint('facialDiscovery',id);
+ }else{
+  serviceFilter.brand=brand;serviceFilter.kind=part && part!==id?part:'';
+  openService(id);
+ }
+ root.scrollTo?.(0,0);
+}
+/* What she already owns among her picks: a product through its opening inventory record (the same "I own this" Money
+   uses), a machine through her device preference or Money's "I own this" on its need. */
+function ownedPicks(v){
+ const g=host.guide(),mine=new Set();
+ for(const i of host.G.selectInventorySummary?.(g)?.items||[])if(i.owned && String(i.id).startsWith('vision:'))mine.add(String(i.id).slice(7));
+ let plan=null;host.change(p=>{plan=p;return null},true);
+ for(const item of savedPicks(v)){
+  if(item.kind!=='system' || !item.need)continue;
+  const need=(g.shop?.needs||[]).find(n=>n.id===item.need),first=(plan?.prefer?.[item.need]?.systems||[])[0];
+  if(item.state==='owned' || (need?.state==='owned' && !need.providedBy && first===item.id))mine.add(item.id);
+ }
+ return mine;
+}
+/* "I already own this": a product joins her opening inventory as hers (Money: You already own, $0); a machine is
+   recorded as hers the way Services always has. Off takes it back. Returns whether her plan now says what she asked. */
+function setPickOwned(item,on){
+ if(!host.canWrite())return false;
+ const G=host.G,K=host.knowledge,D=host.today();
+ if(item.kind==='system'){
+  if(!item.need)return false;
+  host.change(p=>{
+   if(on)return G.setPreference(p,K,item.need,{systems:[item.id,...(p.prefer?.[item.need]?.systems||[]).filter(x=>x!==item.id)],owned:true},D);
+   let next=G.setPreference(p,K,item.need,{owned:false},D);
+   if(next.buy?.[item.need]?.status==='owned' && G.unownNeed)next=G.unownNeed(next,K,item.need,D);
+   return next;
+  });
+ }else{
+  if(on && item.state!=='planned')M.write('collect',item.id,{state:'planned'});
+  host.openInventory();
+  host.editInventory('vision:'+item.id,{owned:on,whereStatus:on?'at_home':'still_need'});
+ }
+ return ownedPicks(M.vision()).has(item.id)===on;
+}
+function openPickSheet(id,serviceId){
+ const v=M.vision(),item=savedPicks(v).find(p=>p.id===id);if(!item)return;
+ const service=v.services.find(s=>s.id===serviceId);
+ const replace=serviceId==='skin' && item.kind==='product' && workspace && facial && filter.path?'type':'browse';
+ const sheet=host.openSheet(item.name,root.MMFacialDraft.pickSheet(C,item,{owned:ownedPicks(v).has(id),replace,serviceName:service?.name||'',
+  ownable:item.kind!=='system' || (!!item.need && item.state!=='committed')}),'compact');
+ sheet.addEventListener('click',ev=>{
+  const button=ev.target.closest('[data-pick-act]');if(!button)return;
+  const act=button.dataset.pickAct,current=savedPicks(M.vision()).find(p=>p.id===id);
+  if(!current){host.close?.();return}
+  if(act==='own'){
+   const on=button.getAttribute('aria-checked')!=='true';
+   if(!setPickOwned(current,on)){host.toast('That did not save. Try again.');return}
+   button.setAttribute('aria-checked',String(on));redraw();
+   host.toast(on?'Marked as yours. Money will not count it as a purchase.':'No longer marked as yours.');
+   return;
+  }
+  host.closeThen(sheet,()=>{
+   if(act==='replace')startReplace(current);
+   else if(act==='browse')editPick(serviceId,current.brand||'',current.kind==='system'?'device':current.category||'',current.part||'');
+   else if(act==='remove')removePick(current,service?.name||'your vision');
+  });
+ });
+}
+/* Replace (the founder): the Facials shelf with its type chips and brands, opened on this product's type across every
+   brand. Replace swaps it in the same spot, and her menu's treatments that used the old one use the new one. */
+function startReplace(item){
+ if(!host.canWrite())return;
+ const tags=C.productTags(item);
+ adjustingService='skin';
+ filter.shelf='skincare';filter.brand='';filter.batch=1;
+ filter.category=tags.includes('enzyme')?'enzyme':item.category||tags[0]||'';
+ filter.replacing={id:item.id,name:item.name};
+ paint('facialDiscovery','skin');root.scrollTo?.(0,0);
+}
+function swapPick(p,oldId,newId){
+ const G=host.G,K=host.knowledge,D=host.today(),was=(p.collect||{})[oldId];
+ let next=G.collect(p,K,newId,{service:'skin',state:was?.state||'interested'},D);
+ if(!next.collect?.[newId])return p;
+ next=G.collect(next,K,oldId,null,D);
+ if(next.collect?.[oldId])return p;
+ const at=Object.keys(p.collect||{}).indexOf(oldId);
+ if(at>=0){
+  const order=Object.keys(next.collect).filter(k=>k!==newId);order.splice(Math.min(at,order.length),0,newId);
+  next={...next,collect:Object.fromEntries(order.map(k=>[k,next.collect[k]]))};
+ }
+ for(const o of next.offerings||[]){
+  if(!(o.uses||[]).includes(oldId))continue;
+  next=G.setOffering(next,K,{id:o.id,uses:[...new Set(o.uses.map(u=>u===oldId?newId:u))],upgrades:(o.upgrades||[]).map(u=>u.use===oldId?{...u,use:newId}:u)},D);
+ }
+ return next;
+}
+function replaceWith(newId){
+ const r=filter.replacing;if(!r || !host.canWrite() || newId===r.id)return;
+ const name=host.discover({service:'skin'}).items.find(i=>i.id===newId)?.name||'your pick';
+ const write=p=>swapPick(p,r.id,newId);
+ const saved=root.MMConnected?.undoable?root.MMConnected.undoable('Replaced with '+name,write):(host.change(write),true);
+ if(!saved || !savedPicks(M.vision()).some(p=>p.id===newId)){host.toast('That swap did not save. Try again.');return}
+ filter.replacing=null;flash=newId;
+ paint('offerings','',true);
+ const row=page.querySelector('.fa-done-row[data-done-id="'+root.CSS.escape(newId)+'"]');
+ row?.scrollIntoView({block:'center'});
+ setTimeout(()=>{flash='';row?.classList.remove('is-replaced')},1700);
+}
+/* Remove from her vision with Undo. A product her menu uses says what it affects first. A machine she ordered or
+   received lives in its planner, so that is where it opens. */
+function removePick(item,where){
+ if(!host.canWrite())return;
+ const G=host.G,K=host.knowledge,D=host.today(),id=item.id;
+ const write=item.kind==='product'?p=>G.collect(p,K,id,null,D):
+  ['shortlisted','preferred'].includes(item.state) && item.need?p=>{
+   const selected=p.prefer?.[item.need]?.systems||[];
+   let next=selected.includes(id)?G.setPreference(p,K,item.need,{systems:selected.filter(x=>x!==id)},D):p;
+   if(next.compare?.[item.need]?.[id])next=G.setCandidate(next,K,item.need,id,null,D);
+   return next;
+  }:null;
+ if(!write){if(item.need)host.openNeed(item.need);return}
+ const go=()=>{
+  const done=root.MMConnected?.undoable?root.MMConnected.undoable('Removed '+item.name+' from '+where,write):(host.change(write),true);
+  redraw();
+  if(!done || savedPicks(M.vision()).some(p=>p.id===id))host.toast('Review this item in its planner.');
+ };
+ const warning=dependencyMessage(id);
+ if(warning)guarded('Remove '+item.name+'?',warning,'Remove',go);else go();
 }
 function prefAction(cmd,id){
  const v=M.vision(),x=M.find(v,active);if(!x)return;
@@ -676,20 +811,11 @@ layer.addEventListener('click',ev=>{
   adjustingService=id;openService(id);
   return;
  }
- if(cmd==='edit-pick'){
-  const service=M.vision().services.find(s=>s.id===id && s.inVision);
-  if(!service || !host.canWrite())return;
-  adjustingService=id;
-  const brand=b.dataset.brand||'',type=b.dataset.type||'';
-  if(id==='skin' && workspace && facial && filter.path){
-   filter.shelf=type==='device'?'equipment':'skincare';filter.brand=type==='device'?'':brand;filter.category=type==='device'?'':type;filter.batch=1;
-   paint('facialDiscovery',id);
-  }else{
-   serviceFilter.brand=brand;serviceFilter.kind=b.dataset.part && b.dataset.part!==id?b.dataset.part:'';
-   openService(id);
-  }
-  root.scrollTo?.(0,0);return;
- }
+ if(cmd==='edit-pick'){editPick(id,b.dataset.brand||'',b.dataset.type||'',b.dataset.part||'');return}
+ /* Build 159 (the founder): the ⋯ on a pick in her saved vision, and Replace on the Facials shelf. */
+ if(cmd==='pick-menu'){openPickSheet(id,b.dataset.service||'');return}
+ if(stage==='facialDiscovery' && cmd==='replace-with'){replaceWith(id);return}
+ if(cmd==='replace-cancel'){filter.replacing=null;paint('offerings','',true);return}
  if(cmd==='world-add'){
   /* From her vision, straight to what that service can use. */
   openService(id);return;

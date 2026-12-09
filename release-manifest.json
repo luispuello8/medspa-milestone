@@ -16,6 +16,33 @@
   },
   "builds": [
     {
+      "build": 159,
+      "date": "2026-12-08",
+      "by": "Claude",
+      "title": "Replace, own or remove anything in your vision",
+      "review": "founder",
+      "engine": "1.8.45",
+      "guide": "2026-12-08.guide.46",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Each product and machine in your saved vision has a ⋯ button with three choices: Replace, I already own this, and Remove.",
+        "Replace opens the Facials shelf on that type, for example Cleansers, across every brand. The type chips and brand picker still work. Replace puts the new one in the same spot, and treatments in My Menu that used the old one use the new one.",
+        "I already own this moves it to You already own in Money at $0. It shows Already yours on your vision. Turn it off to take that back.",
+        "Remove has Undo. If a treatment on your menu uses the product, it asks first.",
+        "While you are adding to a service from your vision, the bottom button counts what is in it."
+      ],
+      "known": [
+        "Replace works on Facials products. Machines and other services offer See other equipment or products, which opens their shelf.",
+        "If you ordered a whole skincare line, Money counts that order, so an owned product from it does not get its own row."
+      ],
+      "toTest": [
+        "Services: tap ⋯ on your cleanser, then Replace with another cleanser. Pick one from another brand: it takes the same spot and a toast offers Undo.",
+        "Open My Menu: a treatment that used the old cleanser now uses the new one.",
+        "Tap ⋯ on a product, turn on I already own this: it shows Already yours · $0, and Money lists it under You already own.",
+        "Tap ⋯, Remove from Facials, then Undo: it comes back."
+      ]
+    },
+    {
       "build": 158,
       "date": "2026-12-08",
       "by": "Claude",
