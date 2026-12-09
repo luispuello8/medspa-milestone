@@ -1,14 +1,56 @@
 /* Foundation, Service Safety and the two exports all read the same current guide. */
 (function (ui) {
   'use strict';
-  const {esc, button, field, select, pills} = ui;
+  const {esc, button, field, pills} = ui;
+  /* My Profile shows words, never an id (Build 175). A field whose words live in the knowledge gives them (f.choices:
+     her strategy, what matters most, where she is today); her state is its own name; the rest read the assessment's
+     questions. Her services also read the names Services shows. */
+  const STILL_DECIDING = [['undecided', 'Still deciding']];
+  // Candle 00's own questions. The assessment never asked them, so there is no assessment answer to go back to.
+  const ASKED_IN_APP = ['strategy', 'priority'];
+  function choicesOf(f, g) {
+    if (Array.isArray(f.choices)) return f.choices;
+    if (f.id === 'region') return window.MMModel.STATES.map(s => [s, s]).concat(STILL_DECIDING);
+    const asked = (window.MMModel.Q.find(q => q.id === f.id)?.options) || [];
+    if (f.edit !== 'services') return asked;
+    return (g.vision?.services || []).map(s => [s.id, s.name]).concat(asked, (g.menu?.items || []).map(i => [i.id, i.name]));
+  }
   function fieldLabel(f, g) {
     if (f.edit === 'profile') return ui.G.profileOptions[f.id]?.[f.value] || 'Choose';
     if (f.edit === 'date') return ui.date(f.value) || 'Choose a date';
-    const labels = new Map((window.MMModel.Q.find(q => q.id === f.id)?.options) || []);
-    if (f.edit === 'services') (g.menu?.items || []).forEach(i => labels.set(i.id,i.name));
+    const labels = new Map(choicesOf(f, g));
     const values = [].concat(f.value || []).map(x => labels.get(x) || x);
     return values.join(', ') || (f.multi && f.answered ? 'None selected' : 'Choose');
+  }
+  ui.foundationWords = fieldLabel;
+  /* Build 175: one line to Candle 00 (My Foundation) when its flow is on the page. Its state comes from that flow:
+     ui.foundation00Progress(guide) gives {done, answered, total}. Set opens her foundation's summary; otherwise she
+     goes on where she left off. */
+  function candle00(g) {
+    if (typeof ui.actions.foundation00 !== 'function') return '';
+    const p = typeof ui.foundation00Progress === 'function' ? ui.foundation00Progress(g) : null;
+    const state = !p ? '' : p.done ? 'Set' : p.answered + ' of ' + p.total;
+    return '<button type="button" class="cx-expense cx-c00" data-c00="' + (p && p.done ? 'reveal' : 'resume') + '"><span><strong>My Foundation · 00</strong>' +
+      (state ? '<small>' + esc(state) + '</small>' : '') + '</span><i>›</i></button>';
+  }
+  /* One answer, one tap (Build 175): a list going down with her answer checked. A tap saves it and closes, and My
+     Profile shows the new words. No dropdown. Once she has changed an answer the assessment asked, the first row takes
+     her change away. */
+  function pickAnswer(f, g) {
+    const rows = choicesOf(f, g).slice(), now = f.value || '';
+    if (f.from === 'app' && ASKED_IN_APP.indexOf(f.id) < 0) rows.unshift(['', 'Use my assessment answer']);
+    const sheet = ui.sheet(f.label, '<div class="mm-choices cx-pick"><div role="listbox" aria-label="' + esc(f.label) + '">' + rows.map(([id, words]) => {
+      const on = id !== '' && id === now;
+      return '<button type="button" class="mm-choice" role="option" aria-selected="' + on + '" data-pick="' + esc(id) + '"><span><strong>' + esc(words) + '</strong></span><i aria-hidden="true">' + (on ? '✓' : '') + '</i></button>';
+    }).join('') + '</div></div>');
+    sheet.addEventListener('click', event => {
+      const row = event.target.closest('[data-pick]');
+      if (!row || sheet._closeRequested || !ui.host.canWrite()) return;
+      sheet._closeRequested = true;
+      ui.host.change(p => ui.G.setFoundation(p, ui.K, f.id, row.dataset.pick));
+      ui.host.closeThen(sheet, () => ui.host.refresh());
+    });
+    sheet.querySelector('[aria-selected=true]')?.focus({preventScroll: true});
   }
   ui.actions.foundation = () => {
     const sheet = ui.sheet('My Profile','');
@@ -16,22 +58,23 @@
       const g = ui.guide(), f = g.foundation;
       const body = sheet.querySelector('.cx-sheet');
       body.querySelector('.cx-foundation')?.remove();
-      body.insertAdjacentHTML('beforeend','<div class="cx-foundation"><p>' + f.answered + ' of ' + f.total + ' answered · ' + f.creditedCount + ' steps credited</p>' + f.fields.map(x => '<button class="cx-expense" data-foundation-field="' + esc(x.id) + '"><span><strong>' + esc(x.label) + '</strong><small>' + esc(fieldLabel(x,g)) + '</small></span><i>›</i></button>').join('') +
+      body.insertAdjacentHTML('beforeend','<div class="cx-foundation">' + candle00(g) + '<p>' + f.answered + ' of ' + f.total + ' answered · ' + f.creditedCount + ' steps credited</p>' + f.fields.map(x => '<button class="cx-expense" data-foundation-field="' + esc(x.id) + '"><span><strong>' + esc(x.label) + '</strong><small>' + esc(fieldLabel(x,g)) + '</small></span><i>›</i></button>').join('') +
         (f.owned.length ? '<h3>Already yours</h3><p>' + f.owned.map(x => esc(x.title)).join(', ') + '</p>' : '') + '</div>');
     };
     sheet._render = paint; paint();
     sheet.addEventListener('click', event => {
+      const c00 = event.target.closest('[data-c00]');
+      if (c00) { ui.host.closeThen(sheet, () => ui.actions.foundation00(c00.dataset.c00)); return; }
       const id = event.target.closest('[data-foundation-field]')?.dataset.foundationField;
       if (!id) return;
-      const f = ui.guide().foundation.fields.find(x => x.id === id);
+      const g = ui.guide(), f = g.foundation.fields.find(x => x.id === id);
       if (f.edit === 'services') { ui.host.closeThen(sheet, () => ui.host.showTab('services')); return; }
       if (f.edit === 'profile') { ui.host.editProfile(); return; }
       if (f.edit === 'date') { ui.actions.date(); return; }
-      const q = window.MMModel.Q.find(q => q.id === id);
-      const options = id === 'region' ? window.MMModel.STATES.map(s => [s,s]).concat([['undecided','Still deciding']]) : q?.options || [];
-      const input = f.multi ? options.map(([key,label]) => '<label class="cx-choice"><input type="checkbox" name="value" value="' + esc(key) + '"' + (f.value.includes(key) ? ' checked' : '') + '>' + esc(label) + '</label>').join('') :
-        select(f.label,'value',[['','Use my assessment answer'],...options],f.value);
-      ui.form(f.label,input,'Save answer', data => ui.host.change(p => ui.G.setFoundation(p,ui.K,id,f.multi ? data.getAll('value') : data.get('value'))));
+      if (!f.multi) { pickAnswer(f, g); return; }
+      // A list keeps its boxes: she ticks what applies, then saves once.
+      const input = choicesOf(f, g).map(([key,label]) => '<label class="cx-choice"><input type="checkbox" name="value" value="' + esc(key) + '"' + (f.value.includes(key) ? ' checked' : '') + '>' + esc(label) + '</label>').join('');
+      ui.form(f.label,input,'Save answer', data => ui.host.change(p => ui.G.setFoundation(p,ui.K,id,data.getAll('value'))));
     });
   };
   /* The reference guide groups published habits in visit order. Practice credentials live in safetyOverview. */

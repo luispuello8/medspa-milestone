@@ -108,3 +108,7 @@
 .cx-pills span{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid var(--edge);border-radius:99px;background:#fff;color:var(--ink);font-size:14px;font-weight:600}
 .cx-pills input:checked+span{border-color:var(--plum);background:var(--plum);color:#fff}
 .cx-pills input:focus-visible+span{outline:2px solid var(--plum);outline-offset:2px}
+/* Build 175, My Profile: one answer is one tap in the shared picker look (no colour dot here), and one line opens
+   Candle 00, My Foundation. */
+.cx-pick .mm-choice{grid-template-columns:minmax(0,1fr) 22px;min-height:52px}
+.cx-c00 strong::before{content:'';display:inline-block;width:8px;height:8px;margin-right:9px;border-radius:50%;background:#c9a24a;box-shadow:0 0 0 3px #f6ead0;vertical-align:1px}

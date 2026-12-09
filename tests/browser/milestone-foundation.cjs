@@ -31,7 +31,8 @@ async function check(browser,width,f) {
     assert.equal(await page.locator('.cinema-next').count(),0);
     assert.match(await page.locator('.hs-facts').innerText(),new RegExp(focus.lit+'/7 lit'));
     await page.locator('.th-tools summary').click();await page.locator('.th-tools [data-cx=foundation]').click();await top().locator('[data-foundation-field="region"]').click();
-    await top().locator('select').selectOption('Rhode Island');await top().getByRole('button',{name:'Save answer'}).click();
+    // Build 175: one answer is one tap in a list going down (no dropdown, no Save).
+    await top().getByRole('option',{name:'Rhode Island',exact:true}).click();
     await page.waitForFunction(()=>MMCompanionHost.guide().foundation.answers.region==='Rhode Island');
     await page.reload();assert.equal((await read()).foundation.answers.region,'Rhode Island');
     assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mm-companion-sample-v2')).answers.region),'Massachusetts');
