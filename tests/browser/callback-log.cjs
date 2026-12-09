@@ -13,6 +13,8 @@ const assets = path.resolve(__dirname, '../../public');
 const live = process.env.MM_TEST_STAGING === '1';
 const shots = process.env.SHOTS || '';
 const LANDLORD = 'step:space-landlord', INCLUDED = 'step:space-included';
+// Build 146: a follow-up set on the task sheet is kept with its waiting note ('asked'), so its key is task#asked@suite.
+const ASKED = LANDLORD + '#asked';
 
 async function open(browser, width, f, plan, seen) {
   const page = await browser.newPage({viewport: {width, height: 812}, reducedMotion: 'reduce', deviceScaleFactor: shots ? 2 : 1, acceptDownloads: true});
@@ -39,16 +41,45 @@ async function open(browser, width, f, plan, seen) {
   }, {plan, answers: f.A()});
   await page.reload();
   page.nav = id => page.locator('nav [data-v="' + id + '"]').click();
-  // Build 134: a step opens its task sheet first, from My Milestone too. Its follow-ups and suite terms are behind
-  // Task options, which is folded on the rent task.
+  // Builds 146-151: a step opens as one task sheet (Task options, Set follow-up and Record suite terms went: "One
+  // sheet per task", docs/handoff.md). A follow-up is the suite, Sent · Waiting and the day to check back on that
+  // sheet; a suite's terms are answered on the suite's own record in Space & Room (Your suites).
   page.task = async id => {
-    // Saving a follow-up returns to the task sheet, which stays open over the list: close it before the next tap.
-    for (let n = 0; n < 4 && await page.locator('.c-layer.is-open').count(); n++) { await page.locator('.c-layer.is-open').last().locator('button[data-act=close]').first().click(); await page.waitForTimeout(350); }
+    for (let n = 0; n < 4 && await page.locator('.c-layer.is-open').count(); n++) { await page.locator('.c-layer.is-open').last().locator('.cx-close').first().click(); await page.waitForTimeout(350); }
     await page.locator('[data-act=week-item][data-v="' + id + '"]').first().click();
-    const top = page.locator('.c-layer.is-open').last(), options = top.locator('[data-task-options]');
-    await options.first().waitFor({state: 'attached'});
-    if (!await options.first().isVisible()) await top.locator('details:not([open]) > summary').filter({hasText: /task options/i}).first().click();
-    await options.first().click();
+    const ts = page.locator('.task-contract-sheet.is-open');
+    await ts.waitFor();
+    return ts;
+  };
+  page.followUp = async (ts, suite, day, note) => {
+    await ts.locator('[data-ts=target]', {hasText: suite}).click();
+    const wait = ts.locator('[data-ts=stand][data-value=wait]');
+    if (await wait.getAttribute('aria-pressed') !== 'true') await wait.click();
+    await ts.locator('[data-ts=check][data-value=pick]').click();
+    const input = ts.locator('input[data-day=check]');
+    await input.fill(day); await input.dispatchEvent('change');
+    await page.waitForTimeout(300);
+    if (note) {
+      await ts.locator('[data-fold=asked] summary').click();
+      await ts.locator('textarea[data-field=asked]').fill(note);
+      await ts.locator('textarea[data-field=asked]').dispatchEvent('change');
+      await page.waitForTimeout(300);
+    }
+  };
+  page.suite = async id => {
+    for (let n = 0; n < 4 && await page.locator('.c-layer.is-open').count(); n++) { await page.locator('.c-layer.is-open').last().locator('.cx-close').first().click(); await page.waitForTimeout(350); }
+    await page.locator('.sr-card [data-cx=suite][data-id=' + id + ']').click();
+    const record = page.locator('.c-layer.is-open .sr-body[data-suite=' + id + ']');
+    await record.waitFor();
+    return record;
+  };
+  page.answer = async (record, key, fill) => {
+    await record.locator('.sr-q[data-key="' + key + '"]').click();
+    const form = page.locator('.c-layer.is-open .rq-form');
+    await form.waitFor();
+    await fill(form);
+    await form.locator('button[type=submit]').click();
+    await record.waitFor();
   };
   page.g = () => page.evaluate(() => MMCompanionHost.guide());
   page.chip = (name, text) => page.locator('.fu-chips input[name="' + name + '"]').locator('xpath=..').filter({hasText: text}).last().click();
@@ -70,37 +101,27 @@ async function twoSuites(browser, width, f, seen) {
     // My Milestone > Space & Room > the landlord task: a follow-up for Suite A, then one for Suite B.
     await page.nav('milestone');
     await page.locator('[data-cx=tile][data-id=space]').click();
-    await page.task(LANDLORD);
-    await page.getByRole('button', {name: 'Set follow-up', exact: true}).click();
-    await page.chip('target', 'Suite A');
-    await page.locator('[name=subject]').fill('Is water included for the hydro machine?');
-    await page.locator('[name=day]').fill(f.G.addDays(f.D, 3));
-    await page.getByRole('button', {name: 'Save follow-up'}).click();
-    await page.waitForTimeout(300);
-    await page.task(LANDLORD);
-    await page.getByRole('button', {name: 'Follow up with someone else'}).click();
-    assert.equal(await page.locator('.fu-chips input[name=target]').count(), 1, 'only the suite she is not already waiting on');
-    await page.locator('[name=subject]').fill('Is water included for the hydro machine?');
-    await page.locator('[name=day]').fill(f.D);
-    await page.getByRole('button', {name: 'Save follow-up'}).click();
-    await page.waitForTimeout(300);
+    // (The free-text subject and "Follow up with someone else" went with the old form; her words go in the waiting
+    // note, "Note who you sent them to", which stays on her device.)
+    let ts = await page.task(LANDLORD);
+    await page.followUp(ts, 'Suite A', f.G.addDays(f.D, 3), 'Maria: is water included for the hydro machine?');
+    await page.followUp(ts, 'Suite B', f.D, 'Dana: is water included for the hydro machine?');
     let g = await page.g();
-    assert.deepEqual(g.roadmap.callbacks.map(c => [c.key, c.date]), [[LANDLORD + '@s2', f.D], [LANDLORD + '@s1', f.G.addDays(f.D, 3)]]);
+    assert.deepEqual(g.roadmap.callbacks.map(c => [c.key, c.date]), [[ASKED + '@s2', f.D], [ASKED + '@s1', f.G.addDays(f.D, 3)]]);
     assert.equal(g.calendar.events.filter(e => e.kind === 'callback').length, 2);
     say('Task sheet', 'two follow-ups, Suite A ' + f.G.addDays(f.D, 3) + ' and Suite B ' + f.D);
     // Move Suite A's date from its own row; Suite B is untouched.
-    await page.task(LANDLORD);
-    await page.locator('.fu-row', {hasText: 'Suite A'}).getByRole('button', {name: 'Change date'}).click();
-    await page.locator('[name=day]').fill(f.G.addDays(f.D, 5));
-    await page.getByRole('button', {name: 'Save follow-up'}).click();
-    await page.waitForTimeout(300);
+    ts = await page.task(LANDLORD);
+    await page.followUp(ts, 'Suite A', f.G.addDays(f.D, 5));
     await page.reload();
     g = await page.g();
-    assert.deepEqual(g.roadmap.callbacks.map(c => [c.key, c.date]), [[LANDLORD + '@s2', f.D], [LANDLORD + '@s1', f.G.addDays(f.D, 5)]], 'after reload');
+    assert.deepEqual(g.roadmap.callbacks.map(c => [c.key, c.date]), [[ASKED + '@s2', f.D], [ASKED + '@s1', f.G.addDays(f.D, 5)]], 'after reload');
+    assert.ok(await page.evaluate(() => localStorage.getItem('mm-companion-sample-v2').includes('Dana: is water included for the hydro machine?')), 'her note is kept on this device');
     // Today: Suite B is due. The approved layout (Ember brief): the due card first, the week strip, the candle journey folded below.
     await page.nav('today');
     const card = page.locator('.tc-card:not([inert])[data-ref^="callback:"]');
-    assert.match(await card.innerText(), /Is water included for the hydro machine\?/);
+    // The card is named by the task's own questions now (no free-text subject since Build 146).
+    assert.match(await card.innerText(), /Questions for the landlord/);
     assert.match(await card.innerText(), /Suite B/);
     assert.equal(await page.locator('.th-home .cinema-staircase').count(), 0, 'the staircase is not on the Today tab (Build 121)');
     assert.match(await page.locator('[data-cx=todayPeriod][data-id=journey]').innerText(), /Journey\s*\d\/7/, 'Candle Journey is the second tab, with the candles lit');
@@ -134,7 +155,7 @@ async function twoSuites(browser, width, f, seen) {
     await page.reload();
     g = await page.g();
     assert.equal(await page.locator('.tc-card:not([inert])[data-ref^="callback:"]').count(), 0, 'nothing due now');
-    assert.deepEqual(g.roadmap.callbacks.map(c => c.key), [LANDLORD + '@s1'], 'Suite A still waits');
+    assert.deepEqual(g.roadmap.callbacks.map(c => c.key), [ASKED + '@s1'], 'Suite A still waits');
     assert.equal(g.roadmap.items.find(i => i.id === LANDLORD).done, false, 'a reply is not completion');
     assert.equal(g.calendar.events.filter(e => e.kind === 'callback').length, 1);
     say('After reply and reload', 'Suite A follow-up kept for ' + g.roadmap.callbacks[0].date + '; task still open');
@@ -142,35 +163,33 @@ async function twoSuites(browser, width, f, seen) {
     // Suite terms: Suite B per load, no loads yet. Preview first, then choose.
     await page.nav('milestone');
     await page.locator('[data-cx=tile][data-id=space]').click();
-    await page.task(INCLUDED);
-    { const more = page.locator('.c-layer.is-open .rq-more:not([open]) > summary'); if (await more.count()) await more.last().click(); } await page.getByRole('button', {name: 'Record suite terms'}).click();
-    await page.chip('suite', 'Suite B');
-    await page.chip('laundry', 'Per load');
-    await page.locator('[name=rate]').fill('3');
+    let record = await page.suite('s2');
     const budget = (await page.g()).money.monthly.total;
-    await page.getByRole('button', {name: 'Save terms'}).click();
-    await page.waitForTimeout(300);
+    await page.answer(record, INCLUDED + '#laundry@s2', async form => {
+      await form.locator('.fu-chips label').filter({hasText: 'Costs extra'}).click();
+      await form.locator('.fu-chips label').filter({hasText: 'Per load'}).click();
+      await form.locator('[name=laundry-rate]').fill('3');
+    });
     assert.equal((await page.g()).money.monthly.total, budget, 'a suite she is comparing leaves the budget alone');
-    await page.task(INCLUDED);
-    { const more = page.locator('.c-layer.is-open .rq-more:not([open]) > summary'); if (await more.count()) await more.last().click(); } await page.getByRole('button', {name: 'Record suite terms'}).click();
-    await page.chip('suite', 'Suite B');
-    await page.getByRole('button', {name: 'Choose this suite'}).click();
-    const preview = await page.locator('.fu-preview').innerText();
+    assert.match(await record.innerText(), /Costs extra · \$3 a load/);
+    await record.getByRole('button', {name: 'Choose this suite'}).click();
+    const choose = page.locator('.c-layer.is-open .sr-choose[data-suite-choose=s2]');
+    await choose.waitFor();
+    assert.match(await page.locator('.c-layer.is-open').last().innerText(), /Choose Suite B\?/);
+    const preview = await choose.innerText();
     assert.match(preview, /\$1,450 a month → \$1,300 a month/);
-    assert.match(preview, /Per load, loads a month still to estimate/);
+    // Build 123's suite record preview: a per-load rate with no loads yet is not counted ("Still to confirm").
+    assert.match(preview, /Laundry or linen service\s*\$0 a month → Still to confirm/);
     say('Choose this suite preview', preview.replace(/\s+/g, ' ').trim());
     if (shots && width === 375) await page.screenshot({path: path.join(shots, 'suite-preview-375.png')});
-    await page.getByRole('button', {name: 'Choose Suite B'}).click();
-    await page.waitForTimeout(300);
+    await choose.locator('[data-sr-yes]').click();
+    await choose.waitFor({state: 'detached'});
     g = await page.g();
     assert.deepEqual([g.money.expenses['cost:rent'].amount, g.money.expenses['cost:rent'].fromSpace.label], [1300, 'Suite B']);
     assert.deepEqual([g.money.expenses['cost:laundry'].amount, g.money.expenses['cost:laundry'].note], [null, 'loads-needed']);
     // Her loads: now Money counts it, as hers, and names Suite B.
-    await page.task(INCLUDED);
-    { const more = page.locator('.c-layer.is-open .rq-more:not([open]) > summary'); if (await more.count()) await more.last().click(); } await page.getByRole('button', {name: 'Record suite terms'}).click();
-    await page.locator('[name=loads]').fill('12');
-    await page.getByRole('button', {name: 'Save terms'}).click();
-    await page.waitForTimeout(300);
+    record = await page.suite('s2');
+    await page.answer(record, INCLUDED + '#laundry@s2', form => form.locator('[name=laundry-loads]').fill('12'));
     await page.reload();
     g = await page.g();
     assert.deepEqual([g.money.expenses['cost:laundry'].amount, g.money.expenses['cost:laundry'].evidence], [36, 'allowance']);
@@ -231,7 +250,9 @@ async function returning(browser, width, f, seen) {
     assert.match(await card.innerText(), /overdue/i);
     assert.match(await card.innerText(), /Opening order minimum\?/);
     // Build 120 (the card-swap layout): while a follow-up is due, other cards to do meanwhile, and her week under This Week.
-    assert.match(await page.locator('.tc-card:not([inert]) .tc-pos').innerText(), /^1 of [23]$/, 'something to do while she waits');
+    // Build 142: Today shows one card, no count ("1 of 3" went); her week waits under View week meanwhile.
+    assert.equal(await page.locator('.tc-deck > article').count(), 1, 'one card');
+    assert.equal(await page.locator('.tc-pos').count(), 0, 'no count');
     await page.locator('[data-cx=todayWeek]').first().click(); await page.locator('.td-body').waitFor();
     assert.ok(await page.locator('.td-body .td-row').count() >= 2, 'her saved rows are under View week');
     await page.locator('.c-layer.is-open .cx-close').last().click(); await page.waitForTimeout(450);
@@ -245,7 +266,7 @@ async function returning(browser, width, f, seen) {
     assert.equal(g.roadmap.callbacks.length, 0);
     assert.equal(g.desk.steps.filter(i => i.week).length >= 3, true, 'the weekly tasks survived');
     await page.nav('today');
-    assert.equal(await page.locator('.tc-card:not([inert])[data-ref^="callback:"]').count(), 0); assert.match(await page.locator('.tc-card:not([inert]) .tc-pos').innerText(), / of 3$/, 'her week is back on Today, as cards'); await page.locator('[data-cx=todayWeek]').first().click(); await page.locator('.td-body').waitFor(); assert.ok(await page.locator('.td-body .td-row').count() >= 2, 'and under View week');
+    assert.equal(await page.locator('.tc-card:not([inert])[data-ref^="callback:"]').count(), 0); assert.equal(await page.locator('.tc-deck > article').count(), 1, 'one card again, Ember\'s first step (Build 142: the three week cards went)'); await page.locator('[data-cx=todayWeek]').first().click(); await page.locator('.td-body').waitFor(); assert.ok(await page.locator('.td-body .td-row').count() >= 2, 'and under View week');
     if (width === 375) seen.push('Returning founder after the reply: ' + await page.locator('.td-body .td-row').count() + ' rows this week');
     await page.noOverflow();
     assert.deepEqual(page.errors, []);

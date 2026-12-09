@@ -23,9 +23,9 @@ async function check(browser, width, checkMenu) {
     catch { return route.fulfill({status:404,body:''}); }
   });
   const tab = name => page.locator('nav [data-v="' + name + '"]').click();
-  const reloadMoney = async () => { await page.reload(); await tab('money'); await page.locator('.ml-money').waitFor(); await page.locator('[data-cx=moneyPane][data-id=setup]').click(); const row=page.locator('[data-cx=ledgerItem][data-id="need:microderm-device"]'); if(await row.count()&&!(await row.isVisible())) await row.locator('xpath=ancestor::details/summary').click(); };
-  // Build 96: the row that holds the purchase (its Edit button keeps the ledger id).
-  const purchase = page.locator('.ml-row').filter({has: page.locator('[data-cx=ledgerItem][data-id="need:microderm-device"]')});
+  const reloadMoney = async () => { await page.reload(); await tab('money'); await page.locator('.ml-money').waitFor(); await page.locator('[data-cx=moneyPane][data-id=setup]').click(); const row=page.locator('.ml-row[data-row="need:microderm-device"]'); if(await row.count()&&!(await row.isVisible())) await row.locator('xpath=ancestor::details/summary').click(); };
+  // Build 97: the row that holds the purchase carries the ledger id (its Edit button opens the order once one is placed).
+  const purchase = page.locator('.ml-row[data-row="need:microderm-device"]');
   const updateCost = values => page.evaluate(values => {
     const h=MMCompanionHost;
     h.change(p=>h.G.setBuy(p,h.knowledge,'microderm-device',values,h.today()),true);
@@ -92,13 +92,15 @@ async function check(browser, width, checkMenu) {
       await supplies.fill('15');
       await saveNumbers();
       await menu();
-      assert.match(await cards.first().innerText(), /Leaves \$80\/visit/);
-      assert.doesNotMatch(await cards.first().innerText(), /Leaves \$80\/visit est/);
+      // The Profits card says it as an equation since the Day/Week/Month planner (5d09f08); her own supplies carry no "est.".
+      assert.match(await cards.first().innerText(), /\$95 price − \$15 supplies = \$80 per visit/);
+      assert.doesNotMatch(await cards.first().innerText(), /\$80 per visit est/);
       await editNumbers();
       await sales.fill('5');
       await saveNumbers();
       await reloadMoney(); await menu();
-      assert.match(await card.innerText(), /Using your expected mix of visits/);
+      // Build 111 (6e9ec8c) dropped the "Using your expected mix" note: Profits projects her mix onto the month's working days.
+      assert.match(await card.innerText(), /working days in December · 5 visits/);
       const mix = () => page.evaluate(() => MMCompanionHost.guide().money.visit.mix);
       assert.equal((await mix()).revenue, 475);
       assert.equal((await mix()).visits, 5);
@@ -134,8 +136,9 @@ async function check(browser, width, checkMenu) {
       await saveNumbers();
       await reloadMoney(); await menu();
       assert.equal(await mix(),null);
-      assert.match(await cards.first().innerText(), /Leaves \$92\/visit/);
-      // The sandbox saves to My Menu only when she asks.
+      assert.match(await cards.first().innerText(), /\$107 price − \$15 supplies = \$92 per visit/);
+      // The sandbox saves to My Menu only when she asks. The price sits under "Edit price, time & supplies" (5d09f08).
+      await cards.first().locator('details.pc-edit > summary').click();
       await cards.first().locator('[data-pf=amount]').fill('110');
       assert.equal(await page.evaluate(()=>MMCompanionHost.guide().vision.offerings.find(o=>o.label==='Opening facial').amount),107);
       // Build 108/154: Profits asks once before changing her menu; nothing relocks.

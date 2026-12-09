@@ -92,16 +92,42 @@ async function run(){
       const after=await refs();
       assert.equal(after.order.length,1);
       assert.match(after.picks[0],/space-included/);
+      // Build 146: the card opens the task as one "Ask and wait" sheet, on her chosen suite. Answered completes it and
+      // the sheet's own line says so (task sheet standard: one true line after she acts, replacing the payoff card).
       await page.locator('.tc-card:not([inert]) .tc-actions button').first().click();
-      const bed=top().locator('[data-rent-suite] input[value=chair]');
-      await bed.locator('..').click();
-      await top().getByRole('button',{name:'Save & mark complete'}).click();
-      assert.match(await top().locator('.le-payoff').innerText(),/Suite B provides.+treatment bed/is);
-      assert.match(await top().locator('.le-payoff').innerText(),/\$749 to \$0/);
+      const sheet=page.locator('.task-contract-sheet.is-open');
+      await sheet.waitFor();
+      assert.equal(await page.locator('.c-layer.is-open').count(),1);
+      assert.equal(await sheet.locator('[data-ts=target][aria-pressed=true]').innerText(),'Suite B');
+      await sheet.locator('[data-ts=stand][data-value=done]').click();
+      assert.ok((await sheet.locator('.ts-feedback span').innerText()).trim());
+      assert.equal(await page.evaluate(()=>MMCompanionHost.guide().roadmap.items.find(i=>i.id==='step:space-included').done),true);
       await capture(page,width,'task-payoff');
-      await top().locator('[data-payoff-money]').click();
-      await page.locator('.ml-tabs').waitFor();
+      await sheet.locator('.ts-foot .primary').click();
+      await sheet.waitFor({state:'detached'});
+      // What the suite provides is recorded once, on the suite record (Build 123, "one home each"); the rent task
+      // no longer asks it. Suite B provides the treatment bed, so the $749 bed leaves To open in Money.
+      const bedCost=()=>page.evaluate(()=>MMCompanionHost.guide().money.expenses['need:chair']);
+      assert.equal((await bedCost()).amount,749);
       await nav('milestone');
+      if(await page.locator('.mt-chapter').count())await page.locator('.mt-chapter .cx-back[data-cx=tile]').click();
+      await page.locator('[data-cx=tile][data-id=space]').click();
+      await page.locator('.sr-card [data-cx=suite][data-id=s2]').click();
+      await top().locator('[data-sr=edit]').first().click();
+      const form=page.locator('.c-layer.is-open .sr-form form');
+      await form.locator('.sr-pick',{hasText:'Treatment bed'}).click();
+      await form.locator('button[type=submit]').click();
+      await form.waitFor({state:'detached'});
+      assert.match(await top().innerText(),/What comes with the room\s*Treatment bed/i);
+      assert.equal((await bedCost()).amount,0);
+      assert.equal((await bedCost()).fromSpace.label,'Suite B');
+      for(let n=0;n<4&&await page.locator('.c-layer.is-open [data-act=close]').count();n++){await page.locator('.c-layer.is-open [data-act=close]').last().click();await page.waitForTimeout(250);}
+      await nav('money');
+      await page.evaluate(()=>MMConnected.actions.moneyPane('setup'));
+      await page.locator('.ml-tabs').waitFor();
+      assert.match((await page.locator('.ml-money').textContent()).replace(/\s+/g,' '),/Treatment bed\s*Provided by Suite B\s*\$0/i);
+      await nav('milestone');
+      if(await page.locator('.mt-chapter').count())await page.locator('.mt-chapter .cx-back[data-cx=tile]').click();
       await page.getByText('Recommended next move',{exact:true}).waitFor();
       await capture(page,width,'my-milestone');
       await page.locator('[data-cx=tile][data-id=space]').click();

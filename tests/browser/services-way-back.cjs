@@ -25,14 +25,14 @@ async function check(browser, width, fx) {
     let p = fx.G.setPreference(fx.vision(), fx.K, 'hydro', {systems: ['MMV-001']}, fx.D);
     p = fx.G.unlockMenu(fx.lockedMenu(fx.menu(p, {single: 65})), fx.D);
     await page.goto(origin + '/companion?sample=1');
-    await page.locator('.wd-card').waitFor();
+    await page.locator('.th-home').waitFor();
     // She last browsed facials one way; she comes back later to edit.
     await page.evaluate(({plan, answers}) => {
       const key = 'mm-companion-sample-v2', s = JSON.parse(localStorage.getItem(key));
       s.guide = plan; s.answers = answers; localStorage.setItem(key, JSON.stringify(s));
     }, {plan: p, answers: fx.A({role: "esthetician", services: ["skin"], region: "Rhode Island"})});
     await page.reload();
-    await page.locator('.wd-card').waitFor();
+    await page.locator('.th-home').waitFor();
     const services = () => page.locator('.c-nav button:has-text("Services")').first().click();
     await services();
     // The pencil on the machine: Equipment, with the TruHydro on screen.

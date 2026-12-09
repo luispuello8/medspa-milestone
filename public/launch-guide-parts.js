@@ -790,10 +790,11 @@
       const records=Object.values(guide.openingInventory.records);
       const previous=new Map(setupLines.filter(l=>l.need).map(l=>[l.need,l]));
       const represented=new Set(records.map(r=>r.need).filter(Boolean));
-      // Replace the old uncommitted room allowances and skincare placeholder with the selected inventory.
+      // Replace the old uncommitted room allowances and skincare placeholder with the selected inventory. A machine she
+      // picked, or one her menu uses, is never a placeholder: it keeps its row until the inventory holds it (Build 158).
       for(let i=setupLines.length-1;i>=0;i--){
         const l=setupLines[i], n=knowledgeNeed[l.need];
-        const placeholder=n && ['room','skincare','devices'].includes(n.group) && !['paid','quote','ordered'].includes(l.evidence);
+        const placeholder=n && ['room','skincare'].includes(n.group) && !['paid','quote','ordered'].includes(l.evidence);
         if(represented.has(l.need) || placeholder)setupLines.splice(i,1);
       }
       const used=new Set();
@@ -5663,16 +5664,21 @@
 
       const view = at => {
         const mine = t.arr(i.followUps).filter(f => (f.target || '') === at), first = mine.find(f => f.key === keyOf(i.id, at, waitQ)) || mine[0] || null;
-        const started = !!(kwait && i.wait && i.wait.startedOn), value = i.done || (staged && ticked) ? 'done' : first || started ? 'wait' : 'none';
+        const started = !!(kwait && i.wait && i.wait.startedOn);
+        // A reply she logged (Log reply on Today) closes that follow-up but never completes the task: she asked and heard
+        // back, so the sheet stays on Asked and shows what they said until she taps the last pill (Build 158).
+        const heard = hasQ && !first ? t.obj(answers[keyOf(i.id, at, waitQ)]) : {}, reply = heard.state === 'answered' && heard.answer ? heard : null;
+        const value = i.done || (staged && ticked) ? 'done' : first || started || reply ? 'wait' : 'none';
         const soon = t.addDays(c.asOf, days.soonDays), week = t.addDays(c.asOf, days.weekDays), date = first ? first.date : '';
         const saved = q => t.obj(answers[keyOf(i.id, at, q)]);
         const suite = suites.find(s => s.id === at), name = suite ? suite.label : '';
-        const asked = hasQ && note.label ? { id: ASKED, type: 'note', label: note.label, placeholder: note.placeholder || '', small: copy.noteSmall, closed: true,
+        const asked = hasQ && note.label ? { id: ASKED, type: 'note', label: reply && copy.replyLabel ? copy.replyLabel : note.label, placeholder: note.placeholder || '', small: copy.noteSmall, closed: !reply,
           value: saved(waitQ).answer || '', keep: { with: 'answer', question: waitQ } } : null;
         const suiteQuestion = id => t.arr(t.obj(t.arr(tg.suites).find(s => s.id === at)).questions).find(q => q.id === id) || null;
         const fields = t.arr(dn.fields).map(f => {
           if (f.type === 'amount') {
-            const line = base.money.find(m => m.id === f.cost);
+            // The total that completes a purchase step always has a home: the purchase itself (Build 158, as fieldOf).
+            const line = base.money.find(m => m.id === f.cost) || (staged && f.cost === 'need:' + stage.need ? orderLine(f.cost) : null);
             if (!line) return null;       // her plan has no such Money line, so there is nowhere true for an amount to go
             if (f.suite) { const q = suiteQuestion(f.suite); return q ? { id: f.id, type: 'amount', label: f.label, to: line.to, closed: true, value: typeof q.deposit === 'number' ? q.deposit : null, keep: { with: 'suite', question: f.suite } } : null; }
             // The amount that completes a purchase step is shown open: it is the one thing left to do.
@@ -5705,7 +5711,7 @@
           followUps: mine.map(f => ({ key: f.key, question: f.question || '', date: f.date })),
           waiting: { title: title, counts: wt.counts || copy.counts, fields: asked ? [asked] : [], keep: waitQ ? { with: 'answer', question: waitQ } : { with: 'follow-up' } },
           done: { fields: fields },
-          said: { none: '', wait: date ? fill(wt.said || copy.waiting, { date: day(date) }) : copy.pickDate,
+          said: { none: '', wait: date ? fill(wt.said || copy.waiting, { date: day(date) }) : reply && copy.replied ? fill(copy.replied, { date: day(reply.on), last: stand[2] || '' }) : copy.pickDate,
             done: !i.done && dn.needs ? dn.needs : any && fits(dn.said) ? said(dn.said) : !any && fits(dn.empty) ? said(dn.empty) : plain, next: base.said.next },
           after: value === 'wait' ? { label: copy.labelWaiting, title: title, line: date ? fill(wt.line || copy.checkBack, { date: day(date) }) : copy.noDate, moved: copy.today + ' ' + (wt.counts || copy.counts) }
             : i.done ? { label: copy.labelDone, title: i.title, line: stand[2] || '', moved: base.said.next } : null
@@ -5793,6 +5799,8 @@
     const realFor = id => { const ids = G.hasMilestoneQuestions(id) ? t.arr(t.obj(G.milestoneTaskGuide(guide, id)).questionIds) : []; return q => (q === 'prompt-1' ? ids[0] || q : q === 'prompt-2' ? ids[1] || q : q); };
     /* One thing a sheet asks, with what her plan holds for it now and where it is kept. `completes` marks the amount
        that completes a purchase step: it is shown open, because it is the one thing left to do. */
+    /* The purchase a step completes, as a Money line, when Money lists her products one by one instead (1.8.40, 158). */
+    const orderLine = cost => { const n = t.arr(t.obj(guide.shop).needs).find(x => 'need:' + x.id === cost && x.state !== 'owned'); return n ? { id: cost, label: n.title || '', cadence: 'once', amount: null, evidence: 'needed', to: fill(copy.money, { tab: copy.once, label: n.title || '' }) } : null; };
     const fieldOf = (i, base, f, real, completes) => {
       if (f.type === 'small') return { id: f.id, type: 'small', text: f.text || '' };
       if (f.type === 'amount') {
@@ -5800,7 +5808,6 @@
            started, Money shows her products one by one in place of the one line for her order, so the step no longer
            lists that line. Her order total still goes to the purchase, and Money shows it as her order (1.8.40:
            before this the box was gone and "Place your first order" could not be finished from its sheet). */
-        const orderLine = cost => { const n = t.arr(t.obj(guide.shop).needs).find(x => 'need:' + x.id === cost && x.state !== 'owned'); return n ? { id: cost, label: n.title || '', cadence: 'once', amount: null, evidence: 'needed', to: fill(copy.money, { tab: copy.once, label: n.title || '' }) } : null; };
         const line = base.money.find(m => m.id === f.cost) || (completes ? orderLine(f.cost) : null);
         // Her plan has no such line, or she already owns the thing: there is nowhere true for an amount to go.
         if (!line || line.evidence === 'owned' || line.evidence === 'skipped') return null;
@@ -6105,6 +6112,9 @@
       if (view.stand === 'done') untick();
       if (sheet.waits) next = G.startWait(next, K, id, '');
       close();
+      // Back to the start: an answer she heard (a reply she logged, or the note kept with Answered) no longer holds the
+      // sheet on Asked. My Decision Log keeps what was said; it is history (Build 158).
+      if (q && t.obj(t.obj(t.obj(guide.roadmap).questionAnswers)[keyOf(id, target, q)]).state === 'answered') next = G.clearMilestoneAnswer(next, K, id, q, target);
     } else if (typed && (note || asked.value)) {
       if (view.stand === 'done' || !(note || view.check.date)) answered();
       else keep(view.check.date);

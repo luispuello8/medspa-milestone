@@ -1,6 +1,12 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const openMoneyFolds = require('./money-folds-open.cjs');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright-core');
+// Build 121 (Today in its final layout): the staircase moved into the Candle Journey tab, and Today is the greeting,
+// one card, Waiting, three rows and the week. Today's "+ Add to this week" list was retired; a task goes on her week
+// from View week ("Add a task to this week"). Builds 146-151 (one sheet per task, handoff "What we agree on": "Task
+// options ... all go"): the per-task "Add to calendar" sheet (Google Calendar link, single-event file, "Added to my
+// calendar" / Synced) went with Task options; her dates reach her calendar through View week › All dates.
+const BLOCKS=['th-strip','tc-deck','le-week','tc-rows','th-calendar'];
 (async()=>{
  const f=await import('../fixtures/connected-lib.mjs'), root=path.resolve(__dirname,'../../public'), browser=await chromium.launch({channel:process.env.PW_CHANNEL||'chrome'});
  try{for(const width of [320,390,1280]){
@@ -11,17 +17,39 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright-core');
  let plan=f.lockedMenu();plan=f.G.setCost(plan,f.K,'cost:rent',{amount:1200,kind:'quote'},f.D);
  plan=f.G.setBuy(plan,f.K,'microderm-device',{status:'ordered',paid:784,ref:'PROOF-82'},f.D);
  await p.evaluate(({plan,answers})=>{const key='mm-companion-sample-v2';const s=JSON.parse(localStorage.getItem(key));s.guide=plan;s.answers=answers;s.firstName='Maya';localStorage.setItem(key,JSON.stringify(s))},{plan,answers:f.A()});await p.reload();
- const home=p.locator('.th-home'),modal=p.locator('.c-layer.is-open').last();assert.equal(await home.locator(':scope > *').count(),3);assert.equal(await home.locator('.cinema-staircase.is-four .cinema-tier').count(),4);assert(!await home.locator('.c-scene').count());
- await home.getByRole('button',{name:/Add to this week/i}).click();assert.equal(await home.locator('.th-row').count(),1);await home.locator('.hs-window').click();assert(await home.locator('.hs-pillar.is-started').count()>0);
- await home.locator('.th-item').click();await modal.getByRole('button',{name:'Add to calendar'}).click();const url=new URL(await modal.getByRole('link',{name:'Google Calendar'}).getAttribute('href'));assert.equal(url.searchParams.get('dates'),'20261130/20261207');
- let download=p.waitForEvent('download');await modal.getByRole('button',{name:'Download calendar event'}).click();const ics=fs.readFileSync(await (await download).path(),'utf8');assert.equal(ics.split('BEGIN:VEVENT').length,2);
- await modal.getByRole('button',{name:/Added to my calendar/}).click();await p.reload();assert.match(await home.locator('.th-item').innerText(),/Synced/);
+ const home=p.locator('.th-home'),modal=p.locator('.c-layer.is-open').last();
+ const blocks=()=>home.locator(':scope > *').evaluateAll(els=>els.map(e=>e.classList[0]));
+ const period=id=>p.locator('[data-cx=todayPeriod][data-id='+id+']').click();
+ // Today: the greeting, one card, Waiting (the machine on its way), three rows and the week. The four candles stand on
+ // the staircase in the Candle Journey tab, and the old scene is not drawn.
+ assert.deepEqual(await blocks(),BLOCKS);assert(!await home.locator('.c-scene').count());
+ await period('journey');assert.equal(await home.locator('.cinema-staircase.is-four .cinema-tier').count(),4);assert(!await home.locator('.c-scene').count());
+ await period('today');
+ // View week: she adds a task to this week, and it is listed as flexible this week.
+ await p.locator('[data-cx=todayWeek]').click();await modal.locator('summary',{hasText:'Add a task to this week'}).click();
+ const pin=modal.locator('[data-day-act=pin]').first(),id=await pin.getAttribute('data-key');await pin.click();
+ await p.waitForFunction(id=>{const g=MMCompanionHost.guide();return g.roadmap.items.find(i=>i.id===id).week===g.desk.weekOf},id);
+ const title=await p.evaluate(id=>MMCompanionHost.guide().roadmap.items.find(i=>i.id===id).title,id);
+ await p.locator('.td-body[data-day-sheet=week]').waitFor();assert.match(await modal.innerText(),new RegExp('Flexible this week[\\s\\S]*'+title.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'));
+ // All dates lists her week and downloads the calendar file with the task's week (Monday to the next Monday, exclusive).
+ await modal.locator('[data-act=week-calendar]').click();const dates=p.locator('.c-layer.is-open').last();
+ assert.match(await dates.locator('.wd-dates li',{hasText:title}).innerText(),/Nov 30 – Dec 6/);
+ let download=p.waitForEvent('download');await dates.getByRole('button',{name:'Download calendar file'}).click();const ics=fs.readFileSync(await (await download).path(),'utf8');
+ const event=ics.split('BEGIN:VEVENT').slice(1).find(e=>e.includes('UID:'+id+'@'));assert.match(event||'',new RegExp('SUMMARY:This week: '+title));
+ assert(event,'the task is in the calendar file');assert.match(event,/DTSTART;VALUE=DATE:20261130/);assert.match(event,/DTEND;VALUE=DATE:20261207/);
+ while(await p.locator('.c-layer.is-open').count()){await p.keyboard.press('Escape');await p.waitForTimeout(450);}
+ await period('journey');await home.locator('.hs-window [aria-pressed=false]').click();assert(await home.locator('.hs-pillar.is-started').count()>0);await period('today');
  if(width===390 && process.env.MM_SCREEN_DIR)await p.screenshot({path:path.join(process.env.MM_SCREEN_DIR,'today-four-blocks.png')});
- await home.locator('[data-cx=date]').first().click();await modal.locator('[name=date]').fill('2026-12-15');await modal.getByRole('button',{name:'Save date'}).click();await p.waitForFunction(()=>document.querySelector('.hs-date').textContent.includes('Dec 15'));assert.equal(await home.locator(':scope > *').count(),3);
- await home.locator('.th-tools summary').click();await home.getByRole('button',{name:'Preview your Launch Blueprint'}).click();download=p.waitForEvent('download');await modal.getByRole('button',{name:'Download PDF'}).click();const pdf=fs.readFileSync(await (await download).path(),'latin1');assert(pdf.startsWith('%PDF-'));assert(pdf.split('/Type /Page ').length>4);assert(!/\bNaN\b/.test(pdf));await p.reload();
+ // The task she added is now listed under "Planned for this week"; changing the launch date moves no block.
+ const planned=await blocks();assert.deepEqual(planned,['th-strip','tc-deck','le-week','le-week','tc-rows','th-calendar']);assert.match(await home.locator('.le-week',{hasText:'Planned for this week'}).innerText(),new RegExp(title));
+ await home.locator('.th-launch-date[data-cx=date]').click();await modal.locator('[name=date]').fill('2026-12-15');await modal.getByRole('button',{name:'Save date'}).click();
+ await p.waitForFunction(()=>document.querySelector('.th-launch-date').textContent.includes('Dec 15'));assert.deepEqual(await blocks(),planned);
+ // Build 121 hides the hero's date pill in the Journey tab; its Timing fact counts down to the new date (12 days from Dec 3).
+ await period('journey');assert.match(await home.locator('.tj-facts').innerText(),/12 days to go/);await period('today');
+ await home.locator('.th-profile summary').click();await home.getByRole('button',{name:'Preview your Launch Blueprint'}).click();download=p.waitForEvent('download');await modal.getByRole('button',{name:'Download PDF'}).click();const pdf=fs.readFileSync(await (await download).path(),'latin1');assert(pdf.startsWith('%PDF-'));assert(pdf.split('/Type /Page ').length>4);assert(!/\bNaN\b/.test(pdf));await p.reload();
  await p.locator('nav [data-v=money]').click();await p.locator('[data-cx=moneyPane][data-id=monthly]').click();
  const net=p.locator('.ml-summary');assert.match(await net.innerText(),/est\.\/mo/);const rentRow=p.locator('.ml-row',{hasText:'Rent'});assert.match(await rentRow.innerText(),/\$1,200\/mo/);assert.match(await rentRow.innerText(),/Your quote/);assert.doesNotMatch(await rentRow.innerText(),/est\./);await p.locator(`[data-cx=editRow][data-id="cost:rent"]`).locator('xpath=ancestor::details/summary').click();
  if(width===390 && process.env.MM_SCREEN_DIR)await p.screenshot({path:path.join(process.env.MM_SCREEN_DIR,'money-monthly-ledger.png')});
- assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[]);await p.close();console.log(width+'px: four blocks, scheduling, calendar confirmation, date change, PDF and monthly costs passed');
+ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[]);await p.close();console.log(width+'px: Today blocks, four candles, a task on this week, calendar file, date change, PDF and monthly costs passed');
  }}finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

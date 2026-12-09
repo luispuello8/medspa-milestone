@@ -107,14 +107,29 @@ async function journey(browser, embedded) {
     const sig=page.locator('.pf-card').filter({hasText:'Signature facial'});if(!await sig.locator('.pc-edit').evaluate(d=>d.open))await sig.locator('summary').first().click();
     const supply=sig.locator('form[data-kind=supply]');
     await supply.locator('input').fill('18');await supply.getByRole('button',{name:'Save'}).click();
-    await page.getByRole('button',{name:'Start Step 1 on Today →'}).click();
-    await page.locator('.hs-pillar[data-id=business][aria-current=step]').waitFor();
+    // Build 134: the Profits bridge reads "Open My Milestone". It marks her numbers reviewed (candle 03) and opens My
+    // Milestone at its recommended next move, which she puts on her week. It no longer adds a Business step to her
+    // week by itself ("Start Step 1 on Today" left with Build 134; Today's This week list left with Build 121): Today's
+    // one card (Build 142) recommends the Business task and the Business candle is the current one on the Journey.
+    await page.getByRole('button',{name:'Open My Milestone',exact:true}).click();
+    await page.waitForFunction(()=>document.documentElement.dataset.tab==='milestone');
     assert.equal(await page.evaluate(()=>MMCompanionHost.guide().homeJourney.lit),3);
-    assert.equal(await page.locator('.th-plan .th-row').count(),1);
+    const first=page.locator('.le-next [data-act=week-item]').first(), step=await first.getAttribute('data-v');
+    await page.locator('.le-next [data-cx=week][data-id="'+step+'"]').click();
+    await page.waitForFunction(id=>MMConnected.G.milestoneItem(MMConnected.guide(),id).week,step);
+    await page.locator('.c-nav [data-v=today]').click();
+    assert.equal(await page.locator('.th-home [data-act=week-item][data-v="'+step+'"]').count(),1,'the step she planned is on Today once');
+    const card=(await page.locator('.th-home .tc-card:not([inert])').getAttribute('data-ref')).replace(/^task:/,'');
+    assert.equal(await page.evaluate(id=>MMConnected.G.milestoneItem(MMConnected.guide(),id).tile,card),'business','one Business task on Today');
+    await page.locator('[data-cx=todayPeriod][data-id=journey]').click();
+    await page.locator('.hs-pillar[data-id=business][aria-current=step]').waitFor();
+    await page.locator('[data-cx=todayPeriod][data-id=today]').click();
     console.log('375 × 812, landing and Foundation through Vision, two menu prices, Profits and one Business task on Today: '+Math.round((Date.now()-started)/1000)+' seconds of scripted browser interaction.');
   }
-  await page.locator('.c-nav [data-v=milestone]').click();
-  await page.getByRole('button',{name:'Practice profile',exact:true}).click();
+  // Build 158: My Practice opens from the profile menu (its My Milestone link went in Build 134).
+  await page.locator('.c-nav [data-v=today]').click();
+  await page.locator('.th-profile:visible summary').first().click();
+  await page.locator('.th-profile[open]').getByRole('button',{name:'My Practice',exact:true}).click();
   await page.getByRole('button',{name:'View my opening guide'}).click();
   await intro.waitFor();
   await page.goto(origin+'/assessment');

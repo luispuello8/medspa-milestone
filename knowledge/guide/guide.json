@@ -4739,6 +4739,8 @@
         "pick": "Pick date",
         "waiting": "On Today under Waiting. Check back {date}.",
         "pickDate": "Pick a date to check back.",
+        "replyLabel": "Their reply",
+        "replied": "Reply logged {date}. Tap {last} when it is settled.",
         "done": "Step complete.",
         "doneOpens": "Step complete. {title} is open now.",
         "saved": "Saved for {suite}.",
@@ -5811,6 +5813,12 @@
               "label": "Add a note for your records",
               "placeholder": "Renews every January"
             }
+          }
+        },
+        "comp:waste": {
+          "done": {
+            "amount": { "label": "Add what it costs a month", "cost": "cost:waste", "action": "quote" },
+            "note": { "label": "Add a note for your records", "placeholder": "Where the paper copy is kept" }
           }
         },
         "comp:establishment": {

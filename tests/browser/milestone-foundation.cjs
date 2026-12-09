@@ -19,14 +19,17 @@ async function check(browser,width,f) {
   const read=()=>page.evaluate(()=>MMCompanionHost.guide());
   const close=async()=>{const n=await page.locator('.c-layer.is-open').count();await top().getByRole('button',{name:'Close',exact:true}).click();await page.waitForFunction(n=>document.querySelectorAll('.c-layer.is-open').length<n,n)};
   try {
-    await page.goto(origin+'/companion?sample=1');await page.locator('.cinema-staircase.is-four').waitFor();
+    await page.goto(origin+'/companion?sample=1');await page.locator('.th-home').waitFor();
     let plan=f.G.setBuy(f.lockedMenu(),f.K,'microderm-device',{status:'ordered',paid:784,ref:'PROOF-80'},f.D);
     await page.evaluate(({plan,answers})=>{const k='mm-companion-sample-v2',s=JSON.parse(localStorage.getItem(k));s.guide=plan;s.answers=answers;localStorage.setItem(k,JSON.stringify(s));},{plan,answers:f.A()});await page.reload();
-    // Today's four candles stand on the staircase, and the plain row is not drawn. The card under it is about the candle she is on.
+    // Four candles stand on the staircase, and the plain row is not drawn. Build 121: the staircase lives in the Candle
+    // Journey tab on Today.
+    await page.locator('[data-cx=todayPeriod][data-id=journey]').click();
     assert.equal(await page.locator('.th-home .cinema-staircase.is-four .cinema-tier').count(),4);assert.equal(await page.locator('.cx-workspaces').count(),0);
     const focus=(await page.evaluate(()=>MMCompanionHost.guide())).candleFocus;assert.equal(await page.locator('.cinema-tier.is-current').count(),focus.candle?1:0);
     assert.equal(await page.locator('.cinema-next').count(),0);
-    assert.match(await page.locator('.road-intro').innerText(),new RegExp('^'+focus.lit+' of 7 candles lit'));
+    // Build 121 hides the hero's own count in the Journey tab; the Ember line above it carries the count.
+    assert.match(await page.locator('.th-ember-line').innerText(),new RegExp('^'+focus.lit+' of 7 candles lit'));
     await page.locator('.th-tools summary').click();await page.locator('.th-tools [data-cx=foundation]').click();await top().locator('[data-foundation-field="region"]').click();
     await top().locator('select').selectOption('Rhode Island');await top().getByRole('button',{name:'Save answer'}).click();
     await page.waitForFunction(()=>MMCompanionHost.guide().foundation.answers.region==='Rhode Island');
@@ -34,37 +37,50 @@ async function check(browser,width,f) {
     assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mm-companion-sample-v2')).answers.region),'Massachusetts');
     await nav('milestone');
     assert.equal(await page.locator('.cx-tile').count(),4);
-    // One list under the tiles: a tile filters it, a row's pill puts the step on her week, and nothing is listed twice.
-    assert.equal(await page.locator('.cx-list').count(),1);assert.match(await page.locator('.cx-list h2').innerText(),/Recommended order/);
-    const ids=()=>page.locator('.cx-list .cx-row-main').evaluateAll(rows=>rows.map(r=>r.dataset.v));
-    let shown=await ids();assert(shown.length>0);assert.equal(new Set(shown).size,shown.length);
+    // Build 137 (inside a milestone, the page reads in one order): a tile opens that milestone as one list, nothing is
+    // listed twice, and "← All milestones" goes back to the tiles. The overview has no list of its own, and the
+    // "+ This week" pill and the checkbox-like box left every row: This week is in the step's own sheet (Do this later).
+    assert.equal(await page.locator('.cx-list').count(),0);
     assert.equal(await page.getByText('This week',{exact:true}).count(),0);assert.equal(await page.getByRole('button',{name:'Preview your Launch Blueprint'}).count(),0);
-    const box=await page.locator('.cx-list .cx-box').first().boundingBox();assert(box.width<=24&&box.height<=24);
-    const pill=page.locator('.cx-list .cx-week').first(),pinned=await pill.getAttribute('data-id');
-    await pill.click();await page.waitForFunction(id=>MMCompanionHost.guide().desk.steps.some(s=>s.id===id),pinned);
-    assert.match(await page.locator('.cx-week[data-id="'+pinned+'"]').innerText(),/On this week/);
-    await page.locator('.cx-week[data-id="'+pinned+'"]').click();await page.waitForFunction(id=>!MMCompanionHost.guide().desk.steps.some(s=>s.id===id),pinned);
-    await page.locator('.cx-tile').first().click();shown=await ids();assert(shown.length>0);assert.equal(new Set(shown).size,shown.length);
-    assert.equal(await page.locator('.cx-list').count(),1);assert(await page.locator('.cx-tile.selected').count()===1);
-    await page.locator('.cx-back').click();assert.match(await page.locator('.cx-list h2').innerText(),/Recommended order/);
+    const ids=()=>page.locator('.cx-list .cx-row-main').evaluateAll(rows=>rows.map(r=>r.dataset.v));
+    await page.locator('.cx-tile').first().click();let shown=await ids();assert(shown.length>0);assert.equal(new Set(shown).size,shown.length);
+    assert.equal(await page.locator('.cx-list').count(),1);
+    const pinned=shown[0];await page.locator('.cx-list .cx-row-main[data-v="'+pinned+'"]').click();
+    await top().locator('[data-ts=later]').click();await top().locator('[data-ts=schedule][data-value=this]').click();
+    await page.waitForFunction(id=>MMCompanionHost.guide().desk.steps.some(s=>s.id===id),pinned);
+    assert.equal(await page.locator('.c-layer.is-open').count(),0);
+    shown=await ids();assert.equal(new Set(shown).size,shown.length);
+    await page.locator('.cx-back').first().click();assert.equal(await page.locator('.cx-tile').count(),4);assert.equal(await page.locator('.cx-list').count(),0);
     if(process.env.MM_SCREEN_DIR && width===375){await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));await page.screenshot({path:path.join(process.env.MM_SCREEN_DIR,'milestone-phone.png')});}
     await page.getByRole('button',{name:'Service Safety',exact:true}).click();
     const s=(await read()).safety, row=s.general.items.find(i=>i.from==='requirement');
-    assert(row);assert(await page.getByRole('heading',{name:'Facials',exact:true}).isVisible());
-    const selectRow=()=>page.locator('[data-cx="safetyItem"][data-id="'+row.id+'"]').first();
-    await selectRow().click();await top().locator('select').selectOption('onfile');await top().getByRole('button',{name:'Save status'}).click();
-    await page.waitForFunction(id=>MMCompanionHost.guide().comply.some(x=>x.id===id&&x.status==='onfile'),row.id);
-    await page.reload();await nav('milestone');await page.getByRole('button',{name:'Service Safety',exact:true}).click();assert.match(await selectRow().innerText(),/On file/);
-    // Service Safety has two parts. A habit shows the page it was read on, and her tick is saved.
-    assert.equal(await page.locator('.cx-part').count(),2);
+    assert(row);
+    // Service Safety has two parts (47a2559, after Build 138): "Practice records and notes" (her records, one place)
+    // and "Full safety guide" (the habits). A record opens as its "Keep on file" task sheet (Builds 148-151), where
+    // On file is the third pill.
+    const records=()=>page.getByText('Practice records and notes',{exact:true}).click();
+    const selectRow=state=>page.locator('[data-ss-panel="'+state+'"] [data-cx="safetyItem"][data-id="'+row.id+'"]').first();
+    await records();await selectRow('attention').click();await top().locator('[data-ts=stand][data-value=done]').click();
+    await page.waitForFunction(id=>MMCompanionHost.guide().comply.some(x=>x.id===id&&x.status==='onfile'),row.id);await close();
+    await page.reload();await nav('milestone');await page.getByRole('button',{name:'Service Safety',exact:true}).click();
+    await records();await page.getByRole('button',{name:'All records',exact:true}).click();
+    const group=page.locator('[data-ss-panel=records] details.task-service',{has:page.locator('[data-id="'+row.id+'"]')});await group.locator(':scope > summary').click();
+    assert.match(await selectRow('records').innerText(),/On file/);
+    assert.equal(await page.locator('[data-safety-section=records]').count(),1);assert.equal(await page.getByText('Full safety guide',{exact:true}).count(),1);
+    // A habit shows the page it was read on, and her tick is saved. Each of her services' habits is listed once
+    // (a habit every suite shares is under "Universal suite rules", so Facials has no card of its own here).
     const habit=(await read()).safety.services[0].habits[0].items[0];
+    await page.getByText('Full safety guide',{exact:true}).click();
+    const listed=await page.locator('.cx-habit').evaluateAll(b=>b.map(x=>x.dataset.id));assert.equal(new Set(listed).size,listed.length);assert(listed.includes(habit.id));
     await page.locator('.cx-habit[data-id="'+habit.id+'"]').click();assert(await top().getByRole('link',{name:habit.source.label}).isVisible());
     await top().locator('select').selectOption('onfile');await top().getByRole('button',{name:'Save status'}).click();
     await page.waitForFunction(()=>MMCompanionHost.guide().safety.services[0].habits[0].items[0].done);
     assert.equal(await page.locator('.cx-habit .cx-check.done').count(),1);
     // The Launch Blueprint card lives on Today.
     await nav('today');await page.locator('.th-tools summary').click();await page.getByRole('button',{name:'Preview your Launch Blueprint'}).click();
-    assert.equal(await top().locator('.cx-paper section').count(),5);
+    // Five sections, plus Opening essentials since Build 124 (engine/parts/blueprint.js, the inventory section).
+    assert.deepEqual((await top().locator('.cx-paper section h2, .cx-paper section h3').allTextContents()).slice(-1),['Opening essentials']);
+    assert.equal(await top().locator('.cx-paper section').count(),6);
     assert.match(await top().innerText(),/Rhode Island/);
     let down=page.waitForEvent('download');await top().getByRole('button',{name:'Download text'}).click();
     assert.match(fs.readFileSync(await (await down).path(),'utf8'),/Rhode Island/);
@@ -72,7 +88,7 @@ async function check(browser,width,f) {
     const pdf=await page.pdf({format:'Letter'});assert(pdf.length>5000);await page.emulateMedia({media:'screen'});await close();
     await nav('money');await page.getByRole('button',{name:'Mark numbers reviewed'}).click();assert((await read()).money.review.current);
     await nav('today');await page.locator('[data-cx=todayPeriod][data-id=journey]').click();if(!await page.locator('.hs-pillar[data-id=money]').count())await page.locator('.hs-window [data-id=plan]').click();assert.match(await page.locator('.hs-pillar[data-id=money]').getAttribute('aria-label'),/complete/i);
-    await nav('milestone');await page.getByRole('button',{name:'Practice profile',exact:true}).click();await nav('services');await page.locator('.mm-services').waitFor();
+    await nav('today');await page.locator('.th-profile:visible summary').first().click();await page.locator('.th-profile[open]').getByRole('button',{name:'My Practice',exact:true}).click();await nav('services');await page.locator('.mm-services').waitFor();
     assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('mm-companion-sample-v2')).guide.buy['microderm-device'].paid),784);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[]);
     console.log(width+'px: Foundation, roadmap, shared safety record, Blueprint print and export, Money review and receipt passed.');

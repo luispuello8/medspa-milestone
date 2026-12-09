@@ -273,12 +273,13 @@ async function ways(browser, width, f) {
     assert.match(await page.text(c.locator('.sr-verify')), /Monthly rent.*A quote to install the sink/i);
     await page.closeSheet();
     assert.match(await page.text(page.locator('.sr-card')), /Suite C.*Rent still to confirm/i);
-    // From the rent task: Open suite record follows the suite shown.
+    // From the rent task: it opens on the suite shown. Build 146 made it one "Ask and wait" task sheet with the suites
+    // as pills (docs/contracts/engine-parts.md, Build 144); the old rent screen and its "Open suite record" button
+    // (week-desk.js) are no longer reached, so the suite record opens from the Space & Room card above.
     await page.evaluate(id => MMWeekDesk.detail(MMCompanionHost, id, false, 's2'), RENT);
-    const more = page.locator('.c-layer.is-open .rq-more:not([open]) > summary');
-    if (await more.count()) await more.last().click();
-    await page.getByRole('button', {name: 'Open suite record'}).click();
-    await page.suite('s2').waitFor();
+    const task = page.locator('.task-contract-sheet.is-open');
+    await task.waitFor();
+    assert.equal(await task.locator('[data-ts=target][data-value=s2]').getAttribute('aria-pressed'), 'true', 'the task follows the suite shown');
     await page.noOverflow();
     assert.deepEqual(page.errors, []);
   } finally { await page.close(); }

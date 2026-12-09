@@ -20,31 +20,44 @@ async function check(browser, width, fixture) {
   });
   try {
     await page.goto(origin+'/companion?sample=1');
-    await page.locator('.wd-card').waitFor();
+    await page.locator('.th-home').waitFor();
     await page.evaluate(({plan,answers})=>{
       const key='mm-companion-sample-v2',sample=JSON.parse(localStorage.getItem(key));
       sample.guide=plan;sample.answers=answers;localStorage.setItem(key,JSON.stringify(sample));
     },{plan:fixture.lockedMenu(),answers:fixture.A()});
     await page.reload();
-    const card=page.locator('.wd-card'), modal=page.locator('.c-layer.is-open').last();
+    // Build 121 retired the "This week" card on Today (.wd-card). The week lives in the week strip's View week sheet:
+    // "Flexible this week", "Add a task to this week" with + This week, and Plan my week / All dates at its foot.
+    const card=page.locator('.tc-card:not([inert])'), modal=page.locator('.c-layer.is-open').last();
+    const week=page.locator('.c-layer.is-open .td-body[data-day-sheet=week]');
     const read=()=>page.evaluate(()=>MMCompanionHost.guide());
+    const viewWeek=async()=>{await page.locator('nav [data-v="today"]').click();await page.locator('[data-cx=todayWeek]').click();await week.waitFor();};
+    const closeAll=async()=>{for(let i=0;i<4&&await page.locator('.c-layer.is-open').count();i++){await page.locator('.c-layer.is-open').last().locator('.cx-close').first().click();await page.waitForTimeout(450);}};
+    // Builds 146-151: a step opens its one task sheet; "Do this later" holds Tomorrow, This week and Next week.
+    const sheetFor=async title=>{const s=page.locator('.task-contract-sheet.is-open');await s.waitFor();assert.match(await s.innerText(),title);return s;};
+    const later=async(s,when)=>{await s.locator('[data-ts=later]').click();await s.locator('[data-ts=schedule][data-value='+when+']').click();await s.waitFor({state:'detached'});};
     const initial=await read(),suggested=initial.desk.suggested;
     assert(suggested);
-    await card.getByRole('button',{name:'Add to this week'}).click();
-    const pinned=()=>card.locator('[data-v="'+suggested.id+'"]');
+    const title=new RegExp(suggested.title.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+    await viewWeek();
+    await week.locator('details summary').filter({hasText:'Add a task to this week'}).click();
+    await week.locator('[data-day-act=pin][data-key="'+suggested.id+'"]').click();
+    const pinned=()=>week.locator('.td-row[data-ref="task:'+suggested.id+'"]');
     assert.equal(await pinned().count(),1);
+    await closeAll();
     await page.reload();
     assert.equal((await read()).desk.steps.filter(x=>x.id===suggested.id).length,1);
-    // My Milestone has one list and no week card: the step's row says it is on her week, and opens the same step.
+    // My Milestone has no week card, and its chapter opens the same step. (Build 137 removed the "On this week" pill
+    // from milestone rows: "This week and Add to Today stay in a step's Task options", now the sheet's Do this later.)
     await page.locator('nav [data-v=milestone]').click();
     assert.equal(await page.locator('.wd-card').count(),0);
-    assert.match(await page.locator('.cx-week[data-id="'+suggested.id+'"]').innerText(),/On this week/);
-    await page.locator('.cx-list .cx-row-main[data-v="'+suggested.id+'"]').click();
-    await modal.getByRole('button',{name:'Next week',exact:true}).click();
+    await page.locator('[data-cx=tile][data-id="'+suggested.tile+'"]').click();
+    await page.locator('.cx-list [data-act=week-item][data-v="'+suggested.id+'"]').first().click();
+    await later(await sheetFor(title),'next');
     await page.waitForFunction(()=>MMCompanionHost.guide().desk.later.length>0);
     assert.equal((await read()).desk.steps.length,0);
-    await page.locator('nav [data-v="today"]').click();
-    await card.getByRole('button',{name:'Calendar dates'}).click();
+    await viewWeek();
+    await week.locator('[data-act=week-calendar]').click();
     const events=(await read()).calendar.events;
     const ev=events.find(x=>x.kind==='week'&&x.ref===suggested.id);
     assert(ev);assert.match(await modal.innerText(),/Calendar dates/);
@@ -53,15 +66,24 @@ async function check(browser, width, fixture) {
     assert.equal(data.split('UID:'+ev.uid+'\r\n').length-1,1);
     assert(data.includes('DTSTART;VALUE=DATE:'+ev.date.replaceAll('-','')));
     await modal.getByRole('button',{name:'Close',exact:true}).click();
-    async function futureDetail(){
-      await card.getByRole('button',{name:'Plan my week'}).click();
-      await modal.locator('[data-v="'+suggested.id+'"]').click();
-      await modal.getByRole('button',{name:'Remove from week',exact:true}).waitFor();
-    }
-    await futureDetail();await modal.getByRole('button',{name:'This week',exact:true}).click();
-    await page.locator('nav [data-v="today"]').click();
-    await pinned().click();
-    await modal.getByRole('button',{name:'Remove from week',exact:true}).click();
+    await closeAll();
+    // Plan my week lists it under its later week and opens the same step; This week brings it back.
+    await viewWeek();
+    await week.locator('[data-act=week-plan]').click();
+    await modal.locator('[data-v="'+suggested.id+'"]').click();
+    await later(await sheetFor(title),'this');
+    await closeAll();
+    await viewWeek();
+    assert.equal(await pinned().count(),1,'back on this week');
+    await closeAll();
+    // Taking it off the week: since Build 151 the task sheet has no "Remove from week" (Task options went, handoff
+    // "One sheet per task"); the + This week toggle in search (ui.actions.week) is the place that takes it off.
+    await page.locator('button.ms-open:visible').first().click();
+    await page.locator('.ms-layer input').fill(suggested.title);
+    const toggle=page.locator('.ms-layer .ms-row').filter({hasText:suggested.title}).first().locator('.ms-quick');
+    assert.equal(await toggle.getAttribute('aria-pressed'),'true');
+    await toggle.click();
+    await page.waitForFunction(id=>!MMCompanionHost.guide().desk.steps.some(x=>x.id===id),suggested.id);
     await page.reload();
     const end=await read();
     assert(!end.desk.steps.some(x=>x.id===suggested.id));
@@ -72,19 +94,27 @@ async function check(browser, width, fixture) {
       await card.screenshot({path:process.env.MM_WEEK_SHOTS});
     }
     const id='step:room-measure';
-    await card.getByRole('button',{name:'Plan my week'}).click();
+    await viewWeek();
+    await week.locator('[data-act=week-plan]').click();
     await modal.getByText('See more steps',{exact:true}).click();
     await modal.locator('[data-v="'+id+'"]').click();
-    await modal.getByRole('button',{name:'This week',exact:true}).click();
-    await card.locator('[data-v="'+id+'"]').click();
-    await modal.getByRole('button',{name:'Open this step'}).click();
-    assert.match(await modal.innerText(),/Measure the room/);
-    await modal.locator('[data-finish]').click();
+    await later(await sheetFor(/Measure the room/),'this');
+    await closeAll();
+    await viewWeek();
+    await week.locator('.td-row[data-ref="task:'+id+'"] [data-day-act=open]').click();
+    const measure=await sheetFor(/Measure the room/);
+    await measure.locator('[data-ts=answer][data-value=yes]').click();
     await page.waitForFunction(()=>MMCompanionHost.guide().roadmap.items.find(i=>i.id==='step:room-measure').done);
-    await page.locator('.c-layer.is-open').waitFor({state:'detached'});
-    assert.equal(await card.locator('[data-v="'+id+'"]').count(),0);assert.match(await card.innerText(),/Recommended next/i);
+    await closeAll();
+    await viewWeek();
+    assert.equal(await week.locator('.td-row[data-ref="task:'+id+'"]').count(),0);
+    await closeAll();
+    assert.match(await card.innerText(),/Recommended/i);
     await page.reload();
-    assert.equal(await card.locator('[data-v="'+id+'"]').count(),0);assert.match(await card.innerText(),/Recommended next/i);
+    await viewWeek();
+    assert.equal(await week.locator('.td-row[data-ref="task:'+id+'"]').count(),0);
+    await closeAll();
+    assert.match(await card.innerText(),/Recommended/i);
     assert.equal((await read()).calendar.events.filter(x=>x.ref===id).length,0);
     assert.deepEqual(errors,[]);
     console.log(width+' px passed: recommendation, pin, reload, move from Journey, calendar, return and remove.');

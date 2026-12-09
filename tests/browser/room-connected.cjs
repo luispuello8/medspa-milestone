@@ -1,9 +1,14 @@
 // Build 115 (the founder, December 6: "Medspa Milestone is one connected launch plan ... A founder should answer a
 // question once"). One sample plan, opening with Signature facial and Hydro facial, walked across the screens:
-// My Milestone opens the rent task's guidance in one tap, "+ This week" puts it on Today without completing it, the
-// landlord answer survives a reload and opens the same from Today, Hydro facial moved to For later takes its
-// question away and keeps the answer, completing the task is a separate tap, and Money and the Blueprint read the
-// same plan (a note changes no amount). Lease review and the landlord follow-up carry the answer forward.
+// My Milestone opens the rent task in one tap, "This week" puts it on Today without completing it, Today opens the
+// same task after a reload, Hydro facial moved to For later takes its question away, completing the task is a
+// separate tap, her answers survive a reload, and Money and the Blueprint read the same plan (an answer about a suite
+// she has not chosen changes no amount). Lease review and the landlord follow-up carry the answer forward.
+// Builds 146 and 151 (the one-sheet standard Lu approved, docs/contracts/task-sheet-standard.md): the rent task is
+// one Ask and wait sheet (.task-contract-sheet) per suite. The old .rg-sheet room guide, with its menu chips, free-text
+// note and its own "+ This week" / "Mark complete" buttons, is gone: she schedules with "Do this later", completes
+// with "Answered" and taps what the landlord said (docs/contracts/engine-parts.md, "Build 144: one sheet per task").
+// So the walk now has one suite she is weighing (Suite A), where the answers live.
 // MM_TEST_STAGING=1 runs it on https://test.medspamilestone.com at 375 x 812 and prints what each screen showed.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -12,9 +17,8 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
 const assets = path.resolve(__dirname, '../../public');
 const live = process.env.MM_TEST_STAGING === '1';
 const shots = process.env.SHOTS || '';
-// Sprint 2: the rent task lists its questions by name (the full wording is in Log answers).
-const LAUNDRY = 'Laundry for client towels';
-const ANSWER = 'Suite A: washer and dryer included in rent. Water included.';
+const LAUNDRY = /Can I use the washer and dryer for client towels\?/;
+const HYDRO = /For my hydro facial machine, is there a sink I can use, and is water included\?/;
 
 async function check(browser, width, f) {
   const page = await browser.newPage({viewport: {width, height: 812}, reducedMotion: 'reduce', deviceScaleFactor: shots ? 2 : 1});
@@ -38,11 +42,12 @@ async function check(browser, width, f) {
       saw('Build', build.build + ' · ' + String(build.commit).slice(0, 7) + ' · engine ' + build.engine);
     }
     saw('Engine in the page', await page.evaluate(() => MMGuide.VERSION));
-    // A fresh sample plan opening with two facials, made with the engine's own writes.
+    // A fresh sample plan opening with two facials and one suite she is weighing, made with the engine's own writes.
     let plan = f.vision();
     for (const [name, visit, amount] of [['Signature facial', 'signature', 95], ['Hydro facial', 'hydro', 165]])
       plan = f.G.setOffering(plan, f.K, {name, service: 'skin', kind: 'treatment', approaches: ['hands-on'], visit: 'trt:' + visit, minutes: 60, amount, status: 'ready'}, f.D);
     plan = f.G.setTreatments(plan, f.K, 'skin', ['trt:signature', 'trt:hydro'], f.D);
+    plan = f.G.setSpace(plan, 's1', {name: 'Suite A', rent: 1450});
     await page.evaluate(({plan, answers}) => {
       const key = 'mm-companion-sample-v2', sample = JSON.parse(localStorage.getItem(key));
       localStorage.setItem(key, JSON.stringify({...sample, guide: plan, answers}));
@@ -50,78 +55,92 @@ async function check(browser, width, f) {
     await page.reload();
     const nav = id => page.locator('nav [data-v="' + id + '"]').click();
     const task = id => page.locator('[data-act=week-item][data-v="' + id + '"]').first().click();
-    const sheet = page.locator('.rg-sheet');
+    const sheet = page.locator('.task-contract-sheet.is-open');
+    const asks = () => sheet.locator('.ts-asks').innerText();
+    const close = async () => { await sheet.locator('.cx-close').click(); await sheet.waitFor({state: 'detached'}); };
     const money = () => page.evaluate(() => { const g = MMCompanionHost.guide(), e = g.money.expenses;
       return JSON.stringify({rent: e['cost:rent'] && e['cost:rent'].amount, laundry: e['cost:laundry'] ? e['cost:laundry'].amount : 'no line', monthly: g.money.monthly && g.money.monthly.total}); });
+    const answers = () => page.evaluate(() => Object.fromEntries(MMCompanionHost.guide().room.tasks['step:space-included'].suites[0].questions.map(q => [q.id, q.state === 'answered' ? q.choice : q.state])));
     const moneyBefore = await money(), openBefore = await page.evaluate(() => MMCompanionHost.guide().blueprint.openCount);
     const rent = 'step:space-included';
 
-    // 1. My Milestone: one tap on the task title opens its guidance.
+    // 1. My Milestone: one tap on the task title opens it, with the questions her menu raises for Suite A.
     await nav('milestone');
     await page.locator('[data-cx=tile][data-id=space]').click();
     await task(rent);
-    let text = await sheet.innerText();
-    assert.ok(text.includes(LAUNDRY), 'the laundry question');
-    assert.match(text, /Sink installation for the hydro facial machine/);
-    assert.equal(await sheet.locator('.rg-chip').count(), 2);
-    saw('My Milestone · Ask what the rent includes', 'guidance open in one tap; chips ' + (await sheet.locator('.rg-chip').allInnerTexts()).join(', ') + '; laundry and hydro sink/water questions shown');
-    await sheet.locator('.rq-more > summary').click();
-    await sheet.locator('textarea').fill(ANSWER);
+    assert.match(await sheet.locator('h2').innerText(), /Ask what the rent includes/);
+    assert.equal(await sheet.locator('[data-ts=target][data-value=s1]').getAttribute('aria-pressed'), 'true');
+    let text = await asks();
+    assert.match(text, LAUNDRY, 'the laundry question');
+    assert.match(text, HYDRO, 'the hydro sink and water question');
+    saw('My Milestone · Ask what the rent includes', 'open in one tap for Suite A; laundry and hydro sink/water questions shown');
     if (shots && width === 375) await page.screenshot({path: path.join(shots, 'room-rent-task.png')});
 
-    // 2. "+ This week" schedules it in one tap and does not complete it.
-    await sheet.locator('[data-room-week]').click();
-    assert.equal(await sheet.locator('[data-room-week]').getAttribute('aria-pressed'), 'true');
+    // 2. "This week" schedules it in one tap and does not complete it.
+    await sheet.locator('[data-ts=later]').click();
+    await sheet.locator('[data-ts=schedule][data-value=this]').click();
+    await sheet.waitFor({state: 'detached'});
     const scheduled = await page.evaluate(id => { const g = MMCompanionHost.guide(), i = g.roadmap.items.find(x => x.id === id); return {week: i.week === g.desk.weekOf, done: i.done}; }, rent);
     assert.deepEqual(scheduled, {week: true, done: false});
-    saw('My Milestone · + This week', 'on this week, not complete');
+    saw('My Milestone · Do this later › This week', 'on this week, not complete');
 
-    // 3. Reload, Today opens the same task with the same answer.
+    // 3. Reload, Today opens the same task.
     await page.reload(); await nav('today');
     assert.ok(await page.locator('.th-home [data-act=week-item][data-v="' + rent + '"]').count(), 'the task is on Today');
     await task(rent);
-    assert.equal(await sheet.locator('textarea').inputValue(), ANSWER);
-    saw('Today after reload', 'task listed; opens the same sheet with "' + ANSWER + '"');
-    await sheet.locator('[data-act=close]').click();
+    assert.match(await sheet.locator('h2').innerText(), /Ask what the rent includes/);
+    assert.equal(await sheet.locator('[data-ts=stand][data-value=none]').getAttribute('aria-pressed'), 'true', 'still to ask');
+    saw('Today after reload', 'task listed under this week; opens the same sheet, still To ask');
+    await close();
 
-    // 4. Hydro facial moves to For later: its question goes, her answer stays. (The same engine write Services makes.)
+    // 4. Hydro facial moves to For later: its question goes. (The same engine write Services makes.)
     await page.evaluate(() => MMCompanionHost.change(p => MMGuide.setTreatmentIntent(p, MMCompanionHost.knowledge, 'trt:hydro', 'later', MMCompanionHost.today()), true));
     await task(rent);
-    text = await sheet.innerText();
+    text = await asks();
     assert.doesNotMatch(text, /hydro facial machine/);
-    assert.ok(text.includes(LAUNDRY));
-    assert.equal(await sheet.locator('.rg-chip').count(), 1);
-    assert.equal(await sheet.locator('textarea').inputValue(), ANSWER);
-    saw('Today · Hydro facial For later', 'hydro question gone, laundry stays, chip Signature only, answer kept');
-    assert.equal(await money(), moneyBefore, 'a note changes no amount in Money');
-    saw('Money', 'unchanged by the note ' + moneyBefore);
+    assert.match(text, LAUNDRY);
+    saw('Today · Hydro facial For later', 'hydro question gone, laundry stays');
 
-    // 5. Completing is its own tap; every screen reads it.
-    await sheet.locator('[data-room-done]').click();
+    // 5. Completing is its own tap; she taps what the landlord said, and every screen reads it.
+    await sheet.locator('[data-ts=stand][data-value=done]').click();
+    assert.equal(await sheet.locator('[data-wrap=sink]').count(), 0, 'no sink answer to give without the hydro facial');
+    await sheet.locator('[data-ts="field:laundry"][data-value=included]').click();
+    await sheet.locator('[data-ts="field:utilities"][data-value=included]').click();
+    assert.equal(await sheet.locator('[data-ts="field:laundry"][data-value=included]').getAttribute('aria-pressed'), 'true');
+    const saved = await answers();
+    assert.equal(saved.laundry, 'included', 'laundry saved on Suite A');
+    assert.equal(saved.utilities, 'included', 'utilities saved on Suite A');
+    await sheet.locator('.ts-foot [data-act=close]').click();
     await sheet.waitFor({state: 'detached'});
     const after = await page.evaluate(id => { const g = MMCompanionHost.guide(), i = g.roadmap.items.find(x => x.id === id), tile = g.tiles.find(t => t.id === 'space');
       return {done: i.done, tile: tile && (tile.done + '/' + tile.total), open: g.blueprint.openCount, space: (g.blueprint.sections.find(s => s.id === 'roadmap') || {lines: []}).lines.map(l => l.label + ' ' + l.value).filter(l => /Space/.test(l)).join('; ')}; }, rent);
     assert.equal(after.done, true);
-    saw('Today · Mark complete', 'step done; Space & Room tile ' + after.tile);
+    saw('Today · Answered', 'step done; laundry and utilities included for Suite A; Space & Room tile ' + after.tile);
     saw('Blueprint', 'open items ' + openBefore + ' before, ' + after.open + ' after' + (after.space ? '; ' + after.space : ''));
-    assert.equal(await money(), moneyBefore, 'completing a call changes no amount in Money');
+    assert.equal(await money(), moneyBefore, 'answers about a suite she has not chosen change no amount in Money');
     saw('Money after completion', 'unchanged ' + moneyBefore);
+    // Her answers survive a reload.
+    await page.reload(); await nav('milestone'); await page.locator('[data-cx=tile][data-id=space]').click();
+    await page.locator('.mt-done > summary').click(); // Build 137: a finished step sits under "Done in this milestone"
+    await task(rent);
+    assert.equal(await sheet.locator('[data-ts=stand][data-value=done]').getAttribute('aria-pressed'), 'true');
+    assert.equal(await sheet.locator('[data-ts="field:laundry"][data-value=included]').getAttribute('aria-pressed'), 'true');
+    assert.equal(await sheet.locator('[data-ts="field:utilities"][data-value=included]').getAttribute('aria-pressed'), 'true');
+    saw('My Milestone after reload', 'Answered, laundry and utilities included');
+    await close();
 
-    // 6. My Milestone shows it done; the landlord follow-up and the lease review carry the answer and ask only what is open.
-    await nav('milestone'); await page.locator('[data-cx=tile][data-id=space]').click();
+    // 6. The landlord follow-up and the lease review carry the answer and ask only what is open.
     await task('step:space-landlord');
-    text = await sheet.innerText();
-    assert.ok(text.includes(ANSWER));
+    text = await asks();
     assert.ok(text.includes('Which parts of the rent quote still need written confirmation?'));
-    assert.ok(!/\n\s*What the rent includes\s*\n/.test('\n' + text + '\n'), 'the rent question is not asked again');
-    saw('My Milestone · Ask the landlord your questions', 'answer carried in; asks what still needs written confirmation');
-    await sheet.locator('[data-act=close]').click();
+    assert.doesNotMatch(text, /Which utilities and shared fees are included in the rent/, 'the rent question is not asked again');
+    saw('My Milestone · Ask the landlord your questions', 'asks what still needs written confirmation');
+    await close();
     await task('step:space-review');
-    text = await sheet.innerText();
-    assert.ok(text.includes(ANSWER));
+    text = await asks();
     assert.ok(text.includes('Does the lease say whether laundry is included in the rent or billed separately?'));
     assert.doesNotMatch(text, /water for your hydro facial machine/);
-    saw('My Milestone · Lease review', 'answer carried in; asks the lease to record laundry; no hydro question');
+    saw('My Milestone · Lease review', 'asks the lease to record laundry; no hydro question');
     if (shots && width === 375) await page.screenshot({path: path.join(shots, 'room-lease-review.png')});
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no sideways scrolling');
     assert.deepEqual(errors, []);

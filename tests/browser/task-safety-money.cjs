@@ -30,28 +30,23 @@ async function run(){
     await page.locator('nav [data-v=today]').click();
     await page.locator('[data-cx=todaySuppliers]').click();
     await top().getByRole('button',{name:'View arrangement'}).click();
-    const vendor=()=>top().locator('[data-id="comp:waste#prompt-1"]');
-    async function questions(){
-      const folded=top().locator('.mq-disclosure:not([open]) > summary');
-      if(await folded.count())await folded.click();
-    }
-    await questions();await vendor().click();
-    await top().getByRole('radio',{name:'I have an answer'}).check();
-    await top().locator('textarea').fill('Suite pickup service');
-    const save=top().getByRole('button',{name:'Save answer'});
-    if(width===375)await save.tap();else await save.click();
-    await page.locator('.mq-form').waitFor({state:'detached'});
-    await questions();
-    assert.match(await vendor().innerText(),/Suite pickup service/);
-    const cost=()=>top().locator('[data-cx=taskExpense]');
-    await cost().click();
-    await top().getByRole('button',{name:'Add amount'}).click();
-    await top().getByLabel('Monthly quote ($)',{exact:true}).fill('45');
-    await top().getByRole('button',{name:'Save quote'}).click();
-    await top().getByRole('button',{name:'Edit cost'}).waitFor();
-    assert.match(await top().innerText(),/\$45 \/ month/);
-    await close();
-    assert.match(await cost().innerText(),/\$45/);
+    // Builds 148 to 151: the arrangement is a "Keep on file" task sheet (docs/contracts/engine-parts.md, Build 148).
+    // Her provider is the record's own note once it is on file, and the monthly cost is the sheet's amount box
+    // ("views[..].done.fields: the amount, when the record has a Money line").
+    const sheet=page.locator('.task-contract-sheet.is-open');
+    await sheet.waitFor();
+    const fold=async id=>{const s=sheet.locator('[data-fold="'+id+'"]:not([open]) summary');if(await s.count())await s.click();};
+    const box=id=>sheet.locator('[data-field="'+id+'"]');
+    const onFile=sheet.locator('[data-ts=stand][data-value=done]');
+    if(width===375)await onFile.tap();else await onFile.click();
+    await fold('note');await box('note').fill('Suite pickup service');await box('note').press('Tab');
+    assert.equal(await onFile.getAttribute('aria-pressed'),'true');
+    assert.equal(await box('note').inputValue(),'Suite pickup service');
+    assert.equal(await box('amount').count(),1,'the arrangement has a box for its monthly cost (cost:waste)');
+    await fold('amount');await box('amount').fill('45');await box('amount').press('Tab');
+    assert.match(await sheet.locator('[data-info=amount]').innerText(),/Monthly/);
+    assert.equal((await page.evaluate(()=>window.MMCompanionHost.guide().money.expenses['cost:waste'].amount)),45);
+    await sheet.locator('.cx-close').click();await sheet.waitFor({state:'detached'});
     if(process.env.SHOTS && width===375){
       fs.mkdirSync(process.env.SHOTS,{recursive:true});
       await page.screenshot({path:path.join(process.env.SHOTS,'sharps-arrangement.png')});
@@ -61,10 +56,13 @@ async function run(){
     const row=page.locator('.ml-row[data-row="cost:waste"]');
     assert.equal(await row.count(),1);
     if(!await row.isVisible())await row.locator('xpath=ancestor::details[1]').locator(':scope > summary').click();
-    await row.getByRole('button',{name:'View arrangement'}).click();await questions();
-    assert.match(await vendor().innerText(),/Suite pickup service/);
-    assert.match(await cost().innerText(),/\$45/);
-    await close();
+    assert.match(await row.innerText(),/\$45/,'one bill in Money');
+    await row.getByRole('button',{name:'View arrangement'}).click();
+    await sheet.waitFor();
+    assert.equal(await onFile.getAttribute('aria-pressed'),'true');
+    await fold('note');assert.equal(await box('note').inputValue(),'Suite pickup service');
+    await fold('amount');assert.equal(await box('amount').inputValue(),'45');
+    await sheet.locator('.cx-close').click();await sheet.waitFor({state:'detached'});
     await page.locator('nav [data-v=today]').click();await page.locator('[data-cx=todaySafety]').click();
     if(process.env.SHOTS && width===375)await page.screenshot({path:path.join(process.env.SHOTS,'safety-overview.png')});
     await top().getByText('Practice records and notes',{exact:true}).click();

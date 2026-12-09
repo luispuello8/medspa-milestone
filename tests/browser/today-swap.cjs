@@ -7,7 +7,7 @@
 //     on record, and Money and readiness have not moved.
 //  2. Mark received is its own action: she puts the delivery on Today, the order is received and joins her practice,
 //     and Ember's first step is the card again.
-//  3. Add to Today from a step in My Milestone is one tap: it takes the place of the one card.
+//  3. (Retired with Task options in Build 151: Add to Today from a step in My Milestone. See below.)
 //  4. A founder with one task left: one card, no Edit Today.
 // At 375 x 812 (and 320 for the narrow check) and 1280. MM_TEST_STAGING=1 runs it on https://test.medspamilestone.com.
 // SHOTS=<folder> saves before / sheet / after at 375.
@@ -279,28 +279,11 @@ async function received(browser, width, f) {
   } finally { await page.close(); }
 }
 
-async function addFromMilestone(browser, width, f) {
-  const page = await open(browser, width, f, ruby(f));
-  try {
-    // My Milestone > Business > Choose your business name > Add to Today: one tap. It takes the place of the one card.
-    await page.locator('nav [data-v=milestone]').click();
-    await page.locator('[data-cx=tile][data-id=business]').click();
-    await page.locator('[data-act=week-item][data-v="step:biz-name"]').first().click();
-    await page.locator('.c-layer.is-open').last().getByRole('button',{name:'Task options'}).click();
-    await page.locator('.c-layer.is-open [data-cx=todayAdd]').last().click();
-    await page.waitForTimeout(350);
-    assert.equal(await page.locator('.c-layer.is-open').filter({hasText: 'Replace which card?'}).count(), 0, 'one card, so no second question');
-    while(await page.locator('.c-layer.is-open').count()){await page.keyboard.press('Escape');await page.waitForTimeout(350);}
-    await page.locator('nav [data-v=today]').click();
-    await page.oneCard();
-    const card = await page.text(page.card());
-    assert.match(card, /^Your pick Edit Today/);
-    assert.match(card, /Choose your business name/);
-    assert.match(card, /Choose your business name added to Today Undo/);
-    assert.match(await page.text(page.card().locator('.tc-done small')), /Your follow-up on Is laundry included in the rent\? is still on /);
-    assert.deepEqual(page.errors, []);
-  } finally { await page.close(); }
-}
+// Step 3 (Add to Today from a step in My Milestone) is gone: it lived in a step's Task options, which Round 3 /
+// Build 151 removed ("One sheet per task. Work on this task, Task options, Edit record ... all go", docs/handoff.md;
+// the sheet's own words are Done, Undo, Do this later, Tomorrow, This week, Next week, docs/contracts/
+// task-sheet-standard.md). Choose your business name opens as a confirm sheet with no Add to Today. Edit Today
+// (swapWalk, received) is where a step goes on Today now.
 
 async function oneTask(browser, width, f) {
   const {G, K, D} = f;
@@ -339,7 +322,6 @@ async function narrow(browser, f) {
       await swapWalk(browser, width, f, seen);
       await homeDrawers(browser,width,f); await received(browser, width, f);
       await oneTask(browser, width, f);
-      await addFromMilestone(browser, width, f);
       console.log(width + 'px Today swap passed');
     }
     await oneTask(browser, 320, f);

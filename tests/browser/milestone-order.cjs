@@ -100,22 +100,42 @@ const shots = process.env.SHOTS || '';
       await page.locator('.cx-tile[data-id=' + id + ']').waitFor();
     }
 
-    // Tapping a row opens that step's sheet, in the same order: title, one quiet line, what to do, one filled button.
+    // Tapping a row opens that step's sheet, in one order. Since Build 151 that is the task sheet standard
+    // (docs/contracts/task-sheet-standard.md): the quiet chapter line, the title, then what to do, then the foot with
+    // at most one filled button (none until she answers or a site is given; "Done" once she has answered).
     await page.locator('.cx-tile[data-id=business]').click();
     const second = page.locator('.mt-chapter .mt-group .cx-row-main').first();
     const id = await second.getAttribute('data-v');
     const item = await page.evaluate(id => { const i = MMConnected.G.milestoneItem(MMCompanionHost.guide(), id); return {title: i.title, how: i.how, tile: i.tileLabel}; }, id);
     await second.click();
-    const sheet = page.locator('.c-layer.is-open').last();
-    await sheet.locator('[data-task-record]').waitFor();
+    const sheet = page.locator('.task-contract-sheet.is-open');
+    await sheet.waitFor();
+    assert.equal(await page.locator('.c-layer.is-open').count(), 1, 'one sheet');
     assert.equal((await sheet.locator('.cx-sheet-head h2').innerText()).trim(), item.title);
-    assert.match(await sheet.locator('.task-meta').innerText(), new RegExp('^' + item.tile.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
-    assert.equal((await sheet.locator('.task-intro').innerText()).trim(), item.how);
-    assert.equal(await sheet.locator('.cx-button.primary').count(), 1);
+    assert.match(await sheet.locator('.ts-chap').innerText(), new RegExp(item.tile.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$'));
+    const how = sheet.locator('.ts-body p', {hasText: item.how}).first();
+    if (item.how) assert.equal((await how.innerText()).trim(), item.how);
+    // Reading order on the page: chapter line, title, what to do, foot.
+    const order = await sheet.evaluate((el, how) => {
+      const at = x => x ? x.getBoundingClientRect().top : NaN;
+      const lead = [...el.querySelectorAll('.ts-body p')].find(p => p.textContent.trim() === how);
+      return [at(el.querySelector('.ts-chap')), at(el.querySelector('.cx-sheet-head h2')), how ? at(lead) : NaN, at(el.querySelector('.ts-foot'))].filter(n => !Number.isNaN(n));
+    }, item.how);
+    assert.deepEqual(order, [...order].sort((a, b) => a - b), 'chapter line, title, what to do, foot');
+    const filled = () => sheet.locator('.primary').count();
+    assert.ok(await filled() <= 1, 'at most one filled button');
+    assert.equal(await filled(), await sheet.locator('.ts-foot .primary').count(), 'the filled button is in the foot');
     const sheetTitle = await sheet.locator('.cx-sheet-head h2').evaluate(el => ({size: parseFloat(getComputedStyle(el).fontSize), face: getComputedStyle(el).fontFamily.split(',')[0].replace(/["']/g, '').trim()}));
-    const sheetLead = await sheet.locator('.task-intro').evaluate(el => parseFloat(getComputedStyle(el).fontSize)), sheetNote = await sheet.locator('.task-meta').evaluate(el => parseFloat(getComputedStyle(el).fontSize));
-    assert.equal(sheetTitle.face, 'Playfair Display');
-    assert(sheetTitle.size > sheetLead && sheetLead > sheetNote);
+    const sheetLead = item.how ? await how.evaluate(el => parseFloat(getComputedStyle(el).fontSize)) : 0, sheetNote = await sheet.locator('.ts-chap').evaluate(el => parseFloat(getComputedStyle(el).fontSize));
+    assert.equal(sheetTitle.face, 'Floating Cormorant', 'the display face of the task sheet standard');
+    assert(sheetTitle.size > sheetLead && sheetTitle.size > sheetNote, JSON.stringify({sheetTitle, sheetLead, sheetNote}));
+    // Once she answers, the one filled button is "Done", in the foot.
+    const yes = sheet.locator('[data-ts=answer][data-value=yes]');
+    if (await yes.count()) {
+      await yes.click();
+      assert.equal(await filled(), 1, 'one filled button once she has answered');
+      assert.equal((await sheet.locator('.ts-foot .primary').innerText()).trim(), 'Done');
+    }
     await shot('3-step-sheet');
     assert.deepEqual(errors, []);
     console.log('milestone-order (' + engine + (live ? ', live' : '') + '): four milestones and a step sheet read in one order');

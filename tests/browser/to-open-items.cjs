@@ -72,7 +72,8 @@ async function check(browser, width, fx) {
     assert.match(text,/One-time purchase/);assert.match(text,/Your pick/);assert.match(text,/est\./);
     assert.equal(await row.locator('.ml-thumb img').getAttribute('src'),'/images/candle-01/illustrations/hydro.webp');
     assert.ok(await row.locator('.ml-row-text a[href^="https://"]').count(),'the estimate links its source');
-    assert.match(await money.locator('.ml-row[data-row="need:skincare"]').innerText(),/First order/);
+    // Build 124: the skincare placeholder became a row per product from her vision, each a first purchase.
+    assert.match(await money.locator('.ml-row[data-row="inv:vision:'+fx.CLEANSER+'"]').innerText(),/First time purchase/);
     // Space & Room is chapter M5, Business M4.
     assert.match(await money.locator('details.ml-group[data-ledger-group="setup-space"] summary').first().innerText(),/M5 · Space & Room[\s\S]*Your treatment room/);
     assert.match(await money.locator('details.ml-group[data-ledger-group="setup-business"] summary').first().innerText(),/M4 · Business[\s\S]*Business setup/);
@@ -98,7 +99,8 @@ async function check(browser, width, fx) {
     // Profits leads with the projected profit at her weekly patients, with break-even under it (Build 104).
     await money.locator('.ml-tabs [data-id=profits]').click();
     const hero=money.locator('#pf-month-result');await hero.waitFor();
-    assert.match(await hero.innerText(),/planned visits/);
+    // Build 111 (6e9ec8c) reworded the hero for the month projection; bills with no amount are named, never counted as $0.
+    assert.match(await hero.innerText(),/^-?\$[\d,.]+ after known monthly costs\s+After supplies and entered bills\. Before taxes and owner pay\.[\s\S]*\d+ bill amounts to add/);
     if(shots)await page.screenshot({path:path.join(shots,'Profits-'+width+'.png')});
     assert.deepEqual(errors,[]);
     console.log(width+' px passed: TruHydro counted from her menu with picture, maker and chip; folded by default with the Ember tip; M chapters; open, Open all, Close all, remembered fold; I own this; Profits figure.');

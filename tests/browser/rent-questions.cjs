@@ -5,6 +5,11 @@
 //   leaves utilities unanswered. After a reload the three states are still there. On Thursday Today names the sink
 //   question and Suite A; she logs the reply there, and only the sink question closes. Suite B, the laundry answer
 //   and Money stay as they were. My Decision Log has both answers, dated.
+// Build 146 made this task an "Ask and wait" sheet (docs/contracts/engine-parts.md, Build 144 table): she asks
+// per suite and checks back on a day, so the follow-up belongs to Suite A, not to one question; once the landlord
+// answers, the Answered tray takes Utilities, Laundry and Sink as pills, one per question. The walk below keeps the
+// same story in that shape: Thursday follow-up for Suite A, the reply on Today, then laundry and sink answered and
+// utilities left open, Suite B and Money as they were, and both answers dated in My Decision Log.
 // MM_TEST_STAGING=1 runs it on https://test.medspamilestone.com. SHOTS=<folder> saves the two task screens.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -14,6 +19,7 @@ const assets = path.resolve(__dirname, '../../public');
 const live = process.env.MM_TEST_STAGING === '1';
 const shots = process.env.SHOTS || '';
 const TASK = 'step:space-included';
+const REPLY = 'Laundry is included. The landlord pays to install the sink.';
 
 async function open(page, f, plan) {
   await page.goto((live ? 'https://test.medspamilestone.com' : 'https://studio.test') + '/companion?sample=1');
@@ -45,14 +51,20 @@ async function walk(browser, width, f, seen) {
   const say = (screen, what) => { if (width === 375) seen.push(screen + ': ' + what); };
   const g = () => page.evaluate(() => MMCompanionHost.guide());
   const nav = id => page.locator('nav [data-v="' + id + '"]').click();
+  const sheet = page.locator('.task-contract-sheet.is-open');
   const openTask = async () => {
     await nav('milestone');
     await page.locator('[data-cx=tile][data-id=space]').click();
-    await page.locator('[data-act=week-item][data-v="' + TASK + '"]').first().click();
-    await page.locator('.rq-list').waitFor();
+    const step = page.locator('[data-act=week-item][data-v="' + TASK + '"]').first();
+    if (!await step.isVisible()) await page.locator('.mt-done summary').click();   // a finished step sits under Done
+    await step.click();
+    await sheet.waitFor();
+    assert.equal(await page.locator('.c-layer.is-open').count(), 1, 'one sheet');
   };
-  const states = () => page.locator('.c-layer.is-open .rq-list li').evaluateAll(rows => rows.map(li => li.dataset.rq + ':' + li.dataset.state + ':' + li.querySelector('.rq-state').textContent.trim()));
-  const chip = (name, text) => page.locator('.c-layer.is-open .fu-chips input[name="' + name + '"]').locator('xpath=..').filter({hasText: text}).click();
+  // Each question per suite, from the engine's room record: id:state.
+  const states = async suite => (await g()).room.tasks[TASK].suites.find(s => s.id === suite).questions.map(q => q.id + ':' + q.state);
+  const pressed = (ts, value) => sheet.locator('[data-ts="' + ts + '"][data-value="' + value + '"]').getAttribute('aria-pressed');
+  const suitePills = () => sheet.locator('[data-ts=target]').evaluateAll(b => b.map(x => x.textContent.trim() + ':' + x.getAttribute('aria-pressed')));
 
   let plan = f.vision();
   for (const [name, visit, amount] of [['Signature facial', 'signature', 95], ['Hydro facial', 'hydro', 165]])
@@ -70,66 +82,79 @@ async function walk(browser, width, f, seen) {
       seen.push('Build: ' + build.build + ' · ' + String(build.commit).slice(0, 7) + ' · engine ' + build.engine);
     }
     const before = await g();
-    // 1. The task: the suite she is asking, her locked menu, the questions for those treatments.
+    // 1. The task: the suite she is asking, and the questions her locked menu raises (the sink, for the hydro machine).
     await openTask();
-    const sheet = page.locator('.c-layer.is-open').last();
-    assert.match(await sheet.locator('.rq-head h3').innerText(), /Questions for Suite A/);
-    assert.deepEqual(await sheet.locator('.rq-suites button').evaluateAll(b => b.map(x => x.getAttribute('aria-pressed'))), ['true', 'false']);
-    const menuNames = await sheet.locator('.ms-locked-context .rg-chip').allInnerTexts();
-    assert.ok(menuNames.some(n => /Signature facial/.test(n)) && menuNames.some(n => /Hydro facial/.test(n)), 'her own treatments: ' + menuNames.join(', '));
-    assert.equal(await sheet.locator('.ms-locked-context .rg-chip img').count(), 2, 'with their pictures');
-    assert.deepEqual((await states()).map(s => s.split(':').slice(0, 2).join(':')), ['rent:answered', 'utilities:open', 'laundry:open', 'sink:open']);
-    const log = sheet.getByRole('button', {name: 'Log answers'});
-    await inView(page, log, 'Log answers');
-    say('Task', (await sheet.locator('.rq-head').innerText()).replace(/\s+/g, ' ') + ' · ' + menuNames.join(', ') + ' · ' + (await states()).join(' | '));
+    assert.deepEqual(await suitePills(), ['Suite A:true', 'Suite B:false'], 'open on the chosen suite');
+    const card = await sheet.locator('.ts-card').first().innerText();
+    assert.match(card, /Rent in your plan: \$1,450 a month/);
+    assert.match(card, /hydro facial machine.*sink/i, 'the sink question comes from her Hydro facial');
+    // The locked-menu chips with treatment pictures were left out of the sheet in Build 146: the standard's plan card
+    // names what she asks, and the questions above already say which treatment raises them.
+    assert.deepEqual(await states('s1'), ['rent:answered', 'utilities:open', 'laundry:open', 'sink:open']);
+    assert.equal(await pressed('stand', 'none'), 'true', 'nothing asked yet');
+    say('Task', card.replace(/\s+/g, ' ').slice(0, 200) + ' · ' + (await states('s1')).join(' | '));
     if (shots && width === 375) await page.screenshot({path: path.join(shots, 'task-questions-375.png')});
-    // 2. Log answers: laundry included, sink to confirm on Thursday, utilities left alone.
-    await log.click();
-    const form = page.locator('.c-layer.is-open .rq-form').last();
-    await form.waitFor();
-    assert.equal(await form.locator('.rq-q').count(), 4);
-    await chip('laundry', 'Included in rent');
-    await chip('sink', 'Need to confirm');
-    await form.locator('[data-when=sink]').getByRole('button', {name: 'Thursday'}).click();
-    assert.equal(await form.locator('[name=date-sink]').inputValue(), thursday);
-    const save = form.getByRole('button', {name: 'Save answers'});
-    await inView(page, save, 'Save answers');
-    if (shots && width === 375) await page.screenshot({path: path.join(shots, 'log-answers-375.png')});
-    await save.click();
-    await page.locator('.c-layer.is-open .rq-list').waitFor();
+    // 2. She has asked Suite A, and checks back on Thursday.
+    await sheet.locator('[data-ts=stand][data-value=wait]').click();
+    await sheet.locator('[data-ts=check][data-value=pick]').click();
+    const day = sheet.locator('input[data-day=check]');
+    await day.fill(thursday); await day.dispatchEvent('change');
     await page.waitForTimeout(300);
-    const saved = await states();
-    assert.deepEqual(saved.map(s => s.split(':').slice(0, 2).join(':')), ['rent:answered', 'utilities:open', 'laundry:answered', 'sink:waiting'], 'back on the same task');
-    // 3. Reload: all three states are kept, and the task is still open.
+    assert.match(await sheet.locator('.ts-feedback span').innerText(), /Check back/);
+    const done = sheet.locator('.ts-foot .primary');
+    await inView(page, done, 'Done');
+    if (shots && width === 375) await page.screenshot({path: path.join(shots, 'log-answers-375.png')});
+    await done.click();
+    // 3. Reload: Suite A is waiting with its day, Suite B is untouched, and the task is still open.
     await page.reload();
     await openTask();
-    assert.deepEqual(await states(), saved, 'after reload');
-    say('After reload', (await states()).join(' | '));
+    assert.equal(await pressed('stand', 'wait'), 'true', 'Suite A is waiting after reload');
+    assert.equal((await g()).sheet.tasks[TASK].views.s1.check.date, thursday, 'with its day');
+    await sheet.locator('[data-ts=target][data-value=s2]').click();
+    assert.equal(await pressed('stand', 'none'), 'true', 'Suite B has its own state');
+    await sheet.locator('.cx-close').click();
     let now = await g();
     assert.equal(now.roadmap.items.find(i => i.id === TASK).done, false);
-    const event = now.calendar.events.find(e => e.kind === 'callback' && e.key === TASK + '#sink@s1');
-    assert.equal(event.date, thursday); assert.match(event.title, /Sink installation for the hydro facial machine · Suite A/);
+    const event = now.calendar.events.find(e => e.kind === 'callback' && e.key === TASK + '@s1');
+    assert.equal(event.date, thursday); assert.match(event.title, /Ask what the rent includes · Suite A/);
     say('Calendar', event.date + ' · ' + event.title);
-    // 4. Thursday: Today names the sink question and Suite A; the reply is the sink answer.
+    // 4. Thursday: Today names the task and Suite A; she logs the reply there and the follow-up closes.
     await page.clock.setFixedTime(new Date(thursday + 'T18:00:00Z'));
     await page.reload();
     await nav('today');
-    const card = page.locator('.tc-card:not([inert])[data-ref^="callback:"]');
-    assert.match(await card.innerText(), /Sink installation for the hydro facial machine/);
-    assert.match(await card.innerText(), /Suite A/);
-    say('Today on ' + thursday, (await card.innerText()).replace(/\s+/g, ' ').trim().slice(0, 160));
-    await card.getByRole('button', {name: 'Log reply'}).click();
-    const reply = page.locator('.c-layer.is-open .rq-form').last();
-    assert.equal(await reply.locator('.rq-q').count(), 1, 'only the sink question');
-    await chip('sink', 'Landlord pays to install');
-    await reply.getByRole('button', {name: 'Save answer'}).click();
-    await page.locator('.c-layer.is-open .rq-list').waitFor();
-    await page.waitForTimeout(300);
-    assert.deepEqual((await states()).map(s => s.split(':').slice(0, 2).join(':')), ['rent:answered', 'utilities:open', 'laundry:answered', 'sink:answered']);
+    const today = page.locator('.tc-card:not([inert])[data-ref^="callback:"]');
+    assert.match(await today.innerText(), /What the rent includes/);
+    assert.match(await today.innerText(), /Suite A/);
+    say('Today on ' + thursday, (await today.innerText()).replace(/\s+/g, ' ').trim().slice(0, 160));
+    await today.getByRole('button', {name: 'Log reply'}).click();
+    const reply = page.locator('.c-layer.is-open form').last();
+    assert.match(await reply.innerText(), /Suite A/);
+    await reply.locator('textarea[name=answer]').fill(REPLY);
+    await reply.getByRole('button', {name: 'Save reply'}).click();
+    await page.waitForTimeout(500);
     now = await g();
-    assert.equal(now.roadmap.callbacks.length, 0, 'the sink follow-up closed');
+    assert.equal(now.roadmap.callbacks.length, 0, 'the follow-up closed');
     assert.equal(now.roadmap.items.find(i => i.id === TASK).done, false, 'still hers to tick');
+    for (let n = 0; n < 4 && await page.locator('.c-layer.is-open [data-act=close]').count(); n++) { await page.locator('.c-layer.is-open [data-act=close]').last().click(); await page.waitForTimeout(250); }
+    // 5. The answers: laundry included and the landlord pays for the sink; utilities stay open.
+    await openTask();
+    assert.deepEqual(await suitePills(), ['Suite A:true', 'Suite B:false']);
+    await sheet.locator('[data-ts=stand][data-value=done]').click();
+    await sheet.locator('[data-ts="field:laundry"][data-value=included]').click();
+    await sheet.locator('[data-ts="field:sink"][data-value=landlord]').click();
+    await page.waitForTimeout(300);
+    assert.equal(await pressed('field:laundry', 'included'), 'true');
+    assert.equal(await pressed('field:sink', 'landlord'), 'true');
+    assert.deepEqual(await states('s1'), ['rent:answered', 'utilities:open', 'laundry:answered', 'sink:answered']);
+    await sheet.locator('.cx-close').click();
+    await page.reload();
+    await openTask();
+    assert.equal(await pressed('field:laundry', 'included'), 'true', 'kept after reload');
+    assert.equal(await pressed('field:sink', 'landlord'), 'true', 'kept after reload');
+    say('After reload', (await states('s1')).join(' | '));
+    await sheet.locator('.cx-close').click();
     // Suite B, the laundry answer and Money.
+    now = await g();
     const room = now.room.tasks[TASK];
     assert.equal(room.suites.find(s => s.id === 's2').questions.find(q => q.id === 'laundry').answer, 'Costs extra · $3 a load × 12 loads a month');
     assert.equal(room.suites.find(s => s.id === 's1').questions.find(q => q.id === 'laundry').answer, 'Included in rent');
@@ -137,15 +162,14 @@ async function walk(browser, width, f, seen) {
     assert.equal(now.money.monthly.total, before.money.monthly.total, 'Money totals unchanged');
     assert.equal(now.money.expenses['cost:rent'].amount, 1450);
     say('Money', 'rent $' + now.money.expenses['cost:rent'].amount + ' (Suite A) · laundry $' + now.money.expenses['cost:laundry'].amount + ' included (Suite A) · monthly total ' + now.money.monthly.total + ' before and after');
-    // My Decision Log: both answers, dated.
-    await page.keyboard.press('Escape').catch(() => {});
-    for (let n = 0; n < 4 && await page.locator('.c-layer.is-open [data-act=close]').count(); n++) { await page.locator('.c-layer.is-open [data-act=close]').last().click(); await page.waitForTimeout(250); }
+    // My Decision Log: both answers and the reply.
     await nav('today');
     await page.locator('.th-strip .th-profile summary').click();
     await page.locator('.th-strip [data-cx=decisionLog]').click();
     const logText = await page.locator('.c-layer.is-open').last().innerText();
     assert.match(logText, /Sink: Landlord pays to install/); assert.match(logText, /Laundry: Included in rent/);
-    say('My Decision Log', 'Sink: Landlord pays to install (' + thursday + ') · Laundry: Included in rent (' + f.D + ')');
+    assert.ok(logText.includes(REPLY), 'the reply she logged on Today');
+    say('My Decision Log', 'Sink: Landlord pays to install · Laundry: Included in rent (' + thursday + ') · her reply');
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no sideways scroll');
     assert.deepEqual(errors, []);
   } finally { await page.close(); }

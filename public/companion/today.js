@@ -9,7 +9,9 @@
     return '<details class="th-profile"><summary aria-label="Profile menu">'+portrait+'</summary>'+
       '<div class="th-profile-list"><button data-cx="foundation">My Profile <small>'+g.foundation.answered+'/'+g.foundation.total+'</small></button>'+
       '<button data-cx="decisionLog">My Decision Log <small>PDF</small></button>'+
-      '<button data-cx="blueprint" aria-label="Preview your Launch Blueprint">My Opening Plan <small>PDF</small></button></div></details>';
+      '<button data-cx="blueprint" aria-label="Preview your Launch Blueprint">My Opening Plan <small>PDF</small></button>'+
+      // My Practice (opening guide, brand kit, documents, online copy) lost its only way in with Build 134 (Build 158).
+      '<button data-cx="tab" data-id="practice">My Practice</button></div></details>';
   };
   document.addEventListener('click', event => {
     for(const menu of document.querySelectorAll('.th-profile[open]')){

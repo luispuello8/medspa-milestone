@@ -36,6 +36,10 @@ async function check(browser, width, f) {
         if(line.status==='missing')plan=f.G.setCost(plan,f.K,line.id,{kind:'quote',amount:line.id==='cost:business-registration'?250:0},f.D);
       }
     }
+    // Build 124: the app builds her opening inventory when it saves, and its rows (her products, the speaker) join To open.
+    // Price them too, through the inventory's own write, so her opening costs are complete and payback can be estimated.
+    plan=f.G.syncOpeningInventory(f.input(plan));
+    for(const item of f.G.selectInventorySummary(f.guide(plan)).unpriced)plan=f.G.updateOpeningInventory(f.input(plan),item.id,{confirmedPrice:0});
     await page.evaluate(({plan, answers}) => { const key = 'mm-companion-sample-v2', s = JSON.parse(localStorage.getItem(key)); Object.assign(s, {guide: plan, answers}); localStorage.setItem(key, JSON.stringify(s)); }, {plan, answers: f.A()});
     await page.reload();
     await page.locator('nav [data-v=myMenu]').click();
