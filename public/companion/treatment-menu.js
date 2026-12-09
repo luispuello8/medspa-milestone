@@ -173,7 +173,12 @@
       const style=host.guide().areas.flatMap(a=>a.decisions).find(d=>d.id==='dec:brand-feel')?.chosen;
       const palette=style?.palette || [];
       const tint=palette.length?' style="background:'+c.e(palette[0])+';color:'+c.e(palette[3])+'"':'';
-      return '<header class="tm-plate"'+tint+'>'+(editable?'<input class="tm-plate-name" type="text" maxlength="60" autocomplete="off" data-v-field="practice" aria-label="Your practice name" placeholder="Your practice name" value="'+c.e(name)+'">':'<p class="tm-plate-name">'+c.e(name||'My Menu')+'</p>')+
+      // Lu (December 9): her practice name comes from Candle 00 (My Foundation), answered once. On her menu it is
+      // print; a tap opens that one question, and Save brings her back here.
+      const ask=editable&&typeof root.MMConnected?.actions?.foundation00==='function';
+      const field=ask?'<button type="button" class="tm-plate-name'+(name?'':' is-empty')+'" data-cx="foundation00" data-id="1" aria-label="'+(name?'Practice name: '+c.e(name)+'. Change it':'Add your practice name')+'">'+c.e(name||'Add your practice name')+'</button>'
+        :editable?'<input class="tm-plate-name" type="text" maxlength="60" autocomplete="off" data-v-field="practice" aria-label="Your practice name" placeholder="Your practice name" value="'+c.e(name)+'">':'<p class="tm-plate-name">'+c.e(name||'My Menu')+'</p>';
+      return '<header class="tm-plate"'+tint+'>'+field+
         '<p class="tm-plate-sub"><i></i><span>Treatment Menu</span><i></i></p>'+(editable?'<button class="tm-style-link" type="button" data-act="decide" data-v="dec:brand-feel">'+c.e(style?.label || 'Choose menu look')+'</button>':'')+'</header>';
     }
     const heading=title=>'<div class="tm-cat-head"><h2>'+c.e(title)+'</h2></div>';

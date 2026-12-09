@@ -218,8 +218,9 @@
   }
   function footer(f, i) {
     const ready = f.done[SCENES[i].id] || (i === 0 && flow.typed) || (i === 1 && flow.typed);
-    const back = i > 0 || flow.from === 'reveal';
-    const label = flow.from === 'reveal' ? 'Back to my summary' : 'Continue';
+    // Opened for one question from another screen (My Menu's practice name): Save, then back to that screen.
+    const back = !flow.only && (i > 0 || flow.from === 'reveal');
+    const label = flow.only ? 'Save' : flow.from === 'reveal' ? 'Back to my summary' : 'Continue';
     return '<footer class="f00-foot">' + (back ? '<button type="button" class="f00-back" data-f00-back>Back</button>' : '') +
       '<button type="button" class="c-btn f00-go" data-f00-next' + (ready ? '' : ' disabled') + '>' + label + '</button></footer>';
   }
@@ -282,6 +283,7 @@
   function next() {
     if (!commitTyped()) { flow.page.querySelector('[name=f00-name]')?.focus(); return; }
     const f = facts(host().guide());
+    if (flow.only) { host().close(); return; }
     if (flow.from === 'reveal') return reveal(true);
     // A walk-through shows every question in order, answered or not.
     const k = flow.walk ? (flow.at + 1 < TOTAL ? flow.at + 1 : -1) : nextOpen(f, flow.at);
@@ -379,7 +381,7 @@
     if ('f00Complete' in d) { complete(); return; }
     if ('f00Next' in d) { next(); return; }
     if ('f00Back' in d) { previous(); return; }
-    if ('f00Jump' in d) { commitTyped(); const k = Number(d.f00Jump); if (k !== flow.at) { if (flow.at >= 0) flow.trail.push(flow.at); go(k, k < flow.at, flow.from); } return; }
+    if ('f00Jump' in d) { commitTyped(); flow.only = false; const k = Number(d.f00Jump); if (k !== flow.at) { if (flow.at >= 0) flow.trail.push(flow.at); go(k, k < flow.at, flow.from); } return; }
     if ('f00Edit' in d) { flow.trail = []; go(Number(d.f00Edit), false, 'reveal'); return; }
     if ('f00States' in d) { statesSheet(); return; }
     if ('f00Practice' in d) {
@@ -503,7 +505,7 @@
     const top = layer.querySelector('.c-flow-top');
     top.querySelector('.c-x')?.remove();
     top.insertAdjacentHTML('beforeend', '<button type="button" class="f00-exit" data-f00-exit>Save &amp; exit</button>');
-    flow = { layer, body: layer.querySelector('.c-flow-body'), at: 0, from: '', trail: [], walk: where === 'walk', fresh: new Set(SCENES.map((s, i) => f.done[s.id] ? i : -1).filter(i => i >= 0)) };
+    flow = { layer, body: layer.querySelector('.c-flow-body'), at: 0, from: '', trail: [], walk: where === 'walk', only: typeof where === 'number', fresh: new Set(SCENES.map((s, i) => f.done[s.id] ? i : -1).filter(i => i >= 0)) };
     layer.addEventListener('click', onClick);
     layer.addEventListener('input', onInput);
     layer.addEventListener('change', onChange);
@@ -550,7 +552,8 @@
       '<span class="f00-badge-flame">' + FLAME(lit, 18) + '</span><b>00</b><span class="f00-badge-name">Foundation</span><small>' + esc(state) + (lit ? ' ' + TICK : '') + '</small><span class="f00-badge-go" aria-hidden="true">›</span></button>';
   };
   /* data-id: '' (the summary once lit, else the first open question), 'resume', 'reveal', 'walk' (every question in
-     order, then the ceremony, even when lit) or a question number 0-7. */
+     order, then the ceremony, even when lit) or a question number 0-7 (that question alone: Save returns her to the
+     screen she came from, as My Menu's practice name does). */
   ui.actions.foundation00 = id => open(id === 'reveal' || id === 'resume' || id === 'walk' ? id : /^[0-7]$/.test(id || '') ? Number(id) : undefined);
   ui.actions.foundation00Badge = () => { if (isLit() && ui.actions.foundation) ui.actions.foundation(); else open(); };
   ui.foundation00 = { open, isLit, facts: g => facts(g || host().guide()), scenes: SCENES.map(s => s.id) };

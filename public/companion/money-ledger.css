@@ -201,3 +201,9 @@ html[data-tab=money] body{background:#faf6f0}.ml-money{max-width:680px;margin:au
 .pf-waiting-row span{flex:1;min-width:0}.pf-waiting-row strong{display:block;color:#3f2a33;font:600 15px/1.25 var(--serif,Georgia,serif)}
 .pf-waiting-row small{display:block;margin-top:2px;color:#8a4b5f;font-size:12.5px;line-height:1.35}
 .pf-waiting-row .cx-button{flex:none;min-height:44px;border-radius:99px;padding:0 16px;background:#fffdfb;border:1px solid #5a2a41;color:#5a2a41;font-weight:600}
+
+/* Lu (December 9): "money needs to be bigger, way bigger, a bit more clear". The total is the largest thing on the
+   page, in lining figures (old-style figures drop below the line and read less clearly). */
+.ml-summary h2:not(.pf-figure){font-size:clamp(44px,13vw,60px);line-height:1;margin:6px 0 10px;color:#3f1426;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px}
+.ml-summary h2:not(.pf-figure) small{font-family:var(--ml-sans);font-size:15px;font-weight:600;letter-spacing:0;color:#6f5a5e}
+.ml-summary h2.pf-figure{font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1}
