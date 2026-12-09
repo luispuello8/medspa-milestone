@@ -44,7 +44,16 @@
    To extend: the questions are a list in guide.json `connect.foundation.fields`:
      { id, label, answer, open?, edit, multi?, options? }
    `answer` is the key of her answer; `open` lists the values that mean "not answered yet"; `options`, when given,
-   are the only values G.setFoundation accepts for that field. */
+   are the only values G.setFoundation accepts for that field. `choices`, when given, names each option in her words
+   ({ lean: 'Start lean' }) and comes back on the field as `choices: [[id, words], ...]`, so a screen never keeps a
+   second copy of them.
+
+   CANDLE 00 (Build 175, founder decision December 9, 2026)
+     Two answers were added for Candle 00, My Foundation: `strategy` (lean, strategic, elevated, undecided) and
+     `priority` (startup, monthly, balanced, tech, premium, undecided). They are choice ids in plan.ext.foundation
+     like her state, written with G.setFoundation, and read by the direction part. "What she can put into opening"
+     is the one number Money already keeps (G.setCapital): it is after the cash she keeps aside, and no reserve is
+     saved. Plan format unchanged. */
 (function (root, install) {
   'use strict';
   // Under Node the engine installs this part (engine/parts/index.js). In a page or the server it installs itself.
@@ -84,6 +93,10 @@
       if (EDITS.indexOf(f.edit) < 0) check.errors.push('foundation: ' + f.id + ' needs `edit`: ' + EDITS.join(', '));
       if (f.multi !== undefined && typeof f.multi !== 'boolean') check.errors.push('foundation: ' + f.id + ' multi must be true or false');
       if (f.options !== undefined && (!Array.isArray(f.options) || !f.options.length || !f.options.every(okValue))) check.errors.push('foundation: ' + f.id + ' options must be a list of choice ids');
+      if (f.choices !== undefined) {
+        if (!f.choices || typeof f.choices !== 'object' || Array.isArray(f.choices) || !Array.isArray(f.options)) check.errors.push('foundation: ' + f.id + ' choices need options, and name each one');
+        else f.options.forEach(o => { if (typeof f.choices[o] !== 'string') check.errors.push('foundation: ' + f.id + ' has no words for ' + o); else check.text(f.choices[o], 'foundation choice ' + f.id + '.' + o, 60); });
+      }
       if (/—/.test(String(f.label))) check.errors.push('foundation: no em dashes in customer copy');
     });
   }
@@ -108,7 +121,10 @@
       if (f.edit === 'services') { value = opening.slice(); changed = menuItems.some(m => m.chosen); }
       // A list counts as answered once she has seen it ("none of these" is an answer). Her services are answered once she has any.
       const answered = Array.isArray(value) ? (f.edit !== 'services' || value.length > 0 || menuItems.length > 0) : typeof value === 'string' && value.trim() !== '' && t.arr(f.open).indexOf(value) < 0;
-      return { id: f.id, label: f.label, answered: answered, value: value === undefined ? (f.multi ? [] : '') : value, from: changed ? 'app' : answered ? 'assessment' : '', edit: f.edit, multi: f.multi === true };
+      const out = { id: f.id, label: f.label, answered: answered, value: value === undefined ? (f.multi ? [] : '') : value, from: changed ? 'app' : answered ? 'assessment' : '', edit: f.edit, multi: f.multi === true };
+      // A field whose words live in the knowledge gives them to the screen: [[id, words], ...] in the knowledge's order.
+      if (f.choices && Array.isArray(f.options)) out.choices = f.options.map(o => [o, String(f.choices[o] || o)]);
+      return out;
     });
     const answered = fields.filter(f => f.answered).length;
     const credited = t.arr(t.obj(guide.roadmap).items).filter(i => i.completionSource === 'foundation').map(i => ({ id: i.id, title: i.title, tile: i.tile, tileLabel: i.tileLabel }));

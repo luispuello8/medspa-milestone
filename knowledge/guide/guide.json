@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-12-09.guide.48",
+  "id": "2026-12-09.guide.49",
   "reviewBy": "2027-05-29",
   "moneyExamples": {
     "facial": {
@@ -4547,8 +4547,79 @@
             "unsure"
           ],
           "edit": "profile"
+        },
+        {
+          "id": "strategy",
+          "label": "How you want to start",
+          "answer": "strategy",
+          "open": [
+            "undecided"
+          ],
+          "edit": "answer",
+          "options": [
+            "lean",
+            "strategic",
+            "elevated",
+            "undecided"
+          ],
+          "choices": {
+            "lean": "Start lean",
+            "strategic": "Build strategically",
+            "elevated": "Build elevated",
+            "undecided": "Help me decide"
+          }
+        },
+        {
+          "id": "priority",
+          "label": "What matters most",
+          "answer": "priority",
+          "open": [
+            "undecided"
+          ],
+          "edit": "answer",
+          "options": [
+            "startup",
+            "monthly",
+            "balanced",
+            "tech",
+            "premium",
+            "undecided"
+          ],
+          "choices": {
+            "startup": "Keeping startup costs low",
+            "monthly": "Keeping monthly bills low",
+            "balanced": "Balancing investment and growth",
+            "tech": "Investing in advanced technology",
+            "premium": "Creating a premium client experience",
+            "undecided": "Help me decide"
+          }
         }
       ]
+    },
+    "direction": {
+      "order": {
+        "lean": ["hands-on", "stock", "device"],
+        "strategic": ["hands-on", "device", "stock"],
+        "elevated": ["device", "stock", "hands-on"]
+      },
+      "lines": {
+        "over": "Machines for this start at {from} on our list, more than the {left} you have left to invest. Keep it in your vision, compare, or add it later.",
+        "lean-hands-on": "Since you’re starting lean, hands-on treatments leave more of your budget for rent and supplies.",
+        "lean-device": "This is a larger opening investment. Keep it in your vision, compare options, or add it later.",
+        "strategic-device": "A selective machine can sit beside your hands-on care. Compare it with what you have left to invest.",
+        "elevated-device": "You chose to build elevated. Worth exploring, with its room, power and supply checks.",
+        "startup": "A low opening cost, and keeping startup costs low matters most to you.",
+        "monthly": "Some machines for this come with monthly payments, and you want to keep monthly bills low.",
+        "tech": "You want to invest in advanced technology, so this one is worth exploring."
+      },
+      "lead": {
+        "lean": "Let’s protect your investment. We’ll start with hands-on treatments and essentials, so more of your budget stays free for rent and supplies.",
+        "strategic": "Let’s pair hands-on care with selective technology that fits what you can invest.",
+        "elevated": "Let’s explore advanced devices with their full cost in view: the opening price, monthly bills and room checks.",
+        "undecided": "We’ll keep every option open and show opening and monthly costs side by side while you decide.",
+        "capital": "Every treatment is checked against the {capital} you can put into opening.",
+        "noCapital": "Add what you can put into opening whenever you’re ready, and every treatment is checked against it."
+      }
     },
     "candles": [
       {

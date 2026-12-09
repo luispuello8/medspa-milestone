@@ -171,11 +171,14 @@ test('every published habit says where it was read and when, and Facials no long
 
 test('the Foundation pill counts the questions she answered; "not sure" is not an answer', () => {
   const g = guide(begin());
-  assert.equal(g.foundation.total, 12); assert.equal(g.foundation.answered, 11); assert.equal(g.foundation.complete, false);
-  assert.deepEqual(g.foundation.fields.filter(f => !f.answered).map(f => f.id), ['team']);
+  // Candle 00 (Build 175) added her opening strategy and what matters most: 14 questions.
+  assert.equal(g.foundation.total, 14); assert.equal(g.foundation.answered, 11); assert.equal(g.foundation.complete, false);
+  assert.deepEqual(g.foundation.fields.filter(f => !f.answered).map(f => f.id), ['team', 'strategy', 'priority']);
   const unsure = guide(begin(), { answers: A({ role: 'unsure', region: 'undecided' }) });
   assert.equal(unsure.foundation.answered, 9);
-  assert.equal(guide(begin(), { answers: A({ team: 'solo' }) }).foundation.complete, true);
+  assert.equal(guide(begin(), { answers: A({ team: 'solo' }) }).foundation.complete, false, 'Candle 00 still asks two questions');
+  const both = G.setFoundation(G.setFoundation(begin(), K, 'strategy', 'lean'), K, 'priority', 'startup');
+  assert.equal(guide(both, { answers: A({ team: 'solo' }) }).foundation.complete, true);
 });
 
 test('two answers can also be given inside the app: her opening date and her services', () => {
@@ -460,7 +463,7 @@ test('one plan, one guide: every part reads the same records, on a new plan and 
   [begin(), G.begin({}, D), vision(), lockedMenu(), finished()].forEach(p => {
     const g = guide(p);
     assert.deepEqual(g.parts.errors, []);
-    assert.deepEqual(g.parts.installed, ['inventory', 'ledger', 'visit', 'roadmap', 'profits', 'desk', 'safety', 'foundation', 'candles', 'blueprint', 'calendar', 'search', 'room', 'today', 'brand', 'sheet']);
+    assert.deepEqual(g.parts.installed, ['inventory', 'ledger', 'visit', 'roadmap', 'profits', 'desk', 'safety', 'foundation', 'direction', 'candles', 'blueprint', 'calendar', 'search', 'room', 'today', 'brand', 'sheet']);
     // The desk, the tiles and the order all hold roadmap items, by id.
     const ids = new Set(g.roadmap.items.map(i => i.id));
     g.desk.steps.concat(g.recommended, g.completedSteps).forEach(i => assert.ok(ids.has(i.id)));
@@ -523,7 +526,7 @@ test('each field says which write changes it, and only a choice is ever kept', (
   const good = G.setFoundation(begin(), K, 'region', 'Texas');
   assert.deepEqual(G.setFoundation(good, K, 'region', '<b>x</b>'), good);
   // Her license set in Services shows here as changed in the app.
-  const g = guide(G.setPlanningProfile(begin(), 'rn', 'solo'));
+  const g = guide(G.setFoundation(G.setFoundation(G.setPlanningProfile(begin(), 'rn', 'solo'), K, 'strategy', 'elevated'), K, 'priority', 'tech'));
   assert.deepEqual(['role', 'team'].map(id => { const f = g.foundation.fields.find(x => x.id === id); return [f.value, f.from]; }), [['rn', 'app'], ['solo', 'app']]);
   assert.equal(g.foundation.complete, true);
   // What is saved is checked on the way in, and is part of her backup: it holds choices, never her own words.

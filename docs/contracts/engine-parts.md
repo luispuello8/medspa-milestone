@@ -253,7 +253,7 @@ Completing an item uses the writes that already exist: `G.setStep` for a step, `
 | Field | Meaning |
 | --- | --- |
 | `foundation.answered`, `total`, `complete` | The pill: "Foundation 7/12" |
-| `foundation.fields[]` | `{ id, label, answered, value, from, edit, multi }`. `from` is `app`, `assessment` or empty. `edit` says which write changes it |
+| `foundation.fields[]` | `{ id, label, answered, value, from, edit, multi, choices? }`. `from` is `app`, `assessment` or empty. `edit` says which write changes it. `choices` (`[[id, words], ...]`) when the knowledge names the options: show these words, keep no copy |
 | `foundation.answers` | Her answers as they stand now. Read her state and her license here, never from the saved questionnaire |
 | `foundation.credited[]`, `creditedCount` | Steps done because of an answer. Say "Credited from Foundation", never "you completed" |
 | `foundation.owned[]`, `ownedCount` | What she said she already has |
@@ -262,6 +262,22 @@ Completing an item uses the writes that already exist: `G.setStep` for a step, `
 **Writes:** by the field's `edit`. `answer`: `G.setFoundation(plan, K, fieldId, value)`, a value or a list for `multi`; empty takes her change away. `profile`: `G.setPlanningProfile(plan, role, team)`. `services`: her Services tab. `date`: `G.setBlank(plan, K, 'opening_date', date)`. `G.foundationAnswers(answers, plan, K)` gives her current answers without building a guide.
 
 Her saved questionnaire answers are never edited: the app uses them to tell her plan from someone else's.
+
+Since Build 175 (Candle 00) the list has 14 fields: `strategy` (How you want to start: lean, strategic, elevated, undecided) and `priority` (What matters most: startup, monthly, balanced, tech, premium, undecided) were added, both `edit: 'answer'`, both with `choices`. "Help me decide" (`undecided`) is not counted as answered. Contract: `docs/contracts/candle-00.md`.
+
+### 3.6a `direction`: her treatments in the order her strategy gives them (Build 175)
+
+**Reads:** `g.direction` (`engine/parts/direction.js`). Nothing is hidden or blocked, nothing is saved, no product is recommended.
+
+| Field | Meaning |
+| --- | --- |
+| `direction.strategy`, `priority` | Her two Candle 00 answers, or `''` |
+| `direction.capital`, `left`, `knownOnly` | What she can put into opening (Money's number) and what is left after the costs already in her plan (`money.left`); `knownOnly` while other costs are unknown |
+| `direction.lead` | `{ reason, text }`: Ember's opening direction for the Foundation reveal and Today |
+| `direction.treatments[]` | Every treatment in order: `{ id, name, service, kind, need, from, monthly, fit, over, rank, reason, text, say }`. `kind` hands-on, device or stock. `from` the lowest price on our list for its machine. `fit` hands-on, in-plan, fits, stretches, confirm or no-budget. `text` is Ember's line; show it where `say` is true (each reason once) |
+| `direction.order`, `services` | The treatment ids in order, and the service ids in the order their first treatment appears |
+
+**Writes:** none of its own. Her answers: `G.setFoundation(plan, K, 'strategy' | 'priority', id)`. What she can invest: `G.setCapital(plan, amount)`. The words and the order per strategy are in `connect.direction` (guide.json).
 
 ### 3.7 `candles`: the four workspace candles
 
@@ -989,3 +1005,11 @@ Build 174 uses engine 1.8.47, guide 48 and plan format 15. Nothing new is saved.
 - **My Profits from My Menu.** The payback slip's "My Profits →" carries the pace she picked there (3, 5 or 8 a week). Profits opens on a typical week at that pace; her unsaved price and time edits stay.
 - **One editor per treatment.** Every way into a treatment on My Menu (the pencil, Set price, Set time, Money's Set price) opens `menu-drawer.js`, which gains "Remove from My Menu" (one confirm, `G.removeOffering`). `facial-draft.js` stays for add-ons, packages and bundles.
 - **Add a service.** The family names are the services' own names, as in Services and My Menu. When the visit time is missing, the button first reads "Set time for …" and takes her to the time box; a second tap adds it with "time later".
+
+## Build 175: Candle 00, My Foundation
+
+Build 175 uses engine 1.8.48, guide 49 and plan format 15. On December 9 the founder approved Candle 00 and chose to save two new answers with her other Foundation answers; what she can put into opening stays one number (Money's), after the cash she keeps aside.
+
+- **Two new Foundation answers.** `strategy` and `priority` in `connect.foundation.fields`, both `edit: 'answer'`, written with `G.setFoundation(plan, K, id, value)` and kept as choice ids in `plan.ext.foundation`. Each field gives its words as `choices`. My Profile now counts 14.
+- **The direction part** (section 3.6a): `g.direction`, her treatments in her strategy's order with one reason each for Ember. It reads `money.left`; it computes nothing new about money.
+- The screens, the 8 questions and the ceremony are in `docs/contracts/candle-00.md`.

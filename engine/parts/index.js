@@ -23,6 +23,7 @@ const INSTALL = {
   desk: require('./desk.js'),              // this week on Today, and the pace pill
   safety: require('./safety.js'),          // Service Safety: readiness items by service
   foundation: require('./foundation.js'),  // the questionnaire as a pill, and what it credited
+  direction: require('./direction.js'),    // Candle 00: her strategy and what matters most, as an order for her treatments and Ember's one line
   candles: require('./candles.js'),        // the four workspace candles
   blueprint: require('./blueprint.js'),    // the Launch Blueprint, assembled from all of the above
   calendar: require('./calendar.js'),      // her commitments as calendar events and a calendar file
