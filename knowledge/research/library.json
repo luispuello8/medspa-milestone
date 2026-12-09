@@ -1,6 +1,6 @@
 {
  "schemaVersion": "library-2",
- "id": "2026-12-03.library.17",
+ "id": "2026-12-09.library.18",
  "note": "The shared research library. Records point at each other by id. Rules and how to add to it: docs/contracts/knowledge-library.md. Filled from the drafts on chatgpt/candle-01-relational-research (cd68676, 302f611); what was and was not promoted is in docs/contracts/candle-01-research-review.md. Library 12 (December 1, 2026): individual Face Reality products with published retail prices, and the approach each facial line serves. Library 13 (December 1, 2026): eleven Christina masks and exfoliators with regular retail prices, and held photo references with no permission requested yet. Library 14 (December 2): fourteen more Christina masks and peels and the Face Reality Brighten-C Mask, all with published retail prices; Face Reality publishes three masks and no enzyme.",
  "sources": [
   {
@@ -3889,7 +3889,7 @@
    "focus": [
     "acne"
    ],
-   "orderingHint": "Acne Expert certification required"
+   "orderingHint": "Sells after Acne Expert certification"
   },
   {
    "id": "brand:skin-script",
@@ -4185,7 +4185,7 @@
    "approaches": [
     "hands-on"
    ],
-   "orderingHint": "License required · No minimum"
+   "orderingHint": "Sells to licensed pros · No minimum"
   },
   {
    "id": "brand:christina",

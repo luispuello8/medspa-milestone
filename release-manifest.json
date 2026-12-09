@@ -16,6 +16,26 @@
   },
   "builds": [
     {
+      "build": 167,
+      "date": "2026-12-09",
+      "by": "Claude",
+      "title": "Bug sweep after My Road, My Suite and the menu",
+      "review": "founder",
+      "engine": "1.8.45",
+      "guide": "2026-12-09.guide.47",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "A full sweep of the app at phone sizes (375 and 320 wide): every button on Today, My Road, Services, My Menu, Money and each part of My Suite, and at 375 every button inside the sheets they open. No errors, no broken pictures, nothing running off the side.",
+        "Fixed: two supplier lines said \"required\". Face Reality now reads \"Sells after Acne Expert certification\", and one brand reads \"Sells to licensed pros · No minimum\"."
+      ],
+      "known": [
+        "Two rows scroll sideways on purpose: the menu looks in Choose menu look, and the product types when you add your own product in Services."
+      ],
+      "toTest": [
+        "Services, Facials, Add to facials: the Face Reality line reads \"Sells after Acne Expert certification\"."
+      ]
+    },
+    {
       "build": 166,
       "date": "2026-12-09",
       "by": "Claude",

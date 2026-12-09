@@ -2885,3 +2885,18 @@ Screens only (engine 1.8.45, guide 46, no saved-data change). From ChatGPT's Ite
 - New `public/companion/menu-add-one.css`. The sheet is on the house pair; the card follows My Menu's type.
 **For ChatGPT (screens)** the add sheet no longer has `[data-record]` cards, `.mq-extras` or "Also offer as an add-on". Address its fields by name (`[name=name]`, `[name=amount]`, `[name=minutes]`).
 **Tested** `npm test`; all browser walks. `add-a-service` was rewritten for the new sheet: button states, nothing pre-ticked, published price as a chip only, the quick add-on, own product linked in the add-on's Edit, a saved treatment taken off, and nothing written past the 24-item limit. `menu-to-first-week` and `opening-guide` add one treatment at a time. Pictures in `docs/builds/166/` (375 px; checked at 320).
+
+### Claude | Build 167: bug sweep after Builds 165 and 166 (December 9)
+
+**Spec** the founder's order (December 9): finish the dial-pad / My Suite build and the menu polish, then a bug sweep.
+**How** a scripted sweep, starting from a fresh sample plan for every tap.
+- At 375 px: every visible button on Today, My Road, Services, My Menu, Money and My Suite (Safety, Inventory, Suppliers), then every button inside each sheet those taps open.
+- At 320 px: one level.
+- Each view was checked for page and console errors, leaked code text (undefined, NaN, null, [object Object]), em dashes, "must" and "required", sideways overflow and broken images.
+**Found and fixed**
+- Library 18 (`knowledge/research/library.json`), wording only: two `orderingHint`s said "required". They now read "Sells after Acne Expert certification" and "Sells to licensed pros · No minimum". For ChatGPT (research): please word new ordering terms the same way.
+**Checked, not bugs**
+- `.d-rail` (menu looks) and the `.fd-own-type` row scroll sideways inside their own scrollers.
+- "Add to menu" in Add an add-on stays `aria-disabled` until she picks one.
+- The device shelf in Edit treatment is disabled when no device is in her vision, and says so.
+**Tested** `npm test`; `mvp-acceptance` in Chrome and Safari's engine.
