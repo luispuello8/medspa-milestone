@@ -2939,3 +2939,7 @@ On Build 168, a rapid double-click on the final Add button could activate My Sui
 - `follow-up.js` decides "a sheet is coming back" when she taps Save, not after the sheet closes.
 **Check** `tests/browser/audit-fixes.cjs` part 7 simulates the busy phone and fails on Build 170 (record and step both open).
 **Tested** `npm test`; all browser walks; `mvp-acceptance` live in Chrome and Safari's engine.
+
+### Build 172 | Responsive sales page
+
+The sales page at /start uses a two-column offer and product preview at 1000 CSS pixels and wider. Tablets get wider features and calculator layouts from 700 pixels. Phones keep the original page order and full-width call to action. Desktop navigation jumps to the plan, calculator and questions. The same form uses the existing profit engine at every width. The page walk checks stacking and side-by-side placement alongside the existing price, attribution, comparison and calculator checks.

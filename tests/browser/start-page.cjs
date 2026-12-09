@@ -53,8 +53,17 @@ async function check(browser, width, want) {
   await page.goto(origin + '/start?src=reel_dec9');
   await page.waitForLoadState('load');
 
-  // The first screen does not wait for the engine.
-  assert.deepEqual(engine, [], 'engine loaded before she scrolled');
+  const layout = await page.evaluate(() => {
+    const hero = document.querySelector('.hero').getBoundingClientRect();
+    const plan = document.querySelector('.plan-section').getBoundingClientRect();
+    return {
+      heroRight: hero.right, heroBottom: hero.bottom, planLeft: plan.left, planTop: plan.top,
+      calculatorNear: document.querySelector('#calc').getBoundingClientRect().top <= innerHeight + 400
+    };
+  });
+  if (width >= 1000) assert(layout.planLeft >= layout.heroRight && layout.planTop < layout.heroBottom, 'desktop offer and product preview sit side by side');
+  else assert(layout.planTop >= layout.heroBottom - 1, 'the mobile and tablet preview follows the offer');
+  if (!layout.calculatorNear) assert.deepEqual(engine, [], 'engine loaded before the calculator was near the viewport');
 
   // No sideways scroll, no em dash in what she reads or hears.
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, 'sideways scroll');
@@ -99,7 +108,7 @@ async function check(browser, width, want) {
 
   // The bottom buy bar shows once the hero button has scrolled away.
   assert.equal(await page.locator('#dock').getAttribute('aria-hidden'), 'true');
-  await page.locator('#calc').scrollIntoViewIfNeeded();
+  await page.locator('#calc').evaluate(el => el.scrollIntoView({block:'start'}));
   await page.waitForFunction(() => document.getElementById('dock').classList.contains('show'));
 
   // The calculator: the engine's figures for the sample, then for her own numbers.
@@ -153,7 +162,7 @@ async function check(browser, width, want) {
   const want = expected();
   const browser = await chromium.launch({channel: process.env.PW_CHANNEL || undefined});
   try {
-    for (const width of [375, 430, 1280]) {
+    for (const width of [320, 375, 430, 820, 1000, 1280, 1440]) {
       await check(browser, width, want);
       console.log(width + ' px passed: sections in order, buy buttons to /assessment?src=, no sideways scroll, no em dash, real table, bottom bar, engine loads near the calculator, calculator equals G.profits.');
     }

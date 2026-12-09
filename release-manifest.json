@@ -16,6 +16,23 @@
   },
   "builds": [
     {
+      "build": 172,
+      "date": "2026-12-09",
+      "by": "ChatGPT",
+      "title": "Desktop and phone layouts for the sales page",
+      "review": "founder",
+      "engine": "1.8.46",
+      "guide": "2026-12-09.guide.48",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "On a computer, /start shows the opening offer beside the four app screens. The calculator, comparison and questions use the wider page. On a phone, each section follows the last in one column."
+      ],
+      "known": [],
+      "toTest": [
+        "Open /start on a phone and a laptop. Try the profit calculator and follow Build my opening plan to the assessment."
+      ]
+    },
+    {
       "build": 171,
       "date": "2026-12-09",
       "by": "Claude",

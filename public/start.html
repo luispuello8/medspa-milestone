@@ -130,15 +130,82 @@
   .dock.show { transform: none; }
   .dock .btn { max-width: 520px; margin: 0 auto; }
   @media (prefers-reduced-motion: reduce) { .dock { transition: none; } }
+  .start-nav { display: none; }
+  .start-nav a { color: var(--sage-dark); text-decoration: none; font-size: 14px; font-weight: 600; }
+  .start-nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+  @media (min-width: 700px) {
+    main { max-width: 1328px; padding: 0 clamp(28px, 4.6vw, 72px) 48px; }
+    .masthead { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+    .start-nav { display: flex; gap: clamp(16px, 2.2vw, 34px); }
+    section { margin-top: 56px; scroll-margin-top: 24px; }
+    .hero { max-width: 690px; padding-top: 16px; }
+    h1 { font-size: clamp(40px, 3.9vw, 54px); line-height: 1.09; letter-spacing: -.035em; text-wrap: balance; }
+    h2 { font: 600 clamp(27px, 2.45vw, 36px)/1.17 var(--serif); letter-spacing: -.025em; }
+    .hero .btn, .cmp .btn, .closing .btn { width: fit-content; padding-inline: 28px; }
+    .hero .small { text-align: left; }
+    .plan-section { padding: 24px; border: 1px solid #d6ded1; border-radius: 22px; background: #eaf0e6; }
+    .plan-section h2 { margin-bottom: 14px; }
+    .plan { background: transparent; border: 0; padding: 0; }
+    .plan .label { color: var(--sage-dark); font-size: 11px; letter-spacing: .1em; }
+    .plan ol { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-top: 12px; }
+    .plan li, .plan li:first-child { display: grid; grid-template-columns: minmax(0,1fr) minmax(60px,34%); grid-template-rows: auto 1fr; gap: 8px; padding: 14px; border: 1px solid #d6ded1; border-radius: 12px; background: var(--white); }
+    .plan .num { width: 25px; height: 25px; font-size: 11px; }
+    .plan .tx { grid-row: 2; }
+    .plan .tx b { font-size: 15px; }
+    .plan .tx span { font-size: 13px; }
+    .plan img { grid-area: 1 / 2 / 3 / 3; align-self: center; width: 100%; max-width: 102px; border-radius: 6px; }
+    .plan-section .tagline { font-size: 19px; margin-top: 16px; }
+    .plan-section > .small { margin-top: 4px; font-size: 12px; }
+    .demo { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); }
+    .demo .cap { grid-column: 1 / -1; padding: 18px 24px; font: 600 27px/1.2 var(--serif); }
+    .calc { padding: clamp(20px,2.5vw,36px); }
+    .lockwrap { min-width: 0; min-height: 100%; }
+    .lockwrap img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+    .lock .btn { width: auto; }
+    .list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); overflow: hidden; }
+    ul.list li { padding: 17px 22px; }
+    ul.list li:nth-child(2) { border-top: 0; }
+    ul.list li:nth-child(even) { border-left: 1px solid var(--line); }
+    .now { padding: 22px 28px; }
+    .steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
+    .steps li { margin: 0; }
+    .cmp { padding: 28px; display: grid; grid-template-columns: minmax(0,1.4fr) minmax(240px,1fr); column-gap: 36px; align-content: center; }
+    .cmp h2, .cmp .sub { grid-column: 1 / -1; }
+    .cmp table { grid-column: 1; grid-row: 3 / 6; }
+    .cmp .price-panel { grid-column: 2; align-self: end; margin: 0; padding: 26px 12px; }
+    .cmp .btn { grid-column: 2; align-self: center; justify-self: center; margin-top: 12px; }
+    .cmp .small { grid-column: 2; }
+    .lower-grid { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: clamp(32px,6vw,96px); }
+    .why { border: 0; padding: 0; }
+    .closing { text-align: center; border-top: 1px solid var(--line); padding-top: 38px; }
+    .closing .btn { margin-inline: auto; }
+    .dock { left: auto; right: max(24px,calc((100vw - 1240px)/2)); bottom: 16px; padding: 0; border: 0; background: transparent; border-radius: 12px; box-shadow: 0 5px 20px #29352426; transform: translateY(calc(100% + 24px)); }
+    .dock.show { transform: none; }
+    .dock .btn { min-height: 50px; font-size: 16px; }
+    main { padding-bottom: 92px; }
+  }
+  @media (min-width: 1000px) {
+    .intro { display: grid; grid-template-columns: minmax(0,.98fr) minmax(0,1.02fr); gap: clamp(30px,4vw,66px); align-items: center; padding: clamp(40px,4.6vw,68px) 0 0; }
+    .hero { padding: 0; }
+    .hero .eyebrow { margin: 0 0 16px; max-width: 34ch; }
+    .hero .lead { max-width: 40ch; margin: 20px 0 24px; }
+    .intro .plan-section { margin: 0; }
+  }
 </style>
 </head>
 <body>
 <main>
+  <header class="masthead">
   <div class="brand">
     <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h5v-4h5v-4h5V8" fill="none" stroke="#c9a05f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="4.5" r="2" fill="#c9a05f"/></svg>
     Medspa Milestone
   </div>
 
+  <nav class="start-nav" aria-label="On this page"><a href="#together">Your plan</a><a href="#calc-title">Profit calculator</a><a href="#faq">Questions</a></nav>
+  </header>
+
+  <div class="intro">
+  <div class="hero">
   <!-- 1. Hero -->
   <p class="eyebrow">For NPs and estheticians opening their first facial room</p>
   <h1>Before you spend thousands opening your own spa, spend $89 making a plan.</h1>
@@ -148,8 +215,10 @@
   <a class="btn" id="buy" href="/assessment?src=start" data-buy>Build my opening plan <span class="price">$89</span></a>
   <p class="small strong">One payment. 12 months of access. No subscription.</p>
 
+  </div>
+
   <!-- 2. The connected experience -->
-  <section aria-labelledby="together">
+  <section class="plan-section" aria-labelledby="together">
     <h2 id="together">See how your decisions come together.</h2>
     <div class="plan card">
       <p class="label">Your personalized opening plan</p>
@@ -163,6 +232,8 @@
     <p class="tagline">Your business. Your decisions. One plan.</p>
     <p class="small">Real screens from the app. Sample numbers.</p>
   </section>
+
+  </div>
 
   <!-- 3. Financial proof, live. The numbers come from the app's own engine (G.profits, the math behind
        Money > Profits), run on a sample plan made with the engine's own writes. The page does no math of its own. -->
@@ -254,6 +325,7 @@
     </div>
   </section>
 
+  <div class="lower-grid">
   <!-- 8. Why we built this -->
   <section class="why" aria-labelledby="why">
     <p class="label">Why we built this</p>
@@ -275,8 +347,10 @@
     <details><summary>Does it work on my phone?</summary><p>Yes. It is made for your phone first, and works on a computer too.</p></details>
   </section>
 
+  </div>
+
   <!-- 10. Final call -->
-  <section aria-labelledby="final">
+  <section class="closing" aria-labelledby="final">
     <h2 id="final">Open with a plan, not a guess.</h2>
     <a class="btn" href="/assessment?src=start" data-buy>Build my opening plan <span class="price">$89</span></a>
     <ul class="trust"><li>One payment</li><li>Works on your phone</li><li>No patient data</li></ul>
