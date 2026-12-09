@@ -150,7 +150,7 @@
     const title = extrasOnly ? 'Add an add-on' : 'Add a service';
     const sheet = host.openSheet(title,
       '<form class="md-form tm-inline-form md-add mq-batch"><header><div><small data-eyebrow></small><h2>'+title+'</h2></div>'+c.menuClose()+'</header>'+
-      '<section class="md-families"><p class="md-label">Service family</p><div class="mq-family"><div class="mq-rail" role="group" aria-label="Service families"></div>'+
+      '<section class="md-families"><p class="md-label">Service family</p><div class="mq-family"><div data-category-filter class="mq-rail" role="group" aria-label="Service families"></div>'+
       '<button type="button" data-filter-families aria-expanded="false">Filter</button></div><div class="mq-filter-list" hidden></div></section>'+
       (extrasOnly?'':'<section class="md-quick"><p class="md-label">Quick add · Tap multiple</p><div class="md-names" lang="en"></div><button type="button" class="mmv-text" data-more></button></section>'+
       '<section><div class="mq-section-head"><h3 data-selected>Selected treatments</h3><button type="button" class="mmv-text" data-jump-extras>Add-ons ↓</button></div><div data-records></div><button type="button" class="mmv-text" data-custom>+ My own treatment</button></section>')+

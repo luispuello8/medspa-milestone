@@ -97,7 +97,7 @@
       const browsing = !brand && !filter.category;
       const brandBar = browsing || brand ? '' : '<button type="button" class="fd-brand-bar" data-v-action="brand-pick" aria-label="'+e('Brand: '+(brand?brand.name:'All brands')+'. Change')+'">'+
         (brand?components.brandMark(brand.name):'')+'<span><strong>'+e(brand?brand.name:'All brands')+'</strong><small>'+(brand?inBrand.length+(inBrand.length===1?' product':' products'):brands.length+' brands')+'</small></span><em>Change</em></button>';
-      const filters = '<div class="fd-filters">' + brandBar + '<div class="fd-type-options" role="group" aria-label="Filter by product type">' + chips +
+      const filters = '<div class="fd-filters">' + brandBar + '<div data-category-filter class="fd-type-options" role="group" aria-label="Filter by product type">' + chips +
         (more ? '<button type="button" class="fd-filter-icon" data-v-action="type-pick" aria-label="More product types"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 7h8m5 0h5M3 17h3m5 0h10"/><circle cx="13.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button>' : '') +
         '</div></div>';
       const limit = filter.batch * shelfPageSize;
@@ -217,7 +217,7 @@
     }
     const filterIcon = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 7h8m5 0h5M3 17h3m5 0h10"/><circle cx="13.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg>';
     function kindChips(c, state) {
-      return '<div class="fd-filters"><div class="fd-brand-row"><div class="fd-type-options fd-kind-chips" role="group" aria-label="Filter by treatment">' +
+      return '<div class="fd-filters"><div class="fd-brand-row"><div data-category-filter class="fd-type-options fd-kind-chips" role="group" aria-label="Filter by treatment">' +
         [{id:'',name:'All'},...c.parts].map(x => action(shortKind(x.name),'service-kind',x.id,{pressed:x.id === (state.kind || '')})).join('') + '</div>' +
         (c.brands.length > 1 ? '<button type="button" class="fd-filter-icon'+(state.brand?' is-on':'')+'" data-v-action="service-brand-pick" aria-label="'+e(state.brand?'Brand: '+(c.brands.find(b => b.id === state.brand)?.name||'')+'. Change':'Filter by brand')+'">'+filterIcon+'</button>' : '') + '</div></div>';
     }
@@ -232,7 +232,7 @@
       if (brands.length < 2) return '';
       const shown = brands.slice(0,3), current = brands.find(b => b.id === state.brand);
       if (current && !shown.includes(current)) shown.splice(2,1,current);
-      return '<div class="fd-filters"><div class="fd-brand-row"><div class="fd-type-options fd-brand-chips" role="group" aria-label="Filter by brand">' +
+      return '<div class="fd-filters"><div class="fd-brand-row"><div data-category-filter class="fd-type-options fd-brand-chips" role="group" aria-label="Filter by brand">' +
         [{id:'',name:'All'},...shown].map(b => action(b.name,'service-brand',b.id,{pressed:b.id === (state.brand || '')})).join('') + '</div>' +
         (brands.length > shown.length ? '<button type="button" class="fd-filter-icon" data-v-action="service-brand-pick" aria-label="More brands"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 7h8m5 0h5M3 17h3m5 0h10"/><circle cx="13.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button>' : '') + '</div></div>';
     }
@@ -290,7 +290,7 @@
       if(!items.some(item=>keyOf(item)===chosen))chosen='';
       for(const item of items)counts.set(keyOf(item),(counts.get(keyOf(item))||0)+1);
       const filter=(label,id,count)=>action(label+' ('+count+')','collection-category',id,{pressed:id===chosen});
-      const filters=counts.size>1 ? '<div class="fd-shelf-filters" role="group" aria-label="Filter saved skincare">'+filter('All','',items.length)+
+      const filters=counts.size>1 ? '<div data-category-filter class="fd-shelf-filters" role="group" aria-label="Filter saved skincare">'+filter('All','',items.length)+
         Array.from(counts,([key,count])=>filter(kindLabels[key]||key,key,count)).join('')+'</div>' : '';
       const matching=items.filter(item=>!chosen || keyOf(item)===chosen);
       const rows=matching.map((item,index)=>{

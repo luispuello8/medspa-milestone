@@ -33,7 +33,7 @@
     confirmKnownTask(id){
       const g=ui.guide(),item=g.roadmap.items.find(i=>i.id===id),known=ui.G.taskConfirmation(g,id);
       if(!known || !item || item.done || item.state==='skipped')return false;
-      const sheet=ui.sheet(item.title,ui.lockedContext(g)+'<p>'+known.answers.map(ui.esc).join(' · ')+'</p><h3>Does this look done?</h3><button class="cx-button primary" data-confirm-known>Yes, mark done</button> <button class="c-text" data-edit-known>Edit</button>');
+      const sheet=ui.sheet(item.title,ui.lockedContext(g)+'<p>'+known.answers.map(ui.esc).join(' · ')+'</p><h3>Does this look done?</h3><button class="cx-button primary" data-confirm-known>Yes, mark done</button> <button class="c-text" data-edit-known>Edit</button>', 'compact');
       sheet.querySelector('[data-confirm-known]').onclick=()=>{
         if(!host.canWrite())return;
         const current=ui.G.taskConfirmation(ui.guide(),id);
@@ -58,8 +58,8 @@
       return '<div class="ms-readiness"><span>Launch readiness <strong>'+g.homeJourney.readiness+'/100</strong></span><span>'+g.homeJourney.lit+' of 7 candles lit</span></div>';
     },
     page: html => '<article class="cx-page">' + html + '</article>',
-    sheet(title, body) {
-      return host.openSheet(title, '<div class="cx-sheet"><div class="cx-sheet-head"><h2>' + ui.esc(title) + '</h2><button type="button" class="cx-close" aria-label="Close" data-act="close">×</button></div>' + body + '</div>', true);
+    sheet(title, body, size) {
+      return host.openSheet(title, '<div class="cx-sheet"><div class="cx-sheet-head"><h2>' + ui.esc(title) + '</h2><button type="button" class="cx-close" aria-label="Close" data-act="close">×</button></div>' + body + '</div>', size);
     },
     form(title, body, label, save) {
       const sheet = ui.sheet(title, '<form>' + body + '<button type="submit" class="cx-button primary wide">' + ui.esc(label) + '</button></form>');

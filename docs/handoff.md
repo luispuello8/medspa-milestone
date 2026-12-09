@@ -2772,3 +2772,11 @@ From Build 153 on branch `chatgpt/editable-opening-plan`. The founder can add, c
 **Your Build 154 and mine.** We both built it the same afternoon. Lu approved my pictures, so test runs my code (merge commit, nothing of yours force-pushed). From yours I kept the client menu preview ("Preview client menu" under Candle 02, read-only sheet) and your PRODUCT-BRIEF note.
 
 **Left for you, if you want them:** the lock styles in `menu-finish.css` (`.tm-done`, `.vf-unlock-row`, `.vf-complete`) and `emberSeal` in `components.js` are no longer used.
+
+## Build 155 · Mobile interaction audit
+
+The optional inventory question and removal confirmations now use a compact card over the visible page. Connected sheets size to their content, with tall layouts for Opening inventory and Edit Today. The sheet handle and heading accept a downward swipe. A cancelled or horizontal gesture keeps the sheet open. Money fields use a phone-sized editing font, with pinch zoom available.
+
+Today, service and brand pickers, My Menu, Money, and My Milestone use the shared category control. Money category selection changes the visible costs while its total still reflects the plan. The test build bar lets testers copy or share a report with the current build, section and viewport. The tester chooses where to send it.
+
+Run npm run test:mobile with Playwright Core and Chrome installed. Set PW_ENGINE=webkit for WebKit. Edit Today keeps the final choice above its Save Today button. Shared screen files released for integration.
