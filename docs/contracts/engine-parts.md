@@ -961,3 +961,14 @@ Build 156 uses engine 1.8.44, guide 45 and plan format 15. Nothing new is saved.
 - The numbers are planning guesses, in guide.json `connect.roadmap.pace` with a note saying so: 45 minutes a day, approvals 21 days, shipping 14, inspections 45, a quarter more for real life, Ahead at 28 days and three quarters of the work.
 
 **Screens.** The Today Timing tile shows `pace.text` (never a fallback "On track") with `data-tone` for green Ahead and clay Behind, and the countdown in days under two weeks ("3 days to go"). The road's pace pill does the same. Profits names each treatment on her opening menu that is not counted yet (unpriced, unfinished or missing a product) under the counted cards, with its picture and one button that opens it in My Menu.
+
+## Build 157: Add a service tiles, and six fixes from the full browser check
+
+Build 157 uses engine 1.8.45, guide 46 and plan format 15. Nothing new is saved.
+
+- **Ledger.** With an opening inventory, only room and skincare lines without a paid, quoted or ordered figure are placeholders. A `devices` line (a machine she picked, or one her menu uses: the Build 103 rule) keeps its row until an inventory record holds the same need.
+- **Ask and wait sheet.** A reply she logged (`G.saveMilestoneAnswer` state `answered` on the waiting question) with no open follow-up keeps `stand` on `'wait'`; the waiting field is labelled `connect.sheet.copy.replyLabel` ("Their reply") and shown open, and `said.wait` is `copy.replied`. A reply never completes the task. `sheetSave` with `stand: 'none'` clears that answered entry (back to the start); My Decision Log keeps it.
+- **Purchase total.** The Ask and wait sheet's done amount that completes a staged purchase step falls back to the purchase itself (`orderLine`, as `fieldOf` since 1.8.40) when Money lists her products one by one.
+- **File sheets.** `connect.sheet.file['comp:waste']` gives the sharps arrangement its monthly cost box (`cost:waste`, action `quote`).
+
+**Screens.** Add a service (ChatGPT's `menu-quick-add.js`, adapted by Claude): From Services picture tiles replace the linked-items checklist, add-ons open inline in the same card, saved items tap off through one confirm (`G.removeOffering`). `menu-drawer.js` and `follow-up.js` no longer check `myMenu.locked`. `undo-toast.js` compares against the plan as saved (the save step returns a synced copy). The profile menu has My Practice. All 39 browser walks are current and pass.

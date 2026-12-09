@@ -16,6 +16,39 @@
   },
   "builds": [
     {
+      "build": 157,
+      "date": "2026-12-08",
+      "by": "Claude",
+      "title": "Add a service: tap, price, add. Six fixes found by the full check",
+      "review": "founder",
+      "engine": "1.8.45",
+      "guide": "2026-12-08.guide.46",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Add a service: a treatment shows the products and devices it uses as picture tiles under From Services. Your skincare starts selected; one tap links or unlinks.",
+        "Add-ons open right in place with the same card: name, price, time, and From Services tiles. No second sheet.",
+        "Anything marked On your menu can be tapped off. It asks once, then takes it off and keeps your other choices.",
+        "The pencil on a treatment in Services opens it in My Menu again, and Add a package works on older plans.",
+        "Undo works again after adding a service from search, adding to This week, and saving a price in Profits.",
+        "A machine you picked, or one your menu uses, stays in To open and in your total.",
+        "A reply you log from Today stays on the task as Their reply. The task stays on Asked until you tap Answered.",
+        "The sharps pickup arrangement has a box for its monthly cost, and Ask about the first order has its order total box again.",
+        "My Practice (your opening guide, brand kit and documents) is in the profile menu."
+      ],
+      "known": [
+        "Hydrating facial and Acne-focused facial start without a suggested price or time until sourced numbers are in.",
+        "The waiting times behind Timing are still planning guesses.",
+        "Money rows for insurance, rent and utilities still show a plain symbol instead of a picture."
+      ],
+      "toTest": [
+        "My Menu, Add a service: tap Signature facial. Your products show as picture tiles, already selected. Tap one off and on.",
+        "Tap an add-on such as LED Light: its card opens in place. Add a price and tap Add to menu.",
+        "Tap something marked On your menu, answer Take it off, and check it is gone from My Menu.",
+        "Search for a service, tap + Add, then Undo on the message: it comes back off.",
+        "Open your profile picture, top right: My Practice is in the list."
+      ]
+    },
+    {
       "build": 156,
       "date": "2026-12-08",
       "by": "Claude",

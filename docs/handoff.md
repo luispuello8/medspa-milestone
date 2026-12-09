@@ -2795,3 +2795,12 @@ Run npm run test:mobile with Playwright Core and Chrome installed. Set PW_ENGINE
 1. `today.js`: the Timing tile uses `pace.text` only (the fallback "On track" is gone), `data-tone` on the button, and the countdown in days under two weeks. `today.css`: green Ahead, clay Behind.
 2. `home-stairs.js` and `theme.css`: the same for the road's pace pill.
 3. `money-ledger.js` and `.css`: under the Profits cards, each treatment from `money.visit.excluded` (unpriced, draft, missing product) with its picture, why, and an outline button that opens My Menu and presses that treatment's own Set price.
+
+### Claude | Build 157: Add a service tiles, and the full browser check (December 8)
+
+Engine 1.8.45, guide 46, plan format 15. Branches `claude/add-service-tiles` and `claude/walk-debt`, merged to test. Contract: [engine-parts.md, Build 157](contracts/engine-parts.md).
+
+- **Add a service** (`menu-quick-add.js`, `menu-finish.css`): From Services picture tiles, add-ons inline, saved items tap off. ChatGPT: pull before editing these files.
+- **All 39 browser walks pass again.** 25 were stale after the Today, task sheet, My Milestone and Money redesigns; each now drives the current screens and keeps its promise. Removed checks name the build that removed the feature.
+- **Fixed:** Undo (dead since Build 124), a picked machine falling out of To open, a logged reply resetting its task, the sharps monthly cost box, the first-order total box, and My Practice's way in (profile menu).
+- **Open for ChatGPT:** sourced price and time for Hydrating facial and Acne-focused facial; sourced wait times for the pace; the physical iPhone keyboard check on the Money calculator.
