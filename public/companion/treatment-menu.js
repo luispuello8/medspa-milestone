@@ -162,6 +162,13 @@
         '<p class="tm-plate-sub"><i></i><span>Treatment Menu</span><i></i></p>'+(editable?'<button class="tm-style-link" type="button" data-act="decide" data-v="dec:brand-feel">'+c.e(style?.label || 'Choose menu look')+'</button>':'')+'</header>';
     }
     const heading=title=>'<div class="tm-cat-head"><h2>'+c.e(title)+'</h2></div>';
+    /* The menu as print, for the client preview: every ready service by category, then add-ons, bundles and packages. No tools on it. */
+    function printed(vision){
+      const listed=sorted(vision.offerings.filter(ready));
+      const groups=options(vision).map(s=>[s.name,listed.filter(o=>o.service===s.id&&o.kind==='treatment')]);
+      groups.push(['Add-ons',listed.filter(o=>o.kind==='enhancement')],['Bundles',listed.filter(o=>o.kind==='bundle')],['Packages',listed.filter(o=>o.kind==='package')]);
+      return groups.filter(([,items])=>items.length).map(([name,items])=>'<section class="tm-cat">'+heading(name)+items.map(o=>card(o,vision,false)).join('')+sharedBlock(items,name)+'</section>').join('');
+    }
     /* Once a treatment is priced and timed her menu counts (Build 154: nothing is locked): the payback slip sits on top. */
     function paybackFigures(){
       const preview=host.G.menuPayback(host.guide(),{perWeek:paybackPace});
@@ -224,7 +231,8 @@
         hint='<button type="button" class="tm-lock-hint'+(counts?' is-note':'')+'" id="tm-lock-hint" data-v-action="'+act+'" data-v-id="'+e(first.id)+'"><span>'+e(text)+'</span><b>'+(act==='menu-set-price'?'Set price':'Open')+' ›</b></button>';
       }
       else if(!counts)hint='<p class="tm-lock-hint" id="tm-lock-hint">Save a treatment with a price and visit time to see your numbers.</p>';
-      const seal=counts?'<div class="tm-seal">'+host.candle(true,'is-mini')+'<strong>Candle 02 · Menu ready</strong><small>Synced to Money</small></div>':'';
+      // ChatGPT's Build 154: her client menu, read-only, one tap away once her menu counts.
+      const seal=counts?'<div class="tm-seal">'+host.candle(true,'is-mini')+'<strong>Candle 02 · Menu ready</strong><small>Synced to Money</small><button type="button" class="mmv-text tm-preview" data-v-action="menu-preview">Preview client menu</button></div>':'';
       return '<div class="mmv-content tm-menu tm-studio tm-bound vf-editing">'+(counts?paybackSlip():'')+'<div class="vf-binding"><div class="tm-sheet">'+plate(host.canWrite())+cats+quickAdd+extras+savedSets+seal+'</div></div>'+(hint?'<div class="mm-vision-dock vf-build-dock has-hint">'+hint+'</div>':'')+'</div>';
     }
     function render(raw){
@@ -260,6 +268,7 @@
     }
     function act(cmd,raw,redraw,button){
       const vision=menuVision(raw);
+      if(cmd==='menu-preview'){host.openSheet('Client menu','<div class="tm-menu tm-studio tm-client"><div class="tm-sheet">'+plate(false)+printed(vision)+'</div></div>');return true;}
       if(cmd==='menu-pace'){
         const pace=Number(button.dataset.vId);
         if(![3,5,8].includes(pace))return true;

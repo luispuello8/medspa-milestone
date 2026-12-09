@@ -26,8 +26,9 @@
       "library": "2026-12-03.library.17",
       "whatsNew": [
         "Services and My Menu have no lock. Add, change or remove a service or a treatment whenever you want.",
-        "Services: once your vision is saved, Candle 01 is lit and stays lit. Adjust, the pencil on each pick and + Add or edit services are always there, and the main button goes to My Menu.",
+        "Services: once your vision is saved, Candle 01 is lit and stays lit. Adjust, the pencil on each pick and + Add or edit services are always there. The main button is a slim Finished pill: the first tap saves your vision, after that it opens My Menu.",
         "My Menu: Candle 02 lights as soon as one treatment has a price and a visit time. The payback estimate shows at the top from then on.",
+        "Under Candle 02, Preview client menu shows your menu the way a client reads it, with no tools on it (from ChatGPT's Build 154).",
         "A treatment still missing a price or a time is named once at the bottom, with a button to fix it. It stays out of your numbers until it is finished.",
         "Money, Service Safety and Today follow your menu as it stands. Change a price and Money asks you to review your numbers once, right away."
       ],
@@ -38,7 +39,8 @@
       "toTest": [
         "Open Services. There is no Lock my vision or Unlock to edit. Tap Adjust on a service, change something, and come back: it is saved.",
         "Open My Menu. There is no lock seal. Change a price, then open Money: your numbers use the new price and ask for one review.",
-        "Add a new treatment without a price. The bottom of My Menu names it with Set price. Remove it and the note goes away."
+        "Add a new treatment without a price. The bottom of My Menu names it with Set price. Remove it and the note goes away.",
+        "In My Menu, tap Preview client menu under Candle 02. The sheet shows your menu with no pencils or buttons."
       ]
     },
     {

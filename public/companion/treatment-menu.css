@@ -342,3 +342,5 @@
 .tm-studio .tm-sheet:has(+.tm-mode) {margin-bottom:0;}
 .tm-studio .tm-mode {position:relative;bottom:auto;display:grid;grid-template-columns:1fr;justify-items:center;gap:4px;margin:-23px 0 12px;}
 
+/* Build 154: Preview client menu, a quiet link under Candle 02 (ChatGPT's preview, kept). */
+.tm-seal .tm-preview {min-height:44px;margin-top:6px;padding:0 10px;border:0;background:none;color:#6e4052;font:600 14px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
