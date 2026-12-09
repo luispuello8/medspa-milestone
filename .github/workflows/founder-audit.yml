@@ -1,59 +1,41 @@
-name: Founder staging audit
+name: Verify founder audit release
 on:
   push:
     branches: [chatgpt/founder-audit-168]
 permissions:
   contents: read
 jobs:
-  sample-walk:
+  verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 15
+    env:
+      PLAYWRIGHT_MODULE: /tmp/audit-tools/node_modules/playwright
+      PW_CHANNEL: chrome
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: 7d540ed2797c276aedafa065072d89c597e02bfa
           persist-credentials: false
-      - name: Read staging version
-        run: curl -fsS --max-time 20 https://test.medspamilestone.com/build.json | tee /tmp/staging.json && node -e "const b=require('/tmp/staging.json'); console.log('Served build', b.build, 'commit', b.commit)"
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
+      - name: Read and compare deployed test identity
+        id: staging
+        run: |
+          curl -fsS --max-time 20 "https://test.medspamilestone.com/build.json?qa=${GITHUB_RUN_ID}" > /tmp/served.json
+          node -e "const b=require('/tmp/served.json'); console.log('served',b.build,b.commit,'candidate',process.argv[1]);require('fs').appendFileSync(process.env.GITHUB_OUTPUT,'matches='+(b.commit===process.argv[1])+'\n')" "$(git rev-parse HEAD)"
       - run: npm install --prefix /tmp/audit-tools playwright@1.55.0 && /tmp/audit-tools/node_modules/.bin/playwright install --with-deps chromium webkit chrome
-      - name: Exercise fresh browser contexts on staging
-        env:
-          PLAYWRIGHT_MODULE: /tmp/audit-tools/node_modules/playwright
-          MM_TEST_STAGING: '1'
+      - name: Deployed acceptance walk in both engines
         run: |
-          node tests/browser/mvp-acceptance.cjs
-          ENGINE=webkit node tests/browser/mvp-acceptance.cjs
-      - name: Check the menu and five tabs on the deployed sample
-        env:
-          PLAYWRIGHT_MODULE: /tmp/audit-tools/node_modules/playwright
-          MM_TEST_STAGING: '1'
+          MM_TEST_STAGING=1 node tests/browser/mvp-acceptance.cjs
+          MM_TEST_STAGING=1 ENGINE=webkit node tests/browser/mvp-acceptance.cjs
+      - name: Double-tap regression on the deployed matching release
+        if: steps.staging.outputs.matches == 'true'
+        run: MM_TEST_STAGING=1 node tests/browser/add-a-service.cjs
+      - name: Desktop WebKit with motion and local start-page browser checks
         run: |
-          mkdir -p "$RUNNER_TEMP/founder-images"
           python3 - <<'PY'
           from pathlib import Path
-          baseline = Path("tests/browser/mobile-interactions.cjs").read_text()
-          baseline = baseline.replace("const origin = 'https://studio.test'", "const origin = 'https://test.medspamilestone.com'")
-          baseline = baseline.replace("await page.route('**/*'", "if (!process.env.MM_TEST_STAGING) await page.route('**/*'")
-          at = "await page.setViewportSize({width,height});"
-          baseline = baseline.replace(at, at + """
-                    """)
-          at = "return Math.abs(bar.bottom-(visualViewport.offsetTop+visualViewport.height))<=2;"
-          ix = baseline.index("});", baseline.index(at))+3
-          baseline = baseline[:ix]+"""
-                    if(width===375 && height===820 && ['today','myMenu'].includes(id)){
-                      await page.screenshot({path:process.env.RUNNER_TEMP+'/founder-images/'+process.env.PW_ENGINE+'-'+id+'-375.png'});
-                    }
-          """+baseline[ix:]
-          Path("tests/browser/.live-nav.cjs").write_text(baseline)
+          script=Path('tests/browser/add-a-service.cjs').read_text().replace('const {chromium}', 'const {webkit:chromium}').replace("chromium.launch({channel:process.env.PW_CHANNEL || 'chrome'})","chromium.launch()")
+          script=script[:script.rindex('(async()=>{')]+"""(async()=>{const b=await chromium.launch();try{await check(b,1280,'no-preference');await check(b,1280,'reduce')}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});"""
+          Path('tests/browser/.audit-webkit-desktop.cjs').write_text(script)
           PY
-          for engine in chromium webkit; do
-            PW_ENGINE="$engine" node tests/browser/.live-nav.cjs
-          done
-          node tests/browser/add-a-service.cjs
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: scrolled-viewport-screenshots
-          path: ${{ runner.temp }}/founder-images
+          node tests/browser/start-page.cjs
+          node tests/browser/.audit-webkit-desktop.cjs
