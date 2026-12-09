@@ -1,0 +1,113 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{--ivory:#faf7f2;--white:#fffdf9;--ink:#35332e;--muted:#5f5b53;--sage:#64795d;--sd:#506449;--ss:#e8eee4;--gold:#c9a05f;--line:#dedbd1;--blush:#f6eeeb;--plum:#7a4257}
+*{box-sizing:border-box}body{margin:0;background:var(--ivory);color:var(--ink);font:400 18px/1.5 "Liberation Sans",Arial,sans-serif;width:430px}
+main{padding:22px 22px 40px}
+.brand{font-weight:700;font-size:14px;letter-spacing:.06em;color:var(--sd)}
+.eyebrow{margin:24px 0 8px;font-size:15px;font-weight:700;color:var(--sd)}
+h1{font:700 38px/1.1 "Liberation Serif",Georgia,serif;margin:0 0 12px}
+h2{font:700 23px/1.25 "Liberation Sans",Arial;margin:0 0 14px}
+.lead{font-size:20px;margin:0 0 18px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;height:58px;border-radius:10px;background:var(--sage);color:#fff;font-weight:700;font-size:19px}
+.btn span{padding-left:10px;border-left:1px solid rgba(255,255,255,.5)}
+.small{font-size:14.5px;color:var(--muted);text-align:center;margin:10px 0 0}
+section{margin-top:38px}
+.trust{display:flex;justify-content:center;gap:14px;font-size:13.5px;color:var(--muted);margin-top:12px}
+.demo{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--white)}
+.demo .cap{padding:12px 16px;font-weight:700;font-size:16px;border-bottom:1px solid var(--line)}
+.demo img{display:block;width:100%}
+.lockwrap{position:relative}
+.lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(250,247,242,.45)}
+.lock b{font-size:18px}
+.lock .btn{width:78%;height:52px;font-size:17px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px}
+.li{display:flex;gap:12px;padding:13px 16px;border-top:1px solid var(--line)}.li:first-child{border-top:0}
+.ck{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ss);color:var(--sd);display:grid;place-items:center;font-size:15px;font-weight:700}
+.now{background:var(--blush);border-radius:16px;padding:18px}.now b{display:block;font-size:21px;margin-bottom:4px}
+.step{display:flex;gap:14px;margin-bottom:16px}.n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--sage);color:#fff;display:grid;place-items:center;font-weight:700}
+.opt{padding:14px 16px;margin-bottom:10px;font-size:16px}.opt h3{margin:0;font-size:18px}.opt .c{color:var(--muted);margin:0 0 6px}
+.ours{border:2px solid var(--sage);background:var(--ss)}
+.ph{border:2px dashed #b0705f;background:var(--blush);border-radius:16px;padding:16px;font-size:16px}
+.ph i{display:block;font-size:12.5px;font-style:normal;font-weight:700;color:#8a4b3f;letter-spacing:.05em;margin-bottom:6px}
+.q{border-top:1px solid var(--line);padding:14px 0;font-weight:700;display:flex;justify-content:space-between}.q:last-child{border-bottom:1px solid var(--line)}
+.fine{font-size:13.5px;color:var(--muted);margin-top:24px}
+.plans{display:grid;gap:12px}.plan{padding:18px;border-radius:16px;background:var(--white);border:1px solid var(--line)}
+.plan.pop{border:2px solid var(--sage)}
+.plan .tag{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--sd);background:var(--ss);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.plan h3{margin:0;font-size:20px}.plan .pr{font:700 34px/1.1 "Liberation Serif",Georgia,serif;margin:6px 0 2px}.plan .pr small{font:400 15px "Liberation Sans",Arial;color:var(--muted)}
+.plan ul{list-style:none;padding:0;margin:12px 0 14px;font-size:16px}.plan li{padding:5px 0 5px 26px;position:relative;line-height:1.4}.plan li b{color:var(--ink)}.plan li:before{content:"✓";position:absolute;left:0;color:var(--sd);font-weight:700}
+.plan .btn{height:52px;font-size:17px}.plan .btn.ghost{background:var(--white);color:var(--sd);border:2px solid var(--sage)}
+.web{font-size:15px;color:var(--muted);text-align:center;margin-top:12px}
+.steps4{border:1px solid var(--line);border-radius:18px;background:var(--white);padding:16px}
+.steps4 .lab{font-size:12.5px;letter-spacing:.06em;color:var(--muted);font-weight:700;margin-bottom:6px}
+.s4{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}.s4:first-of-type{border-top:0}
+.s4 .num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--ss);color:var(--sd);display:grid;place-items:center;font-weight:700;font-size:14px}
+.s4 .tx{flex:1}.s4 .tx b{display:block;font-size:17px}.s4 .tx span{font-size:15px;color:var(--muted);line-height:1.4;display:block}
+.s4 img{flex:none;width:118px;border-radius:12px;border:1px solid var(--line)}
+.tagline{text-align:center;font:italic 19px "Liberation Serif",Georgia,serif;margin:16px 0 0;color:var(--ink)}
+.founder{border-top:1px solid var(--line);padding-top:24px}.founder .lab{font-size:12.5px;letter-spacing:.08em;color:var(--sd);font-weight:700;margin-bottom:6px}.founder p{font-size:16px;line-height:1.55;color:var(--ink)}
+.cmp{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px 16px}.cmp h2{text-align:center;margin:0}.cmp .sub{text-align:center;color:var(--muted);font-size:15px;margin:6px 0 14px}
+.cmp table{width:100%;border-collapse:collapse;font-size:14.5px}.cmp th{font-size:13px;padding:8px 4px;text-align:center}.cmp th.y{color:var(--sd)}
+.cmp td{padding:11px 4px;border-top:1px solid var(--line)}.cmp td.m{text-align:center;width:28%;color:var(--sd)}.cmp td.y{font-weight:700}.cmp .no{color:#b9b4a8}
+.cmp .pr{background:var(--ss);border-radius:14px;text-align:center;padding:16px;margin:18px 0 12px}.cmp .pr b{display:block;font:700 40px "Liberation Serif",Georgia,serif}.cmp .pr span{font-size:14.5px}
+.cmp .tl{text-align:center;color:var(--muted);font-size:14px;margin:12px 0 0}
+</style></head><body><main>
+<div class="brand">MEDSPA MILESTONE</div>
+<p class="eyebrow">For NPs and estheticians opening their first facial room</p>
+<h1>Before you spend thousands opening your own spa, spend $89 making a plan.</h1>
+<p class="lead">Know what to buy, what to charge, what you can afford and what to do next.</p>
+<div class="btn">Get the app <span>$89</span></div>
+<p class="small"><b>One payment. 12 months of access. No subscription.</b></p>
+
+<section><h2>See how your decisions come together.</h2>
+<div class="steps4"><div class="lab">YOUR PERSONALIZED OPENING PLAN</div>
+<div class="s4"><span class="num">01</span><div class="tx"><b>Your treatments</b><span>Choose your services, brands and equipment.</span></div><img src="s1.webp"></div>
+<div class="s4"><span class="num">02</span><div class="tx"><b>Your menu</b><span>Build your treatment menu and set prices.</span></div><img src="s2.webp"></div>
+<div class="s4"><span class="num">03</span><div class="tx"><b>Your money</b><span>See what opening costs and what each month could leave you.</span></div><img src="s3.webp"></div>
+<div class="s4"><span class="num">04</span><div class="tx"><b>Your next move</b><span>Follow a plan built around your opening date.</span></div><img src="s4.webp"></div>
+</div>
+<p class="tagline">Your business. Your decisions. One plan.</p>
+<p class="small">Real screens from the app. Sample numbers.</p></section>
+
+<section>
+<div class="demo">
+<div class="cap">Step 03 up close: your monthly profit</div>
+<img src="calc-top.webp">
+<div class="lockwrap"><img src="calc-locked.webp">
+<div class="lock"><b>See how your profit adds up</b><div class="btn">Build my opening plan <span>$89</span></div></div></div>
+</div>
+<p class="small">A real screen from the app. Sample numbers: includes supplies and the bills you enter; not taxes or owner pay.</p>
+</section>
+
+<section><h2>Everything you get for $89</h2><div class="card"><div class="li"><span class="ck">✓</span><span><b>Your personalized opening plan.</b> Know what to work on each week, dated back from your opening day. It adapts if your date moves.</span></div><div class="li"><span class="ck">✓</span><span><b>Profit calculator.</b> What each visit leaves you, and your month by day, week or month.</span></div><div class="li"><span class="ck">✓</span><span><b>Your treatment menu.</b> Services, prices and supplies in one place.</span></div><div class="li"><span class="ck">✓</span><span><b>Compare your options before you buy.</b> Skincare line, booking app, bed, insurance.</span></div><div class="li"><span class="ck">✓</span><span><b>Supplier steps.</b> Apply, order and check deliveries, with messages already written.</span></div><div class="li"><span class="ck">✓</span><span><b>Room and space checklists.</b> What to ask your landlord before you sign.</span></div><div class="li"><span class="ck">✓</span><span><b>Opening inventory.</b> What you have, what you still need, what it costs.</span></div><div class="li"><span class="ck">✓</span><span><b>Business and safety setup.</b> Licenses, insurance and records, step by step.</span></div><div class="li"><span class="ck">✓</span><span><b>Your Launch Blueprint.</b> A PDF to share with your partner, lender or adviser.</span></div><div class="li"><span class="ck">✓</span><span><b>12 months of access.</b> One payment, no subscription.</span></div></div></section>
+
+<section class="now"><b>Do it before you sign.</b>Know your numbers before you sign a lease or buy a machine.</section>
+
+<section><h2>Get started in minutes.</h2>
+<div class="step"><span class="n">1</span><span><b>Pay $89.</b> One tap with Apple Pay.</span></div>
+<div class="step"><span class="n">2</span><span><b>Use your email.</b> It becomes your login. No password to make up.</span></div>
+<div class="step"><span class="n">3</span><span><b>Open the app.</b> Your plan starts right away, on your phone.</span></div>
+</section>
+
+<section><div class="cmp"><h2>More than a template.</h2><p class="sub">A plan that changes as your business takes shape.</p>
+<table><thead><tr><th></th><th>Basic PDF planner</th><th class="y">Medspa Milestone</th></tr></thead><tbody><tr><td>Opening checklist</td><td class="m">✓</td><td class="m y">✓</td></tr><tr><td>Personalized treatment menu</td><td class="m"><span class=no aria-label="Not included">–</span></td><td class="m y">✓</td></tr><tr><td>Live startup budget</td><td class="m"><span class=no aria-label="Not included">–</span></td><td class="m y">✓</td></tr><tr><td>Profit calculations</td><td class="m"><span class=no aria-label="Not included">–</span></td><td class="m y">✓</td></tr><tr><td>Guided product decisions</td><td class="m"><span class=no aria-label="Not included">–</span></td><td class="m y">✓</td></tr><tr><td>Adaptive opening timeline</td><td class="m"><span class=no aria-label="Not included">–</span></td><td class="m y">✓</td></tr><tr><td>Tracks your progress</td><td class="m"><span class=no aria-label="Not included">–</span></td><td class="m y">✓</td></tr><tr><td>Updates as you make decisions</td><td class="m"><span class=no aria-label="Not included">–</span></td><td class="m y">✓</td></tr></tbody></table>
+<div class="pr"><b>$89</b><span>One payment. 12 months of access.</span></div>
+<div class="btn">Get the app <span>$89</span></div>
+<p class="tl">Your business. Your decisions. One plan.</p></div></section>
+
+<section class="founder"><div class="lab">WHY WE BUILT THIS</div>
+<h2>Opening your own business shouldn't mean figuring everything out alone.</h2>
+<p>Medspa Milestone was born from seeing how many decisions go into opening an aesthetics business. Choosing products, comparing software, understanding costs and knowing what comes next.</p>
+<p>We wanted to bring those decisions together in one place.</p>
+<p class="tagline" style="text-align:left">From uncertainty to clarity.</p></section>
+
+<section><h2>Questions</h2>
+<div class="q">Do I need my menu decided first?<span>+</span></div>
+<div class="q">How long do I keep access?<span>+</span></div>
+<div class="q">Is this legal or tax advice?<span>+</span></div>
+<div class="q">Is it for injectors?<span>+</span></div>
+</section>
+
+<section><h2>Open with a plan, not a guess.</h2><div class="btn">Get the app <span>$89</span></div>
+<div class="trust"><span>One payment</span><span>·</span><span>Works on your phone</span><span>·</span><span>No patient data</span></div></section>
+<p class="fine">We guide your launch. Your board, lawyer or adviser confirms licensing, legal and tax questions.</p>
+</main></body></html>

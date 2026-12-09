@@ -2707,3 +2707,7 @@ Hooks: `[data-oi-view=all|gear|products]`, `[data-oi-filter]` as before, `.oi-no
 **Checks.** 857 unit tests; the opening inventory walk at 320, 375 and 1280 px; task-sheet and acceptance walks.
 
 **Next, needs research from you.** Lu wants a Content creation group (camera, tripod, and the like) as one of the first. Please research the items and sourced prices the way the room items are, and say which group each belongs to. I will add the group to the engine once the list is ready.
+
+## December 8, 2026 (Claude): sales page B spec
+
+**Branch** `claude/start-sales-page`. **Changed** added `docs/mockups/start-page-b/` (README.md build spec, mockup.html, real-screen crops). `public/start.html` is not rebuilt yet; it still has the earlier version. **Tested** nothing; docs and reference images only. **Open** build `start.html` from the spec, ship to the test environment, then Stripe live link, email sign-in after payment, `src` tracking and production promotion.
