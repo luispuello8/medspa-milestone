@@ -2927,3 +2927,15 @@ On Build 168, a rapid double-click on the final Add button could activate My Sui
 **Fixed (engine 1.8.46, guide 48)** `G.logText` for decision log rows; long dates in the log; `menuPayback` uses the Profits math and returns `estimated`; guide wording for Waiting and the Safety banner. Nothing new is saved; plan format 15.
 **Checks** `tests/browser/ghost-taps.cjs`, `tests/browser/audit-fixes.cjs` (both engines) and `tests/audit-170.test.mjs`. Each fails on Build 169.
 **Still open** physical iPhone (keyboard, landscape bar); remaining dropdowns (state, Money cost kind and update mode, a few Services pickers); the room list title and the injectables note still say "must" (the 1.7.4 baseline pins that copy).
+
+### Claude | Build 171: one sheet after answering a suite question (December 9)
+
+**Found** verifying Build 170 live in Safari's engine (`mvp-acceptance`, 3 runs of 4 failed at "Save its monthly rent").
+- A suite record hands over to a question and asks to come back when it closes (`ui.returnTo`, `connected.js`).
+- The come-back timer started at that hand-over kept running while the question was open.
+- When it fired late, just after the question closed, the record came back first. `follow-up.js` then saw nothing waiting and opened the step sheet on top.
+**Fixed**
+- `connected.js` cancels the come-back timer whenever another sheet is open.
+- `follow-up.js` decides "a sheet is coming back" when she taps Save, not after the sheet closes.
+**Check** `tests/browser/audit-fixes.cjs` part 7 simulates the busy phone and fails on Build 170 (record and step both open).
+**Tested** `npm test`; all browser walks; `mvp-acceptance` live in Chrome and Safari's engine.

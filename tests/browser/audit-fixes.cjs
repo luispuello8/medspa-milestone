@@ -8,11 +8,14 @@
 //     (the button used to say Set price and open nothing).
 //  6. My Menu: a quick add-on's prices open fully above the tab bar, and the page ends close to the bar (Build 168 had
 //     left about 60 px more empty page above it).
+//  7. A suite record: a quick answer to one of its questions brings back the record alone, never the step sheet on
+//     top of it as well (a busy phone is simulated).
 // 375 x 667, touch on. ENGINE=webkit runs it in WebKit; MM_TEST_STAGING=1 runs it on the test site.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const pw = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
+const {chapter} = require('./lib/road.cjs');
 const assets = path.resolve(__dirname, '../../public');
 const live = process.env.MM_TEST_STAGING === '1';
 const engine = process.env.ENGINE === 'webkit' ? 'webkit' : 'chromium';
@@ -180,6 +183,48 @@ async function menuMoney(browser, f) {
   } finally { await page.close(); }
 }
 
+/* 7. A suite record hands over to one of its questions and comes back when that closes (ui.returnTo, connected.js).
+   On a busy phone the "come back" timer started by the first hand-over could run late, just after the question
+   closed: the record came back AND the step sheet opened on top of it (live acceptance in Safari's engine, Build 170).
+   Here a busy phone is simulated: the come-back timer that started before Save runs right after the sheet closes. */
+async function suiteRecord(browser, f) {
+  const page = await open(browser, f);
+  try {
+    await chapter(page, 'space');
+    await page.locator('.sr-card [data-cx=suite][data-id=s2]').click();
+    const record = page.locator('.c-layer.is-open .sr-body[data-suite=s2]');
+    await record.waitFor();
+    await page.calm();
+    await page.evaluate(() => {
+      const real = window.setTimeout, clear = window.clearTimeout, held = new Map(); let n = 0;
+      window.__busy = {held, ever: 0, real, clear, savedAt: null};
+      window.setTimeout = function (fn, ms, ...rest) {
+        const b = window.__busy;
+        if (b.savedAt == null && typeof fn === 'function' && String(fn).includes('pendingTimer')) { b.ever++; const id = 'busy' + (++n); held.set(id, fn); return id; }
+        return real.call(window, fn, ms, ...rest);
+      };
+      window.clearTimeout = function (id) { if (!held.delete(id)) clear.call(window, id); };
+      addEventListener('popstate', () => { const b = window.__busy; if (b.savedAt == null) return; for (const [id, fn] of [...held]) { held.delete(id); fn(); } });
+    });
+    await record.locator('.sr-q[data-key*="#rent@s2"]').click();
+    const form = page.locator('.c-layer.is-open .rq-form');
+    await form.waitFor();
+    await form.locator('[name=rent]').fill('1350');
+    await page.evaluate(() => { window.__busy.savedAt = performance.now(); });
+    await form.locator('button[type=submit]').click();
+    await page.waitForTimeout(900);
+    const state = await page.evaluate(() => ({
+      ever: window.__busy.ever,
+      open: [...document.querySelectorAll('.c-layer.is-open')].map(l => l.querySelector('.sr-body') ? 'record' : l.classList.contains('task-contract-sheet') ? 'step' : 'other'),
+    }));
+    await page.evaluate(() => { window.setTimeout = window.__busy.real; window.clearTimeout = window.__busy.clear; });
+    assert.ok(state.ever >= 1, 'the come-back timer was seen');
+    assert.deepEqual(state.open, ['record'], 'after Save only the suite record is open, no step sheet on top: ' + state.open.join(', '));
+    assert.match((await record.innerText()).replace(/\s+/g, ' '), /\$1,350 a month/i);
+    assert.deepEqual(page.errors, []);
+  } finally { await page.close(); }
+}
+
 (async () => {
   const f = await import('../fixtures/connected-lib.mjs');
   const browser = await pw[engine].launch(engine === 'chromium' ? {channel: process.env.PW_CHANNEL || undefined} : {});
@@ -188,5 +233,7 @@ async function menuMoney(browser, f) {
     console.log(engine + ' 375px: one check per double tap, pills, Undo, she keeps her place');
     await menuMoney(browser, f);
     console.log(engine + ' 375px: Set time, add-on prices above the bar, the page ends at the bar');
+    await suiteRecord(browser, f);
+    console.log(engine + ' 375px: a quick answer from a suite record brings back the record alone');
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exit(1); });

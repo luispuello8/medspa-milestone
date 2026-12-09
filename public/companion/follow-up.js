@@ -174,8 +174,9 @@
         const on=ui.guide().asOf;
         ui.host.change(p=>ui.G.answerSuiteQuestions(p,ui.K,id,sid,answers,on));
         ui.host.toast(question?'Answer saved':'Answers saved');
-        // Back to the same task, on the same suite.
-        ui.host.closeThen(sheet,()=>{ui.host.refresh();if(!document.querySelector('[data-home-list].is-open')&&!(ui.returning&&ui.returning()))window.MMWeekDesk.detail(ui.host,id);});
+        // Back to the same task, on the same suite, unless a sheet is waiting to come back (decided now, when she saves).
+        const back=!!(ui.returning&&ui.returning());
+        ui.host.closeThen(sheet,()=>{ui.host.refresh();if(!back&&!document.querySelector('[data-home-list].is-open'))window.MMWeekDesk.detail(ui.host,id);});
       };
     });
   };

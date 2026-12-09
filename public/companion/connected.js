@@ -98,7 +98,10 @@
   ui.returning = () => !!pending;
   new MutationObserver(() => {
     const html = document.documentElement;
-    if (!pending || pendingTimer || html.classList.contains('has-layer')) return;
+    // Another sheet took its place: wait for that one to close. A timer left running here could fire late on a busy
+    // phone, just after that sheet closes, and bring this one back under whatever opens next (audit, Build 170).
+    if (html.classList.contains('has-layer')) { if (pendingTimer) { clearTimeout(pendingTimer); pendingTimer = 0; } return; }
+    if (!pending || pendingTimer) return;
     pendingTimer = setTimeout(() => {
       pendingTimer = 0;
       if (!pending || html.classList.contains('has-layer')) return;

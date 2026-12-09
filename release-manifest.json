@@ -16,6 +16,26 @@
   },
   "builds": [
     {
+      "build": 171,
+      "date": "2026-12-09",
+      "by": "Claude",
+      "title": "One sheet after answering a suite question",
+      "review": "founder",
+      "engine": "1.8.46",
+      "guide": "2026-12-09.guide.48",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "Answering a question from a suite record (for example its monthly rent) brings back the record, and only the record. On a busy phone the step sheet could open on top of it as well."
+      ],
+      "known": [
+        "Not checked on a physical iPhone: the keyboard, the tab bar in landscape, and the double-tap feel.",
+        "Some dropdowns remain: the state picker, the Money cost kind and update choices, and a few Services pickers."
+      ],
+      "toTest": [
+        "My Road, Space: open a suite, tap Monthly rent and deposit, change it and Save. The suite comes back with the new rent, and nothing else is open on top of it."
+      ]
+    },
+    {
       "build": 170,
       "date": "2026-12-09",
       "by": "Claude",
