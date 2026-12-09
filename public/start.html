@@ -36,6 +36,43 @@
   .label { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
   .tagline { font: italic 400 20px/1.35 var(--serif); text-align: center; margin: 18px 0 0; }
 
+
+  /* Try it: check a suite before you sign. The questions follow the app's own tour questions (engine/parts/room.js
+     RENT_QUESTIONS and the questions library q:lease-terms, q:premises). Prototype: nothing is saved or sent. */
+  .sc { overflow: hidden; }
+  .sc .cap { margin: 0; padding: 14px 16px 12px; border-bottom: 1px solid var(--line); }
+  .sc .cap b { display: block; font-size: 19px; }
+  .sc .cap span { display: block; font-size: 15px; color: var(--muted); margin-top: 2px; }
+  .sc .body { padding: 16px; background: #fbf6f1; }
+  .sc .tabs { display: flex; gap: 4px; padding: 4px; background: #efe7dc; border-radius: 999px; margin-bottom: 14px; }
+  .sc .tabs button { flex: 1; min-height: 40px; border: 0; border-radius: 999px; background: transparent; font: 600 15px/1 Inter, system-ui, sans-serif; color: var(--ink); cursor: pointer; }
+  .sc .tabs button[aria-selected="true"] { background: var(--sage); color: #fff; }
+  .sc .q-label { display: block; font-size: 15px; font-weight: 600; margin: 0 0 6px; }
+  .sc .where { display: flex; align-items: center; min-height: 52px; padding: 0 12px; border: 1px solid #cfcabd; border-radius: 10px; background: var(--white); }
+  .sc .where input { flex: 1; min-width: 0; border: 0; background: transparent; font: 500 17px/1.2 Inter, system-ui, sans-serif; color: var(--ink); padding: 12px 0; }
+  .sc .where input:focus { outline: none; }
+  .sc .map { display: inline-block; margin-top: 8px; font-size: 15px; font-weight: 600; color: var(--sage-dark); }
+  .sc .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+  .sc .chips button { min-height: 40px; padding: 0 14px; border: 1px solid #cfcabd; border-radius: 999px; background: var(--white); font: 500 15px/1 Inter, system-ui, sans-serif; color: var(--ink); cursor: pointer; }
+  .sc .chips button[aria-pressed="true"] { background: var(--sage-soft); border-color: var(--sage); color: var(--sage-dark); font-weight: 600; }
+  .sc .qs { list-style: none; margin: 18px 0 0; padding: 0; }
+  .sc .qs li { padding: 14px 0; border-top: 1px solid var(--line); }
+  .sc .qs li:first-child { border-top: 0; }
+  .sc .qs b { display: block; font-size: 17px; line-height: 1.35; }
+  .sc .qs .sc-why { display: block; font-size: 15px; color: var(--muted); line-height: 1.4; margin-top: 3px; }
+  .sc .ans { display: flex; gap: 6px; margin-top: 10px; }
+  .sc .ans button { flex: 1; min-height: 38px; border: 1px solid #cfcabd; border-radius: 8px; background: var(--white); font: 500 14px/1.1 Inter, system-ui, sans-serif; color: var(--ink); cursor: pointer; padding: 4px; }
+  .sc .ans button[aria-pressed="true"].ok { background: var(--sage-soft); border-color: var(--sage); color: var(--sage-dark); font-weight: 600; }
+  .sc .ans button[aria-pressed="true"].extra { background: #f8ecd9; border-color: var(--gold); color: #7a5a24; font-weight: 600; }
+  .sc .ans button[aria-pressed="true"].no { background: #f3dcd6; border-color: #b9655a; color: #8a3328; font-weight: 600; }
+  .sc .ans button[aria-pressed="true"].unsure { background: var(--blush); border-color: #d9b8ad; color: #7d4b3e; font-weight: 600; }
+  .sc .tally { margin: 6px 0 0; padding: 14px 16px; border-radius: 12px; background: var(--white); border: 1px solid var(--line); }
+  .sc .tally p { margin: 0; font-size: 16px; }
+  .sc .tally .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .sc .tally .vs div { padding: 10px 12px; border-radius: 10px; background: #fbf6f1; font-size: 14px; line-height: 1.45; }
+  .sc .tally .vs strong { display: block; font-size: 15px; }
+  .sc .lockline { margin: 14px 0 10px; font-size: 16px; font-weight: 600; text-align: center; }
+
   /* 2. The connected experience */
   .plan { padding: 16px; }
   .plan ol { list-style: none; margin: 6px 0 0; padding: 0; }
@@ -147,6 +184,35 @@
        <figure><img src="/images/start/room.webp" width="..." height="..." alt="..." fetchpriority="high"></figure> -->
   <a class="btn" id="buy" href="/assessment?src=start" data-buy>Build my opening plan <span class="price">$89</span></a>
   <p class="small strong">One payment. 12 months of access. No subscription.</p>
+
+
+  <!-- Try it: the suite check (prototype). -->
+  <section aria-labelledby="sc-title">
+    <div class="sc card">
+      <h2 class="cap" id="sc-title"><b>Try it: check a suite before you sign.</b><span>One missed question can cost you more than this app.</span></h2>
+      <div class="body">
+        <div class="tabs" role="tablist" aria-label="Suites you are comparing">
+          <button type="button" role="tab" aria-selected="true" data-suite="0">Suite A</button>
+          <button type="button" role="tab" aria-selected="false" data-suite="1">Suite B</button>
+        </div>
+        <label class="q-label" for="sc-where">Where is it?</label>
+        <span class="where"><input id="sc-where" type="text" autocomplete="off" placeholder="Building and suite, or address"></span>
+        <a class="map" id="sc-map" href="#" target="_blank" rel="noopener noreferrer" hidden>Open in Maps <span aria-hidden="true">↗</span></a>
+        <p class="q-label" style="margin-top:16px">What will you offer there?</p>
+        <div class="chips" id="sc-offer">
+          <button type="button" aria-pressed="true" data-k="linens">Facials</button>
+          <button type="button" aria-pressed="false" data-k="hydro">Hydro facials</button>
+          <button type="button" aria-pressed="false" data-k="linens2">Peels</button>
+          <button type="button" aria-pressed="false" data-k="sublease">Renting a room in someone's spa</button>
+        </div>
+        <ul class="qs" id="sc-qs" aria-live="polite"></ul>
+        <div class="tally" id="sc-tally" aria-live="polite"></div>
+        <p class="lockline">Save every suite, log the landlord's replies and see what each one does to your opening costs.</p>
+        <a class="btn" href="/assessment?src=start" data-buy>Build my opening plan <span class="price">$89</span></a>
+      </div>
+    </div>
+    <p class="small">A demo of the app's suite check. Nothing you type here is saved or sent.</p>
+  </section>
 
   <!-- 2. The connected experience -->
   <section aria-labelledby="together">
@@ -410,6 +476,68 @@
       window.addEventListener("load", load);
     }
   })();
+</script>
+
+<script>
+(function () {
+  /* Each answer is [label, kind]: ok, extra (costs more), unsure (still to ask) or no (a deal-breaker). */
+  var INC = [['Included', 'ok'], ['Costs extra', 'extra'], ['Not sure', 'unsure']];
+  var Q = [
+    { id: 'rent', when: function () { return true; }, ask: 'What is the monthly rent, and is there a one-time deposit?', why: 'Your deposit is part of what it costs to open.', a: [['I have both numbers', 'ok'], ['Not sure', 'unsure']] },
+    { id: 'utilities', when: function () { return true; }, ask: function (x) { return x.hydro ? 'Which utilities are in the rent, including water for your hydro facial machine?' : 'Which utilities and shared fees are in the rent?'; }, why: 'Every bill not in the rent comes out of every month.', a: INC },
+    { id: 'laundry', when: function (x) { return x.linens; }, ask: 'Can you use a washer and dryer for client towels, and is it in the rent?', why: 'Every facial uses towels. Laundry adds up every week.', a: INC },
+    { id: 'sink', when: function (x) { return x.hydro; }, ask: 'Is there a sink for your hydro facial machine, and who pays to install one?', why: 'A sink can need the landlord’s OK and a plumber before your first client.', a: [['Already in', 'ok'], ['I pay', 'extra'], ['Not sure', 'unsure']] },
+    { id: 'license', when: function (x) { return x.sublease; }, ask: 'Whose facility license covers this room and your services?', why: 'In a shared spa, someone’s license has to cover your room.', a: [['Theirs covers it', 'ok'], ['I need my own', 'extra'], ['Not sure', 'unsure']] },
+    { id: 'lease', when: function () { return true; }, ask: 'What do the deposit, rent increases, repairs and leaving early look like in the lease?', why: 'The tour is not the lease. Get the full terms before you sign.', a: [['I have the terms', 'ok'], ['Not sure', 'unsure']] },
+    { id: 'use', when: function () { return true; }, ask: 'Are your services allowed at this address, with the power and changes you need?', why: 'The city and your licensing board decide this, not the landlord.', a: [['Yes, confirmed', 'ok'], ['No', 'no'], ['Not sure', 'unsure']] }
+  ];
+  var suites = [{ where: '', ans: {} }, { where: '', ans: {} }];
+  var cur = 0;
+  var offer = { linens: true, hydro: false, linens2: false, sublease: false };
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  function ctx() { return { linens: offer.linens || offer.linens2, hydro: offer.hydro, sublease: offer.sublease }; }
+  function active() { var x = ctx(); return Q.filter(function (q) { return q.when(x); }); }
+  function count(s) {
+    var c = { open: 0, extra: 0, ok: 0, no: 0 };
+    active().forEach(function (q) { var v = s.ans[q.id], k = v === undefined ? 'unsure' : q.a[v][1]; c[k === 'unsure' ? 'open' : k]++; });
+    return c;
+  }
+  function line(c) { return (c.no ? c.no + ' deal-breaker, ' : '') + (c.open ? c.open + ' still to ask or confirm' : 'every question answered') + (c.extra ? ', ' + c.extra + ' extra cost' + (c.extra > 1 ? 's' : '') : ''); }
+  function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  function paint() {
+    var s = suites[cur], x = ctx();
+    $('sc-where').value = s.where;
+    var m = $('sc-map');
+    if (s.where.trim()) { m.hidden = false; m.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.where.trim()); } else m.hidden = true;
+    $('sc-qs').innerHTML = active().map(function (q) {
+      var ask = typeof q.ask === 'function' ? q.ask(x) : q.ask;
+      return '<li><b>' + esc(ask) + '</b><span class="sc-why">' + esc(q.why) + '</span><span class="ans" role="group" aria-label="Answer">' +
+        q.a.map(function (o, i) { return '<button type="button" class="' + o[1] + '" aria-pressed="' + (s.ans[q.id] === i) + '" data-q="' + q.id + '" data-v="' + i + '">' + esc(o[0]) + '</button>'; }).join('') + '</span></li>';
+    }).join('');
+    var a = count(suites[0]), b = count(suites[1]), started = suites[1].where || Object.keys(suites[1].ans).length;
+    $('sc-tally').innerHTML = '<p><strong>' + (cur ? 'Suite B' : 'Suite A') + ':</strong> ' + esc(cap(line(cur ? b : a))) + '.</p>' +
+      (started ? '<div class="vs"><div><strong>Suite A</strong>' + esc(cap(line(a))) + '</div><div><strong>Suite B</strong>' + esc(cap(line(b))) + '</div></div>'
+        : '<p style="margin-top:8px;font-size:15px;color:var(--muted)">Touring another space? Tap Suite B and compare them side by side.</p>');
+  }
+  document.querySelectorAll('.sc .tabs button').forEach(function (t) {
+    t.addEventListener('click', function () {
+      cur = +t.dataset.suite;
+      document.querySelectorAll('.sc .tabs button').forEach(function (o) { o.setAttribute('aria-selected', o === t); });
+      paint();
+    });
+  });
+  $('sc-offer').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    offer[b.dataset.k] = !offer[b.dataset.k]; b.setAttribute('aria-pressed', offer[b.dataset.k]); paint();
+  });
+  $('sc-qs').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var s = suites[cur], v = +b.dataset.v; s.ans[b.dataset.q] = s.ans[b.dataset.q] === v ? undefined : v; paint();
+  });
+  $('sc-where').addEventListener('input', function (e) { suites[cur].where = e.target.value; var m = $('sc-map'); var w = e.target.value.trim(); m.hidden = !w; if (w) m.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(w); });
+  paint();
+})();
 </script>
 </body>
 </html>
