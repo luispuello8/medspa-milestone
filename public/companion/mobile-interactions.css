@@ -57,3 +57,13 @@
   #layers .is-tall .le-options { overflow-y: auto; overscroll-behavior: contain; min-height: 0; }
   #layers .is-tall .le-editor footer { position: static; }
 }
+
+/* A phone's tab bar belongs to its scrollport, including after keyboard dismissal. */
+@media (max-width: 759px) {
+  #app { min-height: 100dvh; display: flex; flex-direction: column; }
+  #app > .c-nav {
+    position: sticky; inset: auto 0 0; transform: none;
+    flex: none; width: 100%; margin: auto auto 0;
+  }
+  html.has-layer #app > .c-nav { pointer-events: none; opacity: 0; }
+}

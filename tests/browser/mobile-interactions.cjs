@@ -53,6 +53,24 @@ async function check(browser, width, fixture) {
       localStorage.setItem(key,JSON.stringify({...sample,guide:plan,answers}));
     },{plan:fixture.lockedMenu(),answers:fixture.A()});
     await page.reload();
+    // The tabs must track the visible bottom through scroll, keyboard-sized viewports and tab changes.
+    if(width<760){
+      const nav=page.getByRole('navigation',{name:'Sections'});
+      for(const id of ['today','services','myMenu','money','suite']){
+        await nav.locator('[data-v="'+id+'"]').click();
+        if(id==='today') await chapter(page,'space');
+        for(const height of [820,520,820]){
+          await page.setViewportSize({width,height});
+          await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight/2));
+          await page.waitForFunction(()=>{
+            const bar=document.querySelector('.c-nav').getBoundingClientRect();
+            return Math.abs(bar.bottom-(visualViewport.offsetTop+visualViewport.height))<=2;
+          },null,{timeout:2500});
+        }
+      }
+      await nav.locator('[data-v=today]').click();
+      await page.locator('[data-cx=todayPeriod]:not([data-id=journey])').first().click();
+    }
     const baseline = await amount();
     await page.locator('nav [data-v=today]').click();
     // Build 161 retired the Edit Today sheet (Edit Today goes to My Road). The week sheet is the long sheet on Today:

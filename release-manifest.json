@@ -16,6 +16,25 @@
   },
   "builds": [
     {
+      "build": 168,
+      "date": "2026-12-09",
+      "by": "ChatGPT",
+      "title": "Phone navigation and one Add a service row",
+      "review": "founder",
+      "engine": "1.8.45",
+      "guide": "2026-12-09.guide.47",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "Phone tabs follow the bottom of the scrolling page. My Menu has one Add a service row, with other families available inside the sheet."
+      ],
+      "known": [
+        "Physical iPhone verification is pending."
+      ],
+      "toTest": [
+        "Scroll a long My Road list and a populated My Menu, then open and dismiss a price field. Check that the tab bar sits at the bottom and each add-on is reachable."
+      ]
+    },
+    {
       "build": 167,
       "date": "2026-12-09",
       "by": "Claude",

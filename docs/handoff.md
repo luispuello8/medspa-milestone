@@ -2900,3 +2900,10 @@ Screens only (engine 1.8.45, guide 46, no saved-data change). From ChatGPT's Ite
 - "Add to menu" in Add an add-on stays `aria-disabled` until she picks one.
 - The device shelf in Edit treatment is disabled when no device is in her vision, and says so.
 **Tested** `npm test`; `mvp-acceptance` in Chrome and Safari's engine.
+
+## Build 168 | Phone tab bar and duplicate Add a service
+
+Branch: chatgpt/phone-menu-fix, based on test 34b3429 (Build 167).
+The phone tab bar sticks to the document scrollport across tabs. The menu renders one treatment entry and opens the selected family when filtering. Other families remain accessible inside the sheet.
+Checked locally: 866 unit tests, guide and manifest checks, the Add a service walk, and the mobile interaction walk including scroll and viewport resizing on all five tabs. The checks used Chromium.
+Physical iPhone verification of the reported floating bar is pending.

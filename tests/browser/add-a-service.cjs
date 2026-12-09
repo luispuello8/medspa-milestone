@@ -114,6 +114,7 @@ async function check(browser, width, motion = 'reduce') {
     await tap(cta);
     await drawer.waitFor({state:'detached'});
 
+    assert.equal(await page.locator('.tm-sheet [data-v-action=menu-add-service]:visible, .tm-sheet [data-v-action=menu-pick-service]:visible').count(),1);
     // The second treatment: the sheet again from My Menu. Her TruHydro device is one tap, not ticked for her.
     await tap(action('menu-add-service','skin').first());
     await tap(drawer.locator('[data-visit="trt:hydro"]'));
@@ -219,6 +220,9 @@ async function check(browser, width, motion = 'reduce') {
       assert.equal(ledOffer.amount,35);
       assert.deepEqual(saved.filter(o=>o.service==='micro').map(o=>[o.kind,o.amount,o.minutes]),[['treatment',250,50]]);
       assert(await page.evaluate(()=>MMCompanionHost.guide().vision.services.find(s=>s.id==='micro').inVision));
+      // Both populated families share the same entry on All.
+      await tap(page.locator('nav [data-v=myMenu]'));
+      assert.equal(await page.locator('.tm-sheet [data-v-action=menu-add-service]:visible, .tm-sheet [data-v-action=menu-pick-service]:visible').count(),1);
       // Build 157: something already on her menu taps off, after one question.
       await tap(page.locator('nav [data-v=myMenu]'));
       await tap(action('menu-add-service','skin').first());
