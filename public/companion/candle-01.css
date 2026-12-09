@@ -1490,3 +1490,7 @@ button.fd-filter-icon {flex:none;margin-left:auto;padding:0;cursor:pointer;borde
 .fd-swap-state {margin-right:3px;padding:6px 10px;border-radius:999px;background:#f3ece4;color:#766760;font:600 11.5px/1.2 var(--sans);white-space:nowrap;}
 .fd-swap-state.is-in {background:#e5eddc;color:#35552e;}
 .mm-services.is-replacing .mmv-vision-pill,.mm-services.is-replacing .mmv-pill-back {display:none !important;}
+/* Build 163: our own bottles. A skincare product with no photo of its own is drawn as a bottle in its line's tones
+   (public/companion/bottles.js), standing on a soft cream ground. */
+.mmv-picture.is-bottle{background:radial-gradient(ellipse at 50% 92%,#efe3d6 0 34%,transparent 35%),linear-gradient(180deg,#fbf6f0,#f3e9df)}
+.mmv-picture.is-bottle>.mmv-bottle{position:absolute;left:0;right:0;top:7%;bottom:3%;width:100%;height:90%;margin:auto}

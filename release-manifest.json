@@ -16,6 +16,33 @@
   },
   "builds": [
     {
+      "build": 163,
+      "date": "2026-12-09",
+      "by": "Claude",
+      "title": "Our own bottles",
+      "review": "founder",
+      "engine": "1.8.45",
+      "guide": "2026-12-08.guide.46",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Every skincare product without a photo of its own is now drawn as our own bottle, from the approved Services shelf mockup: one shape per kind of product (a tube cleanser, a dropper serum, a jar mask, a pump lotion, a slim sunscreen) in its line's tones.",
+        "The tall toner bottle is in: activators (Circadia's enzyme activators) use it today, and any toner the library gains will too.",
+        "Face Reality and Circadia carry the tones from the mockup (Face Reality cream and lilac, Circadia white and navy). Every other line gets one of our house palettes, the same one every time, so a shelf reads as that line at a glance.",
+        "No logos, no label words, nothing copied from a photo. The pictures still say Illustration only.",
+        "Treatments and activators no longer fall back to the one generic skincare picture."
+      ],
+      "known": [
+        "The library has no toners yet; that research sits with ChatGPT.",
+        "Colors for lines other than Face Reality and Circadia are ours, not the maker's packaging.",
+        "The tailored shelf (sorting a line by who she treats) is not part of this build; it waits for after Friday's walk."
+      ],
+      "toTest": [
+        "On your phone, Services: your Facials picks show bottles in their line's colors.",
+        "Tap the three dots on the cleanser, then Replace: switch Cleansers, Enzymes and Masks and look at the bottles across brands.",
+        "Add a product of your own: it gets a bottle in our house colors."
+      ]
+    },
+    {
       "build": 162,
       "date": "2026-12-09",
       "by": "Claude",

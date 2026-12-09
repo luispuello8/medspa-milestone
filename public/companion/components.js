@@ -30,6 +30,9 @@
       return `<span class="mmv-monogram" data-brand-name="${e(name)}" aria-hidden="true">${e(initials)}</span>`;
     }
     function pic(r={},key='skincare',brandName=r.brandName){
+      // Build 163: a skincare product with no photo of its own is drawn as our own bottle in its line's tones.
+      const bottle=!catalogImage(r)&&root.MMBottles?root.MMBottles.svg(r):'';
+      if(bottle)return `<span class="mmv-picture is-bottle">${bottle}${brandMark(brandName)}</span>`;
       const image=pictureSource(r,key);
       const photo = image ? `<img class="mmv-real-image" src="${e(image.src)}" alt="${e(image.alt||'')}" loading="lazy" decoding="async">` : '';
       return `<span class="mmv-picture">${art(r,key)}${photo}${brandMark(brandName)}</span>`;
