@@ -96,12 +96,17 @@ button.mr-chip{border:1px solid #c9dccb;background:var(--tint-sage-card);color:v
 /* Today: one My Suite card under the week. */
 .th-home .tc-row.tc-suite{width:100%;background:var(--surface-card);border-color:var(--border-whisper);box-shadow:var(--shadow-card)}
 .th-home .tc-row.tc-suite .tc-icon{background:var(--tint-blush-band);border-color:transparent;color:var(--plum-primary)}
+/* Build 172: the row says Safety's own words (7 checks left) and wraps rather than cutting the suppliers off. */
+.th-home .tc-row.tc-suite small{white-space:normal;overflow:visible}
 
 /* My Suite: three parts on the standard filter row, then that part's screen. */
 #stage .su-panes{margin:0 0 14px}
 #stage [data-suite-inventory] .oi-views[data-category-filter]{margin-inline:0;padding-inline:0}
 .su-body>.td-content{display:grid;gap:10px}
 .su-suppliers .td-stock-row{align-items:flex-start}
+/* Build 172: no suppliers yet, one way to Services. */
+.su-empty{display:grid;gap:12px;justify-items:start;margin:0 0 18px}
+.su-empty .td-empty{margin:0}
 .su-acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px}
 .su-acts a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid var(--border-whisper);border-radius:99px;background:var(--bg-canvas);color:var(--plum-primary);font:600 12.5px/1 var(--font-ui);text-decoration:none}
 /* Two actions side by side never touch (audit, Build 170): Add my own product and Open Services. */

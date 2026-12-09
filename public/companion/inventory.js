@@ -110,8 +110,10 @@
       (fixed?'<p>I own this</p>':ui.chips('Do you have it?','have',choices,optional?'':supplied?'suite':item.hasItem?'yes':'no'));
     const reasons={paid:'You already paid for this item.',ordered:'You already ordered this item.',received:'You already received this item.',answers:'You recorded this item as yours in My Profile.'};
     const suites=g.room.suites;
+    // A suite opened from here comes back to this item when she closes it, also after choosing it (Build 172).
+    const viaSuite=key=>id?key+'|'+id:key;
     const selectSuite=option?.state==='no-suite' && canWrite?'<details class="oi-suite-picker"><summary>Choose your suite first</summary>'+
-      (suites.length?suites.map(v=>button(v.label,'suite',v.id)).join(''):button('Add a suite','suite','new'))+'</details>':'';
+      (suites.length?suites.map(v=>button(v.label,'itemSuite',viaSuite(v.id))).join(''):button('Add a suite','itemSuite',viaSuite('new')))+'</details>':'';
     const protectedNote=option?.state==='yours'?'<p class="oi-lead">'+esc(reasons[option.why])+'</p>':'';
     const quantity='<div class="oi-qty"><label for="oi-count">'+(incoming?'Quantity received':'How many?')+'</label><div class="oi-stepper">'+
       '<button type="button" data-qty-step="down" aria-label="Decrease quantity">−</button><input id="oi-count" name="qty" aria-label="'+(incoming?'Quantity received':'How many?')+'" type="number" min="1" max="9999" step="1" inputmode="numeric" required value="'+esc(item.quantity || 1)+'">'+
@@ -199,6 +201,12 @@
   }
   ui.actions.openingCustom=()=>{if(ui.host.canWrite())openItem();};
   ui.actions.openingItem=id=>openItem(id);
+  // "Choose your suite first" in an item: the suite's record, and this item again once she closes it.
+  ui.actions.itemSuite=key=>{
+    const [suite,item]=String(key||'').split('|');
+    if(item&&ui.suiteFrom)return ui.suiteFrom(suite,()=>openItem(item));
+    ui.actions.suite(suite);
+  };
   // Taking an item off her opening list says so and can be undone (audit, Build 170): it also leaves Money's To open.
   ui.actions.openingRemove=id=>{
     const sheet=document.querySelector('.c-layer.is-open .oi-form')?.closest('.c-layer');if(!sheet || !ui.host.canWrite())return;
@@ -217,6 +225,24 @@
       });
     });
   };
+  /* What Safety leads with, in one place (Build 172): the open questions for her treatments first, then today's checks
+     left, then done for today. Safety's next step card and Today's My Suite row both read it, so they say the same
+     thing and a tick moves both. kind 'none' means there is nothing to count yet (unknown is not zero). */
+  function safetyLead(g) {
+    const binder = g.safety?.binder;
+    if (!binder || binder.locked) return {kind:'none', left:0};
+    const services = new Set(g.vision.offerings.filter(o=>o.kind!=='bundle' && o.status==='ready' && !o.missing).map(o=>o.service));
+    const questions = [];
+    for (const record of g.safety.credentials.services.items) {
+      if (record.done || record.skipped || !record.services.some(id=>services.has(id)) || !ui.G.hasMilestoneQuestions(record.id)) continue;
+      for (const question of ui.G.milestoneAnswers(g,record.id)?.questions || []) if (question.active && question.state==='open') questions.push({question,record});
+    }
+    if (questions.length) return {kind:'questions', left:questions.length, questions};
+    const open = binder.rules.filter(rule=>!rule.checked);
+    if (open.length) return {kind:'checks', left:open.length, open, total:binder.rules.length};
+    return binder.rules.length ? {kind:'done', left:0, total:binder.rules.length} : {kind:'none', left:0};
+  }
+  ui.safetyLead = safetyLead;
   // Her one next safety step, in the same reading order as a milestone's next step (Build 138, Claude):
   // label, title, what to do, one quiet note, one filled button, then where the check comes from.
   function safetyFocus(g) {
@@ -228,18 +254,13 @@
         (lead?'<p class="mt-lead">'+esc(lead)+'</p>':'')+(note?'<p class="mt-meta">'+esc(note)+'</p>':'')+action+source+'</section>';
     }
     if (binder.locked) return card('Your next safety step','Price your first treatment','Give a treatment a price and visit time in My Menu to see safety checks for the treatments you chose.','',button('Open My Menu','safetyMenu','','primary fl-primary'));
-    const services = new Set(g.vision.offerings.filter(o=>o.kind!=='bundle' && o.status==='ready' && !o.missing).map(o=>o.service));
-    const questions = [];
-    for (const record of g.safety.credentials.services.items) {
-      if (record.done || record.skipped || !record.services.some(id=>services.has(id)) || !ui.G.hasMilestoneQuestions(record.id)) continue;
-      for (const question of ui.G.milestoneAnswers(g,record.id)?.questions || []) if (question.active && question.state==='open') questions.push({question,record});
-    }
-    if (questions.length) {
-      const {question,record} = questions[0];
-      return card('Your next safety step',question.text,'',record.title+' · '+left(questions.length,'question left','questions left'),
+    const lead = safetyLead(g);
+    if (lead.kind === 'questions') {
+      const {question,record} = lead.questions[0];
+      return card('Your next safety step',question.text,'',record.title+' · '+left(lead.left,'question left','questions left'),
         canEdit?button('Answer this question','milestoneAnswer',question.key,'primary fl-primary'):'');
     }
-    const open = binder.rules.filter(rule=>!rule.checked), next = open[0];
+    const open = lead.open || [], next = open[0];
     if (next) return card('Your next safety step',next.title,next.note,left(open.length,'check left today','checks left today'),
       canEdit?button('Mark checked today','todayRule',next.id,'primary fl-primary'):'',
       next.source?.url?'<p class="mt-meta ss-source fl-band fl-sage">Source: '+ui.link(next.source.url,next.source.label)+'</p>':'');

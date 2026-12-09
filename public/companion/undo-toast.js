@@ -20,18 +20,44 @@
     box.addEventListener('focusin', pause); box.addEventListener('focusout', resume);
     return box;
   }
-  // It sits 16 px above the floating bottom bar, never on it.
-  function place() {
+  /* One place for every toast (Build 172, the founder's go-ahead on the audit ideas): 16 px above the bottom bar,
+     clear of the header and its profile picture (the plain toast used to sit on top of them). While a sheet is open the
+     bar is hidden and the sheet's own buttons are at the bottom, so a toast shows at the top, over the backdrop.
+     The plain toast (host.toast, a .c-toast) is placed here too, and only one toast shows at a time. */
+  function spot() {
+    if (document.documentElement.classList.contains('has-layer')) return {top: true};
     const nav = document.querySelector('.c-nav'), r = nav && nav.getBoundingClientRect();
-    const bottom = r && r.height ? Math.max(16, window.innerHeight - r.top + 16) : 24;
-    holder().style.bottom = bottom + 'px';
+    return {bottom: r && r.height && r.top > window.innerHeight / 2 ? Math.max(16, window.innerHeight - r.top + 16) : 24};
   }
+  function place() {
+    const s = spot(), el = holder();
+    el.style.top = s.top ? 'calc(8px + env(safe-area-inset-top, 0px))' : 'auto';
+    el.style.bottom = s.top ? 'auto' : s.bottom + 'px';
+  }
+  function placePlain(t) {
+    const s = spot();
+    t.classList.toggle('is-low', !s.top);
+    t.style.bottom = s.top ? '' : s.bottom + 'px';
+  }
+  new MutationObserver(list => {
+    for (const m of list) for (const n of m.addedNodes) if (n.classList && n.classList.contains('c-toast')) { hide(); placePlain(n); }
+  }).observe(document.body, {childList: true});
+  // A toast said just before a sheet closes (or opens) moves with it: to the bar once the sheet is gone.
+  let layered = document.documentElement.classList.contains('has-layer');
+  new MutationObserver(() => {
+    const now = document.documentElement.classList.contains('has-layer');
+    if (now === layered) return;
+    layered = now;
+    if (box && box.firstChild) place();
+    for (const t of document.querySelectorAll('.c-toast')) placePlain(t);
+  }).observe(document.documentElement, {attributes: true, attributeFilter: ['class']});
   function hide() { clearTimeout(timer); timer = 0; if (box) box.innerHTML = ''; }
   function pause() { if (!timer) return; clearTimeout(timer); timer = 0; left = Math.max(800, left - (Date.now() - started)); }
   function resume() { if (timer || !box || !box.firstChild) return; started = Date.now(); timer = setTimeout(hide, left); }
 
   ui.toastUndo = (message, undo) => {
     const el = holder();
+    for (const plain of document.querySelectorAll('.c-toast')) plain.remove();
     place();
     clearTimeout(timer);
     el.innerHTML = '<div class="mm-toast"><span>' + ui.esc(message) + '</span>' + (undo ? '<button type="button">Undo</button>' : '') + '</div>';
@@ -56,5 +82,5 @@
     });
     return true;
   };
-  window.addEventListener('resize', () => { if (box && box.firstChild) place(); });
+  window.addEventListener('resize', () => { if (box && box.firstChild) place(); for (const t of document.querySelectorAll('.c-toast')) placePlain(t); });
 })(window);

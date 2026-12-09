@@ -108,9 +108,10 @@ async function layout(browser, width, f, seen) {
     // Build 142: Today shows one card. No count, no dots, no arrows.
     assert.equal(await page.locator('.tc-deck > article').count(), 1, 'one card');
     assert.equal(await page.locator('.tc-pos, .tc-dots, .tc-arrow, [data-slide-to]').count(), 0, 'no count, no dots, no arrows');
-    // One My Suite card with real counts: safety records, items she has, suppliers.
+    // One My Suite card with real counts: what Safety leads with (Build 172: checks or questions left today), items she
+    // has, suppliers.
     assert.equal(await page.locator('.tc-rows, .tc-row:not(.tc-suite)').count(), 0, 'the three rows are gone');
-    assert.match(await page.text(home.locator('.tc-suite')), /^My Suite \d+\/\d+ safety · \d+\/\d+ items · \d+ suppliers? ›$/);
+    assert.match(await page.text(home.locator('.tc-suite')), /^My Suite (\d+ (checks?|questions?) left · |Checks done today · )?\d+\/\d+ items · \d+ suppliers? ›$/);
     // The week: a range, View week, seven dates, today marked.
     assert.match(await page.text(page.locator('.th-calendar header')), /^\w{3} \d+ – \w{3} \d+ View week/);
     assert.equal(await page.locator('.fu-week button').count(), 7);
