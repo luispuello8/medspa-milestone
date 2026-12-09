@@ -2804,3 +2804,11 @@ Engine 1.8.45, guide 46, plan format 15. Branches `claude/add-service-tiles` and
 - **All 39 browser walks pass again.** 25 were stale after the Today, task sheet, My Milestone and Money redesigns; each now drives the current screens and keeps its promise. Removed checks name the build that removed the feature.
 - **Fixed:** Undo (dead since Build 124), a picked machine falling out of To open, a logged reply resetting its task, the sharps monthly cost box, the first-order total box, and My Practice's way in (profile menu).
 - **Open for ChatGPT:** sourced price and time for Hydrating facial and Acne-focused facial; sourced wait times for the pace; the physical iPhone keyboard check on the Money calculator.
+
+### Claude | Build 158: Services is her vision, My Menu opens on her menu (December 8)
+
+Screens only (engine 1.8.45, guide 46). The founder's words: "From My Menu should be at the bottom or removed from Services"; the Adjust sheet "does not help or solve anything"; on My Menu "why is this so big and at the top? ... the main focal point is the menu".
+
+- `facial-draft.js`: no From My Menu block (`menuRows` removed); the saved service card's label is the tap for now or later (`data-v-action="status"`), and `+ Add to <service>` ends the card (`adjust-service` now opens the service directly, with Back to her vision).
+- `treatment-menu.js`: the payback slip follows the menu; the "vision is saved" receipt only shows before her first treatment. Add-ons at 0 minutes read "During visit".
+- `candle-01.js`: `redraw()` refreshes the tab when its page was replaced while a sheet was open (an add-on edited from My Menu did not show until she left the tab).

@@ -1438,3 +1438,8 @@ button.fd-filter-icon {flex:none;margin-left:auto;padding:0;cursor:pointer;borde
 .mm-vision-dock .mm-finished:hover svg {transform:translateX(3px);}
 .mm-vision-dock:has(.mm-finished) .mm-vision-back {flex-basis:46px;height:46px;}
 @media (prefers-reduced-motion:reduce) {.mm-vision-dock .mm-finished svg {transition:none;}}
+
+/* Build 158: the label is the tap that changes now or later. */
+.fa-done-head .fa-timing {justify-self:start;margin:-10px 0 -6px;padding:10px 0 6px;border:0;background:transparent;text-align:left;cursor:pointer;}
+.fa-done-head .fa-timing b {font-weight:700;letter-spacing:0;}
+.fa-world-done > .fa-world-add {margin-top:6px;}

@@ -52,13 +52,16 @@ async function check(browser, width, fx) {
     await page.locator('[data-v-action=edit-pick][data-type=cleanser]').first().click();
     await page.locator('.fd-shelf-switch [data-v-id=skincare][aria-pressed=true]').waitFor();
     await page.locator('.mmv-pill-back').first().click();
-    // Adjust names what it does.
-    await page.getByRole('button', {name: /^Adjust/}).first().click();
-    await page.getByRole('button', {name: 'Opening now or later ›'}).waitFor();
-    assert.equal(await page.getByText('Change service timing').count(), 0);
+    // Build 158: no Adjust sheet. The label is the tap for now or later, and + Add to facials opens what the service can use.
+    await page.locator('.fa-world-done .fa-timing').first().click();
+    await page.getByText('When would you offer facials?').waitFor();
+    await page.keyboard.press('Escape');
+    await page.locator('.c-layer.is-open').filter({hasText:'When would you offer'}).waitFor({state:'detached'}).catch(()=>{});
+    await page.locator('.fa-world-done .fa-world-add').first().click();
+    await page.locator('.mmv-pill-back').first().waitFor();
     if (shots) await page.screenshot({path: path.join(shots, 'Adjust-' + width + '.png')});
     assert.deepEqual(errors, []);
-    console.log(width + ' px passed: pencil on a machine opens Equipment, on a product Skincare; switch on every approach; Adjust says Opening now or later.');
+    console.log(width + ' px passed: pencil on a machine opens Equipment, on a product Skincare; switch on every approach; the label changes now or later; Add to facials opens the shelf.');
   } finally { await page.close(); }
 }
 (async () => {

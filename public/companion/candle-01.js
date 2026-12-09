@@ -419,7 +419,8 @@ function modelImpact(modelId){
   });
  });
 }
-function redraw(){paint(stage,active,false,true)}
+/* Build 158: a sheet can refresh the tab while it is open, so this page may no longer be on screen. Then the tab is drawn again from her plan. */
+function redraw(){if(page && !page.isConnected && host.refresh){host.refresh();return}paint(stage,active,false,true)}
 function revealVision(){
  const binding=page?.querySelector('.vf-binding');
  if(!binding)return;
@@ -671,9 +672,8 @@ layer.addEventListener('click',ev=>{
  if(cmd==='adjust-service'){
   const service=M.vision().services.find(s=>s.id===id && s.inVision);
   if(!service || !host.canWrite())return;
-  const sheet=host.openSheet('Adjust '+service.name,'<p class="c-eyebrow">My service vision</p><h2>Adjust '+C.e(service.name)+'</h2><button type="button" class="p-add" data-adjust="items">Products &amp; equipment ›</button><button type="button" class="p-add" data-adjust="timing">Opening now or later ›</button>');
-  sheet.querySelector('[data-adjust="timing"]').onclick=()=>host.closeThen(sheet,()=>askStatus(id));
-  sheet.querySelector('[data-adjust="items"]').onclick=()=>host.closeThen(sheet,()=>{adjustingService=id;openService(id)});
+  /* Build 158: straight to what the service can use; Back returns to her vision. Now or later is a tap on its label. */
+  adjustingService=id;openService(id);
   return;
  }
  if(cmd==='edit-pick'){

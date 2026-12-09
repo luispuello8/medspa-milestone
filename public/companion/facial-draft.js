@@ -50,23 +50,13 @@
       if(finished)return '<li class="fa-done-row" title="'+c.e(b.name)+'">'+body+'</li>';
       return '<li class="fa-swipe" title="'+c.e(b.name)+'">'+swipeContent(c,b.part+'|'+b.id,b.name,body,'remove-vision-maker')+'</li>';
     }
-    function menuRows(service) {
-      const rows=(vision.offerings || []).filter(o=>o.service===service && ['treatment','enhancement'].includes(o.kind));
-      if (!rows.length) return '';
-      return '<section class="mq-vision-items"><h4>From My Menu</h4><ul>'+rows.map(o=>{
-        const terms=[kinds[o.kind],o.amount!=null?c.money(o.amount):'Price to set',
-          o.minutes===0?'During visit':o.minutes!=null?o.minutes+' min':'Time to set'];
-        const links=o.uses.map(i=>[i.brandName,i.name||i.id].filter(Boolean).join(' · ')+(i.missing?' · Missing from Vision':''));
-        return '<li><div><strong>'+c.e(o.label)+'</strong><small>'+c.e(terms.join(' · '))+'</small>'+
-          (links.length?'<small>'+c.e(links.join(' / '))+'</small>':'')+'</div><button type="button" class="mmv-text" data-v-action="menu-edit-from-vision" data-v-id="'+c.e(o.id)+'" aria-label="Edit '+c.e(o.label)+' in My Menu">Edit in My Menu</button></li>';
-      }).join('')+'</ul></section>';
-    }
+    /* Build 158: her menu items are no longer repeated here under "From My Menu"; My Menu shows them (the founder). */
     const blocks=world.map(({service:s,items,makers=[],deviceDecision=''})=>{
       const penNote=deviceDecision?'<p class="fa-world-empty">'+c.e(deviceDecision)+'</p>':'';
       const choices=s.treatments.filter(t=>t.selected).map(t=>t.name);
       const intent={open:'Opening with',considering:'Considering',later:'For later'}[s.intent];
-      if(finished)return '<section class="fa-world fa-world-done" data-world="'+c.e(s.id)+'"><div class="fa-done-head">'+c.pic(s)+'<span><small'+(s.intent==='later'?' class="fa-later"':'')+'>'+c.e(intent||'In my vision')+'</small><strong>'+c.e(s.name)+'</strong>'+(choices.length?'<em>'+c.e(choices.join(' · '))+'</em>':'')+'</span>'+'<button type="button" class="mm-adjust" data-v-action="adjust-service" data-v-id="'+c.e(s.id)+'" aria-label="Adjust '+c.e(s.name)+'">Adjust</button></div>'+
-        penNote+(items.length||makers.length?'<ul class="fa-world-items">'+items.map(p=>pickRow(p,s.id)).join('')+makers.map(makerRow).join('')+'</ul>':'')+menuRows(s.id)+'</section>';
+      if(finished)return '<section class="fa-world fa-world-done" data-world="'+c.e(s.id)+'"><div class="fa-done-head">'+c.pic(s)+'<span><button type="button" class="fa-timing" data-v-action="status" data-v-id="'+c.e(s.id)+'" aria-label="'+c.e((intent||'In my vision')+' '+s.name+'. Change to now or later')+'"><small'+(s.intent==='later'?' class="fa-later"':'')+'>'+c.e(intent||'In my vision')+' <b aria-hidden="true">›</b></small></button><strong>'+c.e(s.name)+'</strong>'+(choices.length?'<em>'+c.e(choices.join(' · '))+'</em>':'')+'</span></div>'+
+        penNote+(items.length||makers.length?'<ul class="fa-world-items">'+items.map(p=>pickRow(p,s.id)).join('')+makers.map(makerRow).join('')+'</ul>':'')+'<button type="button" class="fa-world-add" data-v-action="adjust-service" data-v-id="'+c.e(s.id)+'"><span aria-hidden="true">+</span> Add to '+c.e(s.name.toLowerCase())+'</button></section>';
       const body='<button type="button" class="fa-service-summary" data-v-action="status" data-v-id="'+c.e(s.id)+'" aria-label="'+c.e(s.name+': '+(intent||'')+'. Change')+'">'+c.pic(s)+'<span><strong>'+c.e(s.name)+'</strong><small>'+(s.intent==='later'?'<b class="fa-later">For later</b> ':'')+c.e([s.intent==='later'?'':intent,...choices].filter(Boolean).join(' · '))+'</small></span><span class="fa-cart-edit">Change</span></button>';
       return '<section class="fa-world" data-world="'+c.e(s.id)+'"><div class="fa-swipe fa-service-pick">'+swipeContent(c,s.id,s.name,body,'remove-vision-service')+'</div>'+
         penNote+(items.length||makers.length?'<ul class="fa-world-items">'+items.map(p=>pickRow(p,s.id)).join('')+makers.map(makerRow).join('')+'</ul>':penNote?'':'<p class="fa-world-empty">'+c.e(s.needs?'What it takes: '+s.needs:'Nothing chosen for '+s.name.toLowerCase()+' yet.')+'</p>')+

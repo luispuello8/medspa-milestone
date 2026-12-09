@@ -16,6 +16,33 @@
   },
   "builds": [
     {
+      "build": 158,
+      "date": "2026-12-08",
+      "by": "Claude",
+      "title": "Services is your vision, My Menu opens on your menu",
+      "review": "founder",
+      "engine": "1.8.45",
+      "guide": "2026-12-08.guide.46",
+      "library": "2026-12-03.library.17",
+      "whatsNew": [
+        "Services no longer repeats your menu under From My Menu. Your treatments and add-ons live in My Menu.",
+        "The Adjust sheet on a service is gone. Tap Opening with on the service to change now or later, and + Add to facials to add products and equipment.",
+        "My Menu opens on your menu. The payback card now sits under it, and the Your vision is saved card only shows before your first treatment.",
+        "Editing an add-on from My Menu shows the change right away.",
+        "An add-on done during the visit says During visit instead of 0 min."
+      ],
+      "known": [
+        "Hydrating facial and Acne-focused facial start without a suggested price or time until sourced numbers are in.",
+        "The waiting times behind Timing are still planning guesses."
+      ],
+      "toTest": [
+        "Open Services: Facials shows its products, then + Add to facials. No From My Menu, no Adjust.",
+        "Tap Opening with on Facials: the now or later choice opens straight away.",
+        "Open My Menu: the menu is the first thing you see; the payback card is below it.",
+        "Tap the pencil on an add-on, change its name and save: My Menu shows the new name at once."
+      ]
+    },
+    {
       "build": 157,
       "date": "2026-12-08",
       "by": "Claude",

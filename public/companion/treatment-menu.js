@@ -86,7 +86,7 @@
       const kind=[o.seriesVisits?'Series · '+o.seriesVisits+' visits':composite?(o.kind==='package'?'Package':'Bundle'):o.kind==='enhancement'?'Add-on':o.visitName&&!same(o.visitName,o.label)?o.visitName:'',...(composite||o.seriesVisits?[]:ways),rollup].filter(Boolean).join(' · ');
       /* A service she keeps for later still shows on her menu, with its price, and says so (the founder, Build 51). */
       const later=!composite && group?.inVision && group.intent==='later';
-      const facts=[o.minutes!=null?o.minutes+(o.seriesVisits?' min/visit':' min'):'',composite?count+(o.kind==='package'?' visit':' part')+(count===1?'':'s'):o.seriesVisits?c.money(o.amount)+'/visit':o.kind==='treatment'?'1 visit':''].filter(Boolean).join(' · ');
+      const facts=[o.minutes===0&&o.kind==='enhancement'?'During visit':o.minutes!=null?o.minutes+(o.seriesVisits?' min/visit':' min'):'',composite?count+(o.kind==='package'?' visit':' part')+(count===1?'':'s'):o.seriesVisits?c.money(o.amount)+'/visit':o.kind==='treatment'?'1 visit':''].filter(Boolean).join(' · ');
       const parts=o.includes.map(p=>p.qty+' × '+c.e(vision.offerings.find(item=>item.id===p.offering)?.label||'Missing menu item')).join(' · ');
       const upgrades=enhancementRows(o),list='<ul class="tm-card-extras">'+upgrades.map(x=>'<li>'+enhancementText(x)+'</li>').join('')+'</ul>';
       const extras=!upgrades.length||(!owner&&shared(o))?'':upgrades.length>=4?'<details class="tm-extra-list"><summary>+ '+upgrades.length+' enhancements available</summary>'+list+'</details>':list;
@@ -246,12 +246,13 @@
       else if(!counts)hint='<p class="tm-lock-hint" id="tm-lock-hint">Save a treatment with a price and visit time to see your numbers.</p>';
       // ChatGPT's Build 154: her client menu, read-only, one tap away once her menu counts.
       const seal=counts?'<div class="tm-seal">'+host.candle(true,'is-mini')+'<strong>Candle 02 · Menu ready</strong><small>Synced to Money</small><button type="button" class="mmv-text tm-preview" data-v-action="menu-preview">Preview client menu</button></div>':'';
-      return '<div class="mmv-content tm-menu tm-studio tm-bound vf-editing">'+(counts?paybackSlip():'')+'<div class="vf-binding"><div class="tm-sheet">'+plate(host.canWrite())+filters+cats+(quickAdd?'<div data-menu-section=""'+(menuCategory?' hidden':'')+'>'+quickAdd+'</div>':'')+extras+savedSets+seal+'</div></div>'+(hint?'<div class="mm-vision-dock vf-build-dock has-hint">'+hint+'</div>':'')+'</div>';
+      return '<div class="mmv-content tm-menu tm-studio tm-bound vf-editing"><div class="vf-binding"><div class="tm-sheet">'+plate(host.canWrite())+filters+cats+(quickAdd?'<div data-menu-section=""'+(menuCategory?' hidden':'')+'>'+quickAdd+'</div>':'')+extras+savedSets+seal+'</div></div>'+(counts?paybackSlip():'')+(hint?'<div class="mm-vision-dock vf-build-dock has-hint">'+hint+'</div>':'')+'</div>';
     }
     function render(raw){
       const vision=menuVision(raw);
       const view=studio(vision);
-      if(!host.recall('menu:from-vision') && (!vision.saved || vision.offerings.some(o=>o.kind==='treatment')))return view;
+      // Build 158: once she has a treatment the card only repeated her vision above her menu, so it goes.
+      if(!vision.saved || vision.offerings.some(o=>o.kind==='treatment'))return view;
       const services=vision.services.filter(s=>s.inVision), snap=vision.reviewSnapshot;
       const qty=(n,label)=>n+' '+label+(n===1?'':'s');
       const firstTreatment=!vision.offerings.some(o=>o.kind==='treatment');

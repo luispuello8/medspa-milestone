@@ -333,3 +333,6 @@
 .mq-batch .mq-addon .mq-times{margin:2px 0}
 .mq-addons:empty{display:none}
 .mq-batch .mq-none{margin:0;color:#6b6350;font:400 .84rem/1.4 var(--sans)}
+
+/* Build 158: the payback slip follows the menu. */
+.vf-binding + .tm-payback{margin:16px 0 12px}
