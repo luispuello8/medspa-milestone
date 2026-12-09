@@ -136,15 +136,16 @@ async function check(browser, width, motion = 'reduce') {
     await tap(button(drawer,'Add Hydrodermabrasion · $165 · 60m ✓'));
     await drawer.waitFor({state:'detached'});
 
-    // Quick add-ons wait on My Menu once a treatment is there: one tap opens prices, one more adds it.
-    const quick = page.locator('.tm-quick-addons');
-    assert.match(await quick.innerText(),/Want to offer quick add.ons\?[\s\S]*Hydrojelly Mask/);
-    const mask = quick.locator('li').filter({hasText:'Hydrojelly Mask'});
-    await tap(mask.locator('.tm-qa-row'));
-    assert.equal(await mask.locator('.tm-qa-row').getAttribute('aria-expanded'),'true');
-    await tap(mask.locator('[data-price="25"]'));
+    // Build 176 (Lu): the add-on ideas live in "Add an add-on" only. One tap picks one, a price adds it.
+    assert.equal(await page.locator('.tm-quick-addons').count(),0,'no add-on ideas card on My Menu');
+    await tap(action('menu-add-extra'));
+    const extras = page.locator('.mq-batch');
+    await extras.waitFor();
+    await tap(extras.locator('.mq-grid button').filter({hasText:'Hydrojelly Mask'}));
+    await extras.locator('.mq-addon [name=amount]').fill('25');
+    await tap(extras.locator('footer button'));
+    await extras.waitFor({state:'detached'});
     await page.waitForFunction(()=>MMCompanionHost.guide().vision.offerings.some(o=>o.label==='Hydrojelly Mask'));
-    assert.equal(await quick.locator('li').filter({hasText:'Hydrojelly Mask'}).count(),0,'an add-on on her menu leaves the ideas');
     let items = await offers();
     assert.deepEqual(items.map(o=>[o.service,o.label,o.amount,o.minutes ?? null]),[
       ['skin','Signature facial',95,60],['skin','Hydrodermabrasion',165,60],['skin','Hydrojelly Mask',25,null]
@@ -211,10 +212,13 @@ async function check(browser, width, motion = 'reduce') {
       // Build 157: add-ons offer what she chose in Services, so she picks the LED device there first.
       await page.evaluate(()=>{const h=MMCompanionHost;h.change(p=>h.G.setPreference(p,h.knowledge,'led',{systems:['MMV-020']},h.today()),true);});
       await tap(page.locator('nav [data-v=myMenu]'));
-      const led = page.locator('.tm-quick-addons li').filter({hasText:/^LED Light/});
-      await tap(led.locator('.tm-qa-row'));
-      await led.locator('input').fill('35');
-      await tap(button(led,'Add'));
+      await tap(action('menu-add-extra'));
+      const ledSheet = page.locator('.mq-batch');
+      await ledSheet.waitFor();
+      await tap(ledSheet.locator('.mq-grid button').filter({hasText:/^LED Light/}));
+      await ledSheet.locator('.mq-addon [name=amount]').fill('35');
+      await tap(ledSheet.locator('footer button'));
+      await ledSheet.waitFor({state:'detached'});
       await page.waitForFunction(()=>MMCompanionHost.guide().vision.offerings.some(o=>o.label==='LED Light'));
       await tap(action('menu-add-service','skin').first());
       await tap(button(drawer,'Filter'));

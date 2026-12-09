@@ -190,29 +190,6 @@
     return {ids: failure ? [] : ids, failure};
   }
 
-  // Build 166: quick add-ons live on My Menu once a treatment is there, not in the add sheet. Each idea not yet on her
-  // menu, with the one product from Services it links to when exactly one fits.
-  function quickAddons(host, vision) {
-    const out = [];
-    for (const family of vision.services.filter(s => s.inVision && vision.offerings.some(o => o.kind === 'treatment' && o.service === s.id))) {
-      const items = usable(vision, family.id);
-      for (const spec of extrasFor(host, family, items)) {
-        if (vision.offerings.some(o => o.service === family.id && o.kind === 'enhancement' && sameName(o.label || o.name || '', spec.name))) continue;
-        const matches = items.filter(spec.matches);
-        out.push({key: family.id + ':' + spec.name, service: family.id, name: spec.name,
-          uses: matches.length === 1 ? [matches[0].id] : [], sub: matches.length === 1 ? productLabel(matches[0]) : ''});
-      }
-    }
-    return out;
-  }
-  // One tap on a +$ price saves that add-on. Time stays open (unknown is not zero); she can add it from the add-on's Edit.
-  function saveQuickAddon(host, key, amount) {
-    const vision = host.guide().vision, idea = quickAddons(host, vision).find(x => x.key === key);
-    if (!idea) return {ids: [], failure: 'That add-on is already on your menu.'};
-    if (!(amount > 0)) return {ids: [], failure: 'Enter a price for this add-on.'};
-    return saveRows(host, [{service: idea.service, kind: 'enhancement', visit: '', name: idea.name, amount, minutes: '', uses: idea.uses, own: ''}], vision);
-  }
-
   const PRICE_STEPS = [125,150,175,200,225], TIME_STEPS = [45,60,75,90];
   // Price chips step by $25 around the published price for this kind of visit when there is one, and that price is
   // always one of them (it takes the place of the nearest step).
@@ -467,7 +444,7 @@
       '<button type="button" data-filter-families aria-expanded="false">Filter</button></div><div class="mq-filter-list" hidden></div></section>'+
       (extrasOnly?'':'<section class="md-quick"><p class="md-label">Quick add · Tap multiple</p><div class="md-names" lang="en"></div><button type="button" class="mmv-text" data-more></button></section>'+
       '<section><div class="mq-section-head"><h3 data-selected>Selected treatments</h3><button type="button" class="mmv-text" data-jump-extras>Add-ons ↓</button></div><div data-records></div><button type="button" class="mmv-text" data-custom>+ My own treatment</button></section>')+
-      '<section class="mq-extras"><h3 tabindex="-1">Quick add-ons</h3><div class="mq-grid"></div><div class="mq-addons" aria-label="Selected add-ons"></div><button type="button" class="mmv-text" data-custom-extra>+ My own add-on</button>'+
+      '<section class="mq-extras"><h3 tabindex="-1">Quick add-ons</h3><div class="mq-grid"></div><div class="mq-addons" aria-label="Selected add-ons"></div>'+
       '</section><p data-family-note hidden></p>'+
       '<footer><button class="tm-quick-add" type="submit">Add to menu</button></footer></form>', true);
     const form = sheet.querySelector('form'), box = sel => form.querySelector(sel);
@@ -539,6 +516,8 @@
       box('[data-more]').setAttribute('aria-expanded',String(showAll));
     }
     const specKey = spec => family.id+':'+spec.name;
+    // Build 176 (Lu, December 9): "keep it simple". The ideas, then one more tile for an add-on of her own.
+    const OWN_TILE = '<button type="button" class="mq-own-extra" data-custom-extra><span><strong>Add-on</strong><small>Your own name and price</small></span><b aria-hidden="true">+</b></button>';
     function renderExtras() {
       box('.mq-grid').innerHTML = familyData().extras.map((spec,index) => {
         const key = specKey(spec), row = rows.get(key);
@@ -547,7 +526,7 @@
         const link = row ? linkLabel(row) : saved ? saved.uses.map(productLabel).join(', ') : matches.length===1 ? productLabel(matches[0]) : '';
         return '<button type="button" data-extra-index="'+index+'" aria-pressed="'+Boolean(row||saved)+'"'+(saved?' data-saved="'+e(saved.id)+'"':'')+'><span><strong>'+e(row?.name || spec.name)+'</strong>'+
           (link?'<small>'+e(link)+'</small>':'')+(saved?'<small>On your menu</small>':'')+'</span><b aria-hidden="true">'+(row||saved?'✓':'+')+'</b></button>';
-      }).join('');
+      }).join('') + OWN_TILE;
     }
     function linkLabel(row) {
       if (row.own.trim()) return row.own.trim();
@@ -603,18 +582,18 @@
       net(row,card.querySelector('[data-net]'));
       return card;
     }
-    // An add-on is the same card as a treatment: name, price, time, and one product from Services.
+    // An add-on card is its name, price and added time. A quick add-on links its product from Services by itself; the
+    // products show as tiles only when more than one fits it. Her own add-on has no product (Build 176, "keep it simple").
     function extraChoices(row) {
-      const pool = available(row.service), spec = row.spec;
-      let list = pool.filter(i => spec.matches(i) || row.uses.includes(i.id));
-      return list.length ? list : pool.filter(i => (spec.resource === 'device') === (i.kind === 'system'));
+      if (row.spec.own) return [];
+      return available(row.service).filter(i => row.spec.matches(i) || row.uses.includes(i.id));
     }
     function syncExtra(card, row) {
       for (const t of card.querySelectorAll('[data-use]')) t.setAttribute('aria-pressed', String(row.uses.includes(t.dataset.use)));
       for (const b of card.querySelectorAll('[data-min]')) b.setAttribute('aria-pressed', String(row.minutes !== '' && b.dataset.min === String(row.minutes)));
-      const own = card.querySelector('[data-own]'), input = own.querySelector('input');
-      own.hidden = !row.ownOpen; input.disabled = !row.ownOpen; input.required = Boolean(row.ownOpen);
-      card.querySelector('[data-own-product]').setAttribute('aria-expanded', String(Boolean(row.ownOpen)));
+      const own = card.querySelector('[data-own]'), input = own?.querySelector('input');
+      if (own) { own.hidden = !row.ownOpen; input.disabled = !row.ownOpen; input.required = Boolean(row.ownOpen); }
+      card.querySelector('[data-own-product]')?.setAttribute('aria-expanded', String(Boolean(row.ownOpen)));
     }
     function mountExtra(key, row) {
       const card = document.createElement('fieldset');
@@ -626,9 +605,7 @@
         '<div class="tm-terms"><label>Add-on price ($)<input type="number" name="amount" min="0" max="10000000" step=".01" inputmode="decimal" required value="'+e(row.amount)+'"></label>'+
         '<label>Added time (min)<input type="number" name="minutes" min="0" max="600" step="1" inputmode="numeric" value="'+e(row.minutes)+'"></label></div>'+
         '<div class="mq-times" role="group" aria-label="Added time"><button type="button" data-min="0">During visit</button><button type="button" data-min="10">+10 min</button><button type="button" data-min="15">+15 min</button></div>'+
-        '<div class="mq-uses"><p class="md-label">From Services</p>'+(choices.length?tiles(choices,row.uses):'<p class="mq-none">Nothing in Services fits this yet.</p>')+
-        '<button type="button" class="mmv-text" data-own-product aria-expanded="false">+ My own '+(row.spec.resource==='device'?'device':'product')+'</button>'+
-        '<label data-own hidden>'+(row.spec.resource==='device'?'Device name':'Product name')+'<input name="own" maxlength="60" value="'+e(row.own)+'"></label></div>';
+        (choices.length>1?'<div class="mq-uses"><p class="md-label">From Services</p>'+tiles(choices,row.uses)+'</div>':'');
       box('.mq-addons').append(card);
       card.oninput = event => {
         const input = event.target;
@@ -660,7 +637,7 @@
       if (!row || !card) return;
       if (row.kind === 'enhancement') {
         row.uses = row.uses[0] === id ? [] : [id];
-        row.own = ''; row.ownOpen = false; card.querySelector('[name=own]').value = '';
+        row.own = ''; row.ownOpen = false; const ownInput = card.querySelector('[name=own]'); if (ownInput) ownInput.value = '';
         syncExtra(card,row); renderExtras();
       } else {
         row.uses = row.uses.includes(id) ? row.uses.filter(x => x !== id) : [...row.uses, id];
@@ -753,7 +730,7 @@
         const treatment = rows.get(key);
         const id = treatment ? 'extra-'+key : 'extra-'+(++serial);
         if (rows.has(id)) { cardFor(id).querySelector('[name=amount]').focus(); return; }
-        const spec = {name:treatment?.name.trim() || '',resource:'product',matches:i=>i.kind!=='system'};
+        const spec = {name:treatment?.name.trim() || '',resource:'product',matches:i=>i.kind!=='system',own:!treatment};
         toggleExtra(id,spec,group(treatment?.service || family.id), treatment ? {uses:treatment.uses.filter(use=>available(treatment.service).some(i=>i.id===use && i.kind!=='system')).slice(0,1)} : {name:'',uses:[]});
         if (!treatment) cardFor(id).querySelector('[name=name]').focus();
       }
@@ -773,5 +750,5 @@
     if (!extrasOnly) root.MMEmber.controlHint(host,'first-treatment','Choose one or more treatments, enter your prices and times, then add them to My Menu.',box('footer button'),box('footer'));
     const heading = box('h2'); heading.tabIndex = -1; heading.focus({preventScroll:true});
   }
-  root.MMMenuQuickAdd = {open,editSavedExtra,quickAddons,saveQuickAddon};
+  root.MMMenuQuickAdd = {open,editSavedExtra};
 })(window);
