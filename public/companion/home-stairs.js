@@ -115,7 +115,8 @@
     const date=g.openingDate?'Launch '+esc(ui.host.fmt(g.openingDate,'short')):'Set launch date';
     // The pace shows only when it needs her: behind her date (the founder: the dial stays one calm line).
     const behind=!done && g.openingDate && g.pace?.status==='behind' && g.pace.text;
-    return '<section class="hs-dial" aria-label="Your launch journey"><div class="hs-dial-top">'+
+    // Build 175: Candle 00 (My Foundation) sits above the seven as one slim line (foundation-00.js).
+    return '<section class="hs-dial" aria-label="Your launch journey">'+(ui.foundation00Badge?ui.foundation00Badge(g):'')+'<div class="hs-dial-top">'+
       '<p class="hs-facts"><b>'+j.lit+'/7 lit'+(done?' ✓':'')+'</b><span aria-hidden="true">·</span><span aria-label="Readiness '+j.readiness+' of 100">'+j.readiness+'/100</span><span aria-hidden="true">·</span><button type="button" class="hs-launch" data-cx="date">'+date+'</button></p>'+
       windowButton+'</div>'+
       (behind?'<button type="button" class="hs-pace" data-tone="behind" data-cx="date">'+esc(g.pace.text)+' <span aria-hidden="true">›</span></button>':'')+
