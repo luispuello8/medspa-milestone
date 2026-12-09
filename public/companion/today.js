@@ -602,6 +602,7 @@
       ui.host.closeThen(sheet,()=>done(slot));
     });
   };
+  const firstDay=g=>{const start=ui.launchOnboarding(g,true);return start&&((ui.foundation00Card&&ui.foundation00Card(g))||start);};
   ui.today = (g,greeting) => {
     const t=tray(g), j=g.homeJourney;
     resumeDay();
@@ -610,9 +611,11 @@
       '<button type="button" data-cx="todayPeriod" data-id="journey" aria-pressed="'+(period==='journey')+'" aria-label="My Road, '+j.lit+' of 7 candles lit">My Road <span class="th-lit">'+ICON.flame+j.lit+'/7</span></button></div>';
     // Today: greeting, one card with its Ember note, the week, then My Suite (Build 165). My Road: the candle dial,
     // Today's plan as three slots and every step of the candle she tapped. Tasks she lined up on My Road come before the
-    // first-day Start your Vision card (audit, Build 170): her own choice wins.
+    // first-day Start your Vision card (audit, Build 170): her own choice wins. Build 175: on that first day, until Candle 00
+    // (My Foundation) is lit, its card takes the place of Start your Vision (foundation-00.js; her picks and anything dated
+    // today still lead). A plan already past its first step keeps its own card; the dial on My Road shows Candle 00 there.
     const road=period==='journey';
     return '<div class="th-home" data-view="'+period+'">'+statusStrip(g,greeting,tabs,road)+
-      (road?'<div class="tj-journey mr-road" data-launch-journey>'+myRoad(g,t)+'</div>':((!t.picks.length&&ui.launchOnboarding(g,true))||todayCard(g,t))+weekRow(g)+suiteCard(g))+installTip(g)+'</div>';
+      (road?'<div class="tj-journey mr-road" data-launch-journey>'+myRoad(g,t)+'</div>':((!t.picks.length&&firstDay(g))||todayCard(g,t))+weekRow(g)+suiteCard(g))+installTip(g)+'</div>';
   };
 })(window.MMConnected);

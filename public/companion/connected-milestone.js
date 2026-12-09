@@ -144,7 +144,9 @@
   ui.launchOnboarding=(g,home=false)=>{
     const chapter=!g.vision.saved?'services':!g.vision.myMenu.locked?'menu':!g.money.review.current?'money':'';
     const next=g.homeJourney.chapters.find(c=>c.id===chapter);
-    if(!next || (home && (g.vision.saved || g.completedSteps.some(i=>i.done && i.completionSource!=='foundation'))))return '';
+    // Build 175: the kind of space she picks in Candle 00 (My Foundation) is part of her foundation, so it does not hide
+    // Start your Vision, the step that comes after it.
+    if(!next || (home && (g.vision.saved || g.completedSteps.some(i=>i.done && i.completionSource!=='foundation' && i.id!=='dec:space-type'))))return '';
     const copy={services:['Start your Vision','Which treatments do you want to offer on opening day?'],menu:['Build My Menu','Your opening treatments are ready to price.'],money:['Review my numbers','See what each treatment leaves after supplies.']};
     const [cta,why]=copy[next.id];
     return '<section class="le-next'+(home?' fl-card fl-hero':'')+'"><small>Your opening plan</small><h2>'+cta+'</h2><p>'+why+'</p>'+button(cta,'homeChapter',next.id,home?'primary fl-primary':'primary')+'</section>';

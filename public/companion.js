@@ -148,11 +148,15 @@
     if (changedInAnotherTab && !newer) toast('This plan changed in another tab. Reload before saving.', 'Reload', function () { location.reload(); });
     return newer || changedInAnotherTab;
   }
+  /* Her first name, when she gives it in the companion (Candle 00, Build 175), is kept where the assessment keeps it:
+     at the top of her plan on this device. Only a name she typed here is written. */
+  var ownName = '';
+  function named(p) { if (ownName) p.firstName = ownName; return p; }
   function save(quiet) {
     if (outdated()) return;
     if(state.guide?.vision?.savedOn || state.guide?.ext?.inventory)state.guide=G.syncOpeningInventory(engineInput());
     try {
-      if (real) { var p = readPlan(); if (p) { p.work.guide = state.guide; p.work.sim = state.sim; p.work.inventory = state.inventory; p.work.team = state.team; localStorage.setItem(PLAN_KEY, JSON.stringify(p)); } else volatile = true; }
+      if (real) { var p = readPlan(); if (p) { p.work.guide = state.guide; p.work.sim = state.sim; p.work.inventory = state.inventory; p.work.team = state.team; localStorage.setItem(PLAN_KEY, JSON.stringify(named(p))); } else volatile = true; }
       else localStorage.setItem(SAMPLE_KEY, JSON.stringify(state));
     } catch (e) { volatile = true; }
     queueOnline();
@@ -1876,6 +1880,14 @@
     revision: () => JSON.stringify([state.guide, today(), real ? readPlan()?.work?.guide : null]),
     canWrite: () => !outdated(),
     openProduct: (need,product) => productSheet(product,need,true), isSample: function () { return !real; }, firstName: function () { return state.firstName || ''; }, answers: function () { return copy(currentAnswers()); },
+    /* Her first name (Candle 00, Build 175). It is saved where the assessment keeps it, at the top of her plan on this
+       device; the companion's online copy is her progress only (G.shareable), so this sends nothing anywhere. */
+    setFirstName: function (name) {
+      var v = String(name || '').replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, 60);
+      if (!v || outdated()) return false;
+      state.firstName = v; if (real) ownName = v;
+      save(true); return true;
+    },
     /* change(fn): fn receives her current progress and returns the new progress from an engine call. */
     change: function (fn, quiet) { if (outdated()) return guide(); var next = fn(state.guide); if (next && typeof next === 'object') { state.guide = next; save(!!quiet); } return guide(); },
     remember: function (text) { session.decisions.push(String(text).slice(0, 80)); },
