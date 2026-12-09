@@ -316,6 +316,9 @@
      tap and shows its slot once it is there; tapping the slot takes it off again. Order and state are the engine's
      (G.journeyChapter); which tasks she lined up stays on this device. */
   let reordering=false, pulse=-1;
+  // Optional and Done stay open across redraws (closing a step's sheet draws My Road again): audit, Build 170.
+  const openFolds=new Set();
+  document.addEventListener('toggle',e=>{const d=e.target;if(d.matches?.('.mr-fold[data-fold]'))d.open?openFolds.add(d.dataset.fold):openFolds.delete(d.dataset.fold);},true);
   function trayView(g,t){
     const write=ui.host.canWrite(), n=t.picks.length;
     const chips=Array.from({length:TRAY},(_,i)=>{
@@ -325,7 +328,9 @@
       return '<li class="mr-slot'+(i===0?' is-now':'')+(i===pulse?' is-new':'')+'"><button type="button" class="mr-open" data-cx="todayOpen" data-id="'+esc(c.ref)+'" aria-label="'+esc((i===0?'Now: ':'Slot '+(i+1)+': ')+name)+'"><span aria-hidden="true">'+(i+1)+'·</span> '+esc(name)+'</button>'+
         (write?'<button type="button" class="mr-x" data-cx="roadRemove" data-id="'+i+'" aria-label="'+esc('Take off Today: '+titleOf(c))+'">×</button>':'')+'</li>';
     }).join('');
-    const open=reordering&&n>=2&&write;
+    // Fewer than two left (a task finished on Today, or one taken off) closes Reorder, so it never opens by itself later.
+    if(n<2)reordering=false;
+    const open=reordering&&write;
     pulse=-1;
     const drawer=open?'<ol class="mr-reorder">'+t.picks.map((c,i)=>'<li><span>'+esc((i===0?'Now: ':'Slot '+(i+1)+': ')+titleOf(c))+'</span>'+
       (i>0?'<button type="button" class="mr-up" data-cx="roadUp" data-id="'+i+'" aria-label="'+esc('Do first: '+titleOf(c))+'">Now</button>':'')+'</li>').join('')+'</ol>':'';
@@ -378,8 +383,8 @@
       (ui.chapterFollowUps?ui.chapterFollowUps(g,c.id):'')+
       (rows.length?'<ul class="mr-tasks">'+rows.join('')+'</ul>':empty)+
       (c.id==='space'&&ui.suitesCard?ui.suitesCard(g):'')+(c.id==='space'&&ui.stagingBar?ui.stagingBar(g):'')+
-      (optional.length?'<details class="mr-fold"><summary>Optional ('+optional.length+')</summary><ul class="mr-tasks">'+optional.join('')+'</ul></details>':'')+
-      (done.length?'<details class="mr-fold mr-done"><summary>Done in '+esc(c.label||c.title)+' ('+done.length+')</summary><ul class="mr-done-list">'+done.map(r=>'<li><button type="button" class="mr-task-open" data-act="week-item" data-v="'+esc(r.id)+'"><strong>'+esc(r.title)+'</strong><small><span>'+esc(doneLine(c,r))+'</span></small></button><span class="mr-tick" aria-label="Done">✓</span></li>').join('')+'</ul></details>':'')+
+      (optional.length?'<details class="mr-fold" data-fold="optional:'+esc(c.id)+'"'+(openFolds.has('optional:'+c.id)?' open':'')+'><summary>Optional ('+optional.length+')</summary><ul class="mr-tasks">'+optional.join('')+'</ul></details>':'')+
+      (done.length?'<details class="mr-fold mr-done" data-fold="done:'+esc(c.id)+'"'+(openFolds.has('done:'+c.id)?' open':'')+'><summary>Done in '+esc(c.label||c.title)+' ('+done.length+')</summary><ul class="mr-done-list">'+done.map(r=>'<li><button type="button" class="mr-task-open" data-act="week-item" data-v="'+esc(r.id)+'"><strong>'+esc(r.title)+'</strong><small><span>'+esc(doneLine(c,r))+'</span></small></button><span class="mr-tick" aria-label="Done">✓</span></li>').join('')+'</ul></details>':'')+
       '</section>';
   }
   function myRoad(g,t){
@@ -513,9 +518,10 @@
       '<button type="button" data-cx="todayPeriod" data-id="today" aria-pressed="'+(period==='today')+'">Today</button>'+
       '<button type="button" data-cx="todayPeriod" data-id="journey" aria-pressed="'+(period==='journey')+'" aria-label="My Road, '+j.lit+' of 7 candles lit">My Road <span class="th-lit">'+ICON.flame+j.lit+'/7</span></button></div>';
     // Today: greeting, one card with its Ember note, the week, then My Suite (Build 165). My Road: the candle dial,
-    // Today's plan as three slots and every step of the candle she tapped.
+    // Today's plan as three slots and every step of the candle she tapped. Tasks she lined up on My Road come before the
+    // first-day Start your Vision card (audit, Build 170): her own choice wins.
     const road=period==='journey';
     return '<div class="th-home" data-view="'+period+'">'+statusStrip(g,greeting,tabs,road)+
-      (road?'<div class="tj-journey mr-road" data-launch-journey>'+myRoad(g,t)+'</div>':(ui.launchOnboarding(g,true)||todayCard(g,t))+weekRow(g)+suiteCard(g))+installTip(g)+'</div>';
+      (road?'<div class="tj-journey mr-road" data-launch-journey>'+myRoad(g,t)+'</div>':((!t.picks.length&&ui.launchOnboarding(g,true))||todayCard(g,t))+weekRow(g)+suiteCard(g))+installTip(g)+'</div>';
   };
 })(window.MMConnected);

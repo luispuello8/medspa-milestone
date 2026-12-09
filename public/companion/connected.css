@@ -100,3 +100,11 @@
 
 
 .lp-bridge.lp-compact{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.65rem .8rem}.lp-compact span,.tm-style-link,.fu-more{font-size:.8rem}.lp-compact .cx-button{padding:.45rem .65rem;margin:0}.tm-style-link{background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:.2em}.fu-more{padding:.4rem .8rem}.fu-more summary{cursor:pointer}.fu-more button{display:block;margin-top:.4rem}.fu-card .cx-button{margin:.15rem .3rem .15rem 0}.th-plan>.th-item{display:block;width:100%;text-align:left}.cx-habits .cx-service-head h3{margin:.25rem 0}
+/* One-tap pills in place of a native dropdown (audit, Build 170): Safety's My record. */
+.cx-pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;padding:0;border:0;min-width:0}
+.cx-pills legend{width:100%;margin:0 0 8px;padding:0;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.cx-pills label{position:relative;display:inline-flex}
+.cx-pills input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.cx-pills span{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid var(--edge);border-radius:99px;background:#fff;color:var(--ink);font-size:14px;font-weight:600}
+.cx-pills input:checked+span{border-color:var(--plum);background:var(--plum);color:#fff}
+.cx-pills input:focus-visible+span{outline:2px solid var(--plum);outline-offset:2px}

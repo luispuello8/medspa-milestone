@@ -1785,7 +1785,12 @@
       stage.firstElementChild._refreshServices();
       return;
     }
-    var y = window.scrollY, focus = document.activeElement && document.activeElement.name;  render(); window.scrollTo(0, y); if (focus) { var again = stage.querySelector('[name="' + focus + '"]'); if (again) again.focus(); } }
+    var y = window.scrollY, focus = document.activeElement && document.activeElement.name;  render(); window.scrollTo(0, y);
+    // A screen that reopens her folds just after drawing (My Suite) is short at this moment, so the page cannot hold her
+    // place yet; Safari has no scroll anchoring to make up for it. Once the folds are back, try again, unless something
+    // else has moved the page since (audit, Build 170).
+    var held = window.scrollY; if (held !== y) queueMicrotask(function () { if (window.scrollY === held) window.scrollTo(0, y); });
+    if (focus) { var again = stage.querySelector('[name="' + focus + '"]'); if (again) again.focus(); } }
   function movePill() {
     var nav = document.querySelector('.c-nav'), on = nav.querySelector('[aria-current]'); if (!on) { nav.style.setProperty('--w', '0px'); return; }
     nav.style.setProperty('--x', on.offsetLeft + 'px'); nav.style.setProperty('--w', on.offsetWidth + 'px');
@@ -1801,7 +1806,9 @@
       guideEntry = false;
     }
     var run = function () { tab = next; render(); window.scrollTo(0, 0); if (afterRender) afterRender(); };
-    if (document.startViewTransition && !reduce) document.startViewTransition(run); else run();
+    // A transition the browser skips (the viewport changed mid-way) still shows the tab; it only loses the animation.
+    // Its rejected promise is caught so the console stays clean (audit, Build 170).
+    if (document.startViewTransition && !reduce) document.startViewTransition(run).ready.catch(function () {}); else run();
   }
   /* A flow started from a milestone's sheet replaces that sheet, so "Back to my road" really is the road. */
   function fromSheet(fn) { var top = stack[stack.length - 1]; if (top && top.classList.contains('is-sheet') && stack.length === 1) { closeThen(top, fn); return; } fn(); }

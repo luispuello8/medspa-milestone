@@ -19,7 +19,9 @@ async function check(browser, width, motion = 'reduce') {
     const file = path.join(assets,pathname==='/companion'?'companion.html':pathname);
     return fs.existsSync(file) ? route.fulfill({path:file}) : route.fulfill({status:404,body:''});
   });
-  const tap = locator => width<=375 ? locator.tap() : locator.click();
+  // Build 170: a second tap in the same spot within half a second is a ghost tap and is ignored, so on a phone the walk
+  // takes a breath between taps, as a person does.
+  const tap = async locator => { if (width<=375) { await locator.tap(); await page.waitForTimeout(520); } else await locator.click(); };
   const button = (scope,name) => scope.getByRole('button',{name,exact:true});
   const action = (cmd,id) => page.locator('[data-v-action="'+cmd+'"]'+(id?'[data-v-id="'+id+'"]':''));
   const offers = () => page.evaluate(()=>MMCompanionHost.guide().vision.offerings);

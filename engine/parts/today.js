@@ -292,7 +292,7 @@
       rows.push({ on: i.completedOn || '', label: i.title, text: chosen ? [chosen.label || chosen.other || '', chosen.detail || ''].filter(Boolean).join(' · ') : i.answeredBy || 'Done', id: i.id });
     });
     ((guide.roadmap && guide.roadmap.replyLog) || []).filter(e => mine[e.id]).forEach(e => rows.push({ on: e.on || '', label: e.title + (e.targetLabel ? ' · ' + e.targetLabel : ''),
-      text: (e.kind === 'terms' ? 'Terms: ' : 'Reply: ') + e.answer, id: e.id }));
+      text: G.logText ? G.logText(e) : (e.kind === 'terms' ? 'Terms: ' : 'Reply: ') + e.answer, id: e.id }));
     if (id === 'space') ((guide.spaces && guide.spaces.items) || []).filter(s => s.picked).forEach(s => rows.push({ on: s.termsOn || '', label: (s.name || 'Your suite') + ' · Chosen for opening',
       text: typeof s.rent === 'number' ? '$' + s.rent.toLocaleString('en-US') + ' per month' : 'Rent still to confirm', id: '' }));
     out.decisions = rows.sort((a, b) => (a.on < b.on ? 1 : a.on > b.on ? -1 : 0));

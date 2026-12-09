@@ -75,6 +75,12 @@
     field(label, name, value = '', attrs = 'type="number" min="0" max="1000000" step="0.01"') {
       return '<label class="cx-field"><span>' + ui.esc(label) + '</span><input name="' + ui.esc(name) + '" ' + attrs + ' value="' + ui.esc(value) + '"></label>';
     },
+    // A few choices as one-tap pills, never a native dropdown (audit, Build 170). Same name and values as select(), so a
+    // form reads it the same way; listen for 'change' on the form (a group of radios has no onchange of its own).
+    pills(label, name, choices, value) {
+      const on = choices.some(([id]) => id === value) ? value : choices[0]?.[0];   // like a dropdown, one is always chosen
+      return '<fieldset class="cx-field cx-pills"><legend>' + ui.esc(label) + '</legend>' + choices.map(([id, text]) => '<label><input type="radio" name="' + ui.esc(name) + '" value="' + ui.esc(id) + '"' + (id === on ? ' checked' : '') + '><span>' + ui.esc(text) + '</span></label>').join('') + '</fieldset>';
+    },
     select(label, name, choices, value) {
       return '<label class="cx-field"><span>' + ui.esc(label) + '</span><select name="' + name + '">' + choices.map(([id, text]) => '<option value="' + ui.esc(id) + '"' + (id === value ? ' selected' : '') + '>' + ui.esc(text) + '</option>').join('') + '</select></label>';
     },

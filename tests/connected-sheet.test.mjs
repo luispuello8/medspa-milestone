@@ -116,7 +116,7 @@ test('the supplier account: her supplier comes from My Menu, and waiting is not 
   p = tap(p, 'step:sup-apply', { fields: { asked: 'A copy of my license, by email' } }); g = guide(p); v = view(g, 'step:sup-apply');
   assert.equal(v.check.date, G.addDays(D, 7));
   assert.equal(v.check.choice, 'week');
-  assert.equal(v.said.wait, 'On Today under Waiting. Check back December 10.');
+  assert.equal(v.said.wait, 'Saved under Waiting on My Road. Check back December 10.');
   assert.deepEqual(v.after, { label: 'Waiting', title: 'Face Reality supplier account', line: 'Check back December 10', moved: 'Today moves on to your next step. The milestone counts this step when the account is approved.' });
   assert.equal(v.waiting.fields[0].value, 'A copy of my license, by email');
   const second = G.milestoneAnswers(g, 'step:sup-apply').questions[1];

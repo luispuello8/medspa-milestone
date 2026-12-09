@@ -286,9 +286,12 @@
     const perWeek = [3, 5, 8].includes(options.perWeek) ? options.perWeek : 5;
     const mix = profits(guide, { perWeek }, t);
     const setup = t.obj(t.obj(t.obj(guide.money).board).setup);
-    const result = { perWeek, contribution: null, visits: null, status: 'visit-cost' };
+    const result = { perWeek, contribution: null, estimated: false, visits: null, status: 'visit-cost' };
     if (!mix.perMonth || mix.supplies === null) return result;
-    result.contribution = t.cents((mix.revenue - mix.supplies) / mix.perMonth);
+    // 1.8.46: divided by the exact visits a month (perMonth is rounded to cents, which read $99.98 beside Profits' $100),
+    // and estimated when a supply cost in it is a sourced estimate, so My Menu can say "est." as Profits does.
+    result.contribution = t.cents((mix.revenue - mix.supplies) / (mix.perWeek * WEEKS_PER_MONTH));
+    result.estimated = !!mix.suppliesEstimated;
     if (mix.fixedMonthly === null || mix.fixedMissing) result.status = 'monthly-bills';
     else if (setup.missing || !setup.groups?.length) result.status = 'opening-costs';
     else if (!setup.total) result.status = 'recovered';

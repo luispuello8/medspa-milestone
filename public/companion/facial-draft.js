@@ -141,7 +141,8 @@
       '<footer><button class="mmv-text" type="button" data-act="close">'+e(backLabel)+'</button>'+
       '<button class="mmv-primary" type="submit" form="'+fid+'" data-save>Save '+label+'</button></footer></div>',true);
     const draft=sheet.querySelector('.fa-draft'), form=draft.querySelector('form'),field=k=>form.elements.namedItem(k);
-    if(focusPrice)field('amount').focus();
+    // Set price and Set time open here: the cursor goes to the first of the two still empty (audit, Build 170).
+    if(focusPrice)(field('amount').value===''||field('minutes').value!==''?field('amount'):field('minutes')).focus();
     const save=draft.querySelector('[data-save]'),title=draft.querySelector('h3');
     const selection=()=>Array.from(form.querySelectorAll('[name=part]:checked'),input=>{
       const row=input.closest('.fa-part'), part={id:input.value,qty:pack?Number(row.querySelector('[type=number]').value):1};

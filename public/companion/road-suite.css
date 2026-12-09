@@ -98,6 +98,8 @@ button.mr-chip{border:1px solid #c9dccb;background:var(--tint-sage-card);color:v
 .su-suppliers .td-stock-row{align-items:flex-start}
 .su-acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px}
 .su-acts a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid var(--border-whisper);border-radius:99px;background:var(--bg-canvas);color:var(--plum-primary);font:600 12.5px/1 var(--font-ui);text-decoration:none}
+/* Two actions side by side never touch (audit, Build 170): Add my own product and Open Services. */
+#stage .oi-group>.cx-button+.cx-button{margin-left:8px}
 .su-tag{display:inline-flex;align-items:center;min-height:24px;padding:0 8px;border-radius:6px;background:var(--tint-blush-band);color:var(--plum-primary);font:700 10.5px/1 var(--font-ui);letter-spacing:.06em;text-transform:uppercase}
 
 @media(max-width:360px){
@@ -108,6 +110,13 @@ button.mr-chip{border:1px solid #c9dccb;background:var(--tint-sage-card);color:v
   .th-home .hs-dial .hs-pillar strong{font-size:11px}
   .mr-tray .mr-open{font-size:11.5px}
   .mr-tray-tools{gap:8px}
+  /* 320 px (audit, Build 170): remove a piece rather than squeeze. The dial line keeps lit and the launch date (readiness
+     leaves it), the plan header stays one line without its arrows, and Now takes a full row so task names read whole. */
+  .hs-facts>span:nth-child(2),.hs-facts>span:nth-child(3){display:none}
+  .mr-tray>header h2,.mr-tray-tools button{white-space:nowrap}
+  .mr-tray-tools button>[aria-hidden]{display:none}
+  .mr-tray .mr-chips{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mr-tray .mr-slot:first-child{grid-column:1/-1}
 }
 
 /* One type pair (CLAUDE.md: Cormorant for titles, Plus Jakarta for the rest). My Road is Today's second view, so it keeps

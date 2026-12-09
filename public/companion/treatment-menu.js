@@ -95,8 +95,9 @@
       const parts=o.includes.map(p=>p.qty+' × '+c.e(vision.offerings.find(item=>item.id===p.offering)?.label||'Missing menu item')).join(' · ');
       const upgrades=enhancementRows(o),list='<ul class="tm-card-extras">'+upgrades.map(x=>'<li>'+enhancementText(x)+'</li>').join('')+'</ul>';
       const extras=!upgrades.length||(!owner&&shared(o))?'':upgrades.length>=4?'<details class="tm-extra-list"><summary>+ '+upgrades.length+' enhancements available</summary>'+list+'</details>':list;
-      const task=o.missing?'Review missing items':o.amount==null?'Set price':o.status==='draft'?'Review draft':'';
-      const flags=owner && task?'<button type="button" class="tm-row-task" data-v-action="'+(task==='Set price'?'menu-set-price':'edit-offering')+'" data-v-id="'+c.e(o.id)+'" aria-label="'+task+' for '+title+'">'+task+'</button>':'';
+      // A treatment with a price but no visit time is not counted either, so it gets its own Set time (audit, Build 170).
+      const task=o.missing?'Review missing items':o.amount==null?'Set price':o.kind==='treatment'&&!(o.minutes>0)?'Set time':o.status==='draft'?'Review draft':'';
+      const flags=owner && task?'<button type="button" class="tm-row-task" data-v-action="'+(task==='Set price'||task==='Set time'?'menu-set-price':'edit-offering')+'" data-v-id="'+c.e(o.id)+'" aria-label="'+task+' for '+title+'">'+task+'</button>':'';
       const grip=owner?'<button type="button" class="tm-grip" data-menu-grip aria-label="Move '+title+'. Drag it, or use the up and down arrow keys"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></g></svg></button>':'';
       const edit=owner?'<button type="button" class="tm-edit" data-v-action="'+(o.kind==='treatment'?'menu-inline-edit':'edit-offering')+'" data-v-id="'+c.e(o.id)+'" aria-label="Edit '+title+'">'+icon('edit')+'</button>':'';
       return '<article class="tm-entry tm-card'+(owner&&o.id===fresh?' tm-just-added':'')+'" data-menu-line="'+c.e(o.id)+'">'+thumb+'<div class="tm-card-body">'+(kind||later?'<p class="tm-card-kind">'+c.e(kind)+(later?'<span class="tm-later">For later</span>':'')+'</p>':'')+
@@ -194,7 +195,7 @@
         shortfall:'At this pace, visits would not cover your bills and opening costs.',
         ready:'About '+preview.visits+' visits to recover opening costs after bills.'
       };
-      return (preview.contribution===null?'':'<strong>'+c.money(preview.contribution)+' <small>toward bills per visit</small></strong>')+
+      return (preview.contribution===null?'':'<strong>'+c.money(preview.contribution)+' <small>'+(preview.estimated?'est. ':'')+'toward bills per visit</small></strong>')+
         '<p>'+messages[preview.status]+'</p>';
     }
     function paybackSlip(){
@@ -243,11 +244,11 @@
       const pending=listed.filter(o=>!ready(o)||(o.kind==='treatment'&&!(o.minutes>0&&o.amount!=null)));
       let hint='';
       if(pending.length){
-        const first=pending[0], name=first.label||'This treatment', act=ready(first)&&first.amount==null?'menu-set-price':'edit-offering';
+        const first=pending[0], name=first.label||'This treatment', act=ready(first)&&(first.amount==null||first.kind==='treatment'&&!(first.minutes>0))?'menu-set-price':'edit-offering';
         const missing=[first.amount==null?'a price':'',!(first.minutes>0)?'a visit time':''].filter(Boolean).join(' and ');
         const text=pending.length>1?pending.map(o=>o.label||'A treatment').slice(0,-1).join(', ')+' and '+(pending[pending.length-1].label||'a treatment')+' stay out of your numbers until they are finished.'
           :!ready(first)?'Finish '+name+' so it counts in your numbers.':'Add '+missing+' to '+name+' so it counts in your numbers.';
-        hint='<button type="button" class="tm-lock-hint'+(counts?' is-note':'')+'" id="tm-lock-hint" data-v-action="'+act+'" data-v-id="'+e(first.id)+'"><span>'+e(text)+'</span><b>'+(act==='menu-set-price'?'Set price':'Open')+' ›</b></button>';
+        hint='<button type="button" class="tm-lock-hint'+(counts?' is-note':'')+'" id="tm-lock-hint" data-v-action="'+act+'" data-v-id="'+e(first.id)+'"><span>'+e(text)+'</span><b>'+(act!=='menu-set-price'?'Open':first.amount==null?'Set price':'Set time')+' ›</b></button>';
       }
       else if(!counts)hint='<p class="tm-lock-hint" id="tm-lock-hint">Save a treatment with a price and visit time to see your numbers.</p>';
       // ChatGPT's Build 154: her client menu, read-only, one tap away once her menu counts.
@@ -338,7 +339,8 @@
         const open=button.getAttribute('aria-expanded')!=='true';
         for(const row of button.closest('ul').querySelectorAll('.tm-qa-row')){row.setAttribute('aria-expanded','false');row.querySelector('b').textContent='+';row.nextElementSibling.hidden=true;}
         button.setAttribute('aria-expanded',String(open));button.querySelector('b').textContent=open?'−':'+';button.nextElementSibling.hidden=!open;
-        if(open)button.nextElementSibling.querySelector('button').focus({preventScroll:true});
+        // The prices open fully above the tab bar (audit, Build 170): scroll-padding keeps them clear of it.
+        if(open){const prices=button.nextElementSibling;prices.querySelector('button').focus({preventScroll:true});prices.scrollIntoView({block:'nearest',behavior:'instant'});}
       }
       else if(cmd==='menu-quick-addon-price'){
         const input=button.closest('.tm-qa-prices').querySelector('input'), amount=button.dataset.price?Number(button.dataset.price):Number(input.value);

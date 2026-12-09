@@ -240,7 +240,8 @@ async function journey(browser, width, f, seen) {
     assert.equal(await page.locator('.tc-card:not([inert])').count(), 0, 'the card belongs to the Today tab');
     // Build 165: no greeting and no facts boxes; the dial's one line carries candles, readiness and the launch date.
     assert.equal(await page.locator('.tj-facts, .th-date-line, .th-strip h1:not(.rd-sr)').count(), 0);
-    assert.match(await page.text(page.locator('.hs-facts')), /^\d\/7 lit · \d+\/100 · Launch \w{3} \d+$/);
+    // Build 170: at 320 px readiness leaves the line, so the launch date reads whole.
+    assert.match(await page.text(page.locator('.hs-facts')), page.viewportSize().width > 360 ? /^\d\/7 lit · \d+\/100 · Launch \w{3} \d+$/ : /^\d\/7 lit · Launch \w{3} \d+$/);
     assert.equal(await view.locator('.hs-pillar').count(), 4, 'four candles at a time');
     // 04 to 07, with short names.
     await page.locator('.hs-window [data-id=launch]').click();

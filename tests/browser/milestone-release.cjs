@@ -79,7 +79,7 @@ const R=require('./lib/road.cjs');
     await sheet.locator('[data-ts=check][data-value=soon]').click();
     await page.reload();await openQuote();
     assert.equal(await sheet.locator('[data-ts=stand][data-value=wait]').getAttribute('aria-pressed'),'true');
-    assert.match(await sheet.innerText(),/On Today under Waiting/);
+    assert.match(await sheet.innerText(),/Saved under Waiting on My Road/);
     // The reply: Answered, then the opening order total, which completes the step.
     await sheet.locator('[data-ts=stand][data-value=done]').click();
     const input=sheet.locator('[data-field=total]');

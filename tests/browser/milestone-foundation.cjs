@@ -78,7 +78,7 @@ async function check(browser,width,f) {
     await page.getByText('Full safety guide',{exact:true}).click();
     const listed=await page.locator('.cx-habit').evaluateAll(b=>b.map(x=>x.dataset.id));assert.equal(new Set(listed).size,listed.length);assert(listed.includes(habit.id));
     await page.locator('.cx-habit[data-id="'+habit.id+'"]').click();assert(await top().getByRole('link',{name:habit.source.label}).isVisible());
-    await top().locator('select').selectOption('onfile');await top().getByRole('button',{name:'Save status'}).click();
+    await top().locator('input[name=status][value=onfile]').check();await top().getByRole('button',{name:'Save status'}).click();   // Build 170: pills, no dropdown
     await page.waitForFunction(()=>MMCompanionHost.guide().safety.services[0].habits[0].items[0].done);
     assert.equal(await page.locator('.cx-habit .cx-check.done').count(),1);
     // The Launch Blueprint card lives on Today.

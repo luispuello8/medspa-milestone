@@ -2911,3 +2911,19 @@ Physical iPhone verification of the reported floating bar is pending.
 ## Build 169 | Add a treatment stays in My Menu
 
 On Build 168, a rapid double-click on the final Add button could activate My Suite beneath the sheet on desktop Chromium with reduced motion. The treatment itself saved once. The new regression failed on 168 and passed after the fix. My Menu ignores the repeated pointer click at the submit position as the treatment sheet closes. The menu, Today, Inventory and Money audit used disposable sample plans. A physical iPhone check after keyboard dismissal is still open.
+
+### Claude | Build 170: whole-app audit fixes (December 9)
+
+**Spec** the founder's audit brief (December 9): four journeys (Services to My Menu to Money; My Road to Today; My Suite; the phone tab bar), at 320, 375 and 390 in Chrome's and Safari's engines plus desktop, then fix what reproduces, add a check that fails on the old behavior, rerun and verify live.
+**Base** Build 169 (ChatGPT, 7d540ed), deployed together with this build.
+**Fixed (screens)**
+- `public/companion/tap-guard.js` (new, loaded first): ignores a touch click that lands on a different control within 500 ms and 36 px of the last one. Mouse clicks are untouched unless they are a double click. Walk scripts that tap quickly on phones wait 520 ms between taps.
+- `today.js`: her picks win over the welcome card; Reorder closes below two picks; Optional and Done folds remember their state.
+- `my-suite.js`: folds are applied before the new page goes in, so Safari's scroll anchoring has nothing to move. `inventory.js`: opening-list remove offers Undo.
+- `connected.js` `pills()` replaces the status dropdown in the record and habit sheets.
+- `treatment-menu.js`, `facial-draft.js`, `money-ledger.js`: Set time when only the visit time is missing; quick add-on prices scroll above the bar; payback says est.
+- `mobile-interactions.css`: the page ends at the bar; scroll padding keeps focused fields above it. `road-suite.css`: 320 layout for the dial facts, plan slots and Reorder.
+- `companion.js`: a view transition that is skipped no longer logs an error; refresh keeps the scroll position when the page settles late.
+**Fixed (engine 1.8.46, guide 48)** `G.logText` for decision log rows; long dates in the log; `menuPayback` uses the Profits math and returns `estimated`; guide wording for Waiting and the Safety banner. Nothing new is saved; plan format 15.
+**Checks** `tests/browser/ghost-taps.cjs`, `tests/browser/audit-fixes.cjs` (both engines) and `tests/audit-170.test.mjs`. Each fails on Build 169.
+**Still open** physical iPhone (keyboard, landscape bar); remaining dropdowns (state, Money cost kind and update mode, a few Services pickers); the room list title and the injectables note still say "must" (the 1.7.4 baseline pins that copy).

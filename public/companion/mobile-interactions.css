@@ -58,6 +58,9 @@
   #layers .is-tall .le-editor footer { position: static; }
 }
 
+/* Wider screens keep the floating bar (18 px up): things brought into view stop above it too (audit, Build 170). */
+html { scroll-padding-bottom: calc(88px + var(--safe-b, 0px)); }
+
 /* A phone's tab bar belongs to its scrollport, including after keyboard dismissal. */
 @media (max-width: 759px) {
   #app { min-height: 100dvh; display: flex; flex-direction: column; }
@@ -66,4 +69,9 @@
     flex: none; width: 100%; margin: auto auto 0;
   }
   html.has-layer #app > .c-nav { pointer-events: none; opacity: 0; }
+  /* Audit, Build 170: every page keeps the bottom padding it had under the floating bar (96 to 120 px). With the bar in
+     the page's flow that padding sat above it as empty space; the bar now overlaps its own height of it again, as before. */
+  #app > #stage { margin-bottom: calc(-56px - var(--safe-b, 0px)); }
+  /* Anything brought into view (a focused field, an opened row) stops above the bar, not under it. */
+  html { scroll-padding-bottom: calc(72px + var(--safe-b, 0px)); }
 }

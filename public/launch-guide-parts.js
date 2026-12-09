@@ -2522,9 +2522,12 @@
     const perWeek = [3, 5, 8].includes(options.perWeek) ? options.perWeek : 5;
     const mix = profits(guide, { perWeek }, t);
     const setup = t.obj(t.obj(t.obj(guide.money).board).setup);
-    const result = { perWeek, contribution: null, visits: null, status: 'visit-cost' };
+    const result = { perWeek, contribution: null, estimated: false, visits: null, status: 'visit-cost' };
     if (!mix.perMonth || mix.supplies === null) return result;
-    result.contribution = t.cents((mix.revenue - mix.supplies) / mix.perMonth);
+    // 1.8.46: divided by the exact visits a month (perMonth is rounded to cents, which read $99.98 beside Profits' $100),
+    // and estimated when a supply cost in it is a sourced estimate, so My Menu can say "est." as Profits does.
+    result.contribution = t.cents((mix.revenue - mix.supplies) / (mix.perWeek * WEEKS_PER_MONTH));
+    result.estimated = !!mix.suppliesEstimated;
     if (mix.fixedMonthly === null || mix.fixedMissing) result.status = 'monthly-bills';
     else if (setup.missing || !setup.groups?.length) result.status = 'opening-costs';
     else if (!setup.total) result.status = 'recovered';
@@ -4528,6 +4531,13 @@
      only ever saved there (the PDF she downloads); the emailed blueprint never includes it.
      A corrected answer never replaces the earlier one here: both stay, each with its date. */
   const DLOG_EVIDENCE = { quote: 'Quote', paid: 'Paid', allowance: 'Your estimate' };
+  /* One line of her log. A question she marked "Need to confirm" is a question she asked, not a reply she got: it reads
+     "Asked, waiting to hear back" (audit, Build 170; what is saved does not change). */
+  function logText(e) {
+    if (e.kind === 'terms') return 'Terms: ' + e.answer;
+    const waiting = / Need to confirm$/.test(e.answer || '');
+    return waiting ? 'Asked, waiting to hear back: ' + e.answer.replace(/ Need to confirm$/, '') : 'Reply: ' + e.answer;
+  }
   function decisionLogPages(g) {
     const usd = a => a === null || a === undefined ? '' : '$' + (Number.isInteger(a) ? a.toLocaleString('en-US') : Number(a).toFixed(2));
     const day = d => d || '';
@@ -4556,7 +4566,9 @@
       text: e.from ? 'Changed from ' + optionLabel(decisions[e.id], e.from) + ' to ' + optionLabel(decisions[e.id], e.to) : 'Chose ' + optionLabel(decisions[e.id], e.to) }));
     Object.keys(decisions).forEach(id => { const d = decisions[id]; if (d.chosen && !(g.log || []).some(e => e.kind === 'decision' && e.id === id))
       dated.push({ on: d.chosen.date || '', at: -1, label: (d.chosen.date ? d.chosen.date + ' · ' : '') + d.title, text: [d.chosen.label || optionLabel(d, d.chosen.option) || d.chosen.other || 'Choice recorded', d.chosen.detail].filter(Boolean).join(' · ') }); });
-    g.roadmap.replyLog.forEach(e => dated.push({ on: e.on, at: 1000 + e.at, label: e.on + ' · ' + e.title + (e.targetLabel ? ' · ' + e.targetLabel : ''), text: (e.kind === 'terms' ? 'Terms: ' : 'Reply: ') + e.answer }));
+    g.roadmap.replyLog.forEach(e => dated.push({ on: e.on, at: 1000 + e.at, label: e.on + ' · ' + e.title + (e.targetLabel ? ' · ' + e.targetLabel : ''), text: logText(e) }));
+    // Dates read the way the rest of the app writes them (December 6, 2026), not as stored (audit, Build 170).
+    dated.forEach(x => { x.label = x.label.replace(/^(\d{4}-\d{2}-\d{2})(?= · )/, d => G.tools.longDate(d) || d); });
     dated.sort((a, b) => (a.on < b.on ? 1 : a.on > b.on ? -1 : b.at - a.at));
     const notes = g.areas.flatMap(a => a.steps.filter(s => s.note).map(s => ({ label: s.title, text: s.note })));
     // ChatGPT, Build 116: launch readiness on the first line.
@@ -4573,7 +4585,7 @@
     needs: ['ledger', 'roadmap'],
     gives: ['room'],
     read: read,
-    functions: { milestoneAnswers, answerSuiteQuestions: answerSuiteQuestions, suiteRecord: suiteRecord, saveSuiteRecord: saveSuiteRecord, chooseSuite: chooseSuite, lockedTaskContext, taskConfirmation, milestoneTaskGuide: milestoneTaskGuide, roomTaskGuide: roomTaskGuide, decisionLogPages: decisionLogPages }
+    functions: { logText, milestoneAnswers, answerSuiteQuestions: answerSuiteQuestions, suiteRecord: suiteRecord, saveSuiteRecord: saveSuiteRecord, chooseSuite: chooseSuite, lockedTaskContext, taskConfirmation, milestoneTaskGuide: milestoneTaskGuide, roomTaskGuide: roomTaskGuide, decisionLogPages: decisionLogPages }
   });
 });
 
@@ -4872,7 +4884,7 @@
       rows.push({ on: i.completedOn || '', label: i.title, text: chosen ? [chosen.label || chosen.other || '', chosen.detail || ''].filter(Boolean).join(' · ') : i.answeredBy || 'Done', id: i.id });
     });
     ((guide.roadmap && guide.roadmap.replyLog) || []).filter(e => mine[e.id]).forEach(e => rows.push({ on: e.on || '', label: e.title + (e.targetLabel ? ' · ' + e.targetLabel : ''),
-      text: (e.kind === 'terms' ? 'Terms: ' : 'Reply: ') + e.answer, id: e.id }));
+      text: G.logText ? G.logText(e) : (e.kind === 'terms' ? 'Terms: ' : 'Reply: ') + e.answer, id: e.id }));
     if (id === 'space') ((guide.spaces && guide.spaces.items) || []).filter(s => s.picked).forEach(s => rows.push({ on: s.termsOn || '', label: (s.name || 'Your suite') + ' · Chosen for opening',
       text: typeof s.rent === 'number' ? '$' + s.rent.toLocaleString('en-US') + ' per month' : 'Rent still to confirm', id: '' }));
     out.decisions = rows.sort((a, b) => (a.on < b.on ? 1 : a.on > b.on ? -1 : 0));

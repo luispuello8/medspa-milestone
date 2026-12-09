@@ -166,8 +166,10 @@
       if(ev.target===field('amount')||ev.target===field('minutes'))renderNet();
     });
     box('.md-share input').onchange=ev=>{share=ev.target.checked;};
+    let saving=false;
     form.onsubmit=ev=>{
-      ev.preventDefault();if(!host.canWrite())return;
+      // Saved once: a second click while the sheet closes is not a second save (audit, Build 170).
+      ev.preventDefault();if(saving||!host.canWrite())return;
       const name=field('name').value.trim();if(!name){field('name').focus();return;}
       const current=host.guide().vision;
       if (!current.services.some(s=>s.id===service.id && s.inVision) || JSON.stringify(host.offeringState(existing.id))!==initial) {
@@ -181,6 +183,7 @@
       const result=host.change(p=>host.G.setOffering(p,host.knowledge,patch,host.today()),true).vision;
       const saved=result.offerings.find(o=>o.id===existing.id);
       if(!saved){host.toast('Could not save this treatment. Check your menu and try again.');return;}
+      saving=true;
       host.closeThen(sheet,()=>onSave(saved.id));
     };
     renderFamily();renderVisit();renderItems();renderExtras();renderNet();const title=form.querySelector('h2');title.tabIndex=-1;title.focus({preventScroll:true});

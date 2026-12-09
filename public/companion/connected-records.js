@@ -1,7 +1,7 @@
 /* Foundation, Service Safety and the two exports all read the same current guide. */
 (function (ui) {
   'use strict';
-  const {esc, button, field, select} = ui;
+  const {esc, button, field, select, pills} = ui;
   function fieldLabel(f, g) {
     if (f.edit === 'profile') return ui.G.profileOptions[f.id]?.[f.value] || 'Choose';
     if (f.edit === 'date') return ui.date(f.value) || 'Choose a date';
@@ -74,7 +74,7 @@
       const [,note,date]=prompts[id] || ['', 'Answer, reference or contact', record.canRenew?'Renewal date':''];
       const task=ui.G.milestoneItem(ui.guide(),id);
       const save=f=>ui.host.change(p=>ui.G.setComply(p,ui.K,id,f.get('status'),date?f.get('renewal'):record.renews,f.get('note')));
-      const sheet=ui.form(record.title,ui.taskQuestions(ui.guide(),id)+select('My record','status',[['todo','To confirm'],['onfile','On file'],['na','Doesn’t apply to my setup']],record.status)+
+      const sheet=ui.form(record.title,ui.taskQuestions(ui.guide(),id)+pills('My record','status',[['todo','To confirm'],['onfile','On file'],['na','Doesn’t apply to my setup']],record.status)+
         field(note,'note',record.savedNote,'type="text" maxlength="120"')+(date?field(date,'renewal',record.renews,'type="date"'):'')+
         ui.link(record.link,record.linkLabel)+(ui.host.canWrite()?ui.todayAddButton(id):'')+(task?.canFollowUp?'<button type="button" class="wd-button" data-record-follow>Save note and set follow-up</button>':''),'Save record',save);
       const form=sheet.querySelector('form');
@@ -85,13 +85,13 @@
         ui.actions.callbackDate(id);
       };
       const sync=()=>{if(follow)follow.hidden=form.elements.status.value!=='todo';form.elements.note.required=form.elements.status.value==='na';form.elements.note.previousElementSibling.textContent=form.elements.note.required?'Why doesn’t this apply to your setup?':note;};
-      form.elements.status.onchange=sync;sync();return;
+      form.addEventListener('change',e=>{if(e.target.name==='status')sync();});sync();return;
     }
     const choices = i.phase ? [['todo',s.habitStatus.todo],['onfile',s.habitStatus.done]] : [['todo','To confirm'],['onfile','On file']];
     if (i.from === 'requirement') choices.push(['na','Does not apply']);
     ui.form(i.title, '<p>' + esc(i.note) + '</p>' + (i.shared ? '<p>Shared with ' + esc(i.sharedWith.join(', ')) + '.</p>' : '') +
       (i.source ? '<p>' + ui.link(i.source.url,i.source.label) + ' · Checked ' + esc(ui.date(i.source.checkedOn)) + '</p>' : '') + ui.link(i.link,i.linkLabel) +
-      select('My record','status',choices,i.status), 'Save status', f => ui.host.change(p => i.from === 'requirement' ? ui.setSafetyStatus(p,id,f.get('status')) : ui.G.checkSafety(p,ui.K,id,f.get('status') === 'onfile',ui.host.today())));
+      pills('My record','status',choices,i.status), 'Save status', f => ui.host.change(p => i.from === 'requirement' ? ui.setSafetyStatus(p,id,f.get('status')) : ui.G.checkSafety(p,ui.K,id,f.get('status') === 'onfile',ui.host.today())));
   };
   ui.actions.blueprint = () => {
     const g = ui.guide(), b = g.blueprint;

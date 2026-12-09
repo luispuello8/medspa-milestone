@@ -277,8 +277,11 @@
       const offer=g.vision.offerings.find(o=>o.id===x.id), service=g.vision.services.find(s=>s.id===offer?.service);
       const art=service?.treatments?.find(t=>t.id===offer?.visit)?.image||service?.image;
       const image=art?.src?.startsWith('/images/')?art.src:'/images/candle-01/illustrations/facial.webp';
-      return '<div class="pf-waiting-row"><img src="'+esc(image)+'" alt=""><span><strong>'+esc(x.name||'A treatment')+'</strong><small>'+esc(why[x.reason])+'</small></span>'+
-        (write?'<button type="button" class="cx-button" data-cx="fixInMenu" data-id="'+esc(x.id)+'">'+(x.reason==='unpriced'?'Set price':'Open')+'</button>':'')+'</div>';
+      // Unpriced means a price, a visit time or both are missing: name only what is (audit, Build 170).
+      const noPrice=offer?.amount==null, noTime=offer?.kind==='treatment'&&!(offer?.minutes>0), onlyTime=!noPrice&&noTime;
+      const line=x.reason!=='unpriced'?why[x.reason]:'Not counted yet: add '+(onlyTime?'a visit time':noTime?'a price and visit time':'a price');
+      return '<div class="pf-waiting-row"><img src="'+esc(image)+'" alt=""><span><strong>'+esc(x.name||'A treatment')+'</strong><small>'+esc(line)+'</small></span>'+
+        (write?'<button type="button" class="cx-button" data-cx="fixInMenu" data-id="'+esc(x.id)+'">'+(x.reason!=='unpriced'?'Open':onlyTime?'Set time':'Set price')+'</button>':'')+'</div>';
     }).join('')+'</section>':'';
     // Her expected mix (ChatGPT's visit-mix sheet) still sets the mix Profits uses.
     const mix='<p class="ml-counts">'+(write?'<button type="button" class="ml-link" data-act="opening-visits">Set your expected visit mix</button>':'')+'</p>';
@@ -289,7 +292,7 @@
   // Opens My Menu, then presses that treatment's own Set price (or its card) once the menu is drawn.
   ui.actions.fixInMenu=id=>ui.host.showTab('myMenu',()=>setTimeout(()=>{
     const scope=document.querySelector('.tm-menu'), sel=a=>'[data-v-action="'+a+'"][data-v-id="'+CSS.escape(id)+'"]';
-    const button=scope?.querySelector(sel('menu-set-price'))||scope?.querySelector(sel('edit-offering'));
+    const button=scope?.querySelector(sel('menu-set-price'))||scope?.querySelector(sel('edit-offering'))||scope?.querySelector(sel('menu-inline-edit'));
     if(button){button.scrollIntoView({block:'center'});button.click();}
   },60));
   ui.profitsSynced=()=>!profitsData(ui.guide()).changes.length;

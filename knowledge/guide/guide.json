@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-12-09.guide.47",
+  "id": "2026-12-09.guide.48",
   "reviewBy": "2027-05-29",
   "moneyExamples": {
     "facial": {
@@ -4444,7 +4444,7 @@
       }
     },
     "safety": {
-      "banner": "This is a guide to support you, not legal advice. For what your practice must do, go to your state's law and your state board.",
+      "banner": "This is a guide to support you, not legal advice. Your state's law and your state board set the rules for your practice.",
       "general": "Every practice",
       "empty": "Nothing is published for this service yet. Ask your state board what applies.",
       "kicker": "For your services",
@@ -4737,7 +4737,7 @@
         "soon": "In {days} days",
         "week": "Next week",
         "pick": "Pick date",
-        "waiting": "On Today under Waiting. Check back {date}.",
+        "waiting": "Saved under Waiting on My Road. Check back {date}.",
         "pickDate": "Pick a date to check back.",
         "replyLabel": "Their reply",
         "replied": "Reply logged {date}. Tap {last} when it is settled.",

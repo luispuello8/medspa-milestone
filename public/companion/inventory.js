@@ -199,10 +199,23 @@
   }
   ui.actions.openingCustom=()=>{if(ui.host.canWrite())openItem();};
   ui.actions.openingItem=id=>openItem(id);
+  // Taking an item off her opening list says so and can be undone (audit, Build 170): it also leaves Money's To open.
   ui.actions.openingRemove=id=>{
     const sheet=document.querySelector('.c-layer.is-open .oi-form')?.closest('.c-layer');if(!sheet || !ui.host.canWrite())return;
+    const name=ui.G.selectInventorySummary(ui.guide())?.items.find(x=>x.id===id)?.name||'This item';
+    let before=null, saved=null;
+    ui.host.change(p=>{before=p;return null;},true);
     edit(id,{remove:true});
-    ui.host.closeThen(sheet,()=>ui.host.refresh());
+    ui.host.change(p=>{saved=p;return null;},true);
+    if(saved===before)return;
+    ui.host.closeThen(sheet,()=>{
+      ui.host.refresh();
+      ui.toastUndo(name+' is off your opening list.',()=>{
+        let undone=false;
+        ui.host.change(p=>{if(p!==saved)return p;undone=true;return before;});
+        if(undone){ui.host.refresh();document.dispatchEvent(new CustomEvent('mm:plan'));}
+      });
+    });
   };
   // Her one next safety step, in the same reading order as a milestone's next step (Build 138, Claude):
   // label, title, what to do, one quiet note, one filled button, then where the check comes from.

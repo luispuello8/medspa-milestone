@@ -16,6 +16,34 @@
   },
   "builds": [
     {
+      "build": 170,
+      "date": "2026-12-09",
+      "by": "Claude",
+      "title": "Audit fixes: one action per tap, saves that stay put, clearer words",
+      "review": "founder",
+      "engine": "1.8.46",
+      "guide": "2026-12-09.guide.48",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "One tap, one action. On a phone, a quick second tap that lands on a different button (because the screen just changed under her finger) is ignored for half a second. This covers Now, + Today, the ×, Mark checked today, Done and Save.",
+        "Today follows her My Road picks, even on a brand new plan.",
+        "My Road: Reorder stays closed after a pick is taken off somewhere else, and the Optional and Done folds stay open after a change. At 320 wide the dial, the plan slots and Reorder fit without cutting words.",
+        "My Menu: a treatment that has a price but no visit time now says \"add a visit time\", and the button opens the time field. Quick add-on prices open above the tab bar. The payback line matches Profits and says est. when supply costs are estimates.",
+        "My Suite: saving keeps her place on the page (Safari too), See more and other folds stay open, and taking something off the opening list offers Undo. Record and habit sheets use tap choices instead of a dropdown.",
+        "Clearer words: the decision log says \"Asked, waiting to hear back\" with dates like December 3, 2026; Waiting reads \"Saved under Waiting on My Road\"; the Safety banner no longer says \"must\"; a supplier row says Waiting to hear back or On file.",
+        "Phone pages end just above the tab bar, without the extra empty space."
+      ],
+      "known": [
+        "Not checked on a physical iPhone: the keyboard, the tab bar in landscape, and the double-tap feel.",
+        "Some dropdowns remain: the state picker, the Money cost kind and update choices, and a few Services pickers."
+      ],
+      "toTest": [
+        "My Road: double tap Now on a step. Only that step moves, and Today shows it.",
+        "My Suite, Safety: open a record far down the list, change it and Save. The page stays where you were.",
+        "My Suite, Inventory: take an item off the opening list, then tap Undo. It comes back."
+      ]
+    },
+    {
       "build": 169,
       "date": "2026-12-09",
       "by": "ChatGPT",

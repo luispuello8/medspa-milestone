@@ -457,8 +457,9 @@ One follow-up is one answer she is owed by one party. Its key is the task id, or
 | `G.answerSuiteQuestions(plan, K, taskId, suiteId, answers, on)` | Sprint 2. Answers to the questions of "Ask what the rent includes" for one suite: `{ rent: { rent, deposit }, utilities: { choice, rate }, laundry: { choice, unit, rate, loads }, sink: { choice }, license: { choice } }`, any with `followUp: date` when the choice is `confirm`. Questions she did not answer stay as they were. Each answer is dated in her log once (as the reply that closed its follow-up when there was one). Never completes the task |
 | `G.recordSuiteTerms(plan, K, suiteId, values, on, summary, question)` | Saves a suite's terms (`G.setSpace`) and a dated `terms` entry in her log. Nothing changes if the terms are the same |
 | `G.spacePickPreview(input, suiteId)` | What choosing that suite would change in Money, before she chooses: `{ space, rows[{ id, label, before, after, conflict }], monthlyBefore, monthlyAfter, changes }`. Saves nothing |
-| `G.decisionLogPages(guide)` | My Decision Log, in this order: current terms, still waiting to hear, decisions and replies by date (newest first, changes of mind included), task notes |
-| `G.menuPayback(guide, { perWeek })` | ChatGPT, Build 116: how long the opening cost takes to come back at 3, 5 or 8 visits a week, from the Profits split and the Money ledger. A preview; nothing is saved |
+| `G.decisionLogPages(guide)` | My Decision Log, in this order: current terms, still waiting to hear, decisions and replies by date (newest first, changes of mind included), task notes. Build 170: dates read December 6, 2026 |
+| `G.logText(entry)` | Build 170. One line of her log from a `replyLog` entry: `Terms: ...`, `Reply: ...`, or `Asked, waiting to hear back: ...` for a question she marked Need to confirm (it was read as a reply). What is saved does not change |
+| `G.menuPayback(guide, { perWeek })` | ChatGPT, Build 116: how long the opening cost takes to come back at 3, 5 or 8 visits a week, from the Profits split and the Money ledger. A preview; nothing is saved. Build 170: `contribution` is divided by the exact visits a month (it read $99.98 beside Profits' $100), and `estimated` says a supply cost in it is a sourced estimate, so the screen shows "est." |
 
 **Money from a suite (ledger).** Only the suite she chose for opening reaches Money; a suite she is comparing changes nothing. Rent and laundry from that suite carry `fromSpace: { id, label, termsOn, rate?, loads? }`. Laundry: included is $0 quoted; a monthly fee is quoted; per load with her loads a month is rate × loads (her estimate, counted, with "est."); per load without loads, a monthly fee without a rate, and no laundry on site are unknown (`amount: null`, notes `loads-needed`, `laundry-rate-needed`, `offsite-laundry`), never zero. Her own quote, payment or "not for me" wins and is kept; when it differs from the suite the line carries `conflict: { space, spaceAmount, spaceNote, yours, yourEvidence, paid }` and the Money row says "Yours is kept. Suite B says $40". Money rows (profits) carry `fromSpace` (the suite id) and `conflict` (true or false), and their note names the suite.
 
@@ -972,3 +973,10 @@ Build 157 uses engine 1.8.45, guide 46 and plan format 15. Nothing new is saved.
 - **File sheets.** `connect.sheet.file['comp:waste']` gives the sharps arrangement its monthly cost box (`cost:waste`, action `quote`).
 
 **Screens.** Add a service (ChatGPT's `menu-quick-add.js`, adapted by Claude): From Services picture tiles replace the linked-items checklist, add-ons open inline in the same card, saved items tap off through one confirm (`G.removeOffering`). `menu-drawer.js` and `follow-up.js` no longer check `myMenu.locked`. `undo-toast.js` compares against the plan as saved (the save step returns a synced copy). The profile menu has My Practice. All 39 browser walks are current and pass.
+
+## Build 170: the audit fixes
+
+Build 170 uses engine 1.8.46, guide 48 and plan format 15. Nothing new is saved.
+
+- **My Decision Log.** `G.logText(entry)` reads a question she marked Need to confirm as "Asked, waiting to hear back", not a reply; the dates in "Decisions and replies, by date" read December 6, 2026.
+- **Payback.** `G.menuPayback` divides by the exact visits a month and gives `estimated`.

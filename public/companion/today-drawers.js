@@ -39,7 +39,7 @@
     const provider=waste && ui.G.milestoneAnswers(g,waste.id)?.questions.find(q=>q.id==='prompt-1' && q.state==='answered')?.answer;
     return (links.join('')||empty('Select an opening supplier to see its link here.'))+
       (waste?row('Sharps pickup',provider || 'Pickup or mail-back arrangement',button('View arrangement','safetyItem',waste.id)):'')+
-      (task?caption('Wholesale application')+row(task.title,task.done?'On file':task.tileLabel,'<button class="cx-button" data-act="week-item" data-v="step:sup-apply">Open application</button>'):'')+
+      (task?caption('Wholesale application')+row(task.title,task.done?'On file':task.state==='waiting'?'Waiting to hear back':task.tileLabel,'<button class="cx-button" data-act="week-item" data-v="step:sup-apply">Open application</button>'):'')+
       (task?.followUps||[]).map(f=>row(f.targetLabel||task.title,'Waiting to hear back · Check in '+ui.date(f.date),button('Log reply','callbackReply',f.key))).join('');
   };
   ui.actions.todaySuppliers=()=>drawer('My suppliers',ui.suppliersContent);

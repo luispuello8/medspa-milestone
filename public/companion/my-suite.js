@@ -21,13 +21,18 @@
     return {safety:{done:items.filter(i=>i.done).length,total:items.length},items:{have,total:have+need},suppliers:ui.supplierNames?ui.supplierNames(g).length:0};
   };
 
-  /* A redraw keeps what she had open: a folded section, a longer list, the safety view she picked. */
+  /* A redraw keeps what she had open: a folded section, a longer list, the safety view she picked, a "See more" list
+     and a group in the All view (audit, Build 170). The host's refresh then puts her back where she was on the page. */
+  const foldKey=el=>[el.closest('[data-safety-section]')?.dataset.safetySection||'',el.closest('.ss-group')?.querySelector('h3')?.textContent||'',
+    (el.querySelector('summary')?.textContent||'').replace(/[0-9]+/g,'')].join('|');
+  const OTHER='details.ss-more, details.task-service:not([data-safety-section])';
   function remembered(){
     const body=document.querySelector('#stage [data-suite-pane]');
     if(!body)return null;
     return {pane:body.dataset.suitePane,
       sections:[...body.querySelectorAll('[data-safety-section][open]')].map(el=>el.dataset.safetySection),
       lists:[...body.querySelectorAll('.oi-more[open]')].map(el=>el.dataset.list),
+      folds:[...body.querySelectorAll(OTHER)].filter(el=>el.open).map(foldKey),
       view:body.querySelector('[data-ss-view][aria-pressed=true]')?.dataset.ssView||''};
   }
   function restore(before){
@@ -39,6 +44,7 @@
       for(const el of body.querySelectorAll('.oi-more'))el.open=before.lists.includes(el.dataset.list);
       const view=before.view&&body.querySelector('[data-ss-view="'+before.view+'"]');
       if(view&&view.getAttribute('aria-pressed')!=='true')view.click();
+      for(const el of body.querySelectorAll(OTHER))if(before.folds.includes(foldKey(el)))el.open=true;
     });
   }
 
@@ -56,7 +62,16 @@
     const before=remembered();
     const pills='<div data-category-filter class="cx-segments su-panes" role="group" aria-label="My Suite">'+PANES.map(([key,label])=>
       '<button type="button" data-cx="suitePane" data-id="'+key+'" aria-pressed="'+(pane===key)+'">'+label+'</button>').join('')+'</div>';
-    const html=ui.page('<h1 class="rd-sr">My Suite</h1>'+pills+'<div class="su-body" data-suite-pane="'+pane+'">'+body(g)+'</div>');
+    let html=ui.page('<h1 class="rd-sr">My Suite</h1>'+pills+'<div class="su-body" data-suite-pane="'+pane+'">'+body(g)+'</div>');
+    // Her folds are drawn open from the start (audit, Build 170). Reopened after drawing, the page was short for a
+    // moment: the host could not put her back where she was, and Safari then pushed the page down by the folds' height.
+    if(before&&before.pane===pane){
+      const draft=document.createElement('template');draft.innerHTML=html;
+      for(const el of draft.content.querySelectorAll('[data-safety-section]'))el.open=before.sections.includes(el.dataset.safetySection);
+      for(const el of draft.content.querySelectorAll('.oi-more'))el.open=before.lists.includes(el.dataset.list);
+      for(const el of draft.content.querySelectorAll(OTHER))if(before.folds.includes(foldKey(el)))el.open=true;
+      html=draft.innerHTML;
+    }
     restore(before);
     return html;
   };
