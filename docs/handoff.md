@@ -2862,3 +2862,7 @@ Screens only (engine 1.8.45, guide 46, no saved-data change). From ChatGPT's Ite
 ### Claude | Sales page: 14-day money-back guarantee (December 9)
 
 **Branch** `claude/start-demos`. **Changed** `public/start.html`: "14-day money-back guarantee." under the hero button and in the comparison price panel, in the final trust list, a new FAQ "What if it is not right for me?" (email info@medspamilestone.com within 14 days, full $89 back), and "Questions? info@medspamilestone.com" in the footer. **Open** the founder turns on the same refund policy and support contact in Stripe's Store policies so checkout matches; terms of service and privacy pages still need building before Stripe's "Legal policies" can be switched on.
+
+### Claude | Stripe sandbox ready for the buy-to-sign-in test (December 9)
+
+**Changed** in Stripe sandbox `acct_1UkmGC7b6O4DkM3L`: brand colors, $89 product and price, test payment link that redirects to `test.medspamilestone.com/welcome?session_id=...`. Wrote `docs/stripe-purchase-to-sign-in.md`: the loop, all Stripe ids (test and live), what to build (webhook, grant, sign-in email, /welcome, refunds), secret names and the done test. **Open** everything in that doc; the founder sets the sandbox secret key and webhook secret as Cloudflare secrets himself.
