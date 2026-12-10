@@ -49,10 +49,11 @@
   // Which act she is in, from her plan.
   function actOf(g, seen) {
     const lit=id=>(g.homeJourney.chapters.find(c=>c.id===id)||{}).state==='lit';
-    if (ui.foundation00 && !ui.foundation00.isLit()) return 'foundation';
+    if (!demo() && ui.foundation00 && !ui.foundation00.isLit()) return 'foundation';
     if (!lit('services')) return 'services';
     if (!lit('menu')) return 'menu';
     if (!lit('money')) return 'money';
+    if (demo()) return 'demo-end';   // the demo ends on Money: demo-guide.js shows the closing card
     if (!seen.has('d2')) return 'road';   // My Road, then Today itself
     if (!seen.has('t3')) return 'suite';
     return 'end';
@@ -65,6 +66,10 @@
   }
   function visible(el){ if (!el || !el.isConnected) return false; const r=el.getBoundingClientRect(); return r.width>0 && r.height>0 && getComputedStyle(el).visibility!=='hidden'; }
   const named=()=>{ const n=ui.host.firstName().trim(); return n ? ', '+n : ''; };
+  /* Build 209, the sales page demo (window.MMDemo): one path, Facials to Money. Steps marked demo:true show only there,
+     steps marked full:true only in the app itself; a step's words can read demo() to say it the demo's way. */
+  const demo=()=>!!window.MMDemo;
+  const DEMO_ITEM='[data-v-action=facial-item][data-v-id="prod:face-reality-ultra-gentle-cleanser"]';
   const lead=()=>[...document.querySelectorAll('#stage .hs-stairs [data-candle] strong')].map(x=>x.textContent.trim()).filter(Boolean);
   const serviceCard=()=>{ const on=$('.mmv-status-card [data-v-action=status]'); return on ? on.closest('.mmv-status-card') : null; };
   const unionOf=els=>{ const shown=els.filter(visible); return shown.length ? shown : null; };
@@ -92,24 +97,28 @@
       title:'I pick your next step.', text:'The step marked Up next is the one to do first.'},
     {id:'s3', act:'services', at:'road', el:()=>$('[data-cx=homeChapter][data-id=services]'),
       title:'Let’s start.', text:'Tap Choose my services.'},
-    {id:'s0', act:'services', at:'today', el:()=>seenOne('[data-cx=todayPeriod][data-id=journey]'),
+    {id:'x0', act:'services', at:'today', demo:true, el:()=>seenOne('[data-cx=homeChapter][data-id=services]'),
+      title:'Hi, I’m Ember. Let’s build one treatment.', text:'Pick a service, add a product, set your price, then see what you keep. Tap Start your Vision.'},
+    {id:'s0', act:'services', at:'today', full:true, el:()=>seenOne('[data-cx=todayPeriod][data-id=journey]'),
       title:'Your next step is ready.', text:'Tap My Road.'},
     {id:'s4', act:'services', at:'services', el:serviceCard,
       title:()=>{ const n=serviceCard()?.querySelector('[data-v-action=service]')?.textContent.trim(); return n ? n+' is on your list.' : 'Your services.'; },
       text:'Tap it to pick the products you’d use.'},
     {id:'s4b', act:'services', at:'services', el:()=>$('.mmv-status-card [data-v-action=status-add]')?.closest('.mmv-status-card'), when:()=>!serviceCard(),
       title:'What do you want to offer?', text:'Tap + on a service to add it.'},
-    {id:'s5', act:'services', at:'services', el:()=>$('.fd-paths'),
+    {id:'s5', act:'services', at:'services', el:()=>demo() ? $('[data-v-action=facial-path][data-v-id=hands-on]') : $('.fd-paths'),
       title:'How do you want to start?', text:'Pick one. You can change it later.'},
     {id:'s6', act:'services', at:'services', read:true, el:()=>$('.fd-filters'), when:()=>visible($('[data-v-action=facial-brand]')),
       title:'See only what you need.', text:'Tap a type, like Cleansers or Serums. You’ll see only the brands that make it.'},
     {id:'s7', act:'services', at:'services', read:true, el:()=>unionOf(all('[data-v-action=facial-brand]').slice(0, 3)),
       title:'These are brands.', text:'Some let you buy right away. Some ask for a first order or a class first. Tap a brand to see its products.'},
-    {id:'s8', act:'services', at:'services', el:()=>$('[data-v-action=facial-item][aria-pressed=false]'),
+    {id:'x7', act:'services', at:'services', demo:true, el:()=>$('[data-v-action=facial-brand][data-v-id="brand:face-reality"]'),
+      title:'Let’s open one.', text:'Tap Face Reality. The other lines are in the full app.'},
+    {id:'s8', act:'services', at:'services', el:()=>$(demo() ? DEMO_ITEM+'[aria-pressed=false]' : '[data-v-action=facial-item][aria-pressed=false]'),
       when:()=>!$('[data-v-action=facial-item][aria-pressed=true]') && !$('.mmv-vision-pill.is-ready'),
-      title:'Add what you’d use.', text:'Tap + on a product. I add it to your prices and costs for you.'},
+      title:'Add what you’d use.', text:()=>demo() ? 'Tap + on Ultra Gentle Gel Cleanser. I add it to your prices and costs for you.' : 'Tap + on a product. I add it to your prices and costs for you.'},
     {id:'s9', act:'services', at:'services', el:()=>$('.mmv-vision-pill.is-ready'),
-      title:'Nice pick!', text:'Add more if you like. When you’re done, tap Build my vision.'},
+      title:'Nice pick!', text:()=>demo() ? 'Tap Build my vision.' : 'Add more if you like. When you’re done, tap Build my vision.'},
     {id:'s10', act:'services', at:'services', el:()=>all('[data-v-action=finish-service-vision]').filter(visible).pop(),
       title:'This is your vision.', text:'It’s the services you want to offer. Tap Finished. You can change it any time.'},
     // 3. Menu
@@ -130,11 +139,12 @@
     {id:'o2', act:'money', at:'money', read:true, el:()=>$('.ml-tabs'),
       title:'Money has 3 parts.', text:'To open: what you buy before you open.\nMonthly: bills you pay every month.\nProfits: what you keep.'},
     {id:'o3', act:'money', at:'money', read:true, el:()=>$('[data-cx=moneyPane][data-id=monthly]'),
-      title:'Your monthly bills go here.', text:'Start with rent, then add the rest. Don’t know a cost yet? Leave it blank.'},
+      title:'Your monthly bills go here.', text:()=>demo() ? 'This example has rent, insurance and a few small bills. In the full app, you add your own.' : 'Start with rent, then add the rest. Don’t know a cost yet? Leave it blank.'},
     {id:'o4', act:'money', at:'money', el:()=>$('[data-cx=moneyPane][data-id=profits]'), when:()=>$('[data-cx=moneyPane][data-id=profits]')?.getAttribute('aria-pressed')!=='true',
       title:'Now see what you keep.', text:'Tap Profits at the top.'},
     {id:'o5', act:'money', at:'money', read:true, el:()=>$('#pf-month-result'),
-      title:'This is what you keep.', text:'It’s the money left each month after your bills. Change your visits a week and watch it change.'},
+      title:'This is what you keep.', text:()=>{ const n=demo() && ui.demo ? ui.demo.breakEven() : null;
+        return n ? n+(n===1?' visit':' visits')+' a week cover the example bills. Move the slider and watch what you keep change.' : 'It’s the money left each month after your bills. Change your visits a week and watch it change.'; }},
     {id:'o6', act:'money', at:'money', el:()=>$('[data-cx=review]'),
       title:'Do the numbers look right?', text:'Tap Mark numbers reviewed. You can change any number later.'},
     // 5. My Road: her first opening task
@@ -180,7 +190,8 @@
     // Only on My Road and the five tabs: a screen of its own (the Opening Guide from her emailed link) is left alone.
     if (!['road','today','services','myMenu','money','suite'].includes(at)) return null;
     if (act==='end') return visible(END.el()) ? END : null;
-    const steps=STEPS.filter(s=>s.act===act);
+    if (act==='demo-end') return null;
+    const steps=STEPS.filter(s=>s.act===act && (demo() ? !s.full : !s.demo));
     for (const s of steps) {
       if (s.at!==at || ((s.read || s.once) && seen.has(s.id)) || (s.when && !s.when())) continue;
       const el=s.el();

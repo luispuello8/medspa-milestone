@@ -314,9 +314,9 @@
     .try h2{font-size:34px;line-height:1.08;font-weight:600;color:#141112;margin:10px 0 10px}
     .try-sub{font-size:16px;line-height:1.55;color:#5F585B;max-width:34rem;margin:0}
     .try-list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
-    .try-list li{display:flex;gap:10px;align-items:baseline;font-size:15px;line-height:1.45;color:#2A1D23}
+    .try-list li{display:grid;grid-template-columns:5.4em 1fr;gap:10px;align-items:baseline;font-size:15px;line-height:1.45;color:#2A1D23}
     .try-list b{color:#583146}
-    .try-list .lk{color:#6D5F65}
+    .try-list .lk{color:#6D5F65;display:block}
     .try-list .lk svg{width:13px;height:13px;vertical-align:-1px;margin-left:4px}
     .try-ctas{display:flex;flex-direction:column;gap:10px;margin-top:20px}
     .try-go{display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border:0;border-radius:16px;background:#583146;color:#FCF8F3;font:700 16px/1 inherit;font-family:inherit;cursor:pointer}
@@ -333,9 +333,73 @@
     .try-bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px calc(8px);padding-top:max(8px,env(safe-area-inset-top));background:#141112;color:#FCF8F3}
     .try-bar button{min-height:44px;padding:0 14px;border:0;border-radius:999px;font:700 14px/1 inherit;font-family:inherit;cursor:pointer}
     .try-back{background:transparent;color:#FCF8F3}
+    .try-bar-note{flex:1;min-width:0;text-align:center;font:600 13px/1.2 inherit;font-family:inherit;color:#E9DFE3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .try-bar .try-bar-buy{background:#FCF8F3;color:#583146}
     .try-sheet iframe{flex:1;width:100%;border:0}
     @media (min-width:900px){.try{grid-template-columns:1fr 372px;gap:64px;padding:72px 32px 56px}.try h2{font-size:46px}.try-ctas{flex-direction:row}}
+    /* Build 209: her result from the demo, under the app. */
+    .try-done{margin-top:18px;background:#fff;border:1px solid #E8DCC8;border-radius:20px;padding:18px 18px 16px;box-shadow:0 10px 28px -18px rgba(88,49,70,.45)}
+    .try-done[hidden]{display:none}
+    .try-done .k{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9A5667;margin:0 0 4px}
+    .try-done h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:26px;line-height:1.1;color:#141112;margin:0 0 10px}
+    .try-done dl{margin:0 0 14px}
+    .try-done dl div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #F0E8EB;font-size:14px;line-height:1.35}
+    .try-done dt{color:#6D5F65}.try-done dd{margin:0;font-weight:700;color:#141112;text-align:right}
+    .try-done button{display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:#583146;color:#FCF8F3;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer}
+    .try-done button:focus-visible{outline:3px solid #C9A05F;outline-offset:3px}
+    /* Build 209: "Your dream is in a dozen different places" (Lu's picture, December 10). Our own icons, no brand marks. */
+    .dz{background:#141112;color:#FCF8F3;border-top:1px solid #292326;border-bottom:1px solid #292326;overflow:hidden}
+    .dz-in{max-width:72rem;margin:0 auto;padding:56px 20px 60px}
+    .dz-eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#C9A05F;margin:0 0 10px;text-align:center}
+    .dz h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:36px;line-height:1.08;margin:0 auto 28px;max-width:16em;text-align:center}
+    .dz-stage{display:grid;gap:18px;align-items:center}
+    .dz-scatter{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}
+    .dz-bit{background:#221C1F;border:1px solid #3A3034;border-radius:14px;padding:10px 11px;font-size:12.5px;line-height:1.35;color:#D9CFD3;transform:rotate(var(--r,0deg));transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s}
+    .dz-bit b{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#FCF8F3;margin-bottom:3px}
+    .dz-bit b svg{width:15px;height:15px;color:#C9A05F;flex:none}
+    .dz-bit span{display:block}
+    .dz-bit s{color:#8E8287}
+    .dz-bit .dz-cells{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:5px}
+    .dz-cells i{display:block;height:9px;border-radius:2px;background:#3A3034}
+    .dz-cells i:nth-child(3n+1){background:#4A3E43}
+    .dz-cells i.q{background:#6B3A4A}
+    .dz-arrow{display:flex;justify-content:center;color:#C9A05F}
+    .dz-arrow svg{width:120px;height:56px}
+    .dz-arrow .h{display:none}
+    .dz-app{background:#FCF8F3;color:#141112;border-radius:24px;padding:18px 18px 8px;box-shadow:0 0 0 1px rgba(201,160,95,.5),0 20px 60px -20px rgba(201,160,95,.55);max-width:26rem;margin:0 auto;width:100%;box-sizing:border-box}
+    .dz-app header{margin-bottom:4px}
+    .dz-app header b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:600;line-height:1.1}
+    .dz-app header small{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9A5667;margin-top:3px}
+    .dz-app ul{list-style:none;margin:0;padding:0}
+    .dz-app li{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid #EFE6E9}
+    .dz-app li:first-child{border-top:0}
+    .dz-app li svg{width:22px;height:22px;flex:none;color:#583146}
+    .dz-app li b{display:block;font-size:15px;color:#141112}
+    .dz-app li span{display:block;font-size:13px;color:#6D5F65;line-height:1.35}
+    .dz-big{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:30px;line-height:1.15;text-align:center;margin:34px auto 6px;max-width:18em}
+    .dz-sub{text-align:center;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:21px;color:#C9A05F;margin:0 0 22px}
+    .dz-cta{max-width:26rem;margin:0 auto;text-align:center}
+    .dz-buy{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:16px;background:#FCF8F3;color:#541E32;font-weight:700;font-size:16px;text-decoration:none}
+    .dz-buy:focus-visible{outline:3px solid #C9A05F;outline-offset:3px}
+    .dz-cta p{font-size:13.5px;line-height:1.5;color:#BFB3B8;margin:12px 0 0}
+    .dz-cta p b{color:#FCF8F3}
+    /* When it comes into view, the pieces drift toward the plan (only with motion allowed). */
+    .dz.is-armed .dz-bit{opacity:.0;transform:rotate(var(--r,0deg)) translate(var(--x,0),var(--y,12px))}
+    .dz.is-armed .dz-app{opacity:0;transform:translateY(16px);transition:opacity .8s .5s,transform .8s .5s}
+    .dz.is-in .dz-bit{opacity:1;transform:rotate(var(--r,0deg))}
+    .dz.is-in .dz-app{opacity:1;transform:none}
+    .dz-bit:nth-child(2){transition-delay:.08s}.dz-bit:nth-child(3){transition-delay:.16s}.dz-bit:nth-child(4){transition-delay:.24s}.dz-bit:nth-child(5){transition-delay:.32s}.dz-bit:nth-child(6){transition-delay:.4s}
+    @media (min-width:900px){
+      .dz-in{padding:84px 32px 88px}
+      .dz h2{font-size:52px;margin-bottom:44px;max-width:22em}
+      .dz-stage{grid-template-columns:1.15fr auto 1fr;gap:28px}
+      .dz-scatter{gap:14px}
+      .dz-bit{font-size:13.5px;padding:12px 13px}
+      .dz-arrow svg{width:90px;height:220px}
+      .dz-arrow .v{display:none}.dz-arrow .h{display:block}
+      .dz-big{font-size:40px;margin-top:52px;max-width:24em}
+    }
+    @media (prefers-reduced-motion:reduce){.dz-bit,.dz-app{transition:none!important}}
     .keep{max-width:40rem;margin:0 auto 44px;padding:0 20px}
     .keep-card{background:#F5F0EA;border:1px solid #E5DCD2;border-radius:24px;padding:24px 22px}
     .keep-card h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:32px;line-height:1.1;color:#141112;margin:8px 0 10px}
@@ -841,6 +905,7 @@
             <button type="button" class="try-go" id="try-go" data-track="try-open">Try the app · free, no sign-up</button>
             <a href="/assessment?src=start" data-buy data-track="buy-try" class="try-buy">Get the app · $89</a>
           </div>
+          <div class="try-done" id="try-done" hidden aria-live="polite"></div>
           <a href="/assessment?src=start" data-buy data-track="buy-app-demo" id="try-buy-hidden" hidden tabindex="-1" aria-hidden="true">Get the app</a>
         </div>
         <div class="try-phone">
@@ -851,141 +916,41 @@
       </section>
 
       <!-- =====================================================================
-           SECTION 2: OBSIDIAN NOIR (#141112) EDITORIAL CONTRAST BAND
+           Build 209: YOUR DREAM IS IN A DOZEN DIFFERENT PLACES (Lu, December 10: "hit with something emotional").
+           Replaces the "One calm workspace" band and the spreadsheet comparison. The pieces are our own drawings:
+           no real app icons or brand marks. Wording is plain and makes no promise the app does not keep.
            ===================================================================== -->
-      <section class="bg-[#141112] text-[#FCFBF9] border-t border-b border-[#292326]">
-        <div class="resp-section-pad max-w-6xl mx-auto px-5 sm:px-8 py-14 lg:py-16">
-          <div>
-            <!-- Ember card (Build 201: the cards that repeated "nobody taught you" are gone; the questions section says it once). -->
-            <div class="ember-solo">
-              <div class="rounded-3xl bg-[#1E191B] border border-[#342C30] p-6 sm:p-7">
-                <!-- Inline Ember Flame Mascot (Champagne Gold & Plum Glow) -->
-                <div class="flex items-center gap-3.5 mb-4">
-                  <img src="/images/ember/default.svg" width="56" height="56" alt="Ember, the guide in the app" class="shrink-0" loading="lazy" decoding="async" style="width:56px;height:56px;object-fit:cover;border-radius:50%;box-shadow:0 0 0 3px rgba(198,161,107,.35),0 8px 26px rgba(198,161,107,.28)" />
-                  <div>
-                    <div class="text-[10px] font-bold uppercase tracking-[0.15em] text-[#C6A16B]">MEET EMBER · YOUR LAUNCH GUIDE</div>
-                    <div class="font-serif-ed text-2xl font-semibold text-white leading-tight">One calm workspace.</div>
-                  </div>
-                </div>
-
-                <p class="text-sm text-[#CFC8CB] leading-relaxed">
-                  Your services, prices, room gear, suppliers and weekly steps live in one place. Change one, and the rest updates.
-                </p>
-
-                <ul class="mt-4 space-y-2 text-xs text-[#E7E2E4]">
-                  <li class="flex items-center gap-2"><span class="text-[#C6A16B]">✦</span><span>No formulas to build or fix</span></li>
-                  <li class="flex items-center gap-2"><span class="text-[#C6A16B]">✦</span><span>Gear you already own counts as $0</span></li>
-                  <li class="flex items-center gap-2"><span class="text-[#C6A16B]">✦</span><span>Writes your Opening Plan PDF as you go</span></li>
-                </ul>
-              </div>
+      <section class="dz" id="one-plan" aria-labelledby="dz-title">
+        <div class="dz-in">
+          <p class="dz-eyebrow">Sound familiar?</p>
+          <h2 id="dz-title">Your dream is in a dozen different places.</h2>
+          <p class="sr-only">Ideas in your notes, saved posts, a budget sheet, open tabs, a text from a landlord and a quote you have not opened. Medspa Milestone puts them in one plan: your vision, your menu, your money, your road and your next step.</p>
+          <div class="dz-stage">
+            <div class="dz-scatter" aria-hidden="true">
+              <div class="dz-bit" style="--r:-3deg;--x:-14px;--y:10px"><b><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Notes</b><span>Facial menu ideas</span><span><s>Dermaplaning $85?</s> $95?</span><span>Ask about the sink!!</span></div>
+              <div class="dz-bit" style="--r:2.5deg;--x:14px;--y:8px"><b><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10a1 1 0 0 1 1 1v17l-6-4-6 4V4a1 1 0 0 1 1-1z"/></svg>Saved</b><span>Suite ideas · 48 posts</span><span>Treatment room colors</span></div>
+              <div class="dz-bit" style="--r:1.5deg;--x:-12px;--y:14px"><b><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16M15 4v16"/></svg>budget_v3_final(2)</b><span class="dz-cells"><i></i><i></i><i class="q"></i><i></i><i class="q"></i><i></i><i></i><i></i><i class="q"></i></span></div>
+              <div class="dz-bit" style="--r:-2deg;--x:12px;--y:12px"><b><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18M7 5v4M12 5v4"/></svg>23 tabs open</b><span>Suite rent near me</span><span>Do I need an LLC</span><span>Wholesale skincare</span></div>
+              <div class="dz-bit" style="--r:-1.5deg;--x:-10px;--y:16px"><b><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>Landlord</b><span>Can you sign by Friday?</span></div>
+              <div class="dz-bit" style="--r:3deg;--x:10px;--y:16px"><b><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/></svg>Machine quote.pdf</b><span>Not opened yet</span></div>
+            </div>
+            <div class="dz-arrow" aria-hidden="true"><svg class="v" viewBox="0 0 120 56"><path d="M10 4 C14 30 52 30 60 50 M60 4 V50 M110 4 C106 30 68 30 60 50" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 5"/><path d="M53 44 l7 8 7 -8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><svg class="h" viewBox="0 0 90 220" preserveAspectRatio="none"><path d="M4 20 C40 30 50 100 86 110 M4 110 H86 M4 200 C40 190 50 120 86 110" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 5"/><path d="M78 103 l8 7 -8 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
+            <div class="dz-app">
+              <header><b>Medspa Milestone</b><small>Everything in one plan</small></header>
+              <ul>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6L20 9.3l-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.4-.7z"/></svg><div><b>Your vision</b><span>The services you want to offer</span></div></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h6"/></svg><div><b>Your menu</b><span>Each treatment with your price and time</span></div></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.2 1.7 3 2 3 .9 3 2.1-1.3 1.9-3 1.9c-1.5 0-2.6-.6-3.1-1.6M12 6.5V8M12 16v1.5"/></svg><div><b>Your money</b><span>What opening costs and what each visit leaves</span></div></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c4-1 4-6 8-7s4-6 8-9"/><circle cx="4" cy="20" r="1.4"/><circle cx="20" cy="4" r="1.4"/></svg><div><b>Your road</b><span>Every step to opening, in order</span></div></li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h12M13 7l5 5-5 5"/></svg><div><b>Your next step</b><span>Always one clear thing to do</span></div></li>
+              </ul>
             </div>
           </div>
-        </div>
-      </section>
-
-      <!-- =====================================================================
-           SECTION 4: HIGH-CONTRAST COMPARISON CARD + URGENCY BAR
-           ===================================================================== -->
-      <section class="bg-[#FFFFFF] border-t border-b border-[#E8E3DE]">
-        <div class="resp-section-pad max-w-5xl mx-auto px-5 sm:px-8 py-14 lg:py-16">
-          <div class="mb-7">
-            <div class="text-[10.5px] font-bold tracking-[0.15em] uppercase text-[#541E32] mb-2">
-              WHY $89 BEATS TEMPLATES &amp; GUESSWORK
-            </div>
-            <h2 class="resp-h2 font-serif-ed text-3xl sm:text-4xl font-semibold text-[#141112]">
-              Stop piecing your opening plan together alone.
-            </h2>
-          </div>
-
-          <div class="bg-[#FCFBF9] border border-[#E8E3DE] rounded-3xl overflow-hidden shadow-xs">
-            <!-- Header Row -->
-            <div class="resp-compare-row grid grid-cols-1 md:grid-cols-2 border-b border-[#E8E3DE]">
-              <div class="resp-compare-old bg-[#F5F2EE] px-6 py-5 md:border-r border-[#E8E3DE]">
-                <div class="text-base font-bold text-[#5F585B]">Spreadsheets &amp; $10 to $75 templates</div>
-                <div class="text-xs text-[#787074] mt-0.5">Static files + 20 open browser tabs</div>
-              </div>
-              <div class="bg-[#FFFFFF] px-6 py-5">
-                <span class="inline-block text-[10px] font-bold tracking-[0.1em] uppercase bg-[#E6F2EB] text-[#1E4D36] px-2.5 py-0.5 rounded-full mb-1.5">
-                  12 MONTHS ACCESS · NO SUBSCRIPTION
-                </span>
-                <div class="text-base font-bold text-[#141112]">Medspa Milestone · $89</div>
-                <div class="text-xs text-[#5F585B] mt-0.5">One connected plan on your phone and laptop</div>
-              </div>
-            </div>
-
-            <!-- Row 1 -->
-            <div class="resp-compare-row grid grid-cols-1 md:grid-cols-2 border-b border-[#E8E3DE]">
-              <div class="resp-compare-old bg-[#F5F2EE] px-6 py-4 md:border-r border-[#E8E3DE] flex items-start gap-3 text-sm text-[#5F585B]">
-                <span class="w-5 h-5 rounded-full bg-[#E5E0DA] text-[#5F585B] inline-flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5">✕</span>
-                <span>Guessing facial and microneedling prices without per-visit supply math.</span>
-              </div>
-              <div class="bg-[#FFFFFF] px-6 py-4 flex items-start gap-3 text-sm text-[#141112]">
-                <span class="w-5 h-5 rounded-full bg-[#E6F2EB] text-[#1E4D36] inline-flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
-                <span><strong>What each visit leaves you.</strong> Live Day, Week, and Month profit after supplies and bills.</span>
-              </div>
-            </div>
-
-            <!-- Row 2 -->
-            <div class="resp-compare-row grid grid-cols-1 md:grid-cols-2 border-b border-[#E8E3DE]">
-              <div class="resp-compare-old bg-[#F5F2EE] px-6 py-4 md:border-r border-[#E8E3DE] flex items-start gap-3 text-sm text-[#5F585B]">
-                <span class="w-5 h-5 rounded-full bg-[#E5E0DA] text-[#5F585B] inline-flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5">✕</span>
-                <span>Generic startup budgets that double-count gear you already own.</span>
-              </div>
-              <div class="bg-[#FFFFFF] px-6 py-4 flex items-start gap-3 text-sm text-[#141112]">
-                <span class="w-5 h-5 rounded-full bg-[#E6F2EB] text-[#1E4D36] inline-flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
-                <span><strong>Opening inventory.</strong> Marks what you already own at $0 and shows only what you still need.</span>
-              </div>
-            </div>
-
-            <!-- Row 3 -->
-            <div class="resp-compare-row grid grid-cols-1 md:grid-cols-2 border-b border-[#E8E3DE]">
-              <div class="resp-compare-old bg-[#F5F2EE] px-6 py-4 md:border-r border-[#E8E3DE] flex items-start gap-3 text-sm text-[#5F585B]">
-                <span class="w-5 h-5 rounded-full bg-[#E5E0DA] text-[#5F585B] inline-flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5">✕</span>
-                <span>Static checklists that break the moment your opening date moves.</span>
-              </div>
-              <div class="bg-[#FFFFFF] px-6 py-4 flex items-start gap-3 text-sm text-[#141112]">
-                <span class="w-5 h-5 rounded-full bg-[#E6F2EB] text-[#1E4D36] inline-flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
-                <span><strong>Your own opening plan.</strong> 3 calm steps at a time, dated back from opening day.</span>
-              </div>
-            </div>
-
-            <!-- Row 4 -->
-            <div class="resp-compare-row grid grid-cols-1 md:grid-cols-2 border-b border-[#E8E3DE]">
-              <div class="resp-compare-old bg-[#F5F2EE] px-6 py-4 md:border-r border-[#E8E3DE] flex items-start gap-3 text-sm text-[#5F585B]">
-                <span class="w-5 h-5 rounded-full bg-[#E5E0DA] text-[#5F585B] inline-flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5">✕</span>
-                <span>Touring suites and messaging skincare reps not knowing what to ask.</span>
-              </div>
-              <div class="bg-[#FFFFFF] px-6 py-4 flex items-start gap-3 text-sm text-[#141112]">
-                <span class="w-5 h-5 rounded-full bg-[#E6F2EB] text-[#1E4D36] inline-flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
-                <span><strong>Questions for landlords and suppliers.</strong> Ready before you sign a lease or place an order.</span>
-              </div>
-            </div>
-
-            <!-- Row 5 -->
-            <div class="resp-compare-row grid grid-cols-1 md:grid-cols-2">
-              <div class="resp-compare-old bg-[#F5F2EE] px-6 py-4 md:border-r border-[#E8E3DE] flex items-start gap-3 text-sm text-[#5F585B]">
-                <span class="w-5 h-5 rounded-full bg-[#E5E0DA] text-[#5F585B] inline-flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5">✕</span>
-                <span>Starting a separate business plan document from scratch.</span>
-              </div>
-              <div class="bg-[#FFFFFF] px-6 py-4 flex items-start gap-3 text-sm text-[#141112]">
-                <span class="w-5 h-5 rounded-full bg-[#E6F2EB] text-[#1E4D36] inline-flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
-                <span><strong>Safety setup + Opening Plan (PDF).</strong> Built automatically from your decisions as you go.</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Urgency Bar -->
-          <div class="mt-5 rounded-2xl bg-[#F7EEF1] border border-[#E6CFD7] px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <div class="text-base font-bold text-[#141112]">Do it before you sign.</div>
-              <p class="text-sm text-[#5F585B] mt-0.5 m-0">
-                Know your numbers before you sign a lease or buy a machine.
-              </p>
-            </div>
-            <a href="/assessment?src=start" data-buy data-track="buy-compare"
-              class="btn-plum w-full sm:w-auto px-6 py-3.5 rounded-2xl text-sm font-semibold shrink-0 cursor-pointer">
-              Build my opening plan · $89
-            </a>
+          <p class="dz-big">One dream. One plan. One clear path forward.</p>
+          <p class="dz-sub">From uncertainty to clarity.</p>
+          <div class="dz-cta">
+            <a href="/assessment?src=start" data-buy data-track="buy-dozen" class="dz-buy">Get the app · $89</a>
+            <p><b>Do it before you sign.</b> Know your numbers before you sign a lease or buy a machine.</p>
           </div>
         </div>
       </section>
@@ -1714,7 +1679,7 @@
     })();
   </script>
   <div id="try-sheet" class="try-sheet" hidden role="dialog" aria-modal="true" aria-label="The Medspa Milestone app, with an example practice">
-    <div class="try-bar"><button type="button" class="try-back" id="try-close">← Back to the page</button><button type="button" class="try-bar-buy" id="try-bar-buy">Get the app · $89</button></div>
+    <div class="try-bar"><button type="button" class="try-back" id="try-close">← Back</button><span class="try-bar-note">Example practice</span><button type="button" class="try-bar-buy" id="try-bar-buy">Get the app · $89</button></div>
   </div>
   <script>
     /* Build 208: the real app on the page. Nothing loads until she taps. Wide screens: the app opens inside the phone
@@ -1726,7 +1691,7 @@
       if (!screen || !poster || !go || !sheet) return;
       var SRC = "/companion?sample=1&demo=1&fresh=1", frame = null, inline = false, last = null;
       function track(n, d) { if (window.mmTrack) window.mmTrack(n, d || {}); }
-      function make() { var f = document.createElement("iframe"); f.src = SRC; f.title = "The Medspa Milestone app, with an example practice"; f.setAttribute("allow", "clipboard-write"); return f; }
+      function make(full) { var f = document.createElement("iframe"); f.src = SRC + (full ? "&bar=0" : ""); f.title = "The Medspa Milestone app, with an example practice"; f.setAttribute("allow", "clipboard-write"); return f; }
       function open(from) {
         var wide = matchMedia("(min-width:900px)").matches;
         track("demo-open", { from: from, mode: wide ? "inline" : "full" });
@@ -1736,12 +1701,28 @@
           return;
         }
         last = document.activeElement;
-        if (!sheet.querySelector("iframe")) sheet.appendChild(make());
+        if (!sheet.querySelector("iframe")) sheet.appendChild(make(true));
         sheet.hidden = false; document.body.style.overflow = "hidden";
         document.getElementById("try-close").focus();
       }
       function close() { sheet.hidden = true; document.body.style.overflow = ""; if (last && last.focus) last.focus(); }
       function buy(from) { track("demo-buy", { from: from }); close(); if (hidden) hidden.click(); }
+      /* Build 209: what she built in the demo stays on the page, under the app, with the same button. */
+      var doneBox = document.getElementById("try-done");
+      function esc(x) { return String(x == null ? "" : x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+      function usd(n) { n = Number(n); return isFinite(n) ? "$" + n.toLocaleString("en-US", { maximumFractionDigits: n % 1 ? 2 : 0, minimumFractionDigits: n % 1 ? 2 : 0 }) : ""; }
+      function result(s) {
+        if (!doneBox) return;
+        var row = function (k, v) { return v ? "<div><dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd></div>" : ""; };
+        var n = Number(s.perWeek);
+        doneBox.innerHTML = '<p class="k">Your example practice</p><h3>You’ve started imagining your business.</h3><dl>' +
+          row("Treatment", [s.treatment, usd(s.price)].filter(Boolean).join(" · ")) +
+          row("Each visit leaves", s.leaves != null ? usd(s.leaves) + (s.est ? " est." : "") : "") +
+          row("Your bills are covered at", isFinite(n) && s.perWeek != null ? n + (n === 1 ? " visit" : " visits") + " a week" : "") +
+          '</dl><button type="button" id="try-done-buy">Continue building my medspa · $89</button>';
+        doneBox.hidden = false;
+        document.getElementById("try-done-buy").addEventListener("click", function () { buy("done-card"); });
+      }
       poster.addEventListener("click", function () { open("poster"); });
       go.addEventListener("click", function () { open("button"); });
       document.getElementById("try-close").addEventListener("click", close);
@@ -1752,13 +1733,24 @@
         var d = e.data;
         if (d.ev === "buy") buy("app-" + (d.from || "bar"));
         else if (d.ev === "tab") track("demo-tab", { tab: String(d.v || "").slice(0, 20) });
-        else if (d.ev === "locked") track("demo-locked", { what: String(d.what || "").slice(0, 20) });
+        else if (d.ev === "locked") track("demo-locked", { what: String(d.what || "").slice(0, 40) });
+        else if (d.ev === "done") { track("demo-done", {}); result(d.s || {}); }
         else if (d.ev === "ready") track("demo-ready", {});
       });
       /* The hero link "Try the app first" scrolls here; on a phone it opens the app straight away. */
       document.querySelectorAll('a[href="#try"]').forEach(function (a) {
         a.addEventListener("click", function (e) { if (!matchMedia("(min-width:900px)").matches) { e.preventDefault(); open("link"); } });
       });
+    })();
+  </script>
+  <script>
+    /* Build 209: the dozen pieces drift toward the plan once, when the section comes into view. */
+    (function () {
+      var dz = document.getElementById("one-plan");
+      if (!dz || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      dz.classList.add("is-armed");
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { dz.classList.add("is-in"); io.disconnect(); } }); }, { threshold: 0.25 });
+      io.observe(dz);
     })();
   </script>
   <script src="/mm-analytics.js?v=3" data-site="0af066f7-8ec1-4a0a-946f-abbe90c6469d" defer></script>

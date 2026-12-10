@@ -16,6 +16,36 @@
   },
   "builds": [
     {
+      "build": 209,
+      "date": "2026-12-10",
+      "by": "Claude",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "title": "The guided demo: greyscale locks, example bills, the closing card and the dozen places",
+      "review": "founder",
+      "whatsNew": [
+        "Demo: Ember walks one path, Facials, Hands-on, Face Reality, Ultra Gentle Gel Cleanser, the Acne-focused facial at her own price, then Money.",
+        "Demo: everything off the path stays on screen in greyscale with a small lock: the other services, the machines, the other brands and products, Hydrodermabrasion, Dermaplaning and LED. A tap says what the full app holds, with real line names and counts from the catalog.",
+        "Demo: Money has example bills (the /start solo suite: rent, insurance, license renewals, website), entered through the engine, and Ember says how many visits a week cover them.",
+        "Demo: when Money lights up, the closing card sums up what she built (service, product, treatment, price, what each visit leaves, visits to cover the bills) with Continue building my medspa · $89. The page shows the same result under the app.",
+        "/start: the Your dream is in a dozen different places section replaces the One calm workspace band and the spreadsheet comparison.",
+        "/start: on phones the app opens with one bar (Back, Example practice, Get the app); the lock sheet button is centered; the app list lines up."
+      ],
+      "known": [
+        "The emotional section uses our own drawings; Lu to approve the wording of the pieces (notes, saved posts, tabs, landlord text).",
+        "The email card still cannot send on test until Turnstile accepts the test host.",
+        "Production app and website unchanged."
+      ],
+      "toTest": [
+        "On a phone, open test /start, tap Try the app, and follow Ember to the end: the card says You have started imagining your business.",
+        "Tap a grey service, a grey brand and a grey treatment: each shows what the full app holds.",
+        "On Money, move the slider: the monthly amount changes with the example bills.",
+        "Tap Continue building my medspa: it goes to the test checkout.",
+        "Go back to the page: your result shows under the app. Scroll on to the dozen places section."
+      ]
+    },
+    {
       "build": 208,
       "date": "2026-12-10",
       "by": "Claude",
