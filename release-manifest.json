@@ -16,6 +16,28 @@
   },
   "builds": [
     {
+      "build": 185,
+      "date": "2026-12-09",
+      "by": "Claude",
+      "title": "Ember’s tour is always in the picture menu",
+      "review": "founder",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "Ember’s tour is always in the picture menu on her own plan, even in the middle of the tour (it starts again). A note says “Ember’s tour is on. Follow the gold ring.”",
+        "For the whole tour from the very first step, Start over is right below it."
+      ],
+      "known": [
+        "Not checked on a physical iPhone.",
+        "On a plan that is already past a part, the tour starts at the part her plan is in."
+      ],
+      "toTest": [
+        "Tap your picture: Ember’s tour is there any time. Tap it and follow the ring.",
+        "Start over, then follow Ember from the very first card."
+      ]
+    },
+    {
       "build": 184,
       "date": "2026-12-09",
       "by": "Claude",

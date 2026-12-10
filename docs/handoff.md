@@ -3064,3 +3064,7 @@ Checks: 868 unit tests, guide and release validation, and the /start walk in Chr
 **Words elsewhere** (`today.js`): Start over sheet and toast in plain words. Skip's toast says where to find the tour again.
 **Checks** `tests/browser/build-183.cjs` order and copy updated (375, 320, motion, WebKit).
 **For ChatGPT** Ember's words follow the 5th grade rule: keep them short and name the button the screen shows.
+
+### Claude | Build 185: Ember's tour always in the picture menu (December 9)
+
+**Spec** Lu, December 9: "so I can always go through the walkthrough". `today.js`: the Ember's tour item shows on her own plan at all times (not only after Skip or the end); tapping it mid-tour starts it again, with a toast. Start over stays the way to the whole tour from Stage 0. `build-183.cjs` checks the item is there mid-tour.

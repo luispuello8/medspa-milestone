@@ -106,6 +106,7 @@ async function whole(browser, f, motion) {
     assert.ok(c.card.left >= 0 && c.card.right <= c.vw + .5 && c.card.top >= 0 && c.card.bottom <= c.vh + .5, c.id + ': the card fits the screen');
     assert.ok(c.title && c.text, c.id + ': a title and a line');
     assert.ok(!/\bmust\b|\brequired\b|—/i.test(c.title + ' ' + c.text), c.id + ': no must, required or em dash');
+    if (c.id === 't3') assert.equal(await page.locator('.th-profile[open] [data-cx=tourReplay]').count(), 1, 'Ember’s tour is always in the picture menu, even mid-tour');
     if (c.id === 'end') break;
     assert.equal(!!c.go, READ.has(c.id), c.id + (READ.has(c.id) ? ': a card she reads has Next' : ': a card she acts on has no button of its own'));
     if (READ.has(c.id)) {

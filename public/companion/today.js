@@ -14,10 +14,11 @@
       '<button data-cx="blueprint" aria-label="Preview your Launch Blueprint">My Opening Plan <small>PDF</small></button>'+
       // My Practice (opening guide, brand kit, documents, online copy) lost its only way in with Build 134 (Build 158).
       '<button data-cx="tab" data-id="practice">My Practice</button>'+
-      (own && ui.tour && !ui.tour.on() ? '<button data-cx="tourReplay">Ember’s tour</button>' : '')+
+      // Build 185 (Lu: "so I can always go through the walkthrough"): always here on her own plan, even mid-tour (it starts again).
+      (own && ui.tour ? '<button data-cx="tourReplay">Ember’s tour</button>' : '')+
       (own ? '<button data-cx="startOver" class="th-start-over">Start over</button>' : '')+'</div></details>';
   };
-  ui.actions.tourReplay=()=>ui.tour?.replay();
+  ui.actions.tourReplay=()=>{ ui.tour?.replay(); ui.host.toast('Ember’s tour is on. Follow the gold ring.'); };
   ui.actions.startOver=()=>ui.host.confirmSheet({kicker:'Start over', title:'Start over from the beginning?',
     message:'This erases your plan so you can start fresh. Your name and your first answers stay. Ember will walk you through again.',
     acceptLabel:'Start over', cancelLabel:'Keep my plan'}, yes=>{ if(yes && ui.host.startOver()){ ui.tour?.replay(); ui.host.toast('You’re back at the start.'); } });
