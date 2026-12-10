@@ -230,7 +230,7 @@
             </h1>
 
             <p class="mt-4 text-[15.5px] sm:text-[16.5px] text-[#5F585B] leading-relaxed">
-              See what each visit really leaves you, what opening costs after the gear you already own, what to ask landlords and suppliers, and your next 3 steps each week.
+              See what each visit leaves you, what opening really costs, and what to do next.
             </p>
 
             <div class="mt-7">
@@ -391,7 +391,7 @@
 
               <!-- 6. Direct Report / Plan CTA Dock Inside Hero Card -->
               <div class="mt-3.5 pt-3.5 border-t border-[#E8E3DE]">
-                <a href="/assessment?src=start" data-buy data-track="buy-hero_calculator" id="hero-card-cta-btn"
+                <a href="/assessment?src=start" data-buy data-track="buy-hero_calculator" id="hero-card-cta-btn" style="display:block;text-align:center"
                   class="btn-plum w-full py-3.5 px-5 rounded-2xl text-[13.5px] sm:text-sm font-semibold shadow-sm cursor-pointer">
                   Get my own numbers · $89
                 </a>
@@ -828,7 +828,8 @@
           supplies: 15,
           weeklyVisits: 2,
           iconBg: "#F7EEF1",
-          iconChar: "✦"
+          iconChar: "✦",
+          img: "/images/start/thumb-facial.webp"
         },
         {
           id: "glownar",
@@ -837,7 +838,8 @@
           supplies: 25,
           weeklyVisits: 1,
           iconBg: "#EEF3F7",
-          iconChar: "◈"
+          iconChar: "◈",
+          img: "/images/start/thumb-hydro.webp"
         },
         {
           id: "microneedling",
@@ -846,7 +848,8 @@
           supplies: 35,
           weeklyVisits: 1,
           iconBg: "#E6F2EB",
-          iconChar: "❖"
+          iconChar: "❖",
+          img: "/images/start/thumb-microneedling.webp"
         }
       ],
       peek1Tab: "opening",
@@ -1039,9 +1042,7 @@
           <div class="rounded-2xl bg-[#FCFBF9] border border-[#E8E3DE] px-3.5 py-2.5">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2.5 min-w-0">
-                <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-[#541E32] shrink-0" style="background:${svc.iconBg}">
-                  ${svc.iconChar}
-                </span>
+                <img src="${svc.img}" width="36" height="36" alt="" class="rounded-full shrink-0" style="width:36px;height:36px;object-fit:cover;border:1px solid #E8E3DE" />
                 <div class="min-w-0">
                   <div class="text-[13px] font-bold text-[#141112] truncate">${svc.name}</div>
                   <div class="text-[11px] text-[#5F585B]">

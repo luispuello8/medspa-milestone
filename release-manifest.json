@@ -16,6 +16,27 @@
   },
   "builds": [
     {
+      "build": 188,
+      "date": "2026-12-09",
+      "by": "Claude",
+      "title": "The /start hero, polished",
+      "review": "founder",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "The Profits card shows the app’s own round pictures for Signature Facial, the hydro facial and microneedling.",
+        "The card’s button spans the card.",
+        "The line under the headline is two lines on a phone: “See what each visit leaves you, what opening really costs, and what to do next.”"
+      ],
+      "known": [
+        "Not live on medspamilestone.com yet."
+      ],
+      "toTest": [
+        "Open test.medspamilestone.com/start on your phone: pictures on the three services, full-width button."
+      ]
+    },
+    {
       "build": 187,
       "date": "2026-12-09",
       "by": "Claude",

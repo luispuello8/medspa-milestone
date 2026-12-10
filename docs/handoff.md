@@ -3076,3 +3076,7 @@ Checks: 868 unit tests, guide and release validation, and the /start walk in Chr
 ### Claude | Build 187: our logo on /start (December 9)
 
 **Spec** Lu: "our logo is not there". The header's drawn staircase icon is replaced by `/images/medspa-milestone-logo.png` (44 px tall, no link: the page keeps no exits but the buy button). Organization logo in JSON-LD and the social preview use it too. `tests/start-seo.test.mjs` checks the header logo.
+
+### Claude | Build 188: /start hero polish (December 9)
+
+**Spec** Lu asked what I think of ChatGPT's 5 hero tweaks. Done: full-width card button (the link needed display:block), the app's treatment pictures as 112 px WebP thumbnails in public/images/start/thumb-*.webp, shorter subhead (no paragraph over two lines on a phone). Not done: a drag cue after her first move (the pill already says it before), GlossGenius / Vagaro $48 (two brands, one price: not accurate) and Apple Pay ready (not true until the Stripe link is live).
