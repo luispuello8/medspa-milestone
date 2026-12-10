@@ -1,7 +1,7 @@
 // Build 98: the Money polish layer (the founder's brief, December 4). Real engine and customer UI.
 const openMoneyFolds = require('./money-folds-open.cjs');
 // The donut, the owned group at $0 needed, source labels as links, Profits with two parts,
-// the 0 to 40 slider, Synced with My Menu, and a save that Undo takes back.
+// the 0 to 40 slider, and (Build 179) a price that saves to My Menu as she leaves the field, which Undo takes back.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -75,28 +75,23 @@ async function check(browser, width, fixture, motion) {
     const editor=money.locator('.pc-edit').first();
     if(!await editor.evaluate(el=>el.open))await editor.locator('summary').click();
     assert.match(await money.locator('.pf-card').first().innerText(),/Auto-estimated consumables: \$[\d.]+\/visit/);
-    const save=page.locator('#pf-save');
-    assert.equal(await save.innerText(),'Synced with My Menu ✓');
-    assert.ok(await save.isDisabled());
-    assert.match(await money.locator('.ml-cta').innerText(),/Like these numbers\?/);
+    // Build 179: no save card. The price saves to My Menu as she leaves the field; she stays on Profits, editor open.
+    assert.equal(await page.locator('#pf-save').count(),0);
+    assert.doesNotMatch(await money.innerText(),/Like these numbers|Synced with My Menu/);
     const price=page.locator('[data-pf=amount][data-offer="off:1"]');
     await price.fill('95');
-    assert.equal(await save.innerText(),'Review changes in My Menu →');
     assert.match(await page.locator('[data-equation="off:1"]').innerText(),/\$85 per visit/);
-    await save.click();
-    await page.locator('[data-mm-confirm=yes]').waitFor();
-    assert.equal(await page.locator('nav [aria-current=page]').getAttribute('data-v'),'myMenu');
     assert.equal(await page.evaluate(()=>MMCompanionHost.guide().vision.offerings.find(o=>o.id==='off:1').amount),65);
-    await page.locator('[data-mm-confirm=yes]').click();
+    await page.locator('[data-pf=minutes][data-offer="off:1"]').focus();
     await page.waitForFunction(()=>MMCompanionHost.guide().vision.offerings.find(o=>o.id==='off:1').amount===95);
-    assert.match(await page.locator('.mm-toast').innerText(),/My Menu updated with new prices & times/);
+    assert.match(await page.locator('.mm-toast').innerText(),/Saved to My Menu: .*\$95/);
+    assert.equal(await page.evaluate(()=>document.documentElement.dataset.tab),'money');
+    await page.waitForFunction(()=>document.activeElement&&document.activeElement.matches('[data-pf=minutes][data-offer="off:1"]'));
+    assert.ok(await page.locator('[data-pf=amount][data-offer="off:1"]').evaluate(el=>el.closest('details').open),'her editor stays open');
 
     // Undo restores $65.
     await page.locator('.mm-toast').getByRole('button',{name:'Undo'}).click();
     await page.waitForFunction(()=>MMCompanionHost.guide().vision.offerings.find(o=>o.id==='off:1').amount===65);
-    await page.locator('nav [data-v=money]').click();
-    await page.locator('[data-cx=moneyTab][data-id=profits], .ml-tabs [data-id=profits]').first().click();
-    assert.equal(await page.locator('#pf-save').innerText(),'Synced with My Menu ✓');
     assert.equal(await page.locator('[data-pf=amount][data-offer="off:1"]').inputValue(),'65');
     // The slider rolls the profit; at the end it shows the engine's figure.
     await page.locator('[data-pf=calendar]').first().fill('20');
@@ -106,11 +101,11 @@ async function check(browser, width, fixture, motion) {
     const nav=await page.locator('.c-nav').boundingBox();
     if(nav&&nav.height){
       await page.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));
-      const cta=await money.locator('.ml-cta').last().boundingBox();
+      const cta=await money.locator('.pc-plan > :last-child').boundingBox();
       assert.ok(cta.y+cta.height<=nav.y+1,'the last card clears the bar');
     }
     assert.deepEqual(errors,[]);
-    console.log(width+' px ('+motion+' motion) passed: donut parts, owned group, source link, Monthly copy, Profits parts, slider, save and Undo.');
+    console.log(width+' px ('+motion+' motion) passed: donut parts, owned group, source link, Monthly copy, Profits parts, slider, price saved as she leaves the field, and Undo.');
   }finally{await page.close()}
 }
 (async()=>{

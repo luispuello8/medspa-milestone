@@ -108,6 +108,8 @@
   function thumb(s, r) {
     if (s.list === 'checks' || s.list === 'tour') return '';
     const pic = typeof ui.itemThumb === 'function' ? ui.itemThumb({ id: r.id, group: r.group || '' }) : '';
+    // Build 179: a product or device from her vision brings its Services picture (a photo or our own bottle).
+    if (/^<span class="oi-pic"/.test(pic)) return pic.replace('class="oi-pic"', 'class="ts-thumb ts-pic"');
     return /<img /.test(pic) ? pic.replace(/class="[^"]*"/, 'class="ts-thumb"') : '<span class="ts-medal">' + (r.group === 'products' ? IC.bottle : IC.box) + '</span>';
   }
   // Under the name: where it is or when it comes. A row she cannot change also says why, unless the state says it.

@@ -10,12 +10,31 @@
   function ownProduct(item){
     return item.group==='products' && (item.id.startsWith('custom:') || item.id.startsWith('vision:my:'));
   }
-  const gearImages={bed:'items/bed',chair:'items/stool',trolley:'items/trolley',light:'items/task-light',storage:'items/storage',warmer:'industry/supplies/towel-warmer',linens:'items/linens'};
+  /* Build 179 (Lu, December 9: "finish thumbnails"): every row has a picture. Room and content items have their own;
+     the seven with no photo are drawn in code (images/items/*.svg). A product or device from her vision shows the
+     picture it has in Services (its photo, or our own bottle in its line's tones). An item she added or a delivery
+     shows a picture of its kind. */
+  const gearImages={bed:'items/bed.webp',chair:'items/stool.webp',trolley:'items/trolley.webp',light:'items/task-light.webp',storage:'items/storage.webp',
+    warmer:'industry/supplies/towel-warmer.webp',linens:'items/linens.webp',trash:'industry/supplies/waste-bin.webp',steamer:'items/steamer.svg',speaker:'items/speaker.svg',
+    camera:'items/camera.svg',tripod:'items/tripod.svg',video_light:'items/video-light.svg',phone_mic:'items/phone-mic.svg',overhead:'items/overhead.svg'};
+  let pictures=null;
+  const picOf=(record,key)=>{
+    pictures=pictures||window.MMCompanionUI.create(ui.host);
+    return '<span class="oi-pic" aria-hidden="true">'+pictures.pic(record,key,'')+'</span>';
+  };
+  function visionItem(id){
+    const byService=ui.guide().vision.collection?.byService||{};
+    for(const service of Object.values(byService)){const item=(service.items||[]).find(x=>x.id===id);if(item)return item;}
+    return null;
+  }
   function thumbnail(i){
-    const gear=gearImages[i.id.replace('preset:gear_','')];
-    if(gear)return '<img class="oi-product-thumb" alt="" src="/images/'+gear+'.webp">';
-    if(i.id==='vision:prod:face-reality-ultra-gentle-cleanser')return '<img class="oi-product-thumb" alt="" src="/images/candle-01/illustrations/cleanser.webp">';
+    const gear=i.id.startsWith('preset:gear_')&&gearImages[i.id.slice(12)];
+    if(gear)return '<img class="oi-product-thumb" alt="" src="/images/'+gear+'">';
+    if(i.id.startsWith('vision:brand:'))return picOf({brand:i.id.slice(13),category:'serum'},'skincare');
+    const item=i.id.startsWith('vision:')&&window.MMCompanionUI?visionItem(i.id.slice(7)):null;
+    if(item)return picOf(item,item.kind==='system'?'device':'skincare');
     if(i.group==='products')return productThumb;
+    if(/^(vision|custom|delivery):/.test(i.id))return '<img class="oi-product-thumb" alt="" src="/images/candle-01/illustrations/'+(/^vision:/.test(i.id)?'device':'kit')+'.webp">';
     return '<span class="oi-placeholder" aria-hidden="true">◇</span>';
   }
   ui.itemThumb=thumbnail; // the task sheet shows the same picture on a Have or need row
@@ -29,15 +48,9 @@
       '<span class="oi-copy"><strong>'+esc(i.name)+'</strong><span class="oi-state" data-tone="'+tone+'">'+esc(status)+'</span>'+
       (location?'<small>'+esc(location)+'</small>':'')+'</span><span class="oi-edit">Edit</span></button>';
   }
-  function groupRows(group){
-    const items=group.items, visible=items.slice(0,3).map(line).join('');
-    if(items.length<=3)return visible;
-    const more=items.length-3, label=group.group==='gear'?'room item':group.group==='content'?'content item':'product';
-    return visible+'<details class="oi-more" data-list="'+group.group+'"><summary><span>'+more+' more '+label+(more===1?'':'s')+'</span><span>Show fewer</span></summary>'+items.slice(3).map(line).join('')+'</details>';
-  }
   /* Two controls on top. The view picks a group (All, Room essentials, Opening products); the filter picks
-     what she has or still needs inside it. All keeps each group short behind "more"; a group's own view shows
-     every row, and its name is already on the view, so the group has no heading there. */
+     what she has or still needs inside it. Every row shows (Build 179, Lu: "remove show fewer or more and let the user
+     filter out"); a group's own view has no heading, since its name is already on the view. */
   function content(s,filter,view){
     if(!s)return '<p>Open your launch plan to see your essentials.</p>';
     if(view!=='all' && !s.groups.some(group=>group.group===view))view='all';
@@ -51,7 +64,7 @@
     const filters=[['all','All'],['have','Have it'],['need','Still need']].map(([key,label])=>'<button type="button" data-oi-filter="'+key+'" aria-pressed="'+(filter===key)+'">'+label+'</button>').join('');
     return '<p class="oi-lead">What you have and where it is.</p><div data-category-filter class="oi-views" role="group" aria-label="Show">'+views+'</div><div data-category-filter data-filter-into="Show" data-filter-title="What you have" class="oi-filters" role="group" aria-label="Filter inventory">'+filters+'</div>'+
       (groups.some(group=>group.items.length)||(!one&&groups.length)?'':'<p class="oi-none">No items match this filter.</p>')+groups.map(group=>'<section class="oi-group">'+(one?'':'<header><h3>'+groupName(group.group)+'</h3></header>')+
-        (one?group.items.map(line).join(''):groupRows(group))+(group.group==='products'?button('Add my own product','openingCustom')+(!group.items.length && filter==='all'?button('Open Services','openingServices'):''):'')+'</section>').join('')+
+        group.items.map(line).join('')+(group.group==='products'?button('Add my own product','openingCustom')+(!group.items.length && filter==='all'?button('Open Services','openingServices'):''):'')+'</section>').join('')+
       (!one && !groups.some(group=>group.group==='products')?button('Add my own product','openingCustom'):'');
 
   }
@@ -67,12 +80,11 @@
       if(v){view=v.dataset.oiView;sheet._render();sheet.querySelector('[data-oi-view="'+view+'"]').focus({preventScroll:true});}
     });
     sheet._render=()=>{
-      const body=sheet.querySelector('.oi-content'), expanded=new Set([...body.querySelectorAll('.oi-more[open]')].map(el=>el.dataset.list));
+      const body=sheet.querySelector('.oi-content');
       body.innerHTML=content(summary(),filter,view);
       // The chip row scrolls sideways: keep the lit chip in full view after the list is drawn again.
       const row=body.querySelector('.oi-views'), lit=row?.querySelector('[aria-pressed=true]');
       if(row && lit && lit.offsetLeft+lit.offsetWidth>row.clientWidth)row.scrollLeft=lit.offsetLeft+lit.offsetWidth-row.clientWidth+20;
-      for(const group of body.querySelectorAll('.oi-more'))group.open=expanded.has(group.dataset.list);
     };
     sheet._render();
   };

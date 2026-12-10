@@ -198,7 +198,7 @@ async function gate(browser, width, f, seen) {
     await page.locator('.oi-form').waitFor({state:'detached'});
     g=await page.g();assert.equal(g.shop.needs.find(n=>n.id==='skincare').state,'received');
     assert.equal(await page.evaluate(()=>MMCompanionHost.inventory().count),1);
-    if(!await order.isVisible())await inv.locator('[data-list=products] summary').click();
+
     assert.match(await page.text(order),/In Suite B/);
     await order.click();await page.sheet().getByText('More details',{exact:true}).click();
     assert.equal(await page.sheet().locator('[name=qty]').inputValue(),'3');await page.closeSheet();

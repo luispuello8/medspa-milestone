@@ -245,7 +245,7 @@ async function homeDrawers(browser,width,f) {
     assert.deepEqual(after.money,before.money);assert.deepEqual(after.roadmap.callbacks,before.roadmap.callbacks);
     assert.equal(after.safety.binder.checked,1);
     assert(after.roadmap.items.find(i=>i.id==='step:sup-receive').done);
-    await suite(page,'inventory');const inv=page.locator('#stage [data-suite-inventory]');const delivery=inv.locator('[data-id="delivery:skincare"]');if(!await delivery.isVisible())await inv.locator('[data-list=products] summary').click();await delivery.click();await top().getByText('More details',{exact:true}).click();assert.equal(await top().locator('[name=qty]').inputValue(),'3');assert.equal(await top().locator('[name=expiry]').inputValue(),'2028-01');await close();
+    await suite(page,'inventory');const inv=page.locator('#stage [data-suite-inventory]');const delivery=inv.locator('[data-id="delivery:skincare"]');await delivery.click();await top().getByText('More details',{exact:true}).click();assert.equal(await top().locator('[name=qty]').inputValue(),'3');assert.equal(await top().locator('[name=expiry]').inputValue(),'2028-01');await close();
     await page.locator('nav [data-v=today]').click();
     await page.locator('.th-strip .th-profile summary').click();await page.locator('.th-strip [data-cx=decisionLog]').click();
     assert.match(await top().innerText(),/Maria confirmed the sink/);await shot('decision-log');await close();

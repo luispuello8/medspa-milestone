@@ -34,6 +34,14 @@
     const lead=ui.safetyLead?ui.safetyLead(g):{kind:'none',left:0};
     return {safety:{done:items.filter(i=>i.done).length,total:items.length,text:safetyText(lead),lead:lead.kind,left:lead.left},items:{have,total:have+need},suppliers:ui.supplierNames?ui.supplierNames(g).length:0};
   };
+  /* Build 179 (the founder, December 9: "remove my suite from home page after my suite is done"). Done means her suite
+     is set up: every item she still needed is in hand, every safety record is on file (or set aside) with no question
+     open, and every supplier account is open. Daily checks go on in the My Suite tab, so they do not keep the card. */
+  ui.suiteDone=g=>{
+    const s=ui.suiteCounts(g), names=ui.supplierNames?ui.supplierNames(g):[];
+    return s.items.total>0 && s.items.have===s.items.total && s.safety.lead!=='questions' && records(g).every(i=>i.done||i.skipped) &&
+      names.every(name=>ui.supplierAccount(g,ui.supplierTarget(name))==='yes');
+  };
 
   /* A redraw keeps what she had open: a folded section, a longer list, the safety view she picked, a "See more" list
      and a group in the All view (audit, Build 170). The host's refresh then puts her back where she was on the page. */
@@ -45,7 +53,6 @@
     if(!body)return null;
     return {pane:body.dataset.suitePane,
       sections:[...body.querySelectorAll('[data-safety-section][open]')].map(el=>el.dataset.safetySection),
-      lists:[...body.querySelectorAll('.oi-more[open]')].map(el=>el.dataset.list),
       folds:[...body.querySelectorAll(OTHER)].filter(el=>el.open).map(foldKey),
       view:body.querySelector('[data-ss-view][aria-pressed=true]')?.dataset.ssView||''};
   }
@@ -56,7 +63,6 @@
       const body=document.querySelector('#stage [data-suite-pane="'+at+'"]');
       if(!body)return;
       for(const el of body.querySelectorAll('[data-safety-section]'))el.open=before.sections.includes(el.dataset.safetySection);
-      for(const el of body.querySelectorAll('.oi-more'))el.open=before.lists.includes(el.dataset.list);
       const view=before.view&&body.querySelector('[data-ss-view="'+before.view+'"]');
       if(view&&view.getAttribute('aria-pressed')!=='true')view.click();
       for(const el of body.querySelectorAll(OTHER))if(before.folds.includes(foldKey(el)))el.open=true;
@@ -92,7 +98,6 @@
     if(before&&before.pane===pane){
       const draft=document.createElement('template');draft.innerHTML=html;
       for(const el of draft.content.querySelectorAll('[data-safety-section]'))el.open=before.sections.includes(el.dataset.safetySection);
-      for(const el of draft.content.querySelectorAll('.oi-more'))el.open=before.lists.includes(el.dataset.list);
       for(const el of draft.content.querySelectorAll(OTHER))if(before.folds.includes(foldKey(el)))el.open=true;
       html=draft.innerHTML;
     }

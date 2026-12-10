@@ -105,7 +105,6 @@ async function suite(browser, f) {
     const before = await page.inventory();
     const row = inv.locator('.oi-row[data-id="preset:gear_trolley"]');
     if (await row.count()) {
-      if (!await row.isVisible()) { await inv.locator('details.oi-more[data-list=gear] > summary').click(); await page.calm(); }
       await row.click();
       await page.sheet().locator('.oi-form').waitFor(); await page.calm();
       await page.sheet().getByText('More details', {exact: true}).click();
@@ -119,9 +118,8 @@ async function suite(browser, f) {
     }
 
     // 4. Save a row deep in the gear list: she stays where she was.
-    const gear = inv.locator('details.oi-more[data-list=gear]');
-    if (!await gear.evaluate(d => d.open)) { await gear.locator(':scope > summary').click(); await page.calm(); }
-    const deep = gear.locator('.oi-row').last(), id = await deep.getAttribute('data-id');
+    // Build 179: every row shows (no Show more): the last row of Room essentials.
+    const deep = inv.locator('.oi-group').first().locator('.oi-row').last(), id = await deep.getAttribute('data-id');
     await deep.scrollIntoViewIfNeeded(); await page.evaluate(() => scrollBy(0, 120)); await page.calm();
     const top0 = await deep.evaluate(e => Math.round(e.getBoundingClientRect().top));
     await deep.click();
