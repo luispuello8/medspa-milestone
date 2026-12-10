@@ -20,7 +20,7 @@ const SCEN = {
 function net(id, weekly) {
   const left = Math.round(SCEN[id].s.reduce((t, [p, c], i) => t + weekly[i] * (52 / 12) * (p - c), 0));
   const n = left - SCEN[id].bills;
-  return (n >= 0 ? '+$' : '-$') + Math.abs(n).toLocaleString('en-US') + ' after known monthly costs';
+  return (n >= 0 ? '+$' : '-$') + Math.abs(n).toLocaleString('en-US') + ' / mo';
 }
 
 async function check(browser, width) {
@@ -42,13 +42,33 @@ async function check(browser, width) {
 
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, 'sideways scroll');
   assert.equal(await page.locator('h1').count(), 1);
-  assert.match(await page.locator('h1').innerText(), /Before you sign a lease or buy a machine/);
+  assert.match(await page.locator('h1').innerText(), /^You have the skills\.\s+Let’s build your business\.$/);
+
+  // Build 193: on a phone the first screen is the product. The first slider shows without scrolling,
+  // the header button waits until the main one scrolls away, and the three points sit under the calculator.
+  const phone = width < 640, desktop = width >= 1024;
+  if (phone) {
+    const h1Lines = await page.locator('h1').evaluate(el => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight)));
+    assert(h1Lines <= 3, 'headline lines: ' + h1Lines);
+    const firstSlider = await page.locator('#service-sliders-container input[type=range]').first().boundingBox();
+    assert(firstSlider.y + firstSlider.height <= 812, 'first slider ends at ' + Math.round(firstSlider.y + firstSlider.height) + ' px');
+    assert.equal(await page.locator('#top-buy').isVisible(), false, 'header button waits on a phone');
+    await page.locator('[data-track="buy-hero"]').evaluate(el => window.scrollTo(0, el.getBoundingClientRect().bottom + window.scrollY + 40));
+    await page.waitForFunction(() => document.body.classList.contains('past-hero'));
+    assert(await page.locator('#top-buy').isVisible(), 'header button after scrolling');
+    await page.evaluate(() => window.scrollTo(0, 0));
+  } else assert(await page.locator('#top-buy').isVisible(), 'header button');
+  assert.equal(await page.locator('.top-nav').isVisible(), desktop);
+  assert.equal(await page.locator('.pts-top').isVisible(), desktop);
+  assert.equal(await page.locator('.pts-under').isVisible(), !desktop);
 
   // Build 192: the calculator is the header; her questions come right after it.
   const order = await page.evaluate(() => [...document.querySelectorAll('main > section')].slice(0, 2).map(x => x.className));
   assert.match(order[0], /resp-hero-pad/, 'the hero with the calculator comes first');
   assert.match(order[1], /\bqs\b/, 'the questions come second');
-  assert.equal(await page.locator('.qs h2').innerText(), 'Which question is keeping you stuck right now?');
+  assert.match(await page.locator('.qs h2').innerText(), /^You learned how to treat clients\.\s+But who taught you how to open your own business\?$/);
+  await page.locator('.bridge-art').scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => document.querySelector('.bridge-art').classList.contains('seen'));
   assert.equal(await page.locator('.qs-q').count(), 4);
   assert.equal(await page.locator('.qs-card:visible').count(), 1, 'one answer open at a time');
   const visibleImages = async () => {
@@ -74,11 +94,19 @@ async function check(browser, width) {
   // Each sample practice: its tab, its bills (always open, adding up to the total shown) and its starting number.
   const head = page.locator('#net-banner-headline'), bills = page.locator('#bills-box');
   assert.equal(await page.locator('.sc-tab').count(), 3);
+  // Phones and tablets: the bills fold into one row; a tap opens them. Desktop always shows them.
+  if (!desktop) {
+    assert.equal(await page.locator('#bills-toggle').getAttribute('aria-expanded'), 'false');
+    assert.equal(await page.locator('#bills-list').isVisible(), false, 'bills folded');
+    await page.locator('#bills-toggle').click();
+  }
+  assert.equal(await page.locator('#bills-toggle').getAttribute('aria-expanded'), 'true');
+  assert(await page.locator('#bills-list').isVisible(), 'bills open');
   for (const id of ['solo', 'boutique', 'advanced']) {
     if (id !== 'solo') await page.locator('#sc-' + id).click();
     assert.equal(await page.locator('#sc-' + id).getAttribute('aria-selected'), 'true');
     assert(await bills.isVisible(), 'bills box hidden');
-    assert.match(await bills.innerText(), /Estimated monthly bills/i);
+    assert.match(await bills.innerText(), /(Estimated|Est\.) monthly bills/i);
     assert.match(await bills.innerText(), /Sample figures/);
     const amounts = await bills.locator('li span:last-child').allInnerTexts();
     assert.equal(amounts.length, SCEN[id].rows, id + ' bill rows');
@@ -121,6 +149,20 @@ async function check(browser, width) {
     await page.locator('.road-step').nth(4).click();
     assert.match(await page.locator('#road-line').textContent(), /landlord/);
   } else assert.equal(await page.locator('.road-mini').isVisible(), false, 'the road waits for desktop');
+
+  // Build 193: one decision connects to the next.
+  await page.locator('#ch-signature').scrollIntoViewIfNeeded();
+  await page.locator('#ch-signature').click();
+  assert.equal(await page.locator('#ch-signature').getAttribute('aria-checked'), 'true');
+  assert.equal(await page.locator('#ch-n').textContent(), '$100');
+  assert.equal(await page.locator('#ch-gear').textContent(), 'None needed');
+  await page.locator('#ch-hydro').click();
+  assert.equal(await page.locator('#ch-n').textContent(), '$140');
+  assert.equal(await page.locator('#ch-gear').textContent(), '+$1,999 est.');
+  assert.match(await page.locator('#ch-name').textContent(), /Hydro Facial/);
+  assert.equal(await page.locator('.pdf-list li').count(), 6);
+  assert.deepEqual(await visibleImages(), [], 'images that did not load in the new sections');
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, 'sideways scroll in the new sections');
 
   // Month view names this month and its working days.
   await page.locator('#tf-btn-month').click();

@@ -16,6 +16,32 @@
   },
   "builds": [
     {
+      "build": 193,
+      "date": "2026-12-10",
+      "by": "Claude",
+      "title": "/start: the product on the first phone screen, and the flyer sections",
+      "review": "founder",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "Phone first screen: slimmer header (its buy button appears once the main button scrolls away), the headline \"You have the skills. Let’s build your business.\", a short eyebrow and one payment line. The card shows the practice tabs, \"What you’d have left each month\", a folded \"Est. monthly bills\" row (tap to see every bill) and the first slider. Day/Week/Month moves under the sliders on phones. Desktop keeps the bills open.",
+        "From Lu’s flyer: three points (road, numbers, Opening Plan PDF) beside the hero on desktop and under the calculator on phones; desktop links that move down the page; a notebook whose boxes tick themselves next to the real Today screen, heading her questions (\"You learned how to treat clients. But who taught you how to open your own business?\"); \"One decision connects to the next\" (tap Signature or Hydro Facial and watch My Menu, Per visit, Opening costs and Next move change); and \"Your entire opening plan, brought together\" with the six real parts of the Launch Blueprint PDF."
+      ],
+      "known": [
+        "Not live on medspamilestone.com yet.",
+        "The flyer’s budget question (start lean, $5,000 to $50,000) is left out: the app does not ask it yet.",
+        "The flyer’s binder, laptop, plant and candle photos are not used; the Binder is not built and new photos need a paid image batch.",
+        "The hydro machine figure is the lowest cash price in the app’s checked list; other prices are samples."
+      ],
+      "toTest": [
+        "On a phone: the first screen shows the tabs, the result, the bills row and the first slider.",
+        "Tap the bills row: every bill opens.",
+        "Scroll past the main button: the header button appears.",
+        "Tap Signature Facial and Hydro Facial in \"One decision connects to the next\"."
+      ]
+    },
+    {
       "build": 192,
       "date": "2026-12-10",
       "by": "Claude",
