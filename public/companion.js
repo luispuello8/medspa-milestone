@@ -1486,7 +1486,7 @@
   function connectOnline() {
     if (!real || !window.fetch) { online.state = 'off'; return; }
     planApi('GET').then(function (r) {
-      if (r.status !== 200 || !r.body.snapshot) return setOnline('off');
+      if (r.status !== 200 || !r.body.snapshot) return buyerSave();
       online.role=r.body.role; online.planId = r.body.planId; online.revision = r.body.revision; online.snapshot = r.body.snapshot;
       if (!C.sameFounder(r.body.snapshot.answers, state.answers)) return setOnline('other');
       if (r.body.access === 'free-saved') return setOnline('free');
@@ -1496,6 +1496,26 @@
       if (!C.hasProgress(state.guide) && C.hasProgress((r.body.snapshot.work || {}).guide)) return pullOnline();
       if (!C.hasProgress((r.body.snapshot.work || {}).guide)) { setOnline('on'); return pushOnline(); }
       setOnline('differs');
+    }).catch(function () { setOnline('off'); });
+  }
+  /* Build 197: she paid on /start but is not signed in on this browser yet. Her purchase (buyer cookie from
+     /welcome) saves this plan to her account once, then the usual online copy takes over. Answers get the same
+     defaults the assessment sends (launch-personalization compatibleAnswers). */
+  var buyerTried = false;
+  function buyerSave() {
+    if (buyerTried) return setOnline('off');
+    buyerTried = true;
+    var post = function (body) { return fetch('/api/buy/attach', { method: 'POST', credentials: 'same-origin', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); };
+    fetch('/api/buy/me', { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { return r.status === 200 ? r.json() : null; }).then(function (me) {
+      if (!me || me.state !== 'paid') return setOnline('off');
+      var a = state.answers || {};
+      var snap = { answers: Object.assign({}, a, { team: a.team || 'unsure', email: a.email || 'unsure', budget: a.budget || 'unsure', target: a.target || '' }), work: { guide: G.shareable(state.guide) } };
+      if (state.firstName) snap.firstName = state.firstName;
+      return post(me.hasPlan ? {} : { snapshot: snap }).then(function (r) {
+        if (r.status !== 200 && r.status !== 201) return setOnline('off');
+        if (!me.hasPlan) { toast('Saved to your account. Your 12 months start today.'); if (window.mmTrack) window.mmTrack('plan-saved', {}); }
+        connectOnline();
+      });
     }).catch(function () { setOnline('off'); });
   }
   function pullOnline() {

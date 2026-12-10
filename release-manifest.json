@@ -16,6 +16,21 @@
   },
   "builds": [
     {
+      "build": 198,
+      "date": "2026-12-10",
+      "by": "Claude",
+      "title": "A paid plan saves to her account from the app",
+      "review": "founder",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "The questions hand a finished plan straight to the app, so the app now does the save: when she has paid on this browser and is not signed in yet, her plan saves to her account once (\"Saved to your account. Your 12 months start today.\") and then stays in step online as usual."
+      ],
+      "known": ["Test only."],
+      "toTest": ["Buy on test with 4242 4242 4242 4242, tap Build my plan, answer the questions: the app shows Saved to your account."]
+    },
+    {
       "build": 197,
       "date": "2026-12-10",
       "by": "Claude",

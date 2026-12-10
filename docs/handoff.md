@@ -3145,3 +3145,7 @@ Checks: 868 unit tests, guide and release validation, and the /start walk in Chr
 **Tests** `tests/purchase.test.mjs` (6). Unit 896.
 
 **For production later** `plan_entitlements.source` allows only 'staging-test': a live release needs a migration for a 'purchase' source, a live webhook endpoint, `BUY_LIVE=on`, and Turnstile for the website host.
+
+### Claude | Build 198: a paid plan saves from the app (December 10)
+
+The live end-to-end run of Build 197 (Stripe test card, real webhook, /welcome) showed launch-app.js sends a finished plan straight to /companion, so plan-access.js never ran. `public/companion.js` `connectOnline()` now calls `buyerSave()` when there is no plan session: `/api/buy/me`, then `/api/buy/attach` once with `{answers (compatibleAnswers defaults), work:{guide: G.shareable(guide)}}`, toast, `mmTrack('plan-saved')`, then the normal online copy. companion.js ?v=198.
