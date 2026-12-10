@@ -30,6 +30,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core')
         const key = 'mm-launch-preview-v2';
         if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(snapshot));
       }, {v:1, phase:'workspace', answers, work:{guide:plan}});
+      await page.addInitScript(() => { const k = 'mm-companion-ui-v1'; if (!localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify({kept: {tour: 'off|'}})); });   // Build 183: Ember's tour has its own walk (build-183)
       await page.goto('https://studio.test/companion');
 
       const navMoney = () => page.locator('nav [data-v=money]').click();

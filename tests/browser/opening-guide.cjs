@@ -11,6 +11,7 @@ async function journey(browser, embedded) {
   const width = embedded ? 375 : 1280;
   const ctx = await browser.newContext({ viewport: { width, height: 812 }, reducedMotion: 'reduce' });
   const page = await ctx.newPage();
+  await ctx.addInitScript(() => { const k = 'mm-companion-ui-v1'; if (!localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify({kept: {tour: 'off|'}})); });   // Build 183: Ember's tour has its own walk (build-183)
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   page.setDefaultTimeout(9000);

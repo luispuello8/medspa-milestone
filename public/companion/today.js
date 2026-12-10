@@ -6,13 +6,21 @@
     const name = ui.host.firstName().trim();
     const portrait = ui.host.isSample() ? '<img src="/images/sample-founder.webp" alt="">' :
       '<span aria-hidden="true">'+(name?esc(Array.from(name)[0].toLocaleUpperCase()):'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a8 8 0 0116 0v2z"/></svg>')+'</span>';
-    return '<details class="th-profile"><summary aria-label="Profile menu">'+portrait+'</summary>'+
+    // Build 183: the Pro badge once Ember's tour is finished; Ember's tour again, and Start over, for her own plan.
+    const pro=!!ui.tour?.pro(), own=!ui.host.isSample();
+    return '<details class="th-profile'+(pro?' is-pro':'')+'"><summary aria-label="Profile menu'+(pro?', Pro':'')+'">'+portrait+(pro?'<b class="th-pro" aria-hidden="true">PRO</b>':'')+'</summary>'+
       '<div class="th-profile-list"><button data-cx="foundation">My Profile <small>'+g.foundation.answered+'/'+g.foundation.total+'</small></button>'+
       '<button data-cx="decisionLog">My Decision Log <small>PDF</small></button>'+
       '<button data-cx="blueprint" aria-label="Preview your Launch Blueprint">My Opening Plan <small>PDF</small></button>'+
       // My Practice (opening guide, brand kit, documents, online copy) lost its only way in with Build 134 (Build 158).
-      '<button data-cx="tab" data-id="practice">My Practice</button></div></details>';
+      '<button data-cx="tab" data-id="practice">My Practice</button>'+
+      (own && ui.tour && !ui.tour.on() ? '<button data-cx="tourReplay">Ember’s tour</button>' : '')+
+      (own ? '<button data-cx="startOver" class="th-start-over">Start over</button>' : '')+'</div></details>';
   };
+  ui.actions.tourReplay=()=>ui.tour?.replay();
+  ui.actions.startOver=()=>ui.host.confirmSheet({kicker:'Start over', title:'Start again from Stage 0?',
+    message:'This clears your plan: your foundation, vision, menu, money and tasks. Your name and your first answers stay, and Ember’s tour starts again.',
+    acceptLabel:'Start over', cancelLabel:'Keep my plan'}, yes=>{ if(yes && ui.host.startOver()){ ui.tour?.replay(); ui.host.toast('Your plan is back at Stage 0.'); } });
   document.addEventListener('click', event => {
     for(const menu of document.querySelectorAll('.th-profile[open]')){
       if(!menu.contains(event.target) || event.target.closest('.th-profile-list button'))menu.open=false;

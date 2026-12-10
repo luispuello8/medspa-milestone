@@ -16,6 +16,34 @@
   },
   "builds": [
     {
+      "build": 183,
+      "date": "2026-12-09",
+      "by": "Claude",
+      "title": "Ember’s tour: a guided first session, the Pro badge, Start over",
+      "review": "founder",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "Ember’s tour. A new founder is guided from the moment she opens the app: the screen goes dark around one control, a gold ring marks it and Ember says what it is in a line or two. Cards she reads have Next; on the others she taps the control itself.",
+        "Six parts, in the order her plan lights: Foundation, Vision (services, approach, the brand filter, brands, her first pick, Build my vision, Finished), Menu, Money (the three tabs, rent and overhead, Profits, Mark numbers reviewed), My Road (the recommended task, + Today, Today’s plan) and My Suite (where she stands, the Decision Log and Opening Plan PDFs).",
+        "Ember waits while a flow, a ceremony or a sheet is open and while a candle plays its moment. On another tab she points at the tab the part lives on. Skip tour stops it; Ember’s tour in the profile menu starts it again.",
+        "The end: “You’re a Pro” and a PRO badge on her profile picture, kept on this device.",
+        "Start over (profile menu, her own plan only): after a question, her plan goes back to Stage 0 (Foundation); her name and first answers stay, and the tour begins again.",
+        "My Road: after a candle she was looking at lights, the steps below follow the next candle (Money’s Open My Road showed the finished Services chapter)."
+      ],
+      "known": [
+        "Not checked on a physical iPhone.",
+        "The tour is not shown in the example plan (Preview).",
+        "Start over also clears her online copy once she has one (it follows like any change)."
+      ],
+      "toTest": [
+        "Start over from the profile menu, then follow Ember from Hi to You’re a Pro on your phone.",
+        "Tap outside the ring: nothing happens and the card nods. Scroll while a card shows: the ring follows.",
+        "Skip tour, then start it again from the profile menu."
+      ]
+    },
+    {
       "build": 182,
       "date": "2026-12-09",
       "by": "Claude",

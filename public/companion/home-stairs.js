@@ -102,7 +102,10 @@
     const lit=list.filter(x=>x.lit).map(x=>x.id), stored=recall('lit');
     if (stored) {
       const seen=new Set(String(stored).split(',').filter(Boolean)), now=performance.now();
-      for (const id of lit) if (!seen.has(id) && !finishing.has(id) && !still()) {
+      for (const id of lit) if (!seen.has(id)) {
+        // Build 183: a candle she was looking at that has just lit is done; the steps below follow the next one.
+        if (recall('view')===id) remember('view', '');
+        if (finishing.has(id) || still()) continue;
         finishing.set(id, now);
         setTimeout(()=>fold(id), FINISH_MS);
       }
@@ -148,10 +151,11 @@
     const j=g.homeJourney, review=j.review.includes(recall('review')) ? recall('review') : '';
     const chosen=j.chapters.find(c=>c.id===recall('focus') && c.state!=='lit');
     const focus=chosen?.id || j.suggested;
-    const viewed=(j.chapters.find(c=>c.id===view) || j.chapters.find(c=>c.id===focus) || j.chapters.find(c=>c.state!=='lit') || j.chapters[0]).id;
-    ui.homeStairs.viewed=viewed;
     const list=candles(g), has00=list[0]?.id==='foundation';
     settle(list);
+    if (view) view=recall('view') || '';
+    const viewed=(j.chapters.find(c=>c.id===view) || j.chapters.find(c=>c.id===focus) || j.chapters.find(c=>c.state!=='lit') || j.chapters[0]).id;
+    ui.homeStairs.viewed=viewed;
     const zero=has00 && !list[0].lit, unlit=list.filter(x=>!x.lit);
     /* Build 181 (Lu: "having 8 candles can be overwhelming, let's just do 1 candle leading to another, two candles at a
        time, they can select tasks between"). The candle she is on, then the one after it in order (back to the first

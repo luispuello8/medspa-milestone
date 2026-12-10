@@ -1,0 +1,327 @@
+/* Ember's tour (Build 183). Lu, December 9: "we need a strong ember guide walk through ... the moment I open the app
+   what am I doing ... things that get dark and we focus on task explained simple ... nice transitions during on
+   boarding, smooth process with next button or tap button ... once the onboarding is done they get a badge on their
+   avatar and say pro ... without this education we are done, this is legit the most important part of the app".
+
+   HOW IT WORKS
+   - Six acts, in the order her plan lights: Foundation, Vision (Services), Menu, Money, My Road (her first opening
+     task), My Suite. The act is read from her plan (which candles are lit), never stored, so the tour is about where
+     she really is, after any detour and on any day.
+   - Inside an act each step is about one control. The screen goes dark around it, a gold ring marks it, and Ember's
+     card says what it is in a line or two. A step she only reads has Next; a step that asks her to do something has
+     no button of its own: she taps the control in the ring ("next button or tap button"). Everything outside waits.
+   - It waits for her screen: while a sheet, a flow or a ceremony is open, while a candle plays its moment, and until
+     the control has stopped moving. A step whose control is not on her screen is passed over until it is; on another
+     tab, Ember points at the tab the act lives on.
+   - What she has read, Skip, and the end are one note on this device ('tour'). Nothing goes into her plan.
+   - The end: Ember's last card and a Pro badge on her profile picture (today.js).
+   - Off in the example plan (Preview). Start over, in the profile menu, takes her plan back to Stage 0 and the tour
+     begins again (companion.js, host.startOver).
+   The words of each step are below, one place to change them. Ember speaks in Lu's voice (December 9): "Medspa Milestone
+   helps you make the big decisions before they become expensive mistakes." */
+(function (ui) {
+  'use strict';
+  const {esc}=ui;
+  const KEY='tour';
+  const ACTS=['foundation','services','menu','money','road','suite'];
+  // The tab bar's ids: My Menu is 'myMenu' (the page's first HTML says 'build' until the app draws its tabs).
+  const HOME={foundation:'today', services:'services', menu:'myMenu', money:'money', road:'today', suite:'suite'};
+  const TAB={today:'Today', services:'Services', myMenu:'My Menu', money:'Money', suite:'My Suite'};
+  const $=s=>document.querySelector('#stage '+s) || null;
+  const all=s=>[...document.querySelectorAll('#stage '+s)];
+  // The first one on her screen (the profile menu is drawn in two headers; one is hidden).
+  const seenOne=s=>[...document.querySelectorAll(s)].find(visible) || null;
+
+  // The one note: mode ('' on, 'off' skipped, 'done' finished) and the steps she has read.
+  function note() {
+    const [mode='', seen=''] = String(ui.host.recall(KEY) || '').split('|');
+    return {mode, seen:new Set(seen.split(',').filter(Boolean))};
+  }
+  function write(mode, seen) { ui.host.keep(KEY, mode || seen.size ? mode+'|'+[...seen].join(',') : ''); }
+  ui.tour = {
+    on: () => !ui.host.isSample() && !note().mode,
+    done: () => note().mode==='done',
+    replay: () => { write('', new Set()); tick(true); },
+    // The Pro badge is drawn once the last card shows (today.js reads this).
+    pro: () => note().mode==='done' || current===END
+  };
+
+  // Which act she is in, from her plan.
+  function actOf(g, seen) {
+    const lit=id=>(g.homeJourney.chapters.find(c=>c.id===id)||{}).state==='lit';
+    if (ui.foundation00 && !ui.foundation00.isLit()) return 'foundation';
+    if (!lit('services')) return 'services';
+    if (!lit('menu')) return 'menu';
+    if (!lit('money')) return 'money';
+    if (!seen.has('r5')) return 'road';
+    if (!seen.has('t3')) return 'suite';
+    return 'end';
+  }
+  function where() {
+    let tab=document.querySelector('nav [aria-current=page]')?.dataset.v || '';
+    if (tab==='build') tab='myMenu';
+    const road=tab==='today' && document.querySelector('[data-cx=todayPeriod][aria-pressed=true]')?.dataset.id==='journey';
+    return road ? 'road' : tab;
+  }
+  function visible(el){ if (!el || !el.isConnected) return false; const r=el.getBoundingClientRect(); return r.width>0 && r.height>0 && getComputedStyle(el).visibility!=='hidden'; }
+  const named=()=>{ const n=ui.host.firstName().trim(); return n ? ', '+n : ''; };
+  const lead=()=>[...document.querySelectorAll('#stage .hs-stairs [data-candle] strong')].map(x=>x.textContent.trim()).filter(Boolean);
+  const serviceCard=()=>{ const on=$('.mmv-status-card [data-v-action=status]'); return on ? on.closest('.mmv-status-card') : null; };
+  const unionOf=els=>{ const shown=els.filter(visible); return shown.length ? shown : null; };
+
+  /* THE STEPS. at: where she has to be ('road' is My Road; a tab id otherwise). el: the control (or a list of
+     controls, drawn as one ring). read: a step she reads, with Next. Any other step she does herself, on the control in the ring.
+     when: anything else the step needs. once: a greeting shown one time. */
+  const STEPS=[
+    // 1. Foundation
+    {id:'f1', act:'foundation', at:'today', once:true, el:()=>seenOne('[data-cx=todayPeriod][data-id=journey]'),
+      title:()=>'Hi'+named()+'. I’m Ember.', text:'I help you make the big decisions before they become expensive mistakes. Your plan lives on My Road. Tap it to start.'},
+    {id:'f4', act:'foundation', at:'today', el:()=>$('[data-cx=foundation00]'),
+      title:'Your foundation is waiting.', text:'Pick up where you left off. Tap Continue my foundation.'},
+    {id:'f2', act:'foundation', at:'road', read:true, el:()=>$('.hs-dial'),
+      title:'Your road, one candle at a time.', text:'Each candle is one part of your plan. You see the one you’re on and the one after it.'},
+    {id:'f3', act:'foundation', at:'road', el:()=>$('.hs-stairs [data-candle=foundation]'),
+      title:'Start with your foundation.', text:'Eight short questions about you and your practice, about two minutes. Tap Foundation to begin.'},
+    // 2. Vision: from My Road to Services
+    {id:'s1', act:'services', at:'road', read:true, el:()=>$('.hs-dial'),
+      title:'Your foundation is lit.', text:'It moved into Completed. Next come Services and Menu, and they’re connected: what you choose in Services becomes your menu.'},
+    {id:'s2', act:'services', at:'road', read:true, el:()=>$('.mr-chapter[data-chapter=services] .mr-plan'),
+      title:'Up next is chosen for you.', text:'I always put the task that matters most first, so you never have to guess.'},
+    {id:'s3', act:'services', at:'road', el:()=>$('[data-cx=homeChapter][data-id=services]'),
+      title:'Let’s start it.', text:'Tap Choose my services. It takes you to Services, where you build your vision.'},
+    {id:'s0', act:'services', at:'today', el:()=>seenOne('[data-cx=todayPeriod][data-id=journey]'),
+      title:'Your next candle is waiting.', text:'Tap My Road to see it.'},
+    {id:'s4', act:'services', at:'services', el:serviceCard,
+      title:()=>{ const n=serviceCard()?.querySelector('[data-v-action=service]')?.textContent.trim(); return n ? n+' is in your vision.' : 'Your services.'; },
+      text:'Tap it to choose what you’d use. You can add more services after.'},
+    {id:'s4b', act:'services', at:'services', el:()=>$('.mmv-status-card [data-v-action=status-add]')?.closest('.mmv-status-card'), when:()=>!serviceCard(),
+      title:'What would you love to offer?', text:'Tap + on a service to add it to your vision.'},
+    {id:'s5', act:'services', at:'services', el:()=>$('.fd-paths'),
+      title:'How do you see it?', text:'Pick an approach. You can switch any time.'},
+    {id:'s6', act:'services', at:'services', read:true, el:()=>$('.fd-filters'), when:()=>visible($('[data-v-action=facial-brand]')),
+      title:'Filter by what you need.', text:'Tap Cleansers, Masks or Serums to see only the brands that make them.'},
+    {id:'s7', act:'services', at:'services', read:true, el:()=>unionOf(all('[data-v-action=facial-brand]').slice(0, 3)),
+      title:'Pick a brand to look inside.', text:'Each one says how ordering works: no minimum, an opening order, or a certification first. Tap any brand to see its products.'},
+    {id:'s8', act:'services', at:'services', el:()=>$('[data-v-action=facial-item][aria-pressed=false]'),
+      when:()=>!$('[data-v-action=facial-item][aria-pressed=true]') && !$('.mmv-vision-pill.is-ready'),
+      title:'Add what you’d use.', text:'Tap + on anything you’d use. I carry it into your menu and your costs.'},
+    {id:'s9', act:'services', at:'services', el:()=>$('.mmv-vision-pill.is-ready'),
+      title:'Nice pick.', text:'Add as many as you like. When you’re ready, tap Build my vision.'},
+    {id:'s10', act:'services', at:'services', el:()=>all('[data-v-action=finish-service-vision]').filter(visible).pop(),
+      title:'This is your vision.', text:'Tap Finished to light your Services candle. You can change your vision any time in Services.'},
+    // 3. Menu
+    {id:'m1', act:'menu', at:'myMenu', el:()=>$('[data-v-action=menu-add-service]'),
+      title:'Your vision carries into your menu.', text:'Tap Price my first treatment. One price and a visit time light your Menu candle.'},
+    // 4. Money
+    {id:'o1', act:'money', at:'myMenu', el:()=>$('[data-cx=menuNumbers]'),
+      title:'Your menu is lit.', text:'Now let’s see what it earns. Tap My Profits.'},
+    {id:'o2', act:'money', at:'money', read:true, el:()=>$('.ml-tabs'),
+      title:'Money, in three tabs.', text:'To open: what you buy before day one. Monthly: your suite rent and overhead. Profits: what each visit leaves you.'},
+    {id:'o3', act:'money', at:'money', read:true, el:()=>$('[data-cx=moneyPane][data-id=monthly]'),
+      title:'Add your suite and overhead.', text:'Rent first, then the rest, one tab at a time. A cost you don’t know yet stays blank, never zero.'},
+    {id:'o4', act:'money', at:'money', el:()=>$('[data-cx=moneyPane][data-id=profits]'), when:()=>$('[data-cx=moneyPane][data-id=profits]')?.getAttribute('aria-pressed')!=='true',
+      title:'Now see your profit.', text:'Tap Profits, the tab up top.'},
+    {id:'o5', act:'money', at:'money', read:true, el:()=>$('#pf-month-result'),
+      title:'This is your profit.', text:'What your menu leaves each month after the costs you know. Change visits a week and watch it move.'},
+    {id:'o6', act:'money', at:'money', el:()=>$('[data-cx=review]'),
+      title:'When the numbers look right.', text:'Tap Mark numbers reviewed to light Money. You can change any number later.'},
+    // 5. My Road: her first opening task
+    {id:'r1', act:'road', at:'money', el:()=>$('[data-cx=launchSteps]') || $('[data-cx=startBusinessToday]'),
+      title:'Money is lit.', text:'Now the opening work: your business, your space, your suppliers. Tap Open My Road.'},
+    {id:'r0', act:'road', at:'today', el:()=>seenOne('[data-cx=todayPeriod][data-id=journey]'),
+      title:'Your opening work is on My Road.', text:'Tap My Road to see your next task.'},
+    {id:'r2', act:'road', at:'road', read:true, el:()=>$('.hs-dial'),
+      title:()=>{ const [a,b]=lead(); return a && b ? a+' and '+b+' are next.' : 'Your next candles.'; },
+      text:'Each of these candles holds the real tasks for opening.'},
+    {id:'r3', act:'road', at:'road', read:true, el:()=>$('.mr-chapter .mr-task:has(.mr-next)'),
+      title:'One task is recommended.', text:'Up next is the one I’d do first. Tap any task to see how to do it.'},
+    {id:'r4', act:'road', at:'road', el:()=>$('.mr-chapter .mr-task:has(.mr-next) [data-cx=roadAdd]'), when:()=>!$('.mr-slot:not(.is-empty)'),
+      title:'Put it on Today.', text:'Tap + Today. It becomes the first thing you see when you open the app.'},
+    {id:'r5', act:'road', at:'road', read:true, el:()=>$('.mr-slot')?.parentElement,
+      title:'This is Today’s plan.', text:'Line up to three tasks. Tap × to take one off. Add a fourth and I’ll ask which one it replaces.'},
+    // 6. My Suite
+    {id:'t1', act:'suite', at:'suite', read:true, el:()=>unionOf([$('.su-ember'), $('.su-stand')].filter(Boolean)),
+      title:'Everything you set up is kept here.', text:'My line says what’s next in your suite. Below: safety, room and suppliers, in one look.'},
+    {id:'t2', act:'suite', at:'suite', el:()=>seenOne('.th-profile:not([open]) > summary'),
+      title:'Your plan, on paper.', text:'Every decision you make is logged. Tap your picture for your Decision Log and your Opening Plan, as PDFs.'},
+    {id:'t3', act:'suite', at:'suite', read:true, el:()=>unionOf([...document.querySelectorAll('.th-profile[open] [data-cx=decisionLog], .th-profile[open] [data-cx=blueprint]')]),
+      title:'Download them any time.', text:'They grow with every choice you make.'}
+  ];
+  // Somewhere else: Ember points at the tab the act lives on.
+  const away=act=>({id:'go-'+act, act, el:()=>seenOne('nav [data-v="'+HOME[act]+'"]'),
+    title:{foundation:'Your plan starts on Today.', services:'Your vision is next.', menu:'Your menu is next.', money:'Money is next.', road:'Your opening work is next.', suite:'One last stop: My Suite.'}[act],
+    text:'Tap '+TAB[HOME[act]]+'.'});
+  const END={id:'end', act:'end', el:()=>seenOne('.th-profile > summary'),
+    title:()=>'You’re a Pro'+named()+'.', text:'You know your way around. Make each big decision here, before it becomes an expensive mistake. I’ll keep your next step ready.', go:'Let’s go'};
+
+  function pick() {
+    if (!ui.tour.on()) return null;
+    const {seen}=note(), g=ui.guide(), act=actOf(g, seen), at=where();
+    // Only on My Road and the five tabs: a screen of its own (the Opening Guide from her emailed link) is left alone.
+    if (!['road','today','services','myMenu','money','suite'].includes(at)) return null;
+    if (act==='end') return visible(END.el()) ? END : null;
+    const steps=STEPS.filter(s=>s.act===act);
+    for (const s of steps) {
+      if (s.at!==at || ((s.read || s.once) && seen.has(s.id)) || (s.when && !s.when())) continue;
+      const el=s.el();
+      if (Array.isArray(el) ? el.length : visible(el)) return s;
+    }
+    // Her act's own screen with nothing to point at (a detour inside it): Ember waits.
+    if (steps.some(s=>s.at===at) || (act==='road' && at==='road')) return null;
+    const step=away(act);
+    return visible(step.el()) ? step : null;
+  }
+
+  // Busy: a layer, a ceremony, a flow, a candle's moment, a flight.
+  const busy=()=>document.documentElement.classList.contains('has-layer') ||
+    !!document.querySelector('.f00-flow, .f00-flyer, [data-mmc-ceremony], .hs-stairs .is-finishing, .c-layer.is-open');
+
+  // ---------- the drawing ----------
+  let root=null, current=null, lastRect='', steady=0, timer=0, raf=0, scrolled='', moved=0;
+  const still=()=>!!ui.host.reduceMotion || !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function build() {
+    root=document.createElement('div');
+    root.className='et'; root.hidden=true;
+    root.innerHTML='<div class="et-ring" aria-hidden="true"></div>'+
+      '<section class="et-card" role="dialog" aria-modal="false" aria-labelledby="et-title" aria-describedby="et-text">'+
+      '<header><img src="/images/ember/thoughtful.webp" width="44" height="44" alt=""><ol class="et-acts" aria-label="Ember’s tour">'+ACTS.map(a=>'<li data-act="'+a+'"></li>').join('')+'</ol><button type="button" class="et-skip" data-et="skip">Skip tour</button></header>'+
+      '<div aria-live="polite"><h2 id="et-title"></h2><p id="et-text"></p></div><button type="button" class="et-go" data-et="go"></button></section>';
+    document.body.appendChild(root);
+    root.addEventListener('click', event => {
+      const b=event.target.closest('[data-et]');
+      if (b) act(b.dataset.et);
+    });
+  }
+  function nudge() { const card=root.querySelector('.et-card'); card.classList.remove('is-nudge'); void card.offsetWidth; card.classList.add('is-nudge'); }
+  function act(what) {
+    const s=current; if (!s) return;
+    const {mode, seen}=note();
+    if (what==='skip') {
+      write('off', seen); hide();
+      ui.host.toast('Tour off. You can start it again from your profile menu.');
+      return;
+    }
+    if (s===END) { write('done', seen); hide(); ui.host.refresh(); return; }
+    if (s.read) { seen.add(s.id); write(mode, seen); current=null; root.classList.add('is-waiting'); return tick(true); }
+    if (s.once) { seen.add(s.id); write(mode, seen); }
+    const el=s.el(), target=Array.isArray(el) ? el[0] : el;
+    current=null; root.classList.add('is-waiting');
+    // After this tap has finished (a menu that closes on any tap elsewhere would close again at once).
+    setTimeout(()=>{ target?.click(); tick(true); }, 0);
+  }
+  /* While a card shows, a tap goes through only on the control in the ring or on Ember's card; anywhere else it waits
+     and the card nods. Decided by what she actually tapped, never by where the ring was last drawn, so a ring a frame
+     behind a scroll can never block her control or let another one through. Scrolling is never stopped. */
+  document.addEventListener('click', event => {
+    const s=current;
+    if (!s || !root || root.hidden || root.contains(event.target)) return;
+    const el=s.el(), list=(Array.isArray(el) ? el : [el]).filter(Boolean);
+    if (list.some(x=>x.contains(event.target))) {
+      if (s.once) { const {mode, seen}=note(); seen.add(s.id); write(mode, seen); }   // her own tap counts as the step
+      return;
+    }
+    event.preventDefault(); event.stopImmediatePropagation();
+    nudge();
+  }, true);
+  function hide(soft) {
+    if (!root) return;
+    root.hidden=true; root.classList.remove('is-on');
+    document.documentElement.classList.remove('has-tour');
+    cancelAnimationFrame(raf); raf=0;
+    if (!soft) current=null;
+  }
+  function rectOf(el) {
+    const list=Array.isArray(el) ? el : [el];
+    const rs=list.map(x=>x.getBoundingClientRect());
+    const top=Math.min(...rs.map(r=>r.top)), left=Math.min(...rs.map(r=>r.left)), bottom=Math.max(...rs.map(r=>r.bottom)), right=Math.max(...rs.map(r=>r.right));
+    return {top, left, bottom, right, width:right-left, height:bottom-top};
+  }
+  function show(s) {
+    if (!root) build();
+    const fresh=current!==s;
+    current=s;
+    const el=s.el();
+    if (!el) return hide();
+    const first=Array.isArray(el) ? el[0] : el;
+    // Bring it into view once per step, then let her scroll.
+    if (fresh && scrolled!==s.id) {
+      scrolled=s.id;
+      const r=rectOf(el), vh=innerHeight;
+      if (r.top<70 || r.bottom>vh-150) first.scrollIntoView({block:'center', behavior:still()?'auto':'smooth'});
+    }
+    if (fresh) {
+      const title=typeof s.title==='function' ? s.title() : s.title, text=typeof s.text==='function' ? s.text() : s.text;
+      root.querySelector('#et-title').textContent=title;
+      root.querySelector('#et-text').textContent=text;
+      const go=root.querySelector('.et-go');
+      go.textContent=s.read ? 'Next' : s.go || '';
+      go.hidden=!s.read && !s.go;
+      root.querySelector('.et-card img').src=s===END ? '/images/ember/celebration.svg' : '/images/ember/thoughtful.webp';
+      const at=ACTS.indexOf(s.act==='end' ? 'suite' : s.act);
+      root.querySelectorAll('.et-acts li').forEach((li,i)=>{ li.classList.toggle('is-done', i<at || s===END); li.classList.toggle('is-on', i===at && s!==END); });
+      root.querySelector('.et-acts').setAttribute('aria-label', 'Ember’s tour, part '+(at+1)+' of '+ACTS.length);
+      root.querySelector('.et-skip').hidden=s===END;
+      root.classList.toggle('is-end', s===END);
+      // The ring glides to the new control, then follows it without lag while she scrolls.
+      if (!root.hidden && !still()) { root.classList.add('is-moving'); clearTimeout(moved); moved=setTimeout(()=>root.classList.remove('is-moving'), 420); }
+      root.querySelector('.et-card').classList.remove('is-in'); void root.offsetWidth;
+      root.querySelector('.et-card').classList.add('is-in');
+      // The last card: the Pro badge pops onto her profile picture inside the ring.
+      if (s===END) for (const menu of document.querySelectorAll('.th-profile')) {
+        menu.classList.add('is-pro');
+        const pic=menu.querySelector('summary');
+        if (pic && !pic.querySelector('.th-pro')) pic.insertAdjacentHTML('beforeend', '<b class="th-pro" aria-hidden="true">PRO</b>');
+      }
+    }
+    root.dataset.etStep=s.id; root.classList.remove('is-waiting');   // not data-step: Money's steppers listen for that one
+    root.hidden=false; root.classList.add('is-on');
+    document.documentElement.classList.add('has-tour');
+    place(el);
+    if (!raf) { const follow=()=>{ raf=requestAnimationFrame(follow); const now=current && current.el(); if (now && (!Array.isArray(now) || now.length)) place(now); }; raf=requestAnimationFrame(follow); }
+  }
+  // The ring and the card beside it.
+  function place(el) {
+    const r=rectOf(el), pad=s=>s===END ? 4 : 6, p=pad(current), vw=innerWidth, vh=innerHeight;
+    const box={top:Math.max(4, r.top-p), left:Math.max(4, r.left-p), right:Math.min(vw-4, r.right+p), bottom:Math.min(vh-4, r.bottom+p)};
+    const ring=root.querySelector('.et-ring');
+    Object.assign(ring.style, {top:box.top+'px', left:box.left+'px', width:Math.max(0, box.right-box.left)+'px', height:Math.max(0, box.bottom-box.top)+'px'});
+    const card=root.querySelector('.et-card'), w=Math.min(360, vw-24), h=card.offsetHeight || 190, gap=14;
+    card.style.width=w+'px';
+    const below=vh-box.bottom-gap-12, above=box.top-gap-12;
+    let top;
+    if (below>=h) top=box.bottom+gap;
+    else if (above>=h) top=box.top-gap-h;
+    else top=vh-h-12;   // a tall control: the card sits at the bottom of the screen, over it
+    const mid=(box.left+box.right)/2;
+    card.style.top=Math.round(top)+'px';
+    card.style.left=Math.round(Math.min(vw-w-12, Math.max(12, mid-w/2)))+'px';
+    card.dataset.side=top>box.bottom ? 'below' : top+h<box.top ? 'above' : 'over';
+  }
+
+  // ---------- the loop ----------
+  // Every 250 ms: which step, and has its control settled. Every frame while one shows: follow the control.
+  function tick(now) {
+    clearTimeout(timer);
+    const run=()=>{
+      if (!ui.tour.on()) return hide();   // off, done or the example plan: nothing runs until replay()
+      timer=setTimeout(run, 250);
+      if (busy()) { lastRect=''; steady=0; return hide(true); }
+      const s=pick();
+      if (!s) { lastRect=''; steady=0; return hide(); }
+      const el=s.el(), r=rectOf(el), key=[r.top,r.left,r.width,r.height].map(Math.round).join(',');
+      if (s!==current) {
+        // The card fades while the screen changes; the next one comes in once its control has stopped moving
+        // (a glide, a scroll, a screen still drawing) for a quarter of a second.
+        if (root && !root.hidden) root.classList.add('is-waiting');
+        if (key===lastRect) steady++; else { steady=0; lastRect=key; }
+        if (steady<1) return;
+      }
+      show(s);
+    };
+    if (now) run(); else timer=setTimeout(run, 250);
+  }
+  // Start once the app has drawn its first screen.
+  const start=()=>{ if (ui.host && ui.guide) tick(); else setTimeout(start, 300); };
+  if (document.readyState==='loading') document.addEventListener('DOMContentLoaded', start); else start();
+  addEventListener('resize', ()=>{ if (current && root && !root.hidden) place(current.el()); });
+})(window.MMConnected);

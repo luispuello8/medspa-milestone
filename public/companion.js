@@ -1900,6 +1900,21 @@
       saveUi();
     },
     recall: function (key) { return Object.prototype.hasOwnProperty.call(ui.kept, key) ? ui.kept[key] : ''; },
+    /* Start over (Build 183; Lu, December 9: "I need button to restart everything from stage 0"). Her progress goes
+       back to a new plan at Stage 0: Foundation, vision, menu, money, tasks, supplies, inventory and team. Her name and
+       her assessment answers stay, so she begins at Foundation, not the questionnaire. This device's notes go too
+       (what she was shown, where she paused), so Ember's tour starts again. Her online copy follows like any change.
+       Her own plan only: the example plan has nothing to start over. */
+    startOver: function () {
+      if (outdated() || !real) return false;
+      state.guide = {}; state.sim = {}; state.inventory = []; state.team = [];
+      begin(state);
+      ui.kept = {}; ui.resume = {}; saveUi();
+      save(true);
+      if (window.MMConnected && window.MMConnected.todayTab) window.MMConnected.todayTab('today');
+      tab = 'today'; render(); window.scrollTo(0, 0);
+      return true;
+    },
     /* Today's "Mark received" (Build 120): the same record as the item sheet's "It arrived": the purchase is received
        today and joins her practice's equipment and supplies. Returns false when nothing changed. */
     markReceived: function (needId) {
