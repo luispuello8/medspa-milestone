@@ -16,6 +16,25 @@
   },
   "builds": [
     {
+      "build": 205,
+      "date": "2026-12-10",
+      "by": "Claude",
+      "title": "Lu's headshot in the founder story",
+      "review": "founder",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "The founder story on test /start shows Lu's headshot in the round photo, a little larger so the face reads on a phone."
+      ],
+      "known": [
+        "Test only. The words stay marked as a draft until Lu confirms them."
+      ],
+      "toTest": [
+        "On test /start, scroll to \"Why I built this\": the photo is round, sharp and centered on the face."
+      ]
+    },
+    {
       "build": 204,
       "date": "2026-12-10",
       "by": "Claude",

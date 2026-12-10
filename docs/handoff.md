@@ -3184,3 +3184,7 @@ Lu approved the 7-page direction (artifact SQLNfEFenvHY65mtZXhjcU), "add our log
 ### Claude | Build 204: the free plan sheet names the 7 pages (December 10)
 
 The sheet script rewrote #mini-lede with the old Mini Plan line when it opened. It now says "7 printable pages for your <practice> at <n> visits a week: ...".
+
+### Claude | Build 205: Lu's headshot in the founder story (December 10)
+
+Source: Lu's Downloads, Favorite-Aragon-Headshot-...-2026-12-10-21.jpeg (1792x2176), cropped square on the face to public/images/start/founder-lu.webp (240px). .founder-photo 72 to 84px. Words still a draft (tag now says words). When Lu confirms: drop the tag and #why-team, remove FOUNDER_DRAFT_HOSTS.
