@@ -94,11 +94,10 @@ async function check(browser, width, fixture) {
     await page.locator('.ml-tabs [data-id=monthly]').click();
     await rule(costs, 'Money, Monthly');
 
-    // Build 165: My Suite's three parts are one standard row: three pills, nothing behind a button.
+    // Build 182: My Suite's three parts are the three Where you stand tiles (each with its count), not a filter row.
     await page.locator('nav [data-v=suite]').click();
-    const suite = await rule('My Suite', 'My Suite');
-    assert.deepEqual(suite.shown, ['Safety', 'Inventory', 'Suppliers']);
-    assert.ok(!suite.icon);
+    assert.equal(await page.locator('#stage [data-category-filter][aria-label="My Suite"]').count(), 0);
+    assert.deepEqual(await page.locator('#stage .su-tile strong').allInnerTexts(), ['Safety', 'Inventory', 'Suppliers']);
     // Opening inventory (My Suite, Inventory): one row; the have / need filter sits in the list, and the button says
     // when it is on.
     await page.locator('[data-cx=suitePane][data-id=inventory]').click();
@@ -115,7 +114,7 @@ async function check(browser, width, fixture) {
     assert.equal(await stock.locator('.oi-row', {hasText: 'I own this'}).count(), 0, 'Still need hides what she owns');
     await choose('Show', 'Opening products', 'Opening inventory, products');
     // The row starts at the page's edge, like every other row on the page (no bleed past the left margin).
-    const edges = await page.evaluate(() => [document.querySelector('#stage [data-suite-inventory] .oi-views').getBoundingClientRect().left, document.querySelector('#stage .su-panes').getBoundingClientRect().left]);
+    const edges = await page.evaluate(() => [document.querySelector('#stage [data-suite-inventory] .oi-views').getBoundingClientRect().left, document.querySelector('#stage .su-tiles').getBoundingClientRect().left]);
     assert.ok(Math.abs(edges[0] - edges[1]) <= 1, 'inventory row lines up with the page: ' + edges);
 
     // Service Safety's three views fit on one row with no button.

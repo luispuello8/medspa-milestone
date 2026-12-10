@@ -16,6 +16,28 @@
   },
   "builds": [
     {
+      "build": 182,
+      "date": "2026-12-09",
+      "by": "Claude",
+      "title": "My Suite: Ember’s one line and Where you stand",
+      "review": "founder",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "My Suite opens with Ember’s one line: the one thing worth doing next for your suite (a safety question, what is still to get for your room, a supplier account to open), with a button that takes you there.",
+        "Where you stand: three tiles, Safety, Inventory and Suppliers, each with how far you are (checks left, things still needed, accounts open). Tap a tile to open that part. They replace the row of three pills."
+      ],
+      "known": [
+        "Not checked on a physical iPhone.",
+        "My Opening Binder (the six-part PDF) is not in My Suite yet."
+      ],
+      "toTest": [
+        "My Suite: read Ember’s line and tap its button. Inventory opens on Still need.",
+        "Tap Suppliers, then Yes on one supplier and Pending on another: the tile says 1 of 4 open · 1 pending."
+      ]
+    },
+    {
       "build": 181,
       "date": "2026-12-09",
       "by": "Claude",

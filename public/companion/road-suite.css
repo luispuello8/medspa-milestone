@@ -121,8 +121,8 @@ button.mr-chip{border:1px solid #c9dccb;background:var(--tint-sage-card);color:v
 /* One type pair (CLAUDE.md: Cormorant for titles, Plus Jakarta for the rest). My Road is Today's second view, so it keeps
    Today's header type, profile mark and dock type: switching views changes the content only. My Suite brings Safety,
    Inventory and Suppliers onto one page, so their older faces (Inter, Georgia, Playfair) give way to the pair there. */
-#stage .th-home[data-view=journey],#stage :is(.su-panes,.su-body){--sans:var(--font-ui);--serif:var(--font-display);font-family:var(--font-ui)}
-#stage .th-home[data-view=journey] :is(button,summary,small,input),#stage :is(.su-panes,.su-body) :is(button,summary,small,strong,span,p,a,label,input,li){font-family:var(--font-ui)}
+#stage .th-home[data-view=journey],#stage :is(.su-panes,.su-body,.su-ember,.su-stand){--sans:var(--font-ui);--serif:var(--font-display);font-family:var(--font-ui)}
+#stage .th-home[data-view=journey] :is(button,summary,small,input),#stage :is(.su-panes,.su-body,.su-ember,.su-stand) :is(button,summary,small,strong,span,p,a,label,input,li){font-family:var(--font-ui)}
 #stage .su-body :is(h2,h3),#stage .su-body .oi-content .oi-group>header h3{font-family:var(--font-display)}
 #stage .su-body :is(h2,h3) *{font-family:inherit}
 #stage .th-home[data-view=journey] .th-profile summary>:is(img,span){display:none}
@@ -214,3 +214,22 @@ html:has(.th-home[data-view=journey]) .c-nav button,html[data-tab=suite] .c-nav 
   .th-home .hs-dial .hs-link{width:22px}
   .th-home .hs-dial .hs-name{font-size:22px}
 }
+
+/* Build 182 (the founder: "finish my suite"): the top of My Suite. Ember's one line with one quiet button, then Where you
+   stand: three tiles, one per part, each with how far she is; the pressed tile is the part on screen. */
+#stage .su-ember{display:flex;gap:12px;align-items:flex-start;margin:2px 0 16px;padding:14px 16px;border-radius:18px;background:#fffaf5;border:1px solid #eadfd3;box-shadow:0 8px 22px -16px #3b142440}
+#stage .su-ember img{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;background:#f6e9dc}
+#stage .su-ember p{margin:2px 0 0;font-size:15.5px;line-height:1.4;color:#2a1e1b}
+#stage .su-ember .su-ember-go{display:inline-flex;align-items:center;gap:4px;min-height:40px;margin:2px 0 -8px;padding:0;border:0;background:none;color:var(--plum,#562b40);font-weight:700;font-size:14.5px;cursor:pointer}
+#stage .su-stand{margin:0 0 16px}
+#stage .su-stand-label{margin:0 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a7067}
+#stage .su-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#stage .su-tile{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:92px;padding:12px 11px 11px;border:1px solid #e6dacd;border-radius:16px;background:#fff;color:#2a1e1b;text-align:left;cursor:pointer;transition:background .18s,border-color .18s}
+#stage .su-tile .su-tile-icon{display:grid;place-items:center;width:28px;height:28px;margin-bottom:4px;border-radius:50%;background:#f4ebe2;color:#743856}
+#stage .su-tile .su-tile-icon svg{width:17px;height:17px}
+#stage .su-tile strong{font-size:14.5px;font-weight:700;line-height:1.15}
+#stage .su-tile small{font-size:12.5px;line-height:1.3;color:#6f5a53}
+#stage .su-tile[aria-pressed=true]{background:var(--plum,#562b40);border-color:var(--plum,#562b40);color:#fff}
+#stage .su-tile[aria-pressed=true] .su-tile-icon{background:#ffffff26;color:#f3cf93}
+#stage .su-tile[aria-pressed=true] small{color:#f4e6ee}
+@media(max-width:360px){#stage .su-tile{padding:10px 8px 9px}#stage .su-tile strong{font-size:13.5px}#stage .su-tile small{font-size:12px}#stage .su-ember p{font-size:15px}}

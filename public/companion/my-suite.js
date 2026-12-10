@@ -4,6 +4,7 @@
    My suppliers), drawn in the page instead of a sheet; nothing here reads or saves anything new. */
 (function (ui) {
   'use strict';
+  const {esc}=ui;
   const PANES=[['safety','Safety'],['inventory','Inventory'],['suppliers','Suppliers']];
   /* Build 174: My Suite reopens on the part she left, after a reload too ('suite:pane', this device only, never her
      plan), and each part keeps what she had open while she visits other tabs (this session). */
@@ -84,15 +85,64 @@
     if(pane==='suppliers')return '<div class="td-content su-suppliers">'+ui.suppliersContent(g)+'</div>';
     return ui.openingSafety(g);
   }
+  /* Build 182 (the founder, December 9: "finish my suite", after the My Suite & Opening Binder studio). The top of My
+     Suite: Ember's one line, the one thing worth doing next across the three parts, with one quiet button; then Where
+     you stand, the three parts as three tiles with how far she is in each. The tiles are the switch between the parts
+     (the row of pills they replace said the same three names). Every count is real or left out. */
+  const ICONS={
+    safety:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-3 8.2-7 10-4-1.8-7-5.6-7-10V6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    inventory:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z M4 8l8 4 8-4 M12 12v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>',
+    suppliers:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10l1.5-5h13L20 10 M4 10h16 M5 10v9h14v-9 M10 19v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg>'
+  };
+  function standing(g){
+    const s=ui.suiteCounts(g), names=ui.supplierNames?ui.supplierNames(g):[];
+    const state=names.map(name=>ui.supplierAccount(g,ui.supplierTarget(name)));
+    const open=state.filter(x=>x==='yes').length, pending=state.filter(x=>x==='pending').length;
+    const need=Math.max(0,s.items.total-s.items.have), files=records(g).filter(i=>!i.done&&!i.skipped).length;
+    return {s,names,state,open,pending,need,files};
+  }
+  function emberLine(g,w){
+    const {s,names,state,open,pending,need,files}=w;
+    const plural=(n,one,many)=>n+' '+(n===1?one:many);
+    const first=names[state.findIndex(x=>x!=='yes'&&x!=='pending')];
+    const line=s.safety.lead==='questions'?[plural(s.safety.left,'safety question is','safety questions are')+' waiting for your answer.','Answer in Safety','safety','']
+      :need>0?[plural(need,'thing','things')+' still to get for your room. Mark each one as it arrives.','See what is left','inventory','need']
+      :first?['Open your '+first+' account so you can order.','Go to Suppliers','suppliers','']
+      :pending?['Waiting to hear back from '+plural(pending,'supplier','suppliers')+'. Tap Yes when an account opens.','Go to Suppliers','suppliers','']
+      :files?[plural(files,'practice record','practice records')+' to put on file.','Open Safety','safety','']
+      :s.safety.lead==='checks'?[plural(s.safety.left,'safety check','safety checks')+' left today.','Open Safety','safety','']
+      :names.length&&open===names.length&&s.items.total?['Your suite is set. Keep up the daily checks.','','','']:null;
+    if(!line)return '';
+    const [text,label,to,filter]=line;
+    return '<section class="su-ember" aria-label="Ember"><img src="/images/ember/thoughtful.webp" alt="" width="44" height="44"><div><p>'+esc(text)+'</p>'+
+      (label?'<button type="button" class="su-ember-go" data-cx="suiteGo" data-id="'+to+(filter?':'+filter:'')+'">'+esc(label)+' <span aria-hidden="true">›</span></button>':'')+'</div></section>';
+  }
+  function tiles(g,w,pane){
+    const {s,names,open,pending,need}=w;
+    const say={
+      safety:s.safety.text||(s.safety.total?s.safety.done+' of '+s.safety.total+' on file':''),
+      inventory:s.items.total?(need?need+' still needed':'All in hand ✓'):'',
+      suppliers:names.length?(open===names.length?'All open ✓':open+' of '+names.length+' open'+(pending?' · '+pending+' pending':'')):''
+    };
+    return '<section class="su-stand" aria-label="Where you stand"><p class="su-stand-label">Where you stand</p><div class="su-tiles" role="group" aria-label="My Suite">'+PANES.map(([key,label])=>
+      '<button type="button" class="su-tile" data-cx="suitePane" data-id="'+key+'" aria-pressed="'+(pane===key)+'" aria-label="'+esc(label+(say[key]?', '+say[key]:''))+'">'+
+      '<span class="su-tile-icon">'+ICONS[key]+'</span><strong>'+label+'</strong>'+(say[key]?'<small>'+esc(say[key])+'</small>':'')+'</button>').join('')+'</div></section>';
+  }
+  ui.actions.suiteGo=id=>{
+    const [to,filter]=String(id).split(':');
+    if(!PANES.some(([key])=>key===to))return;
+    if(to==='inventory'&&filter)inv.filter=filter;
+    setPane(to);ui.host.refresh();
+    document.querySelector('#stage [data-suite-pane]')?.scrollIntoView({block:'start',behavior:'smooth'});
+  };
   // No header repeating the tab name (the founder, December 3): the page title is for screen readers only.
   ui.screens.suite=g=>{
     const pane=currentPane(), live=remembered();
     if(live)memory[live.pane]=live;
     // The part on screen now, or what she left open in this part earlier in the session.
     const before=live&&live.pane===pane?live:memory[pane]||null;
-    const pills='<div data-category-filter class="cx-segments su-panes" role="group" aria-label="My Suite">'+PANES.map(([key,label])=>
-      '<button type="button" data-cx="suitePane" data-id="'+key+'" aria-pressed="'+(pane===key)+'">'+label+'</button>').join('')+'</div>';
-    let html=ui.page('<h1 class="rd-sr">My Suite</h1>'+pills+'<div class="su-body" data-suite-pane="'+pane+'">'+body(g)+'</div>');
+    const w=standing(g);
+    let html=ui.page('<h1 class="rd-sr">My Suite</h1>'+emberLine(g,w)+tiles(g,w,pane)+'<div class="su-body" data-suite-pane="'+pane+'">'+body(g)+'</div>');
     // Her folds are drawn open from the start (audit, Build 170). Reopened after drawing, the page was short for a
     // moment: the host could not put her back where she was, and Safari then pushed the page down by the folds' height.
     if(before&&before.pane===pane){

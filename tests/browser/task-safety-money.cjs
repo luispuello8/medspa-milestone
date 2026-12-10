@@ -36,7 +36,7 @@ async function run(){
     // Her provider is the record's own note once it is on file, and the monthly cost is the sheet's amount box
     // ("views[..].done.fields: the amount, when the record has a Money line").
     const sheet=page.locator('.task-contract-sheet.is-open');
-    await sheet.waitFor();
+    await sheet.waitFor();await page.waitForTimeout(520);   // tap-guard.js: a phone's second tap in the same spot within 500 ms is ignored
     const fold=async id=>{const s=sheet.locator('[data-fold="'+id+'"]:not([open]) summary');if(await s.count())await s.click();};
     const box=id=>sheet.locator('[data-field="'+id+'"]');
     const onFile=sheet.locator('[data-ts=stand][data-value=done]');
@@ -60,7 +60,7 @@ async function run(){
     if(!await row.isVisible())await row.locator('xpath=ancestor::details[1]').locator(':scope > summary').click();
     assert.match(await row.innerText(),/\$45/,'one bill in Money');
     await row.getByRole('button',{name:'View arrangement'}).click();
-    await sheet.waitFor();
+    await sheet.waitFor();await page.waitForTimeout(520);   // tap-guard.js: a phone's second tap in the same spot within 500 ms is ignored
     assert.equal(await onFile.getAttribute('aria-pressed'),'true');
     await fold('note');assert.equal(await box('note').inputValue(),'Suite pickup service');
     await fold('amount');assert.equal(await box('amount').inputValue(),'45');
