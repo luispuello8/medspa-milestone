@@ -2,7 +2,9 @@
  *
  * Turn it on: put the Umami "Website ID" in data-site on the script tag:
  *   <script src="/mm-analytics.js?v=1" data-site="PASTE-ID-HERE" defer></script>
- * Empty data-site, or any address other than medspamilestone.com, sends nothing.
+ * Counts on medspamilestone.com and every subdomain (www, app, test), one Umami website.
+ * Umami shows the hostname, so filter by it to see the site, the app or test alone.
+ * Empty data-site, or any other address (localhost, workers.dev), sends nothing.
  *
  * What it records:
  *   - every page visit, with the video it came from (?src=reel01 etc., remembered for the visit)
@@ -11,12 +13,13 @@
  * Never send names, emails, notes or what she typed. Only button names and the src tag.
  */
 (function () {
+  if (typeof window === 'undefined' || typeof document === 'undefined' || typeof location === 'undefined') return;
   var me = document.currentScript;
   var site = me && (me.getAttribute('data-site') || '').trim();
-  var host = location.hostname.replace(/^www\./, '');
+  var host = location.hostname;
   var queue = [];
   window.mmTrack = function (name, data) { queue.push([name, data]); };
-  if (!site || host !== 'medspamilestone.com') return;
+  if (!site || !/(^|\.)medspamilestone\.com$/.test(host)) return;
 
   var KEY = 'mm-src';
   var src = '';
@@ -28,7 +31,7 @@
   src = src || 'direct';
 
   function send(name, data) {
-    var d = { src: src, page: location.pathname };
+    var d = { src: src, host: host, page: location.pathname };
     if (data) for (var k in data) if (Object.prototype.hasOwnProperty.call(data, k)) d[k] = String(data[k]).slice(0, 60);
     if (window.umami && window.umami.track) window.umami.track(name, d); else queue.push([name, data]);
   }
@@ -38,7 +41,6 @@
   s.defer = true;
   s.src = 'https://cloud.umami.is/script.js';
   s.setAttribute('data-website-id', site);
-  s.setAttribute('data-domains', 'medspamilestone.com,www.medspamilestone.com');
   s.onload = function () {
     try { if (window.umami.identify) window.umami.identify({ src: src }); } catch (e) {}
     var q = queue; queue = [];
