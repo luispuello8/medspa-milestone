@@ -39,7 +39,7 @@
   }
   function write(mode, seen) { ui.host.keep(KEY, mode || seen.size ? mode+'|'+[...seen].join(',') : ''); }
   ui.tour = {
-    on: () => !ui.host.isSample() && !note().mode,
+    on: () => (!ui.host.isSample() || !!window.MMDemo) && !note().mode,   // Build 208: on in the sales page demo
     done: () => note().mode==='done',
     replay: () => { write('', new Set()); tick(true); },
     // The Pro badge is drawn once the last card shows (today.js reads this).

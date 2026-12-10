@@ -5,6 +5,9 @@
   'use strict';
   var G = window.MMGuide, GK = window.MMGuideKnowledge, C = window.MMCompanion, INV = window.MMInventory;
   var PLAN_KEY = 'mm-launch-preview-v2', SAMPLE_KEY = 'mm-companion-sample-v2', UI_KEY = 'mm-companion-ui-v1';
+  /* Build 208: the sales page demo (companion/demo-mode.js) keeps its own copy of the example and its own notes, so
+     a visitor who tries it and then buys still starts her plan and Ember's tour from the beginning. */
+  if (window.MMDemo) { SAMPLE_KEY = 'mm-companion-demo-v1'; UI_KEY = 'mm-companion-demo-ui-v1'; }
   var stage = document.getElementById('stage'), layers = document.getElementById('layers'), savedEl = document.getElementById('saved');
   var doc = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -122,7 +125,7 @@
   }
   function sample() { var s = C.sample(today(), G.addDays); return begin({ firstName: s.firstName, answers: s.answers, guide: s.guide, sim: {}, inventory: [] }); }
   function load() {
-    var p = /[?&]sample=1(?:&|$)/.test(location.search) ? null : readPlan();
+    var p = window.MMDemo || /[?&]sample=1(?:&|$)/.test(location.search) ? null : readPlan();
     if (p) { real = true; return begin({ firstName: typeof p.firstName === 'string' ? p.firstName.slice(0, 60) : '', answers: p.answers, guide: p.work.guide, sim: p.work.sim, inventory: p.work.inventory, team: p.work.team }); }
     try { var s = JSON.parse(localStorage.getItem(SAMPLE_KEY)); if (s && s.answers && s.guide) return begin(s); } catch (e) { volatile = true; }
     return sample();

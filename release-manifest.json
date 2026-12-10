@@ -16,6 +16,35 @@
   },
   "builds": [
     {
+      "build": 208,
+      "date": "2026-12-10",
+      "by": "Claude",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "title": "Try the real app on /start (demo mode) and the email card",
+      "review": "founder",
+      "whatsNew": [
+        "/start: a new Try the app section opens the real app on the made-up example, inside a phone frame on wide screens and full screen on phones. Nothing loads until she taps.",
+        "The app has a demo mode (?demo=1, companion/demo-mode.js): its own storage on the device, Ember’s tour on, a thin Example practice bar with Get the app · $89, and locks on the Opening Plan PDF, Decision Log PDF and My Practice.",
+        "The hero’s second link is now Try the app first, free. The page menu says Try the app and Questions.",
+        "A simple email card near the end sends the free Starter Plan (same sheet and checks as before; it sends by itself once the person check passes).",
+        "Replaced the One decision connects and plan PDF sections with the real app."
+      ],
+      "known": [
+        "Next (Build 209): guided locks inside the demo (Facials open, other services and most products grey with a lock), the summary card at the end, and the emotional section.",
+        "The email card still cannot send on test until Turnstile accepts the test host.",
+        "Production app and website unchanged."
+      ],
+      "toTest": [
+        "On a phone, open test /start and tap Try the app: the real app opens full screen with Back to the page and Get the app.",
+        "Tap a few tabs, then tap Get the app: it goes to the test checkout.",
+        "Open the profile menu and tap Opening Plan PDF: a lock sheet explains it is in the full app.",
+        "On a laptop, tap Try the app: the app loads inside the phone frame on the page.",
+        "Scroll near the end: the Not opening this month email card is there."
+      ]
+    },
+    {
       "build": 207,
       "date": "2026-12-10",
       "by": "Claude",

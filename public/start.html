@@ -212,7 +212,7 @@
     }
     /* Build 193: phone fold + Lu's flyer */
     html{scroll-behavior:smooth}
-    #how,#plan-pdf,#profits-card-root{scroll-margin-top:16px}
+    #profits-card-root{scroll-margin-top:16px}
     .top-nav{display:none}
     .ey-short{display:none}
     .h1-plum,.h2-plum{font-style:italic;color:#541E32}
@@ -308,6 +308,46 @@
     .chain-dl .tot{margin-top:4px;padding:6px 8px;border-radius:8px;background:#F7EEF1;color:#541E32;font-weight:600}
     .chain-note{margin-top:8px;font-size:11.5px;line-height:1.35;color:#5F585B}
     .chain-next{margin-top:10px;font-size:13.5px;line-height:1.4;color:#141112;font-weight:600}
+    /* Build 208: the real app, tried on the page (companion?demo=1, see public/companion/demo-mode.js). */
+    #try{scroll-margin-top:16px}
+    .try{max-width:72rem;margin:0 auto;padding:48px 20px 40px;display:grid;gap:26px;align-items:center}
+    .try h2{font-size:34px;line-height:1.08;font-weight:600;color:#141112;margin:10px 0 10px}
+    .try-sub{font-size:16px;line-height:1.55;color:#5F585B;max-width:34rem;margin:0}
+    .try-list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
+    .try-list li{display:flex;gap:10px;align-items:baseline;font-size:15px;line-height:1.45;color:#2A1D23}
+    .try-list b{color:#583146}
+    .try-list .lk{color:#6D5F65}
+    .try-list .lk svg{width:13px;height:13px;vertical-align:-1px;margin-left:4px}
+    .try-ctas{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+    .try-go{display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border:0;border-radius:16px;background:#583146;color:#FCF8F3;font:700 16px/1 inherit;font-family:inherit;cursor:pointer}
+    .try-buy{display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:16px;border:1.5px solid #583146;color:#583146;font-weight:700;font-size:15px;text-decoration:none}
+    .try-phone{justify-self:center;width:100%;max-width:372px;border-radius:48px;padding:11px;background:#1E1418;box-shadow:0 30px 60px rgba(59,30,43,.25)}
+    .try-screen{position:relative;border-radius:38px;overflow:hidden;background:#FCF8F3;aspect-ratio:390/760}
+    .try-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .try-poster{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}
+    .try-poster img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+    .try-poster span{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);white-space:nowrap;padding:13px 20px;border-radius:999px;background:rgba(88,49,70,.95);color:#FCF8F3;font-weight:700;font-size:15px;box-shadow:0 10px 24px rgba(20,17,18,.25)}
+    .try-poster:focus-visible,.try-go:focus-visible,.try-buy:focus-visible,.try-bar button:focus-visible{outline:3px solid #C9A05F;outline-offset:3px}
+    .try-sheet{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;background:#FCF8F3}
+    .try-sheet[hidden]{display:none}
+    .try-bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px calc(8px);padding-top:max(8px,env(safe-area-inset-top));background:#141112;color:#FCF8F3}
+    .try-bar button{min-height:44px;padding:0 14px;border:0;border-radius:999px;font:700 14px/1 inherit;font-family:inherit;cursor:pointer}
+    .try-back{background:transparent;color:#FCF8F3}
+    .try-bar .try-bar-buy{background:#FCF8F3;color:#583146}
+    .try-sheet iframe{flex:1;width:100%;border:0}
+    @media (min-width:900px){.try{grid-template-columns:1fr 372px;gap:64px;padding:72px 32px 56px}.try h2{font-size:46px}.try-ctas{flex-direction:row}}
+    .keep{max-width:40rem;margin:0 auto 44px;padding:0 20px}
+    .keep-card{background:#F5F0EA;border:1px solid #E5DCD2;border-radius:24px;padding:24px 22px}
+    .keep-card h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:32px;line-height:1.1;color:#141112;margin:8px 0 10px}
+    .keep-card p{font-size:15px;line-height:1.55;color:#5F585B;margin:0 0 14px}
+    .keep-card input{display:block;width:100%;box-sizing:border-box;font-size:16px;padding:14px;border:1px solid #D9CCC2;border-radius:14px;background:#fff;color:#2A1D23}
+    .keep-card button{display:block;width:100%;margin-top:10px;min-height:52px;border:1.5px solid #583146;border-radius:14px;background:#FCF8F3;color:#583146;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer}
+    .keep-card input:focus-visible,.keep-card button:focus-visible{outline:3px solid #C9A05F;outline-offset:2px}
+    .keep-fine{font-size:12.5px;color:#6D5F65;margin:10px 0 0}
+    .keep-msg{font-size:13.5px;color:#8B2635;margin:8px 0 0}.keep-msg:empty{display:none}
+    .keep[hidden]{display:none}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    #faq-title{scroll-margin-top:16px}
     .chain-foot{margin-top:12px;font-size:12px;color:#8A6A3D}
     /* The plan PDF */
     .pdfsec{max-width:72rem;margin:0 auto;padding:40px 20px 52px;display:grid;gap:26px;align-items:center}
@@ -487,7 +527,7 @@
     <header class="bg-[#FCFBF9] border-b border-[#E8E3DE]">
       <div class="top-bar max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-3">
         <img src="/images/medspa-milestone-logo-clear.png" width="230" height="166" alt="Medspa Milestone" class="top-logo" style="display:block;height:46px;width:auto" />
-        <nav class="top-nav" aria-label="On this page"><a href="#how">How it works</a><a href="#profits-card-root">Preview</a><a href="#plan-pdf">What you get</a></nav>
+        <nav class="top-nav" aria-label="On this page"><a href="#try">Try the app</a><a href="#profits-card-root">Preview</a><a href="#faq-title">Questions</a></nav>
         <a href="/assessment?src=start" data-buy data-track="buy-header" id="top-buy"
           class="btn-plum px-4 py-2 rounded-full text-xs font-semibold cursor-pointer">
           Build my plan · $89
@@ -521,7 +561,7 @@
                 class="btn-plum w-full sm:w-auto px-7 py-4 rounded-2xl text-[15px] font-semibold shadow-sm cursor-pointer">
                 Build my opening plan · $89
               </a>
-              <a href="#how" class="see-how">See how it works <span aria-hidden="true">→</span></a>
+              <a href="#try" class="see-how" data-track="try-hero">Try the app first, free <span aria-hidden="true">→</span></a>
             </div>
 
             <p class="mt-3 text-xs font-medium text-[#5F585B]">
@@ -782,40 +822,31 @@
         </div>
       </section>
 
-      <!-- Build 193 (Lu's flyer): one decision connects to the next. Real chapters; sample prices.
-           The hydro machine is the lowest cash price in the app's checked list (launch-guide-knowledge). -->
-      <section id="how" class="chain" aria-labelledby="chain-title">
-        <div class="qs-eyebrow">How it works</div>
-        <h2 id="chain-title" class="font-serif-ed">One decision connects to the next.</h2>
-        <p class="chain-sub">Pick a treatment. Watch your menu, your numbers and your next step change.</p>
-        <div class="chain-pick" role="radiogroup" aria-label="Pick a treatment">
-          <button type="button" role="radio" aria-checked="false" class="chain-chip" id="ch-signature" onclick="pickChain('signature')"><img src="/images/start/thumb-facial.webp" width="56" height="56" alt="" />Signature Facial</button>
-          <button type="button" role="radio" aria-checked="true" class="chain-chip" id="ch-hydro" onclick="pickChain('hydro')"><img src="/images/start/thumb-hydro.webp" width="56" height="56" alt="" />Hydro Facial</button>
-        </div>
-        <ol class="chain-row" aria-live="polite">
-          <li class="chain-card"><div class="chain-k"><span>1</span>My Menu</div><div class="chain-menu"><img id="ch-thumb" src="/images/start/thumb-hydro.webp" width="56" height="56" alt="" /><div><b id="ch-name">Add: Hydro Facial</b><small id="ch-price">$165 service price</small></div></div></li>
-          <li class="chain-card"><div class="chain-k"><span>2</span>Per visit</div><dl class="chain-dl"><div><dt>Service price</dt><dd id="ch-p">$165</dd></div><div><dt>Supplies</dt><dd id="ch-s">-$25</dd></div><div class="tot"><dt>Per visit (est.)</dt><dd id="ch-n">$140</dd></div></dl></li>
-          <li class="chain-card"><div class="chain-k"><span>3</span>Opening costs</div><dl class="chain-dl"><div class="tot"><dt id="ch-gear-l">Hydro machine</dt><dd id="ch-gear">+$1,999 est.</dd></div></dl><p id="ch-gear-note" class="chain-note">Lowest cash price in the app’s checked list.</p></li>
-          <li class="chain-card"><div class="chain-k"><span>4</span>Next move</div><p id="ch-next" class="chain-next">Compare hydro machines. Add their tips to your supplier list.</p></li>
-        </ol>
-        <p class="chain-foot">Sample prices. In the app, you set your own.</p>
-      </section>
-
-      <!-- Build 193 (Lu's flyer): the plan PDF. Its six parts are the real PDF's sections (titled "Launch Blueprint" inside the app). -->
-      <section id="plan-pdf" class="pdfsec" aria-labelledby="pdf-title">
-        <div class="pdf-art" role="img" aria-label="Your Opening Plan PDF: studio concept and what you own, clinical vision and suppliers, menu and package pricing, startup budget and break-even, tech and launch roadmap, Service Safety">
-          <div class="pdf-page p3"></div><div class="pdf-page p2"></div>
-          <div class="pdf-page p1" aria-hidden="true">
-            <div class="pdf-kick">Your practice</div>
-            <div class="pdf-title font-serif-ed">My Opening Plan</div>
-            <ol class="pdf-toc"><li>Studio concept and what you own</li><li>Clinical vision and suppliers</li><li>Menu and package pricing</li><li>Startup budget and break-even</li><li>Tech and launch roadmap</li><li>Service Safety</li></ol>
-            <div class="pdf-foot">Estimates reflect your selections</div>
+      <!-- Build 208 (Lu: "use the app ... this is where we show off our work"): the real app on the made-up example,
+           opened on the page. Nothing loads until she taps. See public/companion/demo-mode.js. -->
+      <section id="try" class="try" aria-labelledby="try-title">
+        <div>
+          <div class="qs-eyebrow">The real app · Free to try</div>
+          <h2 id="try-title" class="font-serif-ed">Don’t take our word for it. Open the app.</h2>
+          <p class="try-sub">This is Medspa Milestone with a made-up practice. Pick your services, build a menu, move the numbers. Ember shows you around.</p>
+          <ul class="try-list">
+            <li><b>Services</b> What you’ll offer, with real product lines and devices</li>
+            <li><b>My Menu</b> Each treatment with your price and time</li>
+            <li><b>Money</b> What each visit leaves you, and what opening costs</li>
+            <li><b>Today</b> Your next step, in the right order</li>
+            <li><b>My Suite</b> Your room, suppliers and safety steps</li>
+            <li class="lk">Your Opening Plan PDF<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg> <span>in the full app</span></li>
+          </ul>
+          <div class="try-ctas">
+            <button type="button" class="try-go" id="try-go" data-track="try-open">Try the app · free, no sign-up</button>
+            <a href="/assessment?src=start" data-buy data-track="buy-try" class="try-buy">Get the app · $89</a>
           </div>
+          <a href="/assessment?src=start" data-buy data-track="buy-app-demo" id="try-buy-hidden" hidden tabindex="-1" aria-hidden="true">Get the app</a>
         </div>
-        <div class="pdf-copy">
-          <div class="qs-eyebrow">What you get</div>
-          <h2 id="pdf-title" class="font-serif-ed">Your entire opening plan, brought together.</h2>
-          <p class="chain-sub">Download it as a PDF any time. Print it, or share it with your landlord or accountant.</p>
+        <div class="try-phone">
+          <div class="try-screen" id="try-screen">
+            <button type="button" class="try-poster" id="try-poster" aria-label="Open the app here and try it"><img src="/images/start/app-demo-poster.webp" width="780" height="1560" alt="The Services screen of the Medspa Milestone app: what would you love to offer?" loading="lazy" decoding="async"><span>Tap to try the app</span></button>
+          </div>
         </div>
       </section>
 
@@ -1008,7 +1039,7 @@
 
           <!-- Right: buyer questions (FAQ_ITEMS) -->
           <div class="lg:col-span-7">
-            <h3 class="font-serif-ed text-3xl font-semibold text-[#141112] mb-4">Questions</h3>
+            <h3 id="faq-title" class="font-serif-ed text-3xl font-semibold text-[#141112] mb-4">Questions</h3>
             <div class="divide-y divide-[#E8E3DE] border-t border-b border-[#E8E3DE]" id="faq-accordion">
               <!-- Rendered by JS -->
             </div>
@@ -1017,6 +1048,21 @@
       </section>
 
       <!-- Build 207: From the Decision Library. Filled from /guides/feed.json; stays hidden while no guide is live. -->
+      <!-- Build 208 (Lu: "add the email simply"): the free Starter Plan, right on the page. It opens the same sheet
+           and sends on its own once the person check passes. Shown only where the plan service can send (MINI_HOSTS). -->
+      <section class="keep" id="keep" hidden aria-labelledby="keep-title">
+        <form class="keep-card" id="keep-form" novalidate>
+          <div class="qs-eyebrow">Not opening this month?</div>
+          <h2 id="keep-title">Take your sample numbers and a suite tour sheet with you.</h2>
+          <p>We’ll email your free 7-page Starter Plan: your numbers, an opening budget, your road, a suite tour sheet and a safety starter.</p>
+          <label class="sr-only" for="keep-email">Your email</label>
+          <input id="keep-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="you@example.com">
+          <button type="submit" data-track="keep-send">Email my Starter Plan</button>
+          <p class="keep-msg" id="keep-msg" role="alert"></p>
+          <p class="keep-fine">One email with your plan as a PDF. No spam.</p>
+        </form>
+      </section>
+
       <section id="library" class="lib" hidden aria-labelledby="lib-title">
         <p class="lib-eyebrow">From the Decision Library</p>
         <h2 id="lib-title" class="font-serif-ed">Free guides for the big decisions.</h2>
@@ -1561,18 +1607,18 @@
       var MINI_HOSTS = { "test.medspamilestone.com": 1 };
       if (!open || !sheet || !window.fetch || !MINI_HOSTS[location.hostname]) return;
       var form = document.getElementById("mini-form"), email = document.getElementById("mini-email"), send = document.getElementById("mini-send"), msg = document.getElementById("mini-msg");
-      var tips = document.getElementById("mini-tips"), siteKey = "", widget = null, token = "", last = null;
+      var tips = document.getElementById("mini-tips"), siteKey = "", widget = null, token = "", last = null, pending = false;
       function device() { return matchMedia("(max-width:639px)").matches ? "phone" : matchMedia("(max-width:1023px)").matches ? "tablet" : "desktop"; }
       function src() { var v = new URLSearchParams(location.search).get("src") || ""; try { v = v || sessionStorage.getItem("mm-src") || ""; } catch (e) {} return /^[a-z0-9_-]{1,40}$/i.test(v) ? v.toLowerCase() : "start"; }
       fetch("/api/plan/status", { headers: { Accept: "application/json" } })
         .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (j) { if (j && j.available && j.siteKey) { siteKey = j.siteKey; open.hidden = false; } })
+        .then(function (j) { if (j && j.available && j.siteKey) { siteKey = j.siteKey; open.hidden = false; var k = document.getElementById("keep"); if (k) k.hidden = false; } })
         .catch(function () {});
       function mount() {
         if (widget !== null || !window.turnstile) return;
         widget = window.turnstile.render("#mini-challenge", {
           sitekey: siteKey, action: "mini_plan", appearance: "interaction-only",
-          callback: function (v) { token = v; }, "expired-callback": function () { token = ""; },
+          callback: function (v) { token = v; if (pending) { pending = false; form.requestSubmit ? form.requestSubmit() : send.click(); } }, "expired-callback": function () { token = ""; },
           "error-callback": function () { token = ""; msg.textContent = "Verification is not loading. Refresh the page and try again."; }
         });
       }
@@ -1594,6 +1640,16 @@
       }
       function hide() { sheet.hidden = true; document.body.style.overflow = ""; if (last && last.focus) last.focus(); }
       open.addEventListener("click", show);
+      /* Build 208: the email card on the page. Same sheet, her address already in it; it sends by itself once the check passes. */
+      var keepForm = document.getElementById("keep-form");
+      if (keepForm) keepForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var v = document.getElementById("keep-email").value.trim(), km = document.getElementById("keep-msg");
+        km.textContent = "";
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { km.textContent = "Check your email address."; return; }
+        show(); email.value = v;
+        if (token) { form.requestSubmit ? form.requestSubmit() : send.click(); } else { pending = true; send.disabled = false; send.textContent = "Sending when ready…"; }
+      });
       document.getElementById("mini-close").addEventListener("click", hide);
       document.getElementById("mini-back").addEventListener("click", hide);
       sheet.addEventListener("click", function (e) { if (e.target === sheet) hide(); });
@@ -1654,6 +1710,54 @@
           var u = new URL(STRIPE_LINK); u.searchParams.set("client_reference_id", buyRef(src)); a.href = u.toString();
           if (window.mmTrack) window.mmTrack("checkout-start", { button: a.getAttribute("data-track") || "buy" });
         });
+      });
+    })();
+  </script>
+  <div id="try-sheet" class="try-sheet" hidden role="dialog" aria-modal="true" aria-label="The Medspa Milestone app, with an example practice">
+    <div class="try-bar"><button type="button" class="try-back" id="try-close">← Back to the page</button><button type="button" class="try-bar-buy" id="try-bar-buy">Get the app · $89</button></div>
+  </div>
+  <script>
+    /* Build 208: the real app on the page. Nothing loads until she taps. Wide screens: the app opens inside the phone
+       frame. Phones: it opens full screen with a bar to come back. The app (companion?demo=1) runs on the made-up
+       example in its own storage, and tells this page what she does (demo-mode.js), so we can track it and open checkout. */
+    (function () {
+      var screen = document.getElementById("try-screen"), poster = document.getElementById("try-poster"), go = document.getElementById("try-go");
+      var sheet = document.getElementById("try-sheet"), hidden = document.getElementById("try-buy-hidden");
+      if (!screen || !poster || !go || !sheet) return;
+      var SRC = "/companion?sample=1&demo=1&fresh=1", frame = null, inline = false, last = null;
+      function track(n, d) { if (window.mmTrack) window.mmTrack(n, d || {}); }
+      function make() { var f = document.createElement("iframe"); f.src = SRC; f.title = "The Medspa Milestone app, with an example practice"; f.setAttribute("allow", "clipboard-write"); return f; }
+      function open(from) {
+        var wide = matchMedia("(min-width:900px)").matches;
+        track("demo-open", { from: from, mode: wide ? "inline" : "full" });
+        if (wide) {
+          if (!inline) { frame = make(); poster.replaceWith(frame); inline = true; }
+          screen.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+        last = document.activeElement;
+        if (!sheet.querySelector("iframe")) sheet.appendChild(make());
+        sheet.hidden = false; document.body.style.overflow = "hidden";
+        document.getElementById("try-close").focus();
+      }
+      function close() { sheet.hidden = true; document.body.style.overflow = ""; if (last && last.focus) last.focus(); }
+      function buy(from) { track("demo-buy", { from: from }); close(); if (hidden) hidden.click(); }
+      poster.addEventListener("click", function () { open("poster"); });
+      go.addEventListener("click", function () { open("button"); });
+      document.getElementById("try-close").addEventListener("click", close);
+      document.getElementById("try-bar-buy").addEventListener("click", function () { buy("sheet-bar"); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !sheet.hidden) close(); });
+      window.addEventListener("message", function (e) {
+        if (e.origin !== location.origin || !e.data || e.data.mm !== "demo") return;
+        var d = e.data;
+        if (d.ev === "buy") buy("app-" + (d.from || "bar"));
+        else if (d.ev === "tab") track("demo-tab", { tab: String(d.v || "").slice(0, 20) });
+        else if (d.ev === "locked") track("demo-locked", { what: String(d.what || "").slice(0, 20) });
+        else if (d.ev === "ready") track("demo-ready", {});
+      });
+      /* The hero link "Try the app first" scrolls here; on a phone it opens the app straight away. */
+      document.querySelectorAll('a[href="#try"]').forEach(function (a) {
+        a.addEventListener("click", function (e) { if (!matchMedia("(min-width:900px)").matches) { e.preventDefault(); open("link"); } });
       });
     })();
   </script>
