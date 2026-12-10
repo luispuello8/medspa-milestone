@@ -3221,6 +3221,10 @@ Lu: "cut lock ... greyscale them ... guided to click the Ultra Gentle and add it
 - **Example bills and closing card** (`companion/demo-guide.js`, new): `G.setCost` as her own estimates (rent 1200/mo, insurance 720/yr, license renewals 120/yr, website 16/mo; utilities skipped) once per demo; when the Money candle lights, a card from `G.profits` (treatment, price, minutes, leaves, breakEvenPerWeek, fixedMonthly) plus catalog counts, and `{ev:'done'}` to the page.
 - **/start**: `#try-done` shows her result under the app; the "dozen places" section (`.dz`, `#one-plan`) replaces Section 2 (One calm workspace) and Section 4 (the spreadsheet comparison); tracking demo-done, buy-dozen.
 
+### Claude | Build 212: /start bigger bills total (December 10)
+
+- Lu: "this has to be bigger to emphasize". `.bt-head` is a centered row: the small label, then the total in Cormorant 28px with a small /mo (same look as the phone bills row total).
+
 ### Claude | Build 211: /start bills to cover, as tags in the money card (December 10)
 
 - Lu: show the bills she has to cover in the header, the major bills people know. `renderBillTags()` reads `SCENARIOS[id].bills`, skips savings, sorts by amount: three tags in `#net-banner-box` (`[data-bt=banner]`, 1024 px and up), two under it in the bills row (`[data-bt=row]`, phones and tablets, where the banner is sticky). A short label map keeps tags to one or two lines; the full list keeps the full names.

@@ -16,6 +16,26 @@
   },
   "builds": [
     {
+      "build": 212,
+      "date": "2026-12-10",
+      "by": "Claude",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "title": "/start: bigger bills total in the money card",
+      "review": "founder",
+      "whatsNew": [
+        "The Est. bills to cover total in the pink header is big, in the same serif as the result, so she sees what her visits must cover."
+      ],
+      "known": [
+        "The email card still cannot send on test until Turnstile accepts the test host.",
+        "Production app and website unchanged."
+      ],
+      "toTest": [
+        "On a laptop, open /start: the pink header shows EST. BILLS TO COVER with a large $1,513/mo, then the bill tags."
+      ]
+    },
+    {
       "build": 211,
       "date": "2026-12-10",
       "by": "Claude",

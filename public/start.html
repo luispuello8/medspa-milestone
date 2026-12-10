@@ -232,8 +232,9 @@
     /* Build 211: the biggest bills she knows, as tags. In the header on wider screens; under it on phones, where the
        header sticks and must stay slim. "+ more" opens the full list. */
     .bt{margin-top:10px;padding-top:10px;border-top:1px dashed rgba(20,17,18,.14)}
-    .bt-head{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5F585B;margin:0 0 7px}
-    .bt-head b{color:#141112;letter-spacing:0;text-transform:none;font-size:12.5px}
+    .bt-head{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5F585B}
+    .bt-head b{font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;line-height:1;font-weight:600;letter-spacing:0;text-transform:none;color:#141112}
+    .bt-head small{font-family:"Plus Jakarta Sans",sans-serif;font-size:13px;font-weight:400;color:#5F585B}
     .bt-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
     .bt-tag{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:#fff;border:1px solid rgba(20,17,18,.12);font-size:12px;line-height:1.2;color:#2A1D23;white-space:nowrap}
     .bt-tag svg{display:inline-block;width:14px;height:14px;flex:none;color:#541E32}
@@ -1445,7 +1446,7 @@
       };
       document.querySelectorAll("[data-bt]").forEach(box => {
         const inBanner = box.dataset.bt === "banner";
-        box.innerHTML = (inBanner ? '<p class="bt-head">Est. bills to cover · <b>' + usd(MONTHLY_BILLS_TOTAL) + "/mo</b></p>" : "")
+        box.innerHTML = (inBanner ? '<p class="bt-head"><span>Est. bills to cover</span><b>' + usd(MONTHLY_BILLS_TOTAL) + "<small>/mo</small></b></p>" : "")
           + '<div class="bt-tags">' + tags(inBanner ? 3 : 2) + "</div>";
       });
     }
