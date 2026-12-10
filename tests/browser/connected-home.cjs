@@ -22,10 +22,10 @@ const BLOCKS=['th-strip','tc-deck','th-calendar','tc-row'];   // Build 165: the 
  const home=p.locator('.th-home'),modal=p.locator('.c-layer.is-open').last();
  const blocks=()=>home.locator(':scope > *').evaluateAll(els=>els.map(e=>e.classList[0]));
  const period=id=>p.locator('[data-cx=todayPeriod][data-id='+id+']').click();
- // Today: the greeting, one card, the week and My Suite. The candles are a dial of four on the My Road tab, and the
+ // Today: the greeting, one card, the week and My Suite. The candles are a card on the My Road tab, and the
  // old scene is not drawn.
  assert.deepEqual(await blocks(),BLOCKS);assert(!await home.locator('.c-scene').count());
- await period('journey');assert.equal(await home.locator('.hs-dial .hs-pillar').count(),4);assert(!await home.locator('.c-scene, .cinema-staircase').count());
+ await period('journey');assert.equal(await home.locator('.hs-dial .hs-pillar').count(),await p.evaluate(()=>Math.min(2,7-MMCompanionHost.guide().homeJourney.lit)));assert(!await home.locator('.c-scene, .cinema-staircase').count());
  await period('today');
  // View week: she adds a task to this week, and it is listed as flexible this week.
  await p.locator('[data-cx=todayWeek]').click();await modal.locator('summary',{hasText:'Add a task to this week'}).click();
@@ -40,14 +40,14 @@ const BLOCKS=['th-strip','tc-deck','th-calendar','tc-row'];   // Build 165: the 
  const event=ics.split('BEGIN:VEVENT').slice(1).find(e=>e.includes('UID:'+id+'@'));assert.match(event||'',new RegExp('SUMMARY:This week: '+title));
  assert(event,'the task is in the calendar file');assert.match(event,/DTSTART;VALUE=DATE:20261130/);assert.match(event,/DTEND;VALUE=DATE:20261207/);
  while(await p.locator('.c-layer.is-open').count()){await p.keyboard.press('Escape');await p.waitForTimeout(450);}
- await period('journey');await home.locator('.hs-window [aria-pressed=false]').click();assert(await home.locator('.hs-pillar.is-started').count()>0);await period('today');
+ await period('journey');assert(await home.locator('.hs-pillar.is-current').count()===1);await period('today');
  if(width===390 && process.env.MM_SCREEN_DIR)await p.screenshot({path:path.join(process.env.MM_SCREEN_DIR,'today-four-blocks.png')});
  // The task she added is under View week (above); Today keeps its four blocks, and changing the launch date moves none.
  const planned=await blocks();assert.deepEqual(planned,BLOCKS);
  await home.locator('.th-launch-date[data-cx=date]').click();await modal.locator('[name=date]').fill('2026-12-15');await modal.getByRole('button',{name:'Save date'}).click();
  await p.waitForFunction(()=>document.querySelector('.th-launch-date').textContent.includes('Dec 15'));assert.deepEqual(await blocks(),planned);
- // Build 165: the dial's one line on My Road carries the new date.
- await period('journey');assert.match(await home.locator('.hs-facts').innerText(),/Launch Dec 15$/);await period('today');
+ // Build 181: the launch date is on Today only, not on the candle card.
+ await period('journey');assert.doesNotMatch(await home.locator('.hs-dial').innerText(),/Launch|Dec 15/);await period('today');
  await home.locator('.th-profile summary').click();await home.getByRole('button',{name:'Preview your Launch Blueprint'}).click();download=p.waitForEvent('download');await modal.getByRole('button',{name:'Download PDF'}).click();const pdf=fs.readFileSync(await (await download).path(),'latin1');assert(pdf.startsWith('%PDF-'));assert(pdf.split('/Type /Page ').length>4);assert(!/\bNaN\b/.test(pdf));await p.reload();
  await p.locator('nav [data-v=money]').click();await p.locator('[data-cx=moneyPane][data-id=monthly]').click();
  const net=p.locator('.ml-summary');assert.match(await net.innerText(),/est\.\/mo/);const rentRow=p.locator('.ml-row',{hasText:'Rent'});assert.match(await rentRow.innerText(),/\$1,200\/mo/);assert.match(await rentRow.innerText(),/Your quote/);assert.doesNotMatch(await rentRow.innerText(),/est\./);await p.locator(`[data-cx=editRow][data-id="cost:rent"]`).locator('xpath=ancestor::details/summary').click();

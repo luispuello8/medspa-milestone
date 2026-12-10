@@ -36,9 +36,9 @@ async function check(browser, width, f) {
     const tiles=page.locator('.hs-pillar');
     for(const chapter of ['business','digital','vendors']){
       const section=await road.chapter(page,chapter);
-      // Build 165: four candles at a time on the dial, the tapped one pressed.
-      assert.equal(await tiles.count(),4);
-      assert.equal(await page.locator('.hs-pillar[data-id="'+chapter+'"]').getAttribute('aria-pressed'),'true');
+      // Build 181: two candles on the card (the lit ones under Completed); this one's steps are under it.
+      assert.equal(await tiles.count(),await page.evaluate(()=>Math.min(2,7-MMCompanionHost.guide().homeJourney.lit)));
+      assert.equal(await page.locator('.mr-chapter').getAttribute('data-chapter'),chapter);
       // Build 137: no dropdowns inside a milestone; its own name heads its steps ("04 · Business & Insurance").
       assert.equal(await section.locator('select').count(),0);
       const label=await page.evaluate(id=>MMCompanionHost.guide().tiles.find(t=>t.id===id).label,chapter);

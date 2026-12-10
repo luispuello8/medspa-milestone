@@ -3,19 +3,10 @@
 .rd-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
 .th-strip.is-road{padding-bottom:0}
 
-/* The dial: one espresso card, a single fact line with the 01-04 | 04-07 switch, four candle buttons. */
-.th-home .hs-dial{position:relative;display:grid;gap:10px;padding:12px 12px 14px;border-radius:20px;color:#fbf3e8;
+/* The candle card: one espresso card, the title of the candle she is on, and every candle (Build 180). */
+.th-home .hs-dial{position:relative;display:grid;gap:12px;padding:14px 12px;border-radius:20px;color:#fbf3e8;
   background:radial-gradient(circle at 86% 12%,#e6a95429 0,transparent 48%),radial-gradient(circle at 12% 88%,#52233b57 0,transparent 56%),linear-gradient(165deg,#3b2924 0%,#2a1e1b 100%);
   box-shadow:0 16px 32px -14px #261e1b70,inset 0 1px 0 #fff5e824}
-.hs-dial-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
-.hs-facts{display:flex;align-items:center;gap:6px;min-width:0;margin:0;font:600 12.5px/1.2 var(--font-ui);color:#fbf3e8d9;white-space:nowrap}
-.hs-facts b{color:#e6a954;font-weight:700}
-.hs-facts>span[aria-hidden]{opacity:.45}
-.hs-launch{min-width:0;min-height:36px;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-decoration-color:#e6a95499;text-underline-offset:3px;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
-.th-home .hs-dial .hs-window{flex:none;display:inline-flex;gap:2px;padding:2px;border:0;border-radius:99px;background:#ffffff1a}
-.th-home .hs-dial .hs-window button{min-height:32px;padding:0 9px;border:0;border-radius:99px;background:none;color:#fbf3e8bf;font:700 11.5px/1 var(--font-ui);cursor:pointer}
-.th-home .hs-dial .hs-window button[aria-pressed=true]{background:#fbf3e8;color:#2a1e1b}
-.hs-pace{justify-self:start;min-height:32px;padding:0 12px;border:1px solid #e6b49a80;border-radius:99px;background:#7a3e2a59;color:#ffe3d3;font:600 12px/1 var(--font-ui);cursor:pointer}
 .th-home .hs-dial .hs-stairs{position:static;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;height:auto;margin:0;inset:auto}
 .th-home .hs-dial .hs-pillar{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;height:auto;min-height:92px;min-width:0;padding:7px 5px 8px;border:1px solid #fffaf51c;border-radius:13px;background:#fffaf50f;color:#fbf3e8d9;box-shadow:none;cursor:pointer;transition:transform .14s cubic-bezier(.22,1,.36,1),background-color .16s,border-color .16s}
 .th-home .hs-dial .hs-pillar:active{transform:scale(.97)}
@@ -26,8 +17,6 @@
 .th-home .hs-dial .hs-flame{display:block;height:24px;line-height:0}
 .th-home .hs-dial .hs-flame svg{display:block}
 .th-home .hs-dial .hs-pillar strong{width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;text-decoration:none;font:700 12px/1.2 var(--font-ui);color:inherit}
-.th-home .hs-dial .hs-count{font:600 11px/1.2 var(--font-ui);color:#fbf3e8bf}
-.th-home .hs-dial .hs-pillar.is-done .hs-count{color:#e6a954}
 .hs-bar{display:block;width:100%;height:3px;margin-top:3px;border-radius:99px;background:#ffffff26;overflow:hidden}
 .hs-bar.is-blank{visibility:hidden}
 .hs-bar i{display:block;height:100%;border-radius:inherit;background:#f0d3de}
@@ -115,15 +104,12 @@ button.mr-chip{border:1px solid #c9dccb;background:var(--tint-sage-card);color:v
 
 @media(max-width:360px){
   .th-home .hs-dial{padding-inline:9px}
-  .hs-facts{gap:4px;font-size:11.5px}
-  .th-home .hs-dial .hs-window button{padding:0 7px;font-size:11px}
   .th-home .hs-dial .hs-stairs{gap:4px}
   .th-home .hs-dial .hs-pillar strong{font-size:11px}
   .mr-tray .mr-open{font-size:11.5px}
   .mr-tray-tools{gap:8px}
-  /* 320 px (audit, Build 170): remove a piece rather than squeeze. The dial line keeps lit and the launch date (readiness
-     leaves it), the plan header stays one line without its arrows, and Now takes a full row so task names read whole. */
-  .hs-facts>span:nth-child(2),.hs-facts>span:nth-child(3){display:none}
+  /* 320 px (audit, Build 170): remove a piece rather than squeeze. The plan header stays one line without its arrows,
+     and Now takes a full row so task names read whole. */
   .mr-tray>header h2,.mr-tray-tools button{white-space:nowrap}
   .mr-tray-tools button>[aria-hidden]{display:none}
   .mr-tray .mr-chips{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -163,4 +149,68 @@ html:has(.th-home[data-view=journey]) .c-nav button,html[data-tab=suite] .c-nav 
   .su-row .su-account{grid-column:2;grid-row:1;justify-content:flex-end}
   .su-row .su-acts{grid-column:3;grid-row:1}
   .su-row .su-check{margin-top:0}
+}
+
+/* Build 180 (Lu, December 9: "lets just focus the card just being the candle so they can be nice big", then "the more
+   you finish the more the candle goes away"). "Up next" and the candle she is on; the candles still to light, big,
+   in at most two rows (--cols from home-stairs.js); the lit ones folded into one Completed row. The pressed candle
+   (its steps show below the card) is lit plum, with no pointer. */
+.th-home .hs-dial .hs-title{display:grid;gap:3px;min-height:44px;margin:0;padding:0 4px;border:0;background:none;color:#fbf3e8;text-align:left;cursor:pointer;justify-self:start}
+.th-home .hs-dial .hs-up{font:700 10.5px/1 var(--font-ui);letter-spacing:.14em;text-transform:uppercase;color:#e6a954}
+.th-home .hs-dial .hs-name{display:flex;align-items:baseline;gap:9px;font:600 24px/1.1 var(--font-display)}
+.th-home .hs-dial .hs-name b{color:#e6a954;font:700 14px/1 var(--font-ui);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+#stage .th-home .hs-dial .hs-title,#stage .th-home .hs-dial .hs-name{font-family:var(--font-display)}
+#stage .th-home .hs-dial .hs-up,#stage .th-home .hs-dial .hs-name b{font-family:var(--font-ui)}
+.th-home .hs-dial p.hs-title{cursor:default}
+/* Build 181 (Lu: "1 candle leading to another, two candles at a time"): the candle she is on and the next one, side by
+   side and big, joined by a short line of light that runs from the first to the second. */
+.th-home .hs-dial .hs-stairs{display:flex;align-items:stretch;gap:0}
+.th-home .hs-dial .hs-pillar{flex:1 1 0;justify-content:center;gap:9px;min-height:132px;padding:16px 6px 14px;border-radius:18px}
+.th-home .hs-dial .hs-link{flex:none;align-self:center;position:relative;width:30px;height:2px;margin:0 2px;border-radius:2px;background:linear-gradient(90deg,#e6a954,#e6a95433)}
+.th-home .hs-dial .hs-link::after{content:"";position:absolute;right:-1px;top:50%;width:6px;height:6px;border-top:2px solid #e6a95466;border-right:2px solid #e6a95466;transform:translateY(-50%) rotate(45deg)}
+.th-home .hs-dial .hs-link i{position:absolute;top:50%;left:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#f3cf93;box-shadow:0 0 8px 2px #e6a954b3;animation:hs-flow 2.6s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes hs-flow{0%{left:0;opacity:0}20%{opacity:1}80%{opacity:1}100%{left:100%;opacity:0}}
+.th-home .hs-dial .hs-pillar.is-current{border-color:#e6a954b3;box-shadow:0 0 0 1px #e6a95440,0 0 22px -6px #e6a95499}
+.th-home .hs-dial .hs-pillar.is-current[aria-pressed=true]{border-color:#f4eaefd9}
+.th-home .hs-dial .hs-pillar[aria-pressed=true]::after{display:none}
+.th-home .hs-dial .hs-flame{display:grid;place-items:end center;height:50px}
+.th-home .hs-dial .hs-flame svg{width:38px;height:50px}
+.th-home .hs-dial .hs-pillar strong{font-size:15px;letter-spacing:-.01em}
+.th-home .hs-dial .hs-bar{width:58%;height:4px;margin-top:1px}
+
+/* The moment a candle lights (2.8 s, --at carries it across a redraw): the tile warms to gold, a check draws in a gold
+   disc, then the tile folds away; home-stairs.js glides the others into place and Completed counts it. */
+.th-home .hs-dial .hs-pillar.is-finishing{pointer-events:none;animation:hs-finish 2.8s cubic-bezier(.4,0,.2,1) both;animation-delay:var(--at,0ms)}
+@keyframes hs-finish{
+  0%{transform:none;opacity:1}
+  30%{background:linear-gradient(180deg,#6a4f37 0%,#3a2a22 100%);border-color:#e6a954;box-shadow:0 0 0 1px #e6a954,0 0 26px -2px #e6a954a6;transform:scale(1.04)}
+  70%{background:linear-gradient(180deg,#6a4f37 0%,#3a2a22 100%);border-color:#e6a954;box-shadow:0 0 0 1px #e6a954,0 0 20px -4px #e6a95499;transform:scale(1);opacity:1}
+  100%{transform:scale(.5) translateY(14px);opacity:0}}
+.th-home .hs-dial .hs-check{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#e6a954;color:#2a1e1b;box-shadow:0 0 14px #e6a954b3;
+  opacity:0;transform:scale(.3);animation:hs-check-pop 2.8s cubic-bezier(.34,1.56,.64,1) both;animation-delay:var(--at,0ms)}
+.th-home .hs-dial .hs-check path{stroke-dasharray:1;stroke-dashoffset:1;animation:hs-check-draw 2.8s ease both;animation-delay:var(--at,0ms)}
+@keyframes hs-check-pop{0%,38%{opacity:0;transform:scale(.3)}48%{opacity:1;transform:scale(1.18)}56%,100%{opacity:1;transform:scale(1)}}
+@keyframes hs-check-draw{0%,46%{stroke-dashoffset:1}62%,100%{stroke-dashoffset:0}}
+
+/* Completed: one quiet row, folded. Its flames grow as she lights candles; open, each lit candle is a chip to revisit. */
+.th-home .hs-dial .hs-done{border-top:1px solid #fffaf51a;margin:0 2px;padding-top:2px}
+.th-home .hs-dial .hs-done>summary{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 2px;list-style:none;cursor:pointer;color:#fbf3e8d9;font:600 13px/1 var(--font-ui)}
+.th-home .hs-dial .hs-done>summary::-webkit-details-marker{display:none}
+.th-home .hs-dial .hs-done>summary::after{content:"";width:7px;height:7px;margin-left:auto;margin-right:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);opacity:.6;transition:transform .2s}
+.th-home .hs-dial .hs-done[open]>summary::after{transform:rotate(225deg) translate(-2px,-1px)}
+.th-home .hs-dial .hs-done-flames{display:inline-flex;gap:1px}
+.th-home .hs-dial .hs-done-flames svg{width:12px;height:16px}
+.th-home .hs-dial .hs-done>summary b{min-width:22px;height:22px;display:inline-grid;place-items:center;padding:0 6px;border-radius:99px;background:#e6a95433;color:#f3cf93;font:700 12px/1 var(--font-ui);font-variant-numeric:tabular-nums}
+.th-home .hs-dial .hs-done.is-bump>summary b{animation:hs-bump .6s cubic-bezier(.34,1.56,.64,1)}
+@keyframes hs-bump{0%{transform:scale(1)}40%{transform:scale(1.35);background:#e6a954;color:#2a1e1b}100%{transform:scale(1)}}
+.th-home .hs-dial .hs-done-list{display:flex;flex-wrap:wrap;gap:6px;padding:4px 2px 6px}
+.th-home .hs-dial .hs-done-chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px 0 9px;border:1px solid #e6a95466;border-radius:99px;background:#5e48344d;color:#fbf3e8;font:600 12.5px/1 var(--font-ui);cursor:pointer}
+.th-home .hs-dial .hs-done-chip svg{width:13px;height:17px}
+.th-home .hs-dial .hs-done-chip[aria-pressed=true]{background:#74385699;border-color:#f4eaefd9}
+@media(prefers-reduced-motion:reduce){.th-home .hs-dial .hs-pillar.is-finishing,.th-home .hs-dial .hs-check,.th-home .hs-dial .hs-check path,.th-home .hs-dial .hs-done.is-bump>summary b,.th-home .hs-dial .hs-link i{animation:none}.th-home .hs-dial .hs-link i{display:none}}
+@media(max-width:360px){
+  .th-home .hs-dial .hs-pillar{min-height:118px;padding:14px 4px 12px}
+  .th-home .hs-dial .hs-flame{height:44px}.th-home .hs-dial .hs-flame svg{width:33px;height:44px}
+  .th-home .hs-dial .hs-link{width:22px}
+  .th-home .hs-dial .hs-name{font-size:22px}
 }

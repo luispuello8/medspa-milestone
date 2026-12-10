@@ -137,9 +137,9 @@ async function narrow(browser) {
     const fit = await page.evaluate(() => {
       const whole = s => { const e = document.querySelector(s); return !e || (e.scrollWidth <= e.clientWidth + 1 && e.scrollHeight <= e.clientHeight + 1); };
       const lines = s => { const e = document.querySelector(s); const lh = parseFloat(getComputedStyle(e).lineHeight) || 16; return Math.round(e.getBoundingClientRect().height / lh); };
-      return {launch: whole('.hs-launch'), facts: whole('.hs-facts'), header: lines('#mr-tray-title'), now: whole('.mr-slot.is-now .mr-open'), wide: document.documentElement.scrollWidth <= innerWidth};
+      return {title: whole('.hs-title'), names: [...document.querySelectorAll('.hs-pillar strong')].every(e => e.scrollWidth <= e.clientWidth + 1), header: lines('#mr-tray-title'), now: whole('.mr-slot.is-now .mr-open'), wide: document.documentElement.scrollWidth <= innerWidth};
     });
-    assert.deepEqual(fit, {launch: true, facts: true, header: 1, now: true, wide: true}, '320 px: everything reads whole ' + JSON.stringify(fit));
+    assert.deepEqual(fit, {title: true, names: true, header: 1, now: true, wide: true}, '320 px: everything reads whole ' + JSON.stringify(fit));
     assert.deepEqual(page.errors, []);
   } finally { await page.close(); }
 }

@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const engines = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
-const {road, chapter, step} = require('./lib/road.cjs');   // Build 165: My Milestone retired into My Road
+const {road, show, chapter, step} = require('./lib/road.cjs');   // Build 165: My Milestone retired into My Road
 const assets = path.resolve(__dirname, '../../public');
 const live=process.env.MM_TEST_STAGING==='1';
 const shots = process.env.SHOTS || '';
@@ -62,8 +62,7 @@ async function run(){
       const planBefore=await planOf();
       await page.locator('.tc-card [data-cx=todayEdit]').first().click();
       await page.locator('.mr-tray').waitFor();
-      await page.locator('.hs-window [data-cx=homeWindow][data-id=launch]').click();
-      await page.locator('.hs-pillar[data-id=space]').click();
+      await show(page, 'space');
       const adds=page.locator('.mr-chapter .mr-add');
       const first=await adds.nth(0).getAttribute('data-id'), second=await adds.nth(1).getAttribute('data-id');
       await adds.nth(0).click();
@@ -117,7 +116,7 @@ async function run(){
       assert.match((await page.locator('.ml-money').textContent()).replace(/\s+/g,' '),/Treatment bed\s*Provided by Suite B\s*\$0/i);
       // Build 165: My Road opens on the candle she last tapped (Space & Room), with its steps below the dial.
       await road(page);
-      await page.locator('.hs-pillar[aria-pressed=true][data-id=space]').waitFor();
+      // Build 181: Space & Room is further on than the two candles on the card; its steps are still the ones shown.
       await page.locator('.mr-chapter[data-chapter=space]').waitFor();
       await capture(page,width,'my-road-steps');
       assert.equal(await page.evaluate(()=>MMCompanionHost.recall('home:view')),'space');

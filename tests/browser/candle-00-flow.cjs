@@ -74,11 +74,12 @@ async function walk(browser, f) {
     assert.match(await card.innerText(), /1 of 8[\s\S]*Continue my foundation[\s\S]*Next: your name/i);
     await page.shot('c00-today-card');
     await page.road();
+    // Build 181: Candle 00 is the first candle on the card and Up next; how far she is stays in its spoken label.
     const badge = page.locator('#stage .f00-badge');
-    assert.match(await badge.innerText(), /00\s*Foundation\s*1 of 8/);
+    assert.match(await badge.getAttribute('aria-label'), /^Candle 00, My Foundation, 1 of 8 answered$/);
     assert.equal(await badge.evaluate(b => b.classList.contains('is-lit')), false, 'unlit on My Road');
-    assert.equal(await page.locator('.hs-pillar').count(), 4, 'the four candles stay as they are');
-    assert.ok((await page.locator('.hs-dial').boundingBox()).height <= 200, 'the dial stays compact with Candle 00 on it');
+    assert.match(await page.locator('.hs-title').innerText(), /^Up next\s*00\s*My Foundation$/i);
+    assert.deepEqual(await page.locator('.hs-stairs [data-candle]').evaluateAll(els => els.map(e => e.dataset.candle)), ['foundation', 'services'], 'Candle 00, leading to Services (Build 181: two at a time)');
     await page.today();
     // One count for Today, the dial and My Profile.
     assert.deepEqual(await page.evaluate(() => MMConnected.foundation00Progress()), {done: false, answered: 1, total: 8});
@@ -173,7 +174,9 @@ async function walk(browser, f) {
     assert.equal(await page.locator('.c-layer.is-open').count(), 0);
     assert.equal(await page.locator('[data-cx=todayPeriod][aria-pressed=true]').getAttribute('data-id'), 'journey', 'she lands on My Road');
     assert.equal(await badge.evaluate(b => b.classList.contains('is-lit')), true, 'Candle 00 is set on My Road');
-    assert.match(await badge.innerText(), /Set/);
+    // Build 180: a set candle leaves the grid for Completed (with reduced motion, straight there).
+    assert.equal(await page.locator('.hs-stairs [data-candle=foundation]').count(), 0, 'no longer on the grid');
+    assert.match(await page.locator('.hs-done summary').innerText(), /Completed\s*1$/);
     await page.shot('c00-road-badge');
     await page.today();
     assert.equal(await page.locator('.f00-card').count(), 0, 'the card is gone');
@@ -280,7 +283,11 @@ async function flight(browser, f) {
     const start = await flyer.boundingBox();
     assert.ok(Math.abs(start.x + start.width / 2 - (from.x + from.width / 2)) < 40 && Math.abs(start.y + start.height / 2 - (from.y + from.height / 2)) < 40, 'it starts at the ceremony’s flame');
     await page.locator('#stage .f00-badge.is-landed').waitFor({timeout: 4000});
-    assert.equal(await flyer.count(), 0, 'and lands on the 00 line');
+    assert.equal(await flyer.count(), 0, 'and lands on Candle 00');
+    // Build 180: then its moment on the card (a check), and it folds into Completed.
+    assert.equal(await page.locator('.hs-stairs .f00-badge.is-finishing .hs-check').count(), 1, 'a check on Candle 00');
+    await page.locator('.hs-stairs [data-candle=foundation]').waitFor({state: 'detached', timeout: 4000});
+    assert.match(await page.locator('.hs-done summary').innerText(), /Completed\s*1$/);
     assert.deepEqual(page.errors, []);
   } finally { await page.close(); }
 }
@@ -291,7 +298,9 @@ async function sample(browser, f) {
   try {
     assert.equal(await page.locator('.f00-card').count(), 0, 'the example founder’s Today is unchanged');
     await page.road();
-    const badge = page.locator('#stage .f00-badge.is-lit');
+    // Build 180: set, it is a chip under Completed.
+    await page.locator('.hs-done > summary').click();
+    const badge = page.locator('#stage .hs-done-chip.f00-badge.is-lit');
     assert.equal(await badge.count(), 1);
     await badge.click(); await page.calm();
     assert.ok(await page.locator('.c-layer.is-open [data-foundation-field]').count() > 0, 'set: the 00 line opens My Profile');
@@ -328,7 +337,7 @@ async function walkthrough(browser, f) {
     await done.click(); await page.calm();
     assert.equal(await page.locator('.f00-flow .mmc-ceremony-page').count(), 1, 'the ceremony plays again on purpose');
     await page.locator('[data-f00-road]').click(); await page.calm();
-    await page.locator('#stage .f00-badge.is-lit').waitFor();
+    await page.locator('#stage .f00-badge.is-lit').waitFor({state: 'attached'});
     assert.equal(await page.evaluate(() => JSON.stringify(MMCompanionHost.guide().foundation.answers)), before, 'her answers did not change');
     assert.deepEqual(page.errors, []);
   } finally { await page.close(); }

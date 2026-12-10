@@ -9,13 +9,30 @@ async function road(page) {
   await page.locator('.hs-dial').waitFor();
 }
 
+/* A candle on the card (Build 181): one of the two tiles while it is the candle she is on or the next one, a chip under
+   Completed once it is lit. Completed is opened when the candle is there. The locator is empty for a candle further on. */
+async function candle(page, id) {
+  const chip = page.locator('.hs-dial .hs-done-chip[data-id="' + id + '"]');
+  if (await chip.count() && !await page.locator('.hs-dial .hs-done[open]').count()) {
+    await page.locator('.hs-dial .hs-done > summary').click();
+    await chip.waitFor();
+  }
+  return page.locator('.hs-dial :is(.hs-pillar, .hs-done-chip)[data-id="' + id + '"]');
+}
+
+/* Show one candle's steps under the card: a tap on its tile or chip, or, for a candle further on (not on the card), the
+   way other screens send her there (ui.openRoad). */
+async function show(page, id) {
+  const tile = await candle(page, id);
+  if (await tile.count()) { if (await tile.getAttribute('aria-pressed') !== 'true') await tile.click(); }
+  else await page.evaluate(id => MMConnected.openRoad(id), id);
+  await page.locator('.mr-chapter[data-chapter="' + id + '"]').waitFor();
+}
+
 // One candle on My Road (business, space, vendors, digital, or services, menu, money). Returns its steps section.
 async function chapter(page, id) {
   await road(page);
-  if (!await page.locator('.hs-pillar[data-id="' + id + '"]').count())
-    await page.locator('.hs-window [data-cx=homeWindow]:not([aria-pressed=true])').click();
-  const candle = page.locator('.hs-pillar[data-id="' + id + '"]');
-  if (await candle.getAttribute('aria-pressed') !== 'true') await candle.click();
+  await show(page, id);
   const section = page.locator('.mr-chapter[data-chapter="' + id + '"]');
   await section.waitFor();
   return section;
@@ -41,4 +58,4 @@ async function suite(page, pane) {
   await page.locator('#stage [data-suite-pane' + (pane ? '="' + pane + '"' : '') + ']').waitFor();
 }
 
-module.exports = {road, chapter, step, suite};
+module.exports = {road, candle, show, chapter, step, suite};

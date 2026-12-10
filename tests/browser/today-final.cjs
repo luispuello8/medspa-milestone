@@ -17,6 +17,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
+const {show} = require('./lib/road.cjs');   // Build 181: two candles on the card, the lit ones under Completed
 const assets = path.resolve(__dirname, '../../public');
 const live = process.env.MM_TEST_STAGING === '1';
 const shots = process.env.SHOTS || '';
@@ -139,7 +140,7 @@ async function calendar(browser, width, f, seen) {
     assert.match(await page.text(card), /Is laundry included in the rent\?/);
     await page.locator('.tc-card:not([inert]) .tc-swap').click();
     await page.locator('.mr-tray').waitFor();
-    await page.locator('.hs-pillar[data-id=business]').click();
+    await show(page, 'business');
     await page.locator('.mr-chapter .mr-add').first().click();
     await page.shot('today-final-2-road');
     await page.locator('[data-cx=todayBack]').click();
@@ -242,15 +243,14 @@ async function journey(browser, width, f, seen) {
     const view = page.locator('.tj-journey');
     await view.waitFor();
     assert.equal(await page.locator('.tc-card:not([inert])').count(), 0, 'the card belongs to the Today tab');
-    // Build 165: no greeting and no facts boxes; the dial's one line carries candles, readiness and the launch date.
+    // Build 165: no greeting and no facts boxes. Build 181: the card is Up next and two candles, the one she is on and the
+    // next, joined by a line, with no small text (no counts, readiness or launch date; the lit ones are under Completed).
     assert.equal(await page.locator('.tj-facts, .th-date-line, .th-strip h1:not(.rd-sr)').count(), 0);
-    // Build 170: at 320 px readiness leaves the line, so the launch date reads whole.
-    assert.match(await page.text(page.locator('.hs-facts')), page.viewportSize().width > 360 ? /^\d\/7 lit · \d+\/100 · Launch \w{3} \d+$/ : /^\d\/7 lit · Launch \w{3} \d+$/);
-    assert.equal(await view.locator('.hs-pillar').count(), 4, 'four candles at a time');
-    // 04 to 07, with short names.
-    await page.locator('.hs-window [data-id=launch]').click();
-    assert.match(await page.text(page.locator('.hs-stairs')), /^Business .*Space .*Vendors .*Opening /);
-    await page.locator('.hs-pillar[data-id=vendors]').click();
+    assert.equal(await page.locator('.hs-facts, .hs-window, .hs-launch').count(), 0);
+    assert.match(await page.text(page.locator('.hs-title')), /^Up next \d\d ?\S/i);
+    assert.equal(await view.locator('.hs-pillar').count(), await page.evaluate(() => Math.min(2, 7 - MMCompanionHost.guide().homeJourney.lit)), 'two candles at a time');
+    assert.equal(await view.locator('.hs-stairs > .hs-link').count(), 1, 'joined by a line');
+    await show(page, 'vendors');
     const detail = page.locator('.mr-chapter');
     assert.equal(await detail.getAttribute('data-chapter'), 'vendors');
     assert.match(await page.text(detail), /^06 · Vendors & Backbar (\d+ left|Lit ✓)/i);
@@ -259,27 +259,23 @@ async function journey(browser, width, f, seen) {
       return ['ready', 'waiting', 'later'].reduce((n, k) => n + c.steps[k].filter(r => items.find(i => i.id === r.id)?.required !== false).length, 0); });
     assert.equal(await detail.locator('.mr-chapter > .mr-tasks > .mr-task, .mr-tasks:not(details .mr-tasks) > .mr-task').count(), open, 'every open step');
     assert.doesNotMatch(await page.text(detail), /My Milestone/);
-    assert.equal(await page.locator('.hs-pillar[data-id=vendors]').getAttribute('aria-pressed'), 'true');
     say('Candle 06: ' + await page.text(detail));
-    await page.locator('.hs-pillar[data-id=space]').click();
+    await show(page, 'space');
     assert.match(await page.text(detail), /^05 · Space & Room/i);
     assert.match(await page.text(detail), /Decided:\s*A salon suite in a shared building/i, 'her saved choice');
-    await page.locator('.hs-pillar[data-id=digital]').click();
+    await show(page, 'digital');
     assert.match(await page.text(detail), /^07 · Booking & Opening/i);
     await page.noOverflow();
     await page.evaluate(() => scrollTo(0, 0));
     await page.shot('today-final-4-journey');
     await detail.scrollIntoViewIfNeeded();
     await page.shot('today-final-5-candle');
-    // 01 to 04.
-    await page.locator('.hs-window [data-id=plan]').click();
-    assert.match(await page.text(page.locator('.hs-stairs')), /^Services .*Menu .*Money .*Business /);
-    await page.locator('.hs-pillar[data-id=menu]').click();
+    // A lit candle opens from Completed.
+    await show(page, 'menu');
     assert.match(await page.text(detail), /^02 · My Menu/i);
     assert.match(await page.text(detail), /2 treatments on your menu/);
     // A step opens its task sheet right here (My Milestone retired into My Road).
-    await page.locator('.hs-window [data-id=launch]').click();
-    await page.locator('.hs-pillar[data-id=space]').click();
+    await show(page, 'space');
     await detail.locator('.mr-task-open').first().click();
     await page.locator('.c-layer.is-open').waitFor();
     while (await page.locator('.c-layer.is-open').count()) { await page.keyboard.press('Escape'); await page.waitForTimeout(450); }

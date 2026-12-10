@@ -18,7 +18,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
-const {suite} = require('./lib/road.cjs');   // Build 165: Service Safety and Opening inventory are parts of My Suite
+const {suite, show} = require('./lib/road.cjs');   // Build 165: Service Safety and Opening inventory are parts of My Suite
 const assets = path.resolve(__dirname, '../../public');
 const live = process.env.MM_TEST_STAGING === '1';
 const shots = process.env.SHOTS || '';
@@ -59,9 +59,7 @@ async function open(browser, width, f, plan, height = 812) {
   // Edit Today (or Or pick on My Road) > a candle > + Today.
   page.road = async () => { await page.locator('.tc-card:not([inert]) [data-cx=todayEdit]').first().click(); await page.locator('.mr-tray').waitFor(); };
   page.candle = async id => {
-    const pillar = page.locator('.hs-pillar[data-id=' + id + ']');
-    if (!await pillar.count()) await page.locator('.hs-window [data-cx=homeWindow]:not([aria-pressed=true])').click();
-    await page.locator('.hs-pillar[data-id=' + id + ']').click();
+    await show(page, id);
     await page.locator('.mr-chapter[data-chapter=' + id + ']').waitFor();
   };
   page.back = async () => { await page.locator('[data-cx=todayBack]').click(); await page.waitForTimeout(350); };

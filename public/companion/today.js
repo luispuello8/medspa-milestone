@@ -39,14 +39,17 @@
     window.scrollTo?.(0,0);
     document.querySelector('[data-cx=todayPeriod][aria-pressed=true]')?.focus({preventScroll:true});
   };
-  // My Road has no greeting or date line (Build 165): the dial's top line carries the candles, readiness and launch date.
+  // My Road has no greeting or date line (Build 165). Build 180 (Lu, December 9: "behind should be a bit behind nice warm
+  // colors, on today not on the card"): when her work runs behind her date, a warm "A bit behind" sits beside the launch
+  // date here, and opens the date sheet. The candle card on My Road is only candles.
+  const behind = g => g.openingDate && g.homeJourney.lit !== 7 && g.pace?.status === 'behind';
   function statusStrip(g, greeting, tabs, road) {
     const name = ui.host.firstName().trim();
     const date=new Date(g.asOf+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
     const mast='<div class="th-mast"><a class="th-brand" href="/" aria-label="Medspa Milestone home"><span class="th-brand-mark" aria-hidden="true"></span></a>'+tabs+'<div class="th-tools">'+(ui.searchButton?ui.searchButton():'')+ui.profileMenu(g)+'</div></div>';
     if(road)return '<header class="th-strip is-road">'+mast+'<h1 class="rd-sr">My Road</h1></header>';
     return '<header class="th-strip">'+mast+
-      '<h1>'+esc(greeting)+(name?', '+esc(name):'')+'</h1><div class="th-date-line"><time datetime="'+esc(g.asOf)+'">'+esc(date)+'</time><span aria-hidden="true">•</span><button type="button" class="th-launch-date" data-cx="date">'+(g.openingDate?'Launch '+esc(ui.host.fmt(g.openingDate,'short')):'Set launch date')+'</button></div></header>';
+      '<h1>'+esc(greeting)+(name?', '+esc(name):'')+'</h1><div class="th-date-line"><time datetime="'+esc(g.asOf)+'">'+esc(date)+'</time><span aria-hidden="true">•</span><button type="button" class="th-launch-date" data-cx="date">'+(g.openingDate?'Launch '+esc(ui.host.fmt(g.openingDate,'short')):'Set launch date')+'</button>'+(behind(g)?'<button type="button" class="th-behind" data-cx="date" aria-label="'+esc('A bit behind your launch date. '+(g.pace.text||''))+'">A bit behind <span aria-hidden="true">›</span></button>':'')+'</div></header>';
   }
   const staircase = g => ui.homeStairs(g, ui.host.recall('home:view')||'');
   ui.actions.finishToday = id => {
@@ -617,6 +620,7 @@
     // (My Foundation) is lit, its card takes the place of Start your Vision (foundation-00.js; her picks and anything dated
     // today still lead). A plan already past its first step keeps its own card; the dial on My Road shows Candle 00 there.
     const road=period==='journey';
+    if(!road)ui.homeStairs.seen?.(g);
     return '<div class="th-home" data-view="'+period+'">'+statusStrip(g,greeting,tabs,road)+
       (road?'<div class="tj-journey mr-road" data-launch-journey>'+myRoad(g,t)+'</div>':((!t.picks.length&&firstDay(g))||todayCard(g,t))+weekRow(g)+suiteCard(g))+installTip(g)+'</div>';
   };

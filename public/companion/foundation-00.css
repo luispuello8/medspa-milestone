@@ -92,16 +92,8 @@
 .f00-meter i{flex:1;height:5px;border-radius:99px;background:#efe7dd}
 .f00-meter i.is-done{background:#d99b4e}
 
-/* My Road: Candle 00 as one slim line at the top of the dial, above the seven. The dial stays compact (200px at most,
-   Build 165), so the line is 28px tall and its tap area reaches past it (::after) without moving anything. */
-.th-home .hs-dial .f00-badge{position:relative;display:flex;align-items:center;gap:6px;width:100%;min-height:28px;margin:-4px 0;padding:0 2px 4px;border:0;border-bottom:1px solid #fffaf51a;border-radius:0;background:none;color:#fbf3e8d9;font:600 12.5px/1.2 var(--font-ui,"Plus Jakarta Sans",sans-serif);text-align:left;cursor:pointer;box-sizing:border-box}
-.th-home .hs-dial .f00-badge::after{content:"";position:absolute;inset:-8px 0 -4px}
-.f00-badge b{color:#e6a954;font-weight:700;font-variant-numeric:tabular-nums}
-.f00-badge-flame{display:grid;place-items:center;width:18px;height:22px;flex:none}
-.f00-badge small{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:12px;color:#fbf3e8bf;font-weight:600}
-.th-home .hs-dial .f00-badge.is-lit{border-bottom-color:#e6a95440}
-.f00-badge.is-lit small{color:#e6a954}
-.f00-badge-go{flex:none;opacity:.6;font-size:15px}
+/* My Road: Candle 00 is the first big candle on the card (Build 180); home-stairs and road-suite.css draw it like the
+   seven. Only its landing glow is its own. */
 .f00-badge.is-landed .f00-badge-flame{animation:f00-land 1.4s ease-out}
 @keyframes f00-land{0%{filter:none;transform:scale(1)}25%{filter:drop-shadow(0 0 8px #f3c669);transform:scale(1.25)}100%{filter:none;transform:scale(1)}}
 .f00-flyer{position:fixed;z-index:1000;left:0;top:0;pointer-events:none;filter:drop-shadow(0 0 10px #f3c669)}

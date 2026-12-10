@@ -544,12 +544,16 @@
       '<div class="tc-actions"><button type="button" class="cx-button primary fl-primary" data-cx="foundation00" data-id="">' + esc(title) + '</button></div></article></section>';
   };
   /* A small line at the top of My Road's dial: Candle 00 before the seven. */
-  ui.foundation00Badge = g => {
+  /* Build 180 (Lu, December 9: "lets just focus the card just being the candle"): Candle 00 is the first of the big
+     candles on My Road's card, drawn like the seven: its flame, its name and a thin bar. How many of the eight she has
+     answered is in its spoken label, not on the card. o.current: it is the candle she is on. o.finish: its moment of
+     lighting is playing (home-stairs.js ui.homeStairs.finish: a class, a style and the check), so the ceremony's
+     flight lands on it, a check draws and it folds into Completed. */
+  ui.foundation00Badge = (g, o = {}) => {
     if (!host()) return '';
-    const p = progress(g), lit = p.done;
-    const state = lit ? 'Set' : p.answered + ' of ' + TOTAL;
-    return '<button type="button" class="f00-badge' + (lit ? ' is-lit' : '') + '" data-cx="foundation00Badge" data-id="" aria-label="Candle 00, My Foundation, ' + esc(lit ? 'set' : p.answered + ' of ' + TOTAL + ' answered') + '">' +
-      '<span class="f00-badge-flame">' + FLAME(lit, 18) + '</span><b>00</b><span class="f00-badge-name">Foundation</span><small>' + esc(state) + (lit ? ' ' + TICK : '') + '</small><span class="f00-badge-go" aria-hidden="true">›</span></button>';
+    const p = progress(g), lit = p.done, started = !lit && p.answered > 0, pct = lit ? 100 : Math.round(100 * p.answered / TOTAL), fin = o.finish, current = o.current;
+    return '<button type="button" class="hs-pillar f00-badge' + (lit ? ' is-lit is-done' : '') + (started ? ' is-started' : '') + (current ? ' is-current' : '') + (fin ? fin.cls : '') + '" data-candle="foundation" data-cx="foundation00Badge" data-id="" aria-label="Candle 00, My Foundation, ' + esc(fin ? 'just lit' : lit ? 'set' : p.answered + ' of ' + TOTAL + ' answered') + '"' + (current ? ' aria-current="step"' : '') + (fin ? fin.style : '') + '>' +
+      '<span class="hs-flame f00-badge-flame">' + FLAME(lit || started, 18) + '</span><strong>Foundation</strong><span class="hs-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span>' + (fin ? fin.check : '') + '</button>';
   };
   /* data-id: '' (the summary once lit, else the first open question), 'resume', 'reveal', 'walk' (every question in
      order, then the ceremony, even when lit) or a question number 0-7 (that question alone: Save returns her to the

@@ -133,7 +133,10 @@ async function journey(browser, embedded) {
     const card=(await page.locator('.th-home .tc-starter').first().getAttribute('data-id')).replace(/^task:/,'').replace(/@.*$/,'');
     assert.equal(await page.evaluate(id=>MMConnected.G.milestoneItem(MMConnected.guide(),id).tile,card),'business','one Business task on Today');
     await page.locator('[data-cx=todayPeriod][data-id=journey]').click();
-    await page.locator('.hs-pillar[data-id=business][aria-current=step]').waitFor();
+    // Build 181: Candle 00 comes first. She has not set her foundation in this walk, so it is Up next on the card, leading
+    // to the next candle; Business comes later.
+    await page.locator('.hs-stairs > [data-candle=foundation]:first-child').waitFor();
+    assert.match(await page.locator('.hs-title').innerText(),/^Up next\s*00\s*My Foundation$/i);
     await page.locator('[data-cx=todayPeriod][data-id=today]').click();
     console.log('375 × 812, landing and Foundation through Vision, two menu prices, Profits and one Business task on Today: '+Math.round((Date.now()-started)/1000)+' seconds of scripted browser interaction.');
   }

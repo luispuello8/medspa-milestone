@@ -68,9 +68,9 @@ const shots = process.env.SHOTS || '';
           title: now ? g.roadmap.items.find(i => i.id === now).title : '',
           meta: Object.fromEntries(ch.steps.ready.map(r => [r.id, g.sheet.tasks[r.id]?.meta || (r.minutes ? 'About ' + r.minutes + ' min' : '')]))};
       }, id);
-      // The dial shows four candles and this one is pressed.
-      assert.equal(await page.locator('.hs-dial .hs-pillar').count(), 4);
-      assert.equal(await page.locator('.hs-pillar[aria-pressed=true]').getAttribute('data-id'), id);
+      // Build 181: the card shows two candles (the lit ones under Completed); this one's steps are under it.
+      assert.equal(await page.locator('.hs-dial .hs-pillar').count(), await page.evaluate(() => Math.min(2, 7 - MMCompanionHost.guide().homeJourney.lit)));
+      assert.equal(await page.locator('.mr-chapter').getAttribute('data-chapter'), id);
       // 1. Where she is: the milestone's number and name head its steps, with what is left. The page has one title,
       // My Road, for screen readers (no header repeating the tab name).
       assert.equal((await chapter.locator('header h2').innerText()).trim(), String(want.n).padStart(2, '0') + ' · ' + want.label);
