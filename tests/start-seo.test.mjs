@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { keepOutOfSearch } from '../server/plan-worker.mjs';
 
-const read = f => fs.readFileSync(new URL('../public/' + f, import.meta.url), 'utf8');
+const read = f => fs.readFileSync(new URL('../public/' + f, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const html = read('start.html');
 const tag = re => (html.match(re) || [])[1];
 
