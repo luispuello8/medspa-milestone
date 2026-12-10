@@ -16,6 +16,31 @@
   },
   "builds": [
     {
+      "build": 201,
+      "date": "2026-12-10",
+      "by": "Claude",
+      "title": "/start: founder story draft, refund answer, policy links, no repeats",
+      "review": "founder",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "Why I built this: a short founder story from Lu with a photo spot, marked \"Draft for Lu to confirm\". It shows on test only; everywhere else the current words stay.",
+        "Questions: \"What if it's not right for me?\" with the 14-day full refund, in the same words as the refund policy draft.",
+        "Footer: Privacy, Terms and Refunds links.",
+        "The six parts of the plan show once, in the PDF picture (the list beside it repeated them).",
+        "The dark band no longer repeats \"nobody taught you\"; Ember's card stands alone there."
+      ],
+      "known": [
+        "Test only. The founder story waits for Lu's words and photo. The policy pages are drafts with blanks to fill."
+      ],
+      "toTest": [
+        "On your phone, scroll test /start to Why I built this: read the story and say what to change.",
+        "Tap Privacy, Terms and Refunds at the bottom.",
+        "Open the questions: the refund answer is there."
+      ]
+    },
+    {
       "build": 200,
       "date": "2026-12-10",
       "by": "Claude",

@@ -191,7 +191,9 @@ async function check(browser, width) {
   assert.equal(await page.locator('#ch-n').textContent(), '$140');
   assert.equal(await page.locator('#ch-gear').textContent(), '+$1,999 est.');
   assert.match(await page.locator('#ch-name').textContent(), /Hydro Facial/);
-  assert.equal(await page.locator('.pdf-list li').count(), 6);
+  assert.equal(await page.locator('.pdf-toc li').count(), 6, 'the six plan parts, shown once in the PDF picture');
+  assert.equal(await page.locator('#why-team').isVisible(), true, 'the founder draft stays off every host but test');
+  assert.equal(await page.locator('#why-founder').isVisible(), false);
   assert.deepEqual(await visibleImages(), [], 'images that did not load in the new sections');
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, 'sideways scroll in the new sections');
 

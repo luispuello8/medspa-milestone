@@ -1,0 +1,2 @@
+  assert.equal(await page.locator('.pdf-toc li').count(), 6, 'the six plan parts, shown once in the PDF picture');
+  assert.equal(await page.locator('

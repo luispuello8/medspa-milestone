@@ -3165,3 +3165,10 @@ Lu approved the free Mini Opening Plan and complete funnel tracking (conversion 
 
 `font: … inherit` shorthand is invalid, so the link and sheet buttons fell back to the browser font and the link wrapped. Now separate font properties; link tap height about 40 px.
 Found while checking Build 199 live: Turnstile on test.medspamilestone.com answers error 110200 (unknown domain) for both `mini_plan` and `save_plan`. The widget's hostname list in Cloudflare needs test.medspamilestone.com (Lu's dashboard). Until then neither the Mini Plan nor "Send me a link" can send on test.
+
+### Claude | Build 201: /start founder draft, refund answer, policy links, no repeats (December 10)
+
+- Founder story `#why-founder` (draft tag, initials where the photo goes) shows only on `FOUNDER_DRAFT_HOSTS` (test); `#why-team` (the old copy) everywhere else. When Lu confirms: put the photo in `.founder-photo`, drop the tag and the old block, remove the host switch.
+- FAQ "What if it's not right for me?" (matches public/refund.html). Footer `.legal-links` to /privacy, /terms, /refund.
+- `.pdf-list` removed (the PDF picture lists the six parts, now with an aria-label). Dark band: chaos cards removed, Ember card alone (`.ember-solo`).
+- Walk: `.pdf-toc li` = 6, founder draft hidden off test.
