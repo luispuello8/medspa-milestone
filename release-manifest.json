@@ -16,6 +16,25 @@
   },
   "builds": [
     {
+      "build": 187,
+      "date": "2026-12-09",
+      "by": "Claude",
+      "title": "Our logo on the /start page",
+      "review": "founder",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "The /start header shows the official Medspa Milestone logo (the same picture as the website), not a drawn icon. The social preview picture and the search data use it too."
+      ],
+      "known": [
+        "Not live on medspamilestone.com yet."
+      ],
+      "toTest": [
+        "Open test.medspamilestone.com/start: the logo is top left."
+      ]
+    },
+    {
       "build": 186,
       "date": "2026-12-09",
       "by": "Claude",

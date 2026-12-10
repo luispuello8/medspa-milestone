@@ -3072,3 +3072,7 @@ Checks: 868 unit tests, guide and release validation, and the /start walk in Chr
 ### Claude | Build 186: the /start landing page, ready for Google (December 9)
 
 **Spec** Lu, December 9: "this our landing page... ensure it has the proper domain like medspamilestone/start... make sure it's indexable". `public/start.html` is Lu's Landing Page design, Tailwind compiled into the page (no CDN), the mock checkout and preview bar removed, buy buttons to `/assessment?src=` until `STRIPE_LINK` is set. SEO: canonical https://medspamilestone.com/start, robots index, Open Graph and Twitter with `images/social/start-1200x630.png`, JSON-LD (Organization, WebSite, WebPage, Product with the $89 Offer). `public/robots.txt` and `public/sitemap.xml` added. `server/plan-worker.mjs` wraps every answer with `keepOutOfSearch` (X-Robots-Tag: noindex, nofollow unless PLAN_ORIGIN is the website); `public/_headers` does the same for static files on test and the app. Tests: `tests/start-seo.test.mjs`, `tests/browser/start-page.cjs` (rewritten for the new page). The website (master) is not deployed: publishing /start there waits for Lu's yes and a Stripe Payment Link.
+
+### Claude | Build 187: our logo on /start (December 9)
+
+**Spec** Lu: "our logo is not there". The header's drawn staircase icon is replaced by `/images/medspa-milestone-logo.png` (44 px tall, no link: the page keeps no exits but the buy button). Organization logo in JSON-LD and the social preview use it too. `tests/start-seo.test.mjs` checks the header logo.
