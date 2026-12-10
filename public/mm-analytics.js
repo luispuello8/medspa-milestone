@@ -10,7 +10,10 @@
  *   - every page visit, with the video it came from (?src=reel01 etc., remembered for the visit)
  *   - "cta-click" when she taps a sign-up button (data-bridge-cta, data-buy, or any data-track="name")
  *   - anything a page reports with window.mmTrack('email-signup') or mmTrack('checkout-start')
- * Never send names, emails, notes or what she typed. Only button names and the src tag.
+ *   - every event carries device (phone / tablet / desktop by screen width, Build 199)
+ * Funnel events (docs/funnel-tracking.md): demo-use, mini-plan-open (cta-click), mini-plan-sent, checkout-start,
+ *   purchase, onboarding-start, plan-saved.
+ * Never send names, emails, notes or what she typed. Only button names, the src tag and the device.
  */
 (function () {
   if (typeof window === 'undefined' || typeof document === 'undefined' || typeof location === 'undefined') return;
@@ -29,9 +32,11 @@
     if (src) sessionStorage.setItem(KEY, src); else src = sessionStorage.getItem(KEY) || '';
   } catch (e) {}
   src = src || 'direct';
+  var device = 'desktop';
+  try { device = matchMedia('(max-width:639px)').matches ? 'phone' : matchMedia('(max-width:1023px)').matches ? 'tablet' : 'desktop'; } catch (e) {}
 
   function send(name, data) {
-    var d = { src: src, host: host, page: location.pathname };
+    var d = { src: src, device: device, host: host, page: location.pathname };
     if (data) for (var k in data) if (Object.prototype.hasOwnProperty.call(data, k)) d[k] = String(data[k]).slice(0, 60);
     if (window.umami && window.umami.track) window.umami.track(name, d); else queue.push([name, data]);
   }
@@ -42,7 +47,7 @@
   s.src = 'https://cloud.umami.is/script.js';
   s.setAttribute('data-website-id', site);
   s.onload = function () {
-    try { if (window.umami.identify) window.umami.identify({ src: src }); } catch (e) {}
+    try { if (window.umami.identify) window.umami.identify({ src: src, device: device }); } catch (e) {}
     var q = queue; queue = [];
     q.forEach(function (e) { send(e[0], e[1]); });
   };

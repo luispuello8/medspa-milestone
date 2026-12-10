@@ -15,6 +15,7 @@
     "research:report": "node scripts/knowledge-center.mjs",
     "research:review": "node scripts/knowledge-center.mjs --review",
     "release:check": "node scripts/release.mjs check",
-    "deploy:test": "node scripts/release.mjs deploy test"
+    "deploy:test": "node scripts/release.mjs deploy test",
+    "funnel": "node scripts/funnel.mjs"
   }
 }

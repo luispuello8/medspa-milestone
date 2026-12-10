@@ -3149,3 +3149,14 @@ Checks: 868 unit tests, guide and release validation, and the /start walk in Chr
 ### Claude | Build 198: a paid plan saves from the app (December 10)
 
 The live end-to-end run of Build 197 (Stripe test card, real webhook, /welcome) showed launch-app.js sends a finished plan straight to /companion, so plan-access.js never ran. `public/companion.js` `connectOnline()` now calls `buyerSave()` when there is no plan session: `/api/buy/me`, then `/api/buy/attach` once with `{answers (compatibleAnswers defaults), work:{guide: G.shareable(guide)}}`, toast, `mmTrack('plan-saved')`, then the normal online copy. companion.js ?v=198.
+
+### Claude | Build 199: free Mini Opening Plan and funnel tracking (December 10)
+
+Lu approved the free Mini Opening Plan and complete funnel tracking (conversion role).
+- `public/start-scenarios.js` (new): the three sample practices, moved out of start.html, plus `MMStartPlan.mini(id, weeklyVisits[])`. Loaded by /start and imported by the worker, so the email and the page share one copy.
+- `server/mini-plan.mjs` (new): `POST /api/mini-plan` (same origin, Turnstile action `mini_plan`, 10 an hour per network, one email per address per 10 minutes and 3 a day) stores a row in `mini_plan_leads` (migration 0007) and sends `renderMiniPlanEmail`. Only the practice and visits come from the page; the numbers are worked on the server. `POST /api/mini-plan/unsubscribe` from `public/unsubscribe.html#t=` (a page button, so link scanners change nothing).
+- /start: quiet link under the calculator button, shown only when `/api/plan/status` is available; bottom sheet with email, unticked tips box, Turnstile (interaction-only). Events `demo-use`, `mini-plan-sent`; buy button `buy-mini-plan` in the sent state.
+- `public/mm-analytics.js` ?v=3: every event carries `device`.
+- `scripts/funnel.mjs` (`npm run -s funnel`): leads and purchases by src and device, refunds, saved plans, email-assisted purchases, from D1. `docs/funnel-tracking.md`.
+
+**Tests** `tests/mini-plan.test.mjs` (4). Unit 900.

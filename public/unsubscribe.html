@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Stop emails · Medspa Milestone</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Build 199: stop Mini Plan emails. Same look as /welcome. Brand per Lu's brief: plum #583146, cream #FCF8F3, champagne #C9A05F, rose #9A5667, sage #64795D. */
+  :root{--plum:#583146;--cream:#FCF8F3;--gold:#C9A05F;--rose:#9A5667;--sage:#64795D;--ink:#2A1D23;--soft:#6D5F65;--line:#EADFD6}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif}
+  header{display:flex;justify-content:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+  header img{height:42px;width:auto;display:block}
+  main{max-width:520px;margin:0 auto;padding:26px 18px 48px}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);margin:0 0 6px}
+  h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(32px,8vw,42px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+  h1 i{color:var(--plum)}
+  .lede{color:var(--soft);margin:0 0 18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:6px 16px;margin:0 0 18px}
+  .row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #F1E8E1;font-size:15px}
+  .row:first-child{border-top:0}.row span{color:var(--soft)}.row b{text-align:right}
+  ol{list-style:none;padding:0;margin:0 0 20px;counter-reset:s}
+  ol li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;padding:8px 0}
+  ol li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--plum);color:var(--cream);font-weight:700;font-size:14px;display:grid;place-items:center}
+  .btn{display:block;width:100%;text-align:center;background:var(--plum);color:var(--cream);border:0;border-radius:14px;padding:16px 18px;font:700 17px/1.2 inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+  .btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .fine{font-size:13px;color:var(--soft);text-align:center;margin:10px 0 0}
+  .ember{display:flex;gap:12px;align-items:center;background:#F6ECEE;border-radius:14px;padding:12px 14px;margin:0 0 18px;font-size:14.5px}
+  .ember img{width:44px;height:44px;border-radius:50%;flex:none;box-shadow:0 0 0 3px rgba(201,160,95,.35)}
+  .spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--plum);margin:30px auto 14px;animation:r 1s linear infinite}
+  @keyframes r{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.spin{animation:none}}
+  .center{text-align:center}
+  a{color:var(--plum)}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><a href="/start" aria-label="Medspa Milestone"><img src="/images/medspa-milestone-logo-clear.png" width="230" height="166" alt="Medspa Milestone"></a></header>
+<main class="center">
+  <section id="ask">
+    <p class="eyebrow">Emails</p>
+    <h1>Stop our emails?</h1>
+    <p class="lede">You will get nothing more from us at this address. Your Mini Plan email stays yours.</p>
+    <button class="btn" id="stop" type="button">Stop emails</button>
+    <p class="fine" id="msg" role="status" aria-live="polite"></p>
+  </section>
+  <section id="done" hidden>
+    <p class="eyebrow">Done</p>
+    <h1>You won't hear from us again.</h1>
+    <p class="lede">Changed your mind? Ask for a new Mini Plan on <a href="/start">the opening page</a>.</p>
+  </section>
+</main>
+<script>
+  /* The token sits after # so it never reaches a server log. A link scanner that opens this page changes nothing: only the button does. */
+  (function () {
+    var token = (location.hash.match(/[#&]t=([a-f0-9]{64})/) || [])[1] || "";
+    var btn = document.getElementById("stop"), msg = document.getElementById("msg");
+    if (!token) { btn.hidden = true; msg.textContent = "This link is not complete. Write to support@medspamilestone.com and we will stop them for you."; return; }
+    btn.addEventListener("click", function () {
+      btn.disabled = true; msg.textContent = "One moment…";
+      fetch("/api/mini-plan/unsubscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token: token }) })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (x) {
+          if (x.ok) { document.getElementById("ask").hidden = true; document.getElementById("done").hidden = false; history.replaceState(null, "", location.pathname); return; }
+          btn.disabled = false; msg.textContent = (x.j && x.j.error) || "That did not work. Try again.";
+        })
+        .catch(function () { btn.disabled = false; msg.textContent = "No connection. Try again."; });
+    });
+  })();
+</script>
+</body>
+</html>

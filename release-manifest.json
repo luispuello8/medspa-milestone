@@ -16,6 +16,30 @@
   },
   "builds": [
     {
+      "build": 199,
+      "date": "2026-12-10",
+      "by": "Claude",
+      "title": "Free Mini Opening Plan by email, and the funnel counted",
+      "review": "founder",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "Under the calculator on /start, a quiet link: \"Not ready yet? Email me my free Mini Plan\". It opens a small sheet: her email, an unticked box for opening tips, and one button. No popup ever opens by itself.",
+        "The email shows her sample practice as she left it: monthly bills, what she would keep, the visits a week that cover the bills, and three first steps, with a button back to the $89 plan.",
+        "The server works the numbers itself from the same sample practices as the page (one shared file now), so the email always matches the screen.",
+        "Every visitor count now says phone, tablet or desktop, and the page counts when she first uses the calculator. npm run funnel shows leads and purchases by source and device."
+      ],
+      "known": [
+        "Test only. The link shows only where the site can send the email, so the website keeps its current page.",
+        "Opening tips are only recorded as a choice. Nothing sends tips yet."
+      ],
+      "toTest": [
+        "On your phone, open test /start, move a slider, tap \"Not ready yet? Email me my free Mini Plan\", enter your email and send. The email should match the numbers on screen.",
+        "Tap Stop emails in the email (only when you ticked tips) and press the button on that page."
+      ]
+    },
+    {
       "build": 198,
       "date": "2026-12-10",
       "by": "Claude",
@@ -27,8 +51,12 @@
       "whatsNew": [
         "The questions hand a finished plan straight to the app, so the app now does the save: when she has paid on this browser and is not signed in yet, her plan saves to her account once (\"Saved to your account. Your 12 months start today.\") and then stays in step online as usual."
       ],
-      "known": ["Test only."],
-      "toTest": ["Buy on test with 4242 4242 4242 4242, tap Build my plan, answer the questions: the app shows Saved to your account."]
+      "known": [
+        "Test only."
+      ],
+      "toTest": [
+        "Buy on test with 4242 4242 4242 4242, tap Build my plan, answer the questions: the app shows Saved to your account."
+      ]
     },
     {
       "build": 197,

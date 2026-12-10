@@ -1,0 +1,79 @@
+/* The free Mini Opening Plan from /start (Build 199).
+ *
+ * The path:
+ *   /start "Email me my free Mini Plan" -> sheet (email, optional tips box, Turnstile "mini_plan")
+ *   -> POST /api/mini-plan {email, scenario, visits[], device, src, tips, token}
+ *   -> the server works the numbers itself from public/start-scenarios.js (the page's own sample practices)
+ *   -> a row in mini_plan_leads + one email (renderMiniPlanEmail).
+ * The page's numbers are never trusted: only the sample practice and the weekly visits are taken, and clamped.
+ * Tips are a separate, unticked choice. The email never adds her to anything else.
+ * Unsubscribe: /unsubscribe#t=TOKEN posts to /api/mini-plan/unsubscribe (a link scanner opening the page changes nothing).
+ * One email per address per 10 minutes, at most 3 a day; 10 requests an hour per network.
+ */
+import '../public/start-scenarios.js';
+import { renderMiniPlanEmail } from './sales-email.mjs';
+
+const MIN = 60000, DAY = 86400000;
+const q = (env, sql, ...args) => env.DB.prepare(sql).bind(...args);
+const EMAIL = /^[^\s@<>"',;]{1,64}@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
+
+async function challenge(req, env, token) {
+  if (typeof token !== 'string' || !token || token.length > 2048) return false;
+  const params = new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token, remoteip: req.headers.get('CF-Connecting-IP') || '' });
+  const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: params });
+  if (!r.ok) return false;
+  const v = await r.json();
+  return v.success === true && v.hostname === new URL(env.PLAN_ORIGIN).hostname && v.action === 'mini_plan';
+}
+
+/* The plan she gets, worked out here from the scenario and visits only. */
+export function miniPlanFor(scenario, visits) {
+  const list = Array.isArray(visits) ? visits.slice(0, 6).map(v => (typeof v === 'number' && isFinite(v) ? Math.round(v * 10) / 10 : NaN)) : [];
+  return globalThis.MMStartPlan.mini(scenario, list);
+}
+
+export async function handleMiniPlan(req, env, ctx, path, t) {
+  if (req.method !== 'POST') return t.json({ error: 'Method not allowed.' }, 405);
+  if (req.headers.get('Origin') !== env.PLAN_ORIGIN) return t.json({ error: 'Invalid origin.' }, 403);
+  const ip = req.headers.get('CF-Connecting-IP') || 'unknown';
+  if (!await t.rate(env, 'mini:' + ip, path === '/api/mini-plan/unsubscribe' ? 30 : 10)) return t.json({ error: 'Too many tries. Try again in an hour.' }, 429);
+  let b;
+  try { b = await t.body(req); } catch { return t.json({ error: 'Invalid request.' }, 400); }
+
+  if (path === '/api/mini-plan/unsubscribe') {
+    const token = typeof b.token === 'string' && /^[a-f0-9]{64}$/.test(b.token) ? b.token : '';
+    if (!token) return t.json({ error: 'Invalid link.' }, 400);
+    const row = await q(env, 'UPDATE mini_plan_leads SET tips_consent=0,unsubscribed_at=COALESCE(unsubscribed_at,?) WHERE unsubscribe_hash=? RETURNING email', Date.now(), await t.hash(token)).first();
+    if (row) await q(env, 'UPDATE mini_plan_leads SET tips_consent=0,unsubscribed_at=COALESCE(unsubscribed_at,?) WHERE email=?', Date.now(), row.email).run();
+    return row ? t.json({ ok: true }) : t.json({ error: 'This link is not valid.' }, 404);
+  }
+  if (path !== '/api/mini-plan') return t.json({ error: 'Not found.' }, 404);
+
+  const email = typeof b.email === 'string' ? b.email.trim() : '';
+  if (email.length > 254 || !EMAIL.test(email)) return t.json({ error: 'Check your email address.' }, 400);
+  const plan = miniPlanFor(b.scenario, b.visits);
+  if (!plan) return t.json({ error: 'Pick a sample practice first.' }, 400);
+  if (!await challenge(req, env, b.token)) return t.json({ error: 'Verification failed. Try again.', retry: true }, 403);
+
+  const now = Date.now();
+  const recent = await q(env, 'SELECT COUNT(*) AS n, MAX(created_at) AS last FROM mini_plan_leads WHERE email=? AND created_at>?', email, now - DAY).first();
+  if (recent.last && recent.last > now - 10 * MIN) return t.json({ ok: true, again: true });   // already on its way
+  if (recent.n >= 3) return t.json({ ok: true, again: true });
+
+  const tips = b.tips === true ? 1 : 0;
+  const src = typeof b.src === 'string' ? b.src.toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40) : '';
+  const device = ['phone', 'tablet', 'desktop'].includes(b.device) ? b.device : '';
+  const token = t.rand(), id = crypto.randomUUID();
+  await q(env, 'INSERT INTO mini_plan_leads(id,email,src,scenario,visits,device,tips_consent,consent_at,unsubscribe_hash,created_at) VALUES(?,?,?,?,?,?,?,?,?,?)',
+    id, email, src || null, plan.id, plan.rows.map(r => Math.round(r.weekly * 10)).join('-'), device || null, tips, tips ? now : null, await t.hash(token), now).run();
+
+  const support = env.SUPPORT_EMAIL || 'support@medspamilestone.com';
+  const mail = renderMiniPlanEmail({ plan, startLink: env.PLAN_ORIGIN + '/start?src=mini-plan-email', unsubscribeLink: env.PLAN_ORIGIN + '/unsubscribe#t=' + token, support, tips: !!tips });
+  const r = await fetch('https://api.resend.com/emails', {
+    method: 'POST', headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json', 'Idempotency-Key': 'mini-' + id },
+    body: JSON.stringify({ from: env.PLAN_FROM_EMAIL, to: [email], reply_to: support, subject: mail.subject, html: mail.html, text: mail.text })
+  });
+  if (!r.ok) return t.json({ error: 'We could not send the email right now. Try again in a minute.' }, 502);
+  await q(env, 'UPDATE mini_plan_leads SET sent_at=? WHERE id=?', Date.now(), id).run();
+  return t.json({ ok: true, plan: { label: plan.label, coverPerWeek: plan.coverPerWeek } });
+}
