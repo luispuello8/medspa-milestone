@@ -62,8 +62,6 @@ function founder(f, paidBed) {
     await suite(page, 'inventory');
     const inv = page.locator('#stage [data-suite-inventory]');
     await inv.waitFor();
-    const more = inv.locator('[data-list=gear]');
-    if (await more.count() && !(await more.evaluate(el => el.open))) await more.locator('summary').click();
     return inv;
   };
 
@@ -96,8 +94,6 @@ function founder(f, paidBed) {
     // Her list.
     let inv = await inventory();
     assert.match(await text(inv.locator('[data-id="' + BED + '"]')), /Treatment bed.*Suite provides.*In Suite B/i);
-    const gearList=inv.locator('[data-list=gear]');
-    if(await gearList.evaluate(el=>el.open))await gearList.locator('summary').click();
     if(shots)await page.locator('.c-toast').waitFor({state:'detached'});
     await shot('1-inventory');
     await closeAll();

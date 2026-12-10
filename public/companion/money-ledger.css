@@ -60,7 +60,6 @@ html[data-tab=money] body{background:#faf6f0}.ml-money{max-width:680px;margin:au
 .pf-controls label{border-radius:99px;padding:2px 14px}
 .ml-money .mm-target-pulse{border-radius:10px}
 @media (prefers-reduced-motion:reduce){.ml-donut circle[stroke]{transition:none}}
-.ml-cta #pf-save[disabled]{background:#e4ede0;color:#3b5a43;border:1px solid #b8c9b9;opacity:1}
 
 /* Build 103 (the founder's approved mockup): chapters that fold, picture rows, and the new type tried on Money first.
    Cormorant Garamond for titles and figures, Plus Jakarta Sans for the rest; the app keeps Playfair and Inter elsewhere. */

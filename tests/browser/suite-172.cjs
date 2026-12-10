@@ -151,24 +151,22 @@ async function suppliersEmpty(browser, f) {
   } finally { await page.close(); }
 }
 
-// 4. Her open lists survive a visit to another tab; a reload reopens the part she left.
+// 4. The part she left survives a visit to another tab and a reload. Build 179: Inventory shows every row, no folds.
 async function remembers(browser, f) {
   const page = await open(browser, f);
   try {
     await page.suite('inventory');
-    const more = page.locator('#stage [data-suite-pane=inventory] details.oi-more').first();
-    assert.ok(await more.count(), 'Inventory has a longer list to open');
-    const list = await more.getAttribute('data-list');
-    await more.locator(':scope > summary').click();
-    await page.calm();
-    assert.equal(await more.evaluate(d => d.open), true);
+    assert.equal(await page.locator('#stage [data-suite-pane=inventory] details.oi-more').count(), 0, 'no Show more: the filter narrows the list');
+    const rows = await page.locator('#stage [data-suite-pane=inventory] .oi-row').count();
+    assert.ok(rows > 3, 'every row shows');
+    assert.equal(await page.locator('#stage [data-suite-pane=inventory] .oi-row .oi-placeholder').count(), 0, 'every row has a picture');
     await page.locator('nav [data-v=money]').click();
     await page.calm();
     await page.locator('nav [data-v=suite]').click();
     await page.locator('#stage [data-suite-pane]').waitFor();
     await page.calm();
     assert.equal(await page.locator('#stage [data-suite-pane]').getAttribute('data-suite-pane'), 'inventory', 'My Suite comes back on Inventory');
-    assert.equal(await page.locator('#stage details.oi-more[data-list="' + list + '"]').evaluate(d => d.open), true, 'the list she opened is still open after another tab');
+    assert.equal(await page.locator('#stage [data-suite-pane=inventory] .oi-row').count(), rows, 'the same rows after another tab');
     await page.reload();
     await page.locator('nav [data-v=suite]').click();
     await page.locator('#stage [data-suite-pane]').waitFor();

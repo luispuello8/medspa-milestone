@@ -225,6 +225,8 @@
   /* One card under the week (Build 165, the founder's dial-pad brief): My Suite, with what is done in each of its three
      parts. Counts are real or left out (unknown is not zero). The three old rows now live in the My Suite tab. */
   function suiteCard(g){
+    // Build 179: once her suite is done the card leaves Home; the My Suite tab stays on the bar.
+    if(ui.suiteDone&&ui.suiteDone(g))return '';
     const s=ui.suiteCounts?ui.suiteCounts(g):{};
     const bits=[s.safety?.text||'',s.items?.total?s.items.have+'/'+s.items.total+' items':'',s.suppliers?s.suppliers+(s.suppliers===1?' supplier':' suppliers'):''].filter(Boolean);
     return '<button type="button" class="tc-row tc-suite" data-cx="suiteOpen" data-id=""><span class="tc-icon fl-medallion">'+ICON.shield+'</span><span><strong>My Suite</strong><small>'+esc(bits.join(' · ')||'Safety, room and suppliers in one place')+'</small></span><span aria-hidden="true">›</span></button>';

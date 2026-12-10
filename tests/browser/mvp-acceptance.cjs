@@ -229,7 +229,6 @@ function founder(f) {
     await check(3, 'The bed shows Provided by Suite B; the towels stay Already own', async () => {
       await suite(page, 'inventory');
       const inv = page.locator('#stage [data-suite-inventory]');
-      await inv.locator('[data-list=gear] summary').click();
       assert.match(await text(inv.locator('[data-id="preset:gear_linens"]')),/Linens.*I own this.*At home/i);
       assert.match(await text(inv.locator('[data-id="preset:gear_bed"]')),/Treatment bed.*Suite provides.*In Suite B/i);
       await shot('3-inventory');
@@ -302,7 +301,6 @@ function founder(f) {
       const inv = page.locator('#stage [data-suite-inventory]');
       const item = inv.locator('[data-id="delivery:skincare"]');
       await item.waitFor({state:'attached'});
-      if(!await item.isVisible())await inv.locator('[data-list=products] summary').click();
       await item.click();
       await sheet().locator('label:has([name=have][value=yes])').click();await sheet().locator('label:has([value=in_suite])').click();
       return 'Opened the delivery and selected Suite B';
@@ -317,7 +315,6 @@ function founder(f) {
       await page.reload();await suite(page, 'inventory');
       const inv=page.locator('#stage [data-suite-inventory]'), item=inv.locator('[data-id="delivery:skincare"]');
       await item.waitFor({state:'attached'});
-      if(!await item.isVisible())await inv.locator('[data-list=products] summary').click();
       assert.equal(await item.count(),1);
       assert.match(await text(item),/In Suite B/i);
       await item.click();await sheet().getByText('More details',{exact:true}).click();

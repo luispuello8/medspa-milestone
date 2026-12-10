@@ -1,5 +1,7 @@
 /* Money: To open · Monthly · Profits (the founder's mockups, December 4). It reads the engine's `money.board` and
-   `G.profits`; every figure is the engine's. Pane, open rows and the Profits sandbox are presentation state.
+   `G.profits`; every figure is the engine's. Pane, open rows and the Profits sliders are presentation state.
+   Build 179 (the founder, December 9: "everything should always be saving to the account"): a price or a time typed
+   on Profits is saved to My Menu as she leaves the field, with Undo. There is no save card.
    Build 98 (the founder's brief, "Polish layer"): the donut's arcs glide (250 ms) and the big totals roll (220 ms)
    from what she saw last; with reduced motion both simply change. Group labels and "Needed for" are links to where
    the cost comes from, "I own this" moves a room or device purchase to Owned or provided, and Profits saves with Undo.
@@ -44,6 +46,8 @@
   const still=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // perTreatment (Build 110): her own patients a week per treatment, once she moves a treatment's slider.
   const sandbox={perWeek:null,perTreatment:null,edits:{}};
+  // Build 179: a treatment whose price or time she just saved keeps its editor open after the save redraws Profits.
+  const keptOpen=new Set();
   let pane;
   // Her figure can be typed in the row for a kind of cost or a monthly subscription; a purchase opens its planner.
   const inlineOk=id=>/^cost:/.test(id)||/^need:.+:monthly$/.test(id);
@@ -177,7 +181,7 @@
     settle();
     return '<section>'+hero+filters+foldAll+list+consumables+budget+end+'</section>';
   }
-  // Profits: the sandbox. Nothing is saved until "Save changes to My Menu".
+  // Profits: prices and times save to My Menu as she leaves the field (Build 179); the sliders are for trying numbers.
   const calendar = {view:'week', month:'', workdays:[1,2,3,4,5], rates:{}, monthlyRates:{}};
   function calendarData(g) {
     if (!calendar.month) calendar.month = ui.host.today().slice(0,7);
@@ -268,7 +272,7 @@
       const badge=daily?perVisit(r):count+(calendar.view==='week'?' / week':' visits');
       const adjust=calendarSlider(row,write,r.name);
       return '<article class="pc-treatment pf-card"><div class="pc-treatment-head"><img src="'+esc(image)+'" alt=""><div><strong>'+esc(r.name)+'</strong><small data-count-label="'+esc(r.id)+'">'+esc(badge)+'</small></div></div>'+
-        adjust+'<p class="pc-equation" data-equation="'+esc(r.id)+'">'+equation(r)+'</p><details class="pc-edit"'+(r.supplies===null||editing.has('supply:'+r.id)?' open':'')+'><summary>Edit price, time &amp; supplies</summary><small>'+esc(supplyText)+source+edit+'</small>'+supplyForm+'<div class="pf-controls">'+price+'<label>Time <input type="number" data-pf="minutes" data-offer="'+esc(r.id)+'" min="5" max="480" step="5" value="'+esc(r.minutes)+'"'+(write?'':' disabled')+'> min</label></div></details></article>';
+        adjust+'<p class="pc-equation" data-equation="'+esc(r.id)+'">'+equation(r)+'</p><details class="pc-edit"'+(r.supplies===null||editing.has('supply:'+r.id)||keptOpen.has(r.id)?' open':'')+'><summary>Edit price, time &amp; supplies</summary><small>'+esc(supplyText)+source+edit+'</small>'+supplyForm+'<div class="pf-controls">'+price+'<label>Time <input type="number" data-pf="minutes" data-offer="'+esc(r.id)+'" min="5" max="480" step="5" value="'+esc(r.minutes)+'"'+(write?'':' disabled')+'> min</label></div></details></article>';
 
     }).join('');
     // Build 156 (the founder, December 8: "nothing told me something was incomplete"): a treatment on her opening menu
@@ -287,9 +291,8 @@
     }).join('')+'</section>':'';
     // Her expected mix (ChatGPT's visit-mix sheet) still sets the mix Profits uses.
     const mix='<p class="ml-counts">'+(write?'<button type="button" class="ml-link" data-act="opening-visits">Set your expected visit mix</button>':'')+'</p>';
-    const save=write?'<section class="ml-cta"><p>Like these numbers?</p><small id="pf-note">'+esc(saveNote(pf))+'</small><div><button class="cx-button primary" data-cx="saveProfits" id="pf-save"'+(pf.changes.length?'':' disabled')+'>'+esc(saveLabel(pf))+'</button></div></section>':'';
     settle();
-    return '<section class="pc-plan pc-'+calendar.view+'">'+calendarHeader(projection)+'<div id="pc-heading">'+heading(projection)+'</div>'+cards+nudge+'<div id="pc-recap">'+recap(projection)+'</div>'+workdayEditor()+mix+save+ui.review(g.money.review,'profits',g)+(g.vision.myMenu.locked?ui.practiceLink(g):'')+ui.profitsToday(g,!pf.changes.length)+'</section>';
+    return '<section class="pc-plan pc-'+calendar.view+'">'+calendarHeader(projection)+'<div id="pc-heading">'+heading(projection)+'</div>'+cards+nudge+'<div id="pc-recap">'+recap(projection)+'</div>'+workdayEditor()+mix+ui.review(g.money.review,'profits',g)+(g.vision.myMenu.locked?ui.practiceLink(g):'')+ui.profitsToday(g,!pf.changes.length)+'</section>';
   }
   // Opens My Menu, then presses that treatment's own Set price (or its card) once the menu is drawn.
   ui.actions.fixInMenu=id=>ui.host.showTab('myMenu',()=>setTimeout(()=>{
@@ -298,8 +301,6 @@
     if(button){button.scrollIntoView({block:'center'});button.click();}
   },60));
   ui.profitsSynced=()=>!profitsData(ui.guide()).changes.length;
-  const saveNote=pf=>pf.changes.length?'Your new prices and times stay here until you save them.':'Try a price or time here. Save it in My Menu.';
-  const saveLabel=pf=>pf.changes.length?'Review changes in My Menu →':'Synced with My Menu ✓';
   // Live: the sandbox repaints its figures without redrawing the inputs she is using.
   function repaint(){
     const pf=profitsData(ui.guide());
@@ -319,9 +320,7 @@
     if(!result)return;
 
     pf.treatments.forEach(r=>{const el=Array.from(document.querySelectorAll('[data-leaves-for]')).find(x=>x.dataset.leavesFor===r.id);if(el)el.textContent=leavesText(r);});
-    const save=document.getElementById('pf-save');if(save){save.disabled=!pf.changes.length;save.textContent=saveLabel(pf);}
     const onward=document.querySelector('[data-profits-today]');if(onward)onward.hidden=!!pf.changes.length;
-    const note=document.getElementById('pf-note');if(note)note.textContent=saveNote(pf);
     settle();
   }
   document.addEventListener('input',e=>{
@@ -347,29 +346,31 @@
     input.value=Number(input.value)+Number(step.dataset.step);
     input.dispatchEvent(new Event('input',{bubbles:true}));
   });
-  ui.actions.saveProfits=()=>{
+  /* Build 179: a price or a time is saved to My Menu as she leaves the field (or presses Enter), with Undo. The redraw
+     waits a moment so the field she moved to gets her focus back, and that treatment's editor stays open. */
+  function saveProfits(){
     if(!ui.host.canWrite())return;
     const pf=profitsData(ui.guide());
     if(!pf.changes.length)return;
-    const before=pf.changes.map(ch=>JSON.stringify(ui.host.offeringState(ch.id)));
     const summary=pf.changes.map(ch=>{
       const row=pf.treatments.find(r=>r.id===ch.id);
-      return row.name+' · '+[ch.amount!=null?currency(ch.amount):'',ch.minutes!=null?ch.minutes+' min':''].filter(Boolean).join(' · ');
+      return [row?row.name:'',ch.amount!=null?currency(ch.amount):'',ch.minutes!=null?ch.minutes+' min':''].filter(Boolean).join(' · ');
     }).join('. ');
-    ui.host.showTab('myMenu',()=>{
-      ui.host.confirmSheet({kicker:'My Menu',title:'Save changes to My Menu?',message:summary,
-        acceptLabel:'Save menu changes',cancelLabel:'Back to Profits'},accepted=>{
-        if(!accepted){ui.host.showTab('money');return;}
-        if(!ui.host.canWrite() ||
-           pf.changes.some((ch,i)=>JSON.stringify(ui.host.offeringState(ch.id))!==before[i])){
-          ui.host.toast('Your menu changed. Review these prices again in Profits.');return;
-        }
-        if(ui.undoable('My Menu updated with new prices & times',p=>ui.G.saveProfits(p,ui.K,pf.changes,ui.host.today()))){
-          sandbox.edits={};ui.host.refresh();
-        }
-      });
-    });
-  };
+    pf.changes.forEach(ch=>keptOpen.add(ch.id));
+    if(!ui.undoable('Saved to My Menu: '+summary,p=>ui.G.saveProfits(p,ui.K,pf.changes,ui.host.today())))return;
+    sandbox.edits={};
+    setTimeout(()=>{
+      const a=document.activeElement, mine=a&&a.matches&&a.matches('.ml-money [data-pf][data-offer]');
+      const sel=mine?'.ml-money [data-pf="'+a.dataset.pf+'"][data-offer="'+CSS.escape(a.dataset.offer)+'"]':'';
+      ui.host.refresh();
+      const back=sel&&document.querySelector(sel);
+      if(back)back.focus({preventScroll:true});
+    },0);
+  }
+  document.addEventListener('change',e=>{
+    const kind=e.target.dataset&&e.target.dataset.pf;
+    if((kind==='amount'||kind==='minutes')&&e.target.closest('.ml-money'))saveProfits();
+  });
   /* "I own this": a room or device purchase moves to Owned or provided, at $0 needed. Undo puts it back. It records the
      purchase as hers (the plan's purchase record); her Foundation answers are not rewritten. */
   ui.actions.ownThis=id=>{

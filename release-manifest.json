@@ -16,6 +16,31 @@
   },
   "builds": [
     {
+      "build": 179,
+      "date": "2026-12-09",
+      "by": "Claude",
+      "title": "A picture on every Inventory row, Profits saves as you go",
+      "review": "founder",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "My Suite, Inventory: every row has a picture, including the steamer, speaker, trash can and the five content creation items. Your products show the same picture they have in Services.",
+        "Inventory shows every row: no Show more or Show fewer. Use the filter (Have it, Still need) to narrow the list.",
+        "Money, Profits: a new price or visit time saves to My Menu as soon as you leave the field. Undo is in the message. The \"Like these numbers?\" card is gone.",
+        "Today: the My Suite card leaves Home once your suite is done (items in hand, records on file, supplier accounts open). The My Suite tab stays."
+      ],
+      "known": [
+        "Not checked on a physical iPhone.",
+        "Seven of the room and content pictures are drawn by the app, not photographed."
+      ],
+      "toTest": [
+        "My Suite, Inventory: scroll the list. Every row has a picture and nothing is folded.",
+        "Tap the filter, then Still need: only what you still need shows.",
+        "Money, Profits: change a price and tap the time box. \"Saved to My Menu\" shows with Undo, and My Menu has the new price."
+      ]
+    },
+    {
       "build": 178,
       "date": "2026-12-09",
       "by": "Claude",

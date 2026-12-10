@@ -59,7 +59,6 @@ async function run(){
     const list=page.locator('#stage [data-suite-inventory]');
     await list.locator('.oi-views .cf-more').click();await page.locator('.cf-pop').getByRole('button',{name:'Have it',exact:true}).click();
     await list.locator('[data-oi-filter=have][aria-pressed=true]').waitFor({state:'attached'});
-    for(const more of await list.locator('.oi-more:not([open]) summary').all())await more.click();
     assert.equal(await list.locator('.oi-row').count(),Number(card[1]),'the card and Have it agree');
     assert.match(await list.locator('.oi-row[data-id="preset:gear_bed"]').innerText(),/In Suite 204/);
     assert.match(await list.locator('.oi-row[data-id="vision:'+f.CLEANSER+'"]').innerText(),/In Suite 204/);
@@ -84,7 +83,7 @@ async function run(){
     assert.equal(await top().getByRole('radio',{name:'My own product'}).isChecked(),true);
     await top().getByLabel('Item name').fill('Extra towels');await place('Room gear');await top().getByLabel('How many?').fill('4');await place('At home');
     await top().getByRole('button',{name:'Add item',exact:true}).click();await page.locator('.oi-form').waitFor({state:'detached'});
-    await page.reload();await open();await top().locator('[data-list=gear] summary').click();
+    await page.reload();await open();
     const extra=top().locator('.oi-row').filter({hasText:'Extra towels'});assert.match(await extra.innerText(),/Qty 4 · At home/);
     await close();await page.locator('nav [data-v=money]').click();
     const moneyBed=page.locator('[data-cx=openingCost][data-id="preset:gear_bed"]').first();

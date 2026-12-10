@@ -137,13 +137,11 @@ async function check(browser, width, checkMenu) {
       await reloadMoney(); await menu();
       assert.equal(await mix(),null);
       assert.match(await cards.first().innerText(), /\$107 price − \$15 supplies = \$92 per visit/);
-      // The sandbox saves to My Menu only when she asks. The price sits under "Edit price, time & supplies" (5d09f08).
+      // Build 179: the price saves to My Menu as she leaves the field. It sits under "Edit price, time & supplies" (5d09f08).
       await cards.first().locator('details.pc-edit > summary').click();
       await cards.first().locator('[data-pf=amount]').fill('110');
       assert.equal(await page.evaluate(()=>MMCompanionHost.guide().vision.offerings.find(o=>o.label==='Opening facial').amount),107);
-      // Build 108/154: Profits asks once before changing her menu; nothing relocks.
-      await page.getByRole('button',{name:'Review changes in My Menu →'}).click();
-      await page.getByRole('button',{name:'Save menu changes'}).click();
+      await cards.first().locator('[data-pf=amount]').blur();
       await page.waitForFunction(()=>MMCompanionHost.guide().vision.offerings.some(o=>o.label==='Opening facial' && o.amount===110));
       assert.ok(await page.evaluate(()=>MMCompanionHost.guide().vision.myMenu.counts));
       if (process.env.MM_PROOF_SCREENSHOT && width === 375) {

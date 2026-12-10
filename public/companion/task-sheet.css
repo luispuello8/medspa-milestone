@@ -128,3 +128,7 @@
   .task-contract-sheet .ts-chap { font-size: 12px; padding: 6px 9px; }
   .task-contract-sheet .ts-time { font-size: 12px; }
 }
+/* Build 179: the picture a product or device has in Services, drawn in the task sheet's Have or need row. */
+.task-contract-sheet .ts-pic { display: block; overflow: hidden; background: #f0e7dc; }
+.task-contract-sheet .ts-pic .mmv-picture { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
+.task-contract-sheet .ts-pic .mmv-monogram { display: none !important; }

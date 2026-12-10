@@ -42,7 +42,8 @@ const R=require('./lib/road.cjs');
     await task('step:sup-list');
     assert.match(await sheet.innerText(),/Ultra Gentle Gel Cleanser/);
     assert.match(await sheet.innerText(),/HydraCalm Mask/);
-    assert(await sheet.locator('[data-own-row] img').count());
+    // Build 179: a product from her vision shows its Services picture (a photo or our own bottle).
+    assert(await sheet.locator('[data-own-row] :is(img, .ts-pic)').count());
     assert.deepEqual(await page.evaluate(()=>{const i=MMCompanionHost.guide().roadmap.items.find(x=>x.id==='step:sup-list');return [i.done,i.completionSource];}),[true,'menu']);
     await closeSheet();
     // A vendor step she completes from My Road moves the chapter and readiness, and lights no candle by itself.
