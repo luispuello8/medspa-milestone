@@ -78,7 +78,13 @@ async function check(browser, width) {
   };
   for (const id of ['landlord', 'safety', 'order', 'cost']) {
     await page.locator('#qs-t-' + id).click();
-    assert.equal(await page.locator('#qs-t-' + id).getAttribute('aria-selected'), 'true');
+    assert.equal(await page.locator('#qs-t-' + id).getAttribute('aria-expanded'), 'true');
+    // Build 195: on phones and tablets the answer opens right under its question, the app screen before the button.
+    if (!desktop) {
+      assert.equal(await page.locator('#qs-p-' + id).evaluate(p => p.previousElementSibling.id), 'qs-t-' + id);
+      const [sim, buy] = await Promise.all([page.locator('#qs-p-' + id + ' .sim').boundingBox(), page.locator('#qs-p-' + id + ' .qs-buy').boundingBox()]);
+      assert(sim.y < buy.y, 'app screen before the button');
+    }
     assert.equal(await page.locator('.qs-card:visible').count(), 1);
     assert(await page.locator('#qs-p-' + id).isVisible(), id + ' answer hidden');
     assert.deepEqual(await visibleImages(), [], 'images that did not load with ' + id + ' open');
@@ -152,6 +158,8 @@ async function check(browser, width) {
   const range = page.getByRole('slider', {name: 'Hydro Facial visits'});
   const handle = await range.elementHandle();
   await range.scrollIntoViewIfNeeded();
+  // Build 195: on phones the result stays in view while she drags.
+  if (!desktop) { const bb = await head.boundingBox(); assert(bb.y >= 0 && bb.y < 200, 'result in view while dragging: ' + Math.round(bb.y)); }
   const box = await range.boundingBox();
   await page.mouse.move(box.x + box.width * 0.1, box.y + box.height / 2);
   await page.mouse.down();

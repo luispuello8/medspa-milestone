@@ -16,6 +16,27 @@
   },
   "builds": [
     {
+      "build": 195,
+      "date": "2026-12-10",
+      "by": "Claude",
+      "title": "/start: easier on a phone",
+      "review": "founder",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "On phones and tablets the calculator result stays at the top of the card while she drags any slider, and the slider rows are slimmer. Each question opens right under itself: her quote, then the app screen, then what is included and the button. The prompt reads \"Which question do you want answered first? Tap one to see how Medspa Milestone handles it.\" The Try it labels are gone; each screen says \"Example numbers. With your plan, it’s your practice.\" The PDF cover reads My Opening Plan. The header logo has no backdrop box (new file medspa-milestone-logo-clear.png, cut from the official logo)."
+      ],
+      "known": [
+        "Not live on medspamilestone.com yet.",
+        "The PDF itself is still titled Launch Blueprint inside the app."
+      ],
+      "toTest": [
+        "On a phone: drag the third slider and watch the result above it.",
+        "Tap each question: its answer opens right under it."
+      ]
+    },
+    {
       "build": 194,
       "date": "2026-12-10",
       "by": "Claude",

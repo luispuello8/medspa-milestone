@@ -146,8 +146,8 @@
     .qs-list{display:grid;gap:10px;margin-top:18px}
     .qs-q{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:15px 16px;border-radius:16px;background:#FFFFFF;border:1px solid #E5DDD6;font-size:15.5px;line-height:1.3;font-weight:600;color:#141112;cursor:pointer;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
     .qs-q:after{content:"›";font-size:22px;line-height:1;opacity:.55;transition:transform .2s ease}
-    .qs-q[aria-selected="true"]{background:#541E32;border-color:#541E32;color:#FFFFFF}
-    .qs-q[aria-selected="true"]:after{transform:rotate(90deg);opacity:.9}
+    .qs-q[aria-expanded="true"]{background:#541E32;border-color:#541E32;color:#FFFFFF}
+    .qs-q[aria-expanded="true"]:after{transform:rotate(90deg);opacity:.9}
     .qs-card{margin-top:14px;background:#FFFFFF;border:1px solid #E8E3DE;border-radius:24px;padding:22px 20px;display:grid;gap:22px;animation:qsIn .2s ease}
     .qs-card[hidden]{display:none}
     @keyframes qsIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
@@ -193,7 +193,7 @@
     }
     @media (max-width:639px){
       .top-bar{height:52px !important}
-      .top-logo{height:34px !important}
+      .top-logo{height:40px !important}
       #top-buy{display:none}
       body.past-hero #top-buy{display:inline-block}
       .resp-grid-2{gap:18px !important}
@@ -335,6 +335,18 @@
     .sim-dots{display:flex;gap:6px;justify-content:center;margin-top:14px}
     .sim-dots i{width:8px;height:8px;border-radius:50%;background:#E8E3DE}.sim-dots i.on{background:#541E32}
     .sim-foot#sim-od-count{text-align:center}
+    /* Build 195: phone usability */
+    .qs-q{scroll-margin-top:12px}
+    @media (max-width:1023px){
+      /* The result stays in view while she drags any slider. */
+      #net-banner-box{position:sticky;top:8px;z-index:20;box-shadow:0 8px 20px rgba(20,17,18,.10)}
+      [data-row]{padding-top:7px !important;padding-bottom:7px !important}
+      [data-row] > .mt-2{margin-top:3px !important}
+      /* Her answer opens under her question: quote, the app screen, then what is included and the button. */
+      .qs-list .qs-card{margin-top:0;padding:18px 16px;gap:14px}
+      .qs-card > div:first-child{display:contents}
+      .qs-feel{order:1}.qs-card .sim-phone{order:2}.qs-did{order:3;margin-top:0}.qs-anchor{order:4;margin-top:0}a.btn-plum.qs-buy{order:5;margin-top:0}
+    }
     .btn-plum {
       background-color: var(--plum);
       color: #FFFFFF;
@@ -427,7 +439,7 @@
     <!-- HEADER: no exits. The desktop links only move down this page. -->
     <header class="bg-[#FCFBF9] border-b border-[#E8E3DE]">
       <div class="top-bar max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-3">
-        <img src="/images/medspa-milestone-logo.png" width="313" height="186" alt="Medspa Milestone" class="top-logo" style="display:block;height:44px;width:auto;border-radius:4px" />
+        <img src="/images/medspa-milestone-logo-clear.png" width="230" height="166" alt="Medspa Milestone" class="top-logo" style="display:block;height:46px;width:auto" />
         <nav class="top-nav" aria-label="On this page"><a href="#how">How it works</a><a href="#profits-card-root">Preview</a><a href="#plan-pdf">What you get</a></nav>
         <a href="/assessment?src=start" data-buy data-track="buy-header" id="top-buy"
           class="btn-plum px-4 py-2 rounded-full text-xs font-semibold cursor-pointer">
@@ -647,14 +659,14 @@
             <figure class="bridge-phone"><img src="/images/start/q-order.webp" width="600" height="1040" alt="" loading="lazy" decoding="async" /></figure>
           </div>
         </div>
-        <p class="qs-pick">Which question is keeping you stuck? Tap it, then try the answer in the app.</p>
-        <div class="qs-list" role="tablist" aria-label="Your questions">
-          <button type="button" role="tab" id="qs-t-cost" aria-controls="qs-p-cost" aria-selected="true" class="qs-q" onclick="showQuestion('cost')">What will opening actually cost me?</button>
-          <button type="button" role="tab" id="qs-t-landlord" aria-controls="qs-p-landlord" aria-selected="false" class="qs-q" onclick="showQuestion('landlord')">What do I ask the landlord before I sign?</button>
-          <button type="button" role="tab" id="qs-t-safety" aria-controls="qs-p-safety" aria-selected="false" class="qs-q" onclick="showQuestion('safety')">What vendor or safety step am I forgetting?</button>
-          <button type="button" role="tab" id="qs-t-order" aria-controls="qs-p-order" aria-selected="false" class="qs-q" onclick="showQuestion('order')">What order do I do everything in?</button>
+        <p class="qs-pick">Which question do you want answered first? Tap one to see how Medspa Milestone handles it.</p>
+        <div class="qs-list">
+          <button type="button" id="qs-t-cost" aria-controls="qs-p-cost" aria-expanded="true" class="qs-q" onclick="showQuestion('cost')">What will opening actually cost me?</button>
+          <button type="button" id="qs-t-landlord" aria-controls="qs-p-landlord" aria-expanded="false" class="qs-q" onclick="showQuestion('landlord')">What do I ask the landlord before I sign?</button>
+          <button type="button" id="qs-t-safety" aria-controls="qs-p-safety" aria-expanded="false" class="qs-q" onclick="showQuestion('safety')">What vendor or safety step am I forgetting?</button>
+          <button type="button" id="qs-t-order" aria-controls="qs-p-order" aria-expanded="false" class="qs-q" onclick="showQuestion('order')">What order do I do everything in?</button>
         </div>
-        <div role="tabpanel" id="qs-p-cost" aria-labelledby="qs-t-cost" class="qs-card">
+        <div role="region" id="qs-p-cost" aria-labelledby="qs-t-cost" class="qs-card">
           <div>
             <p class="qs-feel font-serif-ed">“You don’t need everything on day one. And you shouldn’t pay for gear you already own.”</p>
             <ul class="qs-did">
@@ -665,12 +677,12 @@
             <p class="qs-anchor">Included in your $89 opening plan · One payment, 12 months of access.</p>
             <a href="/assessment?src=start" data-buy data-track="buy-question-cost" class="btn-plum qs-buy rounded-2xl font-semibold shadow-sm cursor-pointer">Build my opening plan · $89</a>
           </div>
-          <div class="sim-phone"><div class="sim" id="sim-cost" aria-label="Try the app"><div class="sim-top"><span class="sim-title">Money</span><span class="sim-badge">Try it</span></div><div class="sim-tabs"><span class="on">To open</span><span>Monthly</span><span>Profits</span></div>
+          <div class="sim-phone"><div class="sim" id="sim-cost" aria-label="Example from the app"><div class="sim-top"><span class="sim-title">Money</span></div><div class="sim-tabs"><span class="on">To open</span><span>Monthly</span><span>Profits</span></div>
             <div class="sim-total"><small>To open</small><b id="sim-cost-total">$1,490</b><em>est.</em></div>
             <p class="sim-ember" id="sim-cost-msg">Tap what you already own. It counts as $0.</p>
-            <ul class="sim-list"><li><button type="button" class="sim-own" data-cost="650" aria-pressed="false" onclick="simOwn(this)"><span class="sim-name">Treatment bed</span><span class="sim-amt">$650 est.</span><span class="sim-tag">I own this</span></button></li><li><button type="button" class="sim-own" data-cost="180" aria-pressed="false" onclick="simOwn(this)"><span class="sim-name">Facial steamer</span><span class="sim-amt">$180 est.</span><span class="sim-tag">I own this</span></button></li><li><button type="button" class="sim-own" data-cost="120" aria-pressed="false" onclick="simOwn(this)"><span class="sim-name">Magnifying lamp</span><span class="sim-amt">$120 est.</span><span class="sim-tag">I own this</span></button></li><li><button type="button" class="sim-own" data-cost="90" aria-pressed="false" onclick="simOwn(this)"><span class="sim-name">Towel warmer</span><span class="sim-amt">$90 est.</span><span class="sim-tag">I own this</span></button></li><li><button type="button" class="sim-own" data-cost="450" aria-pressed="false" onclick="simOwn(this)"><span class="sim-name">Starter skincare</span><span class="sim-amt">$450 est.</span><span class="sim-tag">I own this</span></button></li></ul><p class="sim-foot">Sample prices. Edit any amount in the app.</p></div><p class="sim-note">A working sample of the app. Your own plan uses your answers.</p></div>
+            <ul class="sim-list"><li><button type="button" class="sim-own" data-cost="650" aria-pressed="false" onclick="simOwn(this)"><span class="sim-name">Treatment bed</span><span class="sim-amt">$650 est.</span><span class="sim-tag">I own this</span></button></li><li><button type="button" class="sim-own" data-cost="180" aria-pressed="false" onclick="simOwn(this)"><span class="sim-name">Facial steamer</span><span class="sim-amt">$180 est.</span><span class="sim-tag">I own this</span></button></li><li><button type="button" class="sim-own" data-cost="120" aria-pressed="false" onclick="simOwn(this)"><span class="sim-name">Magnifying lamp</span><span class="sim-amt">$120 est.</span><span class="sim-tag">I own this</span></button></li><li><button type="button" class="sim-own" data-cost="90" aria-pressed="false" onclick="simOwn(this)"><span class="sim-name">Towel warmer</span><span class="sim-amt">$90 est.</span><span class="sim-tag">I own this</span></button></li><li><button type="button" class="sim-own" data-cost="450" aria-pressed="false" onclick="simOwn(this)"><span class="sim-name">Starter skincare</span><span class="sim-amt">$450 est.</span><span class="sim-tag">I own this</span></button></li></ul><p class="sim-foot">Sample prices. Edit any amount in the app.</p></div><p class="sim-note">Example numbers. With your plan, it’s your practice.</p></div>
         </div>
-        <div role="tabpanel" id="qs-p-landlord" aria-labelledby="qs-t-landlord" class="qs-card" hidden>
+        <div role="region" id="qs-p-landlord" aria-labelledby="qs-t-landlord" class="qs-card" hidden>
           <div>
             <p class="qs-feel font-serif-ed">“A one-year lease feels scary when you don’t know what’s hiding in the rent, or if the room fits your treatments.”</p>
             <ul class="qs-did">
@@ -681,9 +693,9 @@
             <p class="qs-anchor">Included in your $89 opening plan · One payment, 12 months of access.</p>
             <a href="/assessment?src=start" data-buy data-track="buy-question-landlord" class="btn-plum qs-buy rounded-2xl font-semibold shadow-sm cursor-pointer">Build my opening plan · $89</a>
           </div>
-          <div class="sim-phone"><div class="sim" id="sim-landlord" aria-label="Try the app"><div class="sim-top"><span class="sim-title">Suite B</span><span class="sim-badge">Try it</span></div><div class="sim-sub">12 Harbor Street · Comparing</div><div class="sim-k">Tour questions <span id="sim-ll-count">0 of 4 answered</span></div><div class="sim-q open"><div class="sim-qt">Monthly rent and deposit</div><div class="sim-qa">Not answered yet</div><div class="sim-chips"><button type="button" onclick="simAnswer(this)">$1,300 a month · $500 deposit</button><button type="button" onclick="simAnswer(this)">Need to confirm</button></div></div><div class="sim-q"><div class="sim-qt">Which utilities are included in rent</div><div class="sim-qa">Not answered yet</div><div class="sim-chips"><button type="button" onclick="simAnswer(this)">All included</button><button type="button" onclick="simAnswer(this)">Costs extra</button><button type="button" onclick="simAnswer(this)">Need to confirm</button></div></div><div class="sim-q"><div class="sim-qt">Laundry for client towels</div><div class="sim-qa">Not answered yet</div><div class="sim-chips"><button type="button" onclick="simAnswer(this)">Washer on site</button><button type="button" onclick="simAnswer(this)">I wash them myself</button><button type="button" onclick="simAnswer(this)">Need to confirm</button></div></div><div class="sim-q"><div class="sim-qt">Sink installation for the hydro facial machine</div><div class="sim-qa">Not answered yet</div><div class="sim-chips"><button type="button" onclick="simAnswer(this)">Already installed</button><button type="button" onclick="simAnswer(this)">Landlord pays to install</button><button type="button" onclick="simAnswer(this)">I pay to install</button></div></div><p class="sim-foot" id="sim-ll-msg">Write the landlord’s answer as she says it.</p></div><p class="sim-note">A working sample of the app. Your own plan uses your answers.</p></div>
+          <div class="sim-phone"><div class="sim" id="sim-landlord" aria-label="Example from the app"><div class="sim-top"><span class="sim-title">Suite B</span></div><div class="sim-sub">12 Harbor Street · Comparing</div><div class="sim-k">Tour questions <span id="sim-ll-count">0 of 4 answered</span></div><div class="sim-q open"><div class="sim-qt">Monthly rent and deposit</div><div class="sim-qa">Not answered yet</div><div class="sim-chips"><button type="button" onclick="simAnswer(this)">$1,300 a month · $500 deposit</button><button type="button" onclick="simAnswer(this)">Need to confirm</button></div></div><div class="sim-q"><div class="sim-qt">Which utilities are included in rent</div><div class="sim-qa">Not answered yet</div><div class="sim-chips"><button type="button" onclick="simAnswer(this)">All included</button><button type="button" onclick="simAnswer(this)">Costs extra</button><button type="button" onclick="simAnswer(this)">Need to confirm</button></div></div><div class="sim-q"><div class="sim-qt">Laundry for client towels</div><div class="sim-qa">Not answered yet</div><div class="sim-chips"><button type="button" onclick="simAnswer(this)">Washer on site</button><button type="button" onclick="simAnswer(this)">I wash them myself</button><button type="button" onclick="simAnswer(this)">Need to confirm</button></div></div><div class="sim-q"><div class="sim-qt">Sink installation for the hydro facial machine</div><div class="sim-qa">Not answered yet</div><div class="sim-chips"><button type="button" onclick="simAnswer(this)">Already installed</button><button type="button" onclick="simAnswer(this)">Landlord pays to install</button><button type="button" onclick="simAnswer(this)">I pay to install</button></div></div><p class="sim-foot" id="sim-ll-msg">Write the landlord’s answer as she says it.</p></div><p class="sim-note">Example numbers. With your plan, it’s your practice.</p></div>
         </div>
-        <div role="tabpanel" id="qs-p-safety" aria-labelledby="qs-t-safety" class="qs-card" hidden>
+        <div role="region" id="qs-p-safety" aria-labelledby="qs-t-safety" class="qs-card" hidden>
           <div>
             <p class="qs-feel font-serif-ed">“Stop Googling at midnight, wondering if you missed a supplier step or a room safety rule.”</p>
             <ul class="qs-did">
@@ -694,14 +706,14 @@
             <p class="qs-anchor">Included in your $89 opening plan · One payment, 12 months of access.</p>
             <a href="/assessment?src=start" data-buy data-track="buy-question-safety" class="btn-plum qs-buy rounded-2xl font-semibold shadow-sm cursor-pointer">Build my opening plan · $89</a>
           </div>
-          <div class="sim-phone"><div class="sim" id="sim-safety" aria-label="Try the app"><div class="sim-top"><span class="sim-title">My Suite</span><span class="sim-badge">Try it</span></div><div class="sim-sub">Your services: facials and dermaplaning</div><div class="sim-stand"><b id="sim-sf-left">6</b> checks left today</div>
+          <div class="sim-phone"><div class="sim" id="sim-safety" aria-label="Example from the app"><div class="sim-top"><span class="sim-title">My Suite</span></div><div class="sim-sub">Your services: facials and dermaplaning</div><div class="sim-stand"><b id="sim-sf-left">6</b> checks left today</div>
             <div class="sim-card"><div class="sim-k green">Your next safety step</div>
               <div class="sim-step" id="sim-sf-title">Clean hands before and after each visit</div>
               <div class="sim-src" id="sim-sf-src">Source: CDC core infection prevention practices</div>
               <button type="button" class="sim-btn" id="sim-sf-btn" onclick="simSafety()">Mark checked today</button></div>
-            <ul class="sim-done" id="sim-sf-done"></ul></div><p class="sim-note">A working sample of the app. Your own plan uses your answers.</p></div>
+            <ul class="sim-done" id="sim-sf-done"></ul></div><p class="sim-note">Example numbers. With your plan, it’s your practice.</p></div>
         </div>
-        <div role="tabpanel" id="qs-p-order" aria-labelledby="qs-t-order" class="qs-card" hidden>
+        <div role="region" id="qs-p-order" aria-labelledby="qs-t-order" class="qs-card" hidden>
           <div>
             <p class="qs-feel font-serif-ed">“You don’t have a motivation problem. You’re pulled in 20 directions with no clear order.”</p>
             <ul class="qs-did">
@@ -712,13 +724,13 @@
             <p class="qs-anchor">Included in your $89 opening plan · One payment, 12 months of access.</p>
             <a href="/assessment?src=start" data-buy data-track="buy-question-order" class="btn-plum qs-buy rounded-2xl font-semibold shadow-sm cursor-pointer">Build my opening plan · $89</a>
           </div>
-          <div class="sim-phone"><div class="sim" id="sim-order" aria-label="Try the app"><div class="sim-top"><span class="sim-title">Today</span><span class="sim-badge">Try it</span></div><div class="sim-sub">One thing at a time</div><div class="sim-card"><div class="sim-pick">Your pick</div>
+          <div class="sim-phone"><div class="sim" id="sim-order" aria-label="Example from the app"><div class="sim-top"><span class="sim-title">Today</span></div><div class="sim-sub">One thing at a time</div><div class="sim-card"><div class="sim-pick">Your pick</div>
               <div class="sim-step" id="sim-od-title">Who will help you set up the business?</div>
               <button type="button" class="sim-why" aria-expanded="false" onclick="simWhy(this)">Why this task? <span aria-hidden="true">›</span></button>
               <p class="sim-whytext" id="sim-od-why" hidden>The right structure depends on your license and your state. An adviser gets it right the first time.</p>
               <button type="button" class="sim-btn" id="sim-od-btn" onclick="simDone()">Mark done</button></div>
             <div class="sim-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
-            <p class="sim-foot" id="sim-od-count">0 of 4 done this week</p></div><p class="sim-note">A working sample of the app. Your own plan uses your answers.</p></div>
+            <p class="sim-foot" id="sim-od-count">0 of 4 done this week</p></div><p class="sim-note">Example numbers. With your plan, it’s your practice.</p></div>
         </div>
       </section>
 
@@ -741,13 +753,13 @@
         <p class="chain-foot">Sample prices. In the app, you set your own.</p>
       </section>
 
-      <!-- Build 193 (Lu's flyer): the plan PDF. Its six parts are the Launch Blueprint's real sections. -->
+      <!-- Build 193 (Lu's flyer): the plan PDF. Its six parts are the real PDF's sections (titled "Launch Blueprint" inside the app). -->
       <section id="plan-pdf" class="pdfsec" aria-labelledby="pdf-title">
         <div class="pdf-art" aria-hidden="true">
           <div class="pdf-page p3"></div><div class="pdf-page p2"></div>
           <div class="pdf-page p1">
             <div class="pdf-kick">Your practice</div>
-            <div class="pdf-title font-serif-ed">Launch Blueprint</div>
+            <div class="pdf-title font-serif-ed">My Opening Plan</div>
             <ol class="pdf-toc"><li>Studio concept and what you own</li><li>Clinical vision and suppliers</li><li>Menu and package pricing</li><li>Startup budget and break-even</li><li>Tech and launch roadmap</li><li>Service Safety</li></ol>
             <div class="pdf-foot">Estimates reflect your selections</div>
           </div>
@@ -1409,9 +1421,23 @@
 
     /* Build 191: one question open at a time. */
     function showQuestion(id) {
-      document.querySelectorAll(".qs-q").forEach(b => b.setAttribute("aria-selected", String(b.id === "qs-t-" + id)));
+      document.querySelectorAll(".qs-q").forEach(b => b.setAttribute("aria-expanded", String(b.id === "qs-t-" + id)));
       document.querySelectorAll(".qs-card").forEach(p => { p.hidden = p.id !== "qs-p-" + id; });
+      const btn = document.getElementById("qs-t-" + id);
+      if (QS_PHONE.matches && btn.getBoundingClientRect().top < 0) btn.scrollIntoView({block: "start"});
     }
+    /* Build 195: on phones and tablets each answer opens right under its question; desktop keeps them below the list. */
+    const QS_PHONE = matchMedia("(max-width:1023px)");
+    function placeAnswers() {
+      const list = document.querySelector(".qs-list");
+      document.querySelectorAll(".qs-q").forEach(b => {
+        const p = document.getElementById(b.getAttribute("aria-controls"));
+        if (QS_PHONE.matches) b.after(p); else list.parentNode.insertBefore(p, null);
+      });
+      if (!QS_PHONE.matches) { const tail = list.parentNode; document.querySelectorAll(".qs-card").forEach(p => tail.appendChild(p)); }
+    }
+    placeAnswers();
+    QS_PHONE.addEventListener("change", placeAnswers);
 
     /* Initialize All Interactive Sections */
     window.addEventListener("DOMContentLoaded", () => {

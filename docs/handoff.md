@@ -3114,3 +3114,11 @@ Checks: 868 unit tests, guide and release validation, and the /start walk in Chr
 **Built** In `public/start.html` each question panel's screenshot is replaced by `.sim-phone` with a working copy: `#sim-cost` (`simOwn`), `#sim-landlord` (`simAnswer`, one open question at a time), `#sim-safety` (`simSafety`, six steps from launch-guide-knowledge `safe:*` with their sources), `#sim-order` (`simDone`, `simWhy`, the picks dec:biz-help, dec:space-type, dec:booking, dec:email with their "why"). Nothing is saved. The q-*.webp images stay in the repo, unused by the page.
 
 **Tests** `tests/browser/start-page.cjs` uses each copy once and checks the result. Edge and WebKit, five widths.
+
+### Claude | Build 195: /start easier on a phone (December 10)
+
+**Spec** Pasted review from Lu: sticky result while dragging, tighter slider rows, a true accordion for the four questions with the app screen before the button, no demo framing, one name for the PDF, logo without its box.
+
+**Built** In `public/start.html`: `#net-banner-box` sticky below 1024 px; the questions use aria-expanded and `placeAnswers()` moves each answer under its button below 1024 px; inside an answer `display:contents` orders the quote, `.sim-phone`, the list and the button. Logo: `public/images/medspa-milestone-logo-clear.png` (230x166). Not done: wiring the live app engine into /start; the page copies use the app's own words and math.
+
+**Tests** The walk checks each answer sits under its question with the screen before the button, and the result stays in view while dragging. Edge and WebKit, five widths.

@@ -16,7 +16,7 @@ test('the start page is indexable at its own address', () => {
   assert.doesNotMatch(html, /name="keywords"/);
   assert.doesNotMatch(html, /cdn\.tailwindcss\.com/, 'Tailwind is compiled into the page, not loaded from the CDN');
   assert.equal((html.match(/<h1[\s>]/g) || []).length, 1);
-  assert.match(html, /<header[^>]*>[\s\S]*?<img src="\/images\/medspa-milestone-logo\.png"[\s\S]*?<\/header>/, 'the header shows the official logo');
+  assert.match(html, /<header[^>]*>[\s\S]*?<img src="\/images\/medspa-milestone-logo(-clear)?\.png"[\s\S]*?<\/header>/, 'the header shows the official logo');
   const title = tag(/<title>([^<]+)<\/title>/), desc = tag(/<meta name="description" content="([^"]+)"/);
   assert.ok(title.length <= 65 && desc.length <= 160, title.length + ' / ' + desc.length);
 });
