@@ -26,8 +26,8 @@ const engine = process.env.ENGINE === 'webkit' ? 'webkit' : 'chromium';
 const shots = process.env.MM_SHOT_DIR || '';
 const W = Number(process.env.MM_WIDTH || 375);
 const PLAN = 'mm-launch-preview-v2';
-const ORDER = ['f1', 'f2', 'f3', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10', 'o1', 'o2', 'o3', 'o5', 'o6', 'r1', 'r2', 'r3', 'r4', 'r5', 'go-suite', 't1', 't2', 't3', 'end'];
-const READ = new Set(['f2', 's1', 's2', 's6', 's7', 'o2', 'o3', 'o5', 'r2', 'r3', 'r5', 't1', 't3']);
+const ORDER = ['f1', 'f2', 'f3', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10', 'n1', 'n2', 'n3', 'o1', 'o2', 'o3', 'o5', 'o6', 'r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'd1', 'd2', 'go-suite', 't1', 't2', 't3', 'end'];
+const READ = new Set(['f2', 's1', 's2', 's6', 's7', 'o2', 'o3', 'o5', 'r2', 'r3', 'r5', 't1', 't3', 'n1', 'n2', 'n3', 'd1', 'd2']);
 
 const newFounder = f => ({v: 1, phase: 'workspace', firstName: 'Ana', answers: {blocker: 'unsure', stage: 'planning', services: ['skin'], foundation: 'new', location: 'looking', owned: [], suppliers: 'new', digital: [], role: 'esthetician'}, work: {guide: f.G.begin({}, f.D)}});
 
@@ -68,7 +68,7 @@ const CONTROL = {
   f1: '[data-cx=todayPeriod][data-id=journey]', f3: '#stage .hs-stairs [data-candle=foundation]', s3: '#stage [data-cx=homeChapter][data-id=services]',
   s4: '#stage .mmv-status-card:has([data-v-action=status]) [data-v-action=service]', s5: '#stage [data-v-action=facial-path]',
   s8: '#stage [data-v-action=facial-item][aria-pressed=false]', s9: '#stage .mmv-vision-pill.is-ready', s10: '#stage [data-v-action=finish-service-vision]:visible',
-  o1: '#stage [data-cx=menuNumbers]', o6: '#stage [data-cx=review]', r1: '#stage [data-cx=launchSteps]', r4: '#stage .mr-task:has(.mr-next) [data-cx=roadAdd]',
+  o1: '#stage [data-cx=menuNumbers]', o6: '#stage [data-cx=review]', r1: '#stage [data-cx=launchSteps]', r4: '#stage .mr-task:has(.mr-next) [data-cx=roadAdd]', r6: '[data-cx=todayPeriod][data-id=today]:visible',
   'go-suite': 'nav [data-v=suite]', t2: '.th-profile:not([open]) > summary'
 };
 
@@ -149,7 +149,7 @@ async function whole(browser, f, motion) {
   }
   assert.deepEqual(seen, ORDER, 'every card, in order');
   const end = await page.evaluate(() => document.querySelector('#et-title').textContent);
-  assert.equal(end, 'You’re a Pro, Ana.');
+  assert.equal(end, 'You’re a Pro, Ana!');
   assert.equal(await page.locator('.th-profile .th-pro').filter({visible: true}).count(), 1, 'the PRO badge pops onto her picture with the last card');
   await page.locator('.et-go').click(); await page.calm(800);
   assert.equal(await page.locator('.et.is-on').count(), 0);
@@ -168,7 +168,7 @@ async function skipAndStartOver(browser, f) {
   assert.equal(c.title, 'Hi, Ana. I’m Ember.');
   await page.locator('.et-skip').click(); await page.calm();
   assert.equal(await page.locator('.et.is-on').count(), 0, 'Skip stops the tour');
-  assert.match(await page.locator('.c-toast').last().innerText(), /start it again from your profile menu/);
+  assert.match(await page.locator('.c-toast').last().innerText(), /tap your picture, then Ember’s tour/);
   await page.reload(); await page.locator('.th-home').waitFor(); await page.waitForTimeout(1500);
   assert.equal(await page.locator('.et.is-on').count(), 0, 'and it stays off');
   const menuOpen = async () => { await page.locator('.th-profile > summary').filter({visible: true}).first().click(); await page.calm(); };
@@ -187,7 +187,7 @@ async function skipAndStartOver(browser, f) {
   await menuOpen();
   await page.locator('.th-profile[open] [data-cx=startOver]').click(); await page.calm();
   const sheet = page.locator('.mmv-confirm');
-  assert.match(await sheet.innerText(), /Start again from Stage 0\?[\s\S]*Your name and your first answers stay/);
+  assert.match(await sheet.innerText(), /Start over from the beginning\?[\s\S]*Your name and your first answers stay/);
   await sheet.getByRole('button', {name: 'Keep my plan'}).click(); await page.calm();
   assert.equal(await page.evaluate(() => MMConnected.foundation00.isLit()), true, 'Keep my plan keeps it');
   await menuOpen();

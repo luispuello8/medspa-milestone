@@ -29,7 +29,7 @@
 .et-skip{flex:none;min-height:36px;margin:-6px -6px -6px 0;padding:0 8px;border:0;background:none;color:var(--ink-muted,#7d6e66);font:500 13px/1 inherit;font-family:inherit;cursor:pointer}
 .et-skip[hidden]{display:none}
 .et-card h2{margin:0 0 4px;font:600 1.32rem/1.15 var(--font-display,"Cormorant Garamond",Georgia,serif);letter-spacing:-.01em;color:var(--plum-primary,#541e32)}
-.et-card p{margin:0;font-size:15px;line-height:1.45;color:#4a3a40}
+.et-card p{margin:0;font-size:15px;line-height:1.45;color:#4a3a40;white-space:pre-line}
 .et-go{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:48px;margin:14px 0 0;border:0;border-radius:999px;background:var(--plum-primary,#541e32);color:#fff;
   font:600 16px/1 inherit;font-family:inherit;box-shadow:var(--shadow-plum-cta,0 8px 20px -4px rgba(84,30,50,.3));cursor:pointer}
 .et-go[hidden]{display:none}

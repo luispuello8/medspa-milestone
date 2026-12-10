@@ -16,6 +16,30 @@
   },
   "builds": [
     {
+      "build": 184,
+      "date": "2026-12-09",
+      "by": "Claude",
+      "title": "Ember’s tour: My Menu and Today explained, every card in plain words",
+      "review": "founder",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "My Menu: once her first treatment is saved, Ember shows her menu (what clients pick from, tap to change a price), the + rows (an add-on is a small extra, a package is a few visits sold together, the vision stays open in Services) and Preview client menu. The My Profits card now rings the whole earnings box.",
+        "Today: after her first task goes on Today’s list, Ember takes her to Today (Tap Today at the top), shows the task card (the first thing she sees, Edit Today changes it) and the week (dated things land on their day).",
+        "Every card rewritten for a 5th grade reader (Lu, December 9): a few plain words on top, one short line, and the exact button to tap. Money’s three parts and the two PDFs read as short lines. Skip, Start over and the last card use the same plain words."
+      ],
+      "known": [
+        "Not checked on a physical iPhone.",
+        "Someone already past My Road in the tour sees the two Today cards once before My Suite."
+      ],
+      "toTest": [
+        "Start over from your picture menu and follow Ember to You’re a Pro! Read each card as if you had never used an app.",
+        "On My Menu after your first price: three cards, then How much will you make?",
+        "After + Today on My Road: Now look at Today, then This is Today and This is your week."
+      ]
+    },
+    {
       "build": 183,
       "date": "2026-12-09",
       "by": "Claude",

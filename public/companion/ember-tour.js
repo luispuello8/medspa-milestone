@@ -5,7 +5,7 @@
 
    HOW IT WORKS
    - Six acts, in the order her plan lights: Foundation, Vision (Services), Menu, Money, My Road (her first opening
-     task), My Suite. The act is read from her plan (which candles are lit), never stored, so the tour is about where
+     task, then Today itself), My Suite. The act is read from her plan (which candles are lit), never stored, so the tour is about where
      she really is, after any detour and on any day.
    - Inside an act each step is about one control. The screen goes dark around it, a gold ring marks it, and Ember's
      card says what it is in a line or two. A step she only reads has Next; a step that asks her to do something has
@@ -53,7 +53,7 @@
     if (!lit('services')) return 'services';
     if (!lit('menu')) return 'menu';
     if (!lit('money')) return 'money';
-    if (!seen.has('r5')) return 'road';
+    if (!seen.has('d2')) return 'road';   // My Road, then Today itself
     if (!seen.has('t3')) return 'suite';
     return 'end';
   }
@@ -69,90 +69,110 @@
   const serviceCard=()=>{ const on=$('.mmv-status-card [data-v-action=status]'); return on ? on.closest('.mmv-status-card') : null; };
   const unionOf=els=>{ const shown=els.filter(visible); return shown.length ? shown : null; };
 
-  /* THE STEPS. at: where she has to be ('road' is My Road; a tab id otherwise). el: the control (or a list of
-     controls, drawn as one ring). read: a step she reads, with Next. Any other step she does herself, on the control in the ring.
-     when: anything else the step needs. once: a greeting shown one time. */
+  /* THE WORDS (Build 184). Lu, December 9: "Think like dumb ppl, think I'm illiterate to tech, 5th grade reading
+     level ... oooh I get it, I understand what I'm supposed to do". So every card: a title of a few plain words, one
+     short line on what this is, and the exact button to tap, named the way the screen names it. One idea per card.
+     at: where she has to be ('road' is My Road; a tab id otherwise). el: the control (or a list of controls, drawn as
+     one ring). read: a step she reads, with Next. Any other step she does herself, on the control in the ring.
+     when: anything else the step needs. once: a greeting shown one time. dot: the act's dot to light, when not its own. */
   const STEPS=[
     // 1. Foundation
     {id:'f1', act:'foundation', at:'today', once:true, el:()=>seenOne('[data-cx=todayPeriod][data-id=journey]'),
-      title:()=>'Hi'+named()+'. I’m Ember.', text:'I help you make the big decisions before they become expensive mistakes. Your plan lives on My Road. Tap it to start.'},
+      title:()=>'Hi'+named()+'. I’m Ember.', text:'I help you make the big decisions before they become expensive mistakes. Tap My Road to start.'},
     {id:'f4', act:'foundation', at:'today', el:()=>$('[data-cx=foundation00]'),
-      title:'Your foundation is waiting.', text:'Pick up where you left off. Tap Continue my foundation.'},
+      title:'Let’s finish your first step.', text:'Tap Continue my foundation.'},
     {id:'f2', act:'foundation', at:'road', read:true, el:()=>$('.hs-dial'),
-      title:'Your road, one candle at a time.', text:'Each candle is one part of your plan. You see the one you’re on and the one after it.'},
+      title:'This is your road.', text:'Each candle is one part of opening your business. You do them one at a time.'},
     {id:'f3', act:'foundation', at:'road', el:()=>$('.hs-stairs [data-candle=foundation]'),
-      title:'Start with your foundation.', text:'Eight short questions about you and your practice, about two minutes. Tap Foundation to begin.'},
+      title:'Start here.', text:'Answer 8 quick questions about you. It takes about 2 minutes. Tap Foundation.'},
     // 2. Vision: from My Road to Services
     {id:'s1', act:'services', at:'road', read:true, el:()=>$('.hs-dial'),
-      title:'Your foundation is lit.', text:'It moved into Completed. Next come Services and Menu, and they’re connected: what you choose in Services becomes your menu.'},
+      title:'You did it! One candle is lit.', text:'Next, you pick the services you want to offer. Then you give them prices.'},
     {id:'s2', act:'services', at:'road', read:true, el:()=>$('.mr-chapter[data-chapter=services] .mr-plan'),
-      title:'Up next is chosen for you.', text:'I always put the task that matters most first, so you never have to guess.'},
+      title:'I pick your next step.', text:'The step marked Up next is the one to do first.'},
     {id:'s3', act:'services', at:'road', el:()=>$('[data-cx=homeChapter][data-id=services]'),
-      title:'Let’s start it.', text:'Tap Choose my services. It takes you to Services, where you build your vision.'},
+      title:'Let’s start.', text:'Tap Choose my services.'},
     {id:'s0', act:'services', at:'today', el:()=>seenOne('[data-cx=todayPeriod][data-id=journey]'),
-      title:'Your next candle is waiting.', text:'Tap My Road to see it.'},
+      title:'Your next step is ready.', text:'Tap My Road.'},
     {id:'s4', act:'services', at:'services', el:serviceCard,
-      title:()=>{ const n=serviceCard()?.querySelector('[data-v-action=service]')?.textContent.trim(); return n ? n+' is in your vision.' : 'Your services.'; },
-      text:'Tap it to choose what you’d use. You can add more services after.'},
+      title:()=>{ const n=serviceCard()?.querySelector('[data-v-action=service]')?.textContent.trim(); return n ? n+' is on your list.' : 'Your services.'; },
+      text:'Tap it to pick the products you’d use.'},
     {id:'s4b', act:'services', at:'services', el:()=>$('.mmv-status-card [data-v-action=status-add]')?.closest('.mmv-status-card'), when:()=>!serviceCard(),
-      title:'What would you love to offer?', text:'Tap + on a service to add it to your vision.'},
+      title:'What do you want to offer?', text:'Tap + on a service to add it.'},
     {id:'s5', act:'services', at:'services', el:()=>$('.fd-paths'),
-      title:'How do you see it?', text:'Pick an approach. You can switch any time.'},
+      title:'How do you want to start?', text:'Pick one. You can change it later.'},
     {id:'s6', act:'services', at:'services', read:true, el:()=>$('.fd-filters'), when:()=>visible($('[data-v-action=facial-brand]')),
-      title:'Filter by what you need.', text:'Tap Cleansers, Masks or Serums to see only the brands that make them.'},
+      title:'See only what you need.', text:'Tap a type, like Cleansers or Serums. You’ll see only the brands that make it.'},
     {id:'s7', act:'services', at:'services', read:true, el:()=>unionOf(all('[data-v-action=facial-brand]').slice(0, 3)),
-      title:'Pick a brand to look inside.', text:'Each one says how ordering works: no minimum, an opening order, or a certification first. Tap any brand to see its products.'},
+      title:'These are brands.', text:'Some let you buy right away. Some ask for a first order or a class first. Tap a brand to see its products.'},
     {id:'s8', act:'services', at:'services', el:()=>$('[data-v-action=facial-item][aria-pressed=false]'),
       when:()=>!$('[data-v-action=facial-item][aria-pressed=true]') && !$('.mmv-vision-pill.is-ready'),
-      title:'Add what you’d use.', text:'Tap + on anything you’d use. I carry it into your menu and your costs.'},
+      title:'Add what you’d use.', text:'Tap + on a product. I add it to your prices and costs for you.'},
     {id:'s9', act:'services', at:'services', el:()=>$('.mmv-vision-pill.is-ready'),
-      title:'Nice pick.', text:'Add as many as you like. When you’re ready, tap Build my vision.'},
+      title:'Nice pick!', text:'Add more if you like. When you’re done, tap Build my vision.'},
     {id:'s10', act:'services', at:'services', el:()=>all('[data-v-action=finish-service-vision]').filter(visible).pop(),
-      title:'This is your vision.', text:'Tap Finished to light your Services candle. You can change your vision any time in Services.'},
+      title:'This is your vision.', text:'It’s the services you want to offer. Tap Finished. You can change it any time.'},
     // 3. Menu
     {id:'m1', act:'menu', at:'myMenu', el:()=>$('[data-v-action=menu-add-service]'),
-      title:'Your vision carries into your menu.', text:'Tap Price my first treatment. One price and a visit time light your Menu candle.'},
+      title:'Now give it a price.', text:'Tap Price my first treatment.'},
+    /* Her menu, once it is lit (Build 184, Lu: "i dont see explainers in money or today or menu"). The vision
+       ceremony takes her straight into pricing, so My Menu itself is explained here, after her first treatment.
+       These belong to the Money act (the Menu candle is lit) but keep the Menu dot. */
+    {id:'n1', act:'money', dot:'menu', at:'myMenu', read:true, el:()=>$('.tm-cat .tm-card'),
+      title:'Your menu is ready!', text:'This is the list your clients will pick from. Tap a service any time to change its price.'},
+    {id:'n2', act:'money', dot:'menu', at:'myMenu', read:true, el:()=>unionOf(all('.tm-cat-add')),
+      title:'Want to add more?', text:'Tap any + to add more. An add-on is a small extra. A package is a few visits sold together.'},
+    {id:'n3', act:'money', dot:'menu', at:'myMenu', read:true, el:()=>$('.tm-preview'),
+      title:'See what clients see.', text:'Tap Preview client menu any time to see your menu the way they will.'},
     // 4. Money
-    {id:'o1', act:'money', at:'myMenu', el:()=>$('[data-cx=menuNumbers]'),
-      title:'Your menu is lit.', text:'Now let’s see what it earns. Tap My Profits.'},
+    {id:'o1', act:'money', at:'myMenu', el:()=>$('.tm-payback') || $('[data-cx=menuNumbers]'),
+      title:'How much will you make?', text:'This shows what each visit puts toward your bills. Tap My Profits.'},
     {id:'o2', act:'money', at:'money', read:true, el:()=>$('.ml-tabs'),
-      title:'Money, in three tabs.', text:'To open: what you buy before day one. Monthly: your suite rent and overhead. Profits: what each visit leaves you.'},
+      title:'Money has 3 parts.', text:'To open: what you buy before you open.\nMonthly: bills you pay every month.\nProfits: what you keep.'},
     {id:'o3', act:'money', at:'money', read:true, el:()=>$('[data-cx=moneyPane][data-id=monthly]'),
-      title:'Add your suite and overhead.', text:'Rent first, then the rest, one tab at a time. A cost you don’t know yet stays blank, never zero.'},
+      title:'Your monthly bills go here.', text:'Start with rent, then add the rest. Don’t know a cost yet? Leave it blank.'},
     {id:'o4', act:'money', at:'money', el:()=>$('[data-cx=moneyPane][data-id=profits]'), when:()=>$('[data-cx=moneyPane][data-id=profits]')?.getAttribute('aria-pressed')!=='true',
-      title:'Now see your profit.', text:'Tap Profits, the tab up top.'},
+      title:'Now see what you keep.', text:'Tap Profits at the top.'},
     {id:'o5', act:'money', at:'money', read:true, el:()=>$('#pf-month-result'),
-      title:'This is your profit.', text:'What your menu leaves each month after the costs you know. Change visits a week and watch it move.'},
+      title:'This is what you keep.', text:'It’s the money left each month after your bills. Change your visits a week and watch it change.'},
     {id:'o6', act:'money', at:'money', el:()=>$('[data-cx=review]'),
-      title:'When the numbers look right.', text:'Tap Mark numbers reviewed to light Money. You can change any number later.'},
+      title:'Do the numbers look right?', text:'Tap Mark numbers reviewed. You can change any number later.'},
     // 5. My Road: her first opening task
     {id:'r1', act:'road', at:'money', el:()=>$('[data-cx=launchSteps]') || $('[data-cx=startBusinessToday]'),
-      title:'Money is lit.', text:'Now the opening work: your business, your space, your suppliers. Tap Open My Road.'},
-    {id:'r0', act:'road', at:'today', el:()=>seenOne('[data-cx=todayPeriod][data-id=journey]'),
-      title:'Your opening work is on My Road.', text:'Tap My Road to see your next task.'},
+      title:'Money is done!', text:'Next: the steps to open your business. Tap Open My Road.'},
+    {id:'r0', act:'road', at:'today', el:()=>seenOne('[data-cx=todayPeriod][data-id=journey]'), when:()=>!note().seen.has('r5'),
+      title:'Your next steps are on My Road.', text:'Tap My Road.'},
     {id:'r2', act:'road', at:'road', read:true, el:()=>$('.hs-dial'),
-      title:()=>{ const [a,b]=lead(); return a && b ? a+' and '+b+' are next.' : 'Your next candles.'; },
-      text:'Each of these candles holds the real tasks for opening.'},
+      title:()=>{ const [a,b]=lead(); return a && b ? 'Next: '+a+' and '+b+'.' : 'Your next candles.'; },
+      text:'Each candle holds the steps for opening. You do them one at a time.'},
     {id:'r3', act:'road', at:'road', read:true, el:()=>$('.mr-chapter .mr-task:has(.mr-next)'),
-      title:'One task is recommended.', text:'Up next is the one I’d do first. Tap any task to see how to do it.'},
+      title:'Start with this one.', text:'Up next is the step to do first. Tap any step to see how to do it.'},
     {id:'r4', act:'road', at:'road', el:()=>$('.mr-chapter .mr-task:has(.mr-next) [data-cx=roadAdd]'), when:()=>!$('.mr-slot:not(.is-empty)'),
-      title:'Put it on Today.', text:'Tap + Today. It becomes the first thing you see when you open the app.'},
+      title:'Put it on today’s list.', text:'Tap + Today.'},
     {id:'r5', act:'road', at:'road', read:true, el:()=>$('.mr-slot')?.parentElement,
-      title:'This is Today’s plan.', text:'Line up to three tasks. Tap × to take one off. Add a fourth and I’ll ask which one it replaces.'},
+      title:'This is your list for today.', text:'You can have up to 3 steps. Tap × to take one off.'},
+    // Today itself (Build 184): the screen she opens to every day, once her task is on it.
+    {id:'r6', act:'road', at:'road', el:()=>seenOne('[data-cx=todayPeriod][data-id=today]'),
+      title:'Now look at Today.', text:'Tap Today at the top.'},
+    {id:'d1', act:'road', at:'today', read:true, el:()=>$('.tc-deck'),
+      title:'This is Today.',
+      text:()=>'You see it first every time you open the app. It shows what to do next.'+(/Edit Today/.test($('.tc-deck [data-cx=todayEdit]')?.textContent || '') ? ' Tap Edit Today to change it.' : '')},
+    {id:'d2', act:'road', at:'today', read:true, el:()=>$('.th-calendar'),
+      title:'This is your week.', text:'Things with a date show up on their day. Tap a day to see it.'},
     // 6. My Suite
     {id:'t1', act:'suite', at:'suite', read:true, el:()=>unionOf([$('.su-ember'), $('.su-stand')].filter(Boolean)),
-      title:'Everything you set up is kept here.', text:'My line says what’s next in your suite. Below: safety, room and suppliers, in one look.'},
+      title:'This is My Suite.', text:'Everything for your room is here: safety, supplies and suppliers.'},
     {id:'t2', act:'suite', at:'suite', el:()=>seenOne('.th-profile:not([open]) > summary'),
-      title:'Your plan, on paper.', text:'Every decision you make is logged. Tap your picture for your Decision Log and your Opening Plan, as PDFs.'},
+      title:'Your plan, on paper.', text:'I write down every choice you make. Tap your picture to get it.'},
     {id:'t3', act:'suite', at:'suite', read:true, el:()=>unionOf([...document.querySelectorAll('.th-profile[open] [data-cx=decisionLog], .th-profile[open] [data-cx=blueprint]')]),
-      title:'Download them any time.', text:'They grow with every choice you make.'}
+      title:'Download them any time.', text:'Decision Log: your choices.\nOpening Plan: your steps.\nThey grow as you go.'}
   ];
   // Somewhere else: Ember points at the tab the act lives on.
   const away=act=>({id:'go-'+act, act, el:()=>seenOne('nav [data-v="'+HOME[act]+'"]'),
-    title:{foundation:'Your plan starts on Today.', services:'Your vision is next.', menu:'Your menu is next.', money:'Money is next.', road:'Your opening work is next.', suite:'One last stop: My Suite.'}[act],
+    title:{foundation:'Your plan starts on Today.', services:'Next: your services.', menu:'Next: your menu.', money:'Next: your money.', road:'Next: the steps to open.', suite:'Last stop: My Suite.'}[act],
     text:'Tap '+TAB[HOME[act]]+'.'});
   const END={id:'end', act:'end', el:()=>seenOne('.th-profile > summary'),
-    title:()=>'You’re a Pro'+named()+'.', text:'You know your way around. Make each big decision here, before it becomes an expensive mistake. I’ll keep your next step ready.', go:'Let’s go'};
+    title:()=>'You’re a Pro'+named()+'!', text:'You know your way around now. Make your big decisions here, before they become expensive mistakes. I’ll always show you what’s next.', go:'Let’s go'};
 
   function pick() {
     if (!ui.tour.on()) return null;
@@ -198,7 +218,7 @@
     const {mode, seen}=note();
     if (what==='skip') {
       write('off', seen); hide();
-      ui.host.toast('Tour off. You can start it again from your profile menu.');
+      ui.host.toast('Tour off. To see it again, tap your picture, then Ember’s tour.');
       return;
     }
     if (s===END) { write('done', seen); hide(); ui.host.refresh(); return; }
@@ -257,7 +277,7 @@
       go.textContent=s.read ? 'Next' : s.go || '';
       go.hidden=!s.read && !s.go;
       root.querySelector('.et-card img').src=s===END ? '/images/ember/celebration.svg' : '/images/ember/thoughtful.webp';
-      const at=ACTS.indexOf(s.act==='end' ? 'suite' : s.act);
+      const at=ACTS.indexOf(s.act==='end' ? 'suite' : s.dot || s.act);
       root.querySelectorAll('.et-acts li').forEach((li,i)=>{ li.classList.toggle('is-done', i<at || s===END); li.classList.toggle('is-on', i===at && s!==END); });
       root.querySelector('.et-acts').setAttribute('aria-label', 'Ember’s tour, part '+(at+1)+' of '+ACTS.length);
       root.querySelector('.et-skip').hidden=s===END;

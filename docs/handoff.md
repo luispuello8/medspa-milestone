@@ -3056,3 +3056,11 @@ Checks: 868 unit tests, guide and release validation, and the /start walk in Chr
 **My Road** (`home-stairs.js`): a viewed candle that lights clears the view, so the chapter below follows the next candle.
 **Checks** `tests/browser/build-183.cjs` (new: the whole tour, taps outside, the moment with motion, Skip, replay, Start over, Preview; 375, 320; WebKit; live). The four walks with a real plan turn the tour off at the start (build-181, candle-00-flow, money-first-estimate, money-mixed-profits).
 **For ChatGPT** No engine change. A screen that changes a control the tour points at (selectors in `ember-tour.js` STEPS) needs the step updated with it.
+
+### Claude | Build 184: Ember's tour explains My Menu and Today, in plain words (December 9)
+
+**Spec** Lu, December 9: "i dont see explainers in money or today or menu" and "Think like dumb ppl, think I'm illiterate to tech, 5th grade reading level ... oooh I get it, I understand what I'm supposed to do".
+**Tour** (`ember-tour.js`): new steps n1 to n3 (My Menu after it lights; Money act, Menu dot via `dot`), r6 (Tap Today), d1 and d2 (Today's card and week; the road act now ends at d2; r0 only before r5). o1 rings `.tm-payback`. All words rewritten: title in a few words, one short line, the exact button name. `.et-card p` keeps line breaks (`white-space: pre-line`) for short lists.
+**Words elsewhere** (`today.js`): Start over sheet and toast in plain words. Skip's toast says where to find the tour again.
+**Checks** `tests/browser/build-183.cjs` order and copy updated (375, 320, motion, WebKit).
+**For ChatGPT** Ember's words follow the 5th grade rule: keep them short and name the button the screen shows.

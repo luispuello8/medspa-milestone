@@ -18,9 +18,9 @@
       (own ? '<button data-cx="startOver" class="th-start-over">Start over</button>' : '')+'</div></details>';
   };
   ui.actions.tourReplay=()=>ui.tour?.replay();
-  ui.actions.startOver=()=>ui.host.confirmSheet({kicker:'Start over', title:'Start again from Stage 0?',
-    message:'This clears your plan: your foundation, vision, menu, money and tasks. Your name and your first answers stay, and Ember’s tour starts again.',
-    acceptLabel:'Start over', cancelLabel:'Keep my plan'}, yes=>{ if(yes && ui.host.startOver()){ ui.tour?.replay(); ui.host.toast('Your plan is back at Stage 0.'); } });
+  ui.actions.startOver=()=>ui.host.confirmSheet({kicker:'Start over', title:'Start over from the beginning?',
+    message:'This erases your plan so you can start fresh. Your name and your first answers stay. Ember will walk you through again.',
+    acceptLabel:'Start over', cancelLabel:'Keep my plan'}, yes=>{ if(yes && ui.host.startOver()){ ui.tour?.replay(); ui.host.toast('You’re back at the start.'); } });
   document.addEventListener('click', event => {
     for(const menu of document.querySelectorAll('.th-profile[open]')){
       if(!menu.contains(event.target) || event.target.closest('.th-profile-list button'))menu.open=false;
