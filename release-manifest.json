@@ -16,6 +16,25 @@
   },
   "builds": [
     {
+      "build": 180,
+      "date": "2026-12-10",
+      "by": "Claude",
+      "title": "Visitor counts by video (Umami)",
+      "review": "internal",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "Nothing changes on screen. Visits are now counted with Umami (no cookies, no names or emails): which video link brought her (?src=), and taps on Get my plan and the /start buttons. Every medspamilestone.com address counts in one Umami website, shown by address."
+      ],
+      "known": [
+        "Test visits count too; filter by address in Umami to see only the live site or the app."
+      ],
+      "toTest": [
+        "Open test.medspamilestone.com/?src=check, then look in Umami: a visit on test.medspamilestone.com shows within a minute."
+      ]
+    },
+    {
       "build": 179,
       "date": "2026-12-09",
       "by": "Claude",
