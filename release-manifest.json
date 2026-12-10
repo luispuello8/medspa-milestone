@@ -16,6 +16,31 @@
   },
   "builds": [
     {
+      "build": 211,
+      "date": "2026-12-10",
+      "by": "Claude",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "title": "/start: the bills she has to cover, in the money card",
+      "review": "founder",
+      "whatsNew": [
+        "The money card header shows Est. bills to cover with the biggest bills as tags (rent, insurance, booking; Advanced shows medical oversight and the machine payment), then + N more to open the full list.",
+        "On phones the tags sit just under the pink result, which stays slim because it follows her while she drags.",
+        "On laptops the bills list folds like on phones, so the money card is shorter (about 1,250 px to 916 px)."
+      ],
+      "known": [
+        "Savings for slow months stays in the full list, not in the tags: it is a cushion, not a bill she pays someone.",
+        "The email card still cannot send on test until Turnstile accepts the test host.",
+        "Production app and website unchanged."
+      ],
+      "toTest": [
+        "On a phone, open /start and tap Advanced: under the pink result you see Space rent, Medical oversight and + 8 more.",
+        "Tap + more: the full bills list opens.",
+        "On a laptop, the pink header shows Est. bills to cover with three bill tags."
+      ]
+    },
+    {
       "build": 210,
       "date": "2026-12-10",
       "by": "Claude",

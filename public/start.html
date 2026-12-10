@@ -229,13 +229,31 @@
     #bills-box.closed .bills-chev{transform:none}
     #bills-box.closed .bills-more{display:none}
     .hide-phone{display:inline}.bills-short{display:none}
+    /* Build 211: the biggest bills she knows, as tags. In the header on wider screens; under it on phones, where the
+       header sticks and must stay slim. "+ more" opens the full list. */
+    .bt{margin-top:10px;padding-top:10px;border-top:1px dashed rgba(20,17,18,.14)}
+    .bt-head{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5F585B;margin:0 0 7px}
+    .bt-head b{color:#141112;letter-spacing:0;text-transform:none;font-size:12.5px}
+    .bt-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+    .bt-tag{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:#fff;border:1px solid rgba(20,17,18,.12);font-size:12px;line-height:1.2;color:#2A1D23;white-space:nowrap}
+    .bt-tag svg{display:inline-block;width:14px;height:14px;flex:none;color:#541E32}
+    @media (max-width:1023px){.bt-tags{gap:5px}.bt-tag{font-size:11.5px;padding:4px 9px;gap:4px}.bt-tag svg{width:13px;height:13px}}
+    .bt-tag b{font-weight:700;color:#141112}
+    button.bt-tag{font-family:inherit;cursor:pointer;color:#541E32;font-weight:700;background:transparent;border-style:dashed;border-color:rgba(84,30,50,.35)}
+    button.bt-tag:focus-visible{outline:3px solid #C9A05F;outline-offset:2px}
+    .bt.in-row{border-top:0;margin-top:8px;padding-top:0}
+    .bt.in-row .bt-tags{justify-content:flex-start}
+    .bt.in-banner{display:none}
+    @media (min-width:1024px){
+      .bt.in-banner{display:block}
+      .bt.in-row{display:none}
+      #bills-box.closed{display:none}
+    }
     @media (min-width:1024px){
       .top-nav{display:flex;gap:26px;margin-left:auto;margin-right:18px;font-size:13px;font-weight:500}
       .top-nav a{color:#141112}.top-nav a:hover{color:#541E32}
       .pts-top{display:grid;margin-top:24px;padding-top:18px;border-top:1px solid #E8E3DE}
       .pts-under{display:none}
-      .bills-toggle{cursor:default}.bills-chev{display:none}
-      #bills-box.closed .bills-more{display:block}
     }
     @media (max-width:639px){
       .top-bar{height:52px !important}
@@ -690,6 +708,7 @@
                   </span>
                 </div>
 
+                <div class="bt in-banner" data-bt="banner"></div>
                 <div class="mt-2 text-[11px] text-[#5F585B]">
                   After sample supplies and bills. Before taxes.
                 </div>
@@ -701,6 +720,7 @@
                   <span class="font-bold uppercase text-[#541E32]" style="font-size:11px;letter-spacing:.12em"><span class="bills-long">Estimated monthly bills</span><span class="bills-short">Est. monthly bills</span></span>
                   <span class="font-serif-ed font-semibold text-[#141112]" style="font-size:26px;line-height:1"><span id="bills-total">$1,513</span><span class="text-[#5F585B]" style="font-size:13px">/mo</span><span class="bills-chev" aria-hidden="true">›</span></span>
                 </button>
+                <div class="bt in-row" data-bt="row"></div>
                 <div id="bills-more" class="bills-more">
                 <p class="text-[#141112]" style="font-size:13.5px;line-height:1.45;margin-top:8px">Due every month, busy or slow. Visits pay these first. The rest is yours.</p>
                 <ul id="bills-list" style="margin-top:8px">
@@ -1248,8 +1268,8 @@
         const narrow = window.matchMedia("(max-width:639px)").matches;
         const short = Math.abs(monthlyNet).toLocaleString("en-US");
         pill.textContent = state.hasInteractedSlider
-          ? (narrow ? `Need ${short} more a month` : `Need ${short} more to cover ${usd(MONTHLY_BILLS_TOTAL)}/mo of bills`)
-          : (narrow ? "✦ Drag a slider to cover your bills" : `✦ Drag any slider below to see how many visits cover ${usd(MONTHLY_BILLS_TOTAL)}/mo`);
+          ? (narrow ? `Need ${short} more a month` : `Need ${short} more a month to cover your bills`)
+          : (narrow ? "✦ Drag a slider to cover your bills" : "✦ Drag any slider below to see how many visits cover your bills");
         ctaBtn.textContent = "Get my own numbers · $89";
       }
 
@@ -1386,12 +1406,52 @@
         return '<li class="flex items-center justify-between" style="font-size:13px;padding:7px 0;border-top:1px solid #F0ECE8">' + li.innerHTML + '</li>';
       }).join("");
       document.getElementById("service-sliders-container").dataset.tf = "";
+      renderBillTags();
       renderProfitsCard();
     }
 
-    /* Build 193: bills fold on phones and tablets; desktop always shows them. */
+    /* Build 211: the three biggest bills (savings is a cushion, not a bill she knows), then "+ N more". */
+    const BILL_ICONS = [
+      [/rent/i, '<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>'],
+      [/insurance/i, '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>'],
+      [/oversight|medical/i, '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>'],
+      [/machine|device/i, '<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10 7h4M12 17h.01"/>'],
+      [/utilit/i, '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>'],
+      [/booking|payment/i, '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'],
+      [/website/i, '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'],
+      [/licen/i, '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M14 10h4M14 14h4"/>'],
+      [/email/i, '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>']
+    ];
+    function billIcon(name) {
+      const hit = BILL_ICONS.find(([re]) => re.test(name));
+      return hit ? '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + hit[1] + '</svg>' : "";
+    }
+    function renderBillTags() {
+      const sc = SCENARIOS[state.scenario];
+      if (!sc) return;
+      const SHORT = {"Business insurance": "Insurance", "Booking and payments": "Booking", "Hydro machine payment": "Machine payment"};
+      const known = sc.bills.filter(([n]) => !/saving/i.test(n)).sort((a, b) => b[1] - a[1]);
+      const tag = ([n, v]) => {
+        const t = document.createElement("span");
+        t.className = "bt-tag";
+        t.innerHTML = billIcon(n) + "<span></span> <b></b>";
+        t.querySelector("span").textContent = SHORT[n] || n.replace(/\s*\(.*?\)/, "");
+        t.querySelector("b").textContent = usd(v);
+        return t.outerHTML;
+      };
+      const tags = count => {
+        const more = sc.bills.length - count;
+        return known.slice(0, count).map(tag).join("") + (more > 0 ? '<button type="button" class="bt-tag" onclick="toggleBills(true)" aria-controls="bills-box">+ ' + more + " more</button>" : "");
+      };
+      document.querySelectorAll("[data-bt]").forEach(box => {
+        const inBanner = box.dataset.bt === "banner";
+        box.innerHTML = (inBanner ? '<p class="bt-head">Est. bills to cover · <b>' + usd(MONTHLY_BILLS_TOTAL) + "/mo</b></p>" : "")
+          + '<div class="bt-tags">' + tags(inBanner ? 3 : 2) + "</div>";
+      });
+    }
+
+    /* Build 193: bills fold on phones and tablets. Build 211 (Lu: "tighten this up ... not as long"): on laptops too. */
     function toggleBills(open) {
-      if (matchMedia("(min-width:1024px)").matches) return;
       const box = document.getElementById("bills-box");
       const next = typeof open === "boolean" ? open : box.classList.contains("closed");
       box.classList.toggle("closed", !next);
@@ -1525,10 +1585,10 @@
     /* Initialize All Interactive Sections */
     window.addEventListener("DOMContentLoaded", () => {
       document.getElementById("card-month").textContent = NOW.toLocaleDateString("en-US", {month: "long", year: "numeric"});
+      renderBillTags();
       renderProfitsCard();
       renderFaqAccordion();
       toggleBills(false);
-      if (matchMedia("(min-width:1024px)").matches) document.getElementById("bills-toggle").setAttribute("aria-expanded", "true");
       // The header button shows once the main button scrolls away (phones only, by CSS).
       const heroBuy = document.querySelector('[data-track="buy-hero"]'), art = document.querySelector(".bridge-art");
       if ("IntersectionObserver" in window) {
