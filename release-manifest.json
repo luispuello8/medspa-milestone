@@ -16,6 +16,31 @@
   },
   "builds": [
     {
+      "build": 181,
+      "date": "2026-12-09",
+      "by": "Claude",
+      "title": "The candle card: two candles at a time, Completed",
+      "review": "founder",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "My Road: the candle card shows two candles at a time: the one you are on and the next one, big, joined by a line. Tap either to see its steps below. No small text: no count line, no launch date, no 01-04 / 04-07 switch, no \"of 8\".",
+        "My Foundation (Candle 00) comes first until it is set, leading to Services.",
+        "When a candle lights, it plays a short moment once (it glows, a check draws, it folds away), the next candle slides into its place, and it goes into Completed: one folded row you can open to revisit any lit candle.",
+        "Today: when your launch date is close, \"A bit behind\" shows beside it in a warm peach pill. It is not on the candle card."
+      ],
+      "known": [
+        "Not checked on a physical iPhone.",
+        "The moment plays once per phone or computer; it does not play with Reduce Motion on."
+      ],
+      "toTest": [
+        "Today, then My Road: the card says Up next and shows two candles joined by a line. Tap the second one: its steps show below.",
+        "Tap Completed: it opens to a chip for each lit candle. Tap one to see its steps.",
+        "Finish Candle 00 (or any candle), then come back to My Road: the candle glows, a check draws, and it folds into Completed."
+      ]
+    },
+    {
       "build": 180,
       "date": "2026-12-10",
       "by": "Claude",
