@@ -194,7 +194,7 @@ async function issue(env,id,email,targetView="results"){
  }catch(error){await query(env,"DELETE FROM plan_links WHERE token_hash=?",digest).run();throw error;}
 }
 export const PRODUCT_PATHS=["/assessment","/assessment.html","/companion","/companion.html","/try","/try.html"];
-export default {async fetch(req,env,ctx){
+const plan={async fetch(req,env,ctx){
  const url=new URL(req.url),path=url.pathname;
  // The test home stays on the assessment. This entry exercises the real landing page on the same test origin.
  if(path==="/landing" && env.PLAN_ORIGIN==="https://test.medspamilestone.com" && req.method==="GET"){
@@ -256,3 +256,8 @@ export default {async fetch(req,env,ctx){
  return json({error:"Not found."},404);
  }catch(e){console.error("plan-api",path,e?.name||"Error");return json({error:"The saved-plan request could not be completed. Your local plan is unchanged."},400);}
 },async scheduled(event,env,ctx){await runFollowUps(env,event.scheduledTime||Date.now());}};
+
+// Only the website itself (https://medspamilestone.com) belongs in search results. Test and the app answer with
+// X-Robots-Tag: noindex so Google drops their copies; public/_headers does the same for static files.
+export function keepOutOfSearch(res,env){if(env.PLAN_ORIGIN==="https://medspamilestone.com")return res;const r=new Response(res.body,res);r.headers.set("X-Robots-Tag","noindex, nofollow");return r;}
+export default {async fetch(req,env,ctx){return keepOutOfSearch(await plan.fetch(req,env,ctx),env);},scheduled:(event,env,ctx)=>plan.scheduled(event,env,ctx)};

@@ -1,8 +1,7 @@
-// The sales page at /start (docs/mockups/start-page-b/README.md, approved by the founder on December 8, 2026).
-// Checks at 375, 430 and 1280 px: no sideways scroll, no em dash, every buy button reads "Build my opening plan" with
-// $89 and opens /assessment?src=... while STRIPE_LINK is empty, the comparison is a real table, the bottom buy bar
-// shows once the hero button scrolls away, the engine loads only near the calculator, and the calculator's figures
-// are the engine's own (G.profits on the same sample plan, worked out here in Node). SHOTS=dir saves pictures.
+// The /start landing page (Lu's Landing Page design, December 9, 2026; Build 186).
+// At 320, 375, 430, 820 and 1280 px: no sideways scroll, no page errors, every buy button carries the clip or guide
+// she came from (?src=) to the free start while STRIPE_LINK is empty, and the Profits card adds up the way the app's
+// Money > Profits does (52/12 weeks a month, $3,000 of sample bills). SHOTS=dir saves full-page pictures.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -10,35 +9,17 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
 const assets = path.resolve(__dirname, '../../public');
 const shots = process.env.SHOTS || '';
 
-/* The same sample plan the page builds, made here with the same engine writes, so the expected figures come from
-   the engine and never from this test. */
-function expected() {
-  const G = require(path.join(assets, 'launch-guide.js'));
-  const K = require(path.join(assets, 'launch-guide-knowledge.js'));
-  require(path.join(assets, 'launch-guide-parts.js'));
-  const D = '2026-12-03';
-  const answers = {blocker: 'unsure', stage: 'planning', role: 'esthetician', region: 'Massachusetts', services: ['skin'], foundation: 'new', location: 'looking', owned: [], suppliers: 'new', digital: []};
-  const input = p => ({knowledge: K, asOf: D, progress: p, answers});
-  let p = G.begin({openingDate: G.addDays(D, 98)}, D);
-  p = G.setIntent(p, K, 'skin', 'open', D);
-  p = G.setApproaches(p, K, 'skin', ['hands-on'], D);
-  p = G.saveVision(p, K, D, 'know');
-  p = G.setOffering(p, K, {name: 'Signature facial', service: 'skin', kind: 'treatment', approaches: ['hands-on'], visit: 'trt:signature', minutes: 60, amount: 95, status: 'ready'}, D);
-  const facial = G.build(input(p)).money.verified.visit.treatments[0].id;
-  p = G.setSupplyCost(p, K, facial, 18);
-  for (const group of G.build(input(p)).money.board.monthly.groups) for (const line of group.lines) p = G.setCost(p, K, line.id, {kind: 'quote', amount: line.id === 'cost:rent' ? 1200 : 0}, D);
-  const g = G.build(input(p));
-  const usd = n => (n < 0 && Math.round(Math.abs(n)) ? '−$' : '$') + Math.round(Math.abs(n)).toLocaleString('en-US');
-  return (price, perWeek) => {
-    const r = G.profits(g, {perWeek, edits: {[facial]: {amount: price}}});
-    return {month: usd(r.profit) + ' estimated monthly profit', visit: 'Each visit leaves you ' + usd(r.leavesPerVisit) + ' after supplies.',
-      basis: 'Sample: ' + usd(r.treatments[0].supplies) + ' of supplies a visit and ' + usd(r.fixedMonthly) + ' of bills a month.'};
-  };
+// Worked out here, not read from the page: what is left after supplies and the $3,000 of bills.
+const SAMPLE = [{price: 115, supplies: 15}, {price: 165, supplies: 25}, {price: 275, supplies: 35}];
+function net(weekly) {
+  const left = Math.round(SAMPLE.reduce((s, t, i) => s + weekly[i] * (52 / 12) * (t.price - t.supplies), 0));
+  const n = left - 3000;
+  return (n >= 0 ? '+$' : '-$') + Math.abs(n).toLocaleString('en-US') + ' after known monthly costs';
 }
 
-async function check(browser, width, want) {
+async function check(browser, width) {
   const page = await browser.newPage({viewport: {width, height: width >= 1000 ? 900 : 812}, hasTouch: width < 1000, deviceScaleFactor: shots ? 2 : 1});
-  const errors = [], engine = [];
+  const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
   page.setDefaultTimeout(8000);
@@ -46,170 +27,61 @@ async function check(browser, width, want) {
   await page.route('**/*', r => {
     const url = new URL(r.request().url());
     if (url.origin !== origin) return /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname) ? r.continue() : r.abort();
-    if (/^\/launch-guide/.test(url.pathname)) engine.push(url.pathname);
+    if (url.pathname === '/mm-analytics.js') return r.fulfill({status: 200, contentType: 'text/javascript', body: ''});
     const file = path.join(assets, url.pathname === '/start' ? 'start.html' : url.pathname);
     return fs.existsSync(file) && fs.statSync(file).isFile() ? r.fulfill({path: file}) : r.fulfill({status: 404, body: ''});
   });
-  await page.goto(origin + '/start?src=reel_dec9');
+  await page.goto(origin + '/start?src=guide-suite-rental');
   await page.waitForLoadState('load');
 
-  const layout = await page.evaluate(() => {
-    const hero = document.querySelector('.hero').getBoundingClientRect();
-    const plan = document.querySelector('.plan-section').getBoundingClientRect();
-    return {
-      heroRight: hero.right, heroBottom: hero.bottom, planLeft: plan.left, planTop: plan.top,
-      calculatorNear: document.querySelector('#calc').getBoundingClientRect().top <= innerHeight + 400
-    };
-  });
-  if (width >= 1000) assert(layout.planLeft >= layout.heroRight && layout.planTop < layout.heroBottom, 'desktop offer and product preview sit side by side');
-  else assert(layout.planTop >= layout.heroBottom - 1, 'the mobile and tablet preview follows the offer');
-  if (!layout.calculatorNear) assert.deepEqual(engine, [], 'engine loaded before the calculator was near the viewport');
-
-  // No sideways scroll, no em dash in what she reads or hears.
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, 'sideways scroll');
-  const text = await page.evaluate(() => document.body.innerText + ' ' + [...document.querySelectorAll('[aria-label],[alt]')].map(e => (e.getAttribute('aria-label') || '') + (e.getAttribute('alt') || '')).join(' '));
-  assert(!/—/.test(text), 'em dash on the page');
-  const html = fs.readFileSync(path.join(assets, 'start.html'), 'utf8');
-  assert(!/—/.test(html), 'em dash in start.html');
+  assert.equal(await page.locator('h1').count(), 1);
+  assert.match(await page.locator('h1').innerText(), /Before you sign a lease or buy a machine/);
 
-  // Every buy button: the approved words, $89, and the assessment with her source while checkout is not live.
-  const buys = await page.locator('[data-buy]').evaluateAll(as => as.map(a => ({text: a.textContent.replace(/\s+/g, ' ').trim(), href: a.getAttribute('href')})));
-  assert(buys.length >= 5, 'buy buttons: ' + buys.length);
-  for (const b of buys) {
-    assert.equal(b.text, 'Build my opening plan $89');
-    assert.equal(b.href, '/assessment?src=reel_dec9');
-  }
+  // Every image is there and loads (the ones below the first screen load lazily, so scroll to each first).
+  await page.evaluate(async () => { for (const i of document.images) { i.scrollIntoView(); await new Promise(r => setTimeout(r, 60)); } window.scrollTo(0, 0); });
+  await page.waitForFunction(() => [...document.images].every(i => i.complete), null, {timeout: 8000}).catch(() => {});
+  const broken = await page.locator('img').evaluateAll(list => list.filter(i => !i.complete || !i.naturalWidth).map(i => i.getAttribute('src')));
+  assert.deepEqual(broken, [], 'images that did not load');
 
-  // The sections, in the spec's order.
-  const heads = await page.locator('main h1, main h2').allInnerTexts();
-  assert.deepEqual(heads.map(h => h.trim()), [
-    'Before you spend thousands opening your own spa, spend $89 making a plan.',
-    'See how your decisions come together.',
-    'Try a facial and see what each visit leaves',
-    'Check a suite before you sign.',
-    'Everything you get for $89',
-    'Get started in minutes.',
-    'More than a template.',
-    'Opening your own business shouldn\'t mean figuring everything out alone.',
-    'Questions',
-    'Open with a plan, not a guess.'
-  ]);
-  assert.equal(await page.locator('.list li').count(), 10);
-  assert.equal(await page.locator('[aria-labelledby=faq] details').count(), 7);
+  // Buy buttons: her source rides along to the free start.
+  const hrefs = await page.locator('[data-buy]').evaluateAll(as => as.map(a => a.getAttribute('href')));
+  assert(hrefs.length >= 5, 'buy buttons: ' + hrefs.length);
+  for (const h of hrefs) assert.equal(h, '/assessment?src=guide-suite-rental');
 
-  // The comparison is a real table: header cells, and a dash that says "Not included".
-  assert.equal(await page.locator('.cmp table thead th[scope=col]').count(), 3);
-  assert.equal(await page.locator('.cmp table tbody th[scope=row]').count(), 8);
-  assert.equal(await page.locator('.cmp [aria-label="Not included"]').count(), 7);
-  assert.equal(await page.locator('.cmp [aria-label="Included"]').count(), 9);
+  // The Profits card: the sample, then one more facial a week, then one more again.
+  const head = page.locator('#net-banner-headline');
+  assert.equal(await head.textContent(), net([2, 1, 1]));
+  const more = page.getByRole('button', {name: 'Increase Signature Facial'});
+  await more.scrollIntoViewIfNeeded();
+  await more.click();
+  assert.equal(await head.textContent(), net([3, 1, 1]));
+  await more.click();
+  assert.equal(await head.textContent(), net([4, 1, 1]));
+  assert.match(await head.textContent(), /^\+\$/, 'four facials a week covers the sample bills');
+  assert.match(await page.locator('#net-banner-pill').textContent(), /Bills covered/);
 
-  // Every image has its size set; everything after the first screen waits to load.
-  const imgs = await page.locator('main img').evaluateAll(list => list.map(i => ({w: i.getAttribute('width'), h: i.getAttribute('height'), lazy: i.getAttribute('loading'), src: i.getAttribute('src')})));
-  for (const i of imgs) { assert(i.w && i.h, 'size on ' + i.src); assert.equal(i.lazy, 'lazy', i.src); assert(/\.webp$/.test(i.src), i.src); }
-
-  // The bottom buy bar shows once the hero button has scrolled away.
-  assert.equal(await page.locator('#dock').getAttribute('aria-hidden'), 'true');
-  await page.locator('#calc').evaluate(el => el.scrollIntoView({block:'start'}));
-  await page.waitForFunction(() => document.getElementById('dock').classList.contains('show'));
-
-  // The calculator: the engine's figures for the sample, then for her own numbers.
-  const month = page.locator('#calc-month'), visit = page.locator('#calc-visit'), basis = page.locator('#calc-basis');
-  let w = want(95, 6);
-  await page.waitForFunction(t => document.getElementById('calc-month').textContent === t, w.month);
-  assert.equal(await visit.textContent(), w.visit);
-  assert.equal(await basis.textContent(), w.basis);
-  assert(engine.length === 3, 'engine files: ' + engine.join(', '));
-  if (shots) await page.screenshot({path: path.join(shots, 'calc-' + width + '.png'), clip: await page.locator('.demo').boundingBox().then(b => ({x: 0, y: b.y, width, height: b.height + 60}))});
-  const price = page.locator('#calc-price'), clients = page.locator('#calc-clients');
-  await price.fill('120');
-  w = want(120, 6);
-  assert.equal(await month.textContent(), w.month);
-  assert.equal(await visit.textContent(), w.visit);
-  await clients.fill('10');
-  w = want(120, 10);
-  assert.equal(await month.textContent(), w.month);
-  await clients.fill('0');
-  w = want(120, 0);
-  assert.equal(await month.textContent(), w.month);
-  assert(/^−\$/.test(w.month), 'a month with no clients shows the bills as a loss: ' + w.month);
-  await price.fill('');
-  assert.equal(await month.textContent(), 'Type your facial price');
-  await price.fill('$1,000');
-  await clients.fill('abc');
-  assert.equal(await month.textContent(), 'Type your clients per week');
-  await clients.fill('6');
-  w = want(1000, 6);
-  assert.equal(await month.textContent(), w.month);
-  // Enter does not leave the page.
-  await clients.press('Enter');
-  assert.equal(new URL(page.url()).pathname, '/start');
-
-  // Change the treatment through its real controls and carry its own inputs into Money.
-  const supplies = page.getByLabel('Supplies per visit'), list = page.locator('#sample-items');
-  assert.match(await list.innerText(), /HydraCalm Mask/);
-  await page.getByRole('radio', {name:'Hydro facial'}).check();
-  assert.match(await list.innerText(), /Glownar TruHydro/);
-  assert.match(await list.innerText(), /Supplier quote needed/);
-  assert.match(await list.getByRole('link').innerText(), /\$2,950 listed/);
-  assert(!/HydraCalm/.test(await list.innerText()));
-  assert.equal(await month.textContent(), 'Enter supply cost per visit');
-  await price.fill('120'); await supplies.fill('18');
-  assert.equal(await month.textContent(), want(120, 6).month);
-  await supplies.fill('0'); assert.match(await visit.textContent(), /\$120 after supplies/);
-  await page.getByRole('radio', {name:'Signature facial'}).check();
-  assert.equal(await price.inputValue(), '$1,000'); assert.equal(await supplies.inputValue(), '18');
-  assert.match(await list.innerText(), /HydraCalm/);
-  assert.equal(engine.length, 3, 'switching samples reuses the same engine');
-  // Compare two independent suite tours. No user plan or storage is involved.
-  const suite = page.locator('.sc'), tally = page.locator('#sc-tally');
-  await suite.locator('summary').click();
-  await page.getByLabel('Where is it?').fill('Example A');
-  await suite.getByRole('button', {name:'Hydro facials', exact:true}).click();
-  await suite.getByRole('button', {name:'I pay', exact:true}).click();
-  assert.match(await tally.locator('p').first().innerText(), /1 extra cost/);
-  await suite.getByRole('button', {name:'Suite B', exact:true}).click();
-  assert.equal(await page.getByLabel('Where is it?').inputValue(), '');
-  assert.equal(await page.locator('#sc-map').isVisible(), false);
-  assert.equal(await suite.getByRole('button', {name:'I pay', exact:true}).count(), 0);
-  await suite.getByRole('button', {name:'I have both numbers'}).click();
-  assert.match(await tally.locator('p').last().innerText(), /4 still to ask/);
-  await suite.getByRole('button', {name:'Suite A', exact:true}).click();
-  assert.equal(await page.getByLabel('Where is it?').inputValue(), 'Example A');
-  assert.match(await page.locator('#sc-map').getAttribute('href'), /query=Example%20A$/);
-  assert.equal(await suite.getByRole('button', {name:'I pay', exact:true}).getAttribute('aria-pressed'), 'true');
-  await suite.getByRole('button', {name:'I pay', exact:true}).click();
-  assert(!/extra cost/.test(await tally.locator('p').first().innerText()));
-  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
-  await suite.locator('summary').click();
-
-  // The questions open.
-  const q = page.locator('details').filter({hasText: 'How long do I keep access?'});
-  await q.locator('summary').click();
-  assert.match(await q.innerText(), /12 months from the day you pay\. One payment, no subscription\./);
+  // Month view names this month and its working days.
+  await page.locator('#tf-btn-month').click();
+  const now = new Date(), month = now.toLocaleDateString('en-US', {month: 'long'});
+  let days = 0; for (let d = 1; d <= new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate(); d++) { const w = new Date(now.getFullYear(), now.getMonth(), d).getDay(); if (w && w < 6) days++; }
+  assert.match(await page.locator('#working-days-label').textContent(), new RegExp('^' + days + ' working days in ' + month + ' · '));
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, 'sideways scroll after changes');
 
   if (shots) {
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await page.locator('details[open] summary').click();
-    await price.fill('95'); await clients.fill('6');
+    await page.reload(); await page.waitForLoadState('load');
     await page.screenshot({path: path.join(shots, 'start-' + width + '-full.png'), fullPage: true});
   }
-  await page.reload();
-  await page.locator("#calc").scrollIntoViewIfNeeded();
-  await page.waitForFunction(t => document.getElementById("calc-month").textContent === t, want(95, 6).month);
-  await suite.locator("summary").click();
-  assert.equal(await page.getByLabel("Where is it?").inputValue(), "");
-  assert.equal(await suite.getByRole("button", {name:"Suite A",exact:true}).getAttribute("aria-pressed"), "true");
   assert.deepEqual(errors, []);
   await page.close();
 }
 
 (async () => {
-  const want = expected();
   const browser = await chromium.launch({channel: process.env.PW_CHANNEL || undefined});
   try {
-    for (const width of [320, 375, 390, 430, 820, 1000, 1280, 1440]) {
-      await check(browser, width, want);
-      console.log(width + ' px passed: sections in order, buy buttons to /assessment?src=, no sideways scroll, no em dash, real table, bottom bar, engine loads near the calculator, calculator equals G.profits.');
+    for (const width of [320, 375, 430, 820, 1280]) {
+      await check(browser, width);
+      console.log(width + ' px passed: no sideways scroll, images load, buy buttons carry ?src=, Profits card adds up, month view names ' + new Date().toLocaleDateString('en-US', {month: 'long'}) + '.');
     }
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exit(1); });

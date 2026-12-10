@@ -16,6 +16,29 @@
   },
   "builds": [
     {
+      "build": 186,
+      "date": "2026-12-09",
+      "by": "Claude",
+      "title": "The /start landing page, ready for Google",
+      "review": "founder",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "Lu’s new landing page is the /start page: real Money > Profits card (52/12 weeks a month), Ember, the app’s screens, one $89 button that opens the free start until Stripe is live, and the clip or guide she came from rides along (?src=).",
+        "Ready for Google: its own address (https://medspamilestone.com/start), title and description, social picture, structured data with the $89 offer, robots.txt and sitemap.xml.",
+        "Test and the app now tell Google “noindex”, so only the website itself shows up in search."
+      ],
+      "known": [
+        "Not live on medspamilestone.com yet: that needs Lu’s yes and a Stripe Payment Link.",
+        "The page shows our support email: check it receives mail before going live."
+      ],
+      "toTest": [
+        "Open test.medspamilestone.com/start on your phone. Drag a slider and watch the top number.",
+        "Tap any $89 button: it opens the free start."
+      ]
+    },
+    {
       "build": 185,
       "date": "2026-12-09",
       "by": "Claude",

@@ -6,3 +6,7 @@
   X-Frame-Options: SAMEORIGIN
   Content-Security-Policy: frame-ancestors 'self'
   Referrer-Policy: no-referrer
+https://test.medspamilestone.com/*
+  X-Robots-Tag: noindex, nofollow
+https://app.medspamilestone.com/*
+  X-Robots-Tag: noindex, nofollow
