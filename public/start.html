@@ -1045,7 +1045,7 @@
   <!-- =======================================================================
        INTERACTIVE JAVASCRIPT
        ======================================================================= -->
-  <script src="/start-scenarios.js?v=1"></script>
+  <script src="/start-scenarios.js?v=2"></script>
   <script>
     // Build 192: sample practices. Same month math as the app's Money > Profits.
     const SCENARIOS = MMStartPlan.SCENARIOS;   // public/start-scenarios.js, shared with the emailed Mini Plan (Build 199)
@@ -1369,8 +1369,11 @@
       signature: {name: "Signature Facial", thumb: "thumb-facial", price: 115, supplies: 15, gearLabel: "New machine", gear: "None needed", note: "Uses the room basics you already plan for.", next: "Add your facial products to your supplier list."},
       hydro: {name: "Hydro Facial", thumb: "thumb-hydro", price: 165, supplies: 25, gearLabel: "Hydro machine", gear: "+$1,999 est.", note: "Lowest cash price in the app’s checked list.", next: "Compare hydro machines. Add their tips to your supplier list."}
     };
+    /* Build 202: what she tapped, for her Mini Plan's steps. Only her taps call these. */
+    const picks = { worries: [], treatment: "" };
     function pickChain(id) {
       const c = CHAIN[id]; if (!c) return;
+      picks.treatment = id; demoUse("treatment");
       document.querySelectorAll(".chain-chip").forEach(b => b.setAttribute("aria-checked", String(b.id === "ch-" + id)));
       const set = (k, v) => { document.getElementById(k).textContent = v; };
       document.getElementById("ch-thumb").src = "/images/start/" + c.thumb + ".webp";
@@ -1466,6 +1469,7 @@
 
     /* Build 191: one question open at a time. */
     function showQuestion(id) {
+      if (!picks.worries.includes(id)) { picks.worries.push(id); demoUse("question"); }
       document.querySelectorAll(".qs-q").forEach(b => b.setAttribute("aria-expanded", String(b.id === "qs-t-" + id)));
       document.querySelectorAll(".qs-card").forEach(p => { p.hidden = p.id !== "qs-p-" + id; });
       const btn = document.getElementById("qs-t-" + id);
@@ -1579,14 +1583,14 @@
         send.disabled = true; send.textContent = "Sending…";
         fetch("/api/mini-plan", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
           email: v, scenario: state.scenario, visits: state.services.map(function (x) { return Math.round(x.weeklyVisits * 10) / 10; }),
-          device: device(), src: src(), tips: tips.checked, token: token
+          worries: picks.worries, treatment: picks.treatment, device: device(), src: src(), tips: tips.checked, token: token
         }) })
           .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
           .then(function (x) {
             send.disabled = false; send.textContent = "Email my Mini Plan";
             token = ""; if (widget !== null && window.turnstile) window.turnstile.reset(widget);
             if (!x.ok) { msg.textContent = (x.j && x.j.error) || "That did not work. Try again."; return; }
-            if (window.mmTrack) window.mmTrack("mini-plan-sent", { practice: state.scenario, tips: tips.checked ? "yes" : "no" });
+            if (window.mmTrack) window.mmTrack("mini-plan-sent", { practice: state.scenario, tips: tips.checked ? "yes" : "no", picks: picks.worries.length + (picks.treatment ? 1 : 0) });
             form.hidden = true; document.getElementById("mini-done").hidden = false;
             document.getElementById("mini-done-lede").textContent = x.j.again ? "It is already on its way. Look for \"Your Mini Opening Plan\"." : "Look for \"Your Mini Opening Plan\". It can take a minute.";
             document.getElementById("mini-done-title").focus();

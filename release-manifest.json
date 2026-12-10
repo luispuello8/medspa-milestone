@@ -16,6 +16,27 @@
   },
   "builds": [
     {
+      "build": 202,
+      "date": "2026-12-10",
+      "by": "Claude",
+      "title": "The free Mini Plan follows what she picked",
+      "review": "founder",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "The Mini Plan email is built from her taps on /start: her practice and visits, the questions she opened and the treatment she picked show at the top, and her three next steps come from them.",
+        "Each step says why she gets it (\"Because you opened Sign your lease\") and where the app does it (\"In the app: tour questions for each suite\"). The app lines repeat only what /start already promises.",
+        "When she tapped little, a plain \"A good first step\" for her practice fills the rest."
+      ],
+      "known": [
+        "Test only. Sending still waits for the bot check to allow test.medspamilestone.com."
+      ],
+      "toTest": [
+        "On test /start, pick Boutique, open \"Sign your lease with confidence\", tap Hydro Facial, then send yourself the Mini Plan: those picks show at the top and in the steps."
+      ]
+    },
+    {
       "build": 201,
       "date": "2026-12-10",
       "by": "Claude",

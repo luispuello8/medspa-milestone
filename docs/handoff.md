@@ -3172,3 +3172,7 @@ Found while checking Build 199 live: Turnstile on test.medspamilestone.com answe
 - FAQ "What if it's not right for me?" (matches public/refund.html). Footer `.legal-links` to /privacy, /terms, /refund.
 - `.pdf-list` removed (the PDF picture lists the six parts, now with an aria-label). Dark band: chaos cards removed, Ember card alone (`.ember-solo`).
 - Walk: `.pdf-toc li` = 6, founder draft hidden off test.
+
+### Claude | Build 202: the Mini Plan follows what she picked (December 10)
+
+Lu: "a plan depending on what they pick with how our app can help". `public/start-scenarios.js` (?v=2): `mini(id, visits, {worries, treatment})` returns `steps` as `{key, why, do, app}` (numbers step first, then her latest question, her treatment, then practice defaults with a plain reason) and `chips`. /start records taps in `picks` (showQuestion, pickChain; taps only) and sends them; `server/mini-plan.mjs` keeps only known ids. `server/sales-email.mjs`: step cards with "In the app:", pick chips. Tests: 6 in mini-plan.test.mjs. Unit 901.

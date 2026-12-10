@@ -12,10 +12,20 @@ function safeHref(link) {
   return u.href;
 }
 
-/* rows: [{label, value}] ; steps: [string] */
-function shell({ preheader, eyebrow, heading, intro, rows = [], stepsTitle = '', steps = [], button, note = '', footer }) {
+/* rows: [{label, value}] ; steps: [string] or [{why, do, app}] (Build 202) ; chips: [string] */
+function stepCard(s, i) {
+  if (typeof s === 'string') return `<p style="margin:0 0 8px;font:16px/24px ${SANS};color:#2A1D23;"><span style="display:inline-block;width:24px;height:24px;border-radius:12px;background:#583146;color:#FCF8F3;text-align:center;font:bold 13px/24px ${SANS};margin-right:8px;">${i + 1}</span>${esc(s)}</p>`;
+  return `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;margin:0 0 10px;border:1px solid #EADFD6;border-radius:12px;background:#FFFFFF;"><tr><td style="padding:12px 14px;">`
+    + `<p style="margin:0 0 4px;font:bold 12.5px/18px ${SANS};color:#9A5667;">${esc(s.why)}</p>`
+    + `<p style="margin:0;font:bold 16px/23px ${SANS};color:#2A1D23;"><span style="display:inline-block;width:22px;height:22px;border-radius:11px;background:#583146;color:#FCF8F3;text-align:center;font:bold 12px/22px ${SANS};margin-right:8px;">${i + 1}</span>${esc(s.do)}</p>`
+    + `<p style="margin:8px 0 0;padding:8px 10px;border-radius:10px;background:#EEF2EC;font:14px/21px ${SANS};color:#2F3D2B;"><b style="color:#64795D;">In the app:</b> ${esc(s.app)}</p>`
+    + `</td></tr></table>`;
+}
+const stepText = (s, i) => (i + 1) + '. ' + (typeof s === 'string' ? s : s.do + '\n   ' + s.why + '.\n   In the app: ' + s.app);
+function shell({ preheader, eyebrow, heading, intro, chips = [], rows = [], stepsTitle = '', steps = [], button, note = '', footer }) {
+  const chipHtml = chips.length ? `<tr><td class="pad" style="padding:0 32px 14px;">${chips.map(c => `<span style="display:inline-block;margin:0 6px 6px 0;padding:4px 10px;border:1px solid #E4D3D9;border-radius:999px;background:#FFFFFF;font:13px/18px ${SANS};color:#583146;">${esc(c)}</span>`).join('')}</td></tr>` : '';
   const rowHtml = rows.length ? `<tr><td style="padding:4px 32px 18px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border:1px solid #EADFD6;border-radius:12px;background:#FFFFFF;">${rows.map((r, i) => `<tr><td style="padding:11px 16px;${i ? 'border-top:1px solid #F1E8E1;' : ''}font:15px/22px ${SANS};color:#6D5F65;">${esc(r.label)}</td><td align="right" style="padding:11px 16px;${i ? 'border-top:1px solid #F1E8E1;' : ''}font:bold 15px/22px ${SANS};color:#2A1D23;white-space:nowrap;">${esc(r.value)}</td></tr>`).join('')}</table></td></tr>` : '';
-  const stepHtml = steps.length ? `<tr><td style="padding:4px 32px 10px;"><p style="margin:0 0 8px;font:bold 12px/18px ${SANS};letter-spacing:.08em;color:#583146;">${esc(stepsTitle)}</p>${steps.map((s, i) => `<p style="margin:0 0 8px;font:16px/24px ${SANS};color:#2A1D23;"><span style="display:inline-block;width:24px;height:24px;border-radius:12px;background:#583146;color:#FCF8F3;text-align:center;font:bold 13px/24px ${SANS};margin-right:8px;">${i + 1}</span>${esc(s)}</p>`).join('')}</td></tr>` : '';
+  const stepHtml = steps.length ? `<tr><td style="padding:4px 32px 10px;"><p style="margin:0 0 8px;font:bold 12px/18px ${SANS};letter-spacing:.08em;color:#583146;">${esc(stepsTitle)}</p>${steps.map(stepCard).join('')}</td></tr>` : '';
   const btn = button ? `<tr><td style="padding:14px 32px 8px;"><a href="${esc(safeHref(button.href))}" style="display:block;background:#583146;border-radius:12px;color:#FCF8F3;font:bold 16px/24px ${SANS};padding:15px 20px;text-align:center;text-decoration:none;">${esc(button.label)}</a></td></tr>` : '';
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>${esc(heading)}</title>
 <style>@media only screen and (max-width:480px){.pad{padding-left:18px!important;padding-right:18px!important}.h{font-size:28px!important;line-height:33px!important}}</style></head>
@@ -27,13 +37,14 @@ function shell({ preheader, eyebrow, heading, intro, rows = [], stepsTitle = '',
 <tr><td class="pad" style="padding:14px 32px 0;font:bold 12px/18px ${SANS};letter-spacing:.08em;color:#9A5667;">${esc(eyebrow)}</td></tr>
 <tr><td class="pad h" style="padding:4px 32px 8px;font:32px/38px ${SERIF};color:#2A1D23;">${esc(heading)}</td></tr>
 <tr><td class="pad" style="padding:0 32px 18px;font:16px/25px ${SANS};color:#2A1D23;">${esc(intro)}</td></tr>
-${rowHtml}${stepHtml}${btn}
+${chipHtml}${rowHtml}${stepHtml}${btn}
 ${note ? `<tr><td class="pad" style="padding:10px 32px 4px;font:14px/21px ${SANS};color:#6D5F65;">${esc(note)}</td></tr>` : ''}
 <tr><td class="pad" style="padding:18px 32px 26px;font:12.5px/19px ${SANS};color:#8A7C82;border-top:1px solid #F1E8E1;">${footer}</td></tr>
 </table></td></tr></table></body></html>`;
   const text = 'MEDSPA MILESTONE\n\n' + eyebrow + '\n' + heading + '\n\n' + intro +
     (rows.length ? '\n\n' + rows.map(r => r.label + ': ' + r.value).join('\n') : '') +
-    (steps.length ? '\n\n' + stepsTitle + '\n' + steps.map((s, i) => (i + 1) + '. ' + s).join('\n') : '') +
+    (chips.length ? '\n\nFrom what you picked: ' + chips.join(', ') : '') +
+    (steps.length ? '\n\n' + stepsTitle + '\n' + steps.map(stepText).join('\n') : '') +
     (button ? '\n\n' + button.label.toUpperCase() + '\n' + safeHref(button.href) : '') +
     (note ? '\n\n' + note : '') + '\n\n' + footer.replace(/<br>/g, '\n').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
   return { html, text };
@@ -66,16 +77,15 @@ export function renderMiniPlanEmail({ plan, startLink, unsubscribeLink, support,
   const body = shell({
     preheader: plan.label + ': ' + usd(plan.bills) + ' a month in bills, about ' + plan.coverPerWeek + ' visits a week to cover them.',
     eyebrow: 'YOUR FREE MINI OPENING PLAN',
-    heading: plan.label + ', on one page.',
+    heading: 'Your ' + plan.label.toLowerCase() + ' plan, from what you picked.',
     intro: plan.ember,
+    chips: plan.chips || [],
     rows: [
       { label: 'Estimated monthly bills', value: usd(plan.bills) + ' / mo' },
-      { label: 'Your sample week', value: plan.visitsPerWeek + ' visits' },
       { label: 'What you’d have left', value: (plan.net < 0 ? '-' : '+') + usd(Math.abs(plan.net)) + ' / mo' },
-      { label: 'Visits a week to cover your bills', value: 'about ' + plan.coverPerWeek },
-      { label: 'Average left per visit', value: usd(plan.perVisit) + ' est.' }
+      { label: 'Visits a week to cover your bills', value: 'about ' + plan.coverPerWeek }
     ],
-    stepsTitle: 'YOUR FIRST THREE STEPS',
+    stepsTitle: 'YOUR NEXT THREE STEPS',
     steps: plan.steps,
     button: { label: 'Build my full opening plan · $89', href: startLink },
     note: 'Sample figures for ' + plan.article + ' ' + plan.label.toLowerCase() + ', after supplies and before taxes. The full plan uses your real rent, prices and gear.',

@@ -2,7 +2,7 @@
  *
  * The path:
  *   /start "Email me my free Mini Plan" -> sheet (email, optional tips box, Turnstile "mini_plan")
- *   -> POST /api/mini-plan {email, scenario, visits[], device, src, tips, token}
+ *   -> POST /api/mini-plan {email, scenario, visits[], worries[], treatment, device, src, tips, token}
  *   -> the server works the numbers itself from public/start-scenarios.js (the page's own sample practices)
  *   -> a row in mini_plan_leads + one email (renderMiniPlanEmail).
  * The page's numbers are never trusted: only the sample practice and the weekly visits are taken, and clamped.
@@ -26,10 +26,13 @@ async function challenge(req, env, token) {
   return v.success === true && v.hostname === new URL(env.PLAN_ORIGIN).hostname && v.action === 'mini_plan';
 }
 
-/* The plan she gets, worked out here from the scenario and visits only. */
-export function miniPlanFor(scenario, visits) {
+/* The plan she gets, worked out here from the scenario, visits and what she tapped (Build 202). Unknown picks are dropped. */
+export function miniPlanFor(scenario, visits, picks = {}) {
+  const P = globalThis.MMStartPlan;
   const list = Array.isArray(visits) ? visits.slice(0, 6).map(v => (typeof v === 'number' && isFinite(v) ? Math.round(v * 10) / 10 : NaN)) : [];
-  return globalThis.MMStartPlan.mini(scenario, list);
+  const worries = Array.isArray(picks.worries) ? picks.worries.slice(0, 8).filter(w => P.WORRIES.includes(w)) : [];
+  const treatment = P.TREATMENTS.includes(picks.treatment) ? picks.treatment : '';
+  return P.mini(scenario, list, { worries, treatment });
 }
 
 export async function handleMiniPlan(req, env, ctx, path, t) {
@@ -51,7 +54,7 @@ export async function handleMiniPlan(req, env, ctx, path, t) {
 
   const email = typeof b.email === 'string' ? b.email.trim() : '';
   if (email.length > 254 || !EMAIL.test(email)) return t.json({ error: 'Check your email address.' }, 400);
-  const plan = miniPlanFor(b.scenario, b.visits);
+  const plan = miniPlanFor(b.scenario, b.visits, { worries: b.worries, treatment: b.treatment });
   if (!plan) return t.json({ error: 'Pick a sample practice first.' }, 400);
   if (!await challenge(req, env, b.token)) return t.json({ error: 'Verification failed. Try again.', retry: true }, 403);
 

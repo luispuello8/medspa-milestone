@@ -41,3 +41,4 @@ Change one major thing on the page at a time and note the build number and date 
 | 2026-12-10 | 197 | Buy buttons open Stripe (test only) |
 | 2026-12-10 | 199 | Free Mini Plan link under the calculator (test only) |
 | 2026-12-10 | 201 | Founder story (test only), refund answer, policy links, repeats removed |
+| 2026-12-10 | 202 | Mini Plan steps follow her picks (test only) |

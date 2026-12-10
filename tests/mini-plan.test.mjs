@@ -36,12 +36,29 @@ test('the Mini Plan uses the same numbers as the /start calculator', () => {
   assert.equal(p.coverPerWeek, 4);
   assert.equal(miniPlanFor('nope', [1]), null);
   assert.equal(miniPlanFor('solo', [99, -4, 'x']).rows.map(r => r.weekly).join(), '12,0,1', 'visits are clamped; a bad value uses the sample');
-  for (const id of ['solo', 'boutique', 'advanced']) for (const s of miniPlanFor(id).steps.concat(miniPlanFor(id).ember)) assert.doesNotMatch(s, /—/, 'no em dashes');
+  for (const id of ['solo', 'boutique', 'advanced']) for (const w of [[], ['cost', 'landlord', 'safety', 'order']]) for (const t of ['', 'hydro', 'signature']) {
+    const p = miniPlanFor(id, undefined, { worries: w, treatment: t });
+    assert.equal(p.steps.length, 3, 'always three steps');
+    for (const s of p.steps) for (const v of [s.why, s.do, s.app]) assert.doesNotMatch(v, /—/, 'no em dashes');
+    assert.doesNotMatch(p.ember, /—/);
+  }
+});
+
+test('her three steps follow what she tapped, and say why', () => {
+  const p = miniPlanFor('boutique', [3, 1, 1], { worries: ['landlord', 'safety'], treatment: 'hydro' });
+  assert.deepEqual(p.steps.map(s => s.key), ['numbers', 'safety', 'hydro'], 'her numbers, her latest question, her treatment');
+  assert.equal(p.steps[0].why, 'Because you’re 1 visit a week short');
+  assert.match(p.steps[1].why, /Because you opened "Choose suppliers/);
+  assert.deepEqual(p.chips, ['Boutique', '5 visits a week', 'Hydro Facial', 'Signing a lease', 'Suppliers and safety']);
+  const none = miniPlanFor('solo', [1, 1, 1]);
+  assert.ok(none.steps.slice(1).every(s => s.why === 'A good first step for a solo suite'), 'no "because you opened" she did not open');
+  const junk = miniPlanFor('solo', [1, 1, 1], { worries: ['<b>', 'cost', 'cost'], treatment: 'botox' });
+  assert.deepEqual(junk.worries, ['cost']); assert.equal(junk.treatment, '');
 });
 
 test('a Mini Plan request sends one email and keeps tips separate', async t => {
   const s = setup(t);
-  const r = await s.api('mini-plan', ask({ scenario: 'boutique', visits: [2, 1, 1], tips: true }));
+  const r = await s.api('mini-plan', ask({ scenario: 'boutique', visits: [2, 1, 1], tips: true, worries: ['landlord'], treatment: 'hydro' }));
   assert.equal(r.status, 200, await r.clone().text());
   const row = s.db.prepare('SELECT * FROM mini_plan_leads').get();
   assert.equal(row.email, 'Maya@Example.test');
@@ -52,6 +69,9 @@ test('a Mini Plan request sends one email and keeps tips separate', async t => {
   assert.match(s.sent[0].html, /\/start\?src=mini-plan-email/);
   assert.match(s.sent[0].html, /\/unsubscribe#t=[a-f0-9]{64}/);
   assert.doesNotMatch(s.sent[0].text, /—/);
+  assert.match(s.sent[0].html, /Because you opened &quot;Sign your lease with confidence&quot;/);
+  assert.match(s.sent[0].html, /In the app:/);
+  assert.match(s.sent[0].text, /Because you picked the Hydro Facial/);
 
   const again = await s.api('mini-plan', ask({ email: 'maya@example.test' }));
   assert.equal((await again.json()).again, true, 'a second tap within 10 minutes sends nothing new');
