@@ -3160,3 +3160,8 @@ Lu approved the free Mini Opening Plan and complete funnel tracking (conversion 
 - `scripts/funnel.mjs` (`npm run -s funnel`): leads and purchases by src and device, refunds, saved plans, email-assisted purchases, from D1. `docs/funnel-tracking.md`.
 
 **Tests** `tests/mini-plan.test.mjs` (4). Unit 900.
+
+### Claude | Build 200: Mini Plan link in the page font (December 10)
+
+`font: … inherit` shorthand is invalid, so the link and sheet buttons fell back to the browser font and the link wrapped. Now separate font properties; link tap height about 40 px.
+Found while checking Build 199 live: Turnstile on test.medspamilestone.com answers error 110200 (unknown domain) for both `mini_plan` and `save_plan`. The widget's hostname list in Cloudflare needs test.medspamilestone.com (Lu's dashboard). Until then neither the Mini Plan nor "Send me a link" can send on test.

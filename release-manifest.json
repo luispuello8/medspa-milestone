@@ -16,6 +16,25 @@
   },
   "builds": [
     {
+      "build": 200,
+      "date": "2026-12-10",
+      "by": "Claude",
+      "title": "Mini Plan link in the page font",
+      "review": "founder",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "The \"Email me my free Mini Plan\" link under the calculator is one quiet line in the page font, with room for a thumb. The sheet buttons use the page font too."
+      ],
+      "known": [
+        "Test only. Sending needs the bot check to allow test.medspamilestone.com (Cloudflare Turnstile setting)."
+      ],
+      "toTest": [
+        "On your phone, open test /start and scroll to the calculator button: the Mini Plan link sits on one line under it."
+      ]
+    },
+    {
       "build": 199,
       "date": "2026-12-10",
       "by": "Claude",
