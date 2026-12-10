@@ -117,6 +117,27 @@
 
     /* Primary Deep Burgundy-Plum CTA */
 
+    /* Build 192: sample practices and the road */
+    .sc-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:6px}
+    .sc-tab{padding:9px 6px;border-radius:12px;border:1px solid #E8E3DE;background:#FCFBF9;font-size:13px;font-weight:600;color:#141112;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+    .sc-tab[aria-selected="true"]{background:#541E32;border-color:#541E32;color:#FFFFFF}
+    .sc-tab[aria-selected="true"]:before{content:"✓ "}
+    .sc-blurb{font-size:12px;color:#5F585B;margin:0 0 12px;text-align:center}
+    .road-mini{display:none}
+    @media (min-width:1024px){
+      .road-mini{display:block;margin-top:26px;background:#FFFFFF;border:1px solid #E8E3DE;border-radius:20px;padding:16px 18px}
+      .road-head{display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#541E32}
+      .road-steps{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:14px;position:relative}
+      .road-step{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:4px 0;cursor:pointer;color:#5F585B}
+      .road-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:#F5F2EE;border:1px solid #E8E3DE;color:#5F585B}
+      .road-step.lit .road-dot{background:#141112;color:#E9C98F;border-color:#141112;box-shadow:0 0 0 3px rgba(198,161,107,.25)}
+      .road-step[aria-selected="true"] .road-dot{outline:2px solid #541E32;outline-offset:2px}
+      .road-name{font-size:10.5px;line-height:1.2;text-align:center;font-weight:600}
+      .road-step[aria-selected="true"] .road-name{color:#541E32}
+      .road-line{margin-top:12px;font-size:13.5px;color:#141112;min-height:20px}
+      .road-foot{margin-top:12px;padding-top:10px;border-top:1px solid #F0ECE8;display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:#5F585B}
+      .road-foot b{color:#141112}
+    }
     /* Build 191: the questions section */
     .qs{max-width:72rem;margin:0 auto;padding:28px 20px 12px}
     .qs-eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#541E32}
@@ -246,6 +267,202 @@
 
     <main>
       <!-- =====================================================================
+           SECTION 1: HERO + UPGRADED 'MONEY · PROFITS' INTERACTIVE CARD
+           ===================================================================== -->
+      <section class="resp-hero-pad max-w-6xl mx-auto px-5 sm:px-8 pt-8 pb-14 lg:pt-12 lg:pb-16">
+        <div class="resp-grid-2 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+          <!-- Left Column: Editorial Stakes & Direct $89 CTA -->
+          <div class="lg:col-span-5 lg:pt-4">
+            <div class="inline-block text-[10.5px] font-bold tracking-[0.15em] uppercase text-[#541E32] mb-3">
+              MEDSPA MILESTONE · FOR ESTHETICIANS &amp; NPS OPENING THEIR FIRST ROOM
+            </div>
+
+            <h1 class="resp-h1 font-serif-ed text-[42px] sm:text-[52px] font-semibold text-[#141112] leading-[1.06] tracking-tight">
+              Before you sign a lease or buy a machine, spend $89 making a real plan.
+            </h1>
+
+            <p class="mt-4 text-[15.5px] sm:text-[16.5px] text-[#5F585B] leading-relaxed">
+              See what each visit leaves you, what opening really costs, and what to do next.
+            </p>
+
+            <div class="mt-7">
+              <a href="/assessment?src=start" data-buy data-track="buy-hero"
+                class="btn-plum w-full sm:w-auto px-7 py-4 rounded-2xl text-[15px] font-semibold shadow-sm cursor-pointer">
+                Build my opening plan · $89
+              </a>
+            </div>
+
+            <p class="mt-3 text-xs font-medium text-[#5F585B]">
+              One payment · 12 months of access · No subscription
+            </p>
+
+            <!-- Quiet Editorial Proof Line -->
+            <div class="mt-7 pt-5 border-t border-[#E8E3DE] grid grid-cols-3 gap-3 text-xs">
+              <div>
+                <div class="font-bold text-[#141112]">7 Milestones</div>
+                <div class="text-[#5F585B] text-[11px] mt-0.5">Step-by-step road</div>
+              </div>
+              <div>
+                <div class="font-bold text-[#141112]">Real Math</div>
+                <div class="text-[#5F585B] text-[11px] mt-0.5">Day, Week &amp; Month</div>
+              </div>
+              <div>
+                <div class="font-bold text-[#141112]">Opening PDF</div>
+                <div class="text-[#5F585B] text-[11px] mt-0.5">Builds as you go</div>
+              </div>
+            </div>
+
+            <!-- Build 192: Your road to opening (desktop). The same 7 milestones as the app. -->
+            <div class="road-mini" aria-label="Your road to opening">
+              <div class="road-head"><span>Your road to opening</span><span>7 milestones</span></div>
+              <div class="road-steps" role="tablist" aria-label="Milestones">
+                <button type="button" role="tab" class="road-step lit" aria-selected="true" data-line="Pick the treatments you will offer." onclick="showMilestone(this)"><span class="road-dot">1</span><span class="road-name">Services</span></button>
+                <button type="button" role="tab" class="road-step lit" aria-selected="false" data-line="Set your prices and what each visit costs you." onclick="showMilestone(this)"><span class="road-dot">2</span><span class="road-name">My Menu</span></button>
+                <button type="button" role="tab" class="road-step" aria-selected="false" data-line="See what opening costs and what each month leaves." onclick="showMilestone(this)"><span class="road-dot">3</span><span class="road-name">Money</span></button>
+                <button type="button" role="tab" class="road-step" aria-selected="false" data-line="Register, insure and set up the business side." onclick="showMilestone(this)"><span class="road-dot">4</span><span class="road-name">Business</span></button>
+                <button type="button" role="tab" class="road-step" aria-selected="false" data-line="Tour suites, ask the landlord, set up the room." onclick="showMilestone(this)"><span class="road-dot">5</span><span class="road-name">Space &amp; Room</span></button>
+                <button type="button" role="tab" class="road-step" aria-selected="false" data-line="Open accounts with your suppliers." onclick="showMilestone(this)"><span class="road-dot">6</span><span class="road-name">Vendors</span></button>
+                <button type="button" role="tab" class="road-step" aria-selected="false" data-line="Booking, email and the last steps before day one." onclick="showMilestone(this)"><span class="road-dot">7</span><span class="road-name">Opening</span></button>
+              </div>
+              <p class="road-line" id="road-line">Pick the treatments you will offer.</p>
+              <div class="road-foot"><span><b>Today</b> · 3 small steps at a time</span><span><b>Opening Plan (PDF)</b> builds as you go</span></div>
+            </div>
+          </div>
+
+          <!-- Right Column: UPGRADED 'MONEY · PROFITS' INTERACTIVE CARD -->
+          <div class="lg:col-span-7">
+            <div id="profits-card-root" class="sliders-untouched bg-[#FFFFFF] border border-[#E8E3DE] rounded-3xl p-4 sm:p-6 shadow-[0_20px_50px_rgba(20,17,18,0.06)]">
+
+              <!-- 1. Card Header -->
+              <div class="flex items-center justify-between gap-2 mb-3.5">
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-[#541E32]">MONEY · PROFITS</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold bg-[#F5F2EE] text-[#5F585B] border border-[#E8E3DE]">
+                    Live preview
+                  </span>
+                </div>
+                <span class="text-xs font-semibold text-[#141112]" id="card-month">This month</span>
+              </div>
+
+              <!-- 1b. Sample practices (Build 192): each has its own services, bills and starting visits. -->
+              <div class="sc-tabs" role="tablist" aria-label="Sample practice">
+                <button type="button" role="tab" id="sc-solo" aria-selected="true" class="sc-tab" onclick="setScenario('solo')">Solo suite</button>
+                <button type="button" role="tab" id="sc-boutique" aria-selected="false" class="sc-tab" onclick="setScenario('boutique')">Boutique</button>
+                <button type="button" role="tab" id="sc-advanced" aria-selected="false" class="sc-tab" onclick="setScenario('advanced')">Advanced</button>
+              </div>
+              <p id="sc-blurb" class="sc-blurb">One rented room. Facials only. Sample figures.</p>
+
+              <!-- 2. Top Net Banner (Starts NEGATIVE at -$680 in Rose-Blush -> Flips to Botanical Sage) -->
+              <div id="net-banner-box" class="rounded-2xl px-4 py-4 sm:px-5 sm:py-5 text-center border transition-colors duration-300 bg-[#F9ECEF] border-[#ECCAD2]">
+                <div id="net-banner-headline" class="font-serif-ed text-[28px] sm:text-[34px] font-semibold leading-tight text-[#8B2635]">
+                  -$680 after known monthly costs
+                </div>
+
+                <!-- Dynamic Nudge / Covered Pill -->
+                <div class="mt-2 flex justify-center">
+                  <span id="net-banner-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFFFFF] text-[11.5px] font-semibold text-[#8B2635] shadow-xs border border-[#ECCAD2]">
+                    ✦ Drag any slider below to see how many visits cover your bills
+                  </span>
+                </div>
+
+                <div class="mt-2 text-[11px] text-[#5F585B]">
+                  After supplies and the monthly bills below. Before taxes and your own pay.
+                </div>
+              </div>
+
+              <!-- 3. Estimated monthly bills: what every visit has to cover first. Always open: this is why the top number is red or green. -->
+              <div id="bills-box" class="mt-3 rounded-2xl bg-[#FFFFFF] border border-[#E8E3DE]" style="padding:14px 16px">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold uppercase text-[#541E32]" style="font-size:11px;letter-spacing:.12em">Estimated monthly bills</span>
+                  <span class="font-serif-ed font-semibold text-[#141112]" style="font-size:26px;line-height:1"><span id="bills-total">$1,513</span><span class="text-[#5F585B]" style="font-size:13px">/mo</span></span>
+                </div>
+                <p class="text-[#141112]" style="font-size:13.5px;line-height:1.45;margin-top:8px">Due every month, busy or slow. Visits pay these first. The rest is yours.</p>
+                <ul id="bills-list" style="margin-top:8px">
+                  <li class="flex items-center justify-between" style="font-size:13px;padding:7px 0;border-top:1px solid #F0ECE8"><span class="text-[#5F585B]">Suite rent</span><span class="font-bold text-[#141112]">$1,200</span></li>
+                  <li class="flex items-center justify-between" style="font-size:13px;padding:7px 0;border-top:1px solid #F0ECE8"><span class="text-[#5F585B]">Savings for slow months</span><span class="font-bold text-[#141112]">$200</span></li>
+                  <li class="flex items-center justify-between" style="font-size:13px;padding:7px 0;border-top:1px solid #F0ECE8"><span class="text-[#5F585B]">Business insurance</span><span class="font-bold text-[#141112]">$60</span></li>
+                  <li class="flex items-center justify-between" style="font-size:13px;padding:7px 0;border-top:1px solid #F0ECE8"><span class="text-[#5F585B]">Booking and payments</span><span class="font-bold text-[#141112]">$20</span></li>
+                  <li class="flex items-center justify-between" style="font-size:13px;padding:7px 0;border-top:1px solid #F0ECE8"><span class="text-[#5F585B]">Website</span><span class="font-bold text-[#141112]">$16</span></li>
+                  <li class="flex items-center justify-between" style="font-size:13px;padding:7px 0;border-top:1px solid #F0ECE8"><span class="text-[#5F585B]">License renewals</span><span class="font-bold text-[#141112]">$10</span></li>
+                  <li class="flex items-center justify-between" style="font-size:13px;padding:7px 0;border-top:1px solid #F0ECE8"><span class="text-[#5F585B]">Business email</span><span class="font-bold text-[#141112]">$7</span></li>
+                </ul>
+                <p style="margin-top:8px;font-size:12.5px;line-height:1.45;padding:9px 12px;border-radius:12px;background:#F7EEF1;color:#541E32"><span id="bills-sample">Sample figures for a solo suite, not quotes.</span> In the app, you put in <b>your</b> real bills. It shows how many visits cover them.</p>
+              </div>
+
+              <!-- 4. Plan Visits By: Day | Week | Month + Working Day Count -->
+              <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-bold text-[#141112]">Plan visits by</div>
+                  <div id="working-days-label" class="text-[11px] text-[#5F585B]">A typical week · 5 working days · 4 visits/wk</div>
+                </div>
+
+                <div class="inline-flex rounded-xl bg-[#F5F2EE] p-0.5 border border-[#E8E3DE]" role="group" aria-label="Plan visits timeframe">
+                  <button type="button" id="tf-btn-day" onclick="setTimeframe('day')"
+                    class="px-3 py-1 rounded-lg text-[11.5px] font-semibold text-[#5F585B] hover:text-[#141112] transition cursor-pointer">
+                    Day
+                  </button>
+                  <button type="button" id="tf-btn-week" onclick="setTimeframe('week')"
+                    class="px-3 py-1 rounded-lg text-[11.5px] font-semibold bg-[#541E32] text-white transition cursor-pointer">
+                    Week
+                  </button>
+                  <button type="button" id="tf-btn-month" onclick="setTimeframe('month')"
+                    class="px-3 py-1 rounded-lg text-[11.5px] font-semibold text-[#5F585B] hover:text-[#141112] transition cursor-pointer">
+                    Month
+                  </button>
+                </div>
+              </div>
+
+              <!-- 5. 3 Compact, Slim Service Rows (Including Microneedling) -->
+              <div class="mt-3 space-y-2" id="service-sliders-container">
+                <!-- Rendered by JS for crisp synced Day/Week/Month controls -->
+              </div>
+
+              <!-- Collapsible 'How your profit adds up' Receipt -->
+              <div class="mt-3 border-t border-[#E8E3DE] pt-2.5">
+                <button type="button" onclick="toggleProfitReceipt()"
+                  class="w-full flex items-center justify-between text-xs font-semibold text-[#541E32] hover:text-[#3F1525] py-1 cursor-pointer">
+                  <span>How your profit adds up</span>
+                  <span id="receipt-chevron">▾</span>
+                </button>
+                <div id="profit-receipt-body" class="hidden mt-2 rounded-2xl bg-[#FCFBF9] border border-[#E8E3DE] p-3 text-xs space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span id="receipt-sales-label" class="text-[#5F585B]">Sales · 16 visits</span>
+                    <span id="receipt-sales-val" class="font-semibold text-[#141112]">$2,680</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-[#5F585B]">Treatment supplies</span>
+                    <span id="receipt-supplies-val" class="font-semibold text-[#141112]">-$360</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-[#5F585B]">Monthly bills</span>
+                    <span id="receipt-bills-val" class="font-semibold text-[#141112]">-$1,513</span>
+                  </div>
+                  <div class="pt-1.5 border-t border-[#E8E3DE] flex items-center justify-between font-bold">
+                    <span class="text-[#141112]">Left after known monthly costs</span>
+                    <span id="receipt-net-val" class="text-[#8B2635]">-$680</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 6. Direct Report / Plan CTA Dock Inside Hero Card -->
+              <div class="mt-3.5 pt-3.5 border-t border-[#E8E3DE]">
+                <a href="/assessment?src=start" data-buy data-track="buy-hero_calculator" id="hero-card-cta-btn" style="display:block;text-align:center"
+                  class="btn-plum w-full py-3.5 px-5 rounded-2xl text-[13.5px] sm:text-sm font-semibold shadow-sm cursor-pointer">
+                  Get my own numbers · $89
+                </a>
+                <p class="mt-2 text-center text-[11px] text-[#5F585B] m-0">
+                  Put in your real rent, prices and gear. Download your Opening Plan PDF any time.
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- =====================================================================
            SECTION 0: THE QUESTIONS (Build 191). Visitors come from a guide or a Reel: her own worry comes first.
            ===================================================================== -->
       <section class="qs" aria-labelledby="qs-title">
@@ -309,177 +526,6 @@
             <a href="/assessment?src=start" data-buy data-track="buy-question-order" class="btn-plum qs-buy rounded-2xl font-semibold shadow-sm cursor-pointer">Build my opening plan · $89</a>
           </div>
           <figure class="qs-shot"><img src="/images/start/q-order.webp" width="600" height="1040" alt="Today in the app: Good morning, Ana, and the next task" loading="lazy" decoding="async" /></figure>
-        </div>
-      </section>
-
-      <!-- =====================================================================
-           SECTION 1: HERO + UPGRADED 'MONEY · PROFITS' INTERACTIVE CARD
-           ===================================================================== -->
-      <section class="resp-hero-pad max-w-6xl mx-auto px-5 sm:px-8 pt-8 pb-14 lg:pt-12 lg:pb-16">
-        <div class="resp-grid-2 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-
-          <!-- Left Column: Editorial Stakes & Direct $89 CTA -->
-          <div class="lg:col-span-5 lg:pt-4">
-            <div class="inline-block text-[10.5px] font-bold tracking-[0.15em] uppercase text-[#541E32] mb-3">
-              MEDSPA MILESTONE · FOR ESTHETICIANS &amp; NPS OPENING THEIR FIRST ROOM
-            </div>
-
-            <h1 class="resp-h1 font-serif-ed text-[42px] sm:text-[52px] font-semibold text-[#141112] leading-[1.06] tracking-tight">
-              Before you sign a lease or buy a machine, spend $89 making a real plan.
-            </h1>
-
-            <p class="mt-4 text-[15.5px] sm:text-[16.5px] text-[#5F585B] leading-relaxed">
-              See what each visit leaves you, what opening really costs, and what to do next.
-            </p>
-
-            <div class="mt-7">
-              <a href="/assessment?src=start" data-buy data-track="buy-hero"
-                class="btn-plum w-full sm:w-auto px-7 py-4 rounded-2xl text-[15px] font-semibold shadow-sm cursor-pointer">
-                Build my opening plan · $89
-              </a>
-            </div>
-
-            <p class="mt-3 text-xs font-medium text-[#5F585B]">
-              One payment · 12 months of access · No subscription
-            </p>
-
-            <!-- Quiet Editorial Proof Line -->
-            <div class="mt-7 pt-5 border-t border-[#E8E3DE] grid grid-cols-3 gap-3 text-xs">
-              <div>
-                <div class="font-bold text-[#141112]">7 Milestones</div>
-                <div class="text-[#5F585B] text-[11px] mt-0.5">Step-by-step road</div>
-              </div>
-              <div>
-                <div class="font-bold text-[#141112]">Real Math</div>
-                <div class="text-[#5F585B] text-[11px] mt-0.5">Day, Week &amp; Month</div>
-              </div>
-              <div>
-                <div class="font-bold text-[#141112]">Opening PDF</div>
-                <div class="text-[#5F585B] text-[11px] mt-0.5">Builds as you go</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right Column: UPGRADED 'MONEY · PROFITS' INTERACTIVE CARD -->
-          <div class="lg:col-span-7">
-            <div id="profits-card-root" class="sliders-untouched bg-[#FFFFFF] border border-[#E8E3DE] rounded-3xl p-4 sm:p-6 shadow-[0_20px_50px_rgba(20,17,18,0.06)]">
-
-              <!-- 1. Card Header -->
-              <div class="flex items-center justify-between gap-2 mb-3.5">
-                <div class="flex items-center gap-2">
-                  <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-[#541E32]">MONEY · PROFITS</span>
-                  <span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold bg-[#F5F2EE] text-[#5F585B] border border-[#E8E3DE]">
-                    Live preview
-                  </span>
-                </div>
-                <span class="text-xs font-semibold text-[#141112]" id="card-month">This month</span>
-              </div>
-
-              <!-- 2. Top Net Banner (Starts NEGATIVE at -$680 in Rose-Blush -> Flips to Botanical Sage) -->
-              <div id="net-banner-box" class="rounded-2xl px-4 py-4 sm:px-5 sm:py-5 text-center border transition-colors duration-300 bg-[#F9ECEF] border-[#ECCAD2]">
-                <div id="net-banner-headline" class="font-serif-ed text-[28px] sm:text-[34px] font-semibold leading-tight text-[#8B2635]">
-                  -$680 after known monthly costs
-                </div>
-
-                <!-- Dynamic Nudge / Covered Pill -->
-                <div class="mt-2 flex justify-center">
-                  <span id="net-banner-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFFFFF] text-[11.5px] font-semibold text-[#8B2635] shadow-xs border border-[#ECCAD2]">
-                    ✦ Drag any slider below to see how many visits cover $3,000/mo
-                  </span>
-                </div>
-
-                <div class="mt-2 text-[11px] text-[#5F585B]">
-                  After supplies and the monthly bills below. Before taxes and your own pay.
-                </div>
-              </div>
-
-              <!-- 3. Estimated monthly bills: what every visit has to cover first. Always open: this is why the top number is red or green. -->
-              <div id="bills-box" class="mt-3 rounded-2xl bg-[#FFFFFF] border border-[#E8E3DE]" style="padding:14px 16px">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-bold uppercase text-[#541E32]" style="font-size:11px;letter-spacing:.12em">Estimated monthly bills</span>
-                  <span class="font-serif-ed font-semibold text-[#141112]" style="font-size:26px;line-height:1">$3,000<span class="text-[#5F585B]" style="font-size:13px">/mo</span></span>
-                </div>
-                <p class="text-[#141112]" style="font-size:13.5px;line-height:1.45;margin-top:8px">Due every month, busy or slow. Visits pay these first. The rest is yours.</p>
-                <ul style="margin-top:8px">
-                  <li class="flex items-center justify-between" style="font-size:13px;padding:7px 0;border-top:1px solid #F0ECE8"><span class="text-[#5F585B]">Suite rent</span><span class="font-bold text-[#141112]">$1,800</span></li>
-                  <li class="flex items-center justify-between" style="font-size:13px;padding:7px 0;border-top:1px solid #F0ECE8"><span class="text-[#5F585B]">Savings for slow months</span><span class="font-bold text-[#141112]">$500</span></li>
-                  <li class="flex items-center justify-between" style="font-size:13px;padding:7px 0;border-top:1px solid #F0ECE8"><span class="text-[#5F585B]">Software &amp; disposables</span><span class="font-bold text-[#141112]">$300</span></li>
-                  <li class="flex items-center justify-between" style="font-size:13px;padding:7px 0;border-top:1px solid #F0ECE8"><span class="text-[#5F585B]">Insurance</span><span class="font-bold text-[#141112]">$180</span></li>
-                  <li class="flex items-center justify-between" style="font-size:13px;padding:7px 0;border-top:1px solid #F0ECE8"><span class="text-[#5F585B]">Laundry &amp; business email</span><span class="font-bold text-[#141112]">$172</span></li>
-                  <li class="flex items-center justify-between" style="font-size:13px;padding:7px 0;border-top:1px solid #F0ECE8"><span class="text-[#5F585B]">Booking app</span><span class="font-bold text-[#141112]">$48</span></li>
-                </ul>
-                <p style="margin-top:8px;font-size:12.5px;line-height:1.45;padding:9px 12px;border-radius:12px;background:#F7EEF1;color:#541E32">In the app, you put in <b>your</b> real bills. It shows how many visits cover them.</p>
-              </div>
-
-              <!-- 4. Plan Visits By: Day | Week | Month + Working Day Count -->
-              <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <div class="text-xs font-bold text-[#141112]">Plan visits by</div>
-                  <div id="working-days-label" class="text-[11px] text-[#5F585B]">A typical week · 5 working days · 4 visits/wk</div>
-                </div>
-
-                <div class="inline-flex rounded-xl bg-[#F5F2EE] p-0.5 border border-[#E8E3DE]" role="group" aria-label="Plan visits timeframe">
-                  <button type="button" id="tf-btn-day" onclick="setTimeframe('day')"
-                    class="px-3 py-1 rounded-lg text-[11.5px] font-semibold text-[#5F585B] hover:text-[#141112] transition cursor-pointer">
-                    Day
-                  </button>
-                  <button type="button" id="tf-btn-week" onclick="setTimeframe('week')"
-                    class="px-3 py-1 rounded-lg text-[11.5px] font-semibold bg-[#541E32] text-white transition cursor-pointer">
-                    Week
-                  </button>
-                  <button type="button" id="tf-btn-month" onclick="setTimeframe('month')"
-                    class="px-3 py-1 rounded-lg text-[11.5px] font-semibold text-[#5F585B] hover:text-[#141112] transition cursor-pointer">
-                    Month
-                  </button>
-                </div>
-              </div>
-
-              <!-- 5. 3 Compact, Slim Service Rows (Including Microneedling) -->
-              <div class="mt-3 space-y-2" id="service-sliders-container">
-                <!-- Rendered by JS for crisp synced Day/Week/Month controls -->
-              </div>
-
-              <!-- Collapsible 'How your profit adds up' Receipt -->
-              <div class="mt-3 border-t border-[#E8E3DE] pt-2.5">
-                <button type="button" onclick="toggleProfitReceipt()"
-                  class="w-full flex items-center justify-between text-xs font-semibold text-[#541E32] hover:text-[#3F1525] py-1 cursor-pointer">
-                  <span>How your profit adds up</span>
-                  <span id="receipt-chevron">▾</span>
-                </button>
-                <div id="profit-receipt-body" class="hidden mt-2 rounded-2xl bg-[#FCFBF9] border border-[#E8E3DE] p-3 text-xs space-y-1.5">
-                  <div class="flex items-center justify-between">
-                    <span id="receipt-sales-label" class="text-[#5F585B]">Sales · 16 visits</span>
-                    <span id="receipt-sales-val" class="font-semibold text-[#141112]">$2,680</span>
-                  </div>
-                  <div class="flex items-center justify-between">
-                    <span class="text-[#5F585B]">Treatment supplies</span>
-                    <span id="receipt-supplies-val" class="font-semibold text-[#141112]">-$360</span>
-                  </div>
-                  <div class="flex items-center justify-between">
-                    <span class="text-[#5F585B]">Example monthly bills</span>
-                    <span class="font-semibold text-[#141112]">-$3,000</span>
-                  </div>
-                  <div class="pt-1.5 border-t border-[#E8E3DE] flex items-center justify-between font-bold">
-                    <span class="text-[#141112]">Left after known monthly costs</span>
-                    <span id="receipt-net-val" class="text-[#8B2635]">-$680</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- 6. Direct Report / Plan CTA Dock Inside Hero Card -->
-              <div class="mt-3.5 pt-3.5 border-t border-[#E8E3DE]">
-                <a href="/assessment?src=start" data-buy data-track="buy-hero_calculator" id="hero-card-cta-btn" style="display:block;text-align:center"
-                  class="btn-plum w-full py-3.5 px-5 rounded-2xl text-[13.5px] sm:text-sm font-semibold shadow-sm cursor-pointer">
-                  Get my own numbers · $89
-                </a>
-                <p class="mt-2 text-center text-[11px] text-[#5F585B] m-0">
-                  Put in your real rent, prices and gear. Download your Opening Plan PDF any time.
-                </p>
-              </div>
-
-            </div>
-          </div>
-
         </div>
       </section>
 
@@ -730,7 +776,10 @@
        INTERACTIVE JAVASCRIPT
        ======================================================================= -->
   <script>
-    const MONTHLY_BILLS_TOTAL = 3000;
+    // Build 192: sample practices. Same month math as the app's Money > Profits.
+    const SCENARIOS = {"solo":{"label":"Solo suite","blurb":"One rented room. Facials only.","services":[{"id":"facial","name":"Signature Facial","price":115,"supplies":15,"weeklyVisits":1,"img":"/images/start/thumb-facial.webp"},{"id":"dermaplaning","name":"Dermaplaning","price":95,"supplies":10,"weeklyVisits":1,"img":"/images/start/thumb-dermaplaning.webp"},{"id":"acne","name":"Acne Facial","price":125,"supplies":18,"weeklyVisits":1,"img":"/images/start/thumb-acne.webp"}],"bills":[["Suite rent",1200],["Savings for slow months",200],["Business insurance",60],["Booking and payments",20],["Website",16],["License renewals",10],["Business email",7]]},"boutique":{"label":"Boutique","blurb":"A small studio. Facials, hydro and LED.","services":[{"id":"facial","name":"Signature Facial","price":115,"supplies":15,"weeklyVisits":2,"img":"/images/start/thumb-facial.webp"},{"id":"hydro","name":"Hydro Facial","price":165,"supplies":25,"weeklyVisits":1,"img":"/images/start/thumb-hydro.webp"},{"id":"led","name":"LED Facial","price":140,"supplies":20,"weeklyVisits":1,"img":"/images/start/thumb-led.webp"}],"bills":[["Studio rent",1800],["Savings for slow months",400],["Utilities",120],["Business insurance",90],["Website",30],["Booking and payments",20],["License renewals",15],["Business email",7]]},"advanced":{"label":"Advanced","blurb":"A bigger space. Hydro, microneedling and a machine payment.","services":[{"id":"hydro","name":"Hydro Facial","price":185,"supplies":25,"weeklyVisits":2,"img":"/images/start/thumb-hydro.webp"},{"id":"microneedling","name":"Microneedling","price":300,"supplies":35,"weeklyVisits":1,"img":"/images/start/thumb-microneedling.webp"},{"id":"facial","name":"Signature Facial","price":125,"supplies":15,"weeklyVisits":1,"img":"/images/start/thumb-facial.webp"}],"bills":[["Space rent",2600],["Medical oversight (if your state asks)",500],["Savings for slow months",500],["Hydro machine payment",250],["Utilities",180],["Business insurance",180],["Website",40],["Booking and payments",20],["License renewals",20],["Business email",7]]}};
+    let MONTHLY_BILLS_TOTAL = 1513;
+    const usd = n => "$" + Math.round(n).toLocaleString("en-US");
     const WEEKS_PER_MONTH = 52 / 12;   // the app's Money > Profits month (engine/parts/profits.js)
     const DAYS_PER_WEEK = 5;
     const NOW = new Date(), MONTH_NAME = NOW.toLocaleDateString("en-US", {month: "long"});
@@ -741,38 +790,8 @@
       receiptExpanded: false,
       timeframe: "week", // 'day' | 'week' | 'month'
       // Weekly visit counts. The sample starts at -$487 a month (52/12 weeks), so a slider shows what covers the bills.
-      services: [
-        {
-          id: "facial",
-          name: "Signature Facial",
-          price: 115,
-          supplies: 15,
-          weeklyVisits: 2,
-          iconBg: "#F7EEF1",
-          iconChar: "✦",
-          img: "/images/start/thumb-facial.webp"
-        },
-        {
-          id: "glownar",
-          name: "Glownar Hydro Facial",
-          price: 165,
-          supplies: 25,
-          weeklyVisits: 1,
-          iconBg: "#EEF3F7",
-          iconChar: "◈",
-          img: "/images/start/thumb-hydro.webp"
-        },
-        {
-          id: "microneedling",
-          name: "Microneedling",
-          price: 275,
-          supplies: 35,
-          weeklyVisits: 1,
-          iconBg: "#E6F2EB",
-          iconChar: "❖",
-          img: "/images/start/thumb-microneedling.webp"
-        }
-      ],
+      scenario: "solo",
+      services: SCENARIOS.solo.services.map(x => ({...x})),
       openFaqIndex: 0
     };
 
@@ -907,8 +926,8 @@
         headline.className = "font-serif-ed text-[28px] sm:text-[34px] font-semibold leading-tight text-[#8B2635]";
         pill.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFFFFF] text-[11.5px] font-semibold text-[#8B2635] shadow-xs border border-[#ECCAD2]";
         pill.textContent = state.hasInteractedSlider
-          ? `Need $${Math.abs(monthlyNet).toLocaleString("en-US")} more to cover $3,000/mo bills`
-          : "✦ Drag any slider below to see how many visits cover $3,000/mo";
+          ? `Need $${Math.abs(monthlyNet).toLocaleString("en-US")} more to cover ${usd(MONTHLY_BILLS_TOTAL)}/mo of bills`
+          : `✦ Drag any slider below to see how many visits cover ${usd(MONTHLY_BILLS_TOTAL)}/mo`;
         ctaBtn.textContent = "Get my own numbers · $89";
       }
 
@@ -993,6 +1012,7 @@
       document.getElementById("receipt-sales-label").textContent = `Sales · ${totalMonthlyVisits} visits`;
       document.getElementById("receipt-sales-val").textContent = "$" + Math.round(monthlySales).toLocaleString("en-US");
       document.getElementById("receipt-supplies-val").textContent = "-$" + Math.round(monthlySupplies).toLocaleString("en-US");
+      document.getElementById("receipt-bills-val").textContent = "-" + usd(MONTHLY_BILLS_TOTAL);
       const netValEl = document.getElementById("receipt-net-val");
       netValEl.textContent = formattedNet;
       netValEl.className = isPositive ? "text-[#1E4D36]" : "text-[#8B2635]";
@@ -1023,6 +1043,33 @@
     function toggleFaq(idx) {
       state.openFaqIndex = state.openFaqIndex === idx ? -1 : idx;
       renderFaqAccordion();
+    }
+
+    /* Build 192: switch the sample practice. */
+    function setScenario(id) {
+      const sc = SCENARIOS[id];
+      if (!sc) return;
+      state.scenario = id;
+      state.services = sc.services.map(x => ({...x}));
+      MONTHLY_BILLS_TOTAL = sc.bills.reduce((t, b) => t + b[1], 0);
+      document.querySelectorAll(".sc-tab").forEach(b => b.setAttribute("aria-selected", String(b.id === "sc-" + id)));
+      document.getElementById("sc-blurb").textContent = sc.blurb + " Sample figures.";
+      document.getElementById("bills-total").textContent = usd(MONTHLY_BILLS_TOTAL);
+      document.getElementById("bills-sample").textContent = "Sample figures for " + (id === "advanced" ? "an advanced practice" : "a " + sc.label.toLowerCase()) + ", not quotes.";
+      const li = document.createElement("li");
+      document.getElementById("bills-list").innerHTML = sc.bills.map(([n, v]) => {
+        li.innerHTML = '<span class="text-[#5F585B]"></span><span class="font-bold text-[#141112]"></span>';
+        li.firstChild.textContent = n; li.lastChild.textContent = usd(v);
+        return '<li class="flex items-center justify-between" style="font-size:13px;padding:7px 0;border-top:1px solid #F0ECE8">' + li.innerHTML + '</li>';
+      }).join("");
+      document.getElementById("service-sliders-container").dataset.tf = "";
+      renderProfitsCard();
+    }
+
+    /* Build 192: the road's milestones. */
+    function showMilestone(btn) {
+      document.querySelectorAll(".road-step").forEach(b => b.setAttribute("aria-selected", String(b === btn)));
+      document.getElementById("road-line").textContent = btn.dataset.line;
     }
 
     /* Build 191: one question open at a time. */

@@ -16,6 +16,29 @@
   },
   "builds": [
     {
+      "build": 192,
+      "date": "2026-12-10",
+      "by": "Claude",
+      "title": "Three sample practices in the /start calculator",
+      "review": "founder",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "The calculator is the top of /start again. Its card has three sample practices: Solo suite (facials only), Boutique (facials, hydro, LED) and Advanced (hydro, microneedling, a machine payment and medical oversight if her state asks). Each has its own services with pictures, bills and starting visits, all marked as sample figures.",
+        "Bill names follow the app’s Money > Monthly lines; booking and email use the app’s own estimates.",
+        "On a computer, the left side shows Your road to opening: the 7 milestones, and a tap shows what she decides in each.",
+        "The four questions now come right after the calculator."
+      ],
+      "known": [
+        "Not live on medspamilestone.com yet.",
+        "Sample bill amounts are illustrations, not researched quotes."
+      ],
+      "toTest": [
+        "Tap Solo suite, Boutique and Advanced, then drag the sliders: the top number and the bills follow."
+      ]
+    },
+    {
       "build": 191,
       "date": "2026-12-09",
       "by": "Claude",

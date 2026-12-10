@@ -1,7 +1,8 @@
-// The /start landing page (Lu's Landing Page design, December 9, 2026; Build 186).
+// The /start landing page (Lu's Landing Page design, December 9, 2026; Builds 186 to 192).
 // At 320, 375, 430, 820 and 1280 px: no sideways scroll, no page errors, every buy button carries the clip or guide
-// she came from (?src=) to the free start while STRIPE_LINK is empty, and the Profits card adds up the way the app's
-// Money > Profits does (52/12 weeks a month, $3,000 of sample bills). SHOTS=dir saves full-page pictures.
+// she came from (?src=) to the free start while STRIPE_LINK is empty, and for each sample practice (Solo suite,
+// Boutique, Advanced) the Profits card adds up the way the app's Money > Profits does (52/12 weeks a month).
+// SHOTS=dir saves full-page pictures. ENGINE=webkit runs it in WebKit.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -9,11 +10,16 @@ const pw = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core'), webkit =
 const assets = path.resolve(__dirname, '../../public');
 const shots = process.env.SHOTS || '';
 
-// Worked out here, not read from the page: what is left after supplies and the $3,000 of bills.
-const SAMPLE = [{price: 115, supplies: 15}, {price: 165, supplies: 25}, {price: 275, supplies: 35}];
-function net(weekly) {
-  const left = Math.round(SAMPLE.reduce((s, t, i) => s + weekly[i] * (52 / 12) * (t.price - t.supplies), 0));
-  const n = left - 3000;
+// Worked out here, not read from the page: each practice's price and supplies per service, starting visits a week,
+// how many bills it lists and their total.
+const SCEN = {
+  solo: {s: [[115, 15], [95, 10], [125, 18]], v: [1, 1, 1], rows: 7, bills: 1513},
+  boutique: {s: [[115, 15], [165, 25], [140, 20]], v: [2, 1, 1], rows: 8, bills: 2482},
+  advanced: {s: [[185, 25], [300, 35], [125, 15]], v: [2, 1, 1], rows: 10, bills: 4297}
+};
+function net(id, weekly) {
+  const left = Math.round(SCEN[id].s.reduce((t, [p, c], i) => t + weekly[i] * (52 / 12) * (p - c), 0));
+  const n = left - SCEN[id].bills;
   return (n >= 0 ? '+$' : '-$') + Math.abs(n).toLocaleString('en-US') + ' after known monthly costs';
 }
 
@@ -38,9 +44,10 @@ async function check(browser, width) {
   assert.equal(await page.locator('h1').count(), 1);
   assert.match(await page.locator('h1').innerText(), /Before you sign a lease or buy a machine/);
 
-  // Build 191: her questions come first, right after the header, before the headline.
-  const first = await page.evaluate(() => document.querySelector('main > section').className);
-  assert.match(first, /\bqs\b/, 'the questions are the first section');
+  // Build 192: the calculator is the header; her questions come right after it.
+  const order = await page.evaluate(() => [...document.querySelectorAll('main > section')].slice(0, 2).map(x => x.className));
+  assert.match(order[0], /resp-hero-pad/, 'the hero with the calculator comes first');
+  assert.match(order[1], /\bqs\b/, 'the questions come second');
   assert.equal(await page.locator('.qs h2').innerText(), 'Which question is keeping you stuck right now?');
   assert.equal(await page.locator('.qs-q').count(), 4);
   assert.equal(await page.locator('.qs-card:visible').count(), 1, 'one answer open at a time');
@@ -64,28 +71,38 @@ async function check(browser, width) {
   assert(hrefs.length >= 5, 'buy buttons: ' + hrefs.length);
   for (const h of hrefs) assert.equal(h, '/assessment?src=guide-suite-rental');
 
-  // The estimated monthly bills are always open, and the bills listed add up to the $3,000 the card uses.
-  const bills = page.locator('#bills-box');
-  assert(await bills.isVisible(), 'bills box hidden');
-  assert.match(await bills.innerText(), /Estimated monthly bills/i);
-  const amounts = await bills.locator('li span:last-child').allInnerTexts();
-  assert.equal(amounts.length, 6);
-  assert.equal(amounts.reduce((t, a) => t + Number(a.replace(/[$,]/g, '')), 0), 3000);
+  // Each sample practice: its tab, its bills (always open, adding up to the total shown) and its starting number.
+  const head = page.locator('#net-banner-headline'), bills = page.locator('#bills-box');
+  assert.equal(await page.locator('.sc-tab').count(), 3);
+  for (const id of ['solo', 'boutique', 'advanced']) {
+    if (id !== 'solo') await page.locator('#sc-' + id).click();
+    assert.equal(await page.locator('#sc-' + id).getAttribute('aria-selected'), 'true');
+    assert(await bills.isVisible(), 'bills box hidden');
+    assert.match(await bills.innerText(), /Estimated monthly bills/i);
+    assert.match(await bills.innerText(), /Sample figures/);
+    const amounts = await bills.locator('li span:last-child').allInnerTexts();
+    assert.equal(amounts.length, SCEN[id].rows, id + ' bill rows');
+    assert.equal(amounts.reduce((t, x) => t + Number(x.replace(/[$,]/g, '')), 0), SCEN[id].bills, id + ' bills add up');
+    assert.equal(await page.locator('#bills-total').textContent(), '$' + SCEN[id].bills.toLocaleString('en-US'));
+    assert.equal(await head.textContent(), net(id, SCEN[id].v), id + ' starting number');
+    assert.equal(await page.locator('#service-sliders-container [data-row]').count(), 3);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, 'sideways scroll on ' + id);
+  }
+  assert.doesNotMatch(await page.locator('#profits-card-root').innerText(), /laser|botox|filler/i, 'only treatments the app covers');
 
-  // The Profits card: the sample, then one more facial a week, then one more again.
-  const head = page.locator('#net-banner-headline');
-  assert.equal(await head.textContent(), net([2, 1, 1]));
+  // Boutique: one more facial a week, then one more again, until the bills are covered.
+  await page.locator('#sc-boutique').click();
   const more = page.getByRole('button', {name: 'Increase Signature Facial'});
   await more.scrollIntoViewIfNeeded();
   await more.click();
-  assert.equal(await head.textContent(), net([3, 1, 1]));
+  assert.equal(await head.textContent(), net('boutique', [3, 1, 1]));
   await more.click();
-  assert.equal(await head.textContent(), net([4, 1, 1]));
-  assert.match(await head.textContent(), /^\+\$/, 'four facials a week covers the sample bills');
+  assert.equal(await head.textContent(), net('boutique', [4, 1, 1]));
+  assert.match(await head.textContent(), /^\+\$/, 'four facials a week covers the boutique sample bills');
   assert.match(await page.locator('#net-banner-pill').textContent(), /Bills covered/);
 
   // One real drag across a slider: it stays the same element under her finger and the card follows to the end.
-  const range = page.getByRole('slider', {name: 'Glownar Hydro Facial visits'});
+  const range = page.getByRole('slider', {name: 'Hydro Facial visits'});
   const handle = await range.elementHandle();
   await range.scrollIntoViewIfNeeded();
   const box = await range.boundingBox();
@@ -95,8 +112,15 @@ async function check(browser, width) {
   await page.mouse.up();
   assert.equal(await handle.evaluate(e => e.isConnected), true, 'the slider was replaced mid-drag');
   assert.equal(await range.inputValue(), '10');
-  assert.equal(await head.textContent(), net([4, 10, 1]));
+  assert.equal(await head.textContent(), net('boutique', [4, 10, 1]));
   assert(box.height >= 24, 'slider touch area: ' + box.height);
+
+  // Desktop: the road to opening shows its 7 milestones, and a tap shows what she decides there.
+  if (width >= 1024) {
+    assert.equal(await page.locator('.road-step').count(), 7);
+    await page.locator('.road-step').nth(4).click();
+    assert.match(await page.locator('#road-line').textContent(), /landlord/);
+  } else assert.equal(await page.locator('.road-mini').isVisible(), false, 'the road waits for desktop');
 
   // Month view names this month and its working days.
   await page.locator('#tf-btn-month').click();
