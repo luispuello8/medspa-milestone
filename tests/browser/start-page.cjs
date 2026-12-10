@@ -86,6 +86,25 @@ async function check(browser, width) {
   }
   await page.evaluate(() => window.scrollTo(0, 0));
 
+  // Build 194: each answer is a working copy of the app she can use.
+  await page.locator('#qs-t-cost').click();
+  await page.locator('#sim-cost .sim-own').first().click();
+  assert.equal(await page.locator('#sim-cost-total').textContent(), '$840');
+  assert.match(await page.locator('#sim-cost-msg').textContent(), /You keep \$650/);
+  await page.locator('#qs-t-landlord').click();
+  await page.locator('#sim-landlord .sim-q.open .sim-chips button').first().click();
+  assert.equal(await page.locator('#sim-ll-count').textContent(), '1 of 4 answered');
+  assert.match(await page.locator('#sim-landlord .sim-q.open .sim-qt').textContent(), /utilities/);
+  await page.locator('#qs-t-safety').click();
+  await page.locator('#sim-sf-btn').click();
+  assert.equal(await page.locator('#sim-sf-left').textContent(), '5');
+  assert.match(await page.locator('#sim-sf-src').textContent(), /CDC/);
+  await page.locator('#qs-t-order').click();
+  await page.locator('#sim-od-btn').click();
+  assert.equal(await page.locator('#sim-od-title').textContent(), 'What kind of space fits your start?');
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, 'sideways scroll in the app copies');
+  await page.evaluate(() => window.scrollTo(0, 0));
+
   // Buy buttons: her source rides along to the free start.
   const hrefs = await page.locator('[data-buy]').evaluateAll(as => as.map(a => a.getAttribute('href')));
   assert(hrefs.length >= 5, 'buy buttons: ' + hrefs.length);

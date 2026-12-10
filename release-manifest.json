@@ -16,6 +16,26 @@
   },
   "builds": [
     {
+      "build": 194,
+      "date": "2026-12-10",
+      "by": "Claude",
+      "title": "/start: try the answer in the app",
+      "review": "founder",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "Each of her four questions on /start now opens a small working copy of the app in a phone frame, in place of the screenshot. Cost: Money > To open, tap what she owns and the total drops. Landlord: Suite B tour questions, answered one at a time with the date. Safety: My Suite safety steps for facials and dermaplaning, each with its source, checked off one by one. Where to start: Today gives one pick with its reason; Mark done brings the next."
+      ],
+      "known": [
+        "Not live on medspamilestone.com yet.",
+        "Gear prices in the Money copy are samples. Tour answers, safety steps and their sources, and Today picks with their reasons are the app’s own words."
+      ],
+      "toTest": [
+        "Tap each question, then use the phone copy: own a bed, answer a tour question, check a safety step, mark a task done."
+      ]
+    },
+    {
       "build": 193,
       "date": "2026-12-10",
       "by": "Claude",

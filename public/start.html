@@ -285,6 +285,56 @@
       .pdf-art{height:340px;max-width:360px}
     }
     @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .chain-card,.note-pad li:before{transition:none !important} }
+    /* Build 194: a working copy of the app in each answer */
+    .sim-phone{justify-self:center;width:min(300px,100%)}
+    .sim{border-radius:34px;border:8px solid #141112;background:#FBF8F4;box-shadow:0 22px 50px rgba(20,17,18,.18);padding:18px 14px 16px;min-height:480px;font-size:13px;color:#141112;text-align:left}
+    .sim-note{margin-top:10px;font-size:11.5px;color:#8C8487;text-align:center}
+    .sim-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .sim-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:28px;font-weight:600;line-height:1.1}
+    .sim-badge{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8A6A3D;background:#F5ECDD;border-radius:999px;padding:4px 9px}
+    .sim-sub{font-size:12px;color:#5F585B;margin-top:2px}
+    .sim-tabs{display:flex;gap:16px;margin-top:12px;border-bottom:1px solid #E8E3DE;font-size:13px;color:#5F585B}
+    .sim-tabs span{padding-bottom:7px}.sim-tabs .on{color:#141112;font-weight:600;border-bottom:2px solid #541E32}
+    .sim-total{margin-top:12px;display:flex;align-items:baseline;gap:6px}
+    .sim-total small{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5F585B;margin-right:auto}
+    .sim-total b{font-family:'Cormorant Garamond',Georgia,serif;font-size:36px;font-weight:600;transition:color .3s ease}
+    .sim-total b.drop{color:#1E4D36}
+    .sim-total em{font-style:normal;color:#5F585B}
+    .sim-ember{margin-top:6px;padding:8px 10px;border-radius:12px;background:#F7EEF1;color:#541E32;font-size:12.5px;line-height:1.35}
+    .sim-list{margin-top:10px;display:grid;gap:7px}
+    .sim-own{width:100%;display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;text-align:left;padding:9px 11px;border-radius:14px;border:1px solid #E8E3DE;background:#FFFFFF;cursor:pointer;font:inherit;color:inherit;transition:background-color .2s ease,border-color .2s ease}
+    .sim-name{font-weight:600}.sim-amt{font-weight:700;justify-self:end}
+    .sim-tag{grid-column:1/-1;font-size:11px;font-weight:600;color:#541E32}
+    .sim-own[aria-pressed="true"]{background:#E6F2EB;border-color:#C1DFCD}
+    .sim-own[aria-pressed="true"] .sim-amt{color:#1E4D36}
+    .sim-own[aria-pressed="true"] .sim-tag{color:#1E4D36}
+    .sim-foot{margin-top:10px;font-size:11.5px;color:#8C8487}
+    .sim-k{display:flex;justify-content:space-between;margin-top:14px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#541E32}
+    .sim-k span{letter-spacing:0;text-transform:none;font-weight:600;color:#5F585B}
+    .sim-k.green{margin-top:0;color:#1E4D36}
+    .sim-q{margin-top:7px;padding:9px 11px;border-radius:14px;border:1px solid #E8E3DE;background:#FFFFFF}
+    .sim-qt{font-weight:600;color:#541E32;line-height:1.3}
+    .sim-qa{font-size:12px;color:#5F585B;margin-top:2px}
+    .sim-q.done .sim-qa{color:#141112}
+    .sim-q.done .sim-qt:after{content:" ✓";color:#1E4D36}
+    .sim-chips{display:none;flex-wrap:wrap;gap:6px;margin-top:8px}
+    .sim-q.open{border-color:#541E32;box-shadow:0 6px 16px rgba(84,30,50,.10)}
+    .sim-q.open .sim-chips{display:flex}
+    .sim-chips button{padding:6px 10px;border-radius:999px;border:1px solid #E5DDD6;background:#FCFBF9;font:inherit;font-size:12px;font-weight:600;color:#141112;cursor:pointer}
+    .sim-stand{margin-top:14px;font-size:13px;color:#5F585B}.sim-stand b{font-size:18px;color:#541E32}
+    .sim-card{margin-top:12px;padding:14px;border-radius:18px;background:#FFFFFF;border:1px solid #E8E3DE;animation:qsIn .25s ease}
+    .sim-step{font-family:'Cormorant Garamond',Georgia,serif;font-size:23px;font-weight:600;line-height:1.15;margin-top:6px}
+    .sim-src{font-size:11.5px;color:#5F585B;margin-top:6px}
+    .sim-btn{display:block;width:100%;margin-top:12px;padding:11px;border-radius:999px;border:0;background:#541E32;color:#FFFFFF;font:inherit;font-weight:600;cursor:pointer}
+    .sim-btn:disabled{background:#E6F2EB;color:#1E4D36;cursor:default}
+    .sim-done{margin-top:10px;display:grid;gap:5px;font-size:12px;color:#5F585B}
+    .sim-done li:before{content:"✓ ";color:#1E4D36;font-weight:700}
+    .sim-pick{display:inline-block;font-size:11px;font-weight:600;color:#541E32;background:#F7EEF1;border-radius:999px;padding:3px 9px}
+    .sim-why{margin-top:8px;background:none;border:0;padding:0;font:inherit;font-size:12.5px;font-weight:600;color:#541E32;cursor:pointer}
+    .sim-whytext{margin-top:6px;font-size:12.5px;line-height:1.4;color:#5F585B}
+    .sim-dots{display:flex;gap:6px;justify-content:center;margin-top:14px}
+    .sim-dots i{width:8px;height:8px;border-radius:50%;background:#E8E3DE}.sim-dots i.on{background:#541E32}
+    .sim-foot#sim-od-count{text-align:center}
     .btn-plum {
       background-color: var(--plum);
       color: #FFFFFF;
@@ -597,7 +647,7 @@
             <figure class="bridge-phone"><img src="/images/start/q-order.webp" width="600" height="1040" alt="" loading="lazy" decoding="async" /></figure>
           </div>
         </div>
-        <p class="qs-pick">Which question is keeping you stuck? Tap the one that sounds like you.</p>
+        <p class="qs-pick">Which question is keeping you stuck? Tap it, then try the answer in the app.</p>
         <div class="qs-list" role="tablist" aria-label="Your questions">
           <button type="button" role="tab" id="qs-t-cost" aria-controls="qs-p-cost" aria-selected="true" class="qs-q" onclick="showQuestion('cost')">What will opening actually cost me?</button>
           <button type="button" role="tab" id="qs-t-landlord" aria-controls="qs-p-landlord" aria-selected="false" class="qs-q" onclick="showQuestion('landlord')">What do I ask the landlord before I sign?</button>
@@ -615,7 +665,10 @@
             <p class="qs-anchor">Included in your $89 opening plan · One payment, 12 months of access.</p>
             <a href="/assessment?src=start" data-buy data-track="buy-question-cost" class="btn-plum qs-buy rounded-2xl font-semibold shadow-sm cursor-pointer">Build my opening plan · $89</a>
           </div>
-          <figure class="qs-shot"><img src="/images/start/q-cost.webp" width="600" height="1040" alt="The Money screen in the app: $1,736 estimated to open" loading="lazy" decoding="async" /></figure>
+          <div class="sim-phone"><div class="sim" id="sim-cost" aria-label="Try the app"><div class="sim-top"><span class="sim-title">Money</span><span class="sim-badge">Try it</span></div><div class="sim-tabs"><span class="on">To open</span><span>Monthly</span><span>Profits</span></div>
+            <div class="sim-total"><small>To open</small><b id="sim-cost-total">$1,490</b><em>est.</em></div>
+            <p class="sim-ember" id="sim-cost-msg">Tap what you already own. It counts as $0.</p>
+            <ul class="sim-list"><li><button type="button" class="sim-own" data-cost="650" aria-pressed="false" onclick="simOwn(this)"><span class="sim-name">Treatment bed</span><span class="sim-amt">$650 est.</span><span class="sim-tag">I own this</span></button></li><li><button type="button" class="sim-own" data-cost="180" aria-pressed="false" onclick="simOwn(this)"><span class="sim-name">Facial steamer</span><span class="sim-amt">$180 est.</span><span class="sim-tag">I own this</span></button></li><li><button type="button" class="sim-own" data-cost="120" aria-pressed="false" onclick="simOwn(this)"><span class="sim-name">Magnifying lamp</span><span class="sim-amt">$120 est.</span><span class="sim-tag">I own this</span></button></li><li><button type="button" class="sim-own" data-cost="90" aria-pressed="false" onclick="simOwn(this)"><span class="sim-name">Towel warmer</span><span class="sim-amt">$90 est.</span><span class="sim-tag">I own this</span></button></li><li><button type="button" class="sim-own" data-cost="450" aria-pressed="false" onclick="simOwn(this)"><span class="sim-name">Starter skincare</span><span class="sim-amt">$450 est.</span><span class="sim-tag">I own this</span></button></li></ul><p class="sim-foot">Sample prices. Edit any amount in the app.</p></div><p class="sim-note">A working sample of the app. Your own plan uses your answers.</p></div>
         </div>
         <div role="tabpanel" id="qs-p-landlord" aria-labelledby="qs-t-landlord" class="qs-card" hidden>
           <div>
@@ -628,7 +681,7 @@
             <p class="qs-anchor">Included in your $89 opening plan · One payment, 12 months of access.</p>
             <a href="/assessment?src=start" data-buy data-track="buy-question-landlord" class="btn-plum qs-buy rounded-2xl font-semibold shadow-sm cursor-pointer">Build my opening plan · $89</a>
           </div>
-          <figure class="qs-shot"><img src="/images/start/q-landlord.webp" width="600" height="1040" alt="A suite in the app with its tour questions and answers" loading="lazy" decoding="async" /></figure>
+          <div class="sim-phone"><div class="sim" id="sim-landlord" aria-label="Try the app"><div class="sim-top"><span class="sim-title">Suite B</span><span class="sim-badge">Try it</span></div><div class="sim-sub">12 Harbor Street · Comparing</div><div class="sim-k">Tour questions <span id="sim-ll-count">0 of 4 answered</span></div><div class="sim-q open"><div class="sim-qt">Monthly rent and deposit</div><div class="sim-qa">Not answered yet</div><div class="sim-chips"><button type="button" onclick="simAnswer(this)">$1,300 a month · $500 deposit</button><button type="button" onclick="simAnswer(this)">Need to confirm</button></div></div><div class="sim-q"><div class="sim-qt">Which utilities are included in rent</div><div class="sim-qa">Not answered yet</div><div class="sim-chips"><button type="button" onclick="simAnswer(this)">All included</button><button type="button" onclick="simAnswer(this)">Costs extra</button><button type="button" onclick="simAnswer(this)">Need to confirm</button></div></div><div class="sim-q"><div class="sim-qt">Laundry for client towels</div><div class="sim-qa">Not answered yet</div><div class="sim-chips"><button type="button" onclick="simAnswer(this)">Washer on site</button><button type="button" onclick="simAnswer(this)">I wash them myself</button><button type="button" onclick="simAnswer(this)">Need to confirm</button></div></div><div class="sim-q"><div class="sim-qt">Sink installation for the hydro facial machine</div><div class="sim-qa">Not answered yet</div><div class="sim-chips"><button type="button" onclick="simAnswer(this)">Already installed</button><button type="button" onclick="simAnswer(this)">Landlord pays to install</button><button type="button" onclick="simAnswer(this)">I pay to install</button></div></div><p class="sim-foot" id="sim-ll-msg">Write the landlord’s answer as she says it.</p></div><p class="sim-note">A working sample of the app. Your own plan uses your answers.</p></div>
         </div>
         <div role="tabpanel" id="qs-p-safety" aria-labelledby="qs-t-safety" class="qs-card" hidden>
           <div>
@@ -641,7 +694,12 @@
             <p class="qs-anchor">Included in your $89 opening plan · One payment, 12 months of access.</p>
             <a href="/assessment?src=start" data-buy data-track="buy-question-safety" class="btn-plum qs-buy rounded-2xl font-semibold shadow-sm cursor-pointer">Build my opening plan · $89</a>
           </div>
-          <figure class="qs-shot"><img src="/images/start/q-safety.webp" width="600" height="1040" alt="My Suite in the app: the next safety step, with its OSHA source" loading="lazy" decoding="async" /></figure>
+          <div class="sim-phone"><div class="sim" id="sim-safety" aria-label="Try the app"><div class="sim-top"><span class="sim-title">My Suite</span><span class="sim-badge">Try it</span></div><div class="sim-sub">Your services: facials and dermaplaning</div><div class="sim-stand"><b id="sim-sf-left">6</b> checks left today</div>
+            <div class="sim-card"><div class="sim-k green">Your next safety step</div>
+              <div class="sim-step" id="sim-sf-title">Clean hands before and after each visit</div>
+              <div class="sim-src" id="sim-sf-src">Source: CDC core infection prevention practices</div>
+              <button type="button" class="sim-btn" id="sim-sf-btn" onclick="simSafety()">Mark checked today</button></div>
+            <ul class="sim-done" id="sim-sf-done"></ul></div><p class="sim-note">A working sample of the app. Your own plan uses your answers.</p></div>
         </div>
         <div role="tabpanel" id="qs-p-order" aria-labelledby="qs-t-order" class="qs-card" hidden>
           <div>
@@ -654,7 +712,13 @@
             <p class="qs-anchor">Included in your $89 opening plan · One payment, 12 months of access.</p>
             <a href="/assessment?src=start" data-buy data-track="buy-question-order" class="btn-plum qs-buy rounded-2xl font-semibold shadow-sm cursor-pointer">Build my opening plan · $89</a>
           </div>
-          <figure class="qs-shot"><img src="/images/start/q-order.webp" width="600" height="1040" alt="Today in the app: Good morning, Ana, and the next task" loading="lazy" decoding="async" /></figure>
+          <div class="sim-phone"><div class="sim" id="sim-order" aria-label="Try the app"><div class="sim-top"><span class="sim-title">Today</span><span class="sim-badge">Try it</span></div><div class="sim-sub">One thing at a time</div><div class="sim-card"><div class="sim-pick">Your pick</div>
+              <div class="sim-step" id="sim-od-title">Who will help you set up the business?</div>
+              <button type="button" class="sim-why" aria-expanded="false" onclick="simWhy(this)">Why this task? <span aria-hidden="true">›</span></button>
+              <p class="sim-whytext" id="sim-od-why" hidden>The right structure depends on your license and your state. An adviser gets it right the first time.</p>
+              <button type="button" class="sim-btn" id="sim-od-btn" onclick="simDone()">Mark done</button></div>
+            <div class="sim-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+            <p class="sim-foot" id="sim-od-count">0 of 4 done this week</p></div><p class="sim-note">A working sample of the app. Your own plan uses your answers.</p></div>
         </div>
       </section>
 
@@ -1258,6 +1322,83 @@
       set("ch-gear-l", c.gearLabel); set("ch-gear", c.gear); set("ch-gear-note", c.note); set("ch-next", c.next);
       const cards = [...document.querySelectorAll(".chain-card")];
       cards.forEach((card, i) => { card.classList.remove("lit"); setTimeout(() => { card.classList.add("lit"); setTimeout(() => card.classList.remove("lit"), 650); }, i * 160); });
+    }
+
+    /* Build 194: the working copies of the app inside her four questions. */
+    function simOwn(btn) {
+      const owned = btn.getAttribute("aria-pressed") !== "true";
+      btn.setAttribute("aria-pressed", String(owned));
+      const v = Number(btn.dataset.cost);
+      btn.querySelector(".sim-amt").textContent = owned ? "$0 · Owned" : usd(v) + " est.";
+      btn.querySelector(".sim-tag").textContent = owned ? "Already yours" : "I own this";
+      const all = [...document.querySelectorAll("#sim-cost .sim-own")];
+      const left = all.filter(b => b.getAttribute("aria-pressed") !== "true").reduce((t, b) => t + Number(b.dataset.cost), 0);
+      const saved = all.reduce((t, b) => t + Number(b.dataset.cost), 0) - left;
+      const total = document.getElementById("sim-cost-total");
+      total.textContent = usd(left); total.classList.toggle("drop", saved > 0);
+      document.getElementById("sim-cost-msg").textContent = saved ? "Owned gear came off your list. You keep " + usd(saved) + "." : "Tap what you already own. It counts as $0.";
+    }
+    function simAnswer(btn) {
+      const q = btn.closest(".sim-q");
+      q.classList.remove("open"); q.classList.add("done");
+      q.querySelector(".sim-qa").textContent = btn.textContent + " · Asked " + new Date().toLocaleDateString("en-US", {month: "short", day: "numeric"});
+      const qs = [...document.querySelectorAll("#sim-landlord .sim-q")], done = qs.filter(x => x.classList.contains("done")).length;
+      const next = qs.find(x => !x.classList.contains("done")); if (next) next.classList.add("open");
+      document.getElementById("sim-ll-count").textContent = done + " of " + qs.length + " answered";
+      if (!next) document.getElementById("sim-ll-msg").textContent = "Every answer is saved with its date. Your money plan changes only when you choose this suite.";
+    }
+    const SIM_SAFETY = [
+      ["Clean hands before and after each visit", "CDC core infection prevention practices"],
+      ["Review intake, allergies and consent", "CDC core infection prevention practices"],
+      ["Disinfectant stays wet for the time on its label", "EPA, Selected EPA-Registered Disinfectants"],
+      ["Disinfect work surfaces after each treatment", "OSHA, Bloodborne pathogens standard"],
+      ["Open a fresh single-use blade for each client", "OSHA, Bloodborne pathogens standard"],
+      ["Check product expiry and record applicable lot numbers", "CDC core infection prevention practices"]
+    ];
+    let simSafetyAt = 0;
+    function simSafety() {
+      if (simSafetyAt >= SIM_SAFETY.length) return;
+      const li = document.createElement("li"); li.textContent = SIM_SAFETY[simSafetyAt][0];
+      document.getElementById("sim-sf-done").prepend(li);
+      simSafetyAt++;
+      document.getElementById("sim-sf-left").textContent = SIM_SAFETY.length - simSafetyAt;
+      const btn = document.getElementById("sim-sf-btn"), card = btn.closest(".sim-card");
+      if (simSafetyAt < SIM_SAFETY.length) {
+        document.getElementById("sim-sf-title").textContent = SIM_SAFETY[simSafetyAt][0];
+        document.getElementById("sim-sf-src").textContent = "Source: " + SIM_SAFETY[simSafetyAt][1];
+      } else {
+        document.getElementById("sim-sf-title").textContent = "All checked for today.";
+        document.getElementById("sim-sf-src").textContent = "Each step keeps its source, so you never have to Google it again.";
+        btn.disabled = true; btn.textContent = "Done for today";
+      }
+      card.style.animation = "none"; void card.offsetWidth; card.style.animation = "";
+    }
+    const SIM_TODAY = [
+      ["Who will help you set up the business?", "The right structure depends on your license and your state. An adviser gets it right the first time."],
+      ["What kind of space fits your start?", "Your space sets your rent, your room and what you can offer."],
+      ["Which booking tool will you use?", "One tool for booking and payments saves you from paying twice."],
+      ["Where will your business email live?", "Suppliers and clients trust an address at your own name."]
+    ];
+    let simTodayAt = 0;
+    function simWhy(btn) {
+      const t = document.getElementById("sim-od-why"), open = t.hidden;
+      t.hidden = !open; btn.setAttribute("aria-expanded", String(open));
+    }
+    function simDone() {
+      if (simTodayAt >= SIM_TODAY.length) return;
+      simTodayAt++;
+      document.querySelectorAll("#sim-order .sim-dots i").forEach((d, i) => d.classList.toggle("on", i <= simTodayAt));
+      document.getElementById("sim-od-count").textContent = simTodayAt + " of 4 done this week";
+      const btn = document.getElementById("sim-od-btn"), card = btn.closest(".sim-card"), why = document.getElementById("sim-od-why");
+      if (simTodayAt < SIM_TODAY.length) {
+        document.getElementById("sim-od-title").textContent = SIM_TODAY[simTodayAt][0];
+        why.textContent = SIM_TODAY[simTodayAt][1];
+      } else {
+        document.getElementById("sim-od-title").textContent = "That’s the week. Tomorrow, Today picks the next one.";
+        why.hidden = true; card.querySelector(".sim-why").hidden = true;
+        btn.disabled = true; btn.textContent = "4 of 4 done";
+      }
+      card.style.animation = "none"; void card.offsetWidth; card.style.animation = "";
     }
 
     /* Build 192: the road's milestones. */

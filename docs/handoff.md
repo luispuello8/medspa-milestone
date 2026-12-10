@@ -3106,3 +3106,11 @@ Checks: 868 unit tests, guide and release validation, and the /start walk in Chr
 **Honesty** No Opening Binder (not built): the page says Opening Plan PDF and shows the Launch Blueprint's real section names. The flyer's laser treatment and budget question are left out. The hydro machine (+$1,999 est.) is the lowest cash price in launch-guide-knowledge's checked list.
 
 **Tests** `tests/browser/start-page.cjs`: headline in three lines or fewer on phones, first slider inside 812 px at 320, 375 and 430, header button hidden then shown, points placement, bills fold and open, the chain's numbers, six PDF parts. Passes in Edge and WebKit at five widths.
+
+### Claude | Build 194: try the answer in the app (December 10)
+
+**Spec** Lu: "where you have the 4 questions it directly connects to our app and they can interact, how it feels to answer their most important question, like where do I start".
+
+**Built** In `public/start.html` each question panel's screenshot is replaced by `.sim-phone` with a working copy: `#sim-cost` (`simOwn`), `#sim-landlord` (`simAnswer`, one open question at a time), `#sim-safety` (`simSafety`, six steps from launch-guide-knowledge `safe:*` with their sources), `#sim-order` (`simDone`, `simWhy`, the picks dec:biz-help, dec:space-type, dec:booking, dec:email with their "why"). Nothing is saved. The q-*.webp images stay in the repo, unused by the page.
+
+**Tests** `tests/browser/start-page.cjs` uses each copy once and checks the result. Edge and WebKit, five widths.
