@@ -3024,3 +3024,9 @@ Checks: 868 unit tests, guide and release validation, and the /start walk in Chr
 **Today** (`today.js`, `my-suite.js`): `ui.suiteDone(g)`: every needed item in hand, every safety record on file or set aside with no open question, every supplier account Yes. Then the My Suite card leaves Home; the tab stays. Daily checks do not keep the card.
 **Checks** `tests/browser/build-179.cjs` (new; 375, 320; WebKit; live), money-polish, opening-money, audit-fixes, mvp-acceptance, opening-inventory, suite-172, suite-provides-spot, suite-record, today-swap, milestone-release updated for no folds and save-as-you-go.
 **For ChatGPT** No engine change. Next from Lu: the candle card on Today cleaned to big candles (no small text, no Launch, no 01-04/04-07, no "3 of 8", "Behind" on Today in warm colours), then a "Next up · 2 of 3" card under Today's card (Lu's on-deck prototype).
+
+### Claude | Build 180: visitor counts by video, Umami (December 10)
+
+**Spec** Lu (December 10): analytics on the landing page, every domain and subdomain counted; Lu made the Umami account and chose "Go live now".
+**Code** `public/mm-analytics.js` (new), one tag on `index.html`, `start.html`, `companion.html`, `assessment.html` with the public Umami Website ID in `data-site`. Sends only on `*.medspamilestone.com`; a no-op outside a browser (tests load assessment scripts in a vm). Records page visits, `src` (from `?src=` or `utm_source`, kept for the visit, else `direct`), `cta-click {button}` for `data-bridge-cta`, `data-buy` and any `data-track="name"`, and `window.mmTrack(name, data)` for pages to report `email-signup` or `checkout-start`. Never send names, emails or typed answers.
+**For ChatGPT** The new landing page needs the same tag, and `data-track="..."` on its buttons.
