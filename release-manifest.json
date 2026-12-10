@@ -16,6 +16,28 @@
   },
   "builds": [
     {
+      "build": 191,
+      "date": "2026-12-09",
+      "by": "Claude",
+      "title": "Her questions come first on /start",
+      "review": "founder",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "Right after the header: “Which question is keeping you stuck right now?” Four big questions (cost, the landlord, vendors and safety, what order). Tapping one opens a card with a plain answer, three things the app does, the $89 button and a real app screen.",
+        "The three small app cards in the middle are gone; the questions replace them.",
+        "Ember sits in a soft gold circle on the dark band, and “TBD” no longer wraps alone."
+      ],
+      "known": [
+        "Not live on medspamilestone.com yet.",
+        "The four app screens are pictures from Builds 184 to 190 with sample data (Ana, Suite B)."
+      ],
+      "toTest": [
+        "Open test.medspamilestone.com/start on your phone. Does the first screen talk to you? Tap each question."
+      ]
+    },
+    {
       "build": 190,
       "date": "2026-12-09",
       "by": "Claude",

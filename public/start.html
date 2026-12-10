@@ -116,6 +116,33 @@
     }
 
     /* Primary Deep Burgundy-Plum CTA */
+
+    /* Build 191: the questions section */
+    .qs{max-width:72rem;margin:0 auto;padding:28px 20px 12px}
+    .qs-eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#541E32}
+    .qs h2{font-size:36px;line-height:1.06;font-weight:600;color:#141112;margin:10px 0 10px}
+    .qs-sub{font-size:16px;line-height:1.5;color:#5F585B;max-width:34rem}
+    .qs-list{display:grid;gap:10px;margin-top:18px}
+    .qs-q{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:15px 16px;border-radius:16px;background:#FFFFFF;border:1px solid #E5DDD6;font-size:15.5px;line-height:1.3;font-weight:600;color:#141112;cursor:pointer;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+    .qs-q:after{content:"›";font-size:22px;line-height:1;opacity:.55;transition:transform .2s ease}
+    .qs-q[aria-selected="true"]{background:#541E32;border-color:#541E32;color:#FFFFFF}
+    .qs-q[aria-selected="true"]:after{transform:rotate(90deg);opacity:.9}
+    .qs-card{margin-top:14px;background:#FFFFFF;border:1px solid #E8E3DE;border-radius:24px;padding:22px 20px;display:grid;gap:22px;animation:qsIn .2s ease}
+    .qs-card[hidden]{display:none}
+    @keyframes qsIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+    .qs-feel{font-style:italic;font-size:23px;line-height:1.28;color:#141112}
+    .qs-did{margin-top:14px;display:grid;gap:9px;font-size:15px;line-height:1.4;color:#141112}
+    .qs-did li{display:flex;gap:10px}
+    .qs-did li:before{content:"✓";color:#1E4D36;font-weight:700}
+    .qs-anchor{margin-top:16px;font-size:12.5px;color:#8A6A3D}
+    a.btn-plum.qs-buy{display:block;margin-top:12px;padding:14px 20px;font-size:15px}
+    .qs-shot{justify-self:center;width:min(290px,100%);margin:0;border-radius:30px;border:8px solid #141112;background:#141112;box-shadow:0 22px 50px rgba(20,17,18,.18);overflow:hidden}
+    .qs-shot img{display:block;width:100%;height:auto}
+    @media (min-width:1024px){
+      .qs{padding:52px 32px 16px}.qs h2{font-size:48px}.qs-list{grid-template-columns:1fr 1fr}
+      .qs-card{grid-template-columns:5fr 7fr;align-items:center;padding:36px 40px}
+      a.btn-plum.qs-buy{display:inline-block}
+    }
     .btn-plum {
       background-color: var(--plum);
       color: #FFFFFF;
@@ -218,6 +245,73 @@
     </header>
 
     <main>
+      <!-- =====================================================================
+           SECTION 0: THE QUESTIONS (Build 191). Visitors come from a guide or a Reel: her own worry comes first.
+           ===================================================================== -->
+      <section class="qs" aria-labelledby="qs-title">
+        <div class="qs-eyebrow">The part nobody taught you</div>
+        <h2 id="qs-title" class="font-serif-ed">Which question is keeping you stuck right now?</h2>
+        <p class="qs-sub">Tap the one that sounds like you. See how the app answers it.</p>
+        <div class="qs-list" role="tablist" aria-label="Your questions">
+          <button type="button" role="tab" id="qs-t-cost" aria-controls="qs-p-cost" aria-selected="true" class="qs-q" onclick="showQuestion('cost')">What will opening actually cost me?</button>
+          <button type="button" role="tab" id="qs-t-landlord" aria-controls="qs-p-landlord" aria-selected="false" class="qs-q" onclick="showQuestion('landlord')">What do I ask the landlord before I sign?</button>
+          <button type="button" role="tab" id="qs-t-safety" aria-controls="qs-p-safety" aria-selected="false" class="qs-q" onclick="showQuestion('safety')">What vendor or safety step am I forgetting?</button>
+          <button type="button" role="tab" id="qs-t-order" aria-controls="qs-p-order" aria-selected="false" class="qs-q" onclick="showQuestion('order')">What order do I do everything in?</button>
+        </div>
+        <div role="tabpanel" id="qs-p-cost" aria-labelledby="qs-t-cost" class="qs-card">
+          <div>
+            <p class="qs-feel font-serif-ed">“You don’t need everything on day one. And you shouldn’t pay for gear you already own.”</p>
+            <ul class="qs-did">
+              <li>Gear you already own counts as $0.</li>
+              <li>Every price says “est.” until you put in your own.</li>
+              <li>See your total to open before you spend.</li>
+            </ul>
+            <p class="qs-anchor">Included in your $89 opening plan · One payment, 12 months of access.</p>
+            <a href="/assessment?src=start" data-buy data-track="buy-question-cost" class="btn-plum qs-buy rounded-2xl font-semibold shadow-sm cursor-pointer">Build my opening plan · $89</a>
+          </div>
+          <figure class="qs-shot"><img src="/images/start/q-cost.webp" width="600" height="1040" alt="The Money screen in the app: $1,736 estimated to open" loading="lazy" decoding="async" /></figure>
+        </div>
+        <div role="tabpanel" id="qs-p-landlord" aria-labelledby="qs-t-landlord" class="qs-card" hidden>
+          <div>
+            <p class="qs-feel font-serif-ed">“A one-year lease feels scary when you don’t know what’s hiding in the rent, or if the room fits your treatments.”</p>
+            <ul class="qs-did">
+              <li>Tour questions for each suite: rent, deposit, utilities, laundry, the sink.</li>
+              <li>Write down the landlord’s answers, with the date.</li>
+              <li>Your money plan changes only when you choose a suite.</li>
+            </ul>
+            <p class="qs-anchor">Included in your $89 opening plan · One payment, 12 months of access.</p>
+            <a href="/assessment?src=start" data-buy data-track="buy-question-landlord" class="btn-plum qs-buy rounded-2xl font-semibold shadow-sm cursor-pointer">Build my opening plan · $89</a>
+          </div>
+          <figure class="qs-shot"><img src="/images/start/q-landlord.webp" width="600" height="1040" alt="A suite in the app with its tour questions and answers" loading="lazy" decoding="async" /></figure>
+        </div>
+        <div role="tabpanel" id="qs-p-safety" aria-labelledby="qs-t-safety" class="qs-card" hidden>
+          <div>
+            <p class="qs-feel font-serif-ed">“Stop Googling at midnight, wondering if you missed a supplier step or a room safety rule.”</p>
+            <ul class="qs-did">
+              <li>Safety steps for your services, each with its source.</li>
+              <li>Every supplier in one list, with where each account stands.</li>
+              <li>Check each one off as you go.</li>
+            </ul>
+            <p class="qs-anchor">Included in your $89 opening plan · One payment, 12 months of access.</p>
+            <a href="/assessment?src=start" data-buy data-track="buy-question-safety" class="btn-plum qs-buy rounded-2xl font-semibold shadow-sm cursor-pointer">Build my opening plan · $89</a>
+          </div>
+          <figure class="qs-shot"><img src="/images/start/q-safety.webp" width="600" height="1040" alt="My Suite in the app: the next safety step, with its OSHA source" loading="lazy" decoding="async" /></figure>
+        </div>
+        <div role="tabpanel" id="qs-p-order" aria-labelledby="qs-t-order" class="qs-card" hidden>
+          <div>
+            <p class="qs-feel font-serif-ed">“You don’t have a motivation problem. You’re pulled in 20 directions with no clear order.”</p>
+            <ul class="qs-did">
+              <li>7 milestones, one at a time.</li>
+              <li>Today shows the one thing to do next.</li>
+              <li>Your plan as a PDF to share.</li>
+            </ul>
+            <p class="qs-anchor">Included in your $89 opening plan · One payment, 12 months of access.</p>
+            <a href="/assessment?src=start" data-buy data-track="buy-question-order" class="btn-plum qs-buy rounded-2xl font-semibold shadow-sm cursor-pointer">Build my opening plan · $89</a>
+          </div>
+          <figure class="qs-shot"><img src="/images/start/q-order.webp" width="600" height="1040" alt="Today in the app: Good morning, Ana, and the next task" loading="lazy" decoding="async" /></figure>
+        </div>
+      </section>
+
       <!-- =====================================================================
            SECTION 1: HERO + UPGRADED 'MONEY · PROFITS' INTERACTIVE CARD
            ===================================================================== -->
@@ -408,7 +502,7 @@
                 <div class="rounded-2xl bg-[#1E191B] border border-[#2F282B] p-4">
                   <div class="text-[10px] font-bold uppercase tracking-wider text-[#9C9497]">Spreadsheets</div>
                   <div class="mt-1.5 text-sm font-semibold text-[#FCFBF9]">Opening budget_final_v4.xlsx</div>
-                  <div class="mt-1 text-[#A79FA2]">Equipment: Quote? · Suite rent: TBD · Supplies: TBD</div>
+                  <div class="mt-1 text-[#A79FA2]">Equipment: Quote? · Rent: TBD · Supplies: TBD</div>
                 </div>
 
                 <div class="rounded-2xl bg-[#1E191B] border border-[#2F282B] p-4">
@@ -434,7 +528,7 @@
               <div class="rounded-3xl bg-[#1E191B] border border-[#342C30] p-6 sm:p-7">
                 <!-- Inline Ember Flame Mascot (Champagne Gold & Plum Glow) -->
                 <div class="flex items-center gap-3.5 mb-4">
-                  <img src="/images/ember/default.svg" width="56" height="60" alt="Ember, the guide in the app" class="shrink-0" loading="lazy" decoding="async" />
+                  <img src="/images/ember/default.svg" width="56" height="56" alt="Ember, the guide in the app" class="shrink-0" loading="lazy" decoding="async" style="width:56px;height:56px;object-fit:cover;border-radius:50%;box-shadow:0 0 0 3px rgba(198,161,107,.35),0 8px 26px rgba(198,161,107,.28)" />
                   <div>
                     <div class="text-[10px] font-bold uppercase tracking-[0.15em] text-[#C6A16B]">MEET EMBER · YOUR LAUNCH GUIDE</div>
                     <div class="font-serif-ed text-2xl font-semibold text-white leading-tight">One calm workspace.</div>
@@ -453,161 +547,6 @@
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      <!-- =====================================================================
-           SECTION 3: 3 INTERACTIVE EXTRACTED APP PEEKS
-           ===================================================================== -->
-      <section class="resp-section-pad max-w-6xl mx-auto px-5 sm:px-8 py-14 lg:py-16">
-        <div class="max-w-2xl mb-9">
-          <div class="text-[10.5px] font-bold tracking-[0.15em] uppercase text-[#541E32] mb-2">
-            INSIDE THE REAL APP
-          </div>
-          <h2 class="resp-h2 font-serif-ed text-3xl sm:text-4xl font-semibold text-[#141112]">
-            Three connected screens that replace 20 open tabs.
-          </h2>
-          <p class="mt-2 text-[15px] text-[#5F585B]">
-            Tap through pieces of the app below. Every choice flows into your numbers and your weekly plan.
-          </p>
-        </div>
-
-        <div class="resp-grid-3 grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-
-          <!-- PEEK 01: 01 · Services -->
-          <article class="bg-[#FFFFFF] border border-[#E8E3DE] rounded-3xl p-5 shadow-xs flex flex-col justify-between">
-            <div>
-              <div class="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#541E32]">01 · SERVICES</div>
-              <h3 class="font-serif-ed text-2xl font-semibold text-[#141112] mt-1">
-                Separate Day-1 buys from "compare later."
-              </h3>
-              <p class="text-xs text-[#5F585B] mt-1 leading-relaxed">
-                My Menu and Money follow what you choose here.
-              </p>
-
-              <!-- Interactive Opening with vs. Considering Pills -->
-              <div class="mt-4 grid grid-cols-2 gap-2">
-                <button type="button" id="peek1-tab-opening" onclick="setServicesPeekTab('opening')"
-                  class="p-2.5 rounded-2xl text-left border transition cursor-pointer bg-[#E6F2EB] border-[#BDDCC9]">
-                  <div class="text-xs font-bold text-[#1E4D36]">2 Opening with</div>
-                  <div class="text-[10.5px] text-[#1E4D36]/85 mt-0.5">Facials, Microneedling</div>
-                </button>
-                <button type="button" id="peek1-tab-considering" onclick="setServicesPeekTab('considering')"
-                  class="p-2.5 rounded-2xl text-left border transition cursor-pointer bg-[#FCFBF9] border-[#E8E3DE] hover:border-[#541E32]">
-                  <div class="text-xs font-bold text-[#541E32]">2 Considering</div>
-                  <div class="text-[10.5px] text-[#5F585B] mt-0.5">Circadia, Zemits</div>
-                </button>
-              </div>
-
-              <!-- Dynamic Services List -->
-              <div id="peek1-list" class="mt-3.5 space-y-2.5">
-                <!-- Populated by JS -->
-              </div>
-            </div>
-          </article>
-
-          <!-- PEEK 02: 02 · Inventory | Suppliers | Monthly bills -->
-          <article class="bg-[#FFFFFF] border border-[#E8E3DE] rounded-3xl p-5 shadow-xs flex flex-col justify-between">
-            <div>
-              <div class="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#541E32]">02 · ROOM, SUPPLIERS &amp; BILLS</div>
-              <h3 class="font-serif-ed text-2xl font-semibold text-[#141112] mt-1">
-                Know what you own and who you buy from.
-              </h3>
-
-              <!-- Segmented Tab Bar -->
-              <div class="mt-3.5 grid grid-cols-3 gap-1 bg-[#F5F2EE] p-1 rounded-2xl border border-[#E8E3DE]">
-                <button type="button" id="peek2-tab-inventory" onclick="setPeek2Tab('inventory')"
-                  class="py-1.5 rounded-xl text-[11px] font-semibold bg-[#541E32] text-white transition cursor-pointer">
-                  Inventory
-                </button>
-                <button type="button" id="peek2-tab-suppliers" onclick="setPeek2Tab('suppliers')"
-                  class="py-1.5 rounded-xl text-[11px] font-semibold text-[#5F585B] hover:text-[#141112] transition cursor-pointer">
-                  Suppliers
-                </button>
-                <button type="button" id="peek2-tab-monthly" onclick="setPeek2Tab('monthly')"
-                  class="py-1.5 rounded-xl text-[11px] font-semibold text-[#5F585B] hover:text-[#141112] transition cursor-pointer">
-                  Monthly
-                </button>
-              </div>
-
-              <!-- Dynamic Tab Body -->
-              <div id="peek2-body" class="mt-4">
-                <!-- Populated by JS -->
-              </div>
-            </div>
-          </article>
-
-          <!-- PEEK 03: 03 · My Road & Today's Plan (3/3) + Willow Studio Binder -->
-          <article class="bg-[#FFFFFF] border border-[#E8E3DE] rounded-3xl p-5 shadow-xs flex flex-col justify-between">
-            <div>
-              <div class="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#541E32]">03 · MY ROAD &amp; TODAY</div>
-              <h3 class="font-serif-ed text-2xl font-semibold text-[#141112] mt-1">
-                3 calm steps at a time.
-              </h3>
-
-              <!-- Obsidian Noir 4-Candle Stage -->
-              <div class="mt-3.5 rounded-2xl bg-[#141112] text-[#FCFBF9] p-3.5 border border-[#292326]">
-                <div class="flex items-center justify-between text-[10px] mb-2.5">
-                  <span class="font-bold text-[#C6A16B] uppercase tracking-wider">2/7 lit · 04–07</span>
-                  <span class="px-2 py-0.5 rounded-full bg-[#E6F2EB] text-[#1E4D36] font-bold">On track</span>
-                </div>
-                <div class="grid grid-cols-4 gap-1.5 text-center">
-                  <div class="rounded-xl bg-[#271820] border border-[#C6A16B]/50 py-2 px-1">
-                    <div class="text-xs">🕯️</div>
-                    <div class="text-[10px] font-semibold text-white mt-0.5">Business</div>
-                    <div class="text-[9px] text-[#C6A16B]">2/6</div>
-                  </div>
-                  <div class="rounded-xl bg-[#1E191B] border border-[#2F282B] py-2 px-1">
-                    <div class="text-xs opacity-80">🕯️</div>
-                    <div class="text-[10px] font-semibold text-[#E5E0E2] mt-0.5">Space</div>
-                    <div class="text-[9px] text-[#9C9497]">1/6</div>
-                  </div>
-                  <div class="rounded-xl bg-[#1E191B] border border-[#2F282B] py-2 px-1">
-                    <div class="text-xs opacity-80">🕯️</div>
-                    <div class="text-[10px] font-semibold text-[#E5E0E2] mt-0.5">Vendors</div>
-                    <div class="text-[9px] text-[#9C9497]">2/5</div>
-                  </div>
-                  <div class="rounded-xl bg-[#1E191B] border border-[#2F282B] py-2 px-1">
-                    <div class="text-xs opacity-80">🕯️</div>
-                    <div class="text-[10px] font-semibold text-[#E5E0E2] mt-0.5">Opening</div>
-                    <div class="text-[9px] text-[#9C9497]">0/5</div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Interactive TODAY'S PLAN (3/3) -->
-              <div class="mt-3.5">
-                <div class="flex items-center justify-between text-[10.5px] font-bold uppercase tracking-wider text-[#5F585B] mb-2">
-                  <span id="today-slot-count">TODAY'S PLAN · 3/3</span>
-                  <span class="text-[#541E32]">Tap × or + to swap</span>
-                </div>
-                <div id="today-slots-list" class="space-y-1.5">
-                  <!-- Populated by JS -->
-                </div>
-                <div id="today-backlog-wrap" class="mt-2">
-                  <!-- Populated by JS when a slot is freed -->
-                </div>
-              </div>
-
-              <!-- Willow Studio Hardcover Opening Plan (PDF) Preview -->
-              <div class="mt-4 pt-3.5 border-t border-[#E8E3DE] flex items-center gap-3">
-                <div class="w-12 h-16 rounded-r-lg rounded-l-sm bg-[#541E32] border-l-4 border-[#141112] p-1.5 flex flex-col justify-between shadow-sm shrink-0">
-                  <div class="w-3 h-0.5 bg-[#C6A16B] rounded-full"></div>
-                  <div>
-                    <div class="text-[6px] tracking-widest uppercase text-[#C6A16B] font-bold leading-tight">WILLOW STUDIO</div>
-                    <div class="font-serif-ed text-[8px] text-white leading-tight mt-0.5">Opening Plan</div>
-                  </div>
-                </div>
-                <div class="min-w-0">
-                  <div class="text-xs font-bold text-[#141112]">My Opening Plan (PDF)</div>
-                  <div class="text-[11px] text-[#5F585B] leading-snug mt-0.5">
-                    Builds as you decide. Share it with a partner, landlord or lender.
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
         </div>
       </section>
 
@@ -833,22 +772,6 @@
           iconChar: "❖",
           img: "/images/start/thumb-microneedling.webp"
         }
-      ],
-      peek1Tab: "opening",
-      peek2Tab: "inventory",
-      inventoryOwned: {
-        bed: false,
-        stool: false,
-        trolley: true
-      },
-      todaySlots: [
-        { id: "t1", title: "Ask about the first order and returns", active: true },
-        { id: "t2", title: "Register the business", active: false },
-        { id: "t3", title: "Ask your landlord 5 lease questions", active: false }
-      ],
-      todayBacklog: [
-        { id: "t4", title: "Get your free IRS Tax ID (EIN)", active: false },
-        { id: "t5", title: "Get liability insurance", active: false }
       ],
       openFaqIndex: 0
     };
@@ -1076,208 +999,6 @@
     }
 
     /* -----------------------------------------------------------------------
-       3. PEEK 01: SERVICES (OPENING WITH vs. CONSIDERING)
-       ----------------------------------------------------------------------- */
-    function setServicesPeekTab(tab) {
-      state.peek1Tab = tab;
-      const tOpen = document.getElementById("peek1-tab-opening");
-      const tCons = document.getElementById("peek1-tab-considering");
-
-      if (tab === "opening") {
-        tOpen.className = "p-2.5 rounded-2xl text-left border transition cursor-pointer bg-[#E6F2EB] border-[#BDDCC9]";
-        tCons.className = "p-2.5 rounded-2xl text-left border transition cursor-pointer bg-[#FCFBF9] border-[#E8E3DE] hover:border-[#541E32]";
-      } else {
-        tOpen.className = "p-2.5 rounded-2xl text-left border transition cursor-pointer bg-[#FCFBF9] border-[#E8E3DE] hover:border-[#1E4D36]";
-        tCons.className = "p-2.5 rounded-2xl text-left border transition cursor-pointer bg-[#F7EEF1] border-[#E6CFD7]";
-      }
-      renderPeek1List();
-    }
-
-    function renderPeek1List() {
-      const el = document.getElementById("peek1-list");
-      const items = state.peek1Tab === "opening"
-        ? [
-            { tag: "BUNDLE · Skin Script", name: "Pro Bundle: The Fundamentals", used: "Used by Signature Facial" },
-            { tag: "HYDRO DEVICE · Glownar", name: "Glownar TruHydro 2-in-1", used: "Used by Hydro Facial" },
-            { tag: "DEVICE · Microneedling / LED", name: "Microneedling Pen & Celluma NOVA", used: "Used by Microneedling & LED" }
-          ]
-        : [
-            { tag: "CONSIDERING · Circadia", name: "Dream Signature Facial Bundle", used: "Saved to compare later · $0 added" },
-            { tag: "CONSIDERING · Zemits", name: "Zemits Verstand HD Pro", used: "Saved to compare later · $0 added" }
-          ];
-
-      el.innerHTML = items.map(it => `
-        <div class="p-3 rounded-2xl bg-[#FCFBF9] border border-[#E8E3DE]">
-          <div class="text-[9.5px] font-bold uppercase tracking-wider text-[#541E32]">${it.tag}</div>
-          <div class="text-xs font-bold text-[#141112] mt-0.5">${it.name}</div>
-          <div class="text-[11px] text-[#5F585B] mt-0.5">${it.used}</div>
-        </div>
-      `).join("");
-    }
-
-    /* -----------------------------------------------------------------------
-       4. PEEK 02: INVENTORY | SUPPLIERS | MONTHLY BILLS
-       ----------------------------------------------------------------------- */
-    function setPeek2Tab(tab) {
-      state.peek2Tab = tab;
-      ["inventory", "suppliers", "monthly"].forEach(k => {
-        const btn = document.getElementById("peek2-tab-" + k);
-        if (k === tab) {
-          btn.className = "py-1.5 rounded-xl text-[11px] font-semibold bg-[#541E32] text-white transition cursor-pointer";
-        } else {
-          btn.className = "py-1.5 rounded-xl text-[11px] font-semibold text-[#5F585B] hover:text-[#141112] transition cursor-pointer";
-        }
-      });
-      renderPeek2Body();
-    }
-
-    function toggleInventoryOwned(key) {
-      state.inventoryOwned[key] = !state.inventoryOwned[key];
-      renderPeek2Body();
-    }
-
-    function renderPeek2Body() {
-      const el = document.getElementById("peek2-body");
-
-      if (state.peek2Tab === "inventory") {
-        const rows = [
-          { key: "bed", name: "Treatment bed", sub: "Room essential" },
-          { key: "stool", name: "Practitioner stool", sub: "Room essential" },
-          { key: "trolley", name: "Treatment trolley", sub: "At home" }
-        ];
-        el.innerHTML = `
-          <div class="text-[11px] text-[#5F585B] mb-2.5">Tap any item to mark it owned ($0 in Money).</div>
-          <div class="space-y-2">
-            ${rows.map(r => {
-              const owned = state.inventoryOwned[r.key];
-              return `
-                <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-[#FCFBF9] border border-[#E8E3DE]">
-                  <div>
-                    <div class="text-xs font-bold text-[#141112]">${r.name}</div>
-                    <div class="text-[10.5px] text-[#5F585B]">${owned ? "Credited at $0 in Money" : r.sub}</div>
-                  </div>
-                  <button type="button" onclick="toggleInventoryOwned('${r.key}')"
-                    class="px-2.5 py-1 rounded-full text-[10.5px] font-semibold border transition cursor-pointer ${
-                      owned
-                        ? "bg-[#E6F2EB] border-[#BDDCC9] text-[#1E4D36]"
-                        : "bg-[#F9ECEF] border-[#ECCAD2] text-[#8B2635]"
-                    }">
-                    ${owned ? "I own this · $0 ✓" : "Still need"}
-                  </button>
-                </div>
-              `;
-            }).join("")}
-          </div>
-          <div class="mt-2.5 text-[11px] font-semibold text-[#541E32]">▸ 8 more room items</div>
-        `;
-      } else if (state.peek2Tab === "suppliers") {
-        const vendors = [
-          { name: "Skin Script", sub: "Professional skincare line" },
-          { name: "SkinAct", sub: "Room furniture & tools" },
-          { name: "Circadia", sub: "Pro account ready" },
-          { name: "Face Reality", sub: "Acne certification" }
-        ];
-        el.innerHTML = `
-          <div class="space-y-2">
-            ${vendors.map(v => `
-              <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-[#FCFBF9] border border-[#E8E3DE]">
-                <div>
-                  <div class="text-xs font-bold text-[#141112]">${v.name}</div>
-                  <div class="text-[10.5px] text-[#5F585B]">${v.sub}</div>
-                </div>
-                <span class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-[#FFFFFF] border border-[#E8E3DE] text-[#541E32]">
-                  Open supplier ↗
-                </span>
-              </div>
-            `).join("")}
-          </div>
-          <div class="mt-2.5 px-3 py-2 rounded-xl bg-[#E6F2EB] text-[#1E4D36] text-[11px] font-semibold">
-            ✓ Wholesale application checklist · On file
-          </div>
-        `;
-      } else {
-        el.innerHTML = `
-          <div class="flex items-center gap-4 p-3 rounded-2xl bg-[#FCFBF9] border border-[#E8E3DE]">
-            <svg width="58" height="58" viewBox="0 0 42 42" class="shrink-0" aria-hidden="true">
-              <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="#E8E3DE" stroke-width="5"></circle>
-              <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="#541E32" stroke-width="5" stroke-dasharray="60 40" stroke-dashoffset="25"></circle>
-              <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="#C6A16B" stroke-width="5" stroke-dasharray="22 78" stroke-dashoffset="-35"></circle>
-              <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="#1E4D36" stroke-width="5" stroke-dasharray="18 82" stroke-dashoffset="-57"></circle>
-            </svg>
-            <div>
-              <div class="text-[10px] font-bold uppercase tracking-wider text-[#541E32]">MONTHLY BILLS</div>
-              <div class="font-serif-ed text-2xl font-semibold text-[#141112]">$3,000 est./mo</div>
-              <div class="text-[10.5px] text-[#5F585B]">Suite rent, POS, insurance &amp; reserve</div>
-            </div>
-          </div>
-          <div class="mt-2.5 space-y-1.5 text-xs">
-            <div class="flex justify-between px-3 py-2 rounded-xl bg-[#FCFBF9] border border-[#E8E3DE]">
-              <span class="text-[#5F585B]">Suite rent</span><span class="font-bold text-[#141112]">$1,800/mo</span>
-            </div>
-            <div class="flex justify-between px-3 py-2 rounded-xl bg-[#FCFBF9] border border-[#E8E3DE]">
-              <span class="text-[#5F585B]">Booking app</span><span class="font-bold text-[#141112]">$48/mo</span>
-            </div>
-            <div class="flex justify-between px-3 py-2 rounded-xl bg-[#FCFBF9] border border-[#E8E3DE]">
-              <span class="text-[#5F585B]">Insurance, supplies &amp; reserve</span><span class="font-bold text-[#141112]">$1,152/mo</span>
-            </div>
-          </div>
-        `;
-      }
-    }
-
-    /* -----------------------------------------------------------------------
-       5. PEEK 03: INTERACTIVE TODAY'S PLAN (3/3)
-       ----------------------------------------------------------------------- */
-    function removeTodaySlot(id) {
-      const idx = state.todaySlots.findIndex(t => t.id === id);
-      if (idx === -1) return;
-      const [removed] = state.todaySlots.splice(idx, 1);
-      removed.active = false;
-      state.todayBacklog.unshift(removed);
-      renderTodaySlots();
-    }
-
-    function addBacklogToToday(id) {
-      if (state.todaySlots.length >= 3) return;
-      const idx = state.todayBacklog.findIndex(t => t.id === id);
-      if (idx === -1) return;
-      const [added] = state.todayBacklog.splice(idx, 1);
-      state.todaySlots.push(added);
-      renderTodaySlots();
-    }
-
-    function renderTodaySlots() {
-      document.getElementById("today-slot-count").textContent = `TODAY'S PLAN · ${state.todaySlots.length}/3`;
-      const listEl = document.getElementById("today-slots-list");
-
-      listEl.innerHTML = state.todaySlots.map((item, idx) => `
-        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-semibold ${
-          idx === 0
-            ? "bg-[#541E32] text-white"
-            : "bg-[#F7EEF1] text-[#541E32] border border-[#E6CFD7]"
-        }">
-          <span class="truncate">${idx + 1} · ${item.title}</span>
-          <button type="button" onclick="removeTodaySlot('${item.id}')" aria-label="Remove step"
-            class="opacity-80 hover:opacity-100 font-bold px-1 cursor-pointer">×</button>
-        </div>
-      `).join("");
-
-      const backEl = document.getElementById("today-backlog-wrap");
-      if (state.todaySlots.length < 3 && state.todayBacklog.length > 0) {
-        const nextUp = state.todayBacklog[0];
-        backEl.innerHTML = `
-          <button type="button" onclick="addBacklogToToday('${nextUp.id}')"
-            class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-dashed border-[#C6A16B] bg-[#FCFBF9] text-[11.5px] text-[#141112] hover:bg-[#F5F2EE] transition cursor-pointer">
-            <span class="truncate">${nextUp.title}</span>
-            <span class="font-bold text-[#541E32] shrink-0">+ Today</span>
-          </button>
-        `;
-      } else {
-        backEl.innerHTML = "";
-      }
-    }
-
-    /* -----------------------------------------------------------------------
        6. FAQ ACCORDION
        ----------------------------------------------------------------------- */
     function renderFaqAccordion() {
@@ -1304,13 +1025,16 @@
       renderFaqAccordion();
     }
 
+    /* Build 191: one question open at a time. */
+    function showQuestion(id) {
+      document.querySelectorAll(".qs-q").forEach(b => b.setAttribute("aria-selected", String(b.id === "qs-t-" + id)));
+      document.querySelectorAll(".qs-card").forEach(p => { p.hidden = p.id !== "qs-p-" + id; });
+    }
+
     /* Initialize All Interactive Sections */
     window.addEventListener("DOMContentLoaded", () => {
       document.getElementById("card-month").textContent = NOW.toLocaleDateString("en-US", {month: "long", year: "numeric"});
       renderProfitsCard();
-      renderPeek1List();
-      renderPeek2Body();
-      renderTodaySlots();
       renderFaqAccordion();
     });
   </script>

@@ -38,11 +38,26 @@ async function check(browser, width) {
   assert.equal(await page.locator('h1').count(), 1);
   assert.match(await page.locator('h1').innerText(), /Before you sign a lease or buy a machine/);
 
-  // Every image is there and loads (the ones below the first screen load lazily, so scroll to each first).
-  await page.evaluate(async () => { for (const i of document.images) { i.scrollIntoView(); await new Promise(r => setTimeout(r, 60)); } window.scrollTo(0, 0); });
-  await page.waitForFunction(() => [...document.images].every(i => i.complete), null, {timeout: 8000}).catch(() => {});
-  const broken = await page.locator('img').evaluateAll(list => list.filter(i => !i.complete || !i.naturalWidth).map(i => i.getAttribute('src')));
-  assert.deepEqual(broken, [], 'images that did not load');
+  // Build 191: her questions come first, right after the header, before the headline.
+  const first = await page.evaluate(() => document.querySelector('main > section').className);
+  assert.match(first, /\bqs\b/, 'the questions are the first section');
+  assert.equal(await page.locator('.qs h2').innerText(), 'Which question is keeping you stuck right now?');
+  assert.equal(await page.locator('.qs-q').count(), 4);
+  assert.equal(await page.locator('.qs-card:visible').count(), 1, 'one answer open at a time');
+  const visibleImages = async () => {
+    await page.evaluate(async () => { for (const i of document.images) if (i.offsetParent) { i.scrollIntoView(); await new Promise(r => setTimeout(r, 60)); } });
+    await page.waitForFunction(() => [...document.images].filter(i => i.offsetParent).every(i => i.complete), null, {timeout: 8000}).catch(() => {});
+    return page.locator('img').evaluateAll(list => list.filter(i => i.offsetParent && (!i.complete || !i.naturalWidth)).map(i => i.getAttribute('src')));
+  };
+  for (const id of ['landlord', 'safety', 'order', 'cost']) {
+    await page.locator('#qs-t-' + id).click();
+    assert.equal(await page.locator('#qs-t-' + id).getAttribute('aria-selected'), 'true');
+    assert.equal(await page.locator('.qs-card:visible').count(), 1);
+    assert(await page.locator('#qs-p-' + id).isVisible(), id + ' answer hidden');
+    assert.deepEqual(await visibleImages(), [], 'images that did not load with ' + id + ' open');
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, 'sideways scroll with ' + id + ' open');
+  }
+  await page.evaluate(() => window.scrollTo(0, 0));
 
   // Buy buttons: her source rides along to the free start.
   const hrefs = await page.locator('[data-buy]').evaluateAll(as => as.map(a => a.getAttribute('href')));

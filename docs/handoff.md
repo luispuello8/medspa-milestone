@@ -3088,3 +3088,7 @@ Checks: 868 unit tests, guide and release validation, and the /start walk in Chr
 ### Claude | Build 190: estimated monthly bills, explained (December 9)
 
 **Spec** Lu: the bills strip "needs to be explained way more... Estimated monthly bills... emphasized even if the negative isn't, so they understand the value of this product". The pills and +3 more drawer became #bills-box: always open, title and total, one two-line explanation, six bills (sum checked at $3,000 in the script and in start-page.cjs), and the app's value line. Drawer code removed.
+
+### Claude | Build 191: her questions first on /start (December 9)
+
+**Spec** Lu chose ChatGPT's Option B ("the emotional one") and: "they are coming from blogging and IG, the emotional slam has to be here after the header". New first section .qs (tabs: cost, landlord, safety, order; one card open; real screens public/images/start/q-*.webp from the screen library and suite-record.cjs). ChatGPT's copy kept except an unsourced "Google says $50,000". Section 3 (three peeks) and its code removed. start-page.cjs checks the questions come first, one card at a time, and each card's screen loads (320 to 1280, Chromium and WebKit).
