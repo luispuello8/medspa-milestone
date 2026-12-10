@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import worker from '../server/plan-worker.mjs';
-import { miniPlanFor } from '../server/mini-plan.mjs';
+import { miniPlanFor, starterPdfFor } from '../server/mini-plan.mjs';
 import { backend, origin } from './fixtures/practice-backend.mjs';
 
 /* Build 199: the free Mini Opening Plan from /start. */
@@ -65,7 +65,16 @@ test('a Mini Plan request sends one email and keeps tips separate', async t => {
   assert.equal(row.scenario, 'boutique'); assert.equal(row.visits, '20-10-10'); assert.equal(row.device, 'phone'); assert.equal(row.src, 'reel01');
   assert.equal(row.tips_consent, 1); assert.ok(row.consent_at); assert.ok(row.sent_at);
   assert.equal(s.sent.length, 1);
-  assert.equal(s.sent[0].subject, 'Your Mini Opening Plan: Boutique');
+  assert.equal(s.sent[0].subject, 'Your Starter Opening Plan: Boutique');
+  // Build 203: the 7-page Starter Opening Plan rides along as a PDF, built on the server from the same picks.
+  assert.equal(s.sent[0].attachments.length, 1);
+  assert.equal(s.sent[0].attachments[0].filename, 'Starter-Opening-Plan.pdf');
+  const pdf = Buffer.from(s.sent[0].attachments[0].content, 'base64').toString('latin1');
+  assert.match(pdf, /^%PDF-1\.4/); assert.match(pdf, /%%EOF\n$/);
+  assert.equal((pdf.match(/\/Type \/Page /g) || []).length, 7);
+  assert.match(pdf, /\/XObject << \/Logo \d+ 0 R >>/, 'the official logo is on the pages');
+  assert.ok(pdf.includes('/URI (' + origin + '/start?src=starter-pdf)'), 'the CTA links back to /start on the same host');
+  assert.match(s.sent[0].html, /ATTACHED: YOUR 7-PAGE STARTER OPENING PLAN/);
   assert.match(s.sent[0].html, /\/start\?src=mini-plan-email/);
   assert.match(s.sent[0].html, /\/unsubscribe#t=[a-f0-9]{64}/);
   assert.doesNotMatch(s.sent[0].text, /—/);
@@ -104,4 +113,31 @@ test('unsubscribe turns off tips for that address', async t => {
   const row = s.db.prepare('SELECT tips_consent, unsubscribed_at FROM mini_plan_leads').get();
   assert.equal(row.tips_consent, 0); assert.ok(row.unsubscribed_at);
   assert.equal(s.sent.length, 1, 'stopping sends nothing');
+});
+
+test('the Starter Opening Plan PDF: 7 pages from her picks, checked prices and sources only', async () => {
+  await import('../public/starter-plan.js');
+  const K = globalThis.MMGuideKnowledge, S = globalThis.MMStarterPlan;
+  const low = cat => K.catalog.records.filter(r => r.category === cat && typeof r.upfront === 'number' && /cash price|listed/i.test(r.basis) && !/lease|training|per user|month/i.test(r.basis)).reduce((a, r) => Math.min(a, r.upfront), Infinity);
+  for (const id of ['solo', 'boutique', 'advanced']) for (const w of [[], ['landlord', 'safety'], ['cost', 'order']]) for (const t of ['', 'hydro']) {
+    const m = S.model(id, undefined, { worries: w, treatment: t }, { today: '2026-12-10', startUrl: 'https://test.medspamilestone.com/start?src=starter-pdf' });
+    assert.doesNotMatch(JSON.stringify(m), /\u2014|—/, 'no em dashes');
+    assert.equal(m.cover.bills, miniPlanFor(id, undefined).bills, 'same bills as the Mini Plan');
+    assert.equal(m.budget.items.find(i => i.label === 'Treatment bed').price, low('Treatment furniture'), 'the lowest checked price');
+    assert.equal(m.budget.total, m.budget.items.filter(i => i.counted).reduce((a, i) => a + i.price, 0));
+    assert.equal(m.road.areas.length, 7); assert.equal(m.road.areas.filter(a => a.start).length, 1);
+    assert.ok(m.safety.items.length >= 4 && m.safety.items.every(s => /^https:/.test(s.url) && s.source), 'every safety step has its source');
+    const pdf = globalThis.MMPdf.buildStarter(m);
+    assert.equal((pdf.match(/\/Type \/Page /g) || []).length, 7, id + ' is 7 pages');
+    assert.ok(/^[\x00-\xff]*$/.test(pdf), 'one byte per character');
+  }
+  const b = S.model('boutique', [2, 2, 1], { worries: ['landlord', 'safety'], treatment: 'hydro' }, { today: '2026-12-10' });
+  assert.equal(b.numbers.top, 'Hydro Facial'); assert.equal(b.numbers.lever, Math.round(140 * 52 / 12));
+  assert.equal(b.road.areas.find(a => a.start).id, 'suppliers', 'start here follows her latest question');
+  assert.equal(b.tour.rentShare, Math.round(1800 / 2482 * 100));
+  const adv = S.model('advanced', undefined, {}, { today: '2026-12-10' });
+  assert.equal(adv.budget.items.find(i => i.label === 'Hydro facial machine').counted, false, 'a machine already paid monthly is not counted twice');
+  assert.equal(starterPdfFor('mansion', []), '', 'no PDF for an unknown practice');
+  // The app's own PDFs carry no images: the logo is opt-in for this one document.
+  assert.doesNotMatch(globalThis.MMPdf.buildGuide({ title: 't', pages: [{ title: 'x', blocks: [] }] }), /XObject/);
 });

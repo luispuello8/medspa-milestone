@@ -662,7 +662,7 @@
                 <p class="mt-2 text-center text-[11px] text-[#5F585B] m-0">
                   Put in your real rent, prices and gear. Download your Opening Plan PDF any time.
                 </p>
-                <button type="button" id="mini-open" class="mini-link" data-track="mini-plan-open" hidden>Not ready yet? Email me my free Mini Plan</button>
+                <button type="button" id="mini-open" class="mini-link" data-track="mini-plan-open" hidden>Not ready yet? Email me a free 7-page starter plan</button>
               </div>
 
             </div>
@@ -1510,20 +1510,20 @@
       <button type="button" class="mini-x" id="mini-close" aria-label="Close">&times;</button>
       <form id="mini-form" novalidate>
         <p class="mini-eyebrow">Free · No card</p>
-        <h2 class="mini-title" id="mini-title">Your Mini Opening Plan, by email.</h2>
-        <p class="mini-lede" id="mini-lede">Your bills, what you would keep, the visits that cover them, and your first three steps.</p>
+        <h2 class="mini-title" id="mini-title">Your free Starter Opening Plan, by email.</h2>
+        <p class="mini-lede" id="mini-lede">7 printable pages from your picks: your numbers, an opening budget at checked prices, your road, a suite tour sheet and a safety starter.</p>
         <label class="mini-label" for="mini-email">Your email</label>
         <input id="mini-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required maxlength="254" placeholder="you@example.com">
         <label class="mini-check"><input type="checkbox" id="mini-tips"> <span>Also send me opening tips now and then. Stop any time.</span></label>
         <div id="mini-challenge"></div>
-        <button type="submit" class="mini-btn" id="mini-send">Email my Mini Plan</button>
+        <button type="submit" class="mini-btn" id="mini-send">Email my free plan</button>
         <p class="mini-msg" id="mini-msg" role="alert"></p>
-        <p class="mini-fine">One email with your plan. Nothing else unless you tick the box. <a href="/privacy">Privacy</a></p>
+        <p class="mini-fine">One email, with your plan as a PDF. Nothing else unless you tick the box. <a href="/privacy">Privacy</a></p>
       </form>
       <div class="mini-done" id="mini-done" hidden>
         <p class="mini-eyebrow">Sent</p>
         <h2 class="mini-title" tabindex="-1" id="mini-done-title">Check your inbox.</h2>
-        <p class="mini-lede" id="mini-done-lede">Look for "Your Mini Opening Plan". It can take a minute.</p>
+        <p class="mini-lede" id="mini-done-lede">Look for "Your Starter Opening Plan". It can take a minute.</p>
         <a href="/assessment?src=start" data-buy data-track="buy-mini-plan" class="mini-btn" style="text-decoration:none">Make my real plan · $89</a>
         <button type="button" class="mini-alt" id="mini-back">Back to the numbers</button>
       </div>
@@ -1587,15 +1587,15 @@
         }) })
           .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
           .then(function (x) {
-            send.disabled = false; send.textContent = "Email my Mini Plan";
+            send.disabled = false; send.textContent = "Email my free plan";
             token = ""; if (widget !== null && window.turnstile) window.turnstile.reset(widget);
             if (!x.ok) { msg.textContent = (x.j && x.j.error) || "That did not work. Try again."; return; }
             if (window.mmTrack) window.mmTrack("mini-plan-sent", { practice: state.scenario, tips: tips.checked ? "yes" : "no", picks: picks.worries.length + (picks.treatment ? 1 : 0) });
             form.hidden = true; document.getElementById("mini-done").hidden = false;
-            document.getElementById("mini-done-lede").textContent = x.j.again ? "It is already on its way. Look for \"Your Mini Opening Plan\"." : "Look for \"Your Mini Opening Plan\". It can take a minute.";
+            document.getElementById("mini-done-lede").textContent = x.j.again ? "It is already on its way. Look for \"Your Starter Opening Plan\"." : "Look for \"Your Starter Opening Plan\". It can take a minute.";
             document.getElementById("mini-done-title").focus();
           })
-          .catch(function () { send.disabled = false; send.textContent = "Email my Mini Plan"; msg.textContent = "No connection. Try again."; });
+          .catch(function () { send.disabled = false; send.textContent = "Email my free plan"; msg.textContent = "No connection. Try again."; });
       });
     })();
   </script>

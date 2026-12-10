@@ -22,6 +22,7 @@ Money numbers come from D1, never from Umami: ad blockers hide some browser even
 
 - Links in posts and ads: `https://medspamilestone.com/start?src=reel01` (lowercase letters, numbers, `-`, `_`, up to 40).
 - The Mini Plan email's button: `?src=mini-plan-email`.
+- The Starter Opening Plan PDF (footer link, page 7 button and QR): `?src=starter-pdf`.
 - The buy button sends `src__practice_visits_device` to Stripe as `client_reference_id`, so each purchase row keeps the source, the sample practice, the visits she set and her device.
 - Email-assisted purchase: the purchase email asked for a Mini Plan before paying. The funnel script counts these.
 
@@ -42,3 +43,4 @@ Change one major thing on the page at a time and note the build number and date 
 | 2026-12-10 | 199 | Free Mini Plan link under the calculator (test only) |
 | 2026-12-10 | 201 | Founder story (test only), refund answer, policy links, repeats removed |
 | 2026-12-10 | 202 | Mini Plan steps follow her picks (test only) |
+| 2026-12-10 | 203 | Free plan becomes a 7-page Starter Opening Plan PDF (test only) |

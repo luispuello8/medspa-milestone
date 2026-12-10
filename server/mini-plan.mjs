@@ -4,13 +4,18 @@
  *   /start "Email me my free Mini Plan" -> sheet (email, optional tips box, Turnstile "mini_plan")
  *   -> POST /api/mini-plan {email, scenario, visits[], worries[], treatment, device, src, tips, token}
  *   -> the server works the numbers itself from public/start-scenarios.js (the page's own sample practices)
- *   -> a row in mini_plan_leads + one email (renderMiniPlanEmail).
+ *   -> a row in mini_plan_leads + one email (renderMiniPlanEmail), with the 7-page Starter Opening Plan PDF attached (Build 203:
+ *      public/starter-plan.js works out the pages from the same picks and the app's knowledge; MMPdf.buildStarter draws them).
  * The page's numbers are never trusted: only the sample practice and the weekly visits are taken, and clamped.
  * Tips are a separate, unticked choice. The email never adds her to anything else.
  * Unsubscribe: /unsubscribe#t=TOKEN posts to /api/mini-plan/unsubscribe (a link scanner opening the page changes nothing).
  * One email per address per 10 minutes, at most 3 a day; 10 requests an hour per network.
  */
 import '../public/start-scenarios.js';
+import '../public/launch-guide-knowledge.js';
+import '../public/launch-pdf.js';
+import '../public/pdf-logo.js';
+import '../public/starter-plan.js';
 import { renderMiniPlanEmail } from './sales-email.mjs';
 
 const MIN = 60000, DAY = 86400000;
@@ -24,6 +29,26 @@ async function challenge(req, env, token) {
   if (!r.ok) return false;
   const v = await r.json();
   return v.success === true && v.hostname === new URL(env.PLAN_ORIGIN).hostname && v.action === 'mini_plan';
+}
+
+/* The Starter Opening Plan PDF for the same picks, as base64 for the email. Returns '' if it cannot be built:
+   the email still goes out with her numbers and steps. */
+export function starterPdfFor(scenario, visits, picks = {}, startUrl, today) {
+  try {
+    const P = globalThis.MMStartPlan;
+    const list = Array.isArray(visits) ? visits.slice(0, 6).map(v => (typeof v === 'number' && isFinite(v) ? Math.round(v * 10) / 10 : NaN)) : [];
+    const worries = Array.isArray(picks.worries) ? picks.worries.slice(0, 8).filter(w => P.WORRIES.includes(w)) : [];
+    const treatment = P.TREATMENTS.includes(picks.treatment) ? picks.treatment : '';
+    const model = globalThis.MMStarterPlan.model(scenario, list, { worries, treatment }, { today, startUrl });
+    if (!model) return '';
+    const pdf = globalThis.MMPdf.buildStarter(model);
+    let bin = '';
+    for (let i = 0; i < pdf.length; i += 8192) bin += String.fromCharCode.apply(null, Array.from(pdf.slice(i, i + 8192), c => c.charCodeAt(0) & 255));
+    return btoa(bin);
+  } catch (e) {
+    console.error('starter pdf failed', e && e.message);
+    return '';
+  }
 }
 
 /* The plan she gets, worked out here from the scenario, visits and what she tapped (Build 202). Unknown picks are dropped. */
@@ -71,10 +96,11 @@ export async function handleMiniPlan(req, env, ctx, path, t) {
     id, email, src || null, plan.id, plan.rows.map(r => Math.round(r.weekly * 10)).join('-'), device || null, tips, tips ? now : null, await t.hash(token), now).run();
 
   const support = env.SUPPORT_EMAIL || 'support@medspamilestone.com';
-  const mail = renderMiniPlanEmail({ plan, startLink: env.PLAN_ORIGIN + '/start?src=mini-plan-email', unsubscribeLink: env.PLAN_ORIGIN + '/unsubscribe#t=' + token, support, tips: !!tips });
+  const pdf = starterPdfFor(b.scenario, b.visits, { worries: b.worries, treatment: b.treatment }, env.PLAN_ORIGIN + '/start?src=starter-pdf', new Date(now).toISOString().slice(0, 10));
+  const mail = renderMiniPlanEmail({ plan, startLink: env.PLAN_ORIGIN + '/start?src=mini-plan-email', unsubscribeLink: env.PLAN_ORIGIN + '/unsubscribe#t=' + token, support, tips: !!tips, attached: !!pdf });
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST', headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json', 'Idempotency-Key': 'mini-' + id },
-    body: JSON.stringify({ from: env.PLAN_FROM_EMAIL, to: [email], reply_to: support, subject: mail.subject, html: mail.html, text: mail.text })
+    body: JSON.stringify({ from: env.PLAN_FROM_EMAIL, to: [email], reply_to: support, subject: mail.subject, html: mail.html, text: mail.text, ...(pdf ? { attachments: [{ filename: 'Starter-Opening-Plan.pdf', content: pdf }] } : {}) })
   });
   if (!r.ok) return t.json({ error: 'We could not send the email right now. Try again in a minute.' }, 502);
   await q(env, 'UPDATE mini_plan_leads SET sent_at=? WHERE id=?', Date.now(), id).run();

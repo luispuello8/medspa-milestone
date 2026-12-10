@@ -16,6 +16,30 @@
   },
   "builds": [
     {
+      "build": 203,
+      "date": "2026-12-10",
+      "by": "Claude",
+      "title": "A free 7-page Starter Opening Plan, with the logo",
+      "review": "founder",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "The free plan email now carries a 7-page Starter Opening Plan PDF with the official logo, built on the server from what she picked on /start.",
+        "Pages: cover with her break-even meter, her numbers and fastest lever, an opening budget at the app's checked prices, the 7 milestones with Start here, a suite tour sheet to print, a safety starter with sources, and the $89 plan with a button and a QR code back to /start.",
+        "/start, the sheet and the email now call it the Starter Opening Plan, so the offer matches what arrives."
+      ],
+      "known": [
+        "Test only. Sending still waits for the bot check to allow test.medspamilestone.com.",
+        "Prices are the lowest listed cash price in the app's checked list, marked est. Machines sold by quote and skincare lines show Quote and are left out of the total."
+      ],
+      "toTest": [
+        "On test /start, pick a practice, open a question, tap a treatment, then send yourself the free plan: the email says a PDF is attached and the PDF has 7 pages with the logo.",
+        "On a phone, open the PDF: tap the plum button on page 7, and scan its QR code. Both open /start.",
+        "Print page 5 and check the tour sheet has room to write."
+      ]
+    },
+    {
       "build": 202,
       "date": "2026-12-10",
       "by": "Claude",

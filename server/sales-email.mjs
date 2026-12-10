@@ -22,7 +22,9 @@ function stepCard(s, i) {
     + `</td></tr></table>`;
 }
 const stepText = (s, i) => (i + 1) + '. ' + (typeof s === 'string' ? s : s.do + '\n   ' + s.why + '.\n   In the app: ' + s.app);
-function shell({ preheader, eyebrow, heading, intro, chips = [], rows = [], stepsTitle = '', steps = [], button, note = '', footer }) {
+function shell({ preheader, eyebrow, heading, intro, attached = null, chips = [], rows = [], stepsTitle = '', steps = [], button, note = '', footer }) {
+  /* Build 203: a quiet card that says what the attached PDF holds. */
+  const attachedHtml = attached ? `<tr><td class="pad" style="padding:0 32px 18px;"><div style="border:1px solid #E7D7B8;border-left:3px solid #C9A05F;border-radius:12px;background:#FBF5EA;padding:13px 16px;"><p style="margin:0 0 4px;font:bold 12px/18px ${SANS};letter-spacing:.08em;color:#8A6A2F;">${esc(attached.title)}</p><p style="margin:0;font:15px/22px ${SANS};color:#2A1D23;">${esc(attached.text)}</p></div></td></tr>` : '';
   const chipHtml = chips.length ? `<tr><td class="pad" style="padding:0 32px 14px;">${chips.map(c => `<span style="display:inline-block;margin:0 6px 6px 0;padding:4px 10px;border:1px solid #E4D3D9;border-radius:999px;background:#FFFFFF;font:13px/18px ${SANS};color:#583146;">${esc(c)}</span>`).join('')}</td></tr>` : '';
   const rowHtml = rows.length ? `<tr><td style="padding:4px 32px 18px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border:1px solid #EADFD6;border-radius:12px;background:#FFFFFF;">${rows.map((r, i) => `<tr><td style="padding:11px 16px;${i ? 'border-top:1px solid #F1E8E1;' : ''}font:15px/22px ${SANS};color:#6D5F65;">${esc(r.label)}</td><td align="right" style="padding:11px 16px;${i ? 'border-top:1px solid #F1E8E1;' : ''}font:bold 15px/22px ${SANS};color:#2A1D23;white-space:nowrap;">${esc(r.value)}</td></tr>`).join('')}</table></td></tr>` : '';
   const stepHtml = steps.length ? `<tr><td style="padding:4px 32px 10px;"><p style="margin:0 0 8px;font:bold 12px/18px ${SANS};letter-spacing:.08em;color:#583146;">${esc(stepsTitle)}</p>${steps.map(stepCard).join('')}</td></tr>` : '';
@@ -37,11 +39,12 @@ function shell({ preheader, eyebrow, heading, intro, chips = [], rows = [], step
 <tr><td class="pad" style="padding:14px 32px 0;font:bold 12px/18px ${SANS};letter-spacing:.08em;color:#9A5667;">${esc(eyebrow)}</td></tr>
 <tr><td class="pad h" style="padding:4px 32px 8px;font:32px/38px ${SERIF};color:#2A1D23;">${esc(heading)}</td></tr>
 <tr><td class="pad" style="padding:0 32px 18px;font:16px/25px ${SANS};color:#2A1D23;">${esc(intro)}</td></tr>
-${chipHtml}${rowHtml}${stepHtml}${btn}
+${attachedHtml}${chipHtml}${rowHtml}${stepHtml}${btn}
 ${note ? `<tr><td class="pad" style="padding:10px 32px 4px;font:14px/21px ${SANS};color:#6D5F65;">${esc(note)}</td></tr>` : ''}
 <tr><td class="pad" style="padding:18px 32px 26px;font:12.5px/19px ${SANS};color:#8A7C82;border-top:1px solid #F1E8E1;">${footer}</td></tr>
 </table></td></tr></table></body></html>`;
   const text = 'MEDSPA MILESTONE\n\n' + eyebrow + '\n' + heading + '\n\n' + intro +
+    (attached ? '\n\n' + attached.title + '\n' + attached.text : '') +
     (rows.length ? '\n\n' + rows.map(r => r.label + ': ' + r.value).join('\n') : '') +
     (chips.length ? '\n\nFrom what you picked: ' + chips.join(', ') : '') +
     (steps.length ? '\n\n' + stepsTitle + '\n' + steps.map(stepText).join('\n') : '') +
@@ -73,12 +76,13 @@ export function renderWelcomeEmail({ link, amountCents, paidAt, accessUntil, sup
   return { subject: 'You’re in. Your Medspa Milestone plan is ready to build', ...body };
 }
 
-export function renderMiniPlanEmail({ plan, startLink, unsubscribeLink, support, tips }) {
+export function renderMiniPlanEmail({ plan, startLink, unsubscribeLink, support, tips, attached = false }) {
   const body = shell({
     preheader: plan.label + ': ' + usd(plan.bills) + ' a month in bills, about ' + plan.coverPerWeek + ' visits a week to cover them.',
-    eyebrow: 'YOUR FREE MINI OPENING PLAN',
+    eyebrow: 'YOUR FREE STARTER OPENING PLAN',
     heading: 'Your ' + plan.label.toLowerCase() + ' plan, from what you picked.',
     intro: plan.ember,
+    attached: attached ? { title: 'ATTACHED: YOUR 7-PAGE STARTER OPENING PLAN', text: 'Your numbers, an opening budget at checked prices, your 7 milestones, a suite tour sheet to print and a safety starter with sources.' } : null,
     chips: plan.chips || [],
     rows: [
       { label: 'Estimated monthly bills', value: usd(plan.bills) + ' / mo' },
@@ -89,7 +93,7 @@ export function renderMiniPlanEmail({ plan, startLink, unsubscribeLink, support,
     steps: plan.steps,
     button: { label: 'Build my full opening plan · $89', href: startLink },
     note: 'Sample figures for ' + plan.article + ' ' + plan.label.toLowerCase() + ', after supplies and before taxes. The full plan uses your real rent, prices and gear.',
-    footer: 'You asked for this Mini Opening Plan on medspamilestone.com. ' + (tips ? 'You also asked for opening tips. <a href="' + esc(safeHref(unsubscribeLink)) + '" style="color:#583146;">Stop tips</a>.' : 'We won’t send you anything else unless you ask.') + '<br>Questions? Write to ' + esc(support) + '.<br>' + NOT_ADVICE
+    footer: 'You asked for this Starter Opening Plan on medspamilestone.com. ' + (tips ? 'You also asked for opening tips. <a href="' + esc(safeHref(unsubscribeLink)) + '" style="color:#583146;">Stop tips</a>.' : 'We won’t send you anything else unless you ask.') + '<br>Questions? Write to ' + esc(support) + '.<br>' + NOT_ADVICE
   });
-  return { subject: 'Your Mini Opening Plan: ' + plan.label, ...body };
+  return { subject: 'Your Starter Opening Plan: ' + plan.label, ...body };
 }

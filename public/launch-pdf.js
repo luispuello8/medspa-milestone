@@ -177,7 +177,8 @@ function make(report){
 function assemble(pages,report){
  var objects=[null,'<< /Type /Catalog /Pages 2 0 R >>','', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>','<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman >>','<< /Type /Font /Subtype /Type1 /BaseFont /Times-Italic >>'];
  Object.keys(embeddedFonts).forEach(function(key,index){var ft=embeddedFonts[key],descriptor=objects.length,file=descriptor+1;objects.push('<< /Type /FontDescriptor /FontName /'+ft.name+' /Flags '+ft.flags+' /FontBBox ['+ft.bbox.join(' ')+'] /ItalicAngle '+ft.italic+' /Ascent '+ft.ascent+' /Descent '+ft.descent+' /CapHeight '+ft.cap+' /StemV 80 /FontFile2 '+file+' 0 R >>');objects.push('<< /Length '+ft.hex.length+' /Length1 '+ft.length+' /Filter [/ASCIIHexDecode /FlateDecode] >>\nstream\n'+ft.hex+'\nendstream');objects[3+index]='<< /Type /Font /Subtype /TrueType /BaseFont /'+ft.name+' /FirstChar 32 /LastChar 126 /Widths ['+ft.widths.join(' ')+'] /FontDescriptor '+descriptor+' 0 R /Encoding /WinAnsiEncoding >>';});
- var ids=[];pages.forEach(function(p){var pid=objects.length,sid=pid+1;ids.push(pid+' 0 R');objects.push('');objects.push('<< /Length '+p.stream.length+' >>\nstream\n'+p.stream+'endstream');var annotations=[];p.links.forEach(function(link){var u;try{u=new URL(link.url);if(u.protocol!=='https:')return;}catch(e){return;}annotations.push(objects.length+' 0 R');objects.push('<< /Type /Annot /Subtype /Link /Rect ['+link.rect.map(f).join(' ')+'] /Border [0 0 0] /A << /S /URI /URI ('+escape(u.href)+') >> >>');});objects[pid]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R /T 5 0 R /I 6 0 R >> >> /Contents '+sid+' 0 R'+(annotations.length?' /Annots ['+annotations.join(' ')+']':'')+' >>';});objects[2]='<< /Type /Pages /Kids ['+ids.join(' ')+'] /Count '+ids.length+' >>';
+ var xobj='';if(report.images)Object.keys(report.images).forEach(function(name){var im=report.images[name],mask=objects.length;objects.push('<< /Type /XObject /Subtype /Image /Width '+im.w+' /Height '+im.h+' /ColorSpace /DeviceGray /BitsPerComponent 8 /Length '+im.alpha.length+' /Filter [/ASCIIHexDecode /FlateDecode] >>\nstream\n'+im.alpha+'\nendstream');objects.push('<< /Type /XObject /Subtype /Image /Width '+im.w+' /Height '+im.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /SMask '+mask+' 0 R /Length '+im.rgb.length+' /Filter [/ASCIIHexDecode /FlateDecode] >>\nstream\n'+im.rgb+'\nendstream');xobj+=' /'+name+' '+(mask+1)+' 0 R';});
+ var ids=[];pages.forEach(function(p){var pid=objects.length,sid=pid+1;ids.push(pid+' 0 R');objects.push('');objects.push('<< /Length '+p.stream.length+' >>\nstream\n'+p.stream+'endstream');var annotations=[];p.links.forEach(function(link){var u;try{u=new URL(link.url);if(u.protocol!=='https:')return;}catch(e){return;}annotations.push(objects.length+' 0 R');objects.push('<< /Type /Annot /Subtype /Link /Rect ['+link.rect.map(f).join(' ')+'] /Border [0 0 0] /A << /S /URI /URI ('+escape(u.href)+') >> >>');});objects[pid]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /R 3 0 R /B 4 0 R /T 5 0 R /I 6 0 R >>'+(xobj?' /XObject <<'+xobj+' >>':'')+' >> /Contents '+sid+' 0 R'+(annotations.length?' /Annots ['+annotations.join(' ')+']':'')+' >>';});objects[2]='<< /Type /Pages /Kids ['+ids.join(' ')+'] /Count '+ids.length+' >>';
   var info=objects.length;objects.push('<< /Title ('+escape(report.title||'Medspa Milestone launch companion')+') /Author (Medspa Milestone) /Creator (Medspa Milestone report '+escape(report.templateVersion||'legacy')+' / renderer '+RENDERER_VERSION+') /Subject ('+escape(report.planHash?'Canonical plan '+report.planHash:'Personal launch planning report')+') >>');
  var out='%PDF-1.4\n',offsets=[0];for(var i=1;i<objects.length;i++){offsets.push(out.length);out+=i+' 0 obj\n'+objects[i]+'\nendobj\n';}var xref=out.length;out+='xref\n0 '+objects.length+'\n0000000000 65535 f \n';for(var j=1;j<offsets.length;j++)out+=String(offsets[j]).padStart(10,'0')+' 00000 n \n';out+='trailer\n<< /Size '+objects.length+' /Root 1 0 R /Info '+info+' 0 R >>\nstartxref\n'+xref+'\n%%EOF\n';return out;
 }
@@ -337,9 +338,153 @@ function makeGuide(source,pageOf){
  if(JSON.stringify(starts)!==JSON.stringify(pageOf)&&!pageOf.__second){starts.__second=true;return makeGuide(source,starts);}
  return assemble(pages,{title:model.title||'Your personal opening guide',templateVersion:model.templateVersion||'guide-1',planHash:''});
 }
+/* Free Starter Opening Plan (Build 203): 7 designed pages from MMStarterPlan.model (starter-plan.js).
+   Same writer, fonts and link handling as the reports; adds the official logo (pdf-logo.js) when it is loaded. */
+function makeStarter(m){
+ var P={plum:'0.345 0.192 0.275',cream:'0.988 0.973 0.953',champ:'0.788 0.627 0.373',champDeep:'0.604 0.455 0.231',rose:'0.604 0.337 0.404',sage:'0.392 0.475 0.365',
+  plumPale:'0.941 0.906 0.925',champPale:'0.969 0.937 0.882',sagePale:'0.910 0.933 0.894',rosePale:'0.965 0.925 0.929',ink:C.ink,muted:C.muted,line:C.line,white:C.white};
+ var L=54,R=558,W=R-L,TOTAL=7,pages=[],page,usd=m.usd||function(n){return (n<0?'-':'')+'$'+Math.round(Math.abs(n)).toLocaleString('en-US');};
+ var logo=root.MMPdfLogo||null;
+ function txt(s,x,yy,size,font,color){page.stream+=textCommand(s,x,yy,size,font||'R',color||P.ink);}
+ function right(s,x,yy,size,font,color){txt(s,x-width(s,size,font||'R'),yy,size,font,color);}
+ function center(s,cx,yy,size,font,color){txt(s,cx-width(s,size,font||'R')/2,yy,size,font,color);}
+ function spaced(s,x,yy,size,font,color,sp,align){var w=width(s,size,font)+sp*(ascii(s).length-1);if(align==='center')x-=w/2;if(align==='right')x-=w;page.stream+='BT /'+font+' '+size+' Tf '+sp+' Tc '+color+' rg 1 0 0 1 '+f(x)+' '+f(yy)+' Tm ('+escape(s)+') Tj 0 Tc ET\n';return w;}
+ function rect(x,yy,w,h,color){page.stream+=color+' rg '+f(x)+' '+f(yy)+' '+f(w)+' '+f(h)+' re f\n';}
+ function frame(x,yy,w,h,color,lw){page.stream+=color+' RG '+(lw||0.8)+' w '+f(x)+' '+f(yy)+' '+f(w)+' '+f(h)+' re S\n';}
+ function round(x,yy,w,h,r,color,stroke){
+  var k=r*0.55228475,x2=x+w,y2=yy+h;
+  page.stream+=(stroke?stroke+' RG 0.8 w ':'')+color+' rg '+f(x+r)+' '+f(yy)+' m '+f(x2-r)+' '+f(yy)+' l '+f(x2-r+k)+' '+f(yy)+' '+f(x2)+' '+f(yy+r-k)+' '+f(x2)+' '+f(yy+r)+' c '+f(x2)+' '+f(y2-r)+' l '+f(x2)+' '+f(y2-r+k)+' '+f(x2-r+k)+' '+f(y2)+' '+f(x2-r)+' '+f(y2)+' c '+f(x+r)+' '+f(y2)+' l '+f(x+r-k)+' '+f(y2)+' '+f(x)+' '+f(y2-r+k)+' '+f(x)+' '+f(y2-r)+' c '+f(x)+' '+f(yy+r)+' l '+f(x)+' '+f(yy+r-k)+' '+f(x+r-k)+' '+f(yy)+' '+f(x+r)+' '+f(yy)+' c '+(stroke?'B':'f')+'\n';
+ }
+ function circle(x,yy,r,fill,stroke){var k=r*0.55228475;page.stream+=fill+' rg '+(stroke||fill)+' RG 1 w '+f(x+r)+' '+f(yy)+' m '+f(x+r)+' '+f(yy+k)+' '+f(x+k)+' '+f(yy+r)+' '+f(x)+' '+f(yy+r)+' c '+f(x-k)+' '+f(yy+r)+' '+f(x-r)+' '+f(yy+k)+' '+f(x-r)+' '+f(yy)+' c '+f(x-r)+' '+f(yy-k)+' '+f(x-k)+' '+f(yy-r)+' '+f(x)+' '+f(yy-r)+' c '+f(x+k)+' '+f(yy-r)+' '+f(x+r)+' '+f(yy-k)+' '+f(x+r)+' '+f(yy)+' c B\n';}
+ function rule(x1,yy,x2,color,lw){page.stream+=(color||P.line)+' RG '+(lw||0.7)+' w '+f(x1)+' '+f(yy)+' m '+f(x2)+' '+f(yy)+' l S\n';}
+ function vline(x,y1,y2,color,lw){page.stream+=(color||P.line)+' RG '+(lw||0.7)+' w '+f(x)+' '+f(y1)+' m '+f(x)+' '+f(y2)+' l S\n';}
+ function para(s,x,top,w,size,font,color,leading){var ls=wrap(s,w,size,font||'R');ls.forEach(function(t,i){txt(t,x,top-i*leading,size,font||'R',color);});return ls.length*leading;}
+ function paraCenter(s,cx,top,w,size,font,color,leading){var ls=wrap(s,w,size,font||'R');ls.forEach(function(t,i){center(t,cx,top-i*leading,size,font||'R',color);});return ls.length*leading;}
+ function link(url,x1,y1,x2,y2){page.links.push({url:url,rect:[x1,y1,x2,y2]});}
+ function drawLogo(x,yy,w){if(!logo)return false;var h=w*logo.h/logo.w;page.stream+='q '+f(w)+' 0 0 '+f(h)+' '+f(x)+' '+f(yy)+' cm /Logo Do Q\n';return h;}
+ function box(x,yy,s){page.stream+=P.plum+' RG 0.9 w '+f(x)+' '+f(yy)+' '+s+' '+s+' re S\n';}
+ function card(x,yy,w,h,color,tone){round(x,yy,w,h,8,color);if(tone)rect(x,yy+10,2.5,h-20,tone);}
+ var startHost=(function(){try{var u=new URL(m.startUrl);return u.host+u.pathname;}catch(e){return 'medspamilestone.com/start';}})();
+
+ function chrome(n,kicker,title){
+  page={stream:'',links:[]};pages.push(page);
+  if(!drawLogo(L,722,58))txt('Medspa Milestone',L,740,15,'T',P.plum);
+  spaced('STARTER OPENING PLAN',R,750,7.2,'B',P.muted,1.2,'right');
+  right('Page '+n+' of '+TOTAL,R,737,8,'R',P.muted);
+  rule(L,712,R,P.champ,0.8);
+  spaced(kicker,L,684,8.2,'B',P.rose,1.4);
+  var used=para(title,L,654,W,26,'T',P.plum,30);
+  rule(L,48,R,P.line);
+  txt('Sample figures, not quotes. Prepared '+m.today+'.',L,34,7.6,'R',P.muted);
+  var cta='Build your full plan: '+startHost;right(cta,R,34,7.6,'B',P.plum);link(m.startUrl,R-width(cta,7.6,'B'),30,R,44);
+  return 654-used-8;
+ }
+ function tip(yy,label,text,color,tone){var h=wrap(text,W-40,10.5,'R').length*15+44;card(L,yy-h,W,h,color,tone);spaced(label,L+20,yy-22,7.6,'B',tone,1.2);para(text,L+20,yy-40,W-40,10.5,'R',P.ink,15);return h;}
+
+ /* 1. Cover */
+ page={stream:'',links:[]};pages.push(page);
+ rect(0,0,612,792,P.cream);frame(22,22,568,748,P.champ,0.8);
+ var lh=drawLogo(221,610,170);if(!lh)center('Medspa Milestone',306,650,30,'T',P.plum);
+ spaced('YOUR FREE STARTER OPENING PLAN',306,582,8.4,'B',P.rose,1.8,'center');
+ center('Your '+m.label.toLowerCase()+', on paper.',306,546,34,'T',P.plum);
+ center('Built from what you picked on medspamilestone.com, '+m.today+'.',306,524,10.5,'R',P.muted);
+ (function(){var rows=[[]],widths=[0];m.chips.forEach(function(c){var w=width(c,8.6,'B')+22;if(widths[widths.length-1]+w>W){rows.push([]);widths.push(0);}rows[rows.length-1].push([c,w]);widths[widths.length-1]+=w+8;});
+  rows.forEach(function(r,i){var x=306-(widths[i]-8)/2,yy=490-i*28;r.forEach(function(c){round(x,yy,c[1],20,10,P.plumPale);txt(c[0],x+11,yy+6.5,8.6,'B',P.plum);x+=c[1]+8;});});})();
+ var cv=m.cover,cy=292;
+ round(L,cy,W,170,10,P.white,P.line);
+ spaced('YOUR BILLS ARE COVERED AT',L+24,cy+142,7.8,'B',P.muted,1.3);
+ txt(cv.cover+' visits a week',L+24,cy+104,30,'T',P.plum);
+ var gap=Math.ceil(cv.cover-cv.week);
+ txt('You set '+cv.week+'. '+(gap>0?gap+' more a week covers your bills.':'Your visits cover your bills.'),L+24,cy+82,11,'R',P.ink);
+ (function(){var bx=L+24,bw=W-48,by=cy+42,max=Math.max(cv.cover,cv.week)*1.25,sx=function(v){return bx+bw*Math.min(1,v/max);};
+  round(bx,by,bw,12,6,P.champPale);if(cv.week>0)round(bx,by,Math.max(12,sx(cv.week)-bx),12,6,P.plum);
+  var tx=sx(cv.cover);vline(tx,by-6,by+20,P.champDeep,2);
+  var lab='covers your bills';var lx=Math.min(Math.max(tx-width(lab,8,'B')/2,bx),bx+bw-width(lab,8,'B'));txt(lab,lx,by+25,8,'B',P.champDeep);
+  txt('Your '+cv.week+' visits',bx,by-16,8.4,'B',P.plum);})();
+ (function(){var tw=(W-24)/3,tiles=[['MONTHLY BILLS',usd(cv.bills),'a month, sample',P.plumPale],['LEFT EACH MONTH',(cv.net>0?'+':'')+usd(cv.net),'before taxes',P.champPale],['OPENING GEAR',usd(cv.gear)+' est.','checked prices, page 3',P.sagePale]];
+  tiles.forEach(function(t,i){var x=L+i*(tw+12);round(x,190,tw,82,8,t[3]);spaced(t[0],x+14,250,7.2,'B',P.muted,1.1);txt(t[1],x+14,220,width(t[1],22,'T')>tw-28?17:22,'T',P.ink);txt(t[2],x+14,203,8,'R',P.muted);});})();
+ rule(L,168,L+46,P.champ,1.2);
+ para(m.ember,L,150,W,11.5,'I',P.sage,16);
+ spaced('INSIDE',L,96,7.4,'B',P.muted,1.3);
+ txt('2 Your numbers     3 Opening budget     4 Your road     5 Suite tour sheet     6 Safety starter     7 Next step',L,80,8.8,'R',P.ink);
+ center('Sample figures, not quotes. A planning guide, not legal or financial advice.',306,40,7.6,'R',P.muted);
+
+ /* 2. Your numbers */
+ var nb=m.numbers,y=chrome(2,'YOUR NUMBERS',nb.services.length>1?'One treatment moves your month most.':'What each visit leaves you.');
+ txt('What each visit leaves you after supplies',L,y,10.5,'B',P.ink);y-=26;
+ var sorted=nb.services.slice().sort(function(a,b){return b.perVisit-a.perVisit;}),maxV=sorted[0].perVisit;
+ sorted.forEach(function(s,i){txt(s.name,L,y,10.5,'B',P.ink);txt('$'+s.price+' price, $'+s.supplies+' supplies, '+s.weekly+' a week now',L,y-13,8,'R',P.muted);
+  round(L+190,y-8,Math.max(8,250*s.perVisit/maxV),16,4,i?P.champ:P.plum);right(usd(s.perVisit),R,y-3,12,'B',i?P.ink:P.plum);y-=42;});
+ y-=6;card(L,y-96,W,96,P.plum);spaced('YOUR FASTEST LEVER',L+22,y-24,7.6,'B',P.champ,1.3);txt('+'+usd(nb.lever)+' a month',L+22,y-56,26,'T',P.white);para(nb.leverNote,L+22,y-78,W-44,10.5,'R',P.white,14);y-=126;
+ var billTotal=nb.bills.reduce(function(t,b){return t+b.amount;},0);
+ txt('Where your '+usd(billTotal)+' a month goes',L,y,10.5,'B',P.ink);y-=24;
+ (function(){var colors=[P.plum,P.rose,P.champ],x=L,segs=nb.bills.slice(0,3).concat([{label:'Everything else',amount:nb.bills.slice(3).reduce(function(t,b){return t+b.amount;},0)}]).filter(function(s){return s.amount>0;});
+  segs.forEach(function(s,i){var w=W*s.amount/billTotal;rect(x,y-4,w,18,colors[i]||P.sage);x+=w;});y-=28;
+  nb.bills.forEach(function(b,i){var col=i%2,row=Math.floor(i/2),x0=L+col*(W/2+8),yy=y-row*20,cw=W/2-8;circle(x0+4,yy+3,3.5,colors[i]||P.sage);txt(b.label,x0+14,yy,9.6,'R',P.ink);right(usd(b.amount),x0+cw,yy,9.6,'B',P.ink);});
+  y-=Math.ceil(nb.bills.length/2)*20+8;})();
+ para('A month here is 52 weeks divided by 12, before taxes. These are the /start sample practice\'s figures. Your full plan uses your own rent, prices and visits.',L,y,W,8.6,'R',P.muted,12);
+
+ /* 3. Opening budget */
+ var bd=m.budget;y=chrome(3,'OPENING BUDGET STARTER','Cross off what you already own.');
+ y-=para('The lowest listed cash price for each item in the app\'s checked list. Freight, tax and add-ons are extra.',L,y,W,10.5,'R',P.muted,15)+8;
+ bd.items.forEach(function(it){box(L,y-9,11);txt(it.label,L+22,y-8,11,'B',P.ink);
+  var sub=it.note||('Checked price: '+it.example+(it.checkedOn?', '+(function(d){var p=d.split('-');return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+p[1]-1]+' '+(+p[2]);})(it.checkedOn):''));
+  para(sub,L+22,y-21,W-140,8,'R',P.muted,10);
+  if(typeof it.price==='number')right(usd(it.price)+' est.',R,y-8,11,'B',it.counted?P.plum:P.muted);else right('Quote',R,y-8,11,'B',P.muted);
+  y-=Math.max(36,wrap(sub,W-140,8,'R').length*10+26);rule(L,y+8,R,P.line,0.5);});
+ y-=6;round(L,y-34,W,34,6,P.plumPale);txt('If you buy everything priced here',L+14,y-21,11,'B',P.ink);right(usd(bd.total)+' est.',R-14,y-23,17,'T',P.plum);y-=50;
+ if(bd.biggest)y-=tip(y,'BEFORE YOU BUY','The '+bd.biggest.label.toLowerCase()+' is '+bd.biggest.share+'% of this list. Get two quotes in writing, with delivery, servicing and warranty, before you choose.',P.champPale,P.champDeep)+24;
+ para('In your full plan, gear you already own counts as $0, and every price says est. until you put in your own.',L,y,W,8.6,'R',P.muted,12);
+
+ /* 4. Your road */
+ y=chrome(4,'YOUR ROAD','Seven milestones, one at a time.');
+ y-=para('In the app, Today shows the one thing to do next, across these 7 milestones.',L,y,W,10.5,'R',P.muted,15)+14;
+ m.road.areas.forEach(function(a,i){var h=a.start?80:62;
+  if(a.start)round(L+34,y-h+18,W-34,h,8,P.plumPale);
+  if(i<m.road.areas.length-1)vline(L+14,y-4,y-h-2,a.start?P.champ:P.line,1);
+  circle(L+14,y+4,12,a.start?P.plum:P.white,a.start?P.plum:P.champ);center(String(a.n),L+14,y,9.5,'B',a.start?P.white:P.plum);
+  txt(a.name,L+48,y,13,'B',P.ink);if(a.start){var pw=width('START HERE',7,'B')+1.1*9+20;round(L+48+width(a.name,13,'B')+10,y-3,pw-4,16,8,P.plum);spaced('START HERE',L+48+width(a.name,13,'B')+18,y+2,7,'B',P.white,1.1);}
+  txt(a.headline,L+48,y-17,10.5,'R',P.muted);if(a.start)txt(m.road.why,L+48,y-34,9,'R',P.rose);y-=h;});
+
+ /* 5. Suite tour sheet */
+ var tr=m.tour;y=chrome(5,'PRINT THIS. TAKE IT TO EVERY TOUR.','Suite tour sheet');
+ y-=para('Ask every suite the same questions. Write each answer the way they say it, with the date.',L,y,W,10.5,'R',P.muted,15)+10;
+ (function(){var c1=L+196,c2=c1+(R-c1)/2,top=y;rect(L,y-24,W,24,P.plumPale);spaced('ASK',L+10,y-16,7.6,'B',P.plum,1.2);spaced('SUITE A',c1+10,y-16,7.6,'B',P.plum,1.2);spaced('SUITE B',c2+10,y-16,7.6,'B',P.plum,1.2);y-=24;
+  tr.rows.forEach(function(r){var h=Math.max(40,wrap(r,180,10,'R').length*13+20);para(r,L+10,y-17,180,10,'R',P.ink,13);y-=h;rule(L,y,R,P.line,0.6);});
+  vline(c1,top,y,P.line,0.6);vline(c2,top,y,P.line,0.6);frame(L,y,W,top-y,P.line,0.6);})();
+ y-=16;tip(y,'WHY IT MATTERS','Rent is '+tr.rentShare+'% of your sample bills. Every $100 less in rent is $100 more you keep, every month.',P.champPale,P.champDeep);
+
+ /* 6. Safety starter */
+ var sf=m.safety;y=chrome(6,'SAFETY STARTER',sf.items.length+' steps, each with its source.');
+ y-=para('From the app\'s Service Safety list for your sample menu. It holds '+sf.total+' steps for these services in all.',L,y,W,10.5,'R',P.muted,15)+12;
+ sf.items.forEach(function(s){var tone=s.phase==='Before'?P.sagePale:s.phase==='During'?P.champPale:P.rosePale,tc=s.phase==='Before'?P.sage:s.phase==='During'?P.champDeep:P.rose;
+  var pw=width(s.phase,7.6,'B')+16;round(L,y-4,pw,16,8,tone);txt(s.phase,L+8,y+0.5,7.6,'B',tc);
+  var yy=y,x=L+72,w=W-72;yy-=para(s.title,x,yy,w,11,'B',P.ink,15);yy-=para(s.note,x,yy,w,9.4,'R',P.ink,13)+2;
+  var src='Source: '+s.source+', checked '+s.checked;var sh=para(src,x,yy,w,8,'R',P.sage,10);if(/^https:/.test(s.url||''))link(s.url,x,yy-sh+7,R,yy+9);yy-=sh;
+  rule(L+72,yy+1,R,P.line,0.5);y=yy-18;});
+ y-=8;tip(y,'A GUIDE, NOT THE LAW','A planning guide, not legal advice. Your state board sets the rules for your license. Check its website before your first client.',P.rosePale,P.rose);
+
+ /* 7. Next step */
+ y=chrome(7,'YOUR NEXT STEP','Make it your real plan.');
+ (function(){var cw=(W-14)/2,h=170,left=['Sample rent, prices and visits',bd.items.filter(function(i){return typeof i.price==='number';}).length+' gear items at checked prices',sf.items.length+' safety steps','A printed snapshot of today'],
+  rightL=['Your real rent, prices and menu','Gear you own counts as $0','Safety steps, each with its source','Today shows the one thing to do next','Your full plan as a PDF to print'];
+  round(L,y-h,cw,h,10,P.cream,P.line);spaced('THIS STARTER',L+18,y-24,7.6,'B',P.muted,1.2);left.forEach(function(t,i){circle(L+22,y-48-i*22+3,2.5,P.muted);txt(t,L+32,y-48-i*22,9.8,'R',P.ink);});
+  var x=L+cw+14;round(x,y-h,cw,h,10,P.plum);spaced('YOUR $89 PLAN',x+18,y-24,7.6,'B',P.champ,1.2);rightL.forEach(function(t,i){circle(x+22,y-48-i*22+3,2.5,P.champ);txt(t,x+32,y-48-i*22,9.8,'R',P.white);});
+  y-=h+26;})();
+ (function(){var label='Build my full opening plan, $89';round(L,y-50,W,50,25,P.plum);center(label,306,y-31,15,'B',P.white);link(m.startUrl,L,y-50,R,y);y-=68;
+  center('One payment. 12 months of access. No subscription. 14-day money-back.',306,y,9.8,'R',P.muted);y-=26;})();
+ (function(){var h=118;round(L,y-h,W,h,10,P.champPale);var mtx=qrMatrix(m.startUrl);
+  if(mtx){var n=mtx.length,s=94,mod=s/(n+8),qx=R-18-s,qy=y-h+12;rect(qx,qy,s,s,P.white);mtx.forEach(function(row,ry){row.forEach(function(on,rx){if(on)rect(qx+(rx+4)*mod,qy+(n+3-ry)*mod,mod+0.25,mod+0.25,P.ink);});});}
+  txt('Open it on your phone',L+20,y-34,15,'T',P.plum);var used=para('Scan the code, or type the address below.',L+20,y-54,300,9.8,'R',P.ink,14);
+  txt(startHost,L+20,y-60-used,9.6,'B',P.plum);link(m.startUrl,L+20,y-64-used,L+20+width(startHost,9.6,'B'),y-50-used);y-=h+30;})();
+ center('Your dream. Your practice. One milestone at a time.',306,Math.max(y,80),15,'I',P.sage);
+
+ return assemble(pages,{title:'Starter Opening Plan',templateVersion:'starter-1',images:logo?{Logo:logo}:null});
+}
+function buildStarter(model){if(!model||!model.cover)throw Error('A starter plan model is required.');return makeStarter(model);}
 function buildGuide(model){if(!model||!Array.isArray(model.pages))throw Error('A guide model is required.');return makeGuide(model);}
 function build(sections){return make({title:'Your launch companion',pages:[{title:'Your road to opening',kicker:'YOUR PERSONAL LAUNCH PLAN',blocks:(sections||[]).flatMap(function(s){return [{type:'item',title:s.title,text:(s.lines||[]).join('\n')}];})}]});}
 function buildPlan(plan,options){if(!root.MMReport)throw Error('Load launch-report.js before creating a canonical PDF.');return make(root.MMReport.sections(plan,options));}
- var api={version:RENDERER_VERSION,build:build,buildPlan:buildPlan,buildGuide:buildGuide,qrMatrix:qrMatrix};root.MMPdf=api;
+ var api={version:RENDERER_VERSION,build:build,buildPlan:buildPlan,buildGuide:buildGuide,buildStarter:buildStarter,qrMatrix:qrMatrix};root.MMPdf=api;
 if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window==='object'?window:globalThis);
