@@ -34,11 +34,13 @@ test('the social preview and structured data match the page', () => {
   assert.match(html, /\$89/);
 });
 
-test('every buy button opens the free start until Stripe is live, and the words follow the copy rules', () => {
+test('buy buttons open the free start except on the test site, which uses the Stripe test link, and the words follow the copy rules', () => {
   const buys = html.match(/<a [^>]*data-buy[^>]*>/g);
   assert.ok(buys.length >= 5);
   for (const a of buys) assert.match(a, /href="\/assessment\?src=start"/);
-  assert.match(html, /var STRIPE_LINK = "";/);
+  // Build 197: only the test site sells, with a Stripe TEST link. No live payment link may appear until Lu approves.
+  assert.match(html, /var STRIPE_LINKS = \{ "test\.medspamilestone\.com": "https:\/\/buy\.stripe\.com\/test_[A-Za-z0-9]+" \};/);
+  assert.equal((html.match(/buy\.stripe\.com\/(?!test_)/g) || []).length, 0, 'no live Stripe link');
   assert.doesNotMatch(html, /—/, 'no em dash');
   assert.doesNotMatch(html, /openCheckoutModal|Apple Pay ready|PREVIEW STUDIO/i, 'no mock checkout left from the design file');
 });

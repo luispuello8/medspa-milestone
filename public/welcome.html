@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>You're in · Medspa Milestone</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Build 197: the page after Stripe. Brand per Lu's brief: plum #583146, cream #FCF8F3, champagne #C9A05F, rose #9A5667, sage #64795D. */
+  :root{--plum:#583146;--cream:#FCF8F3;--gold:#C9A05F;--rose:#9A5667;--sage:#64795D;--ink:#2A1D23;--soft:#6D5F65;--line:#EADFD6}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif}
+  header{display:flex;justify-content:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+  header img{height:42px;width:auto;display:block}
+  main{max-width:520px;margin:0 auto;padding:26px 18px 48px}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);margin:0 0 6px}
+  h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(32px,8vw,42px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+  h1 i{color:var(--plum)}
+  .lede{color:var(--soft);margin:0 0 18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:6px 16px;margin:0 0 18px}
+  .row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #F1E8E1;font-size:15px}
+  .row:first-child{border-top:0}.row span{color:var(--soft)}.row b{text-align:right}
+  ol{list-style:none;padding:0;margin:0 0 20px;counter-reset:s}
+  ol li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;padding:8px 0}
+  ol li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--plum);color:var(--cream);font-weight:700;font-size:14px;display:grid;place-items:center}
+  .btn{display:block;width:100%;text-align:center;background:var(--plum);color:var(--cream);border:0;border-radius:14px;padding:16px 18px;font:700 17px/1.2 inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+  .btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .fine{font-size:13px;color:var(--soft);text-align:center;margin:10px 0 0}
+  .ember{display:flex;gap:12px;align-items:center;background:#F6ECEE;border-radius:14px;padding:12px 14px;margin:0 0 18px;font-size:14.5px}
+  .ember img{width:44px;height:44px;border-radius:50%;flex:none;box-shadow:0 0 0 3px rgba(201,160,95,.35)}
+  .spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--plum);margin:30px auto 14px;animation:r 1s linear infinite}
+  @keyframes r{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.spin{animation:none}}
+  .center{text-align:center}
+  a{color:var(--plum)}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><a href="/start" aria-label="Medspa Milestone"><img src="/images/medspa-milestone-logo-clear.png" width="230" height="166" alt="Medspa Milestone"></a></header>
+<main>
+  <section id="wait" class="center" aria-live="polite">
+    <div class="spin" aria-hidden="true"></div>
+    <h1>Confirming your payment…</h1>
+    <p class="lede" id="wait-note">This takes a few seconds.</p>
+  </section>
+
+  <section id="paid" hidden>
+    <p class="eyebrow">You're in</p>
+    <h1>Your opening plan is <i>ready to build.</i></h1>
+    <p class="lede">Thank you. Answer a few questions and your plan opens with Ember, your guide.</p>
+    <div class="card" aria-label="Your purchase">
+      <div class="row"><span>Paid</span><b>$89, one payment</b></div>
+      <div class="row"><span>Access until</span><b id="until"></b></div>
+      <div class="row"><span>Renewal</span><b>None</b></div>
+      <div class="row"><span>Sign-in email</span><b id="email" style="overflow-wrap:anywhere"></b></div>
+      <div class="row" id="picks-row" hidden><span>From the page</span><b id="picks"></b></div>
+    </div>
+    <ol>
+      <li>Answer a few questions about your practice. About 3 minutes.</li>
+      <li>Your plan opens with a short tour from Ember.</li>
+      <li>Download your Opening Plan PDF any time.</li>
+    </ol>
+    <a class="btn" id="go" href="/assessment?src=welcome&amp;paid=1">Build my plan</a>
+    <p class="fine">We also emailed you a sign-in link. 14-day money-back guarantee: <a href="/refund">how it works</a>.</p>
+  </section>
+
+  <section id="stop" class="center" hidden>
+    <p class="eyebrow" id="stop-eyebrow">One more step</p>
+    <h1 id="stop-title">Open the link in your email.</h1>
+    <p class="lede" id="stop-text"></p>
+    <p class="fine">Need help? Write to <a href="mailto:support@medspamilestone.com">support@medspamilestone.com</a>.</p>
+  </section>
+</main>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const DATE = ms => new Date(ms).toLocaleDateString("en-US", {month: "long", day: "numeric", year: "numeric"});
+  const PRACTICE = {solo: "Solo suite", boutique: "Boutique", advanced: "Advanced practice"};
+  const show = id => ["wait", "paid", "stop"].forEach(s => $(s).hidden = s !== id);
+  const stop = (eyebrow, title, text) => { $("stop-eyebrow").textContent = eyebrow; $("stop-title").textContent = title; $("stop-text").textContent = text; show("stop"); };
+  const params = new URLSearchParams(location.search), hash = location.hash.match(/^#link=([a-f0-9]{64})$/);
+  const sessionId = params.get("session_id") || "";
+  if (hash) history.replaceState(null, "", location.pathname);
+
+  async function call(path, body) {
+    const r = await fetch("/api/buy/" + path, {method: body ? "POST" : "GET", credentials: "same-origin", cache: "no-store",
+      headers: body ? {"Content-Type": "application/json"} : {}, body: body ? JSON.stringify(body) : undefined});
+    return {status: r.status, data: await r.json().catch(() => ({}))};
+  }
+  function paid(p) {
+    $("until").textContent = DATE(p.accessUntil);
+    $("email").textContent = p.email;
+    if (p.scenario) {
+      const visits = (p.visits || "").split("-").map(Number).filter(n => n >= 0);
+      const week = Math.round(visits.reduce((a, b) => a + b, 0) / 10);
+      $("picks").textContent = PRACTICE[p.scenario] + (visits.length ? ", " + week + " visits a week" : "");
+      $("picks-row").hidden = false;
+    }
+    if (p.hasPlan) { $("go").textContent = "Open my plan"; $("go").href = "/assessment?src=welcome&paid=1&open=1"; }
+    show("paid");
+    try {
+      const key = "mm-purchase-tracked";
+      if (sessionStorage.getItem(key) !== String(p.paidAt)) { sessionStorage.setItem(key, String(p.paidAt)); window.mmTrack && mmTrack("purchase", {practice: p.scenario || "none", src: p.src || "direct"}); }
+    } catch (e) {}
+  }
+  function refused(d) {
+    if (d.ended) return stop("Access ended", "This purchase was refunded.", "Your access has ended. If that's a mistake, write to us and we'll sort it out.");
+    if (d.expired) return stop("Link expired", "This sign-in link has expired.", "Write to us and we'll send you a new one.");
+    return stop("One more step", "Open the link in your email.", "We sent a sign-in link to the email you used at checkout. Open it on this phone or computer to continue.");
+  }
+  async function run() {
+    const mine = await call("me");
+    if (mine.status === 200 && (!sessionId && !hash)) return paid(mine.data);
+    if (hash) { const r = await call("claim", {link: hash[1]}); return r.status === 200 ? paid(r.data) : refused(r.data); }
+    if (!sessionId) return mine.status === 200 ? paid(mine.data) : refused({});
+    for (let i = 0; i < 20; i++) {
+      const r = await call("claim", {session_id: sessionId});
+      if (r.status === 200) return paid(r.data);
+      if (r.status !== 202) return refused(r.data);
+      if (i === 6) $("wait-note").textContent = "Still confirming with Stripe. Your payment is safe.";
+      await new Promise(res => setTimeout(res, 1500));
+    }
+    stop("Almost there", "Your payment is being confirmed.", "Check your email in a minute: your sign-in link arrives as soon as Stripe confirms. You can close this page.");
+  }
+  $("go").addEventListener("click", () => { window.mmTrack && mmTrack("onboarding-start", {}); });
+  run().catch(() => stop("Almost there", "We couldn't load this page.", "Check your email for your sign-in link, or refresh this page."));
+}
+</script>
+<script src="/mm-analytics.js?v=2" data-site="0af066f7-8ec1-4a0a-946f-abbe90c6469d" defer></script>
+</body>
+</html>

@@ -3130,3 +3130,18 @@ Checks: 868 unit tests, guide and release validation, and the /start walk in Chr
 **Built** In `public/start.html`: `.ey-short` reads "The opening app for estheticians & nurses"; `#pill-row` no longer hidden on phones, the pill text is short below 640 px (matchMedia in the render), with tighter padding on `#net-banner-box` so the first slider still ends inside 812 px; `.qs-pick` and the four `.qs-q` labels rewritten as outcomes. Ids unchanged.
 
 **Tests** `tests/browser/start-page.cjs` checks the phone hint and eyebrow. Edge and WebKit, five widths. 890 unit tests.
+
+### Claude | Build 197: buying on test, welcome, account provisioning (December 10)
+
+**Spec** Lu approved on Dec 10: $89 one payment, 12 months, no renewal, 14-day money-back guarantee; complete purchase, account and onboarding on test; no live payments or production until the whole journey is approved.
+
+**Built**
+- `server/purchase.mjs`: `/api/buy/webhook` (Stripe-signed, secret `STRIPE_BUY_WEBHOOK_SECRET`; only the payment link `STRIPE_BUY_LINK_ID`, `BUY_AMOUNT_CENTS`, usd; live events refused unless `BUY_LIVE=on`, set nowhere). `checkout.session.completed` writes `purchases` and sends the welcome email (`server/sales-email.mjs`, link `/welcome#link=`, 7 days). `charge.refunded` / `charge.dispute.created` end access (entitlement revoked, plan sessions deleted). No Stripe secret key is used.
+- `/api/buy/claim` (session_id once within 3 h of paying, or the email link), `/api/buy/me`, `/api/buy/attach` (creates the verified plan for the purchase email; the 0005 triggers make the user and owner membership; entitlement source stays 'staging-test' on test). Buyer cookie `__Host-mm_buy`.
+- `public/welcome.html`, `public/plan-access.js` buyer mode (auto-save at a complete plan; a signed-in browser with no plan restores it). `public/start.html`: `STRIPE_LINKS` by host (test only) + `client_reference_id` = src__practice_visits_device.
+- Migration 0007: `purchases`, `mini_plan_leads` (used next build).
+- Drafts `public/privacy.html`, `terms.html`, `refund.html` (noindex, Draft banner, placeholders).
+
+**Tests** `tests/purchase.test.mjs` (6). Unit 896.
+
+**For production later** `plan_entitlements.source` allows only 'staging-test': a live release needs a migration for a 'purchase' source, a live webhook endpoint, `BUY_LIVE=on`, and Turnstile for the website host.

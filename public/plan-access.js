@@ -10,6 +10,7 @@
   let testCheckout = false, followUp = { available: false, subscribed: false };
   let siteKey = "", widget = null, challenge = "", busy = false, accessState = "loading";
   let claimComplete = false, claimedTarget = "results";
+  let buyer = null, attaching = false;   // Build 197: a paid purchase on this browser (from /welcome)
   if (token) history.replaceState(null, "", location.pathname + location.search);
 
   async function api(path, method = "GET", data) {
@@ -19,6 +20,16 @@
       body: data === undefined ? undefined : JSON.stringify(data)
     });
     const result = await response.json();
+    if (!response.ok) throw Error(result.error || "We couldn’t complete that request. Please try again.");
+    return result;
+  }
+  async function buyApi(path, data) {
+    const response = await fetch("/api/buy/" + path, {
+      method: data === undefined ? "GET" : "POST", credentials: "same-origin", cache: "no-store",
+      headers: data === undefined ? {} : { "Content-Type": "application/json" },
+      body: data === undefined ? undefined : JSON.stringify(data)
+    });
+    const result = await response.json().catch(() => ({}));
     if (!response.ok) throw Error(result.error || "We couldn’t complete that request. Please try again.");
     return result;
   }
@@ -42,7 +53,8 @@
     box.classList.toggle("claim-screen", claiming);
     box.hidden = accessState === "loading" || accessState === "unavailable" || bridge.phase() === "reveal" || (sample && !claiming);
     const slot = document.getElementById("welcome-inline-access");
-    const inline = !!slot && accessState === "guest" && bridge.phase() === "result" && !sample;
+    const inline = !!slot && (accessState === "guest" || accessState === "buyer") && bridge.phase() === "result" && !sample;
+    if (accessState === "buyer") setTimeout(attach, 0);
     if (inline && box.parentNode !== slot) { clearChallenge(); slot.appendChild(box); }
     else if (!inline && box.parentNode !== home) beforeRender();
     box.classList.toggle("inline-plan-access", inline);
@@ -129,6 +141,30 @@
     script.onload = mount;
     script.onerror = () => message("Verification is unavailable. Your plan is still available in this browser.");
     document.head.appendChild(script);
+  }
+  /* Build 197: she paid on /start. Her plan saves to her account by itself as soon as her answers are complete. */
+  function buyerView() {
+    accessState = "buyer";
+    clearChallenge();
+    const until = new Date(buyer.accessUntil).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+    shell('<p class="eyebrow">Your Medspa Milestone plan</p><p><strong>Paid. Access until ' + until + '.</strong></p><p class="muted">' +
+      (buyer.hasPlan ? 'Opening your saved plan…' : 'Finish your answers and your plan saves to your account automatically.') + '</p>');
+  }
+  async function attach() {
+    if (accessState !== "buyer" || attaching || busy || bridge.isSample()) return;
+    const snapshot = buyer.hasPlan ? null : bridge.snapshot();
+    if (!buyer.hasPlan && (!snapshot || bridge.phase() === "assessment")) return;
+    attaching = true;
+    try {
+      await buyApi("attach", buyer.hasPlan ? {} : { snapshot });
+      const result = await api("current");
+      if (!bridge.snapshot()) restore(result, "results");
+      else { revision = result.revision; planId = result.planId; accessMode = result.access; followUp = result.followUp || followUp; sessionView(); }
+      message(buyer.hasPlan ? "Your saved plan is open." : "Saved to your account. Your 12 months start today.");
+      if (!buyer.hasPlan && window.mmTrack) window.mmTrack("plan-saved", {});
+      buyer = null;
+    } catch (error) { message(error.message); }
+    finally { attaching = false; }
   }
   function sessionView() {
     accessState = "session";
@@ -279,9 +315,14 @@
         accessMode = result.access;
         testCheckout = result.testCheckout === true;
         followUp = result.followUp || { available: false, subscribed: false };
-        sessionView();
-      } catch { guestView(); }
+        // Signed in on a browser with no plan yet (a new phone): bring her saved plan here.
+        if (!bridge.snapshot() && !bridge.isSample()) { try { restore(result, "results"); } catch { sessionView(); } } else sessionView();
+      } catch {
+        try { buyer = await buyApi("me"); } catch { buyer = null; }
+        if (buyer && buyer.state === "paid") buyerView(); else { buyer = null; guestView(); }
+      }
       bridge.refresh();
+      if (accessState === "buyer") attach();
       if(/[?&]save=1(?:&|$)/.test(location.search) && accessState==='guest')window.MMPlanAccess.openRequest();
     } catch {
       accessState = "unavailable";

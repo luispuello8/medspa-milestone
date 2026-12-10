@@ -3,6 +3,7 @@ import '../public/blueprint-pdf.js';
 import {preference,setPreference,unsubscribe,runFollowUps} from "./test-followups.mjs";
 import {checkoutConfig,startTestCheckout,handleTestWebhook} from "./test-checkout.mjs";
 import {renderPlanEmail} from "./plan-email.mjs";
+import {handleBuy} from "./purchase.mjs";
 import "../public/launch-model.js";
 import "../public/launch-personalization.js";
 import "../public/launch-knowledge.js";
@@ -193,6 +194,8 @@ async function issue(env,id,email,targetView="results"){
   if(!response.ok)throw Error("Email unavailable");
  }catch(error){await query(env,"DELETE FROM plan_links WHERE token_hash=?",digest).run();throw error;}
 }
+/* Helpers the purchase and Mini Plan routes share with the saved-plan API (Build 197). */
+const tools={json,body,rate,hash,rand,cleanSnapshot:raw=>cleanSnapshot(raw),planCookie:(token,maxAge)=>cookie(token,maxAge)};
 export const PRODUCT_PATHS=["/assessment","/assessment.html","/companion","/companion.html","/try","/try.html"];
 const plan={async fetch(req,env,ctx){
  const url=new URL(req.url),path=url.pathname;
@@ -203,6 +206,7 @@ const plan={async fetch(req,env,ctx){
  // The marketing site leads to the app and never serves the product itself. A link from an email keeps its #access part: browsers carry it across.
  if(env.APP_ORIGIN&&env.APP_ORIGIN!==url.origin&&req.method==="GET"&&PRODUCT_PATHS.includes(path))return new Response(null,{status:302,headers:{Location:env.APP_ORIGIN+path+url.search,"Cache-Control":"no-store"}});
  if(env.APP_HOME&&(path==="/"||path==="/index.html")&&req.method==="GET")return new Response(null,{status:302,headers:{Location:env.APP_HOME,"Cache-Control":"no-store"}});
+ if(path.startsWith("/api/buy/")){if(!ready(env,url))return json({error:"Purchases are not open yet."},503);return handleBuy(req,env,ctx,path,tools);}
  if(!path.startsWith("/api/plan/")){const asset=await env.ASSETS.fetch(req);if(path==="/assessment.html"||path==="/assessment"){const headers=new Headers(asset.headers);headers.set("Referrer-Policy","no-referrer");headers.set("Cache-Control","no-store");headers.set("X-Content-Type-Options","nosniff");headers.set("X-Frame-Options","SAMEORIGIN");headers.set("Content-Security-Policy","frame-ancestors 'self'");return new Response(asset.body,{status:asset.status,headers});}return asset;}
  if(path==="/api/plan/status"&&req.method==="GET")return json({available:ready(env,url),siteKey:ready(env,url)?env.TURNSTILE_SITE_KEY:null});
  if(path==="/api/plan/unsubscribe")return unsubscribe(env,req,url);

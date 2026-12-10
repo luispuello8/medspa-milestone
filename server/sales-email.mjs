@@ -1,0 +1,85 @@
+/* Emails for the sales path: the welcome after a purchase and the free Mini Opening Plan.
+   Presentation only. Every value printed here comes from the server (amounts, dates, sample figures),
+   never from text a visitor typed. Brand: plum #583146, cream #FCF8F3, champagne #C9A05F. */
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const SERIF = "Georgia,'Times New Roman',serif", SANS = 'Arial,Helvetica,sans-serif';
+export const usd = n => '$' + Math.round(n).toLocaleString('en-US');
+export const longDate = ms => new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' }).format(new Date(ms));
+
+function safeHref(link) {
+  const u = new URL(link);
+  if (u.protocol !== 'https:' || u.username || u.password) throw Error('Invalid email link');
+  return u.href;
+}
+
+/* rows: [{label, value}] ; steps: [string] */
+function shell({ preheader, eyebrow, heading, intro, rows = [], stepsTitle = '', steps = [], button, note = '', footer }) {
+  const rowHtml = rows.length ? `<tr><td style="padding:4px 32px 18px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;border:1px solid #EADFD6;border-radius:12px;background:#FFFFFF;">${rows.map((r, i) => `<tr><td style="padding:11px 16px;${i ? 'border-top:1px solid #F1E8E1;' : ''}font:15px/22px ${SANS};color:#6D5F65;">${esc(r.label)}</td><td align="right" style="padding:11px 16px;${i ? 'border-top:1px solid #F1E8E1;' : ''}font:bold 15px/22px ${SANS};color:#2A1D23;white-space:nowrap;">${esc(r.value)}</td></tr>`).join('')}</table></td></tr>` : '';
+  const stepHtml = steps.length ? `<tr><td style="padding:4px 32px 10px;"><p style="margin:0 0 8px;font:bold 12px/18px ${SANS};letter-spacing:.08em;color:#583146;">${esc(stepsTitle)}</p>${steps.map((s, i) => `<p style="margin:0 0 8px;font:16px/24px ${SANS};color:#2A1D23;"><span style="display:inline-block;width:24px;height:24px;border-radius:12px;background:#583146;color:#FCF8F3;text-align:center;font:bold 13px/24px ${SANS};margin-right:8px;">${i + 1}</span>${esc(s)}</p>`).join('')}</td></tr>` : '';
+  const btn = button ? `<tr><td style="padding:14px 32px 8px;"><a href="${esc(safeHref(button.href))}" style="display:block;background:#583146;border-radius:12px;color:#FCF8F3;font:bold 16px/24px ${SANS};padding:15px 20px;text-align:center;text-decoration:none;">${esc(button.label)}</a></td></tr>` : '';
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>${esc(heading)}</title>
+<style>@media only screen and (max-width:480px){.pad{padding-left:18px!important;padding-right:18px!important}.h{font-size:28px!important;line-height:33px!important}}</style></head>
+<body style="margin:0;padding:0;background:#FCF8F3;color:#2A1D23;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">${esc(preheader)}</div>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;background:#FCF8F3;"><tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:580px;background:#FFFDF9;border:1px solid #EADFD6;border-radius:18px;">
+<tr><td class="pad" style="padding:26px 32px 6px;font:bold 13px/18px ${SERIF};letter-spacing:.16em;color:#583146;">MEDSPA MILESTONE</td></tr>
+<tr><td class="pad" style="padding:14px 32px 0;font:bold 12px/18px ${SANS};letter-spacing:.08em;color:#9A5667;">${esc(eyebrow)}</td></tr>
+<tr><td class="pad h" style="padding:4px 32px 8px;font:32px/38px ${SERIF};color:#2A1D23;">${esc(heading)}</td></tr>
+<tr><td class="pad" style="padding:0 32px 18px;font:16px/25px ${SANS};color:#2A1D23;">${esc(intro)}</td></tr>
+${rowHtml}${stepHtml}${btn}
+${note ? `<tr><td class="pad" style="padding:10px 32px 4px;font:14px/21px ${SANS};color:#6D5F65;">${esc(note)}</td></tr>` : ''}
+<tr><td class="pad" style="padding:18px 32px 26px;font:12.5px/19px ${SANS};color:#8A7C82;border-top:1px solid #F1E8E1;">${footer}</td></tr>
+</table></td></tr></table></body></html>`;
+  const text = 'MEDSPA MILESTONE\n\n' + eyebrow + '\n' + heading + '\n\n' + intro +
+    (rows.length ? '\n\n' + rows.map(r => r.label + ': ' + r.value).join('\n') : '') +
+    (steps.length ? '\n\n' + stepsTitle + '\n' + steps.map((s, i) => (i + 1) + '. ' + s).join('\n') : '') +
+    (button ? '\n\n' + button.label.toUpperCase() + '\n' + safeHref(button.href) : '') +
+    (note ? '\n\n' + note : '') + '\n\n' + footer.replace(/<br>/g, '\n').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
+  return { html, text };
+}
+
+const NOT_ADVICE = 'Planning guidance, not legal, medical or tax advice. Sample figures are estimates, not quotes.';
+
+export function renderWelcomeEmail({ link, amountCents, paidAt, accessUntil, support }) {
+  const body = shell({
+    preheader: 'Payment received. Your plan is ready to build.',
+    eyebrow: 'YOU’RE IN',
+    heading: 'Your opening plan is ready to build.',
+    intro: 'Thank you for choosing Medspa Milestone. Answer a few questions and your plan opens with Ember, your guide, ready to walk you through it.',
+    rows: [
+      { label: 'Paid', value: usd(amountCents / 100) + ', one payment' },
+      { label: 'Date', value: longDate(paidAt) },
+      { label: 'Access until', value: longDate(accessUntil) },
+      { label: 'Renewal', value: 'None. No subscription.' }
+    ],
+    stepsTitle: 'WHAT HAPPENS NEXT',
+    steps: ['Answer a few questions about your practice. About 3 minutes.', 'Your plan opens with a short tour from Ember.', 'Download your Opening Plan PDF any time.'],
+    button: { label: 'Build my plan', href: link },
+    note: 'This link signs you in for the next 7 days. Keep this email private. Changed your mind? Reply within 14 days of purchase for a full refund.',
+    footer: 'Questions? Reply to this email or write to ' + esc(support) + '.<br>' + NOT_ADVICE + '<br>You received this email because you bought Medspa Milestone with this address. Stripe sends your receipt separately.'
+  });
+  return { subject: 'You’re in. Your Medspa Milestone plan is ready to build', ...body };
+}
+
+export function renderMiniPlanEmail({ plan, startLink, unsubscribeLink, support, tips }) {
+  const body = shell({
+    preheader: plan.label + ': ' + usd(plan.bills) + ' a month in bills, about ' + plan.coverPerWeek + ' visits a week to cover them.',
+    eyebrow: 'YOUR FREE MINI OPENING PLAN',
+    heading: plan.label + ', on one page.',
+    intro: plan.ember,
+    rows: [
+      { label: 'Estimated monthly bills', value: usd(plan.bills) + ' / mo' },
+      { label: 'Your sample week', value: plan.visitsPerWeek + ' visits' },
+      { label: 'What you’d have left', value: (plan.net < 0 ? '-' : '+') + usd(Math.abs(plan.net)) + ' / mo' },
+      { label: 'Visits a week to cover your bills', value: 'about ' + plan.coverPerWeek },
+      { label: 'Average left per visit', value: usd(plan.perVisit) + ' est.' }
+    ],
+    stepsTitle: 'YOUR FIRST THREE STEPS',
+    steps: plan.steps,
+    button: { label: 'Build my full opening plan · $89', href: startLink },
+    note: 'Sample figures for ' + plan.article + ' ' + plan.label.toLowerCase() + ', after supplies and before taxes. The full plan uses your real rent, prices and gear.',
+    footer: 'You asked for this Mini Opening Plan on medspamilestone.com. ' + (tips ? 'You also asked for opening tips. <a href="' + esc(safeHref(unsubscribeLink)) + '" style="color:#583146;">Stop tips</a>.' : 'We won’t send you anything else unless you ask.') + '<br>Questions? Write to ' + esc(support) + '.<br>' + NOT_ADVICE
+  });
+  return { subject: 'Your Mini Opening Plan: ' + plan.label, ...body };
+}

@@ -76,5 +76,5 @@ export function backend(t) {
   function enableTestAccess(planId) {
     db.prepare("INSERT INTO plan_entitlements(plan_id,source,active_until,created_at) VALUES(?,'staging-test',?,?)").run(planId, Date.now()+86400000, Date.now());
   }
-  return { db, mail, call, open, save, enableTestAccess };
+  return { db, env, mail, call, open, save, enableTestAccess };
 }

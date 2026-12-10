@@ -16,6 +16,29 @@
   },
   "builds": [
     {
+      "build": 197,
+      "date": "2026-12-10",
+      "by": "Claude",
+      "title": "/start: buy on test, welcome, account, policy drafts",
+      "review": "founder",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "On the test site every $89 button opens Stripe's TEST checkout (card 4242 4242 4242 4242, any future date, any CVC). It carries where she came from and her calculator picks. After paying she lands on /welcome: payment confirmed, access until a date one year out, no renewal, her picks, three next steps and Build my plan. A welcome email goes to her with a 7-day sign-in link. When her answers are complete, her plan saves to her account by itself with 12 months of access. A refund or dispute in Stripe ends access and signs her out.",
+        "Draft privacy policy, terms and refund policy at /privacy, /terms and /refund, marked Draft for review, with placeholders for the business name, address and state."
+      ],
+      "known": [
+        "Test only. The website and the app sell nothing; live Stripe events are refused.",
+        "The test site's paid-access gate stays off, so free plans still save online too.",
+        "Policy pages are drafts for Lu's review and an attorney's."
+      ],
+      "toTest": [
+        "On a phone: test.medspamilestone.com/start, tap Build my opening plan, pay with 4242 4242 4242 4242 and your own email.",
+        "Check the welcome page, then the welcome email, then finish the questions: the plan says Saved to your account."
+      ]
+    },
+    {
       "build": 196,
       "date": "2026-12-10",
       "by": "Claude",

@@ -25,6 +25,12 @@
     "TURNSTILE_SITE_KEY": "0x4AAAAAAGXlQBSwd2ODF-8H",
     "PLAN_EXECUTION_GATE": "off",
     "STRIPE_CHECKOUT_MODE": "off",
-    "PLAN_FOLLOWUP_MODE": "off"
+    "PLAN_FOLLOWUP_MODE": "off",
+    // Build 197: /start purchases through the Stripe TEST payment link. Live events are refused (no BUY_LIVE).
+    // Secret STRIPE_BUY_WEBHOOK_SECRET comes from the test-mode webhook endpoint for /api/buy/webhook.
+    "STRIPE_BUY_LINK_ID": "plink_1UkmHw7b6O4DkM3LHzAtk6UR",
+    "BUY_AMOUNT_CENTS": "8900",
+    "BUY_ACCESS_DAYS": "365",
+    "SUPPORT_EMAIL": "support@medspamilestone.com"
   }
 }

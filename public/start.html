@@ -1463,16 +1463,28 @@
     });
   </script>
   <script>
-    /* Buy buttons. Paste the live Stripe Payment Link below when checkout is ready; Stripe's own page takes Apple Pay.
-       Until then every buy button opens the free start, so nobody hits a dead end. The clip or guide she came from
-       (?src=r01, ?src=guide-suite) rides along: to Stripe as client_reference_id, to the free start as src. */
-    var STRIPE_LINK = "";
+    /* Build 197: checkout. Only hosts listed here sell; everywhere else (the website until Lu approves live payments)
+       the buttons keep opening the free start. The Stripe link's client_reference_id carries, in its allowed characters:
+       src__practice_visits_device, e.g. reel01__solo_10-20-10_p (weekly visits in tenths). The server reads it from the
+       signed webhook, so the purchase remembers where she came from and what she picked. */
+    var STRIPE_LINKS = { "test.medspamilestone.com": "https://buy.stripe.com/test_cNi7sEcMw9A0a0XeFb83C00" };
+    var STRIPE_LINK = STRIPE_LINKS[location.hostname] || "";
+    function buyRef(src) {
+      var device = window.matchMedia("(max-width:639px)").matches ? "p" : window.matchMedia("(max-width:1023px)").matches ? "t" : "d";
+      var practice = "", visits = "";
+      try { practice = state.scenario; visits = state.services.map(function (s) { return Math.round(s.weeklyVisits * 10); }).join("-"); } catch (e) {}
+      return (src.replace(/_/g, "-") + "__" + practice + "_" + visits + "_" + device).slice(0, 200);
+    }
     (function () {
       var src = new URLSearchParams(location.search).get("src");
-      src = src && /^[a-z0-9_-]{1,40}$/i.test(src) ? src : "start";
+      src = src && /^[a-z0-9_-]{1,40}$/i.test(src) ? src.toLowerCase() : "start";
       document.querySelectorAll("[data-buy]").forEach(function (a) {
-        if (STRIPE_LINK) { var u = new URL(STRIPE_LINK); u.searchParams.set("client_reference_id", src); a.href = u.toString(); }
-        else a.href = "/assessment?src=" + encodeURIComponent(src);
+        if (!STRIPE_LINK) { a.href = "/assessment?src=" + encodeURIComponent(src); return; }
+        a.href = STRIPE_LINK;
+        a.addEventListener("click", function () {
+          var u = new URL(STRIPE_LINK); u.searchParams.set("client_reference_id", buyRef(src)); a.href = u.toString();
+          if (window.mmTrack) window.mmTrack("checkout-start", { button: a.getAttribute("data-track") || "buy" });
+        });
       });
     })();
   </script>
