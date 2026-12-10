@@ -49,6 +49,14 @@ async function check(browser, width) {
   assert(hrefs.length >= 5, 'buy buttons: ' + hrefs.length);
   for (const h of hrefs) assert.equal(h, '/assessment?src=guide-suite-rental');
 
+  // The estimated monthly bills are always open, and the bills listed add up to the $3,000 the card uses.
+  const bills = page.locator('#bills-box');
+  assert(await bills.isVisible(), 'bills box hidden');
+  assert.match(await bills.innerText(), /Estimated monthly bills/i);
+  const amounts = await bills.locator('li span:last-child').allInnerTexts();
+  assert.equal(amounts.length, 6);
+  assert.equal(amounts.reduce((t, a) => t + Number(a.replace(/[$,]/g, '')), 0), 3000);
+
   // The Profits card: the sample, then one more facial a week, then one more again.
   const head = page.locator('#net-banner-headline');
   assert.equal(await head.textContent(), net([2, 1, 1]));
@@ -64,6 +72,7 @@ async function check(browser, width) {
   // One real drag across a slider: it stays the same element under her finger and the card follows to the end.
   const range = page.getByRole('slider', {name: 'Glownar Hydro Facial visits'});
   const handle = await range.elementHandle();
+  await range.scrollIntoViewIfNeeded();
   const box = await range.boundingBox();
   await page.mouse.move(box.x + box.width * 0.1, box.y + box.height / 2);
   await page.mouse.down();

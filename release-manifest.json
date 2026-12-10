@@ -16,6 +16,25 @@
   },
   "builds": [
     {
+      "build": 190,
+      "date": "2026-12-09",
+      "by": "Claude",
+      "title": "Estimated monthly bills, explained on /start",
+      "review": "founder",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "The Profits card’s bills are always open: “Estimated monthly bills $3,000/mo”, one plain line (“Due every month, busy or slow. Visits pay these first. The rest is yours.”), all six bills listed biggest first, and “In the app, you put in your real bills. It shows how many visits cover them.”"
+      ],
+      "known": [
+        "Not live on medspamilestone.com yet."
+      ],
+      "toTest": [
+        "On your phone, read the bills box: does it say why the top number is red or green?"
+      ]
+    },
+    {
       "build": 189,
       "date": "2026-12-09",
       "by": "Claude",

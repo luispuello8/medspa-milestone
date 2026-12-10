@@ -3084,3 +3084,7 @@ Checks: 868 unit tests, guide and release validation, and the /start walk in Chr
 ### Claude | Build 189: smooth sliders and button spacing on /start (December 9)
 
 **Spec** Lu: "slider dragging not clean and smooth at all" and the spacing under the hero button. Cause 1: renderProfitsCard rebuilt the three rows with innerHTML on every input event, replacing the range input mid-drag. Now rows are built once per Day / Week / Month view and a drag updates the labels and values in place (rowValue). Slider: 28 px touch area, 5 px track drawn inside, 22 px knob. Cause 2: the design's buttons became links for ?src=, and inline links lose their box; a.btn-plum is inline-block now. start-page.cjs adds a real drag (fails on Build 188 with "the slider was replaced mid-drag") and runs in WebKit with ENGINE=webkit.
+
+### Claude | Build 190: estimated monthly bills, explained (December 9)
+
+**Spec** Lu: the bills strip "needs to be explained way more... Estimated monthly bills... emphasized even if the negative isn't, so they understand the value of this product". The pills and +3 more drawer became #bills-box: always open, title and total, one two-line explanation, six bills (sum checked at $3,000 in the script and in start-page.cjs), and the app's value line. Drawer code removed.

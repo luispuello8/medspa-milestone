@@ -295,48 +295,26 @@
                 </div>
 
                 <div class="mt-2 text-[11px] text-[#5F585B]">
-                  After supplies and entered bills. Before taxes and owner pay.
+                  After supplies and the monthly bills below. Before taxes and your own pay.
                 </div>
               </div>
 
-              <!-- 3. Slim, Detailed Average Monthly Bills Strip (~$3,000/mo) -->
-              <div class="mt-3 rounded-2xl bg-[#FCFBF9] border border-[#E8E3DE] px-3.5 py-2.5">
-                <div class="flex flex-wrap items-center justify-between gap-1.5">
-                  <span class="text-[11px] font-semibold text-[#141112]">
-                    Example monthly bills: <span class="text-[#541E32] font-bold">$3,000/mo</span>
-                  </span>
-                  <div class="flex flex-wrap items-center gap-1.5 text-[10.5px]">
-                    <span class="px-2 py-0.5 rounded-full bg-[#FFFFFF] border border-[#E8E3DE] text-[#5F585B] font-medium">Suite rent $1,800</span>
-                    <span class="px-2 py-0.5 rounded-full bg-[#FFFFFF] border border-[#E8E3DE] text-[#5F585B] font-medium">Booking app $48</span>
-                    <span class="px-2 py-0.5 rounded-full bg-[#FFFFFF] border border-[#E8E3DE] text-[#5F585B] font-medium">Insurance $180</span>
-                    <button type="button" id="bills-expand-btn" onclick="toggleBillsBreakdown()"
-                      class="px-2 py-0.5 rounded-full bg-[#F7EEF1] border border-[#E6CFD7] text-[#541E32] font-semibold hover:bg-[#EFE1E6] transition cursor-pointer">
-                      +3 more ▾
-                    </button>
-                  </div>
+              <!-- 3. Estimated monthly bills: what every visit has to cover first. Always open: this is why the top number is red or green. -->
+              <div id="bills-box" class="mt-3 rounded-2xl bg-[#FFFFFF] border border-[#E8E3DE]" style="padding:14px 16px">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold uppercase text-[#541E32]" style="font-size:11px;letter-spacing:.12em">Estimated monthly bills</span>
+                  <span class="font-serif-ed font-semibold text-[#141112]" style="font-size:26px;line-height:1">$3,000<span class="text-[#5F585B]" style="font-size:13px">/mo</span></span>
                 </div>
-
-                <!-- Expandable 3 Remaining Real Monthly Items (Total = $3,000/mo exact) -->
-                <div id="bills-extra-drawer" class="hidden mt-2.5 pt-2.5 border-t border-[#E8E3DE]">
-                  <div class="resp-bills-grid grid grid-cols-2 gap-1.5 text-[11px]">
-                    <div class="flex items-center justify-between bg-[#FFFFFF] border border-[#E8E3DE] rounded-xl px-2.5 py-1.5">
-                      <span class="text-[#5F585B]">Laundry &amp; business email</span>
-                      <span class="font-bold text-[#141112]">$172</span>
-                    </div>
-                    <div class="flex items-center justify-between bg-[#FFFFFF] border border-[#E8E3DE] rounded-xl px-2.5 py-1.5">
-                      <span class="text-[#5F585B]">Disposables &amp; software</span>
-                      <span class="font-bold text-[#141112]">$300</span>
-                    </div>
-                    <div class="flex items-center justify-between bg-[#FFFFFF] border border-[#E8E3DE] rounded-xl px-2.5 py-1.5 col-span-2 sm:col-span-1">
-                      <span class="text-[#5F585B]">Safety &amp; savings reserve</span>
-                      <span class="font-bold text-[#141112]">$500</span>
-                    </div>
-                    <div class="flex items-center justify-between bg-[#F5F2EE] rounded-xl px-2.5 py-1.5 col-span-2 sm:col-span-1">
-                      <span class="font-semibold text-[#541E32]">Example monthly bills</span>
-                      <span class="font-bold text-[#541E32]">$3,000/mo</span>
-                    </div>
-                  </div>
-                </div>
+                <p class="text-[#141112]" style="font-size:13.5px;line-height:1.45;margin-top:8px">Due every month, busy or slow. Visits pay these first. The rest is yours.</p>
+                <ul style="margin-top:8px">
+                  <li class="flex items-center justify-between" style="font-size:13px;padding:7px 0;border-top:1px solid #F0ECE8"><span class="text-[#5F585B]">Suite rent</span><span class="font-bold text-[#141112]">$1,800</span></li>
+                  <li class="flex items-center justify-between" style="font-size:13px;padding:7px 0;border-top:1px solid #F0ECE8"><span class="text-[#5F585B]">Savings for slow months</span><span class="font-bold text-[#141112]">$500</span></li>
+                  <li class="flex items-center justify-between" style="font-size:13px;padding:7px 0;border-top:1px solid #F0ECE8"><span class="text-[#5F585B]">Software &amp; disposables</span><span class="font-bold text-[#141112]">$300</span></li>
+                  <li class="flex items-center justify-between" style="font-size:13px;padding:7px 0;border-top:1px solid #F0ECE8"><span class="text-[#5F585B]">Insurance</span><span class="font-bold text-[#141112]">$180</span></li>
+                  <li class="flex items-center justify-between" style="font-size:13px;padding:7px 0;border-top:1px solid #F0ECE8"><span class="text-[#5F585B]">Laundry &amp; business email</span><span class="font-bold text-[#141112]">$172</span></li>
+                  <li class="flex items-center justify-between" style="font-size:13px;padding:7px 0;border-top:1px solid #F0ECE8"><span class="text-[#5F585B]">Booking app</span><span class="font-bold text-[#141112]">$48</span></li>
+                </ul>
+                <p style="margin-top:8px;font-size:12.5px;line-height:1.45;padding:9px 12px;border-radius:12px;background:#F7EEF1;color:#541E32">In the app, you put in <b>your</b> real bills. It shows how many visits cover them.</p>
               </div>
 
               <!-- 4. Plan Visits By: Day | Week | Month + Working Day Count -->
@@ -821,7 +799,6 @@
 
     const state = {
       hasInteractedSlider: false,
-      billsExpanded: false,
       receiptExpanded: false,
       timeframe: "week", // 'day' | 'week' | 'month'
       // Weekly visit counts. The sample starts at -$487 a month (52/12 weeks), so a slider shows what covers the bills.
@@ -906,12 +883,6 @@
     /* -----------------------------------------------------------------------
        2. HERO 'MONEY · PROFITS' INTERACTIVE ENGINE
        ----------------------------------------------------------------------- */
-    function toggleBillsBreakdown() {
-      state.billsExpanded = !state.billsExpanded;
-      document.getElementById("bills-extra-drawer").classList.toggle("hidden", !state.billsExpanded);
-      document.getElementById("bills-expand-btn").textContent = state.billsExpanded ? "Hide ▴" : "+3 more ▾";
-    }
-
     function toggleProfitReceipt() {
       state.receiptExpanded = !state.receiptExpanded;
       document.getElementById("profit-receipt-body").classList.toggle("hidden", !state.receiptExpanded);
