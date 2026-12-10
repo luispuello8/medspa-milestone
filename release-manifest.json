@@ -16,6 +16,27 @@
   },
   "builds": [
     {
+      "build": 196,
+      "date": "2026-12-10",
+      "by": "Claude",
+      "title": "/start: first phone screen says what it is",
+      "review": "founder",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "On phones the line above the headline reads \"The opening app for estheticians & nurses\". The money result shows a short hint on phones too (\"Drag a slider to cover your bills\", then \"Need $N more a month\"), with tighter spacing so the first slider still shows on the first screen. The four question buttons now read as outcomes: Know what opening will cost you, Sign your lease with confidence, Choose suppliers and safety steps with confidence, Always know your next move. The prompt above them reads \"Pick what you want handled first. Tap one to see how Medspa Milestone does it.\""
+      ],
+      "known": [
+        "Not live on medspamilestone.com yet.",
+        "Buy buttons still open the free start; Stripe is not connected on the page."
+      ],
+      "toTest": [
+        "On a phone: read the first screen. Do you know what it is and who it is for?",
+        "Drag a slider: the hint under the red number changes."
+      ]
+    },
+    {
       "build": 195,
       "date": "2026-12-10",
       "by": "Claude",

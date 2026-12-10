@@ -205,8 +205,12 @@
       .sc-blurb{display:none}
       .sc-tabs{margin-bottom:10px}
       #net-banner-box{padding:10px 12px !important}
-      #net-banner-headline{font-size:28px !important}
-      #pill-row:not(.is-pos){display:none}
+      #net-banner-headline{font-size:28px !important;line-height:1.1 !important}
+      /* Build 196: the hint shows on phones too; tight spacing keeps the first slider on the first screen. */
+      #net-banner-box{padding-top:8px !important;padding-bottom:8px !important}
+      #pill-row{margin-top:3px !important}
+      #net-banner-pill{padding:2px 10px !important}
+      #net-banner-box > div:last-child{margin-top:3px !important}
       #bills-box{padding:11px 14px !important}
       .resp-hero-pad{padding-top:12px !important}
       .hide-phone{display:none}.bills-short{display:inline}.bills-long{display:none}
@@ -458,7 +462,7 @@
           <!-- Left Column: Editorial Stakes & Direct $89 CTA -->
           <div class="lg:col-span-5 lg:pt-4">
             <div class="inline-block text-[10.5px] font-bold tracking-[0.15em] uppercase text-[#541E32] mb-3">
-              <span class="ey-long">MEDSPA MILESTONE · FOR ESTHETICIANS &amp; NPS OPENING THEIR FIRST ROOM</span><span class="ey-short">Your future practice</span>
+              <span class="ey-long">MEDSPA MILESTONE · FOR ESTHETICIANS &amp; NPS OPENING THEIR FIRST ROOM</span><span class="ey-short">The opening app for estheticians &amp; nurses</span>
             </div>
 
             <h1 class="resp-h1 font-serif-ed text-[42px] sm:text-[52px] font-semibold text-[#141112] leading-[1.06] tracking-tight">
@@ -532,7 +536,7 @@
                 <div class="net-label">What you’d have left each month</div>
                 <div id="net-banner-headline" class="font-serif-ed text-[28px] sm:text-[34px] font-semibold leading-tight text-[#8B2635]">-$248 / mo</div>
 
-                <!-- Dynamic Nudge / Covered Pill (on phones only the "covered" news shows) -->
+                <!-- Dynamic Nudge / Covered Pill (phones get a shorter line, Build 196) -->
                 <div id="pill-row" class="mt-2 flex justify-center">
                   <span id="net-banner-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFFFFF] text-[11.5px] font-semibold text-[#8B2635] shadow-xs border border-[#ECCAD2]">
                     ✦ Drag any slider below to see how many visits cover your bills
@@ -659,12 +663,12 @@
             <figure class="bridge-phone"><img src="/images/start/q-order.webp" width="600" height="1040" alt="" loading="lazy" decoding="async" /></figure>
           </div>
         </div>
-        <p class="qs-pick">Which question do you want answered first? Tap one to see how Medspa Milestone handles it.</p>
+        <p class="qs-pick">Pick what you want handled first. Tap one to see how Medspa Milestone does it.</p>
         <div class="qs-list">
-          <button type="button" id="qs-t-cost" aria-controls="qs-p-cost" aria-expanded="true" class="qs-q" onclick="showQuestion('cost')">What will opening actually cost me?</button>
-          <button type="button" id="qs-t-landlord" aria-controls="qs-p-landlord" aria-expanded="false" class="qs-q" onclick="showQuestion('landlord')">What do I ask the landlord before I sign?</button>
-          <button type="button" id="qs-t-safety" aria-controls="qs-p-safety" aria-expanded="false" class="qs-q" onclick="showQuestion('safety')">What vendor or safety step am I forgetting?</button>
-          <button type="button" id="qs-t-order" aria-controls="qs-p-order" aria-expanded="false" class="qs-q" onclick="showQuestion('order')">What order do I do everything in?</button>
+          <button type="button" id="qs-t-cost" aria-controls="qs-p-cost" aria-expanded="true" class="qs-q" onclick="showQuestion('cost')">Know what opening will cost you</button>
+          <button type="button" id="qs-t-landlord" aria-controls="qs-p-landlord" aria-expanded="false" class="qs-q" onclick="showQuestion('landlord')">Sign your lease with confidence</button>
+          <button type="button" id="qs-t-safety" aria-controls="qs-p-safety" aria-expanded="false" class="qs-q" onclick="showQuestion('safety')">Choose suppliers and safety steps with confidence</button>
+          <button type="button" id="qs-t-order" aria-controls="qs-p-order" aria-expanded="false" class="qs-q" onclick="showQuestion('order')">Always know your next move</button>
         </div>
         <div role="region" id="qs-p-cost" aria-labelledby="qs-t-cost" class="qs-card">
           <div>
@@ -1169,9 +1173,12 @@
         box.className = "rounded-2xl px-4 py-4 sm:px-5 sm:py-5 text-center border transition-colors duration-300 bg-[#F9ECEF] border-[#ECCAD2]";
         headline.className = "font-serif-ed text-[28px] sm:text-[34px] font-semibold leading-tight text-[#8B2635]";
         pill.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFFFFF] text-[11.5px] font-semibold text-[#8B2635] shadow-xs border border-[#ECCAD2]";
+        // Phones get the short line so the sticky result stays slim (Build 196).
+        const narrow = window.matchMedia("(max-width:639px)").matches;
+        const short = Math.abs(monthlyNet).toLocaleString("en-US");
         pill.textContent = state.hasInteractedSlider
-          ? `Need $${Math.abs(monthlyNet).toLocaleString("en-US")} more to cover ${usd(MONTHLY_BILLS_TOTAL)}/mo of bills`
-          : `✦ Drag any slider below to see how many visits cover ${usd(MONTHLY_BILLS_TOTAL)}/mo`;
+          ? (narrow ? `Need ${short} more a month` : `Need ${short} more to cover ${usd(MONTHLY_BILLS_TOTAL)}/mo of bills`)
+          : (narrow ? "✦ Drag a slider to cover your bills" : `✦ Drag any slider below to see how many visits cover ${usd(MONTHLY_BILLS_TOTAL)}/mo`);
         ctaBtn.textContent = "Get my own numbers · $89";
       }
 

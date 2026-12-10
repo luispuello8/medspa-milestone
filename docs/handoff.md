@@ -3122,3 +3122,11 @@ Checks: 868 unit tests, guide and release validation, and the /start walk in Chr
 **Built** In `public/start.html`: `#net-banner-box` sticky below 1024 px; the questions use aria-expanded and `placeAnswers()` moves each answer under its button below 1024 px; inside an answer `display:contents` orders the quote, `.sim-phone`, the list and the button. Logo: `public/images/medspa-milestone-logo-clear.png` (230x166). Not done: wiring the live app engine into /start; the page copies use the app's own words and math.
 
 **Tests** The walk checks each answer sits under its question with the screen before the button, and the result stays in view while dragging. Edge and WebKit, five widths.
+
+### Claude | Build 196: /start first phone screen says what it is (December 10)
+
+**Spec** Lu's conversion brief (sales page owner, 6% purchase target) and my Build 195 review, fix 3, which Lu approved: name the product and the reader on phones, bring the slider hint back on phones, outcome wording for the four question buttons.
+
+**Built** In `public/start.html`: `.ey-short` reads "The opening app for estheticians & nurses"; `#pill-row` no longer hidden on phones, the pill text is short below 640 px (matchMedia in the render), with tighter padding on `#net-banner-box` so the first slider still ends inside 812 px; `.qs-pick` and the four `.qs-q` labels rewritten as outcomes. Ids unchanged.
+
+**Tests** `tests/browser/start-page.cjs` checks the phone hint and eyebrow. Edge and WebKit, five widths. 890 unit tests.

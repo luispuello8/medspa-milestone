@@ -52,6 +52,10 @@ async function check(browser, width) {
     assert(h1Lines <= 3, 'headline lines: ' + h1Lines);
     const firstSlider = await page.locator('#service-sliders-container input[type=range]').first().boundingBox();
     assert(firstSlider.y + firstSlider.height <= 812, 'first slider ends at ' + Math.round(firstSlider.y + firstSlider.height) + ' px');
+    // Build 196: the slider hint shows on phones too, in its short form, and the eyebrow names the app and who it is for.
+    assert(await page.locator('#net-banner-pill').isVisible(), 'slider hint shows on a phone');
+    assert.match(await page.locator('#net-banner-pill').textContent(), /Drag a slider to cover your bills/);
+    assert.match(await page.locator('.ey-short').textContent(), /opening app for estheticians/i);
     assert.equal(await page.locator('#top-buy').isVisible(), false, 'header button waits on a phone');
     await page.locator('[data-track="buy-hero"]').evaluate(el => window.scrollTo(0, el.getBoundingClientRect().bottom + window.scrollY + 40));
     await page.waitForFunction(() => document.body.classList.contains('past-hero'));
