@@ -4,6 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { keepOutOfSearch } from '../server/plan-worker.mjs';
+import { sitemap } from '../server/guides-page.mjs';
 
 const read = f => fs.readFileSync(new URL('../public/' + f, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const html = read('start.html');
@@ -51,7 +52,10 @@ test('robots.txt allows the site and names the sitemap; the sitemap lists /start
   assert.match(robots, /^Allow: \/$/m);
   assert.doesNotMatch(robots, /^Disallow: \/$/m);
   assert.match(robots, /^Sitemap: https:\/\/medspamilestone\.com\/sitemap\.xml$/m);
-  assert.match(read('sitemap.xml'), /<loc>https:\/\/medspamilestone\.com\/start<\/loc>/);
+  // Build 207: the Worker writes /sitemap.xml (server/guides-page.mjs); with no live guide it lists / and /start.
+  const map = sitemap([], { media: {} });
+  assert.match(map, /<loc>https:\/\/medspamilestone\.com\/start<\/loc>/);
+  assert.doesNotMatch(map, /\/guides/);
 });
 
 test('test and the app send noindex; the website does not', () => {

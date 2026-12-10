@@ -1,0 +1,77 @@
+// Decision Library browser check (Build 207). Opens every guide at 320, 375 and 1280 px and checks: no sideways
+// scroll, no script errors, one h1, every image with width, height and alt, the demos answer taps and typing,
+// keyboard reach, layout shift and the largest paint. Writes the result to content/guides/qa.json, which the
+// editorial status page shows under "Mobile and performance testing".
+// Run: PLAYWRIGHT_MODULE=<folder>/node_modules/playwright-core node tests/browser/guides.cjs [origin]
+//   origin defaults to the local preview (npm run dev, port 4173); guides are opened with ?preview=1.
+const fs = require('node:fs');
+const path = require('node:path');
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
+const origin = process.argv[2] || 'http://localhost:4173';
+const qaFile = path.join(__dirname, '../../content/guides/qa.json');
+
+(async () => {
+  const feed = await (await fetch(origin + '/guides/feed.json?preview=1')).json();
+  const browser = await chromium.launch({ channel: process.env.PW_CHANNEL || 'msedge' });
+  const qa = fs.existsSync(qaFile) ? JSON.parse(fs.readFileSync(qaFile, 'utf8')) : {};
+  let failed = 0;
+  for (const g of feed.guides) {
+    const problems = [], notes = [];
+    for (const width of [320, 375, 1280]) {
+      const mobile = width < 760;
+      const page = await browser.newPage({ viewport: { width, height: mobile ? 760 : 900 }, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: mobile ? 2 : 1 });
+      const errors = [];
+      page.on('pageerror', e => errors.push(e.message));
+      page.on('console', m => { if (m.type() === 'error' && !/umami|favicon/i.test(m.text())) errors.push(m.text()); });
+      await page.addInitScript(() => {
+        window.__cls = 0; window.__lcp = 0;
+        new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true });
+        new PerformanceObserver(l => { const e = l.getEntries().pop(); if (e) window.__lcp = e.startTime; }).observe({ type: 'largest-contentful-paint', buffered: true });
+      });
+      await page.goto(origin + g.url + '?preview=1', { waitUntil: 'networkidle' });
+      await page.evaluate(() => document.fonts.ready);
+      const facts = await page.evaluate(() => ({
+        overflow: document.documentElement.scrollWidth - innerWidth,
+        h1: document.querySelectorAll('h1').length,
+        badImages: [...document.images].filter(i => !i.getAttribute('width') || !i.getAttribute('height') || !i.hasAttribute('alt')).map(i => i.src),
+        brokenImages: [...document.images].filter(i => i.complete && i.naturalWidth === 0).map(i => i.src),
+        smallTargets: [...document.querySelectorAll('.g-body button, .g-final a, .g-buy')].filter(b => { const r = b.getBoundingClientRect(); return r.width && r.height < 32; }).length
+      }));
+      if (facts.overflow > 0) problems.push(width + ' px: the page scrolls sideways by ' + facts.overflow + ' px');
+      if (facts.h1 !== 1) problems.push(width + ' px: ' + facts.h1 + ' h1 headings');
+      if (facts.badImages.length) problems.push(width + ' px: images without size or alt: ' + facts.badImages.join(', '));
+      if (facts.brokenImages.length) problems.push(width + ' px: images that do not load: ' + facts.brokenImages.join(', '));
+      if (facts.smallTargets) problems.push(width + ' px: ' + facts.smallTargets + ' buttons shorter than 32 px');
+      // Demos
+      if (await page.locator('[data-demo="suite-compare"]').count()) {
+        const input = page.locator('[data-demo="suite-compare"] input[data-suite="A"][data-key="equipment"]');
+        await input.fill('500');
+        await input.press('Tab');
+        const out = await page.locator('[data-out="A"]').textContent();
+        if (out !== '$8,900') problems.push(width + ' px: suite compare shows ' + out + ' for Suite A, expected $8,900');
+        await page.locator('[data-months="12"]').click();
+        const verdict = await page.locator('[data-verdict]').textContent();
+        if (!/12 months/.test(verdict)) problems.push(width + ' px: the months buttons do not change the result');
+      }
+      if (await page.locator('[data-demo="suite-tour"]').count()) {
+        const chip = page.locator('[data-demo="suite-tour"] [data-tour-answer]').first();
+        await chip.focus(); await page.keyboard.press('Enter');
+        const count = await page.locator('[data-tour-count]').textContent();
+        if (!/^1 of/.test(count)) problems.push(width + ' px: the tour demo does not answer a keyboard Enter');
+      }
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+      await page.waitForTimeout(300);
+      const perf = await page.evaluate(() => ({ cls: window.__cls, lcp: window.__lcp }));
+      if (perf.cls > 0.1) problems.push(width + ' px: layout shift ' + perf.cls.toFixed(3) + ' (target 0.1 or less)');
+      notes.push(width + ' px: shift ' + perf.cls.toFixed(3) + ', largest paint ' + Math.round(perf.lcp) + ' ms');
+      if (errors.length) problems.push(width + ' px: script errors: ' + errors.join(' | '));
+      await page.close();
+    }
+    qa[g.slug] = { checked: new Date().toISOString().slice(0, 10), ok: !problems.length, summary: (problems.length ? problems.join('. ') : 'Passed at 320, 375 and 1280 px: no sideways scroll, one h1, sized and described images, demos work by touch and keyboard') + '. ' + notes.join('; ') + '. Local preview, not field data.' };
+    console.log((problems.length ? 'FAIL ' : 'ok   ') + g.slug + '\n  ' + qa[g.slug].summary);
+    failed += problems.length;
+  }
+  await browser.close();
+  fs.writeFileSync(qaFile, JSON.stringify(qa, null, 2) + '\n');
+  process.exit(failed ? 1 : 0);
+})();

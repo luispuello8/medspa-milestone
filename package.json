@@ -16,6 +16,10 @@
     "research:review": "node scripts/knowledge-center.mjs --review",
     "release:check": "node scripts/release.mjs check",
     "deploy:test": "node scripts/release.mjs deploy test",
-    "funnel": "node scripts/funnel.mjs"
+    "funnel": "node scripts/funnel.mjs",
+    "guides:compile": "node scripts/guides.mjs compile",
+    "guides:check": "node scripts/guides.mjs check",
+    "guides:media": "node scripts/guides.mjs media",
+    "guides:sources": "node scripts/guides.mjs sources"
   }
 }

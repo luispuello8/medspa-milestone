@@ -23,6 +23,7 @@ Money numbers come from D1, never from Umami: ad blockers hide some browser even
 - Links in posts and ads: `https://medspamilestone.com/start?src=reel01` (lowercase letters, numbers, `-`, `_`, up to 40).
 - The Mini Plan email's button: `?src=mini-plan-email`.
 - The Starter Opening Plan PDF (footer link, page 7 button and QR): `?src=starter-pdf`.
+- Each Decision Library guide's buttons: `?src=guide-<name>` from the guide's `cta.src` (Build 207). Guide events: docs/marketing/analytics.md.
 - The buy button sends `src__practice_visits_device` to Stripe as `client_reference_id`, so each purchase row keeps the source, the sample practice, the visits she set and her device.
 - Email-assisted purchase: the purchase email asked for a Mini Plan before paying. The funnel script counts these.
 

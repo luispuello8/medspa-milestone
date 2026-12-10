@@ -5,6 +5,7 @@ import {readFile, stat, realpath} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {reviewResponse} from './review-preview.mjs';
+import {handleGuides, isGuidePath} from '../server/guides.mjs';
 
 const publicRoot = fileURLToPath(new URL('../public/', import.meta.url));
 const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8',
@@ -21,6 +22,13 @@ const server = http.createServer(async (request, response) => {
       if (!review) { response.writeHead(404);response.end('Review screen not found');return; }
       response.writeHead(200,{'Content-Type':review.type,'Cache-Control':'no-store'});
       response.end(request.method==='HEAD'?undefined:review.body);return;
+    }
+    // The Decision Library pages come from the Worker's own guide routes; ?preview=1 shows drafts here too.
+    if (isGuidePath(pathname)) {
+      const env = { PLAN_ORIGIN: 'http://preview.local', ASSETS: { fetch: async () => new Response('Not found', { status: 404 }) } };
+      const res = await handleGuides(new Request(previewUrl), env, previewUrl);
+      const headers = Object.fromEntries(res.headers); headers['Cache-Control'] = 'no-store';
+      response.writeHead(res.status, headers); response.end(request.method==='HEAD'?undefined:Buffer.from(await res.arrayBuffer())); return;
     }
     if (pathname.startsWith('/api/')) { response.writeHead(503,{'Content-Type':'application/json'});response.end('{"error":"Online services are not configured in the local preview."}');return; }
     const requested = path.resolve(publicRoot, '.' + pathname);

@@ -16,6 +16,57 @@
   },
   "builds": [
     {
+      "build": 207,
+      "date": "2026-12-10",
+      "by": "Claude",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "title": "The Decision Library: guides, search setup and the /start strip",
+      "review": "founder",
+      "whatsNew": [
+        "New /guides library and guide pages in the /start look, built from files ChatGPT commits (content/guides). Blog 001 is the first, in review.",
+        "Every guide gets its title, description, canonical, share card, Article and breadcrumb data, a sitemap entry and image copies automatically.",
+        "A publishing gate (npm run guides:check and /guides/editorial on test) blocks em dashes, unchecked sources, broken links, images without rights or alt text, and guides without Lu's approval.",
+        "An approved guide goes live by itself at its publishAt time, 9:00 PM ET, with no deploy that night.",
+        "Two working app demos inside guides: the suite tour questions and a two-suite cash comparison.",
+        "/start shows a From the Decision Library strip and a Guides footer link once a guide is live."
+      ],
+      "known": [
+        "No guide is public yet: Blog 001 is in review and the Massachusetts sink claim is not checked against mass.gov.",
+        "Blog 001 has no hero photo; it uses the typographic header.",
+        "The website (medspamilestone.com) is unchanged until Lu approves a deploy."
+      ],
+      "toTest": [
+        "On a phone, open test /guides/esthetician-suite-rental-questions?preview=1 and read it top to bottom.",
+        "Change Suite A's equipment to 500 and tap 12 months: the totals and the green line change.",
+        "Tap the answers in the tour demo: each one gets today's date.",
+        "Open test /guides/editorial: one card with the nine checks.",
+        "Open test /start?preview=1 and scroll past the questions: the library strip shows the guide."
+      ]
+    },
+    {
+      "build": 206,
+      "date": "2026-12-10",
+      "by": "Claude",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "title": "Lu's refund policy and business details on the policy pages",
+      "review": "founder",
+      "whatsNew": [
+        "Test /refund carries Lu's refund policy word for word.",
+        "Test /privacy and /terms name Luis Puello as a sole proprietor, with Medspa Milestone as the brand name."
+      ],
+      "known": [
+        "Test only. Still marked for Lu: mailing address, effective date, governing-law state and the two retention periods. Full policy drafts and a legal review come next."
+      ],
+      "toTest": [
+        "On test /refund, read the policy: it is Lu's text.",
+        "On test /terms, the first paragraph names Luis Puello as a sole proprietor."
+      ]
+    },
+    {
       "build": 205,
       "date": "2026-12-10",
       "by": "Claude",

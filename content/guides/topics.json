@@ -1,0 +1,10 @@
+{
+  "your-space": { "name": "Suites and leases", "line": "Before you sign: rent, what the room includes, and what it takes to open there." },
+  "opening-costs": { "name": "Opening costs", "line": "What it really costs to open, and what you can wait on." },
+  "professional-skincare": { "name": "Professional skincare", "line": "Backbar lines, minimums, training and what each facial costs you." },
+  "equipment": { "name": "Equipment and devices", "line": "Machines, rooms and what to buy first." },
+  "treatment-pricing": { "name": "Treatment pricing", "line": "What to charge and what each visit leaves you." },
+  "booking-software": { "name": "Booking software", "line": "Booking, payments and client records." },
+  "business-insurance": { "name": "Business and insurance", "line": "Coverage, licenses and the paperwork around opening." },
+  "opening-milestones": { "name": "Opening milestones", "line": "The order to do things in, one decision at a time." }
+}

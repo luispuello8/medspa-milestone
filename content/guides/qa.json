@@ -1,0 +1,7 @@
+{
+  "esthetician-suite-rental-questions": {
+    "checked": "2026-12-10",
+    "ok": true,
+    "summary": "Passed at 320, 375 and 1280 px: no sideways scroll, one h1, sized and described images, demos work by touch and keyboard. 320 px: shift 0.000, largest paint 348 ms; 375 px: shift 0.000, largest paint 196 ms; 1280 px: shift 0.028, largest paint 196 ms. Local preview, not field data."
+  }
+}

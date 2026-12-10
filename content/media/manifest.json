@@ -1,0 +1,33 @@
+{
+  "app-suite-record-tour-questions": {
+    "original": "content/media/originals/app-suite-record-tour-questions.webp",
+    "type": "app-screenshot",
+    "source": "Medspa Milestone app, Space and Room suite record, example practice (test screen library)",
+    "rights": "owned",
+    "approved": true,
+    "alt": "Medspa Milestone suite record for Suite B, with tour questions for rent, utilities, laundry and the sink, three of four answered",
+    "caption": "In the app, each suite you tour keeps the landlord's answers, each with its date.",
+    "credit": "",
+    "entities": [
+      "esthetician suite",
+      "suite tour questions",
+      "Medspa Milestone app"
+    ],
+    "added": "2026-12-10",
+    "width": 600,
+    "height": 1040,
+    "variants": [
+      {
+        "w": 480,
+        "file": "images/guides/app-suite-record-tour-questions-480.webp",
+        "bytes": 22852
+      },
+      {
+        "w": 600,
+        "file": "images/guides/app-suite-record-tour-questions-600.webp",
+        "bytes": 31962
+      }
+    ],
+    "file": "images/guides/app-suite-record-tour-questions-600.webp"
+  }
+}

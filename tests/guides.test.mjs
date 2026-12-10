@@ -1,0 +1,178 @@
+// The Decision Library (Build 207): the article format, the publishing gate, the routes and the demos.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { parseArticle, renderBody, checkArticle, linkIndex, isLive } from '../server/guides-core.mjs';
+import { demos, SUITE_TOUR, cash } from '../server/guides-demos.mjs';
+import { handleGuides } from '../server/guides.mjs';
+import { build } from '../scripts/guides.mjs';
+
+const require = createRequire(import.meta.url);
+const FILE = 'content/guides/esthetician-suite-rental-questions.md';
+const blog = () => parseArticle(readFileSync(new URL('../' + FILE, import.meta.url), 'utf8'), FILE);
+const lib = (articles, extra = {}) => {
+  const media = JSON.parse(readFileSync(new URL('../content/media/manifest.json', import.meta.url), 'utf8'));
+  const rendered = Object.fromEntries(articles.map(a => [a.slug, renderBody(a, { media, demos })]));
+  return { articles, topics: { 'your-space': { name: 'Suites and leases' } }, authors: { 'luis-puello': { name: 'Luis Puello' } }, media, rendered, today: '2026-12-10', fileOk: () => true, localOk: () => true, ...extra };
+};
+const approve = a => ({ ...a, status: 'approved', approval: { by: 'Luis Puello', date: '2026-12-12' }, sources: a.sources.map(s => ({ ...s, status: 'verified' })) });
+
+test('Blog 001 parses and renders with its sections, citations and demos', () => {
+  const a = blog();
+  assert.equal(a.error, undefined);
+  const r = renderBody(a, { media: {}, demos });
+  assert.deepEqual(r.problems, []);
+  assert.deepEqual(r.toc.map(t => t.id), ['why-i-care-about-this', 'the-15-questions', 'the-cheaper-suite-might-actually-cost-you-more', 'compare-your-own-suites', 'your-suite-tour-checklist', 'okay-you-ve-found-your-suite-now-what']);
+  assert.equal((r.html.match(/class="g-q"/g) || []).length, 15, 'fifteen numbered questions');
+  assert.deepEqual(r.cites, ['ma-salon-license', 'ri-salon-rules']);
+  assert.deepEqual(r.demos, ['suite-compare', 'suite-tour']);
+  assert.ok(r.words > 1500);
+  assert.ok(!/—/.test(r.html), 'no em dash');
+  assert.ok(!/<script/i.test(r.html), 'the body carries no script');
+});
+
+test('the gate: a draft may be unfinished, an approved guide may not', () => {
+  const a = blog();
+  const draft = checkArticle(a, lib([a]));
+  assert.equal(draft.errors.length, 0, JSON.stringify(draft.errors));
+  assert.ok(draft.warnings.some(w => /needs-review/.test(w.msg)), 'the unchecked Massachusetts claim is flagged');
+  const early = { ...a, status: 'approved' };
+  const e1 = checkArticle(early, lib([early])).errors.map(x => x.area);
+  assert.ok(e1.includes('approval'), 'approval is required');
+  assert.ok(e1.includes('sources'), 'an unverified source blocks an approved guide');
+  const ok = approve(a);
+  assert.deepEqual(checkArticle(ok, lib([ok])).errors, []);
+});
+
+test('the gate catches em dashes, bad links, unknown demos, missing images and reserved slugs', () => {
+  const a = approve(blog());
+  const bad = { ...a, dek: 'Rent — and more', body: a.body + '\n[next](guide:no-such-guide) [x](http://example.com)\n\n:::demo calculator\n:::\n\n:::figure no-such-image\n:::\n' };
+  const msgs = checkArticle(bad, lib([bad])).errors.map(e => e.msg).join('\n');
+  assert.match(msgs, /em dash/);
+  assert.match(msgs, /no-such-guide/);
+  assert.match(msgs, /must start with https/);
+  assert.match(msgs, /Demo "calculator"/);
+  assert.match(msgs, /no-such-image/);
+  const reserved = { ...a, slug: 'editorial', file: 'content/guides/editorial.md' };
+  assert.match(checkArticle(reserved, lib([reserved])).errors.map(e => e.msg).join(), /reserved/);
+});
+
+test('an approved guide cannot link to a guide that publishes later', () => {
+  const a = approve(blog());
+  const later = { ...approve(blog()), id: 'MSM-002', slug: 'later-guide', file: 'content/guides/later-guide.md', cta: { src: 'guide-later' }, publishAt: '2026-12-20T21:00:00-05:00' };
+  const linking = { ...a, body: a.body + '\nSee [the next one](guide:later-guide).\n' };
+  const errs = checkArticle(linking, lib([linking, later])).errors.map(e => e.msg).join();
+  assert.match(errs, /will not be live/);
+});
+
+test('the link index finds related guides, links in and out, and orphans', () => {
+  const a = blog(), b = { ...blog(), id: 'MSM-002', slug: 'opening-costs-guide', category: 'your-space', tags: ['startup costs'], body: 'See [suites](guide:esthetician-suite-rental-questions).\n\n## One\n' };
+  const rendered = { [a.slug]: renderBody(a, { demos }), [b.slug]: renderBody(b, { demos }) };
+  const idx = linkIndex([a, b], rendered);
+  assert.deepEqual(idx.in[a.slug], [b.slug]);
+  assert.deepEqual(idx.orphans, [b.slug]);
+  assert.equal(idx.related[a.slug][0], b.slug);
+  assert.deepEqual(idx.suggestions[b.slug].map(s => s.from), [a.slug], 'the older guide should link to the new one');
+});
+
+/* Routes */
+const env = origin => ({ PLAN_ORIGIN: origin, ASSETS: { fetch: async () => new Response('<h1>404 page</h1>', { status: 200 }) } });
+const TEST = 'https://test.medspamilestone.com', PROD = 'https://medspamilestone.com';
+const get = (origin, path, data, now) => { const url = new URL(origin + path); return handleGuides(new Request(url), env(origin), url, data, now); };
+const dataWith = article => {
+  const { data } = build({ now: Date.parse('2026-12-10T12:00:00Z') });
+  return { ...data, articles: data.articles.map(x => x.slug === article.slug ? { ...x, ...article } : x) };
+};
+
+test('a guide in review is hidden on the website and previewable on test only', async () => {
+  const { data } = build();
+  const slug = '/guides/esthetician-suite-rental-questions';
+  assert.equal((await get(PROD, slug, data)).status, 404);
+  assert.equal((await get(PROD, slug + '?preview=1', data)).status, 404, 'no preview on the website');
+  assert.equal((await get(PROD, '/guides', data)).status, 404, 'an empty library is not a page');
+  assert.equal((await get(PROD, '/guides/editorial', data)).status, 404);
+  const prev = await get(TEST, slug + '?preview=1', data);
+  assert.equal(prev.status, 200);
+  const html = await prev.text();
+  assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
+  assert.match(html, /class="g-preview"/);
+  assert.equal((await get(TEST, '/guides/editorial', data)).status, 200);
+  const feed = await (await get(PROD, '/guides/feed.json', data)).json();
+  assert.deepEqual(feed.guides, []);
+});
+
+test('an approved guide goes live at its publish time with full search tags', async () => {
+  const data = dataWith({ slug: 'esthetician-suite-rental-questions', status: 'approved', approval: { by: 'Luis Puello', date: '2026-12-12' } });
+  const at = Date.parse('2026-12-14T21:00:00-05:00'), slug = '/guides/esthetician-suite-rental-questions';
+  assert.equal((await get(PROD, slug, data, at - 60000)).status, 404, 'one minute before 9:00 PM ET');
+  const res = await get(PROD, slug + '?src=ig&utm_source=x', data, at);
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('Cache-Control'), /max-age=300/);
+  const html = await res.text();
+  assert.match(html, /<link rel="canonical" href="https:\/\/medspamilestone.com\/guides\/esthetician-suite-rental-questions">/, 'tracking parameters never change the canonical');
+  assert.match(html, /<meta name="robots" content="index, follow, max-image-preview:large">/);
+  assert.match(html, /<title>15 Questions to Ask Before Renting an Esthetician Suite \| Medspa Milestone<\/title>/);
+  assert.match(html, /property="og:image" content="https:\/\/medspamilestone.com\/images\/guides\/social\/esthetician-suite-rental-questions.jpg"/);
+  assert.equal((html.match(/<h1>/g) || []).length, 1);
+  const ld = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
+  const types = ld['@graph'].map(n => n['@type']);
+  assert.deepEqual(types, ['Organization', 'WebSite', 'Article', 'BreadcrumbList']);
+  const art = ld['@graph'][2];
+  assert.equal(art.headline, '15 Questions to Ask Before Renting an Esthetician Suite');
+  assert.equal(art.author.name, 'Luis Puello');
+  assert.equal(art.datePublished, '2026-12-14T21:00:00-05:00');
+  assert.ok(!('aggregateRating' in art) && !('review' in art), 'no invented ratings');
+  assert.match(html, /href="\/start\?src=guide-suite-rental&amp;at=final"/);
+  const map = await (await get(PROD, '/sitemap.xml', data, at)).text();
+  assert.match(map, /<loc>https:\/\/medspamilestone.com\/guides\/esthetician-suite-rental-questions<\/loc><lastmod>2026-12-14<\/lastmod>/);
+  assert.match(map, /<loc>https:\/\/medspamilestone.com\/start<\/loc>/);
+  const feed = await (await get(PROD, '/guides/feed.json', data, at)).json();
+  assert.equal(feed.guides[0].url, '/guides/esthetician-suite-rental-questions');
+  assert.equal((await get(PROD, '/guides', data, at)).status, 200);
+});
+
+test('old slugs move permanently, trailing slashes are trimmed, unknown guides are 404', async () => {
+  const data = dataWith({ slug: 'esthetician-suite-rental-questions', status: 'approved', approval: { by: 'Luis Puello', date: '2026-12-12' }, previousSlugs: ['suite-questions'] });
+  const now = Date.parse('2026-12-15T12:00:00Z');
+  const moved = await get(PROD, '/guides/suite-questions', data, now);
+  assert.equal(moved.status, 301);
+  assert.equal(moved.headers.get('Location'), PROD + '/guides/esthetician-suite-rental-questions');
+  assert.equal((await get(PROD, '/guides/esthetician-suite-rental-questions/', data, now)).status, 301);
+  assert.equal((await get(PROD, '/guides/nothing-here', data, now)).status, 404);
+  assert.equal((await get(PROD, '/guides/../start', data, now)).status, 404);
+});
+
+test('the suite demo uses the app engine wording, and the compare math matches the article', () => {
+  const room = readFileSync(new URL('../engine/parts/room.js', import.meta.url), 'utf8');
+  for (const q of SUITE_TOUR) assert.ok(room.includes("subject: () => '" + q.subject + "'"), q.subject + ' is the engine wording');
+  for (const id of ['utilities', 'laundry']) assert.deepEqual(SUITE_TOUR.find(q => q.id === id).choices, ['Included in rent', 'Costs extra', 'Need to confirm']);
+  assert.deepEqual(SUITE_TOUR.find(q => q.id === 'sink').choices, ['Already installed', 'Landlord pays to install', 'I pay to install', 'Need to confirm']);
+  const A = { rent: 1200, deposit: 1200, equipment: 3500 }, B = { rent: 1500, deposit: 1500, equipment: 500 };
+  // The article's tables: move in, six, nine and twelve months.
+  assert.deepEqual([1, 6, 9, 12].map(m => cash(A, m)), [5900, 11900, 15500, 19100]);
+  assert.deepEqual([1, 6, 9, 12].map(m => cash(B, m)), [3500, 11000, 15500, 20000]);
+  globalThis.window = undefined;
+  require('../public/guides.js');
+  const D = globalThis.MMGuideDemos;
+  assert.equal(D.cash(A, 6), cash(A, 6), 'the page and the compiler agree');
+  assert.equal(D.verdict(11900, 11000, 6), 'Suite B takes $900 less cash over 6 months.');
+  assert.equal(D.verdict(15500, 15500, 9), 'Both suites take the same cash over 9 months.');
+  const html = demos['suite-compare']('A | 1200 | 1200 | 3500\nB | 1500 | 1500 | 500\nmonths | 6');
+  assert.match(html, /data-out="A">\$11,900/);
+  assert.match(html, /Suite B takes \$900 less cash over 6 months/);
+});
+
+test('the compiled library has no error that blocks an approved guide', () => {
+  const { report, articles } = build();
+  for (const a of articles.filter(x => x.status === 'approved')) assert.deepEqual(report[a.slug].errors, [], a.slug);
+  for (const a of articles) assert.equal(a.error, undefined, a.file);
+});
+
+test('/start shows live guides only, as text, linking only into /guides', () => {
+  const start = readFileSync(new URL('../public/start.html', import.meta.url), 'utf8');
+  assert.match(start, /<section id="library" class="lib" hidden/);
+  assert.match(start, /<a href="\/guides" id="lib-foot" hidden>Guides<\/a>/);
+  assert.match(start, /\/\^\\\/guides\\\/\[a-z0-9-\]\+\$\/\.test\(g\.url\)/);
+  assert.ok(!/innerHTML/.test(start.slice(start.indexOf('Build 207: show up to three'))), 'cards are built with textContent');
+});

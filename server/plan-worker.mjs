@@ -1,3 +1,4 @@
+import { handleGuides, isGuidePath } from "./guides.mjs";
 import {membershipQuery,storePractice} from './practice-store.mjs';
 import '../public/blueprint-pdf.js';
 import {preference,setPreference,unsubscribe,runFollowUps} from "./test-followups.mjs";
@@ -207,6 +208,8 @@ const plan={async fetch(req,env,ctx){
  // The marketing site leads to the app and never serves the product itself. A link from an email keeps its #access part: browsers carry it across.
  if(env.APP_ORIGIN&&env.APP_ORIGIN!==url.origin&&req.method==="GET"&&PRODUCT_PATHS.includes(path))return new Response(null,{status:302,headers:{Location:env.APP_ORIGIN+path+url.search,"Cache-Control":"no-store"}});
  if(env.APP_HOME&&(path==="/"||path==="/index.html")&&req.method==="GET")return new Response(null,{status:302,headers:{Location:env.APP_HOME,"Cache-Control":"no-store"}});
+ // The Decision Library (Build 207): server-rendered guides, the feed /start reads and the sitemap.
+ if(isGuidePath(path))return handleGuides(req,env,url);
  if(path==="/api/mini-plan"||path==="/api/mini-plan/unsubscribe"){if(!ready(env,url))return json({error:"The Mini Plan is not open yet."},503);return handleMiniPlan(req,env,ctx,path,tools);}
  if(path.startsWith("/api/buy/")){if(!ready(env,url))return json({error:"Purchases are not open yet."},503);return handleBuy(req,env,ctx,path,tools);}
  if(!path.startsWith("/api/plan/")){const asset=await env.ASSETS.fetch(req);if(path==="/assessment.html"||path==="/assessment"){const headers=new Headers(asset.headers);headers.set("Referrer-Policy","no-referrer");headers.set("Cache-Control","no-store");headers.set("X-Content-Type-Options","nosniff");headers.set("X-Frame-Options","SAMEORIGIN");headers.set("Content-Security-Policy","frame-ancestors 'self'");return new Response(asset.body,{status:asset.status,headers});}return asset;}

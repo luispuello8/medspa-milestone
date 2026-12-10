@@ -3188,3 +3188,18 @@ The sheet script rewrote #mini-lede with the old Mini Plan line when it opened. 
 ### Claude | Build 205: Lu's headshot in the founder story (December 10)
 
 Source: Lu's Downloads, Favorite-Aragon-Headshot-...-2026-12-10-21.jpeg (1792x2176), cropped square on the face to public/images/start/founder-lu.webp (240px). .founder-photo 72 to 84px. Words still a draft (tag now says words). When Lu confirms: drop the tag and #why-team, remove FOUNDER_DRAFT_HOSTS.
+
+### Claude | Build 206: Lu's refund policy and business details (December 10)
+
+`public/refund.html` is Lu's text word for word. `privacy.html` and `terms.html`: "run by Luis Puello, as a sole proprietor. Medspa Milestone is the brand name." Marks left for Lu: [Mailing address], [Effective date], [Governing law state], [Data retention after access ends], [Mini Plan data retention]. No LLC or registered-business wording anywhere.
+
+### Claude | Build 207: the Decision Library (December 10)
+
+Lu: "i want chat to do the research and all of that, you design the nice layout on brand with the landing page", plus ChatGPT's SEO, media and publishing specification. ChatGPT writes `content/guides/<slug>.md`; Claude owns the system and the design. Read `docs/marketing/decision-library.md` first, then `publishing-workflow.md` (the sheet ChatGPT follows).
+
+- **Routes** (`server/guides.mjs`, wired before the API in `plan-worker.mjs`): `/guides`, `/guides/<slug>`, `/guides/feed.json`, `/guides/editorial` (test only), `/sitemap.xml` (static file removed). `run_worker_first` gained `/guides`, `/guides/*`, `/sitemap.xml` in all three wrangler files. Live = status approved + approval recorded + publishAt passed; 404 otherwise; `?preview=1` only off production.
+- **Compile**: `npm run guides:compile` writes `server/guides-data.mjs` (generated). `guides:check` fails on errors in approved guides or stale data. `guides:media` needs PLAYWRIGHT_MODULE. `guides:sources` is a network check.
+- **Demos** (`server/guides-demos.mjs` + `public/guides.js`): suite-tour (engine wording, test-locked to `engine/parts/room.js`), suite-compare (deposit + setup + rent x months, new arithmetic, matches Blog 001's tables).
+- **/start**: `#library` strip between the FAQ and the final CTA, `#lib-foot` footer link; both hidden until the feed lists a live guide. `/start?preview=1` on test shows drafts.
+- **Blog 001** (`esthetician-suite-rental-questions.md`, status review, publishAt 2026-12-14 21:00 ET, owner ChatGPT). My edits to ChatGPT's draft: tightened sentences; Q4 cites Rhode Island's actual rule (hot and cold water, separate clean linen storage); Q6 uses Rhode Island's verified "license for a specific address" instead of the unverified Massachusetts location claim. The Massachusetts sink sentence stays, cited, with the source marked needs-review (mass.gov refuses automated reads): ChatGPT must confirm or soften it before approval.
+- **Tests** `tests/guides.test.mjs` (11), `tests/browser/guides.cjs` (writes `content/guides/qa.json`; passed at 320, 375, 1280 locally).
