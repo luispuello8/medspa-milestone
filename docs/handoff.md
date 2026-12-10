@@ -3220,3 +3220,9 @@ Lu: "cut lock ... greyscale them ... guided to click the Ultra Gentle and add it
 - **Ember** (`ember-tour.js`): in the demo the foundation act is skipped, `x0` greets on Today, `x7` points at Face Reality, s5/s8 point only at the path, o3/o5 speak about the example bills and break-even (`ui.demo.breakEven()`), and after Money the tour stops (`demo-end`). Steps with `demo:true` show only in the demo, `full:true` only in the app.
 - **Example bills and closing card** (`companion/demo-guide.js`, new): `G.setCost` as her own estimates (rent 1200/mo, insurance 720/yr, license renewals 120/yr, website 16/mo; utilities skipped) once per demo; when the Money candle lights, a card from `G.profits` (treatment, price, minutes, leaves, breakEvenPerWeek, fixedMonthly) plus catalog counts, and `{ev:'done'}` to the page.
 - **/start**: `#try-done` shows her result under the app; the "dozen places" section (`.dz`, `#one-plan`) replaces Section 2 (One calm workspace) and Section 4 (the spreadsheet comparison); tracking demo-done, buy-dozen.
+
+### Claude | Build 210: /start phone polish for the demo (December 10)
+
+- `.try-bar button` and `.try-bar-note` used `font:700 14px/1 inherit`, which browsers drop (inherit cannot sit in the shorthand), so the buttons grew and cut "Example practice". Now plain properties.
+- Tailwind's base makes every `svg` a block: `.try-list .lk svg` is inline-block again.
+- `close()` of the phone sheet scrolls to `#try-done` when she finished the demo.

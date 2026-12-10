@@ -16,6 +16,30 @@
   },
   "builds": [
     {
+      "build": 210,
+      "date": "2026-12-10",
+      "by": "Claude",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "title": "/start phone polish for the demo",
+      "review": "founder",
+      "whatsNew": [
+        "On phones the demo bar fits: Back, Example practice, Get the app · $89 (its font rule was being ignored).",
+        "The locked Your Opening Plan PDF line stays on one line.",
+        "Back to the page after the demo brings her result card into view."
+      ],
+      "known": [
+        "The emotional section uses our own drawings; Lu to approve the wording of the pieces (notes, saved posts, tabs, landlord text).",
+        "The email card still cannot send on test until Turnstile accepts the test host.",
+        "Production app and website unchanged."
+      ],
+      "toTest": [
+        "On a phone, tap Try the app: the top bar reads Back, Example practice, Get the app · $89 in full.",
+        "Finish the demo and tap Back: your result card is in view."
+      ]
+    },
+    {
       "build": 209,
       "date": "2026-12-10",
       "by": "Claude",
