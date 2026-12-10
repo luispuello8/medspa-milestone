@@ -3080,3 +3080,7 @@ Checks: 868 unit tests, guide and release validation, and the /start walk in Chr
 ### Claude | Build 188: /start hero polish (December 9)
 
 **Spec** Lu asked what I think of ChatGPT's 5 hero tweaks. Done: full-width card button (the link needed display:block), the app's treatment pictures as 112 px WebP thumbnails in public/images/start/thumb-*.webp, shorter subhead (no paragraph over two lines on a phone). Not done: a drag cue after her first move (the pill already says it before), GlossGenius / Vagaro $48 (two brands, one price: not accurate) and Apple Pay ready (not true until the Stripe link is live).
+
+### Claude | Build 189: smooth sliders and button spacing on /start (December 9)
+
+**Spec** Lu: "slider dragging not clean and smooth at all" and the spacing under the hero button. Cause 1: renderProfitsCard rebuilt the three rows with innerHTML on every input event, replacing the range input mid-drag. Now rows are built once per Day / Week / Month view and a drag updates the labels and values in place (rowValue). Slider: 28 px touch area, 5 px track drawn inside, 22 px knob. Cause 2: the design's buttons became links for ?src=, and inline links lose their box; a.btn-plum is inline-block now. start-page.cjs adds a real drag (fails on Build 188 with "the slider was replaced mid-drag") and runs in WebKit with ENGINE=webkit.

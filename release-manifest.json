@@ -16,6 +16,26 @@
   },
   "builds": [
     {
+      "build": 189,
+      "date": "2026-12-09",
+      "by": "Claude",
+      "title": "Smooth sliders and button spacing on /start",
+      "review": "founder",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "Sliders on the Profits card drag smoothly: a drag only updates the numbers, so the slider under her finger is never redrawn mid-drag. The knob is a bit bigger and the touch area is taller.",
+        "Every $89 button has its full button box again: room under the hero button for “One payment · 12 months of access · No subscription”, and the hero button spans the phone screen."
+      ],
+      "known": [
+        "Not live on medspamilestone.com yet."
+      ],
+      "toTest": [
+        "On your phone, drag each slider slowly and fast: the number and the top total follow your finger."
+      ]
+    },
+    {
       "build": 188,
       "date": "2026-12-09",
       "by": "Claude",

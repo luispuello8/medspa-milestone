@@ -5,7 +5,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
+const pw = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core'), webkit = process.env.ENGINE === 'webkit';
 const assets = path.resolve(__dirname, '../../public');
 const shots = process.env.SHOTS || '';
 
@@ -61,6 +61,19 @@ async function check(browser, width) {
   assert.match(await head.textContent(), /^\+\$/, 'four facials a week covers the sample bills');
   assert.match(await page.locator('#net-banner-pill').textContent(), /Bills covered/);
 
+  // One real drag across a slider: it stays the same element under her finger and the card follows to the end.
+  const range = page.getByRole('slider', {name: 'Glownar Hydro Facial visits'});
+  const handle = await range.elementHandle();
+  const box = await range.boundingBox();
+  await page.mouse.move(box.x + box.width * 0.1, box.y + box.height / 2);
+  await page.mouse.down();
+  for (let k = 1; k <= 12; k++) await page.mouse.move(box.x + box.width * (0.1 + 0.92 * k / 12), box.y + box.height / 2);
+  await page.mouse.up();
+  assert.equal(await handle.evaluate(e => e.isConnected), true, 'the slider was replaced mid-drag');
+  assert.equal(await range.inputValue(), '10');
+  assert.equal(await head.textContent(), net([4, 10, 1]));
+  assert(box.height >= 24, 'slider touch area: ' + box.height);
+
   // Month view names this month and its working days.
   await page.locator('#tf-btn-month').click();
   const now = new Date(), month = now.toLocaleDateString('en-US', {month: 'long'});
@@ -77,7 +90,7 @@ async function check(browser, width) {
 }
 
 (async () => {
-  const browser = await chromium.launch({channel: process.env.PW_CHANNEL || undefined});
+  const browser = webkit ? await pw.webkit.launch() : await pw.chromium.launch({channel: process.env.PW_CHANNEL || undefined});
   try {
     for (const width of [320, 375, 430, 820, 1280]) {
       await check(browser, width);

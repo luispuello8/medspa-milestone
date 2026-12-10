@@ -121,6 +121,8 @@
       color: #FFFFFF;
       transition: background-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
     }
+    /* The buy buttons are links (so ?src= rides along); give them a button's box so padding and spacing hold. */
+    a.btn-plum { display: inline-block; text-align: center; }
     .btn-plum:hover {
       background-color: var(--plum-hover);
       transform: translateY(-1px);
@@ -135,29 +137,32 @@
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 5px;
-      border-radius: 999px;
-      background: #E8E3DE;
+      height: 28px;
+      background: transparent;
       outline: none;
       cursor: pointer;
+      touch-action: pan-y;
+      -webkit-tap-highlight-color: transparent;
     }
+    input[type="range"].lux-slider::-webkit-slider-runnable-track { height: 5px; border-radius: 999px; background: #E8E3DE; }
+    input[type="range"].lux-slider::-moz-range-track { height: 5px; border-radius: 999px; background: #E8E3DE; }
 
     input[type="range"].lux-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 18px;
-      height: 18px;
+      width: 22px;
+      height: 22px;
+      margin-top: -8.5px;
       border-radius: 50%;
       background: #FFFFFF;
       border: 2.5px solid #541E32;
       box-shadow: 0 2px 6px rgba(20, 17, 18, 0.18);
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     input[type="range"].lux-slider::-moz-range-thumb {
-      width: 18px;
-      height: 18px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       background: #FFFFFF;
       border: 2.5px solid #541E32;
@@ -964,6 +969,13 @@
       renderProfitsCard();
     }
 
+    // What a row's slider and label show in the current Day / Week / Month view.
+    function rowValue(svc) {
+      if (state.timeframe === "week") return {val: Math.round(svc.weeklyVisits), unit: "/wk"};
+      if (state.timeframe === "month") return {val: Math.round(svc.weeklyVisits * WEEKS_PER_MONTH), unit: "/mo"};
+      return {val: Number((svc.weeklyVisits / DAYS_PER_WEEK).toFixed(1)), unit: "/day"};
+    }
+
     function renderProfitsCard() {
       let monthlySales = 0;
       let monthlySupplies = 0;
@@ -1018,6 +1030,16 @@
 
       // Render 3 Compact Slim Service Rows
       const container = document.getElementById("service-sliders-container");
+      if (container.dataset.tf === state.timeframe && container.children.length) {
+        // Same view: update the numbers in place, so the slider under her finger is never replaced mid-drag.
+        state.services.forEach(svc => {
+          const row = container.querySelector('[data-row="' + svc.id + '"]'), v = rowValue(svc);
+          row.querySelector("[data-val]").textContent = v.val + v.unit;
+          const r = row.querySelector('input[type="range"]');
+          if (String(r.value) !== String(v.val)) r.value = v.val;
+        });
+      } else {
+      container.dataset.tf = state.timeframe;
       container.innerHTML = state.services.map(svc => {
         const margin = svc.price - svc.supplies;
         let displayVal, maxVal, stepVal, unitSuffix;
@@ -1039,7 +1061,7 @@
         }
 
         return `
-          <div class="rounded-2xl bg-[#FCFBF9] border border-[#E8E3DE] px-3.5 py-2.5">
+          <div data-row="${svc.id}" class="rounded-2xl bg-[#FCFBF9] border border-[#E8E3DE] px-3.5 py-2.5">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2.5 min-w-0">
                 <img src="${svc.img}" width="36" height="36" alt="" class="rounded-full shrink-0" style="width:36px;height:36px;object-fit:cover;border:1px solid #E8E3DE" />
@@ -1051,7 +1073,7 @@
                   </div>
                 </div>
               </div>
-              <div class="text-xs font-bold text-[#541E32] shrink-0">${displayVal}${unitSuffix}</div>
+              <div data-val class="text-xs font-bold text-[#541E32] shrink-0">${displayVal}${unitSuffix}</div>
             </div>
 
             <div class="mt-2 flex items-center gap-2">
@@ -1071,6 +1093,7 @@
           </div>
         `;
       }).join("");
+      }
 
       // Update Collapsible Receipt
       document.getElementById("receipt-sales-label").textContent = `Sales · ${totalMonthlyVisits} visits`;
