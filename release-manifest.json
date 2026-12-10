@@ -16,6 +16,25 @@
   },
   "builds": [
     {
+      "build": 204,
+      "date": "2026-12-10",
+      "by": "Claude",
+      "title": "The free plan sheet describes the 7 pages",
+      "review": "internal",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "whatsNew": [
+        "The free plan sheet on /start now lists the 7 pages for her practice, instead of the old Mini Plan line."
+      ],
+      "known": [
+        "Test only."
+      ],
+      "toTest": [
+        "Open the free plan link on test /start: the sheet names your practice and the 7 pages."
+      ]
+    },
+    {
       "build": 203,
       "date": "2026-12-10",
       "by": "Claude",

@@ -1563,7 +1563,7 @@
       }
       function show() {
         var sc = SCENARIOS[state.scenario], week = Math.round(state.services.reduce(function (t, x) { return t + x.weeklyVisits; }, 0) * 10) / 10;
-        document.getElementById("mini-lede").textContent = sc.label + " at " + week + " visits a week: your bills, what you would keep, the visits that cover them, and your first three steps.";
+        document.getElementById("mini-lede").textContent = "7 printable pages for your " + sc.label.toLowerCase() + " at " + week + " visits a week: your numbers, an opening budget at checked prices, your road, a suite tour sheet and a safety starter.";
         form.hidden = false; document.getElementById("mini-done").hidden = true; msg.textContent = "";
         last = document.activeElement; sheet.hidden = false; document.body.style.overflow = "hidden";
         challenge();
