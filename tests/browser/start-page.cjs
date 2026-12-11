@@ -73,7 +73,11 @@ async function check(browser, width) {
   const order = await page.evaluate(() => [...document.querySelectorAll('main > section')].slice(0, 4).map(x => x.id || x.className));
   assert.match(order[0], /resp-hero-pad/, 'the hero with the calculator comes first');
   assert.deepEqual(order.slice(1), ['one-plan', 'try', 'qs']);
-  assert.match(await page.locator('.qs h2').innerText(), /^What else it handles for you/);
+  // Build 214: Lu's header stays on the questions.
+  assert.match(await page.locator('.qs h2').innerText(), /^You learned how to treat clients\.\s+But who taught you how to open your own business\?$/);
+  // Build 214: everything in one plan is the real app's My Road.
+  assert.equal(await page.locator('.dz-shot img').getAttribute('src'), '/images/start/app-road.webp');
+  assert.equal(await page.locator('.dz-bit .dz-ico').count(), 6);
   assert.equal(await page.locator('.qs-q').count(), 4);
   assert.equal(await page.locator('.qs-card:visible').count(), 1, 'one answer open at a time');
   const visibleImages = async () => {

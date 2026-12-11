@@ -3221,6 +3221,14 @@ Lu: "cut lock ... greyscale them ... guided to click the Ultra Gentle and add it
 - **Example bills and closing card** (`companion/demo-guide.js`, new): `G.setCost` as her own estimates (rent 1200/mo, insurance 720/yr, license renewals 120/yr, website 16/mo; utilities skipped) once per demo; when the Money candle lights, a card from `G.profits` (treatment, price, minutes, leaves, breakEvenPerWeek, fixedMonthly) plus catalog counts, and `{ev:'done'}` to the page.
 - **/start**: `#try-done` shows her result under the app; the "dozen places" section (`.dz`, `#one-plan`) replaces Section 2 (One calm workspace) and Section 4 (the spreadsheet comparison); tracking demo-done, buy-dozen.
 
+### Claude | Build 214: /start header kept, dozen places cards, the real My Road (December 10)
+
+**Spec** Lu: "keep my header!" (the questions' header, removed in 213), and for the dozen places: "icons that are relatable like the excel icon, the website tab, iphone tab, and bigger to be like yes".
+
+**Built** In `public/start.html`: the questions' eyebrow, h2 and sub are back above the four questions (`.qs-pick` now reads "Tap one to see how the app handles it."). Each `.dz-bit` has an `i.dz-ico` tile (our own colors and glyphs: note, bookmark, sheet grid, browser window, chat bubble, PDF), bigger type (15 px on laptops), and a body that looks like the thing: `.dz-pics`, `.dz-sheet` (A/B columns, ???, #REF!), `.dz-tabs`, `.dz-msg`. `.dz-app` (a drawn card) is replaced by `figure.dz-shot` with `/images/start/app-road.webp`, the app's My Road from the example practice after the demo path (Services, Menu and Money lit).
+
+**Tests** `tests/browser/start-page.cjs`: the header text, the My Road screen, six tiles. Edge at 320, 375, 430, 820, 1280.
+
 ### Claude | Build 213: /start shows the real app, one column on laptops (December 10)
 
 **Spec** Lu: "the demo needs to look like the app, where is the logo, where are the tabs on the bottom ... what they are buying is the app", "that has to be priority number one: everything they see is actually what they get ... but the header and checkmarks are great", "desktop should also be stacked, not side by side ... humans read up and down", and the new order (header, dozen places, app, questions) from the picture.

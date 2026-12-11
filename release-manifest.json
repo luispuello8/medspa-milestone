@@ -16,6 +16,29 @@
   },
   "builds": [
     {
+      "build": 214,
+      "date": "2026-12-10",
+      "by": "Claude",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "title": "/start: your header back, bigger dozen places cards, the real My Road",
+      "review": "founder",
+      "whatsNew": [
+        "Your header is back on the questions: The part nobody taught you. You learned how to treat clients. But who taught you how to open your own business?",
+        "The dozen places cards are bigger, each with an app-like tile people know: a yellow note, a saved-posts grid, a green spreadsheet (with #REF!), a browser with 23 tabs, a text from the landlord and a red PDF. Our own drawings, no real app logos.",
+        "Everything in one plan is now the real app: My Road with the Services, Menu and Money candles lit and every step in order, with the logo and tabs."
+      ],
+      "known": [
+        "The demo still ends on Money; ending on her menu (vision and menu, Circadia and the other lines locked) comes next.",
+        "Production app and website unchanged."
+      ],
+      "toTest": [
+        "On your phone, scroll to Your dream is in a dozen different places: six cards you recognize at a glance, then the real My Road screen.",
+        "Further down, the four questions open under your header."
+      ]
+    },
+    {
       "build": 213,
       "date": "2026-12-10",
       "by": "Claude",
