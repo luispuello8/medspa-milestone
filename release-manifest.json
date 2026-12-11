@@ -16,6 +16,29 @@
   },
   "builds": [
     {
+      "build": 223,
+      "date": "2026-12-11",
+      "by": "Claude",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "title": "/start: \"Open the app.\" starts its own line in the demo heading",
+      "review": "founder",
+      "whatsNew": [
+        "/start, \"Don't take our word for it. Open the app.\": \"Open the app.\" now always starts the second line, on every screen size.",
+        "The first sentence breaks evenly and \"it.\" never sits alone on a line."
+      ],
+      "known": [
+        "Checked in Edge at seven sizes from 320 to 1920 wide. Not yet seen on a real phone.",
+        "In the Safari engine test a jump link to the middle of the page (/start#try) can stop short. The page did the same before Build 222. Not yet checked on a real iPhone.",
+        "The link says Mini Opening Plan; the sheet, the email and the PDF say Starter Opening Plan. One name is needed (Lu to pick).",
+        "The free plan still cannot send on test until the test address is added to Turnstile (on Lu's list)."
+      ],
+      "toTest": [
+        "Open test.medspamilestone.com/start and scroll to \"Don't take our word for it.\" Is \"Open the app.\" on its own line on your phone and on your laptop?"
+      ]
+    },
+    {
       "build": 222,
       "date": "2026-12-11",
       "by": "Claude",

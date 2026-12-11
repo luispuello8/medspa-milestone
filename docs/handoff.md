@@ -3221,6 +3221,14 @@ Lu: "cut lock ... greyscale them ... guided to click the Ultra Gentle and add it
 - **Example bills and closing card** (`companion/demo-guide.js`, new): `G.setCost` as her own estimates (rent 1200/mo, insurance 720/yr, license renewals 120/yr, website 16/mo; utilities skipped) once per demo; when the Money candle lights, a card from `G.profits` (treatment, price, minutes, leaves, breakEvenPerWeek, fixedMonthly) plus catalog counts, and `{ev:'done'}` to the page.
 - **/start**: `#try-done` shows her result under the app; the "dozen places" section (`.dz`, `#one-plan`) replaces Section 2 (One calm workspace) and Section 4 (the spreadsheet comparison); tracking demo-done, buy-dozen.
 
+### Claude | Build 223: "Open the app." starts its own line (December 11)
+
+Lu, with a screenshot of the heading breaking as "Don't take our word for it. Open / the app.": "open should be on the second line here so it looks right".
+
+Only `public/start.html` changed (LF only, no em dash). In `#try-title` the second sentence is a `span.try-l2` (`display:block`), "for it." is a `span.try-nw` (`white-space:nowrap`) so "it." never sits alone, and `.try h2` has `text-wrap:balance`. The Build 222 reveal still brings the heading in line by line and puts it back exactly as written (the spans survive, because the reveal only wraps text nodes).
+
+Checked with this file served over the live test site, Edge, at 320, 390, 768, 810, 960, 1280 and 1920 wide: "Open the app." is on its own single line, "for it." stays together, the heading is restored after the reveal, no sideways scroll, no errors. Not seen on a real phone.
+
 ### Claude | Build 222: /start reveals itself as she scrolls (December 11)
 
 Lu: "on the landing page I want this nice cinematic roll feature, like going down where everything pops up, but when it does it just feels elegant; feels like you've been to a lot of landing pages but this one feels luxurious."

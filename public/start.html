@@ -414,7 +414,9 @@
     /* Build 208: the real app, tried on the page (companion?demo=1, see public/companion/demo-mode.js). */
     #try{scroll-margin-top:16px}
     .try{max-width:72rem;margin:0 auto;padding:48px 20px 40px;display:grid;gap:26px;align-items:center}
-    .try h2{font-size:34px;line-height:1.08;font-weight:600;color:#141112;margin:10px 0 10px}
+    .try h2{font-size:34px;line-height:1.08;font-weight:600;color:#141112;margin:10px 0 10px;text-wrap:balance}
+    /* Build 223 (Lu: "open should be on the second line"): "Open the app." always starts its own line, and "it." never sits alone. */
+    .try-l2{display:block}.try-nw{white-space:nowrap}
     .try-sub{font-size:16px;line-height:1.55;color:#5F585B;max-width:34rem;margin:0}
     .try-list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
     .try-list li{display:grid;grid-template-columns:5.4em 1fr;gap:10px;align-items:baseline;font-size:15px;line-height:1.45;color:#2A1D23}
@@ -975,7 +977,7 @@
       <section id="try" class="try" aria-labelledby="try-title">
         <div>
           <div class="qs-eyebrow" data-rv="soft">The real app · Free to try</div>
-          <h2 id="try-title" class="font-serif-ed" data-rv="words">Don’t take our word for it. Open the app.</h2>
+          <h2 id="try-title" class="font-serif-ed" data-rv="words">Don’t take our word <span class="try-nw">for it.</span> <span class="try-l2">Open the app.</span></h2>
           <p class="try-sub" data-rv>This is the real app with a made-up practice. Pick a facial, open a real product line, and put it on your menu at your own price. Ember shows you how.</p>
           <ul class="try-list">
             <li data-rv="soft"><b>Vision</b> Pick the service you dream of offering</li>
