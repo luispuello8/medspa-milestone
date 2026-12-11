@@ -16,6 +16,33 @@
   },
   "builds": [
     {
+      "build": 213,
+      "date": "2026-12-10",
+      "by": "Claude",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "title": "/start: the real app in every phone, one column on laptops",
+      "review": "founder",
+      "whatsNew": [
+        "The four questions show the real app: Money To open, Suite B with its tour questions, My Suite safety, and Today, each with the logo on top and the tabs at the bottom (taken from the app's example practice). Your quotes and checkmarks stay.",
+        "New order: the header, then Your dream is in a dozen different places, then Open the app, then the four questions.",
+        "No second header: the questions open with What else it handles for you.",
+        "Laptops read top to bottom like the phone: one column for the header and money card, the feeling, the app and the questions. Each answer opens under its question."
+      ],
+      "known": [
+        "The dozen places cards still use small icons; bigger, recognizable look-alike icons come next.",
+        "The demo still ends on Money; ending on her menu (vision and menu, Circadia and the other lines locked) comes after.",
+        "On the smallest phones (320 px) the bill tags hide so the first slider stays above the fold; the total stays.",
+        "Production app and website unchanged."
+      ],
+      "toTest": [
+        "On a laptop, open /start: one column, the money card under the headline.",
+        "Scroll: the dozen places, then Open the app, then the four questions.",
+        "Open each question: a real app screen with the logo and the tabs."
+      ]
+    },
+    {
       "build": 212,
       "date": "2026-12-10",
       "by": "Claude",

@@ -34,6 +34,8 @@ async function check(browser, width) {
     const url = new URL(r.request().url());
     if (url.origin !== origin) return /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname) ? r.continue() : r.abort();
     if (url.pathname === '/mm-analytics.js') return r.fulfill({status: 200, contentType: 'text/javascript', body: ''});
+    // Build 207: the worker serves the guides feed; with no live guide the library stays hidden.
+    if (url.pathname === '/guides/feed.json') return r.fulfill({status: 200, contentType: 'application/json', body: '{"guides":[]}'});
     const file = path.join(assets, url.pathname === '/start' ? 'start.html' : url.pathname);
     return fs.existsSync(file) && fs.statSync(file).isFile() ? r.fulfill({path: file}) : r.fulfill({status: 404, body: ''});
   });
@@ -63,16 +65,15 @@ async function check(browser, width) {
     await page.evaluate(() => window.scrollTo(0, 0));
   } else assert(await page.locator('#top-buy').isVisible(), 'header button');
   assert.equal(await page.locator('.top-nav').isVisible(), desktop);
-  assert.equal(await page.locator('.pts-top').isVisible(), desktop);
-  assert.equal(await page.locator('.pts-under').isVisible(), !desktop);
+  // Build 213: one column at every width, the selling points under the card.
+  assert.equal(await page.locator('.pts-top').isVisible(), false);
+  assert.equal(await page.locator('.pts-under').isVisible(), true);
 
-  // Build 192: the calculator is the header; her questions come right after it.
-  const order = await page.evaluate(() => [...document.querySelectorAll('main > section')].slice(0, 2).map(x => x.className));
+  // Build 213: the header, the feeling (a dozen places), the real app, then her questions.
+  const order = await page.evaluate(() => [...document.querySelectorAll('main > section')].slice(0, 4).map(x => x.id || x.className));
   assert.match(order[0], /resp-hero-pad/, 'the hero with the calculator comes first');
-  assert.match(order[1], /\bqs\b/, 'the questions come second');
-  assert.match(await page.locator('.qs h2').innerText(), /^You learned how to treat clients\.\s+But who taught you how to open your own business\?$/);
-  await page.locator('.bridge-art').scrollIntoViewIfNeeded();
-  await page.waitForFunction(() => document.querySelector('.bridge-art').classList.contains('seen'));
+  assert.deepEqual(order.slice(1), ['one-plan', 'try', 'qs']);
+  assert.match(await page.locator('.qs h2').innerText(), /^What else it handles for you/);
   assert.equal(await page.locator('.qs-q').count(), 4);
   assert.equal(await page.locator('.qs-card:visible').count(), 1, 'one answer open at a time');
   const visibleImages = async () => {
@@ -83,12 +84,10 @@ async function check(browser, width) {
   for (const id of ['landlord', 'safety', 'order', 'cost']) {
     await page.locator('#qs-t-' + id).click();
     assert.equal(await page.locator('#qs-t-' + id).getAttribute('aria-expanded'), 'true');
-    // Build 195: on phones and tablets the answer opens right under its question, the app screen before the button.
-    if (!desktop) {
-      assert.equal(await page.locator('#qs-p-' + id).evaluate(p => p.previousElementSibling.id), 'qs-t-' + id);
-      const [sim, buy] = await Promise.all([page.locator('#qs-p-' + id + ' .sim').boundingBox(), page.locator('#qs-p-' + id + ' .qs-buy').boundingBox()]);
-      assert(sim.y < buy.y, 'app screen before the button');
-    }
+    // Build 195, and Build 213 on laptops too: the answer opens right under its question, the real app screen before the button.
+    assert.equal(await page.locator('#qs-p-' + id).evaluate(p => p.previousElementSibling.id), 'qs-t-' + id);
+    const [shot, buy] = await Promise.all([page.locator('#qs-p-' + id + ' .qs-shot img').boundingBox(), page.locator('#qs-p-' + id + ' .qs-buy').boundingBox()]);
+    assert(shot.y < buy.y, 'app screen before the button');
     assert.equal(await page.locator('.qs-card:visible').count(), 1);
     assert(await page.locator('#qs-p-' + id).isVisible(), id + ' answer hidden');
     assert.deepEqual(await visibleImages(), [], 'images that did not load with ' + id + ' open');
@@ -96,24 +95,10 @@ async function check(browser, width) {
   }
   await page.evaluate(() => window.scrollTo(0, 0));
 
-  // Build 194: each answer is a working copy of the app she can use.
-  await page.locator('#qs-t-cost').click();
-  await page.locator('#sim-cost .sim-own').first().click();
-  assert.equal(await page.locator('#sim-cost-total').textContent(), '$840');
-  assert.match(await page.locator('#sim-cost-msg').textContent(), /You keep \$650/);
-  await page.locator('#qs-t-landlord').click();
-  await page.locator('#sim-landlord .sim-q.open .sim-chips button').first().click();
-  assert.equal(await page.locator('#sim-ll-count').textContent(), '1 of 4 answered');
-  assert.match(await page.locator('#sim-landlord .sim-q.open .sim-qt').textContent(), /utilities/);
-  await page.locator('#qs-t-safety').click();
-  await page.locator('#sim-sf-btn').click();
-  assert.equal(await page.locator('#sim-sf-left').textContent(), '5');
-  assert.match(await page.locator('#sim-sf-src').textContent(), /CDC/);
-  await page.locator('#qs-t-order').click();
-  await page.locator('#sim-od-btn').click();
-  assert.equal(await page.locator('#sim-od-title').textContent(), 'What kind of space fits your start?');
-  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, 'sideways scroll in the app copies');
-  await page.evaluate(() => window.scrollTo(0, 0));
+  // Build 213 (Lu: "everything they see is actually what they get"): each answer shows the real app's own screen.
+  assert.deepEqual(await page.locator('.qs-shot img').evaluateAll(l => l.map(i => i.getAttribute('src'))),
+    ['/images/start/app-to-open.webp', '/images/start/app-suite-b.webp', '/images/start/app-safety.webp', '/images/start/app-today.webp']);
+  assert.equal(await page.locator('.sim, .bridge').count(), 0, 'no drawn copies of the app');
 
   // Buy buttons: her source rides along to the free start.
   const hrefs = await page.locator('[data-buy]').evaluateAll(as => as.map(a => a.getAttribute('href')));
@@ -123,12 +108,10 @@ async function check(browser, width) {
   // Each sample practice: its tab, its bills (always open, adding up to the total shown) and its starting number.
   const head = page.locator('#net-banner-headline'), bills = page.locator('#bills-box');
   assert.equal(await page.locator('.sc-tab').count(), 3);
-  // Phones and tablets: the bills fold into one row; a tap opens them. Desktop always shows them.
-  if (!desktop) {
-    assert.equal(await page.locator('#bills-toggle').getAttribute('aria-expanded'), 'false');
-    assert.equal(await page.locator('#bills-list').isVisible(), false, 'bills folded');
-    await page.locator('#bills-toggle').click();
-  }
+  // The bills fold into one row; a tap opens them. Build 211: laptops fold them too, opened from + N more in the header.
+  assert.equal(await page.locator('#bills-toggle').getAttribute('aria-expanded'), 'false');
+  assert.equal(await page.locator('#bills-list').isVisible(), false, 'bills folded');
+  if (desktop) await page.locator('[data-bt=banner] button.bt-tag').click(); else await page.locator('#bills-toggle').click();
   assert.equal(await page.locator('#bills-toggle').getAttribute('aria-expanded'), 'true');
   assert(await page.locator('#bills-list').isVisible(), 'bills open');
   for (const id of ['solo', 'boutique', 'advanced']) {
@@ -174,24 +157,10 @@ async function check(browser, width) {
   assert.equal(await head.textContent(), net('boutique', [4, 10, 1]));
   assert(box.height >= 24, 'slider touch area: ' + box.height);
 
-  // Desktop: the road to opening shows its 7 milestones, and a tap shows what she decides there.
-  if (width >= 1024) {
-    assert.equal(await page.locator('.road-step').count(), 7);
-    await page.locator('.road-step').nth(4).click();
-    assert.match(await page.locator('#road-line').textContent(), /landlord/);
-  } else assert.equal(await page.locator('.road-mini').isVisible(), false, 'the road waits for desktop');
+  // Build 213: one column at every width, like the phone; the small road card is not shown.
+  assert.equal(await page.locator('.road-mini').isVisible(), false);
 
-  // Build 193: one decision connects to the next.
-  await page.locator('#ch-signature').scrollIntoViewIfNeeded();
-  await page.locator('#ch-signature').click();
-  assert.equal(await page.locator('#ch-signature').getAttribute('aria-checked'), 'true');
-  assert.equal(await page.locator('#ch-n').textContent(), '$100');
-  assert.equal(await page.locator('#ch-gear').textContent(), 'None needed');
-  await page.locator('#ch-hydro').click();
-  assert.equal(await page.locator('#ch-n').textContent(), '$140');
-  assert.equal(await page.locator('#ch-gear').textContent(), '+$1,999 est.');
-  assert.match(await page.locator('#ch-name').textContent(), /Hydro Facial/);
-  assert.equal(await page.locator('.pdf-toc li').count(), 6, 'the six plan parts, shown once in the PDF picture');
+  // The chain and the PDF picture left the page in Build 208.
   assert.equal(await page.locator('#why-team').isVisible(), true, 'the founder draft stays off every host but test');
   assert.equal(await page.locator('#why-founder').isVisible(), false);
   assert.deepEqual(await visibleImages(), [], 'images that did not load in the new sections');

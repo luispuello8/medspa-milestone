@@ -3221,6 +3221,14 @@ Lu: "cut lock ... greyscale them ... guided to click the Ultra Gentle and add it
 - **Example bills and closing card** (`companion/demo-guide.js`, new): `G.setCost` as her own estimates (rent 1200/mo, insurance 720/yr, license renewals 120/yr, website 16/mo; utilities skipped) once per demo; when the Money candle lights, a card from `G.profits` (treatment, price, minutes, leaves, breakEvenPerWeek, fixedMonthly) plus catalog counts, and `{ev:'done'}` to the page.
 - **/start**: `#try-done` shows her result under the app; the "dozen places" section (`.dz`, `#one-plan`) replaces Section 2 (One calm workspace) and Section 4 (the spreadsheet comparison); tracking demo-done, buy-dozen.
 
+### Claude | Build 213: /start shows the real app, one column on laptops (December 10)
+
+**Spec** Lu: "the demo needs to look like the app, where is the logo, where are the tabs on the bottom ... what they are buying is the app", "that has to be priority number one: everything they see is actually what they get ... but the header and checkmarks are great", "desktop should also be stacked, not side by side ... humans read up and down", and the new order (header, dozen places, app, questions) from the picture.
+
+**Built** In `public/start.html`: the four `.sim-phone` copies (Build 194) and their script and styles are gone; each answer shows `figure.qs-shot` with a real screen, `/images/start/app-to-open.webp`, `app-suite-b.webp`, `app-safety.webp`, `app-today.webp` (600x1298). They were taken from the app's example practice after the demo path (Facials, Face Reality, Acne-focused facial at $150, the demo's example bills), Suite B saved through `G.saveSuiteRecord` and `G.recordSuiteTerms`, with the demo greying, Ember's card and the test bar hidden. The bridge (second header, notepad, small phone) is gone; the section opens with `h2.qs-pick`. Sections now run hero, `#one-plan`, `#try`, `.qs`. At 1024 px and up, `.resp-grid-2`, `.try`, `.qs` and `.dz-stage` are one column (44rem), the road card and top selling points hide like on phones, and every answer opens under its question (`placeAnswers` and `QS_PHONE` removed). Below 360 px the bill tags hide so the first slider stays above 812 px.
+
+**Tests** `tests/browser/start-page.cjs` brought up to date (it still checked the Build 193 chain and the Build 194 copies, and laptop bills always open): the new order, real screens before the button at every width, one column, bills folded on laptops (opened from + N more), the guides feed served empty. Passes in Edge at 320, 375, 430, 820 and 1280.
+
 ### Claude | Build 212: /start bigger bills total (December 10)
 
 - Lu: "this has to be bigger to emphasize". `.bt-head` is a centered row: the small label, then the total in Cormorant 28px with a small /mo (same look as the phone bills row total).
