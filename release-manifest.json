@@ -16,6 +16,32 @@
   },
   "builds": [
     {
+      "build": 215,
+      "date": "2026-12-10",
+      "by": "Claude",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "title": "The demo ends on her menu: vision, products, her own price, her client menu",
+      "review": "founder",
+      "whatsNew": [
+        "The app demo on /start is now about the vision, not money: pick Facials, open Face Reality (Circadia and the other lines stay grey with a lock), add a product, price the Acne-focused facial yourself, and Ember ends on your menu.",
+        "Ember's last two cards: Your menu is ready (your treatment at your price) and See it the way clients will (Preview client menu). After the client menu, the closing card: service, product, and On your menu with her price, then what the full app adds, led by Circadia and 21 more facial lines and machines.",
+        "Fixed the dark screen with no Ember: when she scrolls the thing Ember points at off the screen, the dark lifts and Ember's card waits at the bottom with Show me, which scrolls back to it.",
+        "In the demo Ember shows three dots (the demo has three parts), not six.",
+        "The /start section above the demo now says what the demo does: Vision, Products, My Menu, and Circadia and every other line locked in the full app."
+      ],
+      "known": [
+        "Next (step 4): after the demo, three quick questions and a free plan tailored to her answers.",
+        "Production app and website unchanged."
+      ],
+      "toTest": [
+        "On your phone, open /start and tap Try the app. Follow Ember: tap Circadia once (it is locked), then Face Reality, add the cleanser, set your own price.",
+        "Ember ends on your menu: tap Preview client menu, close it, and the closing card shows your treatment at your price.",
+        "While Ember points at something, scroll far away from it: the screen should not stay dark; Ember waits at the bottom with Show me."
+      ]
+    },
+    {
       "build": 214,
       "date": "2026-12-10",
       "by": "Claude",

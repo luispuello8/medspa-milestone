@@ -8,6 +8,9 @@
   animation:et-breathe 2.4s ease-in-out infinite}
 .et.is-moving .et-ring{transition:top .4s cubic-bezier(.2,.7,.2,1),left .4s cubic-bezier(.2,.7,.2,1),width .4s cubic-bezier(.2,.7,.2,1),height .4s cubic-bezier(.2,.7,.2,1)}
 .et.is-end .et-ring{border-radius:50%}
+/* Build 215: the control is off her screen. The ring and its dark fade; the card waits at the bottom with Show me. */
+.et-ring{transition:opacity .2s ease}
+.et.is-off .et-ring{opacity:0}
 @keyframes et-breathe{50%{box-shadow:0 0 0 200vmax rgba(30,14,21,.66),0 0 0 3px #f1cf8c,0 0 30px 9px rgba(233,194,122,.7)}}
 
 .et-card{position:fixed;box-sizing:border-box;pointer-events:auto;padding:14px 16px 16px;border-radius:22px;background:#fffaf3;
@@ -33,6 +36,11 @@
 .et-go{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:48px;margin:14px 0 0;border:0;border-radius:999px;background:var(--plum-primary,#541e32);color:#fff;
   font:600 16px/1 inherit;font-family:inherit;box-shadow:var(--shadow-plum-cta,0 8px 20px -4px rgba(84,30,50,.3));cursor:pointer}
 .et-go[hidden]{display:none}
+.et-find{display:none;align-items:center;justify-content:center;width:100%;min-height:46px;margin:14px 0 0;border:1.5px solid var(--plum-primary,#541e32);border-radius:999px;
+  background:transparent;color:var(--plum-primary,#541e32);font:600 15px/1 inherit;font-family:inherit;cursor:pointer}
+.et.is-off .et-find{display:flex}
+.et.is-off .et-find + .et-go{margin-top:8px}
+.et-find:focus-visible{outline:2px solid #d99b4e;outline-offset:3px}
 .et-go:focus-visible,.et-skip:focus-visible{outline:2px solid #d99b4e;outline-offset:3px}
 .et.is-end .et-card header img{width:56px;height:56px}
 @media (max-width:360px){.et-card{padding:12px 14px 14px}.et-card h2{font-size:1.2rem}.et-card p{font-size:14px}}

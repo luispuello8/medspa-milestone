@@ -811,14 +811,12 @@
         <div>
           <div class="qs-eyebrow">The real app · Free to try</div>
           <h2 id="try-title" class="font-serif-ed">Don’t take our word for it. Open the app.</h2>
-          <p class="try-sub">This is Medspa Milestone with a made-up practice. Pick your services, build a menu, move the numbers. Ember shows you around.</p>
+          <p class="try-sub">This is the real app with a made-up practice. Pick a facial, open a real product line, and put it on your menu at your own price. Ember shows you how.</p>
           <ul class="try-list">
-            <li><b>Services</b> What you’ll offer, with real product lines and devices</li>
-            <li><b>My Menu</b> Each treatment with your price and time</li>
-            <li><b>Money</b> What each visit leaves you, and what opening costs</li>
-            <li><b>Today</b> Your next step, in the right order</li>
-            <li><b>My Suite</b> Your room, suppliers and safety steps</li>
-            <li class="lk">Your Opening Plan PDF<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg> <span>in the full app</span></li>
+            <li><b>Vision</b> Pick the service you dream of offering</li>
+            <li><b>Products</b> Open a real product line and add what you’d use</li>
+            <li><b>My Menu</b> Your treatment, at your own price, on your client menu</li>
+            <li class="lk">Circadia and every other line<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg> <span>in the full app</span></li>
           </ul>
           <div class="try-ctas">
             <button type="button" class="try-go" id="try-go" data-track="try-open">Try the app · free, no sign-up</button>
@@ -1620,11 +1618,9 @@
       function result(s) {
         if (!doneBox) return;
         var row = function (k, v) { return v ? "<div><dt>" + esc(k) + "</dt><dd>" + esc(v) + "</dd></div>" : ""; };
-        var n = Number(s.perWeek);
         doneBox.innerHTML = '<p class="k">Your example practice</p><h3>You’ve started imagining your business.</h3><dl>' +
-          row("Treatment", [s.treatment, usd(s.price)].filter(Boolean).join(" · ")) +
-          row("Each visit leaves", s.leaves != null ? usd(s.leaves) + (s.est ? " est." : "") : "") +
-          row("Your bills are covered at", isFinite(n) && s.perWeek != null ? n + (n === 1 ? " visit" : " visits") + " a week" : "") +
+          row("On your menu", [s.treatment, usd(s.price)].filter(Boolean).join(" · ")) +
+          row("Product", [s.brand, s.product].filter(Boolean).join(" · ")) +
           '</dl><button type="button" id="try-done-buy">Continue building my medspa · $89</button>';
         doneBox.hidden = false;
         document.getElementById("try-done-buy").addEventListener("click", function () { buy("done-card"); });

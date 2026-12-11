@@ -9,14 +9,15 @@
      from the beginning. Her real plan is never read or written: the demo always runs on the example.
    - ?fresh=1 clears those two demo keys first, so each visit starts from the beginning.
    - Ember's tour runs in the demo and walks one path (ember-tour.js reads window.MMDemo): Facials, Hands-on,
-     Face Reality, Ultra Gentle Gel Cleanser, the Acne-focused facial with her own price, then Money.
+     Face Reality, Ultra Gentle Gel Cleanser, the Acne-focused facial with her own price, then her menu and her client
+     menu (Build 215; it ended on Money before).
    - Everything off that path stays on screen in greyscale with a small lock (PATH below). A tap says what it holds
      in the full app, with numbers read from the app's own catalog, and offers "Get the app · $89".
    - A thin bar on top: "Example practice" and "Get the app · $89" (not with ?bar=0, where the page draws its own).
    - The Opening Plan PDF, the Decision Log PDF and My Practice are locked the same way.
    - Inside the sales page (an iframe), it tells the page what she does (ready, tab, locked, buy, done), so the page
      can track it and open checkout. Opened on its own, the buy button goes to /start.
-   demo-guide.js (after the app) adds the example bills and the closing card. This file must load before companion.js. */
+   demo-guide.js (after the app) adds the example bills and the closing card (after her client menu). This file must load before companion.js. */
 (function () {
   'use strict';
   if (!/[?&]demo=1(?:&|$)/.test(location.search)) return;

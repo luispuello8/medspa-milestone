@@ -1,17 +1,17 @@
-/* Demo guide (Build 209). Only in the sales page demo (window.MMDemo, set by demo-mode.js); the app is unchanged
-   without it. Lu, December 10: "once they are done it goes to money, our real money ... they're able to see fake
-   numbers for ... rent ... and then the slider to break even on what they used in the demo", and "once it is done you
-   can hit with this": the "You've started imagining your business" card.
+/* Demo guide (Build 209, ends on her menu since Build 215). Only in the sales page demo (window.MMDemo, set by
+   demo-mode.js); the app is unchanged without it. Lu, December 10: "once it is done you can hit with this": the
+   "You've started imagining your business" card. And for Build 215: the demo is "not about money" but "how you can
+   select a vision and make it come true with menu ... they see all the products but want to click into Circadia but
+   can't because it is locked ... they are able to put in their prices ... something that leads them to the promised land".
 
    - Example bills. The made-up practice gets the same solo suite bills as /start's sample practice
      (public/start-scenarios.js): rent, insurance, license renewals and a website, entered through the engine
-     (G.setCost, as her own estimates) so Money and Profits count them like any number she types. Utilities are
-     marked "not for me" (a suite includes them). Once per demo (kept in the demo's own UI note).
-   - Ember's words on Money speak about these example bills and her break-even (ember-tour.js asks ui.demo).
-   - The closing card. When her Money candle lights (she taps Mark numbers reviewed), a card sums up what she built:
-     her service, product, treatment and price, what each visit leaves and the visits a week that cover the bills, all
-     read from the engine (G.profits), then what the full app adds, counted from the app's own catalog. It tells the
-     sales page too (ev 'done'). */
+     (G.setCost, as her own estimates) so Money and Profits count them like any number she types, if she opens Money
+     on her own. Utilities are marked "not for me" (a suite includes them). Once per demo (kept in the demo's own UI note).
+   - The closing card. Once her Menu candle is lit and she has seen her client menu (Ember's last demo step, y3; or at
+     once if she skipped the tour), a card sums up what she built: her service, product, and her treatment at her own
+     price, read from the engine (G.profits), then what the full app adds, named and counted from the app's own catalog
+     (the lines she saw locked first, Circadia leading when it is there). It tells the sales page too (ev 'done'). */
 (function (ui) {
   'use strict';
   if (!window.MMDemo || !ui) return;
@@ -35,31 +35,29 @@
     return { pf: pf, t: t };
   }
   function lit(id) { var g = ui.guide(); return !!(g && g.homeJourney && arr(g.homeJourney.chapters).some(function (c) { return c.id === id && c.state === 'lit'; })); }
-  // For Ember's words on Money (ember-tour.js).
-  ui.demo = {
-    breakEven: function () { var n = numbers(); return n.pf.breakEvenPerWeek; },
-    bills: function () { var n = numbers(); return n.pf.fixedMonthly; }
-  };
 
   function summary() {
     var n = numbers(), t = n.t, picks = {};
     if (!t) return null;
     try { picks = JSON.parse(sessionStorage.getItem('mm-demo-picks')) || {}; } catch (e) { /* fine */ }
-    return {
-      treatment: t.name, price: t.price, minutes: t.minutes, leaves: t.leaves, est: t.suppliesStatus === 'estimate',
-      perWeek: n.pf.breakEvenPerWeek, bills: n.pf.fixedMonthly, product: picks.product || '', brand: picks.brand || ''
-    };
+    return { treatment: t.name, price: t.price, minutes: t.minutes, product: picks.product || '', brand: picks.brand || '' };
   }
   function card(s) {
     var d = D(), e = d.esc, k = window.MMGuideKnowledge || {};
     var row = function (label, value) { return value ? '<div><dt>' + e(label) + '</dt><dd>' + e(value) + '</dd></div>' : ''; };
-    var treatment = [s.treatment, s.price != null ? usd(s.price) : '', s.minutes ? s.minutes + ' min' : ''].filter(Boolean).join(' · ');
+    var treatment = [s.treatment, s.price != null ? usd(s.price) : ''].filter(Boolean).join(' · ');
+    // The facial lines she saw locked, by name: Circadia first (Lu named it), then how many more.
+    var seenName = {}, facial = arr(k.brands).filter(function (b) { return arr(b.services).indexOf('skin') >= 0 && b.name && !/face reality/i.test(b.name); })
+      .map(function (b) { return b.name; }).filter(function (n) { if (seenName[n]) return false; seenName[n] = 1; return true; });
+    facial.sort(function (a, b) { return (b === 'Circadia') - (a === 'Circadia'); });
+    var more = facial.length - 1;
     var unlock = [
-      'All ' + arr(k.services).length + ' services and ' + arr(k.brands).length + ' product and device lines',
-      'Your own bills, quotes and receipts',
+      facial.length ? facial[0] + (more > 0 ? ' and ' + more + ' more facial lines and machines' : '') : '',
+      'All ' + arr(k.services).length + ' services, from peels to injectables',
+      'Your money: what opening costs, and what each visit leaves you',
       'Your road to opening: ' + arr(k.areas).length + ' areas, ' + arr(k.steps).length + ' steps',
       'Your Opening Plan PDF'
-    ];
+    ].filter(Boolean);
     return '<div class="dm-done">' +
       '<img class="dm-ember" src="/images/ember/thoughtful.webp" width="56" height="56" alt="">' +
       '<p class="dm-kick">Your example practice</p>' +
@@ -68,11 +66,9 @@
       '<dl class="dm-built">' +
         row('Service', 'Facials') +
         row('Product', [s.brand, s.product].filter(Boolean).join(' · ')) +
-        row('Treatment', treatment) +
-        row('Each visit leaves', s.leaves != null ? usd(s.leaves) + (s.est ? ' est.' : '') : '') +
-        row('Your bills are covered at', s.perWeek != null ? s.perWeek + (s.perWeek === 1 ? ' visit' : ' visits') + ' a week' : '') +
+        row('On your menu', treatment) +
       '</dl>' +
-      (s.bills != null ? '<p class="dm-note">With example bills of ' + e(usd(Math.round(s.bills))) + ' a month. In the full app, you use your own.</p>' : '') +
+      '<p class="dm-note">Your price, on your own client menu. In the full app, you build the whole menu this way.</p>' +
       '<p class="dm-kick dm-kick-2"><span class="dm-lock" aria-hidden="true"></span>In the full app</p>' +
       '<ul class="dm-unlock">' + unlock.map(function (x) { return '<li>' + e(x) + '</li>'; }).join('') + '</ul>' +
       '<button type="button" class="dm-buy" data-dm="buy">Continue building my medspa · $89</button>' +
@@ -81,7 +77,9 @@
   }
   var shown = false;
   function finish() {
-    if (shown || ui.host.recall('demoDone') || !lit('money')) return;
+    if (shown || ui.host.recall('demoDone') || !lit('menu')) return;
+    // With the tour on, after its last demo step: she has seen her client menu (and closed it, below).
+    if (ui.tour && ui.tour.on() && ui.tour.seen && !ui.tour.seen('y3')) return;
     // After the candle's own moment: wait while a ceremony or a layer is on screen.
     var busy = document.querySelector('[data-mmc-ceremony], .c-layer.is-open, .hs-stairs .is-finishing') || document.documentElement.classList.contains('has-layer');
     if (busy || !D()) { setTimeout(finish, 500); return; }

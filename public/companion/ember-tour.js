@@ -25,7 +25,7 @@
   const KEY='tour';
   const ACTS=['foundation','services','menu','money','road','suite'];
   // The tab bar's ids: My Menu is 'myMenu' (the page's first HTML says 'build' until the app draws its tabs).
-  const HOME={foundation:'today', services:'services', menu:'myMenu', money:'money', road:'today', suite:'suite'};
+  const HOME={foundation:'today', services:'services', menu:'myMenu', money:'money', road:'today', suite:'suite', 'demo-menu':'myMenu'};
   const TAB={today:'Today', services:'Services', myMenu:'My Menu', money:'Money', suite:'My Suite'};
   const $=s=>document.querySelector('#stage '+s) || null;
   const all=s=>[...document.querySelectorAll('#stage '+s)];
@@ -43,7 +43,9 @@
     done: () => note().mode==='done',
     replay: () => { write('', new Set()); tick(true); },
     // The Pro badge is drawn once the last card shows (today.js reads this).
-    pro: () => note().mode==='done' || current===END
+    pro: () => note().mode==='done' || current===END,
+    // Has she read (or done) this step? demo-guide.js waits for the demo's last one.
+    seen: id => note().seen.has(id)
   };
 
   // Which act she is in, from her plan.
@@ -52,8 +54,10 @@
     if (!demo() && ui.foundation00 && !ui.foundation00.isLit()) return 'foundation';
     if (!lit('services')) return 'services';
     if (!lit('menu')) return 'menu';
+    // Build 215, the demo ends on her menu: her treatment at her price, then her client menu. demo-guide.js then shows
+    // the closing card. Lu, December 10: the demo is "not about money", it is her vision made real on a menu.
+    if (demo()) return seen.has('y3') ? 'demo-end' : 'demo-menu';
     if (!lit('money')) return 'money';
-    if (demo()) return 'demo-end';   // the demo ends on Money: demo-guide.js shows the closing card
     if (!seen.has('d2')) return 'road';   // My Road, then Today itself
     if (!seen.has('t3')) return 'suite';
     return 'end';
@@ -66,9 +70,11 @@
   }
   function visible(el){ if (!el || !el.isConnected) return false; const r=el.getBoundingClientRect(); return r.width>0 && r.height>0 && getComputedStyle(el).visibility!=='hidden'; }
   const named=()=>{ const n=ui.host.firstName().trim(); return n ? ', '+n : ''; };
-  /* Build 209, the sales page demo (window.MMDemo): one path, Facials to Money. Steps marked demo:true show only there,
+  /* Build 209, the sales page demo (window.MMDemo): one path, Facials to her menu (Build 215; it was Money). Steps marked demo:true show only there,
      steps marked full:true only in the app itself; a step's words can read demo() to say it the demo's way. */
   const demo=()=>!!window.MMDemo;
+  // The dots on Ember's card: the demo has three parts and ends on her menu (Build 215), so it shows three.
+  const DOTS=()=>demo() ? ACTS.slice(0, ACTS.indexOf('menu')+1) : ACTS;
   const DEMO_ITEM='[data-v-action=facial-item][data-v-id="prod:face-reality-ultra-gentle-cleanser"]';
   const lead=()=>[...document.querySelectorAll('#stage .hs-stairs [data-candle] strong')].map(x=>x.textContent.trim()).filter(Boolean);
   const serviceCard=()=>{ const on=$('.mmv-status-card [data-v-action=status]'); return on ? on.closest('.mmv-status-card') : null; };
@@ -98,7 +104,7 @@
     {id:'s3', act:'services', at:'road', el:()=>$('[data-cx=homeChapter][data-id=services]'),
       title:'Let’s start.', text:'Tap Choose my services.'},
     {id:'x0', act:'services', at:'today', demo:true, el:()=>seenOne('[data-cx=homeChapter][data-id=services]'),
-      title:'Hi, I’m Ember. Let’s build one treatment.', text:'Pick a service, add a product, set your price, then see what you keep. Tap Start your Vision.'},
+      title:'Hi, I’m Ember. Let’s build one treatment.', text:'Pick a facial, choose a product, then put it on your menu at your own price. Tap Start your Vision.'},
     {id:'s0', act:'services', at:'today', full:true, el:()=>seenOne('[data-cx=todayPeriod][data-id=journey]'),
       title:'Your next step is ready.', text:'Tap My Road.'},
     {id:'s4', act:'services', at:'services', el:serviceCard,
@@ -113,7 +119,7 @@
     {id:'s7', act:'services', at:'services', read:true, el:()=>unionOf(all('[data-v-action=facial-brand]').slice(0, 3)),
       title:'These are brands.', text:'Some let you buy right away. Some ask for a first order or a class first. Tap a brand to see its products.'},
     {id:'x7', act:'services', at:'services', demo:true, el:()=>$('[data-v-action=facial-brand][data-v-id="brand:face-reality"]'),
-      title:'Let’s open one.', text:'Tap Face Reality. The other lines are in the full app.'},
+      title:'Let’s open one.', text:'Tap Face Reality. Circadia and every other line open in the full app.'},
     {id:'s8', act:'services', at:'services', el:()=>$(demo() ? DEMO_ITEM+'[aria-pressed=false]' : '[data-v-action=facial-item][aria-pressed=false]'),
       when:()=>!$('[data-v-action=facial-item][aria-pressed=true]') && !$('.mmv-vision-pill.is-ready'),
       title:'Add what you’d use.', text:()=>demo() ? 'Tap + on Ultra Gentle Gel Cleanser. I add it to your prices and costs for you.' : 'Tap + on a product. I add it to your prices and costs for you.'},
@@ -133,18 +139,22 @@
       title:'Want to add more?', text:'Tap any + to add more. An add-on is a small extra. A package is a few visits sold together.'},
     {id:'n3', act:'money', dot:'menu', at:'myMenu', read:true, el:()=>$('.tm-preview'),
       title:'See what clients see.', text:'Tap Preview client menu any time to see your menu the way they will.'},
+    // The demo's last stop (Build 215): her menu, then the way her clients will see it.
+    {id:'y1', act:'demo-menu', dot:'menu', at:'myMenu', demo:true, read:true, el:()=>$('.tm-cat .tm-card'),
+      title:'Your menu is ready!', text:'This is your treatment, at your price. Tap it any time to change the price.'},
+    {id:'y3', act:'demo-menu', dot:'menu', at:'myMenu', demo:true, once:true, el:()=>$('.tm-preview'),
+      title:'See it the way clients will.', text:'Tap Preview client menu.'},
     // 4. Money
     {id:'o1', act:'money', at:'myMenu', el:()=>$('.tm-payback') || $('[data-cx=menuNumbers]'),
       title:'How much will you make?', text:'This shows what each visit puts toward your bills. Tap My Profits.'},
     {id:'o2', act:'money', at:'money', read:true, el:()=>$('.ml-tabs'),
       title:'Money has 3 parts.', text:'To open: what you buy before you open.\nMonthly: bills you pay every month.\nProfits: what you keep.'},
     {id:'o3', act:'money', at:'money', read:true, el:()=>$('[data-cx=moneyPane][data-id=monthly]'),
-      title:'Your monthly bills go here.', text:()=>demo() ? 'This example has rent, insurance and a few small bills. In the full app, you add your own.' : 'Start with rent, then add the rest. Don’t know a cost yet? Leave it blank.'},
+      title:'Your monthly bills go here.', text:'Start with rent, then add the rest. Don’t know a cost yet? Leave it blank.'},
     {id:'o4', act:'money', at:'money', el:()=>$('[data-cx=moneyPane][data-id=profits]'), when:()=>$('[data-cx=moneyPane][data-id=profits]')?.getAttribute('aria-pressed')!=='true',
       title:'Now see what you keep.', text:'Tap Profits at the top.'},
     {id:'o5', act:'money', at:'money', read:true, el:()=>$('#pf-month-result'),
-      title:'This is what you keep.', text:()=>{ const n=demo() && ui.demo ? ui.demo.breakEven() : null;
-        return n ? n+(n===1?' visit':' visits')+' a week cover the example bills. Move the slider and watch what you keep change.' : 'It’s the money left each month after your bills. Change your visits a week and watch it change.'; }},
+      title:'This is what you keep.', text:'It’s the money left each month after your bills. Change your visits a week and watch it change.'},
     {id:'o6', act:'money', at:'money', el:()=>$('[data-cx=review]'),
       title:'Do the numbers look right?', text:'Tap Mark numbers reviewed. You can change any number later.'},
     // 5. My Road: her first opening task
@@ -178,8 +188,8 @@
       title:'Download them any time.', text:'Decision Log: your choices.\nOpening Plan: your steps.\nThey grow as you go.'}
   ];
   // Somewhere else: Ember points at the tab the act lives on.
-  const away=act=>({id:'go-'+act, act, el:()=>seenOne('nav [data-v="'+HOME[act]+'"]'),
-    title:{foundation:'Your plan starts on Today.', services:'Next: your services.', menu:'Next: your menu.', money:'Next: your money.', road:'Next: the steps to open.', suite:'Last stop: My Suite.'}[act],
+  const away=act=>({id:'go-'+act, act, dot:act==='demo-menu' ? 'menu' : undefined, el:()=>seenOne('nav [data-v="'+HOME[act]+'"]'),
+    title:{foundation:'Your plan starts on Today.', services:'Next: your services.', menu:'Next: your menu.', 'demo-menu':'Now see your menu.', money:'Next: your money.', road:'Next: the steps to open.', suite:'Last stop: My Suite.'}[act],
     text:'Tap '+TAB[HOME[act]]+'.'});
   const END={id:'end', act:'end', el:()=>seenOne('.th-profile > summary'),
     title:()=>'You’re a Pro'+named()+'!', text:'You know your way around now. Make your big decisions here, before they become expensive mistakes. I’ll always show you what’s next.', go:'Let’s go'};
@@ -215,8 +225,8 @@
     root.className='et'; root.hidden=true;
     root.innerHTML='<div class="et-ring" aria-hidden="true"></div>'+
       '<section class="et-card" role="dialog" aria-modal="false" aria-labelledby="et-title" aria-describedby="et-text">'+
-      '<header><img src="/images/ember/thoughtful.webp" width="44" height="44" alt=""><ol class="et-acts" aria-label="Ember’s tour">'+ACTS.map(a=>'<li data-act="'+a+'"></li>').join('')+'</ol><button type="button" class="et-skip" data-et="skip">Skip tour</button></header>'+
-      '<div aria-live="polite"><h2 id="et-title"></h2><p id="et-text"></p></div><button type="button" class="et-go" data-et="go"></button></section>';
+      '<header><img src="/images/ember/thoughtful.webp" width="44" height="44" alt=""><ol class="et-acts" aria-label="Ember’s tour">'+DOTS().map(a=>'<li data-act="'+a+'"></li>').join('')+'</ol><button type="button" class="et-skip" data-et="skip">Skip tour</button></header>'+
+      '<div aria-live="polite"><h2 id="et-title"></h2><p id="et-text"></p></div><button type="button" class="et-find" data-et="find">Show me</button><button type="button" class="et-go" data-et="go"></button></section>';
     document.body.appendChild(root);
     root.addEventListener('click', event => {
       const b=event.target.closest('[data-et]');
@@ -226,6 +236,8 @@
   function nudge() { const card=root.querySelector('.et-card'); card.classList.remove('is-nudge'); void card.offsetWidth; card.classList.add('is-nudge'); }
   function act(what) {
     const s=current; if (!s) return;
+    // Show me: the control has left her screen, so bring it back. Nothing else changes.
+    if (what==='find') { const el=s.el(), first=Array.isArray(el) ? el[0] : el; if (first) first.scrollIntoView({block:'center', behavior:still()?'auto':'smooth'}); return; }
     const {mode, seen}=note();
     if (what==='skip') {
       write('off', seen); hide();
@@ -290,7 +302,7 @@
       root.querySelector('.et-card img').src=s===END ? '/images/ember/celebration.svg' : '/images/ember/thoughtful.webp';
       const at=ACTS.indexOf(s.act==='end' ? 'suite' : s.dot || s.act);
       root.querySelectorAll('.et-acts li').forEach((li,i)=>{ li.classList.toggle('is-done', i<at || s===END); li.classList.toggle('is-on', i===at && s!==END); });
-      root.querySelector('.et-acts').setAttribute('aria-label', 'Ember’s tour, part '+(at+1)+' of '+ACTS.length);
+      root.querySelector('.et-acts').setAttribute('aria-label', 'Ember’s tour, part '+(at+1)+' of '+DOTS().length);
       root.querySelector('.et-skip').hidden=s===END;
       root.classList.toggle('is-end', s===END);
       // The ring glides to the new control, then follows it without lag while she scrolls.
@@ -310,9 +322,13 @@
     place(el);
     if (!raf) { const follow=()=>{ raf=requestAnimationFrame(follow); const now=current && current.el(); if (now && (!Array.isArray(now) || now.length)) place(now); }; raf=requestAnimationFrame(follow); }
   }
-  // The ring and the card beside it.
+  /* The ring and the card beside it. Build 215: when she scrolls the control right off her screen, the dark lifts and
+     Ember's card waits at the bottom with Show me (before, the card left with the control and the screen stayed dark,
+     looking stuck). */
   function place(el) {
     const r=rectOf(el), pad=s=>s===END ? 4 : 6, p=pad(current), vw=innerWidth, vh=innerHeight;
+    const off=r.bottom<12 || r.top>vh-12;
+    root.classList.toggle('is-off', off);
     const box={top:Math.max(4, r.top-p), left:Math.max(4, r.left-p), right:Math.min(vw-4, r.right+p), bottom:Math.min(vh-4, r.bottom+p)};
     const ring=root.querySelector('.et-ring');
     Object.assign(ring.style, {top:box.top+'px', left:box.left+'px', width:Math.max(0, box.right-box.left)+'px', height:Math.max(0, box.bottom-box.top)+'px'});
@@ -320,7 +336,8 @@
     card.style.width=w+'px';
     const below=vh-box.bottom-gap-12, above=box.top-gap-12;
     let top;
-    if (below>=h) top=box.bottom+gap;
+    if (off) top=vh-h-12;
+    else if (below>=h) top=box.bottom+gap;
     else if (above>=h) top=box.top-gap-h;
     else top=vh-h-12;   // a tall control: the card sits at the bottom of the screen, over it
     const mid=(box.left+box.right)/2;

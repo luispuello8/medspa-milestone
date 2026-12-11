@@ -3221,6 +3221,19 @@ Lu: "cut lock ... greyscale them ... guided to click the Ultra Gentle and add it
 - **Example bills and closing card** (`companion/demo-guide.js`, new): `G.setCost` as her own estimates (rent 1200/mo, insurance 720/yr, license renewals 120/yr, website 16/mo; utilities skipped) once per demo; when the Money candle lights, a card from `G.profits` (treatment, price, minutes, leaves, breakEvenPerWeek, fixedMonthly) plus catalog counts, and `{ev:'done'}` to the page.
 - **/start**: `#try-done` shows her result under the app; the "dozen places" section (`.dz`, `#one-plan`) replaces Section 2 (One calm workspace) and Section 4 (the spreadsheet comparison); tracking demo-done, buy-dozen.
 
+### Claude | Build 215: the demo ends on her menu, and Ember's off-screen fix (December 10)
+
+**Spec** Lu: the demo should be "not about money and more about how you can select a vision and make it come true with menu ... they see all the products but want to click into Circadia but can't because it's locked behind a paywall, but they can click on menu ... and put in their prices ... something that leads them to the promised land". And a screenshot of the demo dark with no Ember card.
+
+**Built**
+- `companion/ember-tour.js`: in the demo, after the Menu candle lights the act is `demo-menu` (two demo-only steps on My Menu: `y1` read, "Your menu is ready!" on `.tm-cat .tm-card`; `y3` once, "See it the way clients will." on `.tm-preview`), then `demo-end`. The demo no longer walks Money (n1-n3 and o1-o6 stay for the full app; their demo wording and `ui.demo` are gone). x0 and x7 say the new path (x7 names Circadia). `ui.tour.seen(id)` added. Off-screen fix in `place()`: when the control is fully above or below the screen, `.et.is-off` fades the ring (and so its dark) and pins the card at the bottom with a `Show me` button (`data-et=find`, scrolls the control back to centre). The demo shows three dots (`DOTS()`). This fix also applies to the full app's tour.
+- `companion/ember-tour.css`: `.et.is-off`, `.et-find`.
+- `companion/demo-guide.js`: the closing card opens once the Menu candle is lit and `y3` is seen (or at once if she skipped the tour), after the client menu sheet closes. Rows: Service, Product, On your menu (treatment and her price). Unlock list from the catalog: Circadia first, plus the count of other facial lines and machines (deduped), all services, money, road (areas, steps), the Opening Plan PDF. Example bills still seeded (Money stays real if she opens it).
+- `public/start.html` `#try`: new sub and list (Vision, Products, My Menu, Circadia and every other line locked); `result()` shows On your menu and Product.
+- `companion.html`: ember-tour.css/js, demo-mode.js, demo-guide.js at `?v=215`.
+
+**Tests** 913 unit tests pass; `tests/browser/start-page.cjs` passes at 320, 375, 430, 820, 1280. Demo walked in Edge at 390 and 1280 from `?fresh=1` to the closing card (Circadia lock sheet, off-screen Show me at 390, client menu, card).
+
 ### Claude | Build 214: /start header kept, dozen places cards, the real My Road (December 10)
 
 **Spec** Lu: "keep my header!" (the questions' header, removed in 213), and for the dozen places: "icons that are relatable like the excel icon, the website tab, iphone tab, and bigger to be like yes".
