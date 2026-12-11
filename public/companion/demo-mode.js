@@ -39,7 +39,7 @@
   // ---------- the one path, and what is locked ----------
   // Lu: Facials open; the other services, the machines, the other brands and products, Dermaplaning and the hydro
   // facial stay in view, grey, with a lock.
-  var PATH = { service: 'skin', path: 'hands-on', brand: 'brand:face-reality', item: 'prod:face-reality-ultra-gentle-cleanser', visits: ['trt:signature', 'trt:hydrating', 'trt:acne'] };
+  var PATH = { service: 'skin', path: 'hands-on', brand: 'brand:face-reality', item: 'prod:face-reality-ultra-gentle-cleanser', visits: ['trt:signature'] };
   var K = function () { return window.MMGuideKnowledge || {}; };
   var arr = function (x) { return Array.isArray(x) ? x : []; };
   function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
@@ -84,10 +84,11 @@
       return { key: 'product', btn: b, card: card, title: (named && named.getAttribute('data-name')) || 'This product', text: 'In the full app, add any product to your services. It goes into your prices and costs for you. In this example, add Ultra Gentle Gel Cleanser.' };
     }
     if ((b = el.closest('.md-names [data-visit]')) && PATH.visits.indexOf(b.getAttribute('data-visit')) < 0)
-      return { key: 'treatment:' + b.getAttribute('data-visit').replace(/^trt:/, ''), btn: b, card: b, title: b.getAttribute('data-name') || 'This treatment', text: 'In the full app, with the tools it needs and what each visit leaves you. In this example, price the Acne-focused facial.' };
+      return { key: 'treatment:' + b.getAttribute('data-visit').replace(/^trt:/, ''), btn: b, card: b, title: b.getAttribute('data-name') || 'This treatment', text: 'In the full app, with the tools it needs and what each visit leaves you. In this example, price the Signature facial.' };
+    if ((b = el.closest('.md-add [data-more], .md-add [data-custom]'))) return { key: 'treatments', btn: b, card: b, title: b.hasAttribute('data-custom') ? 'Your own treatment' : 'Every treatment', text: 'In the full app, price any treatment, or name your own. In this example, price the Signature facial.' };
     return null;
   }
-  var LOCKABLE = '[data-v-action="service"],[data-v-action="status-add"],[data-v-action="kits"],[data-v-action="facial-path"],[data-v-action="facial-shelf"],[data-v-action="facial-brand"],[data-v-action="facial-item"],[data-v-action="offer-detail"],.md-names [data-visit]';
+  var LOCKABLE = '[data-v-action="service"],[data-v-action="status-add"],[data-v-action="kits"],[data-v-action="facial-path"],[data-v-action="facial-shelf"],[data-v-action="facial-brand"],[data-v-action="facial-item"],[data-v-action="offer-detail"],.md-names [data-visit],.md-add [data-more],.md-add [data-custom]';
   // Grey and a lock on every card off her path, each time the app draws.
   function mark() {
     var els = document.querySelectorAll(LOCKABLE);
@@ -102,8 +103,36 @@
       }
     }
   }
+  /* Build 220. Lu, December 11: "it should just be signature facial ... and everything auto populated". The Add a
+     service sheet opens with the Signature facial chosen, her product in it, and the suggested price and time, so one
+     tap puts it on her menu. Only until her menu is lit: after that the sheet is hers to use. */
+  function menuLit() {
+    try { return window.MMConnected.guide().homeJourney.chapters.some(function (c) { return c.id === 'menu' && c.state === 'lit'; }); } catch (e) { return false; }
+  }
+  function prefill() {
+    var form = document.querySelector('.md-form.md-add');
+    if (!form || form.hasAttribute('data-dm-filled')) return;
+    var visit = form.querySelector('.md-names [data-visit="' + PATH.visits[0] + '"]');
+    if (!visit || menuLit()) return;
+    form.setAttribute('data-dm-filled', '');
+    if (visit.getAttribute('aria-pressed') !== 'true') visit.click();
+    setTimeout(function () {   // once the sheet has drawn the treatment's own part
+      if (!form.isConnected) return;
+      var use = form.querySelector('.mq-tile[data-use="' + PATH.item + '"]');
+      if (use && use.getAttribute('aria-pressed') !== 'true') use.click();
+      var hint = (form.querySelector('[data-evidence] summary') || {}).textContent || '';
+      var price = (hint.match(/\$(\d+)/) || [])[1], mins = (hint.match(/(\d+)-minute/) || [])[1];
+      var prices = form.querySelectorAll('[data-prices] [data-price]'), times = form.querySelectorAll('[data-times] [data-min]');
+      var pc = form.querySelector('[data-prices] [data-price="' + price + '"]') || prices[Math.floor(prices.length / 2)];
+      var tc = form.querySelector('[data-times] [data-min="' + mins + '"]') || times[1] || times[0];
+      if (pc && form.elements.amount && !form.elements.amount.value) pc.click();
+      if (tc && form.elements.minutes && !form.elements.minutes.value) tc.click();
+      var tip = form.querySelector('.mm-control-hint span');
+      if (tip) tip.textContent = 'I filled this in for you. Change the price if you like, then add it to My Menu.';
+    }, 0);
+  }
   var queued = false;
-  function soon() { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; mark(); }); }
+  function soon() { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; mark(); prefill(); }); }
 
   // ---------- the sheet ----------
   var sheet = null, last = null;

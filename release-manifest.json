@@ -16,6 +16,38 @@
   },
   "builds": [
     {
+      "build": 220,
+      "date": "2026-12-11",
+      "by": "Claude",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "title": "Ember's tour answers at once; the demo carries her from Services to her menu to Money",
+      "review": "founder",
+      "whatsNew": [
+        "Ember's tour: the next card comes as soon as the screen is ready. Before, Ember looked four times a second and then waited again.",
+        "A tap between two cards is never lost. A tap on the check mark no longer takes Facials off the list (the loop).",
+        "Tap + on a service and its next page opens by itself, in the demo and in the tour inside the app.",
+        "Demo: the product list opens at the top, on the one product to add.",
+        "Demo: after Finished there is one way on, Price my first treatment. The sheet is already filled in: Signature facial, her product, the suggested price and time. The other treatments are locked.",
+        "Demo: after her menu, Ember takes her to Money and shows what she keeps.",
+        "Demo: the last card is small, like Ember's prompt, over frosted glass. What she keeps stays sharp; the rest of the screen shows through.",
+        "Demo: the client menu preview is no longer a step. It opens a sheet with no button to close. It is still there to tap."
+      ],
+      "known": [
+        "Speed was measured in a desktop browser slowed four times, not on a real phone. What is left of the wait there (about 0.4 s a tap) is the app drawing its own page; Ember no longer adds to it.",
+        "The frosted glass was checked in Edge only. Please look at it on an iPhone.",
+        "The profit in the demo belongs to the example practice: one facial a day at $120 and the example bills. The card says \"This was an example.\"",
+        "The tour inside the app also opens the next page after + now (same code as the demo). Say so if the app should keep her on the list.",
+        "The link says Mini Opening Plan; the sheet, the email and the PDF say Starter Opening Plan. One name is needed (Lu to pick).",
+        "The free plan still cannot send on test until the test address is added to Turnstile (on Lu's list)."
+      ],
+      "toTest": [
+        "On your phone open test.medspamilestone.com/start and start the demo. Tap: Start your Vision, + on Facials, Hands-on, Face Reality, + on the cleanser, Build my vision, Finished, Price my first treatment, Add Signature facial, Next, My Profits, Next.",
+        "Look for: no lag after a tap, no loop, the price sheet already filled in, and a small last card with the blur behind it and the money number sharp."
+      ]
+    },
+    {
       "build": 219,
       "date": "2026-12-11",
       "by": "Claude",

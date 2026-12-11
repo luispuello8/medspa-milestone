@@ -25,7 +25,7 @@
   const KEY='tour';
   const ACTS=['foundation','services','menu','money','road','suite'];
   // The tab bar's ids: My Menu is 'myMenu' (the page's first HTML says 'build' until the app draws its tabs).
-  const HOME={foundation:'today', services:'services', menu:'myMenu', money:'money', road:'today', suite:'suite', 'demo-menu':'myMenu'};
+  const HOME={foundation:'today', services:'services', menu:'myMenu', money:'money', road:'today', suite:'suite', 'demo-menu':'myMenu', 'demo-money':'money'};
   const TAB={today:'Today', services:'Services', myMenu:'My Menu', money:'Money', suite:'My Suite'};
   const $=s=>document.querySelector('#stage '+s) || null;
   const all=s=>[...document.querySelectorAll('#stage '+s)];
@@ -37,7 +37,7 @@
     const [mode='', seen=''] = String(ui.host.recall(KEY) || '').split('|');
     return {mode, seen:new Set(seen.split(',').filter(Boolean))};
   }
-  function write(mode, seen) { ui.host.keep(KEY, mode || seen.size ? mode+'|'+[...seen].join(',') : ''); }
+  function write(mode, seen) { ui.host.keep(KEY, mode || seen.size ? mode+'|'+[...seen].join(',') : ''); stale(); }
   ui.tour = {
     on: () => (!ui.host.isSample() || !!window.MMDemo) && !note().mode,   // Build 208: on in the sales page demo
     done: () => note().mode==='done',
@@ -54,9 +54,10 @@
     if (!demo() && ui.foundation00 && !ui.foundation00.isLit()) return 'foundation';
     if (!lit('services')) return 'services';
     if (!lit('menu')) return 'menu';
-    // Build 215, the demo ends on her menu: her treatment at her price, then her client menu. demo-guide.js then shows
-    // the closing card. Lu, December 10: the demo is "not about money", it is her vision made real on a menu.
-    if (demo()) return seen.has('y3') ? 'demo-end' : 'demo-menu';
+    // The demo: her menu (Build 215), then the money (Build 220; Lu, December 11: "I'm trying to get them to do
+    // services, menu and see the money"). demo-guide.js then shows the closing card. The client menu preview left the
+    // path: it is a sheet with no button to close, a dead end on the way to Money. It is still there to tap.
+    if (demo()) return !seen.has('y1') ? 'demo-menu' : !seen.has('y5') ? 'demo-money' : 'demo-end';
     if (!lit('money')) return 'money';
     if (!seen.has('d2')) return 'road';   // My Road, then Today itself
     if (!seen.has('t3')) return 'suite';
@@ -73,8 +74,8 @@
   /* Build 209, the sales page demo (window.MMDemo): one path, Facials to her menu (Build 215; it was Money). Steps marked demo:true show only there,
      steps marked full:true only in the app itself; a step's words can read demo() to say it the demo's way. */
   const demo=()=>!!window.MMDemo;
-  // The dots on Ember's card: the demo has three parts and ends on her menu (Build 215), so it shows three.
-  const DOTS=()=>demo() ? ACTS.slice(0, ACTS.indexOf('menu')+1) : ACTS;
+  // The dots on Ember's card: the demo has four parts and ends on Money (Build 220), so it shows four.
+  const DOTS=()=>demo() ? ACTS.slice(0, ACTS.indexOf('money')+1) : ACTS;
   const DEMO_ITEM='[data-v-action=facial-item][data-v-id="prod:face-reality-ultra-gentle-cleanser"]';
   const lead=()=>[...document.querySelectorAll('#stage .hs-stairs [data-candle] strong')].map(x=>x.textContent.trim()).filter(Boolean);
   const serviceCard=()=>{ const on=$('.mmv-status-card [data-v-action=status]'); return on ? on.closest('.mmv-status-card') : null; };
@@ -104,19 +105,20 @@
     {id:'s3', act:'services', at:'road', el:()=>$('[data-cx=homeChapter][data-id=services]'),
       title:'Let’s start.', text:'Tap Choose my services.'},
     {id:'x0', act:'services', at:'today', demo:true, el:()=>seenOne('[data-cx=homeChapter][data-id=services]'),
-      title:'Hi, I’m Ember. Let’s build one treatment.', text:'Pick a facial, choose a product, then put it on your menu at your own price. Tap Start your Vision.'},
+      title:'Hi, I’m Ember. Let’s build one treatment.', text:'Pick a facial, choose a product, put it on your menu, then see what you keep. Tap Start your Vision.'},
     {id:'s0', act:'services', at:'today', full:true, el:()=>seenOne('[data-cx=todayPeriod][data-id=journey]'),
       title:'Your next step is ready.', text:'Tap My Road.'},
-    {id:'s4', act:'services', at:'services', el:serviceCard,
+    {id:'s4', act:'services', at:'services', el:serviceCard, tap:()=>serviceCard()?.querySelector('[data-v-action=service]'),
       title:()=>{ const n=serviceCard()?.querySelector('[data-v-action=service]')?.textContent.trim(); return n ? n+' is on your list.' : 'Your services.'; },
       text:'Tap it to pick the products you’d use.'},
     {id:'s4b', act:'services', at:'services', el:()=>$('.mmv-status-card [data-v-action=status-add]')?.closest('.mmv-status-card'), when:()=>!serviceCard(),
+      then:hit=>{ const add=hit.closest && hit.closest('[data-v-action=status-add]'); if (add) $('.mmv-status-card [data-v-action=service][data-v-id="'+CSS.escape(add.dataset.vId)+'"]')?.click(); },
       title:'What do you want to offer?', text:'Tap + on a service to add it.'},
     {id:'s5', act:'services', at:'services', el:()=>demo() ? $('[data-v-action=facial-path][data-v-id=hands-on]') : $('.fd-paths'),
       title:'How do you want to start?', text:'Pick one. You can change it later.'},
-    {id:'s6', act:'services', at:'services', read:true, el:()=>$('.fd-filters'), when:()=>visible($('[data-v-action=facial-brand]')),
+    {id:'s6', act:'services', at:'services', full:true, read:true, el:()=>$('.fd-filters'), when:()=>visible($('[data-v-action=facial-brand]')),
       title:'See only what you need.', text:'Tap a type, like Cleansers or Serums. You’ll see only the brands that make it.'},
-    {id:'s7', act:'services', at:'services', read:true, el:()=>unionOf(all('[data-v-action=facial-brand]').slice(0, 3)),
+    {id:'s7', act:'services', at:'services', full:true, read:true, el:()=>unionOf(all('[data-v-action=facial-brand]').slice(0, 3)),
       title:'These are brands.', text:'Some let you buy right away. Some ask for a first order or a class first. Tap a brand to see its products.'},
     {id:'x7', act:'services', at:'services', demo:true, el:()=>$('[data-v-action=facial-brand][data-v-id="brand:face-reality"]'),
       title:'Let’s open one.', text:'Tap Face Reality. Circadia and every other line open in the full app.'},
@@ -139,11 +141,16 @@
       title:'Want to add more?', text:'Tap any + to add more. An add-on is a small extra. A package is a few visits sold together.'},
     {id:'n3', act:'money', dot:'menu', at:'myMenu', read:true, el:()=>$('.tm-preview'),
       title:'See what clients see.', text:'Tap Preview client menu any time to see your menu the way they will.'},
-    // The demo's last stop (Build 215): her menu, then the way her clients will see it.
+    // The demo's menu stop (Build 215): her treatment at her price.
     {id:'y1', act:'demo-menu', dot:'menu', at:'myMenu', demo:true, read:true, el:()=>$('.tm-cat .tm-card'),
-      title:'Your menu is ready!', text:'This is your treatment, at your price. Tap it any time to change the price.'},
-    {id:'y3', act:'demo-menu', dot:'menu', at:'myMenu', demo:true, once:true, el:()=>$('.tm-preview'),
-      title:'See it the way clients will.', text:'Tap Preview client menu.'},
+      title:'Your menu is ready!', text:'This is your treatment, at your price. Your clients will pick from this list.'},
+    // The demo's last stop (Build 220): the money. One tap from her menu, then what she keeps, then the closing card.
+    {id:'y4', act:'demo-money', dot:'money', at:'myMenu', demo:true, el:()=>$('[data-cx=menuNumbers]') || $('.tm-payback'),
+      title:'Now see the money.', text:'Tap My Profits.'},
+    {id:'y4b', act:'demo-money', dot:'money', at:'money', demo:true, el:()=>$('[data-cx=moneyPane][data-id=profits]'), when:()=>$('[data-cx=moneyPane][data-id=profits]')?.getAttribute('aria-pressed')!=='true',
+      title:'Now see what you keep.', text:'Tap Profits at the top.'},
+    {id:'y5', act:'demo-money', dot:'money', at:'money', demo:true, read:true, el:()=>$('#pf-month-result'),
+      title:'This is what you keep.', text:'It’s the money left each month after the example bills. Add visits and watch it grow.'},
     // 4. Money
     {id:'o1', act:'money', at:'myMenu', el:()=>$('.tm-payback') || $('[data-cx=menuNumbers]'),
       title:'How much will you make?', text:'This shows what each visit puts toward your bills. Tap My Profits.'},
@@ -188,15 +195,25 @@
       title:'Download them any time.', text:'Decision Log: your choices.\nOpening Plan: your steps.\nThey grow as you go.'}
   ];
   // Somewhere else: Ember points at the tab the act lives on.
-  const away=act=>({id:'go-'+act, act, dot:act==='demo-menu' ? 'menu' : undefined, el:()=>seenOne('nav [data-v="'+HOME[act]+'"]'),
-    title:{foundation:'Your plan starts on Today.', services:'Next: your services.', menu:'Next: your menu.', 'demo-menu':'Now see your menu.', money:'Next: your money.', road:'Next: the steps to open.', suite:'Last stop: My Suite.'}[act],
+  const away=act=>({id:'go-'+act, act, dot:act==='demo-menu' ? 'menu' : act==='demo-money' ? 'money' : undefined, el:()=>seenOne('nav [data-v="'+HOME[act]+'"]'),
+    title:{foundation:'Your plan starts on Today.', services:'Next: your services.', menu:'Next: your menu.', 'demo-menu':'Now see your menu.', 'demo-money':'Now see the money.', money:'Next: your money.', road:'Next: the steps to open.', suite:'Last stop: My Suite.'}[act],
     text:'Tap '+TAB[HOME[act]]+'.'});
   const END={id:'end', act:'end', el:()=>seenOne('.th-profile > summary'),
     title:()=>'You’re a Pro'+named()+'!', text:'You know your way around now. Make your big decisions here, before they become expensive mistakes. I’ll always show you what’s next.', go:'Let’s go'};
 
+  /* Her act is read from her plan, which is a full engine pass. Build 220 looks on every frame for a moment after each
+     tap, so the act is kept and read again only when something could have changed it: her tap or key, the app drawing,
+     Ember's own note, and once a second in any case. */
+  let actNow='', actAt=-1e9, changed=true, urgent=true;
+  function stale() { urgent=true; }
+  function actFresh(seen) {
+    const t=performance.now();
+    if (urgent || t-actAt>(changed ? 200 : 1000)) { actNow=actOf(ui.guide(), seen); actAt=t; changed=false; urgent=false; }
+    return actNow;
+  }
   function pick() {
     if (!ui.tour.on()) return null;
-    const {seen}=note(), g=ui.guide(), act=actOf(g, seen), at=where();
+    const {seen}=note(), act=actFresh(seen), at=where();
     // Only on My Road and the five tabs: a screen of its own (the Opening Guide from her emailed link) is left alone.
     if (!['road','today','services','myMenu','money','suite'].includes(at)) return null;
     if (act==='end') return visible(END.el()) ? END : null;
@@ -218,8 +235,20 @@
     !!document.querySelector('.f00-flow, .f00-flyer, [data-mmc-ceremony], .hs-stairs .is-finishing, .c-layer.is-open');
 
   // ---------- the drawing ----------
-  let root=null, current=null, lastRect='', steady=0, timer=0, raf=0, scrolled='', moved=0;
+  /* Build 220. Lu, December 11: "laggy upon clicking and doesn't go to the next page smoothly", "sometimes I'll click
+     but it doesn't go to the next part, sometimes it keeps looping", "places her randomly at the middle".
+     - The next card no longer waits for a quarter-second clock. After every tap, and whenever the app redraws, Ember
+       looks on every frame (fast) and shows the next card once its control has held still for STILL ms.
+     - A tap is judged against the step her screen is on at that moment (pick()), never against the card drawn a moment
+       ago, so a quick tap on the next control is never swallowed.
+     - A step can name the one control that counts (tap: any tap in the ring goes to it) and what Ember does right
+       after her tap (then).
+     - On a screen that has just been drawn she lands on the control at once; a control pinned to the screen is never
+       scrolled to. The layer fades in and out, and the ring's glow breathes without repainting the dark. */
+  let root=null, current=null, live=false, lastKey='', since=0, waitId='', waitFrom=0, timer=0, raf=0, scrolled='', moved=0, leaving=0, drawn='', lastEl=null, fastUntil=0, fastRaf=0;
+  const STILL=90, GIVE_UP=1500;
   const still=()=>!!ui.host.reduceMotion || !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const listOf=el=>(Array.isArray(el) ? el : [el]).filter(Boolean);
   function build() {
     root=document.createElement('div');
     root.className='et'; root.hidden=true;
@@ -237,7 +266,7 @@
   function act(what) {
     const s=current; if (!s) return;
     // Show me: the control has left her screen, so bring it back. Nothing else changes.
-    if (what==='find') { const el=s.el(), first=Array.isArray(el) ? el[0] : el; if (first) first.scrollIntoView({block:'center', behavior:still()?'auto':'smooth'}); return; }
+    if (what==='find') { const first=listOf(s.el())[0]; if (first) first.scrollIntoView({block:'center', behavior:still()?'auto':'smooth'}); return; }
     const {mode, seen}=note();
     if (what==='skip') {
       write('off', seen); hide();
@@ -245,33 +274,54 @@
       return;
     }
     if (s===END) { write('done', seen); hide(); ui.host.refresh(); return; }
-    if (s.read) { seen.add(s.id); write(mode, seen); current=null; root.classList.add('is-waiting'); return tick(true); }
+    if (s.read) { seen.add(s.id); write(mode, seen); current=null; root.classList.add('is-waiting'); fast(); return look(); }
     if (s.once) { seen.add(s.id); write(mode, seen); }
-    const el=s.el(), target=Array.isArray(el) ? el[0] : el;
+    const target=listOf(s.el())[0];
     current=null; root.classList.add('is-waiting');
     // After this tap has finished (a menu that closes on any tap elsewhere would close again at once).
-    setTimeout(()=>{ target?.click(); tick(true); }, 0);
+    setTimeout(()=>{ target?.click(); fast(); look(); }, 0);
   }
   /* While a card shows, a tap goes through only on the control in the ring or on Ember's card; anywhere else it waits
-     and the card nods. Decided by what she actually tapped, never by where the ring was last drawn, so a ring a frame
-     behind a scroll can never block her control or let another one through. Scrolling is never stopped. */
+     and the card nods. Decided by what she actually tapped and by the step her screen is on right now, so a ring a
+     frame behind a scroll, or a card a moment behind a new screen, can never block her control. Scrolling is never stopped. */
   document.addEventListener('click', event => {
-    const s=current;
-    if (!s || !root || root.hidden || root.contains(event.target)) return;
-    const el=s.el(), list=(Array.isArray(el) ? el : [el]).filter(Boolean);
+    if (!root || !live || root.contains(event.target) || busy()) return;
+    const s=pick();
+    if (!s) return;
+    const list=listOf(s.el());
     if (list.some(x=>x.contains(event.target))) {
+      // One control in the ring is the step: a tap anywhere else in the ring goes to it (Lu: the check mark on the
+      // card took Facials off again and the tour "keeps looping").
+      const only=s.tap && s.tap();
+      if (only && !only.contains(event.target)) { event.preventDefault(); event.stopImmediatePropagation(); only.click(); return; }
       if (s.once) { const {mode, seen}=note(); seen.add(s.id); write(mode, seen); }   // her own tap counts as the step
+      // What Ember does right after her tap runs as soon as the app has handled it (window's own listener, below),
+      // in the same beat, so the screen between the two is never drawn. The timer is only a net.
+      if (s.then) { pending={s, hit:event.target}; setTimeout(runPending, 80); }
       return;
     }
     event.preventDefault(); event.stopImmediatePropagation();
+    if (s!==current) show(s);   // the card had not caught up yet: show it now, so she sees what to tap
     nudge();
   }, true);
+  let pending=null;
+  function runPending() { const p=pending; if (!p) return; pending=null; p.s.then(p.hit); stale(); fast(); }
+  // Her finger is down on the control in the ring: the glow answers before the app has done anything.
+  document.addEventListener('pointerdown', event => {
+    if (!root || !live || !current) return;
+    if (!listOf(current.el()).some(x=>x.contains(event.target))) return;
+    const ring=root.querySelector('.et-ring');
+    ring.classList.add('is-press'); setTimeout(()=>ring.classList.remove('is-press'), 240);
+  }, true);
   function hide(soft) {
-    if (!root) return;
-    root.hidden=true; root.classList.remove('is-on');
+    if (!soft) current=null;
+    waitId='';
+    if (!root || !live) return;
+    live=false;
+    root.classList.remove('is-on');   // fades out (ember-tour.css), then leaves the page
     document.documentElement.classList.remove('has-tour');
     cancelAnimationFrame(raf); raf=0;
-    if (!soft) current=null;
+    clearTimeout(leaving); leaving=setTimeout(()=>{ if (!live) root.hidden=true; }, 200);
   }
   function rectOf(el) {
     const list=Array.isArray(el) ? el : [el];
@@ -279,19 +329,28 @@
     const top=Math.min(...rs.map(r=>r.top)), left=Math.min(...rs.map(r=>r.left)), bottom=Math.max(...rs.map(r=>r.bottom)), right=Math.max(...rs.map(r=>r.right));
     return {top, left, bottom, right, width:right-left, height:bottom-top};
   }
+  // Pinned to her screen (a bar that stays at the bottom): it is already in view wherever the page is scrolled.
+  function pinned(el) {
+    for (let x=el; x && x!==document.body; x=x.parentElement) { const p=getComputedStyle(x).position; if (p==='fixed' || p==='sticky') return true; }
+    return false;
+  }
+  /* Bring the control into view, once per step, then let her scroll. On a screen that has just been drawn (the control
+     before this one is gone) she lands on it at once, so a new page never opens somewhere in its middle and then
+     slides. On the same screen it glides. */
+  function reach(s, el) {
+    if (scrolled===s.id) return;
+    scrolled=s.id;
+    const first=listOf(el)[0], r=rectOf(el), vh=innerHeight;
+    if (!first || (r.top>=70 && r.bottom<=vh-150) || pinned(first)) return;
+    const same=!!lastEl && lastEl.isConnected;
+    first.scrollIntoView({block:'center', behavior:still() || !same ? 'auto' : 'smooth'});
+  }
   function show(s) {
     if (!root) build();
+    const el=s.el();
+    if (!el || (Array.isArray(el) && !el.length)) return hide();
     const fresh=current!==s;
     current=s;
-    const el=s.el();
-    if (!el) return hide();
-    const first=Array.isArray(el) ? el[0] : el;
-    // Bring it into view once per step, then let her scroll.
-    if (fresh && scrolled!==s.id) {
-      scrolled=s.id;
-      const r=rectOf(el), vh=innerHeight;
-      if (r.top<70 || r.bottom>vh-150) first.scrollIntoView({block:'center', behavior:still()?'auto':'smooth'});
-    }
     if (fresh) {
       const title=typeof s.title==='function' ? s.title() : s.title, text=typeof s.text==='function' ? s.text() : s.text;
       root.querySelector('#et-title').textContent=title;
@@ -305,8 +364,9 @@
       root.querySelector('.et-acts').setAttribute('aria-label', 'Ember’s tour, part '+(at+1)+' of '+DOTS().length);
       root.querySelector('.et-skip').hidden=s===END;
       root.classList.toggle('is-end', s===END);
-      // The ring glides to the new control, then follows it without lag while she scrolls.
-      if (!root.hidden && !still()) { root.classList.add('is-moving'); clearTimeout(moved); moved=setTimeout(()=>root.classList.remove('is-moving'), 420); }
+      // Already on screen: the ring glides to the new control. Coming back from nothing, it is simply there.
+      clearTimeout(moved); root.classList.toggle('is-moving', live && !still());
+      if (live && !still()) moved=setTimeout(()=>root.classList.remove('is-moving'), 320);
       root.querySelector('.et-card').classList.remove('is-in'); void root.offsetWidth;
       root.querySelector('.et-card').classList.add('is-in');
       // The last card: the Pro badge pops onto her profile picture inside the ring.
@@ -315,24 +375,30 @@
         const pic=menu.querySelector('summary');
         if (pic && !pic.querySelector('.th-pro')) pic.insertAdjacentHTML('beforeend', '<b class="th-pro" aria-hidden="true">PRO</b>');
       }
+      lastEl=listOf(el)[0];
     }
-    root.dataset.etStep=s.id; root.classList.remove('is-waiting');   // not data-step: Money's steppers listen for that one
-    root.hidden=false; root.classList.add('is-on');
+    waitId=''; root.dataset.etStep=s.id; root.classList.remove('is-waiting');   // not data-step: Money's steppers listen for that one
+    clearTimeout(leaving);
+    if (!live) { root.hidden=false; drawn=''; place(el); void root.offsetWidth; }   // drawn in place first, then it fades in
+    live=true; root.classList.add('is-on');
     document.documentElement.classList.add('has-tour');
     place(el);
     if (!raf) { const follow=()=>{ raf=requestAnimationFrame(follow); const now=current && current.el(); if (now && (!Array.isArray(now) || now.length)) place(now); }; raf=requestAnimationFrame(follow); }
   }
   /* The ring and the card beside it. Build 215: when she scrolls the control right off her screen, the dark lifts and
-     Ember's card waits at the bottom with Show me (before, the card left with the control and the screen stayed dark,
-     looking stuck). */
+     Ember's card waits at the bottom with Show me. Build 220: everything is read first and written only when it has
+     changed, so a still screen costs one measurement a frame and nothing is repainted. */
   function place(el) {
-    const r=rectOf(el), pad=s=>s===END ? 4 : 6, p=pad(current), vw=innerWidth, vh=innerHeight;
+    const r=rectOf(el), p=current===END ? 4 : 6, vw=innerWidth, vh=innerHeight;
+    const card=root.querySelector('.et-card'), w=Math.min(360, vw-24), h=card.offsetHeight || 190, gap=14;
     const off=r.bottom<12 || r.top>vh-12;
-    root.classList.toggle('is-off', off);
     const box={top:Math.max(4, r.top-p), left:Math.max(4, r.left-p), right:Math.min(vw-4, r.right+p), bottom:Math.min(vh-4, r.bottom+p)};
+    const key=[box.top,box.left,box.right,box.bottom,vw,vh,h].map(Math.round).join(',')+(off ? 'x' : '');
+    if (key===drawn) return;
+    drawn=key;
+    root.classList.toggle('is-off', off);
     const ring=root.querySelector('.et-ring');
     Object.assign(ring.style, {top:box.top+'px', left:box.left+'px', width:Math.max(0, box.right-box.left)+'px', height:Math.max(0, box.bottom-box.top)+'px'});
-    const card=root.querySelector('.et-card'), w=Math.min(360, vw-24), h=card.offsetHeight || 190, gap=14;
     card.style.width=w+'px';
     const below=vh-box.bottom-gap-12, above=box.top-gap-12;
     let top;
@@ -347,29 +413,54 @@
   }
 
   // ---------- the loop ----------
-  // Every 250 ms: which step, and has its control settled. Every frame while one shows: follow the control.
+  /* look(): which step is her screen on, and has its control settled. It runs on every frame for a moment after each
+     tap and each redraw (fast), and four times a second otherwise (tick), so a card is never more than a beat behind
+     the screen. Every frame while a card shows, the ring follows its control (show). */
+  function look() {
+    if (!ui.tour.on()) return hide();   // off, done or the example plan: nothing runs until replay()
+    if (pending) return;                // Ember is about to act on her tap: the screen is not the next one yet
+    if (busy()) { lastKey=''; return hide(true); }
+    const s=pick();
+    if (!s) { lastKey=''; return hide(); }
+    if (s===current && live) return show(s);
+    const el=s.el(), t=performance.now();
+    if (waitId!==s.id) { waitId=s.id; waitFrom=t; }
+    reach(s, el);
+    const r=rectOf(el), key=s.id+':'+[r.top,r.left,r.width,r.height].map(Math.round).join(',');
+    // The card fades while the screen changes; the next one comes in once its control has stopped moving (a glide,
+    // a scroll, a screen still drawing). A control that never settles is pointed at anyway after GIVE_UP.
+    if (live) root.classList.add('is-waiting');
+    if (key!==lastKey) { lastKey=key; since=t; if (t-waitFrom<GIVE_UP) return; }
+    if (t-since<STILL && t-waitFrom<GIVE_UP) return;
+    show(s);
+  }
+  function fast(ms) {
+    fastUntil=Math.max(fastUntil, performance.now()+(ms || 1400));
+    if (fastRaf) return;
+    const loop=()=>{ fastRaf=0; if (!ui.tour.on()) return; look(); if (performance.now()<fastUntil) fastRaf=requestAnimationFrame(loop); };
+    fastRaf=requestAnimationFrame(loop);
+  }
   function tick(now) {
     clearTimeout(timer);
     const run=()=>{
-      if (!ui.tour.on()) return hide();   // off, done or the example plan: nothing runs until replay()
+      if (!ui.tour.on()) return hide();
       timer=setTimeout(run, 250);
-      if (busy()) { lastRect=''; steady=0; return hide(true); }
-      const s=pick();
-      if (!s) { lastRect=''; steady=0; return hide(); }
-      const el=s.el(), r=rectOf(el), key=[r.top,r.left,r.width,r.height].map(Math.round).join(',');
-      if (s!==current) {
-        // The card fades while the screen changes; the next one comes in once its control has stopped moving
-        // (a glide, a scroll, a screen still drawing) for a quarter of a second.
-        if (root && !root.hidden) root.classList.add('is-waiting');
-        if (key===lastRect) steady++; else { steady=0; lastRect=key; }
-        if (steady<1) return;
-      }
-      show(s);
+      look();
     };
-    if (now) run(); else timer=setTimeout(run, 250);
+    if (now) { stale(); run(); } else timer=setTimeout(run, 250);
   }
+  // Her taps and keys, and the app drawing: look again at once, and read her plan again.
+  // (Not on a timer: right after a touch the browser holds timers back for several frames, and the next card came late.)
+  addEventListener('click', ()=>fast(), true);
+  addEventListener('click', ()=>{ stale(); runPending(); fast(); }, false);   // after the app has handled her tap
+  addEventListener('keyup', event=>{ if (event.key==='Enter' || event.key===' ' || event.key==='Escape') { stale(); fast(); } }, true);
   // Start once the app has drawn its first screen.
-  const start=()=>{ if (ui.host && ui.guide) tick(); else setTimeout(start, 300); };
+  const start=()=>{
+    if (!(ui.host && ui.guide)) return setTimeout(start, 300);
+    new MutationObserver(list=>{ if (!ui.tour.on() || (root && list.every(m=>root.contains(m.target)))) return; changed=true; fast(600); })
+      .observe(document.body, {childList:true, subtree:true});
+    tick(true);
+  };
   if (document.readyState==='loading') document.addEventListener('DOMContentLoaded', start); else start();
-  addEventListener('resize', ()=>{ if (current && root && !root.hidden) place(current.el()); });
+  addEventListener('resize', ()=>{ if (current && live) { drawn=''; place(current.el()); } });
 })(window.MMConnected);

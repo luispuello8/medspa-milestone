@@ -3221,6 +3221,30 @@ Lu: "cut lock ... greyscale them ... guided to click the Ultra Gentle and add it
 - **Example bills and closing card** (`companion/demo-guide.js`, new): `G.setCost` as her own estimates (rent 1200/mo, insurance 720/yr, license renewals 120/yr, website 16/mo; utilities skipped) once per demo; when the Money candle lights, a card from `G.profits` (treatment, price, minutes, leaves, breakEvenPerWeek, fixedMonthly) plus catalog counts, and `{ev:'done'}` to the page.
 - **/start**: `#try-done` shows her result under the app; the "dozen places" section (`.dz`, `#one-plan`) replaces Section 2 (One calm workspace) and Section 4 (the spreadsheet comparison); tracking demo-done, buy-dozen.
 
+### Claude | Build 220: Ember's tour answers at once; the demo runs Services, menu, Money (December 11)
+
+Lu, on the sales page demo: "laggy upon clicking and doesn't go to the next page smoothly", "sometimes I'll click but it doesn't go to the next part, sometimes it keeps looping", "once I add it it should go into the next page", "places her randomly at the middle", "I'm trying to get them to do services, menu and see the money", "it should just be Signature facial and everything auto populated", then on the closing card: "make this nice and small, like the prompt, so you can create this opaque background of blur".
+
+Only the tour and demo files changed. The Services tab, My Menu and Money are untouched; demo behaviour stays behind `window.MMDemo` (`?demo=1`).
+
+**`companion/ember-tour.js` (the tour, in the app and in the demo)**
+- The drawing engine is new. It no longer waits on a 250 ms clock. After every tap (capture and bubble click listeners on `window`), every Enter/Space/Escape and every DOM change outside the tour (MutationObserver), `fast()` runs `look()` on each animation frame for up to 1.4 s; a 250 ms heartbeat remains as the net. A card shows once its control has held still for 90 ms (`STILL`), or after 1.5 s in any case (`GIVE_UP`).
+- The click guard judges a tap against a fresh `pick()`, not against the card drawn a moment ago, so a quick tap on the next control goes through.
+- New step fields. `tap`: any tap inside the ring is sent to this one control (s4: the check mark used to remove the service, which sent the tour back a step). `then`: what Ember does right after her tap, run in the same task from the bubble listener (s4b: after + the service opens). Do not move this to `setTimeout(0)`: Chrome holds zero timers back for several frames after touch input, and the wrong card flashes.
+- `actOf()` is a full engine pass (`ui.guide()`), so its answer is kept (`actFresh`): read again at once after her tap, a key or Ember's own note, at most every 200 ms while the app draws, and once a second otherwise.
+- Scrolling: once per step, instant when the control before it is gone, never for a control inside a fixed or sticky parent. This is what lands the product list on its first product.
+- Demo path: `x0` (reworded), `s4b`, `s5`, `x7`, `s8`, `s9`, `s10`, then the ceremony, then `y1` (her menu), `y4` (My Profits), `y4b` (the Profits pane, if it is not open), `y5` (`#pf-month-result`). `s6`/`s7` are `full:true` (app only). `y3` (client menu preview) is gone. Acts: `demo-menu` until `y1` is seen, `demo-money` until `y5`, then `demo-end`. The demo shows four dots.
+
+**`companion/ember-tour.css`**: the dark around the ring is a static box-shadow; the breathing glow is a pseudo-element animated by opacity only (the old animation repainted the full screen each frame). The root fades (`.is-on`) and is no longer toggled with `hidden` alone.
+
+**`companion/demo-mode.js` / `.css`**: `PATH.visits` is `trt:signature` only; "See all treatments" and "+ My own treatment" are locked. `prefill()`: when the Add a service sheet opens and the menu is not lit, it taps the Signature treatment, her product tile, and the price and time chips named in the sheet's own "Suggested" line, through the sheet's own controls. "Stay in Services" is hidden in the vision ceremony (demo only).
+
+**`companion/demo-guide.js`**: the closing card waits for `y5`. It is now small, in the shape of Ember's card (`.dm-mini`): Ember, four finished dots, Keep exploring, the two lines, one lock line counted from the catalog, one button. `glass(sheet)` lays four `backdrop-filter` panes around `#pf-month-result` (so the number stays sharp, with a gold ring, `.dm-spot`) and follows it on scroll; when the number is off screen or under the card, one pane covers everything. A tap on the glass or the number shakes the card; only Keep exploring and Escape close it. The `ev:"done"` message to /start is unchanged.
+
+Measured over the live test site with these files, desktop Edge, CPU slowed 4x, ms from tap to the next card: before 986, 344, 761, 985, 321, 320, 1022, 535, 1089 (nine taps to "This is your vision"); after 764, 736, 743, 902, 372, 660 (six taps). Unslowed: before 760, 89, 598, 588, 279, 279, 855, 344, 844; after 535, 394, 392, 451, 150, 351. What remains at 4x is the app's own draw (about 400 to 500 ms from click to paint). Not measured on a real phone.
+
+Checked: the whole demo at 390x844, 375x667, 320x568 and in the laptop phone frame (350x682, with the bar); the check mark on an added service opens it and keeps it; an off-ring tap is refused; a double tap on + ends on the next page; the app's own tour (sample flag lifted in the browser) runs s0, s1, s2, s3, s4b, s5, s6, s7. Unit tests 913/913.
+
 ### Claude | Build 219: /start phone headline and logo closer to Lu's picture (December 11)
 
 Side by side with the picture, the phone headline and logo of Build 218 read smaller. Phone block only: `.fs-h1` is `min(47px,12.2vw)` with `.fs-h1 em{line-height:.93}`, the sub line `min(17px,4.5vw)`, the button 50 px tall, the logo 50 px in a 60 px bar. The phones start within 4 px of where they did in Build 218.

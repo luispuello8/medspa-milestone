@@ -30,16 +30,28 @@
 @media (prefers-reduced-motion:reduce){.is-demo .md-names [data-visit]{animation:none}}
 /* The closing card (demo-guide.js). */
 .dm-done{max-height:calc(100dvh - 40px);overflow:auto}
-.dm-ember{display:block;width:56px;height:56px;margin:0 0 6px}
-.dm-done h2{font-size:30px}
-.dm-sub{margin:-4px 0 14px!important;font:italic 500 20px/1.3 "Cormorant Garamond",Georgia,serif!important;color:#583146!important}
-.dm-built{margin:0 0 10px;padding:4px 14px;border:1px solid #E8DCC8;border-radius:16px;background:#fff}
-.dm-built div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #F0E8EB;font-size:14px;line-height:1.35}
-.dm-built div:first-child{border-top:0}
-.dm-built dt{color:#6D5F65}
-.dm-built dd{margin:0;text-align:right;font-weight:700;color:#141112}
-.dm-note{margin:0 0 14px!important;font-size:13px!important;color:#6D5F65!important}
-.dm-kick-2{margin-top:2px}
-.dm-unlock{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:7px}
-.dm-unlock li{position:relative;padding-left:22px;font-size:14px;line-height:1.4;color:#2A1D23}
-.dm-unlock li::before{content:"";position:absolute;left:0;top:4px;width:13px;height:13px;background:#C9A05F;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z'/%3E%3C/svg%3E") center/contain no-repeat}
+/* Build 220 (Lu, December 11). The demo carries her along: after her vision is lit there is one way on, to her price. */
+.is-demo [data-v-action="ceremony-stay"]{display:none}
+/* Build 220: the closing card is small, in the shape of Ember's prompt (ember-tour.css), over frosted glass (demo-guide.js). */
+.dm-sheet.is-glass{background:none;align-items:flex-end;padding:0 12px calc(12px + env(safe-area-inset-bottom))}
+.dm-glass{position:fixed;background:rgba(43,22,32,.4);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);animation:dm-fog .32s ease both}
+.dm-spot{position:fixed;border-radius:18px;box-shadow:0 0 0 2px #e9c27a,0 0 22px 4px rgba(233,194,122,.45);animation:dm-fog .32s ease both}
+/* The gap in the glass is a rectangle; the ring is round. Its four corners get the glass colour (the page there is plain, so no blur is missed). */
+.dm-spot::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 18px 18px,transparent 17.5px,rgba(43,22,32,.4) 18.5px) 0 0/18px 18px no-repeat,radial-gradient(circle at 0 18px,transparent 17.5px,rgba(43,22,32,.4) 18.5px) 100% 0/18px 18px no-repeat,radial-gradient(circle at 18px 0,transparent 17.5px,rgba(43,22,32,.4) 18.5px) 0 100%/18px 18px no-repeat,radial-gradient(circle at 0 0,transparent 17.5px,rgba(43,22,32,.4) 18.5px) 100% 100%/18px 18px no-repeat}
+.dm-sheet.is-glass .dm-panel{position:relative;max-width:416px;padding:14px 16px 16px;border-radius:22px;background:#fffaf3;box-shadow:0 18px 40px -8px rgba(20,8,14,.55),0 0 0 1px rgba(233,194,122,.35);animation:dm-rise .42s cubic-bezier(.2,.8,.2,1) both}
+.dm-sheet.is-glass .dm-panel.is-nudge{animation:dm-nudge .42s ease}
+.dm-mini header{display:flex;align-items:center;gap:10px;margin:0 0 6px}
+.dm-mini .dm-ember{width:44px;height:44px;object-fit:contain;flex:none;margin:-4px 0 -4px -4px}
+.dm-dots{display:flex;gap:5px;flex:1}
+.dm-dots i{width:16px;height:5px;border-radius:3px;background:#b48a92}
+.dm-skip{flex:none;min-height:40px;margin:-8px -6px -8px 0;padding:0 8px;border:0;background:none;color:#7d6e66;font:500 13px/1 "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}
+.dm-mini h2{margin:0 0 2px;font-size:25px;line-height:1.12;letter-spacing:-.01em;color:#541e32}
+.dm-sub{margin:0 0 10px!important;font:italic 500 19px/1.3 "Cormorant Garamond",Georgia,serif!important;color:#583146!important}
+.dm-tease{display:flex;gap:8px;margin:0 0 14px!important;font-size:13.5px!important;line-height:1.45!important;color:#4a3a40!important}
+.dm-tease .dm-lock{flex:none;margin:3px 0 0;background:#C9A05F}
+.dm-mini .dm-buy{min-height:50px;border-radius:999px;background:#541e32}
+@keyframes dm-rise{from{transform:translateY(40px);opacity:0}}
+@keyframes dm-fog{from{opacity:0}}
+@keyframes dm-nudge{20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}}
+@media (max-width:360px){.dm-mini h2{font-size:23px}.dm-tease{font-size:13px!important}}
+@media (prefers-reduced-motion:reduce){.dm-glass,.dm-spot,.dm-sheet.is-glass .dm-panel{animation:none}}
