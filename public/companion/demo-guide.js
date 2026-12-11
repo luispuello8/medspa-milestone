@@ -113,6 +113,8 @@
     D().tell({ ev: 'done', s: s });
   }
   document.addEventListener('click', function () { if (!shown) setTimeout(finish, 450); });
+  // Build 221: Ember's last card can move on by itself (its count ran out), with no tap to hear.
+  document.addEventListener('mm-tour-note', function () { if (!shown) setTimeout(finish, 450); });
 
   var start = function () { if (ui.host && ui.guide && ui.G && ui.K) { seed(); finish(); } else setTimeout(start, 300); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

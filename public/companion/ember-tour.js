@@ -37,7 +37,7 @@
     const [mode='', seen=''] = String(ui.host.recall(KEY) || '').split('|');
     return {mode, seen:new Set(seen.split(',').filter(Boolean))};
   }
-  function write(mode, seen) { ui.host.keep(KEY, mode || seen.size ? mode+'|'+[...seen].join(',') : ''); stale(); }
+  function write(mode, seen) { ui.host.keep(KEY, mode || seen.size ? mode+'|'+[...seen].join(',') : ''); stale(); document.dispatchEvent(new Event('mm-tour-note')); }
   ui.tour = {
     on: () => (!ui.host.isSample() || !!window.MMDemo) && !note().mode,   // Build 208: on in the sales page demo
     done: () => note().mode==='done',
@@ -85,7 +85,7 @@
      level ... oooh I get it, I understand what I'm supposed to do". So every card: a title of a few plain words, one
      short line on what this is, and the exact button to tap, named the way the screen names it. One idea per card.
      at: where she has to be ('road' is My Road; a tab id otherwise). el: the control (or a list of controls, drawn as
-     one ring). read: a step she reads, with Next. Any other step she does herself, on the control in the ring.
+     one ring). hand: where the finger taps, when that is one small control inside a wider ring (the demo). read: a step she reads, with Next. Any other step she does herself, on the control in the ring.
      when: anything else the step needs. once: a greeting shown one time. dot: the act's dot to light, when not its own. */
   const STEPS=[
     // 1. Foundation
@@ -112,6 +112,7 @@
       title:()=>{ const n=serviceCard()?.querySelector('[data-v-action=service]')?.textContent.trim(); return n ? n+' is on your list.' : 'Your services.'; },
       text:'Tap it to pick the products you’d use.'},
     {id:'s4b', act:'services', at:'services', el:()=>$('.mmv-status-card [data-v-action=status-add]')?.closest('.mmv-status-card'), when:()=>!serviceCard(),
+      hand:()=>$('.mmv-status-card [data-v-action=status-add]'),
       then:hit=>{ const add=hit.closest && hit.closest('[data-v-action=status-add]'); if (add) $('.mmv-status-card [data-v-action=service][data-v-id="'+CSS.escape(add.dataset.vId)+'"]')?.click(); },
       title:'What do you want to offer?', text:'Tap + on a service to add it.'},
     {id:'s5', act:'services', at:'services', el:()=>demo() ? $('[data-v-action=facial-path][data-v-id=hands-on]') : $('.fd-paths'),
@@ -252,10 +253,12 @@
   function build() {
     root=document.createElement('div');
     root.className='et'; root.hidden=true;
-    root.innerHTML='<div class="et-ring" aria-hidden="true"></div>'+
+    root.innerHTML='<div class="et-ring" aria-hidden="true"></div><span class="et-tap" aria-hidden="true"></span>'+
       '<section class="et-card" role="dialog" aria-modal="false" aria-labelledby="et-title" aria-describedby="et-text">'+
-      '<header><img src="/images/ember/thoughtful.webp" width="44" height="44" alt=""><ol class="et-acts" aria-label="Ember’s tour">'+DOTS().map(a=>'<li data-act="'+a+'"></li>').join('')+'</ol><button type="button" class="et-skip" data-et="skip">Skip tour</button></header>'+
-      '<div aria-live="polite"><h2 id="et-title"></h2><p id="et-text"></p></div><button type="button" class="et-find" data-et="find">Show me</button><button type="button" class="et-go" data-et="go"></button></section>';
+      '<header><img src="/images/ember/thoughtful.webp" width="44" height="44" alt=""><ol class="et-acts" aria-label="Ember’s tour">'+DOTS().map(a=>'<li data-act="'+a+'"></li>').join('')+'</ol><button type="button" class="et-skip" data-et="skip">Skip tour</button>'+
+      '<span class="et-count" hidden aria-hidden="true"><svg viewBox="0 0 26 26"><circle class="bg" cx="13" cy="13" r="11"/><circle class="fg" cx="13" cy="13" r="11"/></svg><b></b></span></header>'+
+      '<div aria-live="polite"><h2 id="et-title"></h2><p id="et-text"></p></div><button type="button" class="et-find" data-et="find">Show me</button><button type="button" class="et-go" data-et="go"></button></section>'+
+      '<button type="button" class="et-chip" data-et="more" aria-label="Show Ember’s tip"><img src="/images/ember/thoughtful.webp" width="30" height="30" alt=""></button>';
     document.body.appendChild(root);
     root.addEventListener('click', event => {
       const b=event.target.closest('[data-et]');
@@ -263,8 +266,43 @@
     });
   }
   function nudge() { const card=root.querySelector('.et-card'); card.classList.remove('is-nudge'); void card.offsetWidth; card.classList.add('is-nudge'); }
+  /* The light touch (Build 221, the sales page demo only). Lu, December 11: "have it where it's there for about 6
+     seconds and then it disappears, with a countdown on the top corner where it says Skip tour, and then just leave
+     the Start your Vision highlight with a small Ember icon, so it's not taking up a lot of the screen and it's the
+     interface guiding this process more than a blob of text ... if they click somewhere and want to be annoying it
+     will start to guide them through the process. Having a simulated mouse click inside would help."
+     - Each card counts down beside Skip tour: about 6 seconds, up to 8 for the longest card.
+     - Then a step she does herself keeps only its ring, a small Ember and a finger that taps the control (is-mini).
+       A step she only reads moves on by itself, as if she had tapped Next.
+     - A tap anywhere else, or on the small Ember, brings the card back and the count starts again.
+     The app's own tour is unchanged: its cards stay until she acts. */
+  let countTimer=0;
+  const secondsFor=(title, text)=>Math.max(6, Math.min(8, Math.round((title+' '+text).trim().split(/\s+/).length/3.4)));
+  function count(s, secs) {
+    clearInterval(countTimer);
+    const el=root.querySelector('.et-count');
+    root.classList.remove('is-mini');
+    if (!demo() || s===END) { el.hidden=true; return; }
+    let left=secs; const num=el.querySelector('b');
+    el.hidden=false; num.textContent=left;
+    el.style.setProperty('--et-secs', secs+'s'); el.classList.remove('is-run'); void el.offsetWidth; el.classList.add('is-run');
+    countTimer=setInterval(()=>{
+      if (current!==s || !live) return clearInterval(countTimer);
+      num.textContent=Math.max(0, --left);
+      if (left>0) return;
+      clearInterval(countTimer);
+      if (busy() || root.classList.contains('is-waiting') || pick()!==s) return;   // the screen has moved on
+      if (s.read || s.go) act('go'); else root.classList.add('is-mini');
+    }, 1000);
+  }
+  function wake() {
+    if (!current || !root.classList.contains('is-mini')) return;
+    count(current, 6);
+    const card=root.querySelector('.et-card'); card.classList.remove('is-in'); void card.offsetWidth; card.classList.add('is-in');
+  }
   function act(what) {
     const s=current; if (!s) return;
+    if (what==='more') return wake();   // the small Ember: her card comes back
     // Show me: the control has left her screen, so bring it back. Nothing else changes.
     if (what==='find') { const first=listOf(s.el())[0]; if (first) first.scrollIntoView({block:'center', behavior:still()?'auto':'smooth'}); return; }
     const {mode, seen}=note();
@@ -302,7 +340,7 @@
     }
     event.preventDefault(); event.stopImmediatePropagation();
     if (s!==current) show(s);   // the card had not caught up yet: show it now, so she sees what to tap
-    nudge();
+    wake(); nudge();          // the demo: a card that had stepped aside comes back
   }, true);
   let pending=null;
   function runPending() { const p=pending; if (!p) return; pending=null; p.s.then(p.hit); stale(); fast(); }
@@ -315,7 +353,7 @@
   }, true);
   function hide(soft) {
     if (!soft) current=null;
-    waitId='';
+    waitId=''; clearInterval(countTimer);
     if (!root || !live) return;
     live=false;
     root.classList.remove('is-on');   // fades out (ember-tour.css), then leaves the page
@@ -364,6 +402,8 @@
       root.querySelector('.et-acts').setAttribute('aria-label', 'Ember’s tour, part '+(at+1)+' of '+DOTS().length);
       root.querySelector('.et-skip').hidden=s===END;
       root.classList.toggle('is-end', s===END);
+      root.classList.toggle('is-light', demo()); root.classList.toggle('is-read', !!(s.read || s.go));
+      count(s, secondsFor(title, text));
       // Already on screen: the ring glides to the new control. Coming back from nothing, it is simply there.
       clearTimeout(moved); root.classList.toggle('is-moving', live && !still());
       if (live && !still()) moved=setTimeout(()=>root.classList.remove('is-moving'), 320);
@@ -393,12 +433,18 @@
     const card=root.querySelector('.et-card'), w=Math.min(360, vw-24), h=card.offsetHeight || 190, gap=14;
     const off=r.bottom<12 || r.top>vh-12;
     const box={top:Math.max(4, r.top-p), left:Math.max(4, r.left-p), right:Math.min(vw-4, r.right+p), bottom:Math.min(vh-4, r.bottom+p)};
-    const key=[box.top,box.left,box.right,box.bottom,vw,vh,h].map(Math.round).join(',')+(off ? 'x' : '');
+    // The finger (the demo): on the one control to tap, or the middle of the ring.
+    const hand=(current && current.hand && current.hand()) || null, hr=hand ? hand.getBoundingClientRect() : r;
+    const hx=Math.round((hr.left+hr.right)/2), hy=Math.round((hr.top+hr.bottom)/2);
+    const key=[box.top,box.left,box.right,box.bottom,vw,vh,h,hx,hy].map(Math.round).join(',')+(off ? 'x' : '');
     if (key===drawn) return;
     drawn=key;
     root.classList.toggle('is-off', off);
     const ring=root.querySelector('.et-ring');
     Object.assign(ring.style, {top:box.top+'px', left:box.left+'px', width:Math.max(0, box.right-box.left)+'px', height:Math.max(0, box.bottom-box.top)+'px'});
+    Object.assign(root.querySelector('.et-tap').style, {left:hx+'px', top:hy+'px'});
+    // The small Ember sits just above the ring's corner, or just under it near the top of the screen.
+    Object.assign(root.querySelector('.et-chip').style, {top:Math.round(box.top-46>=8 ? box.top-46 : Math.min(vh-48, box.bottom+6))+'px', left:Math.round(Math.min(vw-48, Math.max(8, box.left)))+'px'});
     card.style.width=w+'px';
     const below=vh-box.bottom-gap-12, above=box.top-gap-12;
     let top;

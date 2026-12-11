@@ -16,6 +16,34 @@
   },
   "builds": [
     {
+      "build": 221,
+      "date": "2026-12-11",
+      "by": "Claude",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "title": "Demo: Ember's card counts down, then steps aside; the screen itself shows where to tap",
+      "review": "founder",
+      "whatsNew": [
+        "Demo: each of Ember's cards counts down beside Skip tour (about 6 seconds, 8 for the first, longest card).",
+        "Demo: then the card steps aside. What stays is the highlight on the control, a small Ember above it, and a soft finger that taps the control again and again.",
+        "Demo: a tap anywhere else, or on the small Ember, brings the card back and the count starts again.",
+        "Demo: the two cards she only reads (Your menu is ready, This is what you keep) move on by themselves when the count ends. Next still works.",
+        "The tour inside the app is unchanged: its cards stay until she acts."
+      ],
+      "known": [
+        "Checked in Edge on a desktop, at phone size. Not yet seen on a real phone.",
+        "After \"This is what you keep\" the last card now comes by itself after about 6 seconds, even if she is still looking at Money.",
+        "The frosted glass of the last card was checked in Edge only. Please look at it on an iPhone.",
+        "The link says Mini Opening Plan; the sheet, the email and the PDF say Starter Opening Plan. One name is needed (Lu to pick).",
+        "The free plan still cannot send on test until the test address is added to Turnstile (on Lu's list)."
+      ],
+      "toTest": [
+        "On your phone open test.medspamilestone.com/start and start the demo. Do not tap for 8 seconds: the card counts down and leaves, Start your Vision stays lit with a small Ember and a tapping finger.",
+        "Tap somewhere else on purpose: the card comes back. Then go through the demo, and on Your menu is ready just wait: it moves on by itself."
+      ]
+    },
+    {
       "build": 220,
       "date": "2026-12-11",
       "by": "Claude",

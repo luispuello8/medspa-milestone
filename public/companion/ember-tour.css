@@ -48,10 +48,35 @@
 .et.is-off .et-find{display:flex}
 .et.is-off .et-find + .et-go{margin-top:8px}
 .et-find:focus-visible{outline:2px solid #d99b4e;outline-offset:3px}
-.et-go:focus-visible,.et-skip:focus-visible{outline:2px solid #d99b4e;outline-offset:3px}
+.et-go:focus-visible,.et-skip:focus-visible,.et-chip:focus-visible{outline:2px solid #d99b4e;outline-offset:3px}
 .et.is-end .et-card header img{width:56px;height:56px}
 @media (max-width:360px){.et-card{padding:12px 14px 14px}.et-card h2{font-size:1.2rem}.et-card p{font-size:14px}}
-@media (prefers-reduced-motion:reduce){.et-ring::after,.et-card.is-in,.et-card.is-nudge{animation:none}.et-ring::after{opacity:.6}.et,.et.is-moving .et-ring{transition:none}}
+/* Build 221, the sales page demo (ember-tour.js, "the light touch"). The count beside Skip tour: a ring that empties
+   and the seconds left. Then the card steps aside (is-mini): the ring, a small Ember and a finger that taps stay. */
+.et-count{position:relative;flex:none;width:26px;height:26px;display:grid;place-items:center}
+.et-count[hidden]{display:none}
+.et-count svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.et-count circle{fill:none;stroke-width:2.5}
+.et-count .bg{stroke:#eadccd}
+.et-count .fg{stroke:#d99b4e;stroke-linecap:round;stroke-dasharray:69.2;stroke-dashoffset:0}
+.et-count.is-run .fg{animation:et-drain var(--et-secs,6s) linear forwards}
+@keyframes et-drain{to{stroke-dashoffset:69.2}}
+.et-count b{position:relative;font:700 12px/1 var(--font-ui,"Plus Jakarta Sans",sans-serif);color:#7d6e66;font-variant-numeric:tabular-nums}
+.et.is-mini:not(.is-off) .et-card{opacity:0;transform:translateY(8px) scale(.96);pointer-events:none;transition:opacity .22s ease,transform .22s ease}
+.et-chip{position:fixed;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:#fffaf3;box-shadow:0 6px 16px -4px rgba(20,8,14,.5),0 0 0 1.5px #e9c27a;
+  opacity:0;transform:scale(.6);pointer-events:none;transition:opacity .22s ease,transform .26s cubic-bezier(.2,1.3,.4,1);cursor:pointer}
+.et-chip img{display:block;width:30px;height:30px;margin:5px;object-fit:contain}
+.et.is-mini:not(.is-off):not(.is-waiting) .et-chip{opacity:1;transform:none;pointer-events:auto}
+/* The finger: a soft tap on the control, again and again, so the screen itself says where to tap. */
+.et-tap{position:fixed;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2.5px solid #fff;background:rgba(255,255,255,.16);
+  box-shadow:0 0 0 1.5px rgba(84,30,50,.5),0 3px 10px rgba(30,14,21,.35);pointer-events:none;opacity:0}
+.et-tap::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #e9c27a;opacity:0}
+.et.is-light.is-on:not(.is-waiting):not(.is-off):not(.is-read) .et-tap{animation:et-tap 2s ease-in-out infinite}
+.et.is-light.is-on:not(.is-waiting):not(.is-off):not(.is-read) .et-tap::after{animation:et-ripple 2s ease-out infinite}
+@keyframes et-tap{0%{opacity:0;transform:scale(1.3)}14%{opacity:1;transform:scale(1)}30%{opacity:1;transform:scale(.76)}44%{opacity:1;transform:scale(1)}74%{opacity:1;transform:scale(1)}92%,100%{opacity:0;transform:scale(1)}}
+@keyframes et-ripple{0%,28%{opacity:0;transform:scale(.7)}33%{opacity:.95;transform:scale(.8)}72%,100%{opacity:0;transform:scale(1.9)}}
+@media (prefers-reduced-motion:reduce){.et-ring::after,.et-card.is-in,.et-card.is-nudge{animation:none}.et-ring::after{opacity:.6}.et,.et.is-moving .et-ring,.et-chip,.et.is-mini .et-card{transition:none}
+  .et-count.is-run .fg{animation:none}.et.is-light.is-on:not(.is-waiting):not(.is-off):not(.is-read) .et-tap{animation:none;opacity:.9}.et.is-light.is-on .et-tap::after{animation:none}}
 
 /* The Pro badge on her profile picture: the tour's last card puts it there (Lu: "they get a badge on their avatar"). */
 /* The badge sits inside the round picture's button (a closed menu hides everything else), so the button lets it out

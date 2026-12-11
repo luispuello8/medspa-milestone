@@ -3221,6 +3221,20 @@ Lu: "cut lock ... greyscale them ... guided to click the Ultra Gentle and add it
 - **Example bills and closing card** (`companion/demo-guide.js`, new): `G.setCost` as her own estimates (rent 1200/mo, insurance 720/yr, license renewals 120/yr, website 16/mo; utilities skipped) once per demo; when the Money candle lights, a card from `G.profits` (treatment, price, minutes, leaves, breakEvenPerWeek, fixedMonthly) plus catalog counts, and `{ev:'done'}` to the page.
 - **/start**: `#try-done` shows her result under the app; the "dozen places" section (`.dz`, `#one-plan`) replaces Section 2 (One calm workspace) and Section 4 (the spreadsheet comparison); tracking demo-done, buy-dozen.
 
+### Claude | Build 221: in the demo Ember's card counts down and steps aside (December 11)
+
+Lu, after Build 220: "have it where it's there for about 6 seconds and then it disappears, with a countdown on the top corner where it says Skip tour, and then just leave the Start your Vision highlight with a small Ember icon, so it's not taking up a lot of the screen and it's the interface guiding this process more than a blob of text ... if they click somewhere and want to be annoying it will start to guide them through the process. Having a simulated mouse click inside would help."
+
+Demo only (`demo()` in `companion/ember-tour.js`, "the light touch"). The app's own tour is unchanged: no count, no finger, cards stay (checked with the sample flag lifted: after 9 s the card is still there).
+- `count(s, secs)`: a count beside Skip tour (`.et-count`: an SVG ring that empties, and the seconds). `secondsFor()` gives 6 to 8 seconds by the number of words.
+- When it ends: a step she does herself gets `.is-mini` on the root (the card fades; `.et-chip`, a 40 px Ember button, shows above the ring's corner). A step she only reads (`read` or `go`) runs `act("go")`, the same as Next.
+- `wake()`: an off-ring tap (the click guard) or a tap on the chip (`data-et="more"`) removes `.is-mini` and starts a 6 second count. While the control is off her screen (`.is-off`) the card always shows, with Show me.
+- `.et-tap`: the finger, a ring that presses and ripples (transform and opacity only), placed by `place()` on the step's `hand()` control when it has one (s4b: the + inside the wider ring) or the middle of the ring. Not shown on read steps.
+- `write()` now fires a `mm-tour-note` event on `document`. `demo-guide.js` listens for it, because the last card can now end with no tap (the closing card used to wait for a click).
+- `companion.html`: the five tour and demo files at `?v=221`.
+
+Checked over the live test site with these files (Edge, 390x844): every step counts, steps aside and shows the finger on the right control; an off-ring tap and the chip both bring the card back; "Your menu is ready" and "This is what you keep" move on by themselves after about 6 s and the closing card follows with no tap; the Build 220 edge checks again (check mark, off-ring, double tap, app tour). Unit tests 913/913.
+
 ### Claude | Build 220: Ember's tour answers at once; the demo runs Services, menu, Money (December 11)
 
 Lu, on the sales page demo: "laggy upon clicking and doesn't go to the next page smoothly", "sometimes I'll click but it doesn't go to the next part, sometimes it keeps looping", "once I add it it should go into the next page", "places her randomly at the middle", "I'm trying to get them to do services, menu and see the money", "it should just be Signature facial and everything auto populated", then on the closing card: "make this nice and small, like the prompt, so you can create this opaque background of blur".
