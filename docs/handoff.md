@@ -3221,6 +3221,21 @@ Lu: "cut lock ... greyscale them ... guided to click the Ultra Gentle and add it
 - **Example bills and closing card** (`companion/demo-guide.js`, new): `G.setCost` as her own estimates (rent 1200/mo, insurance 720/yr, license renewals 120/yr, website 16/mo; utilities skipped) once per demo; when the Money candle lights, a card from `G.profits` (treatment, price, minutes, leaves, breakEvenPerWeek, fixedMonthly) plus catalog counts, and `{ev:'done'}` to the page.
 - **/start**: `#try-done` shows her result under the app; the "dozen places" section (`.dz`, `#one-plan`) replaces Section 2 (One calm workspace) and Section 4 (the spreadsheet comparison); tracking demo-done, buy-dozen.
 
+### Claude | Build 216: /start first screen sells the app (December 11)
+
+**Spec** Lu's December 11 direction for /start: sell the app, not the calculator; the real app visible in the first screen as a playing walkthrough; one button name, "Get Medspa Milestone · $89"; the free plan as a quiet link. Lu approved the first-screen mockup ("this is 100% the direction"), set the tour order (Services, My Menu, Money overview, the profit slider moving, My Suite), asked for less white space on phones, then: "lets build this".
+
+**Built** (`public/start.html` only, plus pictures)
+- `section.fs#top`: eyebrow, the one `h1`, short sub line, price and guarantee, `a.fs-btn[data-buy][data-track=buy-hero]`, `button#fs-mini` (hidden until the free-plan script finds the plan service; it opens the same `#mini-sheet`). Three phones (`.fs-reel[data-slot=l|m|r]`), six dots, Pause, a caption (`#fs-now`). All classes start with `fs-`.
+- Tour script (before `mm-analytics.js`): `STEPS` holds left / middle frames / right and the caption per step. The cover frames are in the page; the others are created after `load`. It plays only when she has not paused, the frames are loaded, the phones are at least 20% on screen and the tab is open. No autoplay with reduced motion or `saveData`. First manual use sends `tour-use`.
+- Pictures: `public/images/start/tour/*.webp` (600 by 1298), all from one sitting on the test demo (`?sample=1&demo=1&fresh=1&bar=0`): the demo walk, practice name Skyn Haven, Mark numbers reviewed (so My Road shows 3/7), then each screen. The tap ring sits on the profit stepper's + button (88.5% / 64.2% of the screen).
+- Header: the three on-page links are gone; `#top-buy` is an outlined pill with the new name. `.top-bar` widens to 1240 px so the logo lines up with the first screen.
+- The old first screen is now `section.nums#numbers`, moved under `#one-plan`. Its eyebrow, `h1`, sub line, two buttons and "One payment" line are replaced by an eyebrow, an `h2` and one line. The card, its script and the `pts` / `road-mini` blocks are untouched. `[data-track="buy-hero"]` still drives `body.past-hero`.
+
+**Checked** locally in Edge at 1440, 1280, 1024, 900, 390, 360, 333 and 320 px: no script errors, no failed files, no sideways scroll, one `h1`, 12 buy links; the tour plays, each dot shows the right three screens, Pause holds, the free-plan sheet opens, the calculator still answers the sliders. Unit tests pass.
+
+**Open** One name for the free plan (the link says Mini Opening Plan; sheet, email and PDF say Starter Opening Plan). The sections under the first screen are next, one mockup at a time. `tests/browser/start-page.cjs` still expects the calculator first.
+
 ### Claude | Build 215: the demo ends on her menu, and Ember's off-screen fix (December 10)
 
 **Spec** Lu: the demo should be "not about money and more about how you can select a vision and make it come true with menu ... they see all the products but want to click into Circadia but can't because it's locked behind a paywall, but they can click on menu ... and put in their prices ... something that leads them to the promised land". And a screenshot of the demo dark with no Ember card.

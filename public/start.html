@@ -211,6 +211,81 @@
       .qs{padding:52px 32px 16px}.qs h2{font-size:48px}
       a.btn-plum.qs-buy{display:inline-block}
     }
+    /* Build 216: the first screen. Laptop: words left, three real app screens right. Phone: one column, words then phones.
+       Everything here starts with fs- so it cannot touch the rest of the page. */
+    .top-bar{max-width:1240px}
+    .fs-top-buy{display:inline-block;padding:0 18px;line-height:38px;border-radius:999px;border:1.5px solid #583146;color:#583146;font-size:13.5px;font-weight:700;white-space:nowrap;text-decoration:none}
+    .fs-top-buy:hover{background:#583146;color:#FCF8F3}
+    .fs{background:linear-gradient(102deg,#FCF8F3 0%,#F4E4E2 46%,#E6CDD8 100%);font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:#141112}
+    .fs-in{max-width:1240px;margin:0 auto;padding:44px 32px 48px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:min(56px,4vw);align-items:center}
+    .fs-say{display:flex;flex-direction:column;gap:18px;max-width:540px}
+    .fs-eyebrow{margin:0;font-size:12.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#9A5667}
+    .fs-h1{margin:0;font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;font-weight:700;font-size:clamp(44px,4.6vw,58px);line-height:1.03;letter-spacing:-.01em;color:#141112;text-wrap:balance}
+    .fs-h1 i{font-style:normal;white-space:nowrap}
+    .fs-h1 span{display:block;font-weight:500;color:#583146}
+    .fs-sub{margin:0;font-size:21px;line-height:1.45;color:#3F3438;font-weight:500}
+    .fs-sub span{white-space:nowrap}
+    .fs-price{margin:0;font-size:17px;line-height:1.5;color:#141112;font-weight:700}
+    .fs-price small{display:block;font-size:15px;font-weight:500;color:#5F585B;margin-top:2px}
+    .fs-cta{display:flex;align-items:center;flex-wrap:wrap;gap:14px 24px;margin-top:6px}
+    .fs-btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:999px;background:#583146;color:#FCF8F3;font-weight:700;font-size:17px;text-decoration:none;white-space:nowrap;box-shadow:0 10px 24px rgba(88,49,70,.22)}
+    .fs-btn:hover{background:#3B1E2B}
+    .fs-quiet{background:none;border:0;padding:6px 0;font:inherit;font-size:15px;font-weight:600;color:#583146;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+    .fs-btn:focus-visible,.fs-quiet:focus-visible,.fs-dot:focus-visible,.fs-pause:focus-visible,.fs-top-buy:focus-visible{outline:3px solid #C9A05F;outline-offset:3px}
+    .fs-show{display:flex;flex-direction:column;align-items:center;gap:12px}
+    .fs-phones{display:flex;align-items:center;justify-content:center}
+    .fs-ph{margin:0;flex:none;border-radius:38px;padding:8px;background:#fff;box-shadow:0 0 0 1px rgba(88,49,70,.12),0 28px 56px rgba(88,49,70,.26)}
+    .fs-side{width:min(200px,15.6vw);position:relative;z-index:1}
+    .fs-left{margin-right:-22px}
+    .fs-right{margin-left:-22px}
+    .fs-mid{width:min(246px,19.2vw);position:relative;z-index:2}
+    .fs-reel{position:relative;aspect-ratio:600/1298;border-radius:30px;overflow:hidden;background:#FCF8F3}
+    .fs-reel img{position:absolute;inset:0;width:100%;height:100%;max-width:none;opacity:0;transition:opacity .65s ease}
+    .fs-reel img.on{opacity:1}
+    .fs-reel.fast img{transition-duration:.16s}
+    /* The finger: shows where she taps while the profit moves. */
+    .fs-tap{position:absolute;left:88.5%;top:64.2%;width:15%;aspect-ratio:1;margin:-7.5% 0 0 -7.5%;border-radius:50%;background:rgba(88,49,70,.22);box-shadow:0 0 0 2px rgba(255,255,255,.85),0 0 0 3.5px rgba(88,49,70,.55);opacity:0;transform:scale(.7);pointer-events:none}
+    .fs-tap.hit{animation:fs-tap .46s ease-out}
+    @keyframes fs-tap{0%{opacity:0;transform:scale(1.25)}35%{opacity:1;transform:scale(.82)}100%{opacity:0;transform:scale(1.1)}}
+    /* The dots wait, unseen but in place, until the tour's frames have loaded. */
+    .fs-ctl{display:flex;align-items:center;gap:6px;margin-top:6px;visibility:hidden}
+    .fs-ctl.ready{visibility:visible}
+    .fs-dot{width:26px;height:26px;border:0;padding:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+    .fs-dot i{display:block;width:8px;height:8px;border-radius:50%;background:rgba(88,49,70,.28);transition:width .3s ease,background .3s ease}
+    .fs-dot[aria-current="true"] i{width:22px;border-radius:99px;background:#583146}
+    .fs-pause{margin-left:6px;height:30px;padding:0 12px;border-radius:999px;border:1px solid rgba(88,49,70,.3);background:rgba(255,255,255,.6);color:#583146;font:600 12.5px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer}
+    .fs-now{margin:0;min-height:1.5em;font-size:15.5px;line-height:1.5;color:#141112;text-align:center}
+    .fs-now b{color:#583146}
+    .fs-honest{margin:0;font-size:13px;color:#5F585B;text-align:center}
+    @media (max-width:860px){
+      .fs{background:linear-gradient(178deg,#FCF8F3 0%,#FCF8F3 46%,#F4E4E2 68%,#E6CDD8 100%)}
+      .fs-in{grid-template-columns:minmax(0,1fr);gap:18px;padding:16px 20px 26px}
+      .fs-say{gap:10px;max-width:none}
+      /* Each of these stays on one line down to a 320px phone; the size follows the screen width. */
+      .fs-eyebrow{font-size:min(11.5px,3.1vw);letter-spacing:.1em}
+      .fs-h1{font-size:min(42px,11.4vw);line-height:1}
+      .fs-sub{font-size:18px;line-height:1.35}
+      .fs-price{font-size:min(15.5px,4.05vw);line-height:1.4;text-wrap:balance}
+      .fs-price small{font-size:min(14px,3.3vw);margin-top:1px}
+      .fs-cta{flex-direction:column;align-items:stretch;gap:10px;margin-top:4px}
+      .fs-btn{width:100%;min-height:52px}
+      .fs-quiet{text-align:center;padding:2px 0}
+      .fs-show{margin:0 -20px;overflow:hidden;padding:2px 12px 4px;gap:8px}
+      .fs-ph{border-radius:24px;padding:5px}
+      .fs-reel{border-radius:19px}
+      .fs-side{width:min(33vw,200px)}
+      .fs-left{margin-right:max(-7vw,-40px)}
+      .fs-right{margin-left:max(-7vw,-40px)}
+      .fs-mid{width:min(42vw,246px)}
+      .fs-now{font-size:15px}
+    }
+    @media (prefers-reduced-motion:reduce){.fs-reel img,.fs-dot i{transition:none}.fs-tap{display:none}}
+    /* Build 216: the calculator's own section, now that it is no longer the first screen. */
+    .nums{max-width:72rem;margin:0 auto;padding:36px 20px 44px}
+    .nums-h2{margin:8px 0 0;font-size:34px;line-height:1.08;font-weight:600;letter-spacing:-.01em;color:#141112}
+    .nums-sub{margin:12px 0 0;font-size:16px;line-height:1.5;color:#5F585B}
+    @media (min-width:640px){.nums{padding:48px 32px 56px}.nums-h2{font-size:44px}}
+    @media (min-width:1024px){.nums{padding-top:64px;padding-bottom:64px}}
     /* Build 193: phone fold + Lu's flyer */
     html{scroll-behavior:smooth}
     #profits-card-root{scroll-margin-top:16px}
@@ -564,50 +639,105 @@
        ======================================================================= -->
   <div id="page-frame" class="mode-desktop">
 
-    <!-- HEADER: no exits. The desktop links only move down this page. -->
+    <!-- HEADER: no exits. Logo and one quiet button (Build 216). -->
     <header class="bg-[#FCFBF9] border-b border-[#E8E3DE]">
       <div class="top-bar max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-3">
         <img src="/images/medspa-milestone-logo-clear.png" width="230" height="166" alt="Medspa Milestone" class="top-logo" style="display:block;height:46px;width:auto" />
-        <nav class="top-nav" aria-label="On this page"><a href="#try">Try the app</a><a href="#profits-card-root">Preview</a><a href="#faq-title">Questions</a></nav>
-        <a href="/assessment?src=start" data-buy data-track="buy-header" id="top-buy"
-          class="btn-plum px-4 py-2 rounded-full text-xs font-semibold cursor-pointer">
-          Build my plan · $89
-        </a>
+        <a href="/assessment?src=start" data-buy data-track="buy-header" id="top-buy" class="fs-top-buy">Get Medspa Milestone · $89</a>
       </div>
     </header>
 
     <main>
       <!-- =====================================================================
-           SECTION 1: HERO + UPGRADED 'MONEY · PROFITS' INTERACTIVE CARD
+           Build 216: THE FIRST SCREEN SELLS THE APP (Lu, December 11: "this is 100% the direction", "lets build this").
+           Words, the price and one button; three real app screens that play a short tour. The middle phone is "now",
+           the left one the step before, the right one the step after. One column on phones, all three phones whole.
+           The cover frames are in the page; the tour's other frames load after the page (script near the end).
+           Screens: one sitting on the test demo (sample practice "Skyn Haven"), /images/start/tour/.
            ===================================================================== -->
-      <section class="resp-hero-pad max-w-6xl mx-auto px-5 sm:px-8 pt-8 pb-14 lg:pt-12 lg:pb-16">
+      <section class="fs" id="top" aria-labelledby="fs-title">
+        <div class="fs-in">
+          <div class="fs-say">
+            <p class="fs-eyebrow">The opening app for estheticians &amp; nurses</p>
+            <h1 class="fs-h1" id="fs-title"><i>You have the skills.</i> <span>Let’s build your business.</span></h1>
+            <p class="fs-sub"><span>A clear road to opening day,</span> <span>one decision at a time.</span></p>
+            <p class="fs-price">$89, one payment. 12 months of the full app.<small>No automatic renewal. 14-day money-back guarantee.</small></p>
+            <div class="fs-cta">
+              <a href="/assessment?src=start" data-buy data-track="buy-hero" class="fs-btn">Get Medspa Milestone · $89</a>
+              <button type="button" id="fs-mini" class="fs-quiet" data-track="mini-plan-open-hero" hidden>Or get the free Mini Opening Plan</button>
+            </div>
+          </div>
+          <div class="fs-show">
+            <div class="fs-phones" id="fs-phones">
+              <figure class="fs-ph fs-side fs-left"><div class="fs-reel" data-slot="l" aria-hidden="true">
+                <img class="on" data-f="menu" src="/images/start/tour/menu.webp?v=216" width="600" height="1298" alt="" decoding="async">
+              </div></figure>
+              <figure class="fs-ph fs-mid"><div class="fs-reel" data-slot="m">
+                <img class="on" data-f="road" src="/images/start/tour/road.webp?v=216" width="600" height="1298" alt="My Road in the app: candles lit for Services, Menu and Money" fetchpriority="high">
+                <span class="fs-tap" id="fs-tap"></span>
+              </div></figure>
+              <figure class="fs-ph fs-side fs-right"><div class="fs-reel" data-slot="r" aria-hidden="true">
+                <img class="on" data-f="p0" src="/images/start/tour/p0.webp?v=216" width="600" height="1298" alt="" decoding="async">
+              </div></figure>
+            </div>
+            <div class="fs-ctl" id="fs-ctl" role="group" aria-label="App tour">
+              <button class="fs-dot" type="button" aria-label="Show My Road" aria-current="true"><i></i></button>
+              <button class="fs-dot" type="button" aria-label="Show Services" aria-current="false"><i></i></button>
+              <button class="fs-dot" type="button" aria-label="Show My Menu" aria-current="false"><i></i></button>
+              <button class="fs-dot" type="button" aria-label="Show Money, what opening costs" aria-current="false"><i></i></button>
+              <button class="fs-dot" type="button" aria-label="Show Money, your profit" aria-current="false"><i></i></button>
+              <button class="fs-dot" type="button" aria-label="Show My Suite" aria-current="false"><i></i></button>
+              <button class="fs-pause" type="button" id="fs-pause" aria-pressed="false">Pause</button>
+            </div>
+            <p class="fs-now" id="fs-now"><b>My Road.</b> A candle lights for each part you finish.</p>
+            <p class="fs-honest">Real screens from the app. Sample practice, sample numbers.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           Build 209: YOUR DREAM IS IN A DOZEN DIFFERENT PLACES (Lu, December 10: "hit with something emotional").
+           Build 213: right after the header (Lu approved the order). Replaced the "One calm workspace" band and the spreadsheet comparison. The pieces are our own drawings:
+           no real app icons or brand marks. Wording is plain and makes no promise the app does not keep.
+           ===================================================================== -->
+      <section class="dz" id="one-plan" aria-labelledby="dz-title">
+        <div class="dz-in">
+          <p class="dz-eyebrow">Sound familiar?</p>
+          <h2 id="dz-title">Your dream is in a dozen different places.</h2>
+          <p class="sr-only">Ideas in your notes, saved posts, a budget sheet, open tabs, a text from a landlord and a quote you have not opened. Medspa Milestone puts them in one plan: your vision, your menu, your money, your road and your next step.</p>
+          <div class="dz-stage">
+            <div class="dz-scatter" aria-hidden="true">
+              <div class="dz-bit" style="--r:-3deg;--x:-14px;--y:10px"><b><i class="dz-ico" style="--c:#E9B73F"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10M7 12h10M7 17h6"/></svg></i>Notes</b><span>Facial menu ideas</span><span><s>Dermaplaning $85?</s> $95?</span><span>Ask about the sink!!</span></div>
+              <div class="dz-bit" style="--r:2.5deg;--x:14px;--y:8px"><b><i class="dz-ico" style="--c:#D4607A"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg></i>Saved</b><span>Suite ideas · 48 posts</span><span class="dz-pics"><i></i><i></i><i></i><i></i></span></div>
+              <div class="dz-bit" style="--r:1.5deg;--x:-12px;--y:14px"><b><i class="dz-ico" style="--c:#1F7A4C"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 10h16M4 15h16M10 4v16"/></svg></i>budget_v3_final<wbr>(2).xlsx</b><span class="dz-sheet"><i class="h"></i><i class="h">A</i><i class="h">B</i><i class="h">1</i><i>Rent</i><i>1,200</i><i class="h">2</i><i>Bed</i><i class="err">???</i><i class="h">3</i><i>Total</i><i class="err">#REF!</i></span></div>
+              <div class="dz-bit" style="--r:-2deg;--x:12px;--y:12px"><b><i class="dz-ico" style="--c:#3B6FD8"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/><path d="M6 7h.01M8.5 7h.01"/></svg></i>23 tabs open</b><span class="dz-tabs"><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Suite rent near me</span><span>Do I need an LLC</span><span>Wholesale skincare</span></div>
+              <div class="dz-bit" style="--r:-1.5deg;--x:-10px;--y:16px"><b><i class="dz-ico" style="--c:#2FA552"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c4.4 0 8 2.9 8 6.5S16.4 17 12 17c-.9 0-1.8-.1-2.6-.3L5 19l1.2-3.4C4.8 14.4 4 12.5 4 10.5 4 6.9 7.6 4 12 4z"/></svg></i>Landlord<small>9:41 PM</small></b><span class="dz-msg">Can you sign by Friday?</span></div>
+              <div class="dz-bit" style="--r:3deg;--x:10px;--y:16px"><b><i class="dz-ico" style="--c:#D9423A"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="15.5" text-anchor="middle" font-size="8" font-weight="800" fill="currentColor" font-family="Arial,sans-serif">PDF</text></svg></i>Machine quote.pdf</b><span>2 pages · Not opened yet</span></div>
+            </div>
+            <div class="dz-arrow" aria-hidden="true"><svg class="v" viewBox="0 0 120 56"><path d="M10 4 C14 30 52 30 60 50 M60 4 V50 M110 4 C106 30 68 30 60 50" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 5"/><path d="M53 44 l7 8 7 -8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><svg class="h" viewBox="0 0 90 220" preserveAspectRatio="none"><path d="M4 20 C40 30 50 100 86 110 M4 110 H86 M4 200 C40 190 50 120 86 110" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 5"/><path d="M78 103 l8 7 -8 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
+            <figure class="dz-shot"><img src="/images/start/app-road.webp" width="600" height="1298" alt="My Road in the app: the Services, Menu and Money candles lit, up next Business, and every step in order, with the five tabs at the bottom." loading="lazy" decoding="async"><figcaption>One plan · the real app</figcaption></figure>
+          </div>
+          <p class="dz-big">One dream. One plan. One clear path forward.</p>
+          <p class="dz-sub">From uncertainty to clarity.</p>
+          <div class="dz-cta">
+            <a href="/assessment?src=start" data-buy data-track="buy-dozen" class="dz-buy">Get the app · $89</a>
+            <p><b>Do it before you sign.</b> Know your numbers before you sign a lease or buy a machine.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           YOUR NUMBERS: the 'Money · Profits' card she can try. It was the first screen until Build 216;
+           now it follows "dozen places". Same card, same script; only the words beside it changed.
+           ===================================================================== -->
+      <section class="nums" id="numbers" aria-labelledby="nums-title">
         <div class="resp-grid-2 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
 
           <!-- Left Column: Editorial Stakes & Direct $89 CTA -->
           <div class="lg:col-span-5 lg:pt-4">
-            <div class="inline-block text-[10.5px] font-bold tracking-[0.15em] uppercase text-[#541E32] mb-3">
-              <span class="ey-long">MEDSPA MILESTONE · FOR ESTHETICIANS &amp; NPS OPENING THEIR FIRST ROOM</span><span class="ey-short">The opening app for estheticians &amp; nurses</span>
-            </div>
-
-            <h1 class="resp-h1 font-serif-ed text-[42px] sm:text-[52px] font-semibold text-[#141112] leading-[1.06] tracking-tight">
-              You have the skills. <span class="h1-plum">Let’s build your business.</span>
-            </h1>
-
-            <p class="hero-sub mt-4 text-[15.5px] sm:text-[16.5px] text-[#5F585B] leading-relaxed">
-              Your services, your budget and your personalized road to opening.
-            </p>
-
-            <div class="hero-ctas mt-7">
-              <a href="/assessment?src=start" data-buy data-track="buy-hero"
-                class="btn-plum w-full sm:w-auto px-7 py-4 rounded-2xl text-[15px] font-semibold shadow-sm cursor-pointer">
-                Build my opening plan · $89
-              </a>
-              <a href="#try" class="see-how" data-track="try-hero">Try the app first, free <span aria-hidden="true">→</span></a>
-            </div>
-
-            <p class="mt-3 text-xs font-medium text-[#5F585B]">
-              One payment · <span class="hide-phone">12 months of access · </span>No subscription
-            </p>
+            <div class="qs-eyebrow">Your numbers</div>
+            <h2 id="nums-title" class="nums-h2 font-serif-ed">Know your numbers <span class="h2-plum">before you sign.</span></h2>
+            <p class="nums-sub">Pick a sample practice. Slide the visits. See what your month leaves you.</p>
 
             <div class="pts pts-top">
               <div class="pt"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M4 26c6-2 7-8 12-10s9-1 12-10" fill="none" stroke="#541E32" stroke-width="1.6" stroke-linecap="round"/><circle cx="4" cy="26" r="2.4" fill="#C6A16B"/><circle cx="16" cy="16" r="2.4" fill="#C6A16B"/><circle cx="28" cy="6" r="2.4" fill="#541E32"/></svg><span>Your personalized road</span></div>
@@ -771,37 +901,6 @@
               <div class="pt"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><g fill="none" stroke="#541E32" stroke-width="1.6" stroke-linejoin="round"><path d="M8 3h12l6 6v20H8z"/><path d="M20 3v6h6"/><path d="M12 15h10M12 19h10M12 23h6" stroke-linecap="round"/></g></svg><span>Your Opening Plan PDF</span></div>
             </div>
 
-        </div>
-      </section>
-
-      <!-- =====================================================================
-           Build 209: YOUR DREAM IS IN A DOZEN DIFFERENT PLACES (Lu, December 10: "hit with something emotional").
-           Build 213: right after the header (Lu approved the order). Replaced the "One calm workspace" band and the spreadsheet comparison. The pieces are our own drawings:
-           no real app icons or brand marks. Wording is plain and makes no promise the app does not keep.
-           ===================================================================== -->
-      <section class="dz" id="one-plan" aria-labelledby="dz-title">
-        <div class="dz-in">
-          <p class="dz-eyebrow">Sound familiar?</p>
-          <h2 id="dz-title">Your dream is in a dozen different places.</h2>
-          <p class="sr-only">Ideas in your notes, saved posts, a budget sheet, open tabs, a text from a landlord and a quote you have not opened. Medspa Milestone puts them in one plan: your vision, your menu, your money, your road and your next step.</p>
-          <div class="dz-stage">
-            <div class="dz-scatter" aria-hidden="true">
-              <div class="dz-bit" style="--r:-3deg;--x:-14px;--y:10px"><b><i class="dz-ico" style="--c:#E9B73F"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10M7 12h10M7 17h6"/></svg></i>Notes</b><span>Facial menu ideas</span><span><s>Dermaplaning $85?</s> $95?</span><span>Ask about the sink!!</span></div>
-              <div class="dz-bit" style="--r:2.5deg;--x:14px;--y:8px"><b><i class="dz-ico" style="--c:#D4607A"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg></i>Saved</b><span>Suite ideas · 48 posts</span><span class="dz-pics"><i></i><i></i><i></i><i></i></span></div>
-              <div class="dz-bit" style="--r:1.5deg;--x:-12px;--y:14px"><b><i class="dz-ico" style="--c:#1F7A4C"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 10h16M4 15h16M10 4v16"/></svg></i>budget_v3_final<wbr>(2).xlsx</b><span class="dz-sheet"><i class="h"></i><i class="h">A</i><i class="h">B</i><i class="h">1</i><i>Rent</i><i>1,200</i><i class="h">2</i><i>Bed</i><i class="err">???</i><i class="h">3</i><i>Total</i><i class="err">#REF!</i></span></div>
-              <div class="dz-bit" style="--r:-2deg;--x:12px;--y:12px"><b><i class="dz-ico" style="--c:#3B6FD8"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/><path d="M6 7h.01M8.5 7h.01"/></svg></i>23 tabs open</b><span class="dz-tabs"><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Suite rent near me</span><span>Do I need an LLC</span><span>Wholesale skincare</span></div>
-              <div class="dz-bit" style="--r:-1.5deg;--x:-10px;--y:16px"><b><i class="dz-ico" style="--c:#2FA552"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c4.4 0 8 2.9 8 6.5S16.4 17 12 17c-.9 0-1.8-.1-2.6-.3L5 19l1.2-3.4C4.8 14.4 4 12.5 4 10.5 4 6.9 7.6 4 12 4z"/></svg></i>Landlord<small>9:41 PM</small></b><span class="dz-msg">Can you sign by Friday?</span></div>
-              <div class="dz-bit" style="--r:3deg;--x:10px;--y:16px"><b><i class="dz-ico" style="--c:#D9423A"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="15.5" text-anchor="middle" font-size="8" font-weight="800" fill="currentColor" font-family="Arial,sans-serif">PDF</text></svg></i>Machine quote.pdf</b><span>2 pages · Not opened yet</span></div>
-            </div>
-            <div class="dz-arrow" aria-hidden="true"><svg class="v" viewBox="0 0 120 56"><path d="M10 4 C14 30 52 30 60 50 M60 4 V50 M110 4 C106 30 68 30 60 50" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 5"/><path d="M53 44 l7 8 7 -8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><svg class="h" viewBox="0 0 90 220" preserveAspectRatio="none"><path d="M4 20 C40 30 50 100 86 110 M4 110 H86 M4 200 C40 190 50 120 86 110" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 5"/><path d="M78 103 l8 7 -8 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
-            <figure class="dz-shot"><img src="/images/start/app-road.webp" width="600" height="1298" alt="My Road in the app: the Services, Menu and Money candles lit, up next Business, and every step in order, with the five tabs at the bottom." loading="lazy" decoding="async"><figcaption>One plan · the real app</figcaption></figure>
-          </div>
-          <p class="dz-big">One dream. One plan. One clear path forward.</p>
-          <p class="dz-sub">From uncertainty to clarity.</p>
-          <div class="dz-cta">
-            <a href="/assessment?src=start" data-buy data-track="buy-dozen" class="dz-buy">Get the app · $89</a>
-            <p><b>Do it before you sign.</b> Know your numbers before you sign a lease or buy a machine.</p>
-          </div>
         </div>
       </section>
 
@@ -1466,7 +1565,7 @@
        and only after the plan service there says it can send.
        The server works the numbers itself from the same sample practices; the page sends only the practice and weekly visits. */
     (function () {
-      var open = document.getElementById("mini-open"), sheet = document.getElementById("mini-sheet");
+      var open = document.getElementById("mini-open"), sheet = document.getElementById("mini-sheet"), heroLink = document.getElementById("fs-mini");
       var MINI_HOSTS = { "test.medspamilestone.com": 1 };
       if (!open || !sheet || !window.fetch || !MINI_HOSTS[location.hostname]) return;
       var form = document.getElementById("mini-form"), email = document.getElementById("mini-email"), send = document.getElementById("mini-send"), msg = document.getElementById("mini-msg");
@@ -1475,7 +1574,7 @@
       function src() { var v = new URLSearchParams(location.search).get("src") || ""; try { v = v || sessionStorage.getItem("mm-src") || ""; } catch (e) {} return /^[a-z0-9_-]{1,40}$/i.test(v) ? v.toLowerCase() : "start"; }
       fetch("/api/plan/status", { headers: { Accept: "application/json" } })
         .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (j) { if (j && j.available && j.siteKey) { siteKey = j.siteKey; open.hidden = false; var k = document.getElementById("keep"); if (k) k.hidden = false; } })
+        .then(function (j) { if (j && j.available && j.siteKey) { siteKey = j.siteKey; open.hidden = false; var k = document.getElementById("keep"); if (k) k.hidden = false; if (heroLink) heroLink.hidden = false; } })
         .catch(function () {});
       function mount() {
         if (widget !== null || !window.turnstile) return;
@@ -1503,6 +1602,7 @@
       }
       function hide() { sheet.hidden = true; document.body.style.overflow = ""; if (last && last.focus) last.focus(); }
       open.addEventListener("click", show);
+      if (heroLink) heroLink.addEventListener("click", show);   // Build 216: the quiet link in the first screen
       /* Build 208: the email card on the page. Same sheet, her address already in it; it sends by itself once the check passes. */
       var keepForm = document.getElementById("keep-form");
       if (keepForm) keepForm.addEventListener("submit", function (e) {
@@ -1653,6 +1753,102 @@
       dz.classList.add("is-armed");
       var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { dz.classList.add("is-in"); io.disconnect(); } }); }, { threshold: 0.25 });
       io.observe(dz);
+    })();
+  </script>
+  <script>
+    /* Build 216: the app tour in the first screen. Three phones show real screens: the middle one is "now", the left one
+       the step before, the right one the step after. Step 0 is the cover Lu approved (My Menu, My Road, Money).
+       The cover is in the page; the other frames load after the page does, then the tour plays while the phones are on
+       screen and the tab is open. A dot jumps to a step; Pause holds. It does not start by itself for people who asked
+       their device for less motion, or on a data-saving connection (the cover stays). */
+    (function () {
+      var root = document.getElementById("top");
+      if (!root) return;
+      var BASE = "/images/start/tour/", V = ".webp?v=216";
+      var STEPS = [
+        { l: "menu",     m: ["road"],     r: "p0",    t: "My Road",  s: "A candle lights for each part you finish." },
+        { l: "road",     m: ["services"], r: "menu",  t: "Services", s: "Pick what you want to offer." },
+        { l: "services", m: ["menu"],     r: "open",  t: "My Menu",  s: "Your treatments, at your prices." },
+        { l: "menu",     m: ["open"],     r: "p0",    t: "Money",    s: "See what it costs to open." },
+        { l: "open",     m: ["p0", "p1", "p2", "p3", "p4", "p5"], r: "suite", t: "Money", s: "Add visits. Watch your profit change." },
+        { l: "p5",       m: ["suite"],    r: "road",  t: "My Suite", s: "Your room, your safety steps and your suppliers." }
+      ];
+      var ALT = {
+        services: "Services in the app: her service vision, opening with facials",
+        menu: "My Menu in the app: the Skyn Haven treatment menu, an acne-focused facial at 150 dollars",
+        open: "Money in the app: what it costs to open, with estimates filled in",
+        p0: "Money in the app: estimated monthly profit at 5 visits a week",
+        p5: "Money in the app: estimated monthly profit at 10 visits a week",
+        suite: "My Suite in the app: safety, inventory and suppliers"
+      };
+      var HOLD = 3400, FIRST = 1000, TAP = 560, LAST = 1900;
+      var reels = { l: root.querySelector("[data-slot=l]"), m: root.querySelector("[data-slot=m]"), r: root.querySelector("[data-slot=r]") };
+      var ctl = document.getElementById("fs-ctl"), dots = Array.prototype.slice.call(ctl.querySelectorAll(".fs-dot"));
+      var pause = document.getElementById("fs-pause"), now = document.getElementById("fs-now"), tap = document.getElementById("fs-tap");
+      var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var saving = navigator.connection && navigator.connection.saveData;
+      var at = 0, wants = !still, ready = false, seen = true, running = false, timer = null, told = false;
+
+      function put(slot, f) {
+        Array.prototype.forEach.call(reels[slot].querySelectorAll("img"), function (i) { i.classList.toggle("on", i.getAttribute("data-f") === f); });
+      }
+      function wait(fn, ms) { clearTimeout(timer); timer = setTimeout(fn, ms); }
+      function hit() { tap.classList.remove("hit"); void tap.offsetWidth; tap.classList.add("hit"); }
+      function show(i) {
+        clearTimeout(timer);
+        at = (i + STEPS.length) % STEPS.length;
+        var st = STEPS[at];
+        reels.m.classList.remove("fast");
+        put("l", st.l); put("m", st.m[0]); put("r", st.r);
+        dots.forEach(function (d, n) { d.setAttribute("aria-current", n === at ? "true" : "false"); });
+        now.textContent = ""; var b = document.createElement("b"); b.textContent = st.t + "."; now.appendChild(b); now.appendChild(document.createTextNode(" " + st.s));
+        if (!running) return;
+        if (st.m.length === 1) { wait(function () { show(at + 1); }, HOLD); return; }
+        // Several frames: she taps + and the number moves.
+        var k = 0;
+        (function step() {
+          wait(function () {
+            k += 1;
+            if (k >= st.m.length) { show(at + 1); return; }
+            reels.m.classList.add("fast"); hit(); put("m", st.m[k]);
+            step();
+          }, k === 0 ? FIRST : (k === st.m.length - 1 ? LAST : TAP));
+        })();
+      }
+      /* Plays only when she has not paused it, the frames are loaded, the phones are on screen and the tab is open. */
+      function sync() {
+        var play = wants && ready && seen && !document.hidden;
+        if (play && !running) { running = true; show(at); }
+        else if (!play && running) { running = false; clearTimeout(timer); }
+        pause.textContent = wants ? "Pause" : "Play";
+        pause.setAttribute("aria-pressed", wants ? "false" : "true");
+        now.setAttribute("aria-live", wants ? "off" : "polite");   // read the step aloud only when she moves it herself
+      }
+      function used(what) { if (!told && window.mmTrack) { told = true; window.mmTrack("tour-use", { what: what }); } }
+
+      dots.forEach(function (d, n) { d.addEventListener("click", function () { used("dot"); show(n); }); });
+      pause.addEventListener("click", function () { used(wants ? "pause" : "play"); wants = !wants; sync(); });
+      document.addEventListener("visibilitychange", sync);
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; sync(); }, { threshold: 0.2 }).observe(document.getElementById("fs-phones"));
+
+      /* The frames beyond the cover: asked for once the page has loaded, so they never slow the first screen down. */
+      function load() {
+        var need = 0, done = 0, failed = false;
+        function frame(slot, f) {
+          if (reels[slot].querySelector('img[data-f="' + f + '"]')) return;
+          var im = new Image();
+          need += 1;
+          im.width = 600; im.height = 1298; im.alt = slot === "m" ? (ALT[f] || "") : ""; im.decoding = "async"; im.setAttribute("data-f", f);
+          im.onload = function () { done += 1; if (done === need && !failed) { ready = true; ctl.classList.add("ready"); sync(); } };
+          im.onerror = function () { failed = true; };
+          reels[slot].insertBefore(im, slot === "m" ? tap : null);
+          im.src = BASE + f + V;
+        }
+        STEPS.forEach(function (st) { frame("l", st.l); st.m.forEach(function (f) { frame("m", f); }); frame("r", st.r); });
+      }
+      sync();
+      if (saving) return;
+      if (document.readyState === "complete") load(); else window.addEventListener("load", load);
     })();
   </script>
   <script src="/mm-analytics.js?v=3" data-site="0af066f7-8ec1-4a0a-946f-abbe90c6469d" defer></script>

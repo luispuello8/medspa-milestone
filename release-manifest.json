@@ -16,6 +16,37 @@
   },
   "builds": [
     {
+      "build": 216,
+      "date": "2026-12-11",
+      "by": "Claude",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "title": "/start: the first screen sells the app, with three real app screens that play a short tour",
+      "review": "founder",
+      "whatsNew": [
+        "New first screen on /start, from the mockup Lu approved: \"You have the skills. Let's build your business.\", one short line, the price ($89, one payment, 12 months, no automatic renewal, 14-day money-back guarantee) and one button, \"Get Medspa Milestone · $89\".",
+        "Three phones show real app screens and play a short tour: My Road, Services, My Menu, Money (what it costs to open), Money (visits go up, profit goes up), My Suite. Dots jump to a step; Pause holds. All screens were taken in one sitting on the test demo, practice name Skyn Haven.",
+        "Phones: one column, all three phones whole, tighter spacing so the button and the phones sit higher. The headline, price and guarantee each stay on one line down to a 320 px phone.",
+        "The header is now the logo and one outlined button. The quiet link \"Or get the free Mini Opening Plan\" opens the same free-plan sheet as before.",
+        "The profit calculator is no longer the first screen. It follows \"Your dream is in a dozen different places\" under a new heading, \"Know your numbers before you sign.\" Nothing in the calculator changed."
+      ],
+      "known": [
+        "Only the first screen is new. Everything under it is still the Build 215 page, so button names there still vary and the calculator section still sits side by side on laptops.",
+        "The link says Mini Opening Plan; the sheet, the email and the PDF say Starter Opening Plan. One name is needed (Lu to pick).",
+        "The free plan still cannot send on test until the test address is added to Turnstile (on Lu's list).",
+        "The tour needs 11 pictures (about 550 KB). They load after the page; on a data-saving connection or with reduced motion the cover stays still.",
+        "tests/browser/start-page.cjs was written for the calculator as the first screen and has not been rewritten."
+      ],
+      "toTest": [
+        "Open test.medspamilestone.com/start on your phone. Without scrolling you should see the headline, the price, the button and the top of the three phones.",
+        "Wait about four seconds: the phones move to Services, then My Menu, Money, the profit going up, My Suite.",
+        "Tap a dot, then Pause.",
+        "Tap \"Or get the free Mini Opening Plan\": the email sheet opens.",
+        "Scroll down: dozen places comes next, then \"Know your numbers before you sign.\" with the sliders."
+      ]
+    },
+    {
       "build": 215,
       "date": "2026-12-10",
       "by": "Claude",
