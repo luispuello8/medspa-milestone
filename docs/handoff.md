@@ -3221,6 +3221,10 @@ Lu: "cut lock ... greyscale them ... guided to click the Ultra Gentle and add it
 - **Example bills and closing card** (`companion/demo-guide.js`, new): `G.setCost` as her own estimates (rent 1200/mo, insurance 720/yr, license renewals 120/yr, website 16/mo; utilities skipped) once per demo; when the Money candle lights, a card from `G.profits` (treatment, price, minutes, leaves, breakEvenPerWeek, fixedMonthly) plus catalog counts, and `{ev:'done'}` to the page.
 - **/start**: `#try-done` shows her result under the app; the "dozen places" section (`.dz`, `#one-plan`) replaces Section 2 (One calm workspace) and Section 4 (the spreadsheet comparison); tracking demo-done, buy-dozen.
 
+### Claude | Build 219: /start phone headline and logo closer to Lu's picture (December 11)
+
+Side by side with the picture, the phone headline and logo of Build 218 read smaller. Phone block only: `.fs-h1` is `min(47px,12.2vw)` with `.fs-h1 em{line-height:.93}`, the sub line `min(17px,4.5vw)`, the button 50 px tall, the logo 50 px in a 60 px bar. The phones start within 4 px of where they did in Build 218.
+
 ### Claude | Build 218: /start first screen follows Lu's picture (December 11)
 
 Lu sent a picture of the phone first screen and said "You should make it more like this". Built to it, `public/start.html` only.
