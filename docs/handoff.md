@@ -3221,6 +3221,17 @@ Lu: "cut lock ... greyscale them ... guided to click the Ultra Gentle and add it
 - **Example bills and closing card** (`companion/demo-guide.js`, new): `G.setCost` as her own estimates (rent 1200/mo, insurance 720/yr, license renewals 120/yr, website 16/mo; utilities skipped) once per demo; when the Money candle lights, a card from `G.profits` (treatment, price, minutes, leaves, breakEvenPerWeek, fixedMonthly) plus catalog counts, and `{ev:'done'}` to the page.
 - **/start**: `#try-done` shows her result under the app; the "dozen places" section (`.dz`, `#one-plan`) replaces Section 2 (One calm workspace) and Section 4 (the spreadsheet comparison); tracking demo-done, buy-dozen.
 
+### Claude | Build 218: /start first screen follows Lu's picture (December 11)
+
+Lu sent a picture of the phone first screen and said "You should make it more like this". Built to it, `public/start.html` only.
+
+- **Phone (860 px and under):** `.fs-say` is centred. The header logo is centred under 640 px with a gold hairline each side (`header.fs-head`, the two pseudo-elements on `.top-bar`); the header button was already hidden there.
+- **Headline:** `<span class="fs-h1a">` upright at 0.8em, then `<em>` bold italic plum in two lines (`.fs-h1b`, `.fs-swash`). The gold stroke is an inline SVG inside `.fs-swash`, so it needs no extra file. The font link now also loads Cormorant Garamond italic 700.
+- **Order:** button (`.fs-btn`, now with an arrow, still `data-buy data-track="buy-hero"`), then `.fs-price` (calendar, "One payment · 12 months of access", "14-day money-back guarantee."). The `.fs-cta` wrapper is gone.
+- **Free-plan link:** `#fs-mini` is now a direct child of `.fs-in`, between the words and the phones in the page source. Laptop: grid row 2 of column 1 (the phones span both rows). Phone: `order:3`, so it shows under the phones. It still keeps its box while hidden.
+- **Not changed:** the tour script, the eleven tour pictures, the buy wiring, everything under the first screen.
+- **Checked in Edge**, locally and on test: 320, 333, 360, 390, 394, 430, 768, 860, 900, 1024, 1280, 1440 wide. One line each for the eyebrow, "You have the skills." and the one-payment line; no sideways scroll; tour, dots, Pause, free-plan sheet, calculator and buy links as before.
+
 ### Claude | Build 217: /start first screen holds still (December 11)
 
 `.fs-quiet[hidden]{display:block;visibility:hidden}`: the free-plan link in the first screen keeps its box while `/api/plan/status` is on its way, so the button and the phones do not move when it shows. Found on the live walk of Build 216 (the text column sat 24 px lower until the link appeared). Correction to the Build 216 notes: the calculator section is one column on laptops, as it has been since Build 213.

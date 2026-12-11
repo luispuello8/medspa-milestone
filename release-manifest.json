@@ -16,6 +16,34 @@
   },
   "builds": [
     {
+      "build": 218,
+      "date": "2026-12-11",
+      "by": "Claude",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "title": "/start: the first screen follows Lu's picture (centred on phones, bold italic headline, button first)",
+      "review": "founder",
+      "whatsNew": [
+        "Phone: the logo sits in the middle with a fine gold line each side, and the words are centred.",
+        "\"You have the skills.\" stays upright. \"Let's build your business.\" is larger, bold italic plum, with a gold stroke under it.",
+        "The button comes first and has an arrow. Under it: a small calendar, \"One payment · 12 months of access\" and \"14-day money-back guarantee.\"",
+        "The phones sit right under that line, about 40 px higher than Build 217 on a 390 px phone.",
+        "On phones the link \"Or get the free Mini Opening Plan\" moved under the phones, so nothing sits between the guarantee and the app. On laptops it stays under the words.",
+        "Laptop: still words left and phones right, with the same headline, button and one-payment line."
+      ],
+      "known": [
+        "Only the first screen is new. Everything under it is still the Build 215 page, so button names there still vary.",
+        "The link says Mini Opening Plan; the sheet, the email and the PDF say Starter Opening Plan. One name is needed (Lu to pick).",
+        "The free plan still cannot send on test until the test address is added to Turnstile (on Lu's list).",
+        "The tour needs 11 pictures (about 550 KB). They load after the page; on a data-saving connection or with reduced motion the cover stays still.",
+        "The first screen no longer says \"No automatic renewal\" (Lu's picture says \"One payment\"). The offer section still says \"No subscription\" and the questions still say \"no subscription or automatic renewal\"."
+      ],
+      "toTest": [
+        "Open test.medspamilestone.com/start on your phone and hold it next to your picture: logo in the middle, italic headline with the gold line, the button, the one-payment line, then the phones."
+      ]
+    },
+    {
       "build": 217,
       "date": "2026-12-11",
       "by": "Claude",
