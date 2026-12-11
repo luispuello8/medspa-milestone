@@ -3221,6 +3221,10 @@ Lu: "cut lock ... greyscale them ... guided to click the Ultra Gentle and add it
 - **Example bills and closing card** (`companion/demo-guide.js`, new): `G.setCost` as her own estimates (rent 1200/mo, insurance 720/yr, license renewals 120/yr, website 16/mo; utilities skipped) once per demo; when the Money candle lights, a card from `G.profits` (treatment, price, minutes, leaves, breakEvenPerWeek, fixedMonthly) plus catalog counts, and `{ev:'done'}` to the page.
 - **/start**: `#try-done` shows her result under the app; the "dozen places" section (`.dz`, `#one-plan`) replaces Section 2 (One calm workspace) and Section 4 (the spreadsheet comparison); tracking demo-done, buy-dozen.
 
+### Claude | Build 217: /start first screen holds still (December 11)
+
+`.fs-quiet[hidden]{display:block;visibility:hidden}`: the free-plan link in the first screen keeps its box while `/api/plan/status` is on its way, so the button and the phones do not move when it shows. Found on the live walk of Build 216 (the text column sat 24 px lower until the link appeared). Correction to the Build 216 notes: the calculator section is one column on laptops, as it has been since Build 213.
+
 ### Claude | Build 216: /start first screen sells the app (December 11)
 
 **Spec** Lu's December 11 direction for /start: sell the app, not the calculator; the real app visible in the first screen as a playing walkthrough; one button name, "Get Medspa Milestone · $89"; the free plan as a quiet link. Lu approved the first-screen mockup ("this is 100% the direction"), set the tour order (Services, My Menu, Money overview, the profit slider moving, My Suite), asked for less white space on phones, then: "lets build this".

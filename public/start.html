@@ -231,6 +231,8 @@
     .fs-btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:999px;background:#583146;color:#FCF8F3;font-weight:700;font-size:17px;text-decoration:none;white-space:nowrap;box-shadow:0 10px 24px rgba(88,49,70,.22)}
     .fs-btn:hover{background:#3B1E2B}
     .fs-quiet{background:none;border:0;padding:6px 0;font:inherit;font-size:15px;font-weight:600;color:#583146;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+    /* The link waits for the plan service. It keeps its place meanwhile, so the phones do not jump when it appears. */
+    .fs-quiet[hidden]{display:block;visibility:hidden}
     .fs-btn:focus-visible,.fs-quiet:focus-visible,.fs-dot:focus-visible,.fs-pause:focus-visible,.fs-top-buy:focus-visible{outline:3px solid #C9A05F;outline-offset:3px}
     .fs-show{display:flex;flex-direction:column;align-items:center;gap:12px}
     .fs-phones{display:flex;align-items:center;justify-content:center}

@@ -16,6 +16,28 @@
   },
   "builds": [
     {
+      "build": 217,
+      "date": "2026-12-11",
+      "by": "Claude",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "title": "/start: the first screen no longer jumps when the free plan link appears",
+      "review": "founder",
+      "whatsNew": [
+        "The quiet link \"Or get the free Mini Opening Plan\" keeps its place while the page checks that the free plan can be sent. Before, it popped in a moment after loading and pushed the phones down."
+      ],
+      "known": [
+        "Only the first screen is new. Everything under it is still the Build 215 page, so button names there still vary.",
+        "The link says Mini Opening Plan; the sheet, the email and the PDF say Starter Opening Plan. One name is needed (Lu to pick).",
+        "The free plan still cannot send on test until the test address is added to Turnstile (on Lu's list).",
+        "The tour needs 11 pictures (about 550 KB). They load after the page; on a data-saving connection or with reduced motion the cover stays still."
+      ],
+      "toTest": [
+        "Open test.medspamilestone.com/start on your phone and watch the first second: the button and the phones should stay put while the link under the button appears."
+      ]
+    },
+    {
       "build": 216,
       "date": "2026-12-11",
       "by": "Claude",
@@ -32,7 +54,7 @@
         "The profit calculator is no longer the first screen. It follows \"Your dream is in a dozen different places\" under a new heading, \"Know your numbers before you sign.\" Nothing in the calculator changed."
       ],
       "known": [
-        "Only the first screen is new. Everything under it is still the Build 215 page, so button names there still vary and the calculator section still sits side by side on laptops.",
+        "Only the first screen is new. Everything under it is still the Build 215 page, so button names there still vary.",
         "The link says Mini Opening Plan; the sheet, the email and the PDF say Starter Opening Plan. One name is needed (Lu to pick).",
         "The free plan still cannot send on test until the test address is added to Turnstile (on Lu's list).",
         "The tour needs 11 pictures (about 550 KB). They load after the page; on a data-saving connection or with reduced motion the cover stays still.",
