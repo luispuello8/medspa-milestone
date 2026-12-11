@@ -3221,6 +3221,27 @@ Lu: "cut lock ... greyscale them ... guided to click the Ultra Gentle and add it
 - **Example bills and closing card** (`companion/demo-guide.js`, new): `G.setCost` as her own estimates (rent 1200/mo, insurance 720/yr, license renewals 120/yr, website 16/mo; utilities skipped) once per demo; when the Money candle lights, a card from `G.profits` (treatment, price, minutes, leaves, breakEvenPerWeek, fixedMonthly) plus catalog counts, and `{ev:'done'}` to the page.
 - **/start**: `#try-done` shows her result under the app; the "dozen places" section (`.dz`, `#one-plan`) replaces Section 2 (One calm workspace) and Section 4 (the spreadsheet comparison); tracking demo-done, buy-dozen.
 
+### Claude | Build 222: /start reveals itself as she scrolls (December 11)
+
+Lu: "on the landing page I want this nice cinematic roll feature, like going down where everything pops up, but when it does it just feels elegant; feels like you've been to a lot of landing pages but this one feels luxurious."
+
+Only `public/start.html` changed (still LF only, no em dash). No words, layout or order changed; this is a motion layer.
+
+**How it works**
+- A piece is marked in the HTML with `data-rv`. Kinds: `data-rv` (rises 28 px), `soft` (14 px, small lines), `words` (a heading: line by line, with a soft focus), `shot` (a phone: rises and settles from 95%), `bit` (a "dozen places" piece, drifts along its own `--x`/`--y`), `draw` (the arrow, drawn by `clip-path`). `data-rv-beat="sentence"` on `.dz-big` brings "One dream. One plan. One clear path forward." in one sentence at a time.
+- The motion is CSS (`@keyframes rv-*`, at the end of the page's styles, inside `@media screen and (prefers-reduced-motion:no-preference)`). Only `opacity`, `translate`, `scale`, a small `filter:blur` on heading words and `clip-path` on the two drawn lines move, so nothing shifts the layout. `translate`/`scale` are the separate CSS properties, so they add to a piece's own `transform` (the tilted "dozen" pieces keep their tilt). Animations fill `backwards` only.
+- A small script in the `<head>` sets `html.rv-on` before the first paint (only with IntersectionObserver and motion allowed). The hidden state is `html.rv-on [data-rv]:not(.rv-in){opacity:0}`. If the script near the end has not started after 4 s, the head script takes `rv-on` off and everything shows.
+- The script near the end ("Build 222: the reveal", where the Build 209 `is-armed`/`is-in` script was) watches every `[data-rv]` with one IntersectionObserver (`rootMargin` -8% at the bottom). Pieces arriving together take turns, top to bottom (`STEP` 80 ms, never more than `MAX_WAIT` 480 ms); what follows a heading waits for most of the heading. A piece already above her (jump link, reload half way down) shows at once. A `shot` waits up to 1.5 s for its picture.
+- When a piece has landed, `land()` takes off `data-rv`, `.rv-in` and `--rv-d`, and a heading's words are unwrapped and the text put back as written. After that the piece is plain CSS, so the calculator's sticky result, the questions (`qsIn`), the demo frame and the sheets are untouched.
+- The buyer questions are drawn by `renderFaqAccordion()`, so each row is marked by the reveal script after DOMContentLoaded (only rows below the fold).
+- Only the answer that starts open (`#qs-p-cost`) has marked parts; the other answers open on a tap, at once, as before.
+- The first screen has its own entrance from CSS alone (`.fs-*` rules in the same block, `@keyframes fs-mid/fs-left/fs-right`): words 0 to 0.6 s, phones fan out from 0.22 s, the gold stroke is drawn at 0.95 s. No script, no change to the tour.
+- Removed: the Build 209 drift (`.dz.is-armed`, `.dz.is-in`, the `.dz-bit` transition and its script). The pieces now use `data-rv="bit"`.
+
+**To tune**: durations and distances are in the `rv-*` rules and keyframes; the waits are the five numbers at the top of the reveal script (`STEP`, `MAX_WAIT`, `LINE`, `WORD`, `SENTENCE`). To add a piece, put `data-rv` on a leaf block. Do not mark an element that has its own CSS `animation`, that is rewritten by script (`className =`, `innerHTML`), or that contains another marked piece.
+
+Checked with this file served over the live test site. Edge: phone 390x844 and laptop 1440x900 walks (every visible piece landed, headings back as written, no sideways scroll, no errors; slider, questions, buyer questions work); 18 edge checks (less motion, no script, reveal script missing, jump to #try and back up, bottom first then up, six sizes from 320 to 1920, demo on laptop and phone, free plan sheet, first-screen tour). Safari engine (Playwright WebKit): the phone walk passes; of the 18, two differ and both are the same on the page before this build (a Turnstile cross-origin console message; smooth jump to `#try` stopping short). Not seen on a real phone.
+
 ### Claude | Build 221: in the demo Ember's card counts down and steps aside (December 11)
 
 Lu, after Build 220: "have it where it's there for about 6 seconds and then it disappears, with a countdown on the top corner where it says Skip tour, and then just leave the Start your Vision highlight with a small Ember icon, so it's not taking up a lot of the screen and it's the interface guiding this process more than a blob of text ... if they click somewhere and want to be annoying it will start to guide them through the process. Having a simulated mouse click inside would help."

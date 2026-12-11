@@ -16,6 +16,34 @@
   },
   "builds": [
     {
+      "build": 222,
+      "date": "2026-12-11",
+      "by": "Claude",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "title": "/start: the page reveals itself as she scrolls, slowly, once, each piece in turn",
+      "review": "founder",
+      "whatsNew": [
+        "/start: each part comes in as she reaches it. Small lines rise softly, headings come into focus line by line, phones settle into place, and pieces that arrive together take turns.",
+        "/start, first screen: the words rise first, the three phones fan out from behind the middle one, then the gold stroke is drawn under \"your business.\"",
+        "\"Dozen places\": the scattered pieces drift in row by row, the arrow draws itself, and \"One dream. One plan. One clear path forward.\" arrives one sentence at a time.",
+        "Each piece moves once. After it lands it is plain again, so the calculator, the questions, the demo and the free plan work as before.",
+        "Nothing moves for people who asked their phone for less motion, and nothing stays hidden if the script does not load."
+      ],
+      "known": [
+        "Checked in Edge and in the Safari engine on a desktop, at phone, tablet and laptop sizes. Not yet seen on a real phone.",
+        "Motion is taste. Speed, distance and the wait between pieces are set in one place and are easy to change.",
+        "In the Safari engine test a jump link to the middle of the page (/start#try) can stop short. The page before this build does the same, so it is not from the motion. Not yet checked on a real iPhone.",
+        "The link says Mini Opening Plan; the sheet, the email and the PDF say Starter Opening Plan. One name is needed (Lu to pick).",
+        "The free plan still cannot send on test until the test address is added to Turnstile (on Lu's list)."
+      ],
+      "toTest": [
+        "On your phone open test.medspamilestone.com/start. Watch the first screen arrive, then scroll down slowly, and once fast. Does it feel elegant, or too slow, or too much?",
+        "Watch \"One dream. One plan. One clear path forward.\" arrive. Then move a slider, tap a question and open the demo, to see they still work."
+      ]
+    },
+    {
       "build": 221,
       "date": "2026-12-11",
       "by": "Claude",
