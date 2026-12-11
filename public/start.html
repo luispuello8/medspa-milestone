@@ -323,28 +323,34 @@
     #bills-box.closed .bills-chev{transform:none}
     #bills-box.closed .bills-more{display:none}
     .hide-phone{display:inline}.bills-short{display:none}
-    /* Build 211: the biggest bills she knows, as tags. In the header on wider screens; under it on phones, where the
-       header sticks and must stay slim. "+ more" opens the full list. */
-    .bt{margin-top:10px;padding-top:10px;border-top:1px dashed rgba(20,17,18,.14)}
-    .bt-head{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5F585B}
-    .bt-head b{font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;line-height:1;font-weight:600;letter-spacing:0;text-transform:none;color:#141112}
-    .bt-head small{font-family:"Plus Jakarta Sans",sans-serif;font-size:13px;font-weight:400;color:#5F585B}
-    .bt-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
-    .bt-tag{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:#fff;border:1px solid rgba(20,17,18,.12);font-size:12px;line-height:1.2;color:#2A1D23;white-space:nowrap}
-    .bt-tag svg{display:inline-block;width:14px;height:14px;flex:none;color:#541E32}
-    @media (max-width:1023px){.bt-tags{gap:5px}.bt-tag{font-size:11.5px;padding:4px 9px;gap:4px}.bt-tag svg{width:13px;height:13px}}
-    .bt-tag b{font-weight:700;color:#141112}
-    button.bt-tag{font-family:inherit;cursor:pointer;color:#541E32;font-weight:700;background:transparent;border-style:dashed;border-color:rgba(84,30,50,.35)}
-    button.bt-tag:focus-visible{outline:3px solid #C9A05F;outline-offset:2px}
-    .bt.in-row{border-top:0;margin-top:8px;padding-top:0}
-    .bt.in-row .bt-tags{justify-content:flex-start}
-    .bt.in-banner{display:none}
-    /* The smallest phones keep the total and drop the tags, so the first slider stays above the fold (Build 193). */
-    @media (max-width:359px){.bt.in-row{display:none}}
+    /* Build 224 (Lu: "a great opportunity here to show real value"): the result turns into answers to the decisions
+       she is about to make. Inside the result box on wider screens; under it on phones, where the box sticks and
+       must stay slim. The full bill list opens from the link under the cards. */
+    .ans-head{margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5F585B;text-align:center}
+    .ans-grid{display:grid;gap:8px;text-align:left}
+    .ans-card{background:#FCFBF9;border:1px solid #E8E3DE;border-radius:14px;padding:13px 15px}
+    .ans-when{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#541E32}
+    .ans-when svg{display:block;width:14px;height:14px;flex:none}
+    .ans-num{margin-top:7px;font-size:34px;line-height:.95;font-weight:600;color:#141112}
+    .ans-num small{margin-left:7px;font-family:"Plus Jakarta Sans",sans-serif;font-size:13px;line-height:1.2;font-weight:600;letter-spacing:0;color:#5F585B}
+    .ans-txt{margin:6px 0 0;font-size:13px;line-height:1.42;color:#5F585B}
+    .ans-txt b{font-weight:700;color:#141112}
+    .ans-foot{margin:12px 0 0;font-size:12.5px;line-height:1.45;color:#5F585B;text-align:center}
+    .ans-foot b{font-weight:700;color:#541E32}
+    .ans-bills{display:block;margin:2px auto 0;padding:9px 8px;background:none;border:0;font:inherit;font-size:12.5px;font-weight:700;color:#541E32;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+    .ans-bills:focus-visible{outline:3px solid #C9A05F;outline-offset:2px;border-radius:8px}
+    .ans.in-card{margin-top:12px;padding:16px 14px 6px;border:1px solid #E8E3DE;border-radius:18px;background:#fff}
+    .ans.in-banner{display:none;margin-top:14px;padding-top:14px;border-top:1px dashed rgba(20,17,18,.14)}
+    #bills-box.closed{display:none}
+    @media (min-width:640px){
+      .ans-grid{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
+      .ans-card{padding:14px 16px}
+      .ans-num small{display:block;margin:5px 0 0}
+      .ans-txt{margin-top:8px}
+    }
     @media (min-width:1024px){
-      .bt.in-banner{display:block}
-      .bt.in-row{display:none}
-      #bills-box.closed{display:none}
+      .ans.in-banner{display:block}.ans.in-card{display:none}
+      .ans-card{background:#fff;border-color:rgba(20,17,18,.1)}
     }
     @media (min-width:1024px){
       .top-nav{display:flex;gap:26px;margin-left:auto;margin-right:18px;font-size:13px;font-weight:500}
@@ -865,19 +871,20 @@
                   </span>
                 </div>
 
-                <div class="bt in-banner" data-bt="banner"></div>
+                <div class="ans in-banner" data-ans></div>
                 <div class="mt-2 text-[11px] text-[#5F585B]">
                   After sample supplies and bills. Before taxes.
                 </div>
               </div>
 
-              <!-- 3. Estimated monthly bills: what every visit has to cover first. Always open: this is why the top number is red or green. -->
+              <div class="ans in-card" data-ans></div>
+
+              <!-- 3. Estimated monthly bills: what every visit has to cover first. Folded; "See the sample bills" under the answers opens it (Build 224). -->
               <div id="bills-box" class="closed mt-3 rounded-2xl bg-[#FFFFFF] border border-[#E8E3DE]" style="padding:14px 16px">
                 <button type="button" id="bills-toggle" class="bills-toggle flex items-center justify-between gap-2" aria-expanded="false" aria-controls="bills-more" onclick="toggleBills()">
                   <span class="font-bold uppercase text-[#541E32]" style="font-size:11px;letter-spacing:.12em"><span class="bills-long">Estimated monthly bills</span><span class="bills-short">Est. monthly bills</span></span>
                   <span class="font-serif-ed font-semibold text-[#141112]" style="font-size:26px;line-height:1"><span id="bills-total">$1,513</span><span class="text-[#5F585B]" style="font-size:13px">/mo</span><span class="bills-chev" aria-hidden="true">›</span></span>
                 </button>
-                <div class="bt in-row" data-bt="row"></div>
                 <div id="bills-more" class="bills-more">
                 <p class="text-[#141112]" style="font-size:13.5px;line-height:1.45;margin-top:8px">Due every month, busy or slow. Visits pay these first. The rest is yours.</p>
                 <ul id="bills-list" style="margin-top:8px">
@@ -1452,6 +1459,7 @@
       const netValEl = document.getElementById("receipt-net-val");
       netValEl.textContent = formattedNet;
       netValEl.className = isPositive ? "text-[#1E4D36]" : "text-[#8B2635]";
+      renderAnswers();
     }
 
     /* -----------------------------------------------------------------------
@@ -1500,11 +1508,10 @@
         return '<li class="flex items-center justify-between" style="font-size:13px;padding:7px 0;border-top:1px solid #F0ECE8">' + li.innerHTML + '</li>';
       }).join("");
       document.getElementById("service-sliders-container").dataset.tf = "";
-      renderBillTags();
       renderProfitsCard();
     }
 
-    /* Build 211: the three biggest bills (savings is a cushion, not a bill she knows), then "+ N more". */
+    /* Small line icons, picked by a bill's name (Build 211). The answer cards use three of them. */
     const BILL_ICONS = [
       [/rent/i, '<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>'],
       [/insurance/i, '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>'],
@@ -1520,28 +1527,37 @@
       const hit = BILL_ICONS.find(([re]) => re.test(name));
       return hit ? '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + hit[1] + '</svg>' : "";
     }
-    function renderBillTags() {
+    /* Build 224 (Lu: "a great opportunity here to show real value"; "solo suite doesn't need [the machine] ... just
+       before the lease ... or before you open is two cards"): the result answers the decisions she is about to make.
+       The lease and opening for every sample; the machine only where the sample has a machine payment. The numbers
+       come from MMStartPlan.mini(), the same math as the emailed plan, and move with the sliders. */
+    function renderAnswers() {
       const sc = SCENARIOS[state.scenario];
       if (!sc) return;
-      const SHORT = {"Business insurance": "Insurance", "Booking and payments": "Booking", "Hydro machine payment": "Machine payment"};
-      const known = sc.bills.filter(([n]) => !/saving/i.test(n)).sort((a, b) => b[1] - a[1]);
-      const tag = ([n, v]) => {
-        const t = document.createElement("span");
-        t.className = "bt-tag";
-        t.innerHTML = billIcon(n) + "<span></span> <b></b>";
-        t.querySelector("span").textContent = SHORT[n] || n.replace(/\s*\(.*?\)/, "");
-        t.querySelector("b").textContent = usd(v);
-        return t.outerHTML;
-      };
-      const tags = count => {
-        const more = sc.bills.length - count;
-        return known.slice(0, count).map(tag).join("") + (more > 0 ? '<button type="button" class="bt-tag" onclick="toggleBills(true)" aria-controls="bills-box">+ ' + more + " more</button>" : "");
-      };
-      document.querySelectorAll("[data-bt]").forEach(box => {
-        const inBanner = box.dataset.bt === "banner";
-        box.innerHTML = (inBanner ? '<p class="bt-head"><span>Est. bills to cover</span><b>' + usd(MONTHLY_BILLS_TOTAL) + "<small>/mo</small></b></p>" : "")
-          + '<div class="bt-tags">' + tags(inBanner ? 3 : 2) + "</div>";
+      const plan = MMStartPlan.mini(state.scenario, state.services.map(s => s.weeklyVisits));
+      const rent = sc.bills.find(([n]) => /rent/i.test(n));
+      const machine = sc.bills.find(([n]) => /machine/i.test(n));
+      const hydro = state.services.find(s => s.id === "hydro");
+      const wk = plan.visitsPerWeek, visits = wk + (wk === 1 ? " visit" : " visits") + " a week";
+      const cards = [];
+      if (rent) cards.push({
+        when: "Before the lease", icon: billIcon("rent"), num: usd(Math.max(0, rent[1] + plan.net)), unit: "rent a month",
+        text: "The most rent " + visits + " can carry. The sample " + rent[0].replace(/\s*rent/i, "").toLowerCase() + " asks <b>" + usd(rent[1]) + "</b>."
       });
+      if (machine && hydro) {
+        const need = Math.ceil(machine[1] / (hydro.price - hydro.supplies));
+        cards.push({when: "Before the machine", icon: billIcon("machine"), num: need, unit: (need === 1 ? "hydro facial" : "hydro facials") + " a month", text: "That covers the <b>" + usd(machine[1]) + "</b> machine payment."});
+      }
+      cards.push({
+        when: "Before you open", icon: billIcon("booking"), num: plan.coverPerWeek, unit: (plan.coverPerWeek === 1 ? "visit" : "visits") + " a week",
+        text: "That covers every bill. You planned <b>" + wk + "</b>" + (plan.net >= 0 ? ", so you are covered." : ".")
+      });
+      const count = ["", "One answer", "Two answers", "Three answers"][cards.length];
+      const html = '<p class="ans-head">' + count + ' before you sign anything</p><div class="ans-grid">'
+        + cards.map(c => '<div class="ans-card"><div class="ans-when">' + c.icon + "<span>" + c.when + '</span></div><div class="ans-num font-serif-ed">' + c.num + "<small>" + c.unit + '</small></div><p class="ans-txt">' + c.text + "</p></div>").join("")
+        + '</div><p class="ans-foot">Sample numbers. <b>In the app, they are your rent, your prices and your gear.</b></p>'
+        + '<button type="button" class="ans-bills" onclick="toggleBills(true)" aria-controls="bills-box">See the ' + sc.bills.length + " sample bills · " + usd(plan.bills) + " a month</button>";
+      document.querySelectorAll("[data-ans]").forEach(box => { box.innerHTML = html; });
     }
 
     /* Build 193: bills fold on phones and tablets. Build 211 (Lu: "tighten this up ... not as long"): on laptops too. */
@@ -1592,7 +1608,6 @@
     /* Initialize All Interactive Sections */
     window.addEventListener("DOMContentLoaded", () => {
       document.getElementById("card-month").textContent = NOW.toLocaleDateString("en-US", {month: "long", year: "numeric"});
-      renderBillTags();
       renderProfitsCard();
       renderFaqAccordion();
       toggleBills(false);

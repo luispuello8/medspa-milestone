@@ -3221,6 +3221,23 @@ Lu: "cut lock ... greyscale them ... guided to click the Ultra Gentle and add it
 - **Example bills and closing card** (`companion/demo-guide.js`, new): `G.setCost` as her own estimates (rent 1200/mo, insurance 720/yr, license renewals 120/yr, website 16/mo; utilities skipped) once per demo; when the Money candle lights, a card from `G.profits` (treatment, price, minutes, leaves, breakEvenPerWeek, fixedMonthly) plus catalog counts, and `{ev:'done'}` to the page.
 - **/start**: `#try-done` shows her result under the app; the "dozen places" section (`.dz`, `#one-plan`) replaces Section 2 (One calm workspace) and Section 4 (the spreadsheet comparison); tracking demo-done, buy-dozen.
 
+### Claude | Build 224: the /start result answers her decisions (December 11)
+
+Lu, on the red result box: "give me some mockups here ... we have a great opportunity here to show real value". I made three pictures on the real page (the month counted in visits; answers before she signs; each bill opening a real app screen). Lu on the second: "this is not bad, actually amazing ... hydro and skin pen maybe that is for advanced but solo suite doesn't need to have it, maybe just before the lease ... or before you open is two cards".
+
+Only `public/start.html` changed (LF only, no em dash), plus one line of the stale `tests/browser/start-page.cjs`.
+
+**What it is**
+- `renderAnswers()` (where `renderBillTags()` was) draws the cards into every `[data-ans]`. There are two copies, like the old bill tags: `.ans.in-banner` inside the result box (shown from 1024 px) and `.ans.in-card` under it (phones and tablets, where the result box sticks and must stay slim).
+- Cards: "Before the lease" = the sample rent plus the month's result (the rent at which the month is zero, never below $0). "Before the machine" only when the sample has a machine payment and a hydro service (Advanced): machine payment divided by what a hydro facial leaves, rounded up. "Before you open" = `coverPerWeek`. The heading counts the cards ("Two answers ...", "Three answers ...").
+- The numbers come from `MMStartPlan.mini()` in `public/start-scenarios.js`, the same math as the emailed plan. No second copy of the month math. `renderProfitsCard()` calls `renderAnswers()` at its end, so the cards follow the sliders and the sample tabs.
+- The bill tags (`.bt`, `data-bt`, "+ N more") are removed. The bill list is folded at every size (`#bills-box.closed{display:none}`) and opens from the "See the N sample bills" link under the cards (`toggleBills(true)`); its own top row folds it again.
+- To add or change a card, edit the `cards` list in `renderAnswers()`. Styles are the `.ans-*` rules (smallest text 11 px).
+
+Checked with this file served over the live test site, Edge, at 320, 390, 768 and 1280 wide, for Solo suite, Boutique and Advanced: one copy shown, the right number of cards, lease = rent + result, the opening number equals the plan's own cover number, the cards follow a slider, the bills link opens the full list and its row folds it, no sideways scroll, the result box still sticks on phones, no errors. The Build 222 walk (phone and laptop) and its 18 edge checks still pass. Not seen on a real phone.
+
+The other two pictures (not built): scratchpad `mock-nums/out/` (A = the month in visits, C = each bill opens a real app screen, two of them frosted). `mock-nums/mock.js` + `shoot.cjs` draw them on the live page.
+
 ### Claude | Build 223: "Open the app." starts its own line (December 11)
 
 Lu, with a screenshot of the heading breaking as "Don't take our word for it. Open / the app.": "open should be on the second line here so it looks right".

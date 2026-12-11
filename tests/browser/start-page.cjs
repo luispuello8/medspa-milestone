@@ -115,7 +115,7 @@ async function check(browser, width) {
   // The bills fold into one row; a tap opens them. Build 211: laptops fold them too, opened from + N more in the header.
   assert.equal(await page.locator('#bills-toggle').getAttribute('aria-expanded'), 'false');
   assert.equal(await page.locator('#bills-list').isVisible(), false, 'bills folded');
-  if (desktop) await page.locator('[data-bt=banner] button.bt-tag').click(); else await page.locator('#bills-toggle').click();
+  await page.locator(desktop ? '.ans.in-banner .ans-bills' : '.ans.in-card .ans-bills').click();
   assert.equal(await page.locator('#bills-toggle').getAttribute('aria-expanded'), 'true');
   assert(await page.locator('#bills-list').isVisible(), 'bills open');
   for (const id of ['solo', 'boutique', 'advanced']) {

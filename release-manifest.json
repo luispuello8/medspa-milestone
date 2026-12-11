@@ -16,6 +16,34 @@
   },
   "builds": [
     {
+      "build": 224,
+      "date": "2026-12-11",
+      "by": "Claude",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "title": "/start: the result now answers her decisions (the lease, the machine, opening)",
+      "review": "founder",
+      "whatsNew": [
+        "/start, \"Know your numbers\": under the result there are now answer cards. \"Before the lease\" shows the most rent her visits can carry. \"Before you open\" shows the visits a week that cover every bill.",
+        "Advanced has a third card, \"Before the machine\": the hydro facials a month that cover the machine payment. Solo suite and Boutique show two cards.",
+        "The cards move with the sliders, and turn to \"so you are covered\" when the month is positive.",
+        "The bill chips are gone. \"See the sample bills\" under the cards opens the full list."
+      ],
+      "known": [
+        "Checked in Edge at 320, 390, 768 and 1280 wide, for all three sample practices. Not yet seen on a real phone.",
+        "On a phone the first slider now sits lower, under the cards. The result still sticks to the top while she slides.",
+        "Lu has seen the picture for the phone only. The laptop layout (cards inside the result box) is new to Lu.",
+        "The link says Mini Opening Plan; the sheet, the email and the PDF say Starter Opening Plan. One name is needed (Lu to pick).",
+        "The free plan still cannot send on test until the test address is added to Turnstile (on Lu's list)."
+      ],
+      "toTest": [
+        "On your phone open test.medspamilestone.com/start and scroll to \"Know your numbers\". Tap Solo suite, Boutique and Advanced. Solo and Boutique show two cards, Advanced shows three.",
+        "Slide a visit up and scroll back to the cards. The numbers should follow.",
+        "Tap \"See the sample bills\". The list opens. Tap its top row to fold it."
+      ]
+    },
+    {
       "build": 223,
       "date": "2026-12-11",
       "by": "Claude",
