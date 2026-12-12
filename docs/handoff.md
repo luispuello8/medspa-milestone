@@ -3221,6 +3221,26 @@ Lu: "cut lock ... greyscale them ... guided to click the Ultra Gentle and add it
 - **Example bills and closing card** (`companion/demo-guide.js`, new): `G.setCost` as her own estimates (rent 1200/mo, insurance 720/yr, license renewals 120/yr, website 16/mo; utilities skipped) once per demo; when the Money candle lights, a card from `G.profits` (treatment, price, minutes, leaves, breakEvenPerWeek, fixedMonthly) plus catalog counts, and `{ev:'done'}` to the page.
 - **/start**: `#try-done` shows her result under the app; the "dozen places" section (`.dz`, `#one-plan`) replaces Section 2 (One calm workspace) and Section 4 (the spreadsheet comparison); tracking demo-done, buy-dozen.
 
+### Claude | Build 232: an emptied vision starts the service again; Add a service keeps the thumbnail (December 12)
+
+**App only: `public/companion/candle-01.js`, `menu-quick-add.js`, `menu-add-one.css`. Engine 1.8.50, guide 50, library 19: all unchanged.**
+
+**1. Services: the Build 226 fix read Lu's report backwards.** Lu, on Build 231, with a screenshot of the empty "My service vision" page ("Candle 01 · Not finished", Facials and Microneedling with only "Add to ..."): "I dont think we fixed the bugs that i talked bout as well", then "if nothing is there it goes to facial initial loading screen". The first report ("if all product is removed they go back to start of the service") was the behaviour Lu wants, not the complaint. Build 226 did the opposite: it sent her to the empty vision page and labelled the button "Back to my vision".
+
+- `paint()`: in the Services tab, a request for her vision (`offerings`) with no picks left (`savedPicks(v).length === 0`) and a service still in the vision paints that service's first screen instead: Facials opens on `facialApproach` ("How do you envision your facials?"), any other service on its Discover. The service is `buildProgress.next`, else the first one in her vision. This covers removing the last pick on the vision page, opening the Services tab again, and every other way to her vision.
+- `updateVisionCount()` and `continueOn()`: the Build 226 "Back to my vision" rule now also needs a pick (`savedPicks(v).length > 0`). With none, the first-time labels and steps lead ("Choose a facial approach", then the shelf).
+- Kept from 226: a saved vision that still holds a pick keeps its page, with "Add to ..." on an empty service, and its button says "Back to my vision" from a shelf.
+- Not changed: `.mm-vision-dock` (back and Finished) is sticky, so on a short window it floats over "+ Add or edit services" until she scrolls; at the end of the page the row is clear of it (measured at 1280x620, 1280x760, 1012x700, 390x700).
+- ChatGPT: the Services screens are yours. This is navigation only; no layout or wording changed.
+
+**2. My Menu, Add a service: "keep the thumb nail"** (Lu, with a screenshot of the sheet after picking Dermaplane facial: the green "✓ Dermaplane facial · Change" line had no picture).
+
+- `menu-quick-add.js`: `.mq-picked` gets `<i data-picked-pic>`, filled in `renderDraft()` with `c.pic()` of the picked treatment (`draft.preset`), or of its family for "My own treatment". It is redrawn only when the pick changes, so typing a name does not reload it.
+- `menu-add-one.css`: a 38px round picture with the check as a badge on it, the same look as the pressed choice above it.
+- ChatGPT: My Menu is yours; this follows Lu's standing rule that adding services keeps a thumbnail on every choice.
+
+**Checked (Edge, the worktree files over the test site).** `repro.cjs` + `verify.sh` (scratchpad b232): saved vision emptied at 1280 and 390 lands on the facial start, also after Today and back; one service emptied keeps the vision page; picking again leads back to her vision with the pick; first time unchanged. `thumb.cjs` at 390 and 1280: six choices with pictures, the picked line with its picture after a pick, after a rename and for her own treatment; no sideways scroll. 915 unit tests pass.
+
 ### Claude | Build 231: sales page, the answer cards are removed; profit and monthly bills (December 11)
 
 **Sales page only: `public/start.html`. Engine 1.8.50, guide 50, library 19: all unchanged.**
@@ -3339,6 +3359,7 @@ Lu: "cut lock ... greyscale them ... guided to click the Ultra Gentle and add it
 
 - Reproduced on test: Services candle lit, remove every product, tap "+ Add or edit services". The bottom button read "Personalize my services, 0 of 2 services complete" and opened Facials · Discover with "Choose a product". She could not get back to her saved vision from that button.
 - Cause: `continueOn()` and the button label in `public/companion/candle-01.js` only looked at `buildProgress.ready`, never at `vision.saved`.
+- **Corrected in Build 232:** this read the report backwards. Lu wants an emptied vision to start the service again; see the Build 232 entry.
 - Fix (same file, marked Build 226): when the vision is saved and a service has nothing in it, the button says "Back to my vision" and paints her vision. On a service shelf the small line says how many items that service has; on the list it says how many services are in her vision.
 - Not changed: a vision that is not saved yet still needs one pick per service before Finished lights the candle (the engine rule from 1.7.26). A saved vision with all picks in place still says "Build my vision".
 - ChatGPT: the Services screens are yours; this was a navigation fix only, no layout or wording beyond that button.

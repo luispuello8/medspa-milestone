@@ -8,6 +8,14 @@
 .mq-one .mq-picked{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:6px 6px 6px 14px;border:1px solid #b8d4be;border-radius:16px;background:#eaf3ec;color:#234737;font:650 14px/1.3 var(--font-ui)}
 .mq-one .mq-picked>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mq-one .mq-picked b{color:#234737}
+/* Build 232 (the founder: "keep the thumbnail"): the picked treatment keeps its picture, with the check as a badge on it,
+   the same way the choice above showed it. */
+.mq-one .mq-picked{padding-left:6px}
+.mq-one .mq-picked>span{position:relative;display:flex;align-items:center;gap:10px;overflow:visible}
+.mq-one .mq-picked>span>i{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #80977d}
+.mq-one .mq-picked>span>i>*{width:100%!important;height:100%!important;min-width:0!important;object-fit:cover}
+.mq-one .mq-picked>span>b{position:absolute;left:26px;top:-3px;width:17px;height:17px;border-radius:50%;background:#335446;color:#fff;font:700 10px/17px var(--font-ui);text-align:center}
+.mq-one .mq-picked [data-picked]{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mq-one .mq-picked button{flex:none;min-height:36px;padding:0 12px;border-radius:99px;background:#fff;border:1px solid #d7e6da;color:#234737;font:650 13px/1 var(--font-ui);text-decoration:none}
 
 .mq-one .mq-draft{display:grid;gap:12px}

@@ -16,6 +16,34 @@
   },
   "builds": [
     {
+      "build": 232,
+      "date": "2026-12-12",
+      "by": "Claude",
+      "engine": "1.8.50",
+      "guide": "2026-12-11.guide.50",
+      "library": "2026-12-11.library.19",
+      "title": "An emptied vision starts the service again, and Add a service keeps the picture",
+      "review": "founder",
+      "whatsNew": [
+        "Services (Lu: \"if nothing is there it goes to facial initial loading screen\"): when every product is removed from a saved vision, she lands on the first screen of the service (\"How do you envision your facials?\"), not on an empty \"My service vision\" page. The same when she opens Services again later.",
+        "The bottom button there leads her on (\"Choose a facial approach\"), like the first time. It no longer says \"Back to my vision\" when there is nothing to go back to.",
+        "My Menu, Add a service (Lu: \"keep the thumbnail\"): after she picks a treatment, the green line keeps its picture, with the check on it."
+      ],
+      "known": [
+        "This corrects Build 226, which read the same report the other way round and sent her to the empty vision page.",
+        "If one service still has a pick, her vision page stays, with \"Add to ...\" on the empty service. Only a vision with no picks at all starts over.",
+        "The candle still says not finished until each service has a pick again. My Road still leads with Services (Build 227).",
+        "On a short desktop window the Finished bar floats over the last row until she scrolls. At the end of the page nothing is covered. Not changed.",
+        "Checked in Edge at 390 and 1280 wide. Not yet seen on a real phone."
+      ],
+      "toTest": [
+        "Services: remove every product from your vision. You should land on \"How do you envision your facials?\".",
+        "Go to Today and back to Services. Same screen, not an empty vision.",
+        "Pick Hands-on, a brand and one product, then tap the bottom button. Your vision should open with that product.",
+        "My Menu: tap Add a service and pick Dermaplane facial. The green line should show its picture next to the name."
+      ]
+    },
+    {
       "build": 231,
       "date": "2026-12-11",
       "by": "Claude",

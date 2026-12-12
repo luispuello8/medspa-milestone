@@ -211,9 +211,9 @@ function updateVisionCount(v){
  const hint=currentPickHint(progress);
  let label='Start my vision';
  const finished=finishedService(v);
- /* Build 226 (the founder: "if all product is removed they go back to start of the service"): once her vision is saved,
-    a service with nothing in it never sends her through the first-time steps again. The button goes back to her vision. */
- const backToSaved=!adjustingService && v.saved && !progress.ready;
+ /* Build 226, corrected in Build 232: a saved vision that still holds a pick is one tap away ("Back to my vision"), even with
+    an empty service in it. With no picks left there is no vision to go back to, so the first-time labels lead her on. */
+ const backToSaved=!adjustingService && v.saved && !progress.ready && savedPicks(v).length>0;
  if(adjustingService || backToSaved)label='Back to my vision';
  else if(finished && next)label='Continue to '+next.name;
  else if(progress.ready)label='Build my vision';
@@ -246,9 +246,9 @@ function learnProductDetails(){
 function continueOn(){
  const v=M.vision(), progress=v.buildProgress;
  if(adjustingService){paint('offerings','',true);return;}
- /* Build 226: a saved vision is always one tap away, even with an empty service (the engine guides, it never blocks).
-    Her vision shows each service with its own Add, so nothing is lost. The first-time steps below are for a vision not yet saved. */
- if(v.saved && !progress.ready){paint('offerings','',true);root.scrollTo?.(0,0);return;}
+ /* Build 226: a saved vision that still holds a pick is one tap away, even with an empty service (the engine guides, it never blocks).
+    Her vision shows each service with its own Add, so nothing is lost. With no picks left (Build 232) the first-time steps below lead. */
+ if(v.saved && !progress.ready && savedPicks(v).length){paint('offerings','',true);root.scrollTo?.(0,0);return;}
  if(finishedService(v) && progress.next){openService(progress.next);return;}
  const hint=currentPickHint(progress);
  if(hint){
@@ -282,6 +282,13 @@ function paint(next,id,back=false,keepScroll=false){
  /* A service's kinds of treatment are on its one Discover screen now (Build 51); the page between is gone from the Services tab. */
  if(next==='treatments')next=workspace && facial?'discover':v.services.some(s=>s.id===id && s.inVision && !s.group && s.treatments?.length)?'treatments':'define';
  if(next==='offerings' && !v.services.some(s=>s.inVision) && !savedPicks(v).length)next='define';
+ /* Build 232 (the founder: "if nothing is there it goes to facial initial loading screen"): a vision with no picks left has
+    nothing to review. She starts the service again on its first screen, never on an empty "My service vision". A vision
+    that still has a pick keeps its page, with Add on the empty service. This replaces the Build 226 reading of the same report. */
+ if(workspace && facial && !collectionEdit && next==='offerings' && !savedPicks(v).length){
+  const first=v.services.find(s=>s.inVision && s.id===v.buildProgress.next) || v.services.find(s=>s.inVision);
+  if(first){next=first.id==='skin'?'facialApproach':'discover';id=first.id;back=false;adjustingService=''}
+ }
  /* In the Services tab every service's products open in the Facials look (Build 48); the older screens stay for the collection editor. */
  if(workspace && facial && !collectionEdit && ['personalize','workspace'].includes(next))next='discover';
  if(next==='discover'){

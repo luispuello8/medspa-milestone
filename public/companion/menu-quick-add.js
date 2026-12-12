@@ -218,7 +218,7 @@
       '<button type="button" data-filter-families aria-expanded="false">Filter</button></div><div class="mq-filter-list" hidden></div></section>'+
       '<section class="md-quick"><p class="md-label">Pick a treatment</p><div class="md-names" lang="en"></div><button type="button" class="mmv-text" data-more></button>'+
       '<button type="button" class="mmv-text" data-custom>+ My own treatment</button></section></div>'+
-      '<div class="mq-picked" hidden><span><b aria-hidden="true">✓</b> <span data-picked></span></span><button type="button" class="mmv-text" data-change>Change</button></div>'+
+      '<div class="mq-picked" hidden><span><i data-picked-pic aria-hidden="true"></i><b aria-hidden="true">✓</b> <span data-picked></span></span><button type="button" class="mmv-text" data-change>Change</button></div>'+
       '<section class="mq-draft" hidden aria-label="Your treatment">'+
       '<label class="mq-name"><input name="name" maxlength="60" aria-label="Treatment name" placeholder="Name your treatment">'+pencil+'</label>'+
       '<div class="mq-part mq-what"><div class="mq-part-head"><div><h3 tabindex="-1">1. What’s in this treatment?</h3><small>Tap what you use from Services</small></div><span class="mq-count" data-count aria-live="polite"></span></div><div data-uses></div></div>'+
@@ -286,6 +286,9 @@
       if (draft) {
         const items = usable(vision, draft.service);
         box('[data-picked]').textContent = draft.name.trim() || 'My own treatment';
+        // Build 232 (the founder: "keep the thumbnail"): the folded line keeps the picture of what she picked; her own treatment shows its family's.
+        const picOf = draft.preset || group(draft.service) || family, picBox = box('[data-picked-pic]');
+        if (picBox.dataset.of !== picOf.id) { picBox.dataset.of = picOf.id; picBox.innerHTML = c.pic(picOf); }
         if (field('name').value !== draft.name) field('name').value = draft.name;
         if (field('amount').value !== draft.amount) field('amount').value = draft.amount;
         if (field('minutes').value !== draft.minutes) field('minutes').value = draft.minutes;
