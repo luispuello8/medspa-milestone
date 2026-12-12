@@ -1,0 +1,724 @@
+{
+  "schemaVersion": 1,
+  "baseline": "a2d389837c4e9ec5d00ce08dd5403bda2fb6702f",
+  "asOf": "2026-12-12",
+  "status": "research_intake_pending_review",
+  "supersedesHeldRowsIn": "design/research/device-use-intake-2026-12-12.json",
+  "counts": {
+    "rows": 31,
+    "sourceReadPendingPromotion": 24,
+    "configurationReview": 5,
+    "regionalModelReview": 1,
+    "modelVerifiedNoTag": 1
+  },
+  "checks": {
+    "completeHeldQueue": true,
+    "validFocus": true,
+    "allEvidence": true,
+    "noFlatTagsForAmbiguousModels": true
+  },
+  "records": [
+    {
+      "id": "MMV-001",
+      "vendor": "Glownar",
+      "model": "TruHydro 2-in-1",
+      "previousSource": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+      "sourcePage": "https://glownar.com/products/2-in-1-hydrodermabrasion-and-microdermabrasion-truhydro",
+      "additionalSources": [],
+      "reviewedOn": "2026-12-12",
+      "sourceType": "supplier_model_page",
+      "status": "source_read_pending_promotion",
+      "manufacturerOrSupplierStatedUses": [
+        "Hydration",
+        "Uneven tone and surface texture",
+        "Fine lines",
+        "Blackheads"
+      ],
+      "candidateFocus": [
+        "hydration",
+        "brightening"
+      ],
+      "evidenceQuote": "Deeply nourishes and hydrates",
+      "note": "Exact hydro + microdermabrasion clearance SKU, not the similarly named RF model. Retrieved page shows sold out; recheck availability separately.",
+      "guardrail": "Discovery context only; no regulatory authorization, clinical suitability, treatment settings, outcomes, price or permission to practice asserted."
+    },
+    {
+      "id": "MMV-002",
+      "vendor": "Glownar",
+      "model": "Oxylune",
+      "previousSource": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+      "sourcePage": "https://glownar.com/products/oxylune-hydrofacial-and-oxygen-system",
+      "additionalSources": [],
+      "reviewedOn": "2026-12-12",
+      "sourceType": "supplier_model_page",
+      "status": "source_read_pending_promotion",
+      "manufacturerOrSupplierStatedUses": [
+        "Surface exfoliation and cleansing",
+        "Dull-looking skin"
+      ],
+      "candidateFocus": [
+        "brightening"
+      ],
+      "evidenceQuote": "promoting brightness and radiance through oxygen infusion",
+      "note": "Do not infer hydration from the generic device category.",
+      "guardrail": "Discovery context only; no regulatory authorization, clinical suitability, treatment settings, outcomes, price or permission to practice asserted."
+    },
+    {
+      "id": "MMV-003",
+      "vendor": "Glownar",
+      "model": "Hydroglow 3-in-1",
+      "previousSource": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+      "sourcePage": "https://glownar.com/products/hydroglow-microcurrent-system",
+      "additionalSources": [],
+      "reviewedOn": "2026-12-12",
+      "sourceType": "supplier_model_page",
+      "status": "source_read_pending_promotion",
+      "manufacturerOrSupplierStatedUses": [
+        "Hydration",
+        "Uneven-looking skin tone"
+      ],
+      "candidateFocus": [
+        "brightening",
+        "hydration"
+      ],
+      "evidenceQuote": "Gently exfoliates and hydrates the skin",
+      "note": "Do not assume the specific LED colors establish a regulatory indication.",
+      "guardrail": "Discovery context only; no regulatory authorization, clinical suitability, treatment settings, outcomes, price or permission to practice asserted."
+    },
+    {
+      "id": "MMV-004",
+      "vendor": "Glownar",
+      "model": "PureHydro 2-in-1",
+      "previousSource": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+      "sourcePage": "https://glownar.com/products/purehydro-system",
+      "additionalSources": [],
+      "reviewedOn": "2026-12-12",
+      "sourceType": "supplier_model_page",
+      "status": "source_read_pending_promotion",
+      "manufacturerOrSupplierStatedUses": [
+        "Hydration",
+        "Surface cleansing",
+        "Younger-looking skin"
+      ],
+      "candidateFocus": [
+        "hydration",
+        "aging"
+      ],
+      "evidenceQuote": "hydrate and clarify the skin",
+      "note": "SOLLIFT system sold by Glownar. Maker and seller roles are distinct.",
+      "guardrail": "Discovery context only; no regulatory authorization, clinical suitability, treatment settings, outcomes, price or permission to practice asserted."
+    },
+    {
+      "id": "MMV-005",
+      "vendor": "Glownar",
+      "model": "Hydro Soline 4-in-1",
+      "previousSource": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+      "sourcePage": "https://glownar.com/products/clearance-hydro-soline-4-in-1-skin-rejuvenation-facial-expert",
+      "additionalSources": [],
+      "reviewedOn": "2026-12-12",
+      "sourceType": "supplier_model_page",
+      "status": "source_read_pending_promotion",
+      "manufacturerOrSupplierStatedUses": [
+        "Hydration",
+        "Fine lines",
+        "Hyperpigmentation and dullness"
+      ],
+      "candidateFocus": [
+        "aging",
+        "brightening"
+      ],
+      "evidenceQuote": "Targets fine lines, hyperpigmentation, and dullness",
+      "note": "Separate 4-in-1 RF/LED configuration from 5-in-1 EMS configuration. Supplier markets acne too, but no active-acne tag proposed in this batch.",
+      "guardrail": "Discovery context only; no regulatory authorization, clinical suitability, treatment settings, outcomes, price or permission to practice asserted."
+    },
+    {
+      "id": "MMV-006",
+      "vendor": "Glownar",
+      "model": "Hydro Soline 5-in-1",
+      "previousSource": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+      "sourcePage": "https://glownar.com/products/soline-5-in-1-facial-expert",
+      "additionalSources": [],
+      "reviewedOn": "2026-12-12",
+      "sourceType": "supplier_model_page",
+      "status": "source_read_pending_promotion",
+      "manufacturerOrSupplierStatedUses": [
+        "Surface exfoliation",
+        "Skin rejuvenation",
+        "Radiant-looking complexion"
+      ],
+      "candidateFocus": [
+        "brightening"
+      ],
+      "evidenceQuote": "hydrodermabrasion, diamond dermabrasion, EMS, electroporation, and oxygen infusion therapy",
+      "note": "Do not transfer 4-in-1 RF/LED claims. Page positions it for radiance without a precise wrinkle indication in retrieved text.",
+      "guardrail": "Discovery context only; no regulatory authorization, clinical suitability, treatment settings, outcomes, price or permission to practice asserted."
+    },
+    {
+      "id": "MMV-007",
+      "vendor": "Glownar",
+      "model": "Crown 7-in-1",
+      "previousSource": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+      "sourcePage": "https://glownar.com/products/crown-hydro-scalp-7-in-1",
+      "additionalSources": [],
+      "reviewedOn": "2026-12-12",
+      "sourceType": "supplier_model_page",
+      "status": "source_read_pending_promotion",
+      "manufacturerOrSupplierStatedUses": [
+        "Skin congestion",
+        "Dehydration",
+        "Acne concerns",
+        "Scalp buildup",
+        "Hair thinning"
+      ],
+      "candidateFocus": [
+        "hydration",
+        "acne"
+      ],
+      "evidenceQuote": "skin congestion, dehydration, acne, scalp buildup, hair thinning",
+      "note": "Scalp and skin capabilities are distinct; no hair-regrowth or acne efficacy asserted.",
+      "guardrail": "Discovery context only; no regulatory authorization, clinical suitability, treatment settings, outcomes, price or permission to practice asserted."
+    },
+    {
+      "id": "MMV-008",
+      "vendor": "Zemits",
+      "model": "DermeLuxx Pro",
+      "previousSource": "https://zemits.com/collections/hydradermabrasion-machine",
+      "sourcePage": "https://zemits.com/products/zemits-dermeluxx-pro",
+      "additionalSources": [],
+      "reviewedOn": "2026-12-12",
+      "sourceType": "manufacturer_model_page",
+      "status": "source_read_pending_promotion",
+      "manufacturerOrSupplierStatedUses": [
+        "Dry skin and hydration",
+        "Uneven texture and tone",
+        "Sun damage and age spots",
+        "Clogged pores and blemishes"
+      ],
+      "candidateFocus": [
+        "hydration",
+        "brightening"
+      ],
+      "evidenceQuote": "Clogged pores",
+      "note": "Maker separately names acne scars; do not classify scars as active acne. No cost-per-treatment claim copied.",
+      "guardrail": "Discovery context only; no regulatory authorization, clinical suitability, treatment settings, outcomes, price or permission to practice asserted."
+    },
+    {
+      "id": "MMV-009",
+      "vendor": "Zemits",
+      "model": "Verstand HD Pro",
+      "previousSource": "https://zemits.com/collections/hydradermabrasion-machine",
+      "sourcePage": "https://zemits.com/products/zemits-verstand-hd-pro",
+      "additionalSources": [],
+      "reviewedOn": "2026-12-12",
+      "sourceType": "manufacturer_model_page",
+      "status": "source_read_pending_promotion",
+      "manufacturerOrSupplierStatedUses": [
+        "Hydration",
+        "Signs of aging",
+        "Dullness",
+        "Congestion"
+      ],
+      "candidateFocus": [
+        "hydration",
+        "aging"
+      ],
+      "evidenceQuote": "Whether addressing signs of aging, congestion, or dullness",
+      "note": "8-modality model. Concerns depend on chosen modality; no clinical results asserted.",
+      "guardrail": "Discovery context only; no regulatory authorization, clinical suitability, treatment settings, outcomes, price or permission to practice asserted."
+    },
+    {
+      "id": "MMV-010",
+      "vendor": "Zemits",
+      "model": "DermeLuxx Ultra",
+      "previousSource": "https://zemits.com/collections/hydradermabrasion-machine",
+      "sourcePage": "https://zemits.com/products/zemits-dermeluxx-ultra",
+      "additionalSources": [],
+      "reviewedOn": "2026-12-12",
+      "sourceType": "manufacturer_model_page",
+      "status": "source_read_pending_promotion",
+      "manufacturerOrSupplierStatedUses": [
+        "Texture and congestion",
+        "Dehydration",
+        "Uneven tone",
+        "Visible signs of aging"
+      ],
+      "candidateFocus": [
+        "hydration",
+        "brightening"
+      ],
+      "evidenceQuote": "dehydration, uneven-looking tone",
+      "note": "Current offer and configuration should be confirmed before ordering; no pricing changes.",
+      "guardrail": "Discovery context only; no regulatory authorization, clinical suitability, treatment settings, outcomes, price or permission to practice asserted."
+    },
+    {
+      "id": "MMV-011",
+      "vendor": "Zemits",
+      "model": "Verstand HD",
+      "previousSource": "https://zemits.com/collections/hydradermabrasion-machine",
+      "sourcePage": "https://zemits.net/product/zemits-verstand-hd",
+      "additionalSources": [],
+      "reviewedOn": "2026-12-12",
+      "sourceType": "manufacturer_regional_model_page",
+      "status": "us_model_check_before_promotion",
+      "manufacturerOrSupplierStatedUses": [
+        "Pigmented-looking skin",
+        "Signs of aging",
+        "Dullness",
+        "Clogged pores"
+      ],
+      "candidateFocus": [
+        "aging",
+        "brightening"
+      ],
+      "evidenceQuote": "treating ageing, congested, dull skin",
+      "note": "Non-Pro model page. Confirm current US model and availability before promoting commercial details.",
+      "guardrail": "Discovery context only; no regulatory authorization, clinical suitability, treatment settings, outcomes, price or permission to practice asserted."
+    },
+    {
+      "id": "MMV-012",
+      "vendor": "SkinAct / Spa & Equipment",
+      "model": "Aquasure H2",
+      "previousSource": "https://www.spaandequipment.com/collections/hydro-dermabrasion",
+      "sourcePage": "https://www.spaandequipment.com/products/aquasure-h2-hydro-dermabrasion-and-water-galvanic-facial-machine",
+      "additionalSources": [],
+      "reviewedOn": "2026-12-12",
+      "sourceType": "supplier_model_page",
+      "status": "source_read_pending_promotion",
+      "manufacturerOrSupplierStatedUses": [
+        "Dehydration",
+        "Clogged pores and acne concerns",
+        "Fine lines",
+        "Uneven texture"
+      ],
+      "candidateFocus": [
+        "hydration",
+        "acne"
+      ],
+      "evidenceQuote": "clogged pores, acne, excess oil, fine lines, uneven texture, and dehydration",
+      "note": "Product page is SkinAct's selling channel; not independent clinical evidence. Do not copy treatment modes or chemical instructions.",
+      "guardrail": "Discovery context only; no regulatory authorization, clinical suitability, treatment settings, outcomes, price or permission to practice asserted."
+    },
+    {
+      "id": "MMV-013",
+      "vendor": "Hydrafacial",
+      "model": "Syndeo / Elite",
+      "previousSource": "https://www.hydrafacial.com/pages/frequently-asked-questions",
+      "sourcePage": "https://www.hydrafacial.com/pages/connect-with-sales",
+      "additionalSources": [
+        "https://www.hydrafacial.com/pages/the-device"
+      ],
+      "reviewedOn": "2026-12-12",
+      "sourceType": "manufacturer_configuration_page",
+      "status": "configuration_review_before_promotion",
+      "manufacturerOrSupplierStatedUses": [
+        "Hydration and dullness",
+        "Pore cleansing",
+        "Fine lines with applicable treatment options",
+        "Blemish concerns with applicable boosters and LED"
+      ],
+      "candidateFocus": [
+        "hydration",
+        "brightening"
+      ],
+      "evidenceQuote": "all both devices utilize the original Vortex Fusion Technology",
+      "note": "Ledger combines Syndeo and Elite. Only shared core facial features tagged. Fine lines/blemish claims may require specific booster or LED package; do not assign to every configuration.",
+      "guardrail": "Discovery context only; no regulatory authorization, clinical suitability, treatment settings, outcomes, price or permission to practice asserted."
+    },
+    {
+      "id": "MMV-014",
+      "vendor": "Glo2Facial",
+      "model": "Geneo X Lease2Own",
+      "previousSource": "https://glo2facial.com/pages/become-a-provider",
+      "sourcePage": "https://glo2facial.com/pages/become-a-provider",
+      "additionalSources": [
+        "https://glo2facial.com/aesthetics-blog/glo2facial-treatment-customizations-explained"
+      ],
+      "reviewedOn": "2026-12-12",
+      "sourceType": "manufacturer_configuration_page",
+      "status": "configuration_review_before_promotion",
+      "manufacturerOrSupplierStatedUses": [
+        "Hydration",
+        "Uneven tone",
+        "Customized facial care"
+      ],
+      "candidateFocus": [
+        "hydration",
+        "brightening"
+      ],
+      "evidenceQuote": "Device Only",
+      "note": "Device-only lease is distinct from RF Pro option. Concern evidence refers to named Hydrate/Brighten customization, not RF or universal results.",
+      "guardrail": "Discovery context only; no regulatory authorization, clinical suitability, treatment settings, outcomes, price or permission to practice asserted."
+    },
+    {
+      "id": "MMV-015",
+      "vendor": "Glo2Facial",
+      "model": "Geneo X + RF Pro Lease2Own",
+      "previousSource": "https://glo2facial.com/pages/become-a-provider",
+      "sourcePage": "https://glo2facial.com/pages/become-a-provider",
+      "additionalSources": [
+        "https://glo2facial.com/aesthetics-blog/glo2facial-treatment-customizations-explained"
+      ],
+      "reviewedOn": "2026-12-12",
+      "sourceType": "manufacturer_configuration_page",
+      "status": "configuration_review_before_promotion",
+      "manufacturerOrSupplierStatedUses": [
+        "Hydration via facial customization",
+        "Mild to moderate lines via RF Pro add-on"
+      ],
+      "candidateFocus": [
+        "aging",
+        "hydration"
+      ],
+      "evidenceQuote": "treat mild to moderate fine lines and wrinkles",
+      "note": "RF Pro inclusion is explicit on the provider offer. No state-scope or FDA claims inferred; current terms and exact equipment must be confirmed.",
+      "guardrail": "Discovery context only; no regulatory authorization, clinical suitability, treatment settings, outcomes, price or permission to practice asserted."
+    },
+    {
+      "id": "MMV-016",
+      "vendor": "SkinAct / Spa & Equipment",
+      "model": "Diamond Microdermabrasion Skin Care Unit",
+      "previousSource": "https://www.spaandequipment.com/products/diamond-microdermabrasion-skin-care-unit",
+      "sourcePage": "https://www.spaandequipment.com/products/diamond-microdermabrasion-skin-care-unit",
+      "additionalSources": [],
+      "reviewedOn": "2026-12-12",
+      "sourceType": "supplier_model_page",
+      "status": "source_read_pending_promotion",
+      "manufacturerOrSupplierStatedUses": [
+        "Fine lines",
+        "Dullness and uneven texture"
+      ],
+      "candidateFocus": [
+        "aging",
+        "brightening"
+      ],
+      "evidenceQuote": "reducing the appearance of fine lines and uneven texture",
+      "note": "Document link is provided for this exact unit; no device-operation instructions copied.",
+      "guardrail": "Discovery context only; no regulatory authorization, clinical suitability, treatment settings, outcomes, price or permission to practice asserted."
+    },
+    {
+      "id": "MMV-017",
+      "vendor": "SkinAct / Spa & Equipment",
+      "model": "Sono 14-function",
+      "previousSource": "https://www.spaandequipment.com/collections/microdermabrasion-machines",
+      "sourcePage": "https://www.spaandequipment.com/products/sono-14-function-skincare-facial-machine",
+      "additionalSources": [],
+      "reviewedOn": "2026-12-12",
+      "sourceType": "supplier_model_page",
+      "status": "source_read_pending_promotion",
+      "manufacturerOrSupplierStatedUses": [
+        "Hydration",
+        "Deep cleansing",
+        "Surface texture"
+      ],
+      "candidateFocus": [
+        "hydration"
+      ],
+      "evidenceQuote": "deep cleansing, hydration, skin rejuvenation",
+      "note": "Diamond microdermabrasion is an optional add-on; not assumed included. Use manufacturer safety information, especially steamer warnings.",
+      "guardrail": "Discovery context only; no regulatory authorization, clinical suitability, treatment settings, outcomes, price or permission to practice asserted."
+    },
+    {
+      "id": "MMV-018",
+      "vendor": "SkinAct / Spa & Equipment",
+      "model": "Cosmo 15-function",
+      "previousSource": "https://www.spaandequipment.com/collections/microdermabrasion-machines",
+      "sourcePage": "https://www.spaandequipment.com/products/cosmo-15-function-skincare-system",
+      "additionalSources": [],
+      "reviewedOn": "2026-12-12",
+      "sourceType": "supplier_model_page",
+      "status": "model_verified_no_concern_tag",
+      "manufacturerOrSupplierStatedUses": [
+        "General facial workstation",
+        "Cleansing and facial steaming",
+        "Product application support"
+      ],
+      "candidateFocus": [],
+      "evidenceQuote": "optional Class 1 surface-level diamond microdermabrasion add-on",
+      "note": "Exact component list verified. No specific supported niche tag in the retrieved description; leave blank rather than infer. Optional add-on not assumed.",
+      "guardrail": "Discovery context only; no regulatory authorization, clinical suitability, treatment settings, outcomes, price or permission to practice asserted."
+    },
+    {
+      "id": "MMV-019",
+      "vendor": "SkinAct / Spa & Equipment",
+      "model": "OxyFusion",
+      "previousSource": "https://www.spaandequipment.com/collections/microdermabrasion-machines",
+      "sourcePage": "https://www.spaandequipment.com/oxyfusion-microdermabrasion-plus-oxygen-sprayer.html",
+      "additionalSources": [],
+      "reviewedOn": "2026-12-12",
+      "sourceType": "supplier_model_page",
+      "status": "source_read_pending_promotion",
+      "manufacturerOrSupplierStatedUses": [
+        "Uneven skin color",
+        "Acne concerns",
+        "Blackheads and whiteheads",
+        "Surface texture and scars"
+      ],
+      "candidateFocus": [
+        "brightening",
+        "acne"
+      ],
+      "evidenceQuote": "Minimization of blotchy skin coloring",
+      "note": "Supplier identifies acne separately from scars. No claim that it is appropriate for active inflamed lesions.",
+      "guardrail": "Discovery context only; no regulatory authorization, clinical suitability, treatment settings, outcomes, price or permission to practice asserted."
+    },
+    {
+      "id": "MMV-021",
+      "vendor": "LightStim",
+      "model": "Elipsa Standard",
+      "previousSource": "https://lightstim.com/pages/order-form",
+      "sourcePage": "https://lightstim.com/products/elipsa?variant=46911885672646",
+      "additionalSources": [],
+      "reviewedOn": "2026-12-12",
+      "sourceType": "manufacturer_model_page",
+      "status": "source_read_pending_promotion",
+      "manufacturerOrSupplierStatedUses": [
+        "Facial wrinkles",
+        "Mild to moderate inflammatory acne"
+      ],
+      "candidateFocus": [
+        "aging",
+        "acne"
+      ],
+      "evidenceQuote": "Hands-free LED for wrinkles and acne",
+      "note": "Exact Standard variant verified. No professional price or regulatory statement independently verified.",
+      "guardrail": "Discovery context only; no regulatory authorization, clinical suitability, treatment settings, outcomes, price or permission to practice asserted."
+    },
+    {
+      "id": "MMV-022",
+      "vendor": "LightStim",
+      "model": "ProPanel wheel base",
+      "previousSource": "https://lightstim.com/pages/order-form",
+      "sourcePage": "https://lightstim.com/products/propanel?variant=46864742613190",
+      "additionalSources": [
+        "https://lightstim.com/pages/propanel-for-consumers"
+      ],
+      "reviewedOn": "2026-12-12",
+      "sourceType": "manufacturer_configuration_page",
+      "status": "configuration_review_before_promotion",
+      "manufacturerOrSupplierStatedUses": [
+        "Anti-Aging model: facial wrinkles",
+        "Acne model: acne",
+        "Pain model: pain"
+      ],
+      "candidateFocus": [],
+      "evidenceQuote": "Three Models",
+      "note": "Wheel base is a mounting style, not a treatment model. Do not tag the generic ledger row as both acne and aging; obtain exact model selection or expose conditional choices.",
+      "guardrail": "Discovery context only; no regulatory authorization, clinical suitability, treatment settings, outcomes, price or permission to practice asserted."
+    },
+    {
+      "id": "MMV-025",
+      "vendor": "Sciton",
+      "model": "mJOULE",
+      "previousSource": "https://sciton.com/mjoule-with-super-moxi/",
+      "sourcePage": "https://sciton.com/mjoule/",
+      "additionalSources": [
+        "https://sciton.com/moxi/",
+        "https://sciton.com/bbl-heroic/"
+      ],
+      "reviewedOn": "2026-12-12",
+      "sourceType": "manufacturer_configuration_page",
+      "status": "configuration_review_before_promotion",
+      "manufacturerOrSupplierStatedUses": [
+        "MOXI: uneven tone and signs of aging",
+        "BBL HEROic: pigmentation, acne and other model-specific uses"
+      ],
+      "candidateFocus": [],
+      "evidenceQuote": "mJOULE offers award-winning treatment modules",
+      "note": "No whole-platform niche tag. Use only installed modules and corresponding instructions. MOXI and BBL source evidence linked; other modules not researched here.",
+      "guardrail": "Discovery context only; no regulatory authorization, clinical suitability, treatment settings, outcomes, price or permission to practice asserted."
+    },
+    {
+      "id": "MMV-078",
+      "vendor": "Crown Aesthetics",
+      "model": "SkinPen Precision Elite",
+      "previousSource": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?id=K241400",
+      "sourcePage": "https://skinpeninternational.com/for-providers/",
+      "additionalSources": [],
+      "reviewedOn": "2026-12-12",
+      "sourceType": "manufacturer_model_page",
+      "status": "source_read_pending_promotion",
+      "manufacturerOrSupplierStatedUses": [
+        "Appearance of facial acne scars",
+        "Appearance of neck wrinkles for skin types II-IV"
+      ],
+      "candidateFocus": [
+        "aging"
+      ],
+      "evidenceQuote": "appearance of neck wrinkles",
+      "note": "Acne scars are not active acne. Follow exact US labeling, professional eligibility, age and skin-type limits. No treatment settings or protocol copied.",
+      "guardrail": "Discovery context only; no regulatory authorization, clinical suitability, treatment settings, outcomes, price or permission to practice asserted."
+    },
+    {
+      "id": "MMV-080",
+      "vendor": "Refine USA",
+      "model": "Rejuvapen NXT",
+      "previousSource": "https://refineusa.com/product/rejuvapen-nxt/",
+      "sourcePage": "https://www.rejuvapennxt.com/fda-cleared-microneedling-pen",
+      "additionalSources": [
+        "https://refineusa.com/product/rejuvapen-nxt/"
+      ],
+      "reviewedOn": "2026-12-12",
+      "sourceType": "manufacturer_model_page",
+      "status": "source_read_pending_promotion",
+      "manufacturerOrSupplierStatedUses": [
+        "Appearance of periorbital wrinkles in skin types I-IV"
+      ],
+      "candidateFocus": [
+        "aging"
+      ],
+      "evidenceQuote": "Improve appearance of periorbital wrinkles in Fitzpatrick skin types I-IV",
+      "note": "Manufacturer states intended use; no extrapolation to facial acne scars, neck wrinkles or active acne.",
+      "guardrail": "Discovery context only; no regulatory authorization, clinical suitability, treatment settings, outcomes, price or permission to practice asserted."
+    },
+    {
+      "id": "MMV-082",
+      "vendor": "Zemits",
+      "model": "JoliPeel",
+      "previousSource": "https://zemits.com/products/zemits-jolipeel",
+      "sourcePage": "https://zemits.com/products/zemits-jolipeel",
+      "additionalSources": [],
+      "reviewedOn": "2026-12-12",
+      "sourceType": "manufacturer_model_page",
+      "status": "source_read_pending_promotion",
+      "manufacturerOrSupplierStatedUses": [
+        "Fine lines",
+        "Hyperpigmentation and dullness",
+        "Acne scars"
+      ],
+      "candidateFocus": [
+        "aging",
+        "brightening"
+      ],
+      "evidenceQuote": "fine lines, acne scars, hyperpigmentation and dull skin",
+      "note": "Acne scars not active acne. No clinical protocol.",
+      "guardrail": "Discovery context only; no regulatory authorization, clinical suitability, treatment settings, outcomes, price or permission to practice asserted."
+    },
+    {
+      "id": "MMV-083",
+      "vendor": "Altair Instruments / DiamondTome",
+      "model": "DT2 Skin Resurfacing System",
+      "previousSource": "https://www.diamondtomepro.com/products/",
+      "sourcePage": "https://www.diamondtomepro.com/products/dt2-skin-resurfacing-system/",
+      "additionalSources": [],
+      "reviewedOn": "2026-12-12",
+      "sourceType": "manufacturer_model_page",
+      "status": "source_read_pending_promotion",
+      "manufacturerOrSupplierStatedUses": [
+        "Appearance of fine lines",
+        "Sun damage and uneven complexion",
+        "Hydration with Hydro Wand"
+      ],
+      "candidateFocus": [
+        "aging",
+        "brightening"
+      ],
+      "evidenceQuote": "improves overall skin complexion, and reduces signs of aging",
+      "note": "Maker specifically cautions against use on active acne. Do not apply acne tag, or treat the presence of a scar as suitability.",
+      "guardrail": "Discovery context only; no regulatory authorization, clinical suitability, treatment settings, outcomes, price or permission to practice asserted."
+    },
+    {
+      "id": "MMV-084",
+      "vendor": "Zemits",
+      "model": "Quidion Lite Pro",
+      "previousSource": "https://zemits.com/products/zemits-quidion-lite-pro",
+      "sourcePage": "https://zemits.com/products/zemits-quidion-lite-pro",
+      "additionalSources": [],
+      "reviewedOn": "2026-12-12",
+      "sourceType": "manufacturer_model_page",
+      "status": "source_read_pending_promotion",
+      "manufacturerOrSupplierStatedUses": [
+        "Hair removal"
+      ],
+      "candidateFocus": [],
+      "evidenceQuote": "Diode Laser for Hair Removal",
+      "note": "Hair removal belongs to service category, not any of the five skin concerns.",
+      "guardrail": "Discovery context only; no regulatory authorization, clinical suitability, treatment settings, outcomes, price or permission to practice asserted."
+    },
+    {
+      "id": "MMV-085",
+      "vendor": "Zemits",
+      "model": "Quidion NG",
+      "previousSource": "https://zemits.com/products/zemits-quidion-ng",
+      "sourcePage": "https://zemits.com/products/zemits-quidion-ng",
+      "additionalSources": [],
+      "reviewedOn": "2026-12-12",
+      "sourceType": "manufacturer_model_page",
+      "status": "source_read_pending_promotion",
+      "manufacturerOrSupplierStatedUses": [
+        "Hair removal"
+      ],
+      "candidateFocus": [],
+      "evidenceQuote": "DIODE LASER HAIR REMOVAL PLATFORM",
+      "note": "Hair removal belongs to service category. No suitability or settings asserted.",
+      "guardrail": "Discovery context only; no regulatory authorization, clinical suitability, treatment settings, outcomes, price or permission to practice asserted."
+    },
+    {
+      "id": "MMV-086",
+      "vendor": "Candela",
+      "model": "GentleMax Pro Plus",
+      "previousSource": "https://shop.candelamedical.com/products/dcd-hand-piece-medium-spot-gmpp",
+      "sourcePage": "https://candelamedical.com/gmpp/",
+      "additionalSources": [],
+      "reviewedOn": "2026-12-12",
+      "sourceType": "manufacturer_model_page",
+      "status": "source_read_pending_promotion",
+      "manufacturerOrSupplierStatedUses": [
+        "Permanent hair reduction",
+        "Benign pigmented lesions",
+        "Vascular lesions",
+        "Fine lines and wrinkles"
+      ],
+      "candidateFocus": [
+        "aging",
+        "brightening"
+      ],
+      "evidenceQuote": "Fine lines and wrinkles",
+      "note": "Maker cautions that availability and indications vary by country. Do not expand the current ledger offering without exact US labeling and configuration review.",
+      "guardrail": "Discovery context only; no regulatory authorization, clinical suitability, treatment settings, outcomes, price or permission to practice asserted."
+    },
+    {
+      "id": "MMV-087",
+      "vendor": "BTL Industries",
+      "model": "EMSCULPT NEO",
+      "previousSource": "https://bodybybtl.com/solutions/emsculpt-neo",
+      "sourcePage": "https://bodybybtl.com/solutions/emsculpt-neo",
+      "additionalSources": [],
+      "reviewedOn": "2026-12-12",
+      "sourceType": "manufacturer_model_page",
+      "status": "source_read_pending_promotion",
+      "manufacturerOrSupplierStatedUses": [
+        "Body shaping",
+        "Muscle strengthening and toning",
+        "Fat reduction"
+      ],
+      "candidateFocus": [],
+      "evidenceQuote": "muscle building and strengthening",
+      "note": "Body service classification only; no skin-concern tag or efficacy percentage.",
+      "guardrail": "Discovery context only; no regulatory authorization, clinical suitability, treatment settings, outcomes, price or permission to practice asserted."
+    },
+    {
+      "id": "MMV-088",
+      "vendor": "Cutera",
+      "model": "truFlex",
+      "previousSource": "https://cutera.com/us-en/products/truflex/",
+      "sourcePage": "https://cutera.com/us-en/products/truflex/",
+      "additionalSources": [],
+      "reviewedOn": "2026-12-12",
+      "sourceType": "manufacturer_model_page",
+      "status": "source_read_pending_promotion",
+      "manufacturerOrSupplierStatedUses": [
+        "Abdominal muscle toning and strengthening",
+        "Firming, toning and strengthening buttocks and thighs"
+      ],
+      "candidateFocus": [],
+      "evidenceQuote": "strengthening, toning, and firming of buttocks and thighs",
+      "note": "Body service classification only. Manufacturer's stated muscle use, not fat-reduction claim.",
+      "guardrail": "Discovery context only; no regulatory authorization, clinical suitability, treatment settings, outcomes, price or permission to practice asserted."
+    }
+  ],
+  "notes": [
+    "All 31 outstanding canonical device records now have exact-model or configuration-level source evidence reviewed via the web in this session, using seller product pages when the ledger identifies a distributor. Read type is explicit; search-retrieved product text is not represented as a browser walkthrough.",
+    "Do not assign all configurations a shared indication. Empty candidateFocus is intentional for hair removal, body devices, unknown or configuration-specific items.",
+    "The five skin focus IDs are presentation filters, not clinical indications. Review each source and proposed tag before promotion. No new prices, training instructions or clearance claims."
+  ]
+}
