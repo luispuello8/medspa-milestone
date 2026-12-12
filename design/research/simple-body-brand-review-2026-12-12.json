@@ -1,0 +1,418 @@
+{
+  "schemaVersion": 1,
+  "brand": "brand:simple-body",
+  "baseline": "a2d389837c4e9ec5d00ce08dd5403bda2fb6702f",
+  "asOf": "2026-12-12",
+  "status": "research_intake_pending_review",
+  "counts": {
+    "items": 18,
+    "exactPageReads": 18,
+    "wholesalePrices": 0,
+    "proposedBoth": 17,
+    "roleHeld": 1
+  },
+  "professionalProgram": {
+    "sourcePage": "https://simplebodyproducts.com/pages/wholesale",
+    "roleEvidencePage": "https://simplebodyproducts.com/blogs/skincare/clean-beauty-supply-for-estheticians",
+    "terms": "Brand advertises approved-partner discounts, no opening or reorder minimum, professional sizes and retail access. Exact pack/price eligibility remains private.",
+    "disclaimer": "A public discount is not a verified SKU-level professional quote. Keep retail and professional prices separate."
+  },
+  "records": [
+    {
+      "id": "prod:simple-body-daily-everyday-sun-serum",
+      "sourceId": "src:simple-body-daily-everyday-sun-serum",
+      "sourcePage": "https://simplebodyproducts.com/products/daily-everyday-sun-serum-new",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Mineral SPF 30 face sunscreen with aloe and jojoba.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "general"
+      ],
+      "usageRole": null,
+      "usageRoleEvidence": "Third-party Thinkdaily product sold by Simple Body. Do not infer professional eligibility from Simple Body's own skincare program.",
+      "usageRoleSource": null,
+      "evidenceParaphrase": "Product page identifies Thinkdaily SPF 30, with aloe and jojoba; listed for all skin types.",
+      "reviewNote": "Third-party Thinkdaily product sold by Simple Body. Do not infer professional eligibility from Simple Body's own skincare program.",
+      "wholesale": null,
+      "wholesaleEvidence": "Approved partners have gated pricing; no verified SKU-specific professional price. Do not derive from advertised program discount."
+    },
+    {
+      "id": "prod:simple-body-rose-foaming-face-wash",
+      "sourceId": "src:simple-body-rose-foaming-face-wash",
+      "sourcePage": "https://simplebodyproducts.com/products/foaming-face-wash-rose",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Rose floral-water foaming cleanser for dry skin.",
+      "existingFocus": [
+        "hydration"
+      ],
+      "focus": [
+        "hydration"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Maker says its full skincare line is offered for treatment-room use and retail. Product is sold directly to consumers. Program eligibility does not establish a specific professional pack size.",
+      "usageRoleSource": "https://simplebodyproducts.com/blogs/skincare/clean-beauty-supply-for-estheticians",
+      "evidenceParaphrase": "Rose floral water and coconut-derived surfactants; positioned for dry and dehydrated skin.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Approved partners have gated pricing; no verified SKU-specific professional price. Do not derive from advertised program discount."
+    },
+    {
+      "id": "prod:simple-body-lavender-foaming-face-wash",
+      "sourceId": "src:simple-body-lavender-foaming-face-wash",
+      "sourcePage": "https://simplebodyproducts.com/products/foaming-face-wash-lavender",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Lavender foaming cleanser for oily or mature skin.",
+      "existingFocus": [
+        "acne"
+      ],
+      "focus": [
+        "acne",
+        "aging"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Maker says its full skincare line is offered for treatment-room use and retail. Product is sold directly to consumers. Program eligibility does not establish a specific professional pack size.",
+      "usageRoleSource": "https://simplebodyproducts.com/blogs/skincare/clean-beauty-supply-for-estheticians",
+      "evidenceParaphrase": "Manufacturer expressly positions this cleanser for mature and breakout-prone skin.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Approved partners have gated pricing; no verified SKU-specific professional price. Do not derive from advertised program discount."
+    },
+    {
+      "id": "prod:simple-body-chamomile-foaming-face-wash",
+      "sourceId": "src:simple-body-chamomile-foaming-face-wash",
+      "sourcePage": "https://simplebodyproducts.com/products/chamomile-foaming-face-wash",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Chamomile foaming cleanser for sensitive, dry skin.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "barrier",
+        "hydration"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Maker says its full skincare line is offered for treatment-room use and retail. Product is sold directly to consumers. Program eligibility does not establish a specific professional pack size.",
+      "usageRoleSource": "https://simplebodyproducts.com/blogs/skincare/clean-beauty-supply-for-estheticians",
+      "evidenceParaphrase": "Manufacturer describes dry and reactive skin and a pH-balanced formula supporting the skin barrier.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Approved partners have gated pricing; no verified SKU-specific professional price. Do not derive from advertised program discount."
+    },
+    {
+      "id": "prod:simple-body-bamboo-face-polish-rose-orange",
+      "sourceId": "src:simple-body-bamboo-face-polish-rose-orange",
+      "sourcePage": "https://simplebodyproducts.com/products/bamboo-face-polish-rose",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Bamboo and sugar facial polish for dull, dry skin.",
+      "existingFocus": [
+        "brightening"
+      ],
+      "focus": [
+        "brightening",
+        "hydration"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Maker says its full skincare line is offered for treatment-room use and retail. Product is sold directly to consumers. Program eligibility does not establish a specific professional pack size.",
+      "usageRoleSource": "https://simplebodyproducts.com/blogs/skincare/clean-beauty-supply-for-estheticians",
+      "evidenceParaphrase": "Maker identifies bamboo, sugar, cocoa butter and dry, dull skin; nourishing oils support softness. Hydration secondary is inferred from dry-skin positioning, not a therapeutic claim.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Approved partners have gated pricing; no verified SKU-specific professional price. Do not derive from advertised program discount."
+    },
+    {
+      "id": "prod:simple-body-bamboo-face-polish-lavender-frankincen",
+      "sourceId": "src:simple-body-bamboo-face-polish-lavender-frankincen",
+      "sourcePage": "https://simplebodyproducts.com/products/bamboo-face-polish-lavender",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Bamboo and sugar scrub for sensitive skin and dullness.",
+      "existingFocus": [
+        "aging"
+      ],
+      "focus": [
+        "brightening",
+        "barrier"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Maker says its full skincare line is offered for treatment-room use and retail. Product is sold directly to consumers. Program eligibility does not establish a specific professional pack size.",
+      "usageRoleSource": "https://simplebodyproducts.com/blogs/skincare/clean-beauty-supply-for-estheticians",
+      "evidenceParaphrase": "Maker names dullness, sensitive skin, brightness and barrier support. Aging is not the primary stated purpose.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Approved partners have gated pricing; no verified SKU-specific professional price. Do not derive from advertised program discount."
+    },
+    {
+      "id": "prod:simple-body-wrinkle-defense-facial-serum",
+      "sourceId": "src:simple-body-wrinkle-defense-facial-serum",
+      "sourcePage": "https://simplebodyproducts.com/products/wrinkle-defense-serum",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Oil-free hyaluronic acid serum for dryness and fine lines.",
+      "existingFocus": [
+        "aging"
+      ],
+      "focus": [
+        "aging",
+        "hydration"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Maker says its full skincare line is offered for treatment-room use and retail. Product is sold directly to consumers. Program eligibility does not establish a specific professional pack size.",
+      "usageRoleSource": "https://simplebodyproducts.com/blogs/skincare/clean-beauty-supply-for-estheticians",
+      "evidenceParaphrase": "Maker identifies two molecular weights of hyaluronic acid and explicitly targets dry, mature skin and lines.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Approved partners have gated pricing; no verified SKU-specific professional price. Do not derive from advertised program discount."
+    },
+    {
+      "id": "prod:simple-body-pomegranate-facial-serum-for-dry-sensi",
+      "sourceId": "src:simple-body-pomegranate-facial-serum-for-dry-sensi",
+      "sourcePage": "https://simplebodyproducts.com/products/pomegranate-facial-serum",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Pomegranate seed oil for dry, sensitive skin.",
+      "existingFocus": [
+        "hydration"
+      ],
+      "focus": [
+        "hydration",
+        "barrier"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Maker says its full skincare line is offered for treatment-room use and retail. Product is sold directly to consumers. Program eligibility does not establish a specific professional pack size.",
+      "usageRoleSource": "https://simplebodyproducts.com/blogs/skincare/clean-beauty-supply-for-estheticians",
+      "evidenceParaphrase": "Maker identifies 100% pomegranate seed oil and describes moisture and lipid-barrier support.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Approved partners have gated pricing; no verified SKU-specific professional price. Do not derive from advertised program discount."
+    },
+    {
+      "id": "prod:simple-body-nightly-face-serum",
+      "sourceId": "src:simple-body-nightly-face-serum",
+      "sourcePage": "https://simplebodyproducts.com/products/nightly-face-serum",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Nighttime facial oil for dry skin and moisture support.",
+      "existingFocus": [
+        "hydration"
+      ],
+      "focus": [
+        "hydration",
+        "barrier"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Maker says its full skincare line is offered for treatment-room use and retail. Product is sold directly to consumers. Program eligibility does not establish a specific professional pack size.",
+      "usageRoleSource": "https://simplebodyproducts.com/blogs/skincare/clean-beauty-supply-for-estheticians",
+      "evidenceParaphrase": "Maker describes plant oils, overnight moisture and barrier support.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Approved partners have gated pricing; no verified SKU-specific professional price. Do not derive from advertised program discount."
+    },
+    {
+      "id": "prod:simple-body-face-cream-for-dry-skin-sensitive-skin",
+      "sourceId": "src:simple-body-face-cream-for-dry-skin-sensitive-skin",
+      "sourcePage": "https://simplebodyproducts.com/products/face-cream-for-dry-skin",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Lightweight daily moisturizer with kokum butter and plant oils.",
+      "existingFocus": [
+        "hydration"
+      ],
+      "focus": [
+        "hydration",
+        "barrier"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Maker says its full skincare line is offered for treatment-room use and retail. Product is sold directly to consumers. Program eligibility does not establish a specific professional pack size.",
+      "usageRoleSource": "https://simplebodyproducts.com/blogs/skincare/clean-beauty-supply-for-estheticians",
+      "evidenceParaphrase": "Maker describes dryness, moisture and skin-barrier support with kokum butter and oils.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Approved partners have gated pricing; no verified SKU-specific professional price. Do not derive from advertised program discount."
+    },
+    {
+      "id": "prod:simple-body-exfoliating-enzyme-mask-in-pumpkin-spi",
+      "sourceId": "src:simple-body-exfoliating-enzyme-mask-in-pumpkin-spi",
+      "sourcePage": "https://simplebodyproducts.com/products/enzyme-mask-pumpkin",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Pumpkin and fruit-acid exfoliating mask for dull skin.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "brightening"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Maker says its full skincare line is offered for treatment-room use and retail. Product is sold directly to consumers. Program eligibility does not establish a specific professional pack size.",
+      "usageRoleSource": "https://simplebodyproducts.com/blogs/skincare/clean-beauty-supply-for-estheticians",
+      "evidenceParaphrase": "Maker lists pumpkin puree, glycolic acid and fruit extracts and positions the mask for dull or uneven-looking skin.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Approved partners have gated pricing; no verified SKU-specific professional price. Do not derive from advertised program discount."
+    },
+    {
+      "id": "prod:simple-body-enzyme-mask",
+      "sourceId": "src:simple-body-enzyme-mask",
+      "sourcePage": "https://simplebodyproducts.com/products/enzyme-mask-papaya-pineapple",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Papaya and pineapple enzyme mask for dull, uneven-looking skin.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "brightening"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Maker says its full skincare line is offered for treatment-room use and retail. Product is sold directly to consumers. Program eligibility does not establish a specific professional pack size.",
+      "usageRoleSource": "https://simplebodyproducts.com/blogs/skincare/clean-beauty-supply-for-estheticians",
+      "evidenceParaphrase": "Maker identifies fruit extracts and describes surface exfoliation for radiance and texture.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Approved partners have gated pricing; no verified SKU-specific professional price. Do not derive from advertised program discount."
+    },
+    {
+      "id": "prod:simple-body-clay-mask-kaolin-for-sensitive-skin",
+      "sourceId": "src:simple-body-clay-mask-kaolin-for-sensitive-skin",
+      "sourcePage": "https://simplebodyproducts.com/products/clay-mask-kaolin",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Clay powder mask for sensitive skin.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "general"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Maker says its full skincare line is offered for treatment-room use and retail. Product is sold directly to consumers. Program eligibility does not establish a specific professional pack size.",
+      "usageRoleSource": "https://simplebodyproducts.com/blogs/skincare/clean-beauty-supply-for-estheticians",
+      "evidenceParaphrase": "Maker positions the mask for sensitive skin; ingredient list includes illite, kaolin and montmorillonite despite single-ingredient marketing. Avoid purity claim.",
+      "reviewNote": "Do not use a purity claim; reconcile selector weight and descriptive net weight before any price-per-use calculation.",
+      "wholesale": null,
+      "wholesaleEvidence": "Approved partners have gated pricing; no verified SKU-specific professional price. Do not derive from advertised program discount."
+    },
+    {
+      "id": "prod:simple-body-clay-mask-french-green-for-acne-oily-s",
+      "sourceId": "src:simple-body-clay-mask-french-green-for-acne-oily-s",
+      "sourcePage": "https://simplebodyproducts.com/products/clay-mask-french-green",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "French green clay mask for oily, breakout-prone skin.",
+      "existingFocus": [
+        "acne"
+      ],
+      "focus": [
+        "acne"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Maker says its full skincare line is offered for treatment-room use and retail. Product is sold directly to consumers. Program eligibility does not establish a specific professional pack size.",
+      "usageRoleSource": "https://simplebodyproducts.com/blogs/skincare/clean-beauty-supply-for-estheticians",
+      "evidenceParaphrase": "Maker specifically identifies oily and acne-prone skin; no claim of acne treatment or cure.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Approved partners have gated pricing; no verified SKU-specific professional price. Do not derive from advertised program discount."
+    },
+    {
+      "id": "prod:simple-body-clay-mask-caramel-for-dry-or-mature-sk",
+      "sourceId": "src:simple-body-clay-mask-caramel-for-dry-or-mature-sk",
+      "sourcePage": "https://simplebodyproducts.com/products/clay-mask-caramel",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Mineral clay mask for dull, dry or mature skin.",
+      "existingFocus": [
+        "hydration"
+      ],
+      "focus": [
+        "brightening",
+        "aging"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Maker says its full skincare line is offered for treatment-room use and retail. Product is sold directly to consumers. Program eligibility does not establish a specific professional pack size.",
+      "usageRoleSource": "https://simplebodyproducts.com/blogs/skincare/clean-beauty-supply-for-estheticians",
+      "evidenceParaphrase": "Maker targets dullness and mature skin, with gentle surface exfoliation.",
+      "reviewNote": "Maker's 1 oz selector conflicts with 0.5 oz description; do not calculate unit cost.",
+      "wholesale": null,
+      "wholesaleEvidence": "Approved partners have gated pricing; no verified SKU-specific professional price. Do not derive from advertised program discount."
+    },
+    {
+      "id": "prod:simple-body-beauty-balm",
+      "sourceId": "src:simple-body-beauty-balm",
+      "sourcePage": "https://simplebodyproducts.com/products/beauty-balm",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Vitamin C moisturizing balm for dull, dry skin.",
+      "existingFocus": [
+        "brightening"
+      ],
+      "focus": [
+        "brightening",
+        "hydration"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Maker says its full skincare line is offered for treatment-room use and retail. Product is sold directly to consumers. Program eligibility does not establish a specific professional pack size.",
+      "usageRoleSource": "https://simplebodyproducts.com/blogs/skincare/clean-beauty-supply-for-estheticians",
+      "evidenceParaphrase": "Maker identifies stabilized vitamin C and moisturizing oils and positions balm for dry, dull skin.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Approved partners have gated pricing; no verified SKU-specific professional price. Do not derive from advertised program discount."
+    },
+    {
+      "id": "prod:simple-body-barrier-defense-serum-for-sensitive-sk",
+      "sourceId": "src:simple-body-barrier-defense-serum-for-sensitive-sk",
+      "sourcePage": "https://simplebodyproducts.com/products/barrier-defense-serum",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Ceramide and hyaluronic acid serum for moisture and barrier care.",
+      "existingFocus": [
+        "barrier",
+        "hydration"
+      ],
+      "focus": [
+        "barrier",
+        "hydration"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Maker says its full skincare line is offered for treatment-room use and retail. Product is sold directly to consumers. Program eligibility does not establish a specific professional pack size.",
+      "usageRoleSource": "https://simplebodyproducts.com/blogs/skincare/clean-beauty-supply-for-estheticians",
+      "evidenceParaphrase": "Maker identifies ceramides, hyaluronic acid, cholesterol and squalane and describes moisture and barrier support.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Approved partners have gated pricing; no verified SKU-specific professional price. Do not derive from advertised program discount."
+    },
+    {
+      "id": "prod:simple-body-age-defense-serum",
+      "sourceId": "src:simple-body-age-defense-serum",
+      "sourcePage": "https://simplebodyproducts.com/products/age-defense-serum-facial-serum-for-aging",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Bakuchiol and CoQ10 facial oil for mature skin.",
+      "existingFocus": [
+        "aging"
+      ],
+      "focus": [
+        "aging",
+        "hydration"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Maker says its full skincare line is offered for treatment-room use and retail. Product is sold directly to consumers. Program eligibility does not establish a specific professional pack size.",
+      "usageRoleSource": "https://simplebodyproducts.com/blogs/skincare/clean-beauty-supply-for-estheticians",
+      "evidenceParaphrase": "Maker lists bakuchiol, CoQ10 and plant oils, fine-line appearance and moisture.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Approved partners have gated pricing; no verified SKU-specific professional price. Do not derive from advertised program discount."
+    }
+  ],
+  "notes": [
+    "All 18 exact product pages read. Proposed focus is based on manufacturer positioning, not efficacy or clinical approval.",
+    "No SKU price or pack changes. Proposed both roles apply to the maker's own skincare line based on its explicit program scope; Thinkdaily sunscreen held separately.",
+    "Intake only. Do not promote until Claude verifies schema and merges any source changes."
+  ]
+}
