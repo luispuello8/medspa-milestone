@@ -1,0 +1,530 @@
+{
+  "schemaVersion": 1,
+  "status": "design_intake_not_published",
+  "baseline": "1ef6ea23302dcfa4f9919f83645fedfa2aac85d5",
+  "asOf": "2026-12-12",
+  "purpose": "Visual mapping and review candidates only; not a second product catalog or saved plan schema.",
+  "rules": [
+    "All art is representative, not branded product photography.",
+    "Generic rows are removable suggestions, not mandatory or legal requirements.",
+    "Preserve existing IDs; proposed keys are visual keys only, never persistence IDs.",
+    "Selected items resolve from the opening plan and existing library relationships.",
+    "No price, quantity default, vendor account, clinical instruction or new expense is asserted.",
+    "Branded manufacturer references come from the reviewed repository snapshot and have not been rechecked on this date."
+  ],
+  "rows": [
+    {
+      "key": "disposable-headbands",
+      "name": "Disposable headbands",
+      "group": "essentials",
+      "summary": "Keeps hair away from the face.",
+      "thumbnail": "/images/industry/supplies/disposable-headbands.webp",
+      "visual": "existing_generic_illustration",
+      "applicability": "suggested_review"
+    },
+    {
+      "key": "facial-sponges",
+      "name": "Facial sponges",
+      "group": "essentials",
+      "summary": "Soft sponges for your treatment tray.",
+      "thumbnail": "/images/industry/supplies/facial-sponges.webp",
+      "visual": "existing_generic_illustration",
+      "applicability": "suggested_review"
+    },
+    {
+      "key": "cotton-rounds",
+      "name": "Cotton rounds",
+      "group": "essentials",
+      "summary": "Small round cotton pads.",
+      "thumbnail": "/images/industry/supplies/cotton-rounds.webp",
+      "visual": "existing_generic_illustration",
+      "applicability": "suggested_review"
+    },
+    {
+      "key": "facial-tissues",
+      "name": "Facial tissues",
+      "group": "essentials",
+      "summary": "A box of tissues for the room.",
+      "thumbnail": "/images/items/supply-facial-tissues.svg",
+      "visual": "original_generic_illustration",
+      "applicability": "suggested_review",
+      "newAsset": true
+    },
+    {
+      "key": "disposable-bed-covers",
+      "name": "Disposable bed covers",
+      "group": "essentials",
+      "summary": "Disposable covers for the treatment bed.",
+      "thumbnail": "/images/industry/supplies/disposable-bed-covers.webp",
+      "visual": "existing_generic_illustration",
+      "applicability": "suggested_review",
+      "note": "Review against existing linens and covers; do not duplicate a purchase."
+    },
+    {
+      "key": "disposable-applicators",
+      "name": "Disposable applicators",
+      "group": "essentials",
+      "summary": "Small applicators for your treatment tray.",
+      "thumbnail": "/images/industry/supplies/applicator-brushes.webp",
+      "visual": "existing_generic_illustration",
+      "applicability": "suggested_review"
+    },
+    {
+      "key": "cotton-swabs",
+      "name": "Cotton swabs",
+      "group": "essentials",
+      "summary": "Small cotton-tipped sticks.",
+      "thumbnail": "/images/items/supply-cotton-swabs.svg",
+      "visual": "original_generic_illustration",
+      "applicability": "suggested_review",
+      "newAsset": true
+    },
+    {
+      "key": "gauze",
+      "name": "Gauze pads",
+      "group": "essentials",
+      "summary": "Small gauze squares for the treatment tray.",
+      "thumbnail": "/images/industry/supplies/gauze-pads.webp",
+      "visual": "existing_generic_illustration",
+      "applicability": "suggested_review"
+    },
+    {
+      "key": "surface-disinfectant",
+      "name": "Surface disinfectant",
+      "group": "cleaning",
+      "summary": "A product for cleaning and disinfecting surfaces as labeled.",
+      "thumbnail": "/images/industry/supplies/surface-cleaning-supplies.webp",
+      "visual": "existing_generic_illustration",
+      "applicability": "suggested_review"
+    },
+    {
+      "key": "hand-soap",
+      "name": "Hand soap",
+      "group": "cleaning",
+      "summary": "Soap for the handwashing area.",
+      "thumbnail": "/images/items/supply-hand-soap.svg",
+      "visual": "original_generic_illustration",
+      "applicability": "suggested_review",
+      "newAsset": true
+    },
+    {
+      "key": "disposable-gloves",
+      "name": "Disposable gloves",
+      "group": "cleaning",
+      "summary": "Single-use gloves.",
+      "thumbnail": "/images/industry/supplies/examination-gloves.webp",
+      "visual": "existing_generic_illustration",
+      "applicability": "suggested_review"
+    },
+    {
+      "key": "paper-towels",
+      "name": "Paper towels",
+      "group": "cleaning",
+      "summary": "Disposable towels for the room.",
+      "thumbnail": "/images/items/supply-paper-towels.svg",
+      "visual": "original_generic_illustration",
+      "applicability": "suggested_review",
+      "newAsset": true
+    },
+    {
+      "key": "trash-bags",
+      "name": "Trash bags",
+      "group": "cleaning",
+      "summary": "Liners for the room's trash bin.",
+      "thumbnail": "/images/items/supply-trash-bags.svg",
+      "visual": "original_generic_illustration",
+      "applicability": "suggested_review",
+      "newAsset": true
+    },
+    {
+      "key": "laundry-detergent",
+      "name": "Laundry detergent",
+      "group": "cleaning",
+      "summary": "Detergent for washable linens.",
+      "thumbnail": "/images/items/supply-laundry-detergent.svg",
+      "visual": "original_generic_illustration",
+      "applicability": "suggested_review",
+      "newAsset": true,
+      "note": "Set aside if laundry is provided or not part of the setup."
+    },
+    {
+      "key": "protective-masks",
+      "name": "Protective masks",
+      "group": "treatment",
+      "summary": "Masks for the founder to review for her setup.",
+      "thumbnail": "/images/industry/supplies/protective-masks.webp",
+      "visual": "existing_generic_illustration",
+      "applicability": "review_if_relevant",
+      "note": "Not automatically required; eyewear and disposal needs depend on device, service and applicable guidance."
+    },
+    {
+      "key": "protective-eyewear",
+      "name": "Protective eyewear",
+      "group": "treatment",
+      "summary": "Eyewear to review for the selected equipment.",
+      "thumbnail": "/images/industry/supplies/protective-eyewear.webp",
+      "visual": "existing_generic_illustration",
+      "applicability": "review_if_relevant",
+      "note": "Not automatically required; eyewear and disposal needs depend on device, service and applicable guidance."
+    },
+    {
+      "key": "sharps-container",
+      "name": "Sharps container",
+      "group": "treatment",
+      "summary": "A container for sharps disposal.",
+      "thumbnail": "/images/industry/supplies/sharps-container.webp",
+      "visual": "existing_generic_illustration",
+      "applicability": "review_if_relevant",
+      "note": "Not automatically required; eyewear and disposal needs depend on device, service and applicable guidance."
+    },
+    {
+      "key": "gear-bed",
+      "name": "Treatment bed",
+      "group": "room",
+      "summary": "A bed for client appointments.",
+      "thumbnail": "/images/items/bed.webp",
+      "visual": "existing_generic_illustration",
+      "applicability": "existing_engine_record",
+      "existingRef": "preset:gear_bed"
+    },
+    {
+      "key": "gear-chair",
+      "name": "Practitioner stool",
+      "group": "room",
+      "summary": "A seat for the practitioner.",
+      "thumbnail": "/images/items/stool.webp",
+      "visual": "existing_generic_illustration",
+      "applicability": "existing_engine_record",
+      "existingRef": "preset:gear_chair"
+    },
+    {
+      "key": "gear-trolley",
+      "name": "Treatment trolley",
+      "group": "room",
+      "summary": "A cart for treatment supplies.",
+      "thumbnail": "/images/items/trolley.webp",
+      "visual": "existing_generic_illustration",
+      "applicability": "existing_engine_record",
+      "existingRef": "preset:gear_trolley"
+    },
+    {
+      "key": "gear-light",
+      "name": "Task lighting",
+      "group": "room",
+      "summary": "Lighting for the work area.",
+      "thumbnail": "/images/items/task-light.webp",
+      "visual": "existing_generic_illustration",
+      "applicability": "existing_engine_record",
+      "existingRef": "preset:gear_light"
+    },
+    {
+      "key": "gear-storage",
+      "name": "Closed storage",
+      "group": "room",
+      "summary": "A place to keep room items.",
+      "thumbnail": "/images/items/storage.webp",
+      "visual": "existing_generic_illustration",
+      "applicability": "existing_engine_record",
+      "existingRef": "preset:gear_storage"
+    },
+    {
+      "key": "gear-warmer",
+      "name": "Towel warmer",
+      "group": "room",
+      "summary": "A unit for warming towels.",
+      "thumbnail": "/images/industry/supplies/towel-warmer.webp",
+      "visual": "existing_generic_illustration",
+      "applicability": "existing_engine_record",
+      "existingRef": "preset:gear_warmer"
+    },
+    {
+      "key": "gear-steamer",
+      "name": "Facial steamer",
+      "group": "room",
+      "summary": "A facial steam unit.",
+      "thumbnail": "/images/items/steamer.svg",
+      "visual": "existing_generic_illustration",
+      "applicability": "existing_engine_record",
+      "existingRef": "preset:gear_steamer"
+    },
+    {
+      "key": "gear-linens",
+      "name": "Linens and covers",
+      "group": "room",
+      "summary": "Washable linens and bed covers.",
+      "thumbnail": "/images/items/linens.webp",
+      "visual": "existing_generic_illustration",
+      "applicability": "existing_engine_record",
+      "existingRef": "preset:gear_linens"
+    },
+    {
+      "key": "gear-speaker",
+      "name": "Speaker",
+      "group": "room",
+      "summary": "A speaker for the room.",
+      "thumbnail": "/images/items/speaker.svg",
+      "visual": "existing_generic_illustration",
+      "applicability": "existing_engine_record",
+      "existingRef": "preset:gear_speaker"
+    },
+    {
+      "key": "gear-trash",
+      "name": "Covered trash can",
+      "group": "room",
+      "summary": "A bin with a lid.",
+      "thumbnail": "/images/industry/supplies/waste-bin.webp",
+      "visual": "existing_generic_illustration",
+      "applicability": "existing_engine_record",
+      "existingRef": "preset:gear_trash"
+    },
+    {
+      "key": "gear-camera",
+      "name": "Filming phone or camera",
+      "group": "content",
+      "summary": "A phone or camera for filming.",
+      "thumbnail": "/images/items/camera.svg",
+      "visual": "existing_generic_illustration",
+      "applicability": "existing_optional_engine_record",
+      "existingRef": "preset:gear_camera"
+    },
+    {
+      "key": "gear-tripod",
+      "name": "Phone tripod",
+      "group": "content",
+      "summary": "A stand to hold your phone.",
+      "thumbnail": "/images/items/tripod.svg",
+      "visual": "existing_generic_illustration",
+      "applicability": "existing_optional_engine_record",
+      "existingRef": "preset:gear_tripod"
+    },
+    {
+      "key": "gear-video-light",
+      "name": "Video light",
+      "group": "content",
+      "summary": "Extra light for filming.",
+      "thumbnail": "/images/items/video-light.svg",
+      "visual": "existing_generic_illustration",
+      "applicability": "existing_optional_engine_record",
+      "existingRef": "preset:gear_video_light"
+    },
+    {
+      "key": "gear-phone-mic",
+      "name": "Phone microphone",
+      "group": "content",
+      "summary": "A microphone for recording sound.",
+      "thumbnail": "/images/items/phone-mic.svg",
+      "visual": "existing_generic_illustration",
+      "applicability": "existing_optional_engine_record",
+      "existingRef": "preset:gear_phone_mic"
+    },
+    {
+      "key": "gear-overhead",
+      "name": "Overhead phone stand",
+      "group": "content",
+      "summary": "A stand for filming from above.",
+      "thumbnail": "/images/items/overhead.svg",
+      "visual": "existing_generic_illustration",
+      "applicability": "existing_optional_engine_record",
+      "existingRef": "preset:gear_overhead"
+    },
+    {
+      "key": "selected-backbar",
+      "name": "Selected backbar products",
+      "group": "treatment",
+      "summary": "Products already selected for your opening services.",
+      "thumbnail": "/images/candle-01/illustrations/skincare.webp",
+      "visual": "existing_generic_illustration",
+      "applicability": "selected_existing_records_only",
+      "note": "Resolver category only. Do not create a row, bundle, vendor or expense. Use existing individual product cards."
+    },
+    {
+      "key": "dermaplanepro-10r",
+      "name": "Classic #10R Butter Blade",
+      "group": "treatment",
+      "summary": "Packaged blades from the selected line.",
+      "thumbnail": "/images/items/supply-dermaplaning-blades.svg",
+      "visual": "original_generic_illustration",
+      "applicability": "existing_library_relation_only",
+      "existingRef": "prod:dermaplanepro-10r",
+      "sourceIds": [
+        "src:dermaplanepro-10r"
+      ],
+      "sourcePages": [
+        "https://dermaplanepro.com/products/classic-10r-dermaplaning-butter-blade"
+      ],
+      "newAsset": true,
+      "note": "Representative category drawing, not an exact product photo. Respect existing fits, includes and pack-of relations; do not seed automatically."
+    },
+    {
+      "key": "dermaplanepro-10d",
+      "name": "#10D Dermaplaning Blades",
+      "group": "treatment",
+      "summary": "Packaged blades from the selected line.",
+      "thumbnail": "/images/items/supply-dermaplaning-blades.svg",
+      "visual": "original_generic_illustration",
+      "applicability": "existing_library_relation_only",
+      "existingRef": "prod:dermaplanepro-10d",
+      "sourceIds": [
+        "src:dermaplanepro-10d"
+      ],
+      "sourcePages": [
+        "https://dermaplanepro.com/products/10d-dermaplaning-blade"
+      ],
+      "newAsset": true,
+      "note": "Representative category drawing, not an exact product photo. Respect existing fits, includes and pack-of relations; do not seed automatically."
+    },
+    {
+      "key": "skinpen-precision-kit",
+      "name": "SkinPen Precision treatment kit",
+      "group": "treatment",
+      "summary": "Treatment kit for the selected device.",
+      "thumbnail": "/images/items/supply-treatment-kit.svg",
+      "visual": "original_generic_illustration",
+      "applicability": "existing_library_relation_only",
+      "existingRef": "prod:skinpen-precision-kit",
+      "sourceIds": [
+        "src:skinpen-kit-gudid"
+      ],
+      "sourcePages": [
+        "https://accessgudid.nlm.nih.gov/devices/00863221000323"
+      ],
+      "newAsset": true,
+      "note": "Representative category drawing, not an exact product photo. Respect existing fits, includes and pack-of relations; do not seed automatically."
+    },
+    {
+      "key": "skinpen-precision-case24",
+      "name": "SkinPen Precision treatment kits, case of 24",
+      "group": "treatment",
+      "summary": "Treatment kit for the selected device.",
+      "thumbnail": "/images/items/supply-treatment-kit.svg",
+      "visual": "original_generic_illustration",
+      "applicability": "existing_library_relation_only",
+      "existingRef": "prod:skinpen-precision-case24",
+      "sourceIds": [
+        "src:skinpen-case-gudid"
+      ],
+      "sourcePages": [
+        "https://accessgudid.nlm.nih.gov/devices/00863221000354"
+      ],
+      "newAsset": true,
+      "note": "Representative category drawing, not an exact product photo. Respect existing fits, includes and pack-of relations; do not seed automatically."
+    },
+    {
+      "key": "skinpen-elite-kit",
+      "name": "Precision Elite single-use treatment kit",
+      "group": "treatment",
+      "summary": "Treatment kit for the selected device.",
+      "thumbnail": "/images/items/supply-treatment-kit.svg",
+      "visual": "original_generic_illustration",
+      "applicability": "existing_library_relation_only",
+      "existingRef": "prod:skinpen-elite-kit",
+      "sourceIds": [
+        "src:skinpen-elite-kit"
+      ],
+      "sourcePages": [
+        "https://skinpeninternational.com/for-providers/single-use-precision-kit/"
+      ],
+      "newAsset": true,
+      "note": "Representative category drawing, not an exact product photo. Respect existing fits, includes and pack-of relations; do not seed automatically."
+    },
+    {
+      "key": "candela-exceed-cartridge",
+      "name": "Exceed single-use cartridge",
+      "group": "treatment",
+      "summary": "Cartridge or tip for the selected device.",
+      "thumbnail": "/images/items/supply-device-cartridge.svg",
+      "visual": "original_generic_illustration",
+      "applicability": "existing_library_relation_only",
+      "existingRef": "prod:candela-exceed-cartridge",
+      "sourceIds": [
+        "src:candela-exceed"
+      ],
+      "sourcePages": [
+        "https://marketing.candelamedical.com/NA-EB-2020-01-31-Exceed-Launch_LP.html"
+      ],
+      "newAsset": true,
+      "note": "Representative category drawing, not an exact product photo. Respect existing fits, includes and pack-of relations; do not seed automatically."
+    },
+    {
+      "key": "rejuvapen-iso-tips",
+      "name": "Rejuvapen ISO Tips",
+      "group": "treatment",
+      "summary": "Cartridge or tip for the selected device.",
+      "thumbnail": "/images/items/supply-device-cartridge.svg",
+      "visual": "original_generic_illustration",
+      "applicability": "existing_library_relation_only",
+      "existingRef": "prod:rejuvapen-iso-tips",
+      "sourceIds": [
+        "src:rejuvapen"
+      ],
+      "sourcePages": [
+        "https://refineusa.com/product/rejuvapen-nxt/"
+      ],
+      "newAsset": true,
+      "note": "Representative category drawing, not an exact product photo. Respect existing fits, includes and pack-of relations; do not seed automatically."
+    },
+    {
+      "key": "dermalogica-pro-pen-cartridge",
+      "name": "PRO Pen 14-pin cartridge",
+      "group": "treatment",
+      "summary": "Cartridge or tip for the selected device.",
+      "thumbnail": "/images/items/supply-device-cartridge.svg",
+      "visual": "original_generic_illustration",
+      "applicability": "existing_library_relation_only",
+      "existingRef": "prod:dermalogica-pro-pen-cartridge",
+      "sourceIds": [
+        "src:dermalogica-pro-pen"
+      ],
+      "sourcePages": [
+        "https://pro.dermalogica.com/pro-pen-microneedling-system/"
+      ],
+      "newAsset": true,
+      "note": "Representative category drawing, not an exact product photo. Respect existing fits, includes and pack-of relations; do not seed automatically."
+    },
+    {
+      "key": "mmv-061",
+      "name": "3-in-1 Hydro Exfoliator 400mL",
+      "group": "treatment",
+      "summary": "Solution for the selected system. Confirm the exact match.",
+      "thumbnail": "/images/items/supply-hydro-solutions.svg",
+      "visual": "original_generic_illustration",
+      "applicability": "existing_ledger_review_only",
+      "existingRef": "MMV-061",
+      "newAsset": true,
+      "note": "Existing ledger record; not proof of compatibility or an automatic recommendation.",
+      "sourcePages": [
+        "https://glownar.com/collections/hydrodermabrasion-machines-professional"
+      ]
+    },
+    {
+      "key": "mmv-062",
+      "name": "Reusable Hydro Tips",
+      "group": "treatment",
+      "summary": "Tips for the selected system. Confirm the exact match.",
+      "thumbnail": "/images/items/supply-hydro-tips.svg",
+      "visual": "original_generic_illustration",
+      "applicability": "existing_ledger_review_only",
+      "existingRef": "MMV-062",
+      "newAsset": true,
+      "note": "Existing ledger record; not proof of compatibility or an automatic recommendation.",
+      "sourcePages": [
+        "https://glownar.com/collections/hydrodermabrasion-machines-professional"
+      ]
+    },
+    {
+      "key": "mmv-063",
+      "name": "Microdermabrasion Crystal",
+      "group": "treatment",
+      "summary": "Crystals for a compatible system. Confirm the exact match.",
+      "thumbnail": "/images/items/supply-microdermabrasion-crystals.svg",
+      "visual": "original_generic_illustration",
+      "applicability": "existing_ledger_review_only",
+      "existingRef": "MMV-063",
+      "newAsset": true,
+      "note": "Existing ledger record; not proof of compatibility or an automatic recommendation.",
+      "sourcePages": [
+        "https://www.spaandequipment.com/collections/microdermabrasion-machines"
+      ]
+    }
+  ]
+}
