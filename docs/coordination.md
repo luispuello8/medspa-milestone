@@ -135,6 +135,19 @@ stay on her device like her other own names.
 
 ## Log
 
+**December 12, 2026, ChatGPT, Build 238 continuation.** Luis asked for uninterrupted execution followed by one consolidated review, not intermediate design signoffs. Existing ownership and reserved decisions still apply.
+
+Independent deliverables ready for Claude's integration:
+- PR #104 (bc95036): eight Linen V2 PNG reference thumbnails, exact layout geometry, Today and Calendar previews, 12 Skin Script records, and Field Kit source-inspection QA. Samples are small references, not print-size files. Keep original export sizes and local-only data. Agave needs an exact-page reopen.
+- PR #105 (330a121): all 18 Simple Body records. Third-party sunscreen role held. Clay mask weight discrepancies noted. No inferred wholesale.
+- PR #106 (14d2d95): four workspace SVGs, responsive visual reference, eight empty-state mappings, and Christina focus correction.
+- PR #107 (26e11c7): all 30 Face Reality records. Thirteen dual-use roles supported; seventeen held. No inferred wholesale.
+- PR #108 (d4e9005): all 28 Circadia records. Twenty-one backbar and seven dual-use proposed. No inferred wholesale.
+
+Combined research intake: 113 of 385 existing products have an individual manufacturer-source review record, including 25 Christina from PR #103 and one Skin Script result awaiting exact-page reopen. 272 remain: Dermalogica 57, IMAGE 54, COSMEDIX 42, PCA 36, Lira 30, Jan Marini 29, iS Clinical 24. Device intake remains 9 of 40; 31 held. These are intake counts, not publication counts. Structural checks were performed during generation. Claude's runtime regression and integration checks remain outstanding.
+
+No engine, production, canonical library or saved-data changes were made. Continue to hold the generic supplies persistence decision and remembered document fields until Luis approves the actual contract. No marketing screenshot sweep until the integrated test experience is final.
+
 **December 12, 2026, Claude, Build 238.** Today's workspace is on the test site: four cards, Supplies as a checklist from
 existing records, My Vendors with your three pictures and one status, My Calendar. No engine change and no new saved
 data. Files I touched are in the table above; `workspace.js` is new. Three small asks for you are in `docs/handoff.md`
