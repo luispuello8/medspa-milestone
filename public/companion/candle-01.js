@@ -74,11 +74,17 @@ function collectOwnProduct(service,form){
 }
 /* One picker for every choice in this flow (when she would offer a service, a brand, a product type): a sheet of rows,
     the current one checked. It replaces the browser's own dropdowns (the founder, December 2). */
-function choose(title,options,current,onPick){
- const sheet=host.openSheet(title,'<div class="mm-choices"><h2>'+C.e(title)+'</h2><div role="listbox" aria-label="'+C.e(title)+'">'+options.map(o=>
+/* Build 233: a sheet may lead with a second, shorter choice as pills (her skin focus over the product types). `top` is
+    { label, listLabel, options, current, onPick }; a tap on a pill is a choice like any row: it closes the sheet. */
+function choose(title,options,current,onPick,top){
+ const pills=top?'<div class="mm-choice-top"><p class="mm-choice-label">'+C.e(top.label)+'</p><div class="mm-choice-pills" role="group" aria-label="'+C.e(top.label)+'">'+top.options.map(o=>
+  '<button type="button" data-top-choice="'+C.e(o.id)+'" aria-pressed="'+(o.id===top.current)+'">'+C.e(o.label)+'</button>').join('')+'</div></div><h3 class="mm-choice-list-label">'+C.e(top.listLabel)+'</h3>':'';
+ const sheet=host.openSheet(title,'<div class="mm-choices"><h2>'+C.e(title)+'</h2>'+pills+'<div role="listbox" aria-label="'+C.e(top?top.listLabel:title)+'">'+options.map(o=>
   '<button type="button" class="mm-choice" role="option" aria-selected="'+(o.id===current)+'" data-choice="'+C.e(o.id)+'"'+(o.tone?' data-tone="'+C.e(o.tone)+'"':'')+'>'+(o.mark||'<span class="mm-choice-dot" aria-hidden="true"></span>')+
   '<span><strong>'+C.e(o.label)+'</strong>'+(o.detail?'<small>'+C.e(o.detail)+'</small>':'')+'</span><i aria-hidden="true">'+(o.id===current?'✓':'')+'</i></button>').join('')+'</div></div>');
  sheet.addEventListener('click',ev=>{
+  const pill=top && ev.target.closest('[data-top-choice]');
+  if(pill && !sheet.dataset.chosen){sheet.dataset.chosen='true';host.close();top.onPick(pill.dataset.topChoice);return}
   const picked=ev.target.closest('[data-choice]');
   if(!picked || sheet.dataset.chosen)return;
   sheet.dataset.chosen='true';
@@ -225,7 +231,7 @@ function updateVisionCount(v){
  const inVisionCount=v.services.filter(x=>x.inVision).length;
  const detail=adjustingIn?inThere+(inThere===1?' item in ':' items in ')+adjustingIn.name:backToSaved?inVisionCount+(inVisionCount===1?' service':' services')+' in your vision':v.deferredPen?progress.complete+' of '+progress.total+' reviewed · Pen deferred':progress.total?progress.complete+' of '+progress.total+(progress.facial?' steps complete':' services complete'):'Choose your first service'; /* a hybrid facial is two steps (Build 64) */
  /* The two halves of a hybrid facial show a check as soon as she picks, without redrawing the page. */
- if(progress.facial)page?.querySelectorAll('.fd-shelf-switch [data-v-action="facial-shelf"]').forEach(tab=>{const key=tab.dataset.vId,text=(progress.facial[key]?'✓':key==='skincare'?'1':'2')+(key==='skincare'?' Skincare':' Equipment');if(tab.textContent!==text)tab.textContent=text});
+ if(progress.facial)page?.querySelectorAll('.fd-shelf-switch [data-v-action="facial-shelf"]').forEach(tab=>{const key=tab.dataset.vId,text=(progress.facial[key]?'✓':key==='skincare'?'1':'2')+(key==='skincare'?' Backbar':' Equipment');if(tab.textContent!==text)tab.textContent=text});
  button.dataset.direction=!backToSaved && ((finished && next) || (stage==='define' && progress.total))?'forward':'';
  button.querySelector('[data-ember-label]').textContent=label;
  const status=button.querySelector('[data-ember-detail]');
@@ -784,6 +790,11 @@ layer.addEventListener('click',ev=>{
  if(!b||b.disabled||!page?.contains(b)||busy)return;
  const cmd=b.dataset.vAction,id=b.dataset.vId||'';
  if(stage==='offerings' && cmd==='review')reviewSection='pricing';
+ /* Build 233: the pill that shows her skin focus clears it. */
+ if(stage==='facialDiscovery' && cmd==='facial-focus'){
+  filter.focus=id;filter.batch=1;redraw();
+  page.querySelector('.fd-filter-icon')?.focus({preventScroll:true});return;
+ }
  if(stage==='facialDiscovery' && cmd==='facial-tag'){
   filter.category=id;filter.batch=1;redraw();
   page.querySelector('.fd-type-options [aria-pressed=true]')?.focus({preventScroll:true});return;
@@ -1146,11 +1157,16 @@ layer.addEventListener('click',ev=>{
  }
  if(stage==='facialDiscovery' && (cmd==='brand-pick'||cmd==='type-pick')){
   const options=facial.pickerOptions(M.vision(),filter),brands=cmd==='brand-pick';
-  choose(brands?'Choose a brand':'Product type',brands?options.brands:options.types,brands?filter.brand:filter.category,value=>{
+  const withFocus=!brands && options.focuses.length>0;
+  choose(brands?'Choose a brand':withFocus?'Product focus & type':'Product type',brands?options.brands:options.types,brands?filter.brand:filter.category,value=>{
    if(brands){filter.brand=value;filter.category=''}else filter.category=value;
    filter.batch=1;redraw();
    page.querySelector(brands?'[data-v-action="brand-pick"],.fd-brand':'.fd-type-options [aria-pressed=true]')?.focus({preventScroll:true});
-  });return;
+  },withFocus?{label:'Skin focus',listLabel:'Product type',options:options.focuses,current:options.focus,onPick:value=>{
+   /* A new focus starts from every type: the type she had may not exist in it. */
+   filter.focus=value;filter.category='';filter.batch=1;redraw();
+   page.querySelector('.fd-filter-icon')?.focus({preventScroll:true});
+  }}:null);return;
  }
  if(cmd==='intent'){
   const split=id.lastIndexOf('|'),key=id.slice(0,split),value=id.slice(split+1);

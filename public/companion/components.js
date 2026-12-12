@@ -79,6 +79,21 @@
     const metric=(value,label)=>'<div class="mj-metric"><strong>'+e(value)+'</strong><span>'+e(label)+'</span></div>';
     const route=(label,cmd,id='',detail='')=>'<button type="button" class="mj-route" data-v-action="'+e(cmd)+'" data-v-id="'+e(id)+'"><span><strong>'+e(label)+'</strong>'+(detail?'<small>'+e(detail)+'</small>':'')+'</span><span aria-hidden="true">›</span></button>';
     const segments=(choices,selected,command)=>'<div class="mj-segments" role="group" aria-label="Review sections">'+choices.map(([id,label])=>action(label,command,id,{pressed:selected===id})).join('')+'</div>';
+    /* Build 233 (the founder chose the corner price tag): the price as a tag beside the plus. A price with no number is never
+       a zero: the tag says what she does to get one. The full sentence stays in offerPrice() for the details sheet. */
+    const priceTag=(o={})=>{
+      const per=o.per==='month'?'/mo':o.per==='year'?'/yr':'';
+      if(o.priceKind==='own')return o.amount!=null?{big:money(o.amount),small:'your price'}:{big:'Yours',small:'your product'};
+      if(o.amount!=null&&o.priceKind==='retail')return {big:money(o.amount),small:'retail · pro rate'};
+      if(o.amount!=null&&o.priceKind==='wholesale')return {big:money(o.amount)+per,small:'pro price'};
+      if(o.amount!=null&&['regular','promo'].includes(o.priceKind))return {big:money(o.amount)+per,small:o.priceKind==='promo'?'promo price':'listed price'};
+      if(o.priceKind==='account')return {big:'Pro price',small:'with account',ask:true};
+      if(o.priceKind==='quote')return {big:'Quote',small:'needed',ask:true};
+      return {big:'Price',small:'to confirm',ask:true};
+    };
+    /* What a product is for on the skin, in the order the sheet shows them. "general" (any skin) has no label of its own. */
+    const focusOrder=['acne','aging','barrier','brightening','hydration'];
+    const focusLabel=id=>({acne:'Acne',aging:'Wrinkles',barrier:'Barrier Restore',brightening:'Brightening',hydration:'Hydration'})[id]||'';
     const productTags=item=>[...new Set([item.kind==='system'?item.need:item.category||item.productKind,...arr(item.tags)].filter(t=>typeof t==='string'&&t))];
     function emberButton(label, detail, actionName, celebrate=false) {
       const attrs=actionName?'data-v-action="'+e(actionName)+'"':'data-open-vision';
@@ -95,7 +110,7 @@
       const badge='<svg aria-hidden="true" viewBox="0 0 24 24"><path class="vf-shackle" d="'+shackle+'"/><rect x="5.5" y="10" width="13" height="10" rx="2"/><path d="M12 14v2"/></svg>';
       return '<button class="vf-ember" type="button" data-v-action="'+e(action)+'" aria-label="'+e(label)+'" title="'+e(label)+'"'+(disabled?' disabled':'')+(hintId?' aria-describedby="'+e(hintId)+'"':'')+'><img src="/images/ember/default.svg" width="48" height="48" alt=""><span>'+badge+'</span>'+(locked?'<strong class="vf-unlock-caption">Your '+(action==='vision-unlock'?'vision':'menu')+' is locked<small><b>Click</b><i>Tap</i> Ember to edit</small></strong>':'')+'</button>';
     }
-    return {menuClose,buildButton,emberSeal,emberButton,metric,route,segments,e,pic,pictureSource,mark,brandMark,source,action,note,visualLabel,systemPrice,offerPrice,wireImages,money,shortDate,staleNote,productTags,ownProductForm,ownProductValues,ownPrice};
+    return {menuClose,buildButton,emberSeal,emberButton,metric,route,segments,e,pic,pictureSource,mark,brandMark,source,action,note,visualLabel,systemPrice,offerPrice,priceTag,focusOrder,focusLabel,wireImages,money,shortDate,staleNote,productTags,ownProductForm,ownProductValues,ownPrice};
   }
   /* "Another brand" in her own product's form opens the field to type it. */
   if(root.document)root.document.addEventListener('change',ev=>{

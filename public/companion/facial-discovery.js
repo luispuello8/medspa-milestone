@@ -49,6 +49,21 @@
       const modes=item.medicalPen?'<span class="fd-pen-mode">Medical microneedling</span>'+(item.nanoSource?'<span class="fd-pen-mode">Nanoinfusion option</span>':''):'';
       const supplies=item.medicalPen && saved?'<div class="fd-pen-supplies"><strong>Supplies for this pen</strong><p>'+e(item.supplies.join(', ')||'Confirm the cartridge for this model.')+'</p>'+item.supplyDetails.filter(s=>s.package).map(s=>'<p>'+e(s.package)+'</p>').join('')+'<p>Check the maker’s instructions for glide and aftercare before choosing a product.</p>'+source(item.nanoSource||item.source,'Device reference')+'<button type="button" class="mmv-text" data-vision-preview>View my skincare shelf</button></div>':'';
       const kind=item.partName?action(item.partName,'service-kind',item.part):'';
+      /* Build 233 (the founder's Option B, the corner price tag): a product's price is a tag beside the plus, the line under its
+         name says what it is for (our plain line when the library has one, else the maker's first sentence), and its type pill
+         names its leading skin focus ("Cleansers · Barrier Restore"). Machines and Replace keep the card they had. */
+      if(!device && !swap){
+        const tag=components.priceTag({amount:item.price.amount,priceKind:item.price.kind,per:item.price.per});
+        const line=item.summary||firstSentence(item.purpose), focus=components.focusLabel((item.focus||[])[0]);
+        const tags=components.productTags(item).map((t,i)=>action((kindLabels[t]||t)+(i===0&&focus?' · '+focus:''),'facial-tag',t)).join('');
+        return '<article class="fd-catalog-card fd-card-b"><button type="button" class="fd-inspect" data-v-action="offer-detail" data-v-id="'+e(item.id)+'" aria-label="'+e('View notes for '+item.name)+'">'+
+          '<span class="fd-tile-photo" aria-hidden="true">'+pic(item,artKey(item))+'</span><span class="fd-tile-copy">'+(item.kicker?'<small class="fd-tile-maker">'+e(item.kicker)+'</small>':'')+'<strong>'+e(item.name)+'</strong>'+
+          (line?'<small class="fd-tile-line">'+e(line)+'</small>':'')+(item.priceStale?'<small>Price needs checking again.</small>':'')+'<small class="fd-art-caption">'+e(visualLabel(item))+'</small></span></button>'+
+          '<span class="fd-price-tag'+(tag.ask?' is-ask':'')+'" title="'+e(price)+'"><b>'+e(tag.big)+'</b></span>'+
+          '<button type="button" class="fd-plus" data-v-action="facial-item" data-v-id="'+e(item.id)+'" data-destination="'+destination+'" data-name="'+e(item.name)+'" aria-label="'+e((saved?'Remove ':'Add ')+item.name+(saved?' from ':' to ')+destination)+'" aria-pressed="'+Boolean(saved)+'"'+(!host.canWrite()?' disabled':'')+'>'+(saved?'✓':'+')+'</button>'+
+          '<small class="fd-price-note">'+e(tag.small)+'</small>'+
+          (kind||tags?'<div class="fd-tags">'+kind+tags+'</div>':'')+'</article>';
+      }
       return '<article class="fd-catalog-card'+(swap?' is-replace':'')+'"><button type="button" class="fd-inspect" data-v-action="'+(device?'facial-device-detail':'offer-detail')+'" data-v-id="'+e(item.id)+'" aria-label="'+e('View notes for '+item.name)+'">'+
         '<span class="fd-tile-photo" aria-hidden="true">'+pic(item,artKey(item))+'</span><span class="fd-tile-copy">'+(item.kicker?'<small class="fd-tile-maker">'+e(item.kicker)+'</small>':'')+'<strong>'+e(item.name)+'</strong><small>'+e(price)+'</small>'+
         (item.priceStale?'<small>Price needs checking again.</small>':'')+'<small class="fd-art-caption">'+e(visualLabel(item))+'</small></span></button>'+
@@ -95,19 +110,27 @@
       const yours = products.filter(item => item.custom);
       const brand = brands.find(b => b.id === filter.brand);
       const inBrand = brand ? products.filter(item => item.brand === brand.id) : products;
-      const kinds = [...new Set(inBrand.flatMap(components.productTags))];
+      /* Build 233 (the founder: "a provider works in these focuses, acne, hydration, brightening, not by cleansers"): a skin
+         focus narrows the shelf, inside a brand or across every brand. One this brand does not carry is left aside until she is
+         back on a shelf that has it. */
+      const focuses = components.focusOrder.filter(f => inBrand.some(item => (item.focus||[]).includes(f)));
+      const focus = focuses.includes(filter.focus) ? filter.focus : '';
+      const inFocus = focus ? inBrand.filter(item => (item.focus||[]).includes(focus)) : inBrand;
+      const kinds = [...new Set(inFocus.flatMap(components.productTags))];
       if(filter.category && !kinds.includes(filter.category))kinds.push(filter.category);
       /* One row: All and three types, each its own colour; the filter button opens the rest (the founder, December 2). */
       const shortcuts = ['cleanser','enzyme','mask','serum','moisturiser'].filter(tag=>kinds.includes(tag)).slice(0,3);
       if(filter.category && !shortcuts.includes(filter.category))shortcuts.splice(Math.min(shortcuts.length,2),1,filter.category);
       const chips = ['',...shortcuts].map(tag=>action(tag?(kindLabels[tag]||tag):'All','facial-tag',tag,{pressed:tag===(filter.category||'')})).join('');
-      const more = kinds.length > shortcuts.length;
-      const browsing = !brand && !filter.category;
+      const more = kinds.length > shortcuts.length || focuses.length > 0;
+      const browsing = !brand && !filter.category && !focus;
       const brandBar = browsing || brand ? '' : '<button type="button" class="fd-brand-bar" data-v-action="brand-pick" aria-label="'+e('Brand: '+(brand?brand.name:'All brands')+'. Change')+'">'+
         (brand?components.brandMark(brand.name):'')+'<span><strong>'+e(brand?brand.name:'All brands')+'</strong><small>'+(brand?inBrand.length+(inBrand.length===1?' product':' products'):brands.length+' brands')+'</small></span><em>Change</em></button>';
+      /* The focus she chose stays in sight while it narrows the shelf, and one tap clears it. */
+      const focusOn = focus ? '<button type="button" class="fd-focus-on" data-v-action="facial-focus" data-v-id="" aria-label="'+e('Skin focus: '+components.focusLabel(focus)+'. Clear')+'"><span>Skin focus</span><strong>'+e(components.focusLabel(focus))+'</strong><i aria-hidden="true">×</i></button>' : '';
       const filters = '<div class="fd-filters">' + brandBar + '<div data-category-filter class="fd-type-options" role="group" aria-label="Filter by product type">' + chips +
-        (more ? '<button type="button" class="fd-filter-icon" data-v-action="type-pick" aria-label="More product types"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 7h8m5 0h5M3 17h3m5 0h10"/><circle cx="13.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button>' : '') +
-        '</div></div>';
+        (more ? '<button type="button" class="fd-filter-icon'+(focus?' has-focus':'')+'" data-v-action="type-pick" aria-label="'+(focuses.length?'Skin focus and product types':'More product types')+'"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 7h8m5 0h5M3 17h3m5 0h10"/><circle cx="13.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button>' : '') +
+        '</div>' + focusOn + '</div>';
       const limit = filter.batch * shelfPageSize;
       const brandList = shelfCards(brands,limit,b => {
         const count = products.filter(item => item.brand === b.id).length;
@@ -116,8 +139,8 @@
           '<small>' + count + (count === 1 ? ' product' : ' products') + ' · ' + e(b.stale || !b.orderingHint ? 'Confirm ordering terms' : b.orderingHint) +
           '</small></span><span aria-hidden="true">›</span></button>';
       });
-      const items = products.filter(item => (!brand || item.brand === brand.id) && (!filter.category || components.productTags(item).includes(filter.category)));
-      const browsingBrands = !brand && !filter.category;
+      const items = inFocus.filter(item => !filter.category || components.productTags(item).includes(filter.category));
+      const browsingBrands = browsing;
       const total = browsingBrands ? brands.length : items.length;
       return '<section class="fd-section" aria-label="Professional skincare">' + filters +
         (brand ? '<div class="fd-brand-crumb"><button type="button" data-v-action="discover-back"><span aria-hidden="true">←</span> All brands</button><span aria-hidden="true">·</span><strong>'+e(brand.name)+'</strong></div>' : '') +
@@ -153,7 +176,7 @@
       const half=(key,n)=>halves[key]?'✓':n;
       const catalog=host.discover({service:'skin',approaches:[equipment?'device-assisted':'hands-on']}).items;
       const selector='<div class="fd-shelf-switch" role="group" aria-label="Browse facial supplies">'+
-        action((hybrid?half('skincare','1')+' ':'')+'Skincare','facial-shelf','skincare',{pressed:!equipment})+action((hybrid?half('equipment','2')+' ':'')+'Equipment','facial-shelf','equipment',{pressed:equipment})+'</div>'+
+        action((hybrid?half('skincare','1')+' ':'')+'Backbar','facial-shelf','skincare',{pressed:!equipment})+action((hybrid?half('equipment','2')+' ':'')+'Equipment','facial-shelf','equipment',{pressed:equipment})+'</div>'+
         (hybrid?'<p class="fd-hybrid-note">Hybrid facial: choose one of each.</p>':'');
       const inBrand=!equipment && !!filter.brand;
       /* Hybrid means skincare and a machine, so skincare leads to equipment (Build 44). Build My Vision is the one button that stays in view on every Services screen (Build 46). */
@@ -341,10 +364,15 @@
       const brands = (model.group(vision, model.parts(vision,'skin')[0])?.brands || []).filter(b => products.some(item => item.brand === b.id));
       const inBrand = filter.brand ? products.filter(item => item.brand === filter.brand) : products;
       const count = n => n + (n === 1 ? ' product' : ' products');
-      const kinds = [...new Set(inBrand.flatMap(components.productTags))].filter(k => k !== 'item').sort((a,b) => typeRank(a)-typeRank(b));
+      /* Build 233: the sheet leads with her skin focus, and the types under it are counted inside that focus. */
+      const focuses = components.focusOrder.filter(f => inBrand.some(item => (item.focus||[]).includes(f)));
+      const focus = focuses.includes(filter.focus) ? filter.focus : '';
+      const pool = focus ? inBrand.filter(item => (item.focus||[]).includes(focus)) : inBrand;
+      const kinds = [...new Set(pool.flatMap(components.productTags))].filter(k => k !== 'item').sort((a,b) => typeRank(a)-typeRank(b));
       return {
+        focus, focuses: focuses.length ? [{id:'',label:'All niches'}, ...focuses.map(f => ({id:f,label:components.focusLabel(f)}))] : [],
         brands: [{id:'',label:'All brands',detail:brands.length+' brands'}, ...brands.map(b => ({id:b.id,label:b.name,detail:count(products.filter(item => item.brand === b.id).length),mark:components.brandMark(b.name)}))],
-        types: [{id:'',label:'All types',detail:count(inBrand.length)}, ...kinds.map(k => ({id:k,label:kindLabels[k]||k,detail:count(inBrand.filter(item => components.productTags(item).includes(k)).length),tone:k}))]
+        types: [{id:'',label:'All types',detail:count(pool.length)}, ...kinds.map(k => ({id:k,label:kindLabels[k]||k,detail:count(pool.filter(item => components.productTags(item).includes(k)).length),tone:k}))]
       };
     }
     return { approach, discovery, savedSkincare, collectedProducts, pageSize, collectButton, collectLabel, deviceNotes, moreDevices, ownDetail, pickerOptions, serviceDiscovery, serviceCatalog, serviceItems, servicePicker, makerNotes };

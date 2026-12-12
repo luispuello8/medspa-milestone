@@ -1026,6 +1026,15 @@ Build 178 uses engine 1.8.49, guide 49 and plan format 15. Nothing new is saved.
 - **Yes** completes "Apply for your first supplier account", read from her answers each time: `completionSource: 'suppliers'`, `answeredBy: 'Account open: Circadia, …'`. Marking every supplier No or Undo opens the step again; her own tick still stands. The Vendors candle counts it like any finished step.
 - **Unknown is not No.** A supplier she has not answered has no pill pressed and is not counted.
 
+## Build 233: a product's skin focus, plain line and usage role
+
+Build 233 uses engine 1.8.51, guide 51, library 20 and plan format 15. Nothing new is saved and no number changes.
+
+- **`focus` on a product** is one or two of `general`, `acne`, `hydration`, `aging`, `brightening`, `barrier`, the leading one first; `general` stands alone. The screens call `aging` "Wrinkles" and `barrier` "Barrier Restore". A product in her collection (`vision.collection.byService[].items[]`) now carries `focus` too.
+- **`summary`** is one plain line of ours for the product's card, `''` until the library has one. The maker's own line stays in `purpose`. The card shows `summary`, else the first sentence of `purpose`.
+- **`usageRole`** is `backbar`, `retail` or `both`; `backbar` when the library does not say. Nothing reads it yet: it is there for a later Retail shelf.
+- **Price.** Unchanged, and this is the rule the screens rely on: `price.kind` is `retail` (a number, `reference: true`, never her cost), `wholesale` or `regular` (a number), or `account`, `quote`, `unknown` (no `amount` at all, never 0). `tests/library-20.test.mjs` holds the last one.
+
 ## Build 227: Quick add names, and a Services candle that follows her vision
 
 Build 227 uses engine 1.8.50, guide 50, library 19 and plan format 15. Nothing new is saved.

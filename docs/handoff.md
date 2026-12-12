@@ -3221,6 +3221,44 @@ Lu: "cut lock ... greyscale them ... guided to click the Ultra Gentle and add it
 - **Example bills and closing card** (`companion/demo-guide.js`, new): `G.setCost` as her own estimates (rent 1200/mo, insurance 720/yr, license renewals 120/yr, website 16/mo; utilities skipped) once per demo; when the Money candle lights, a card from `G.profits` (treatment, price, minutes, leaves, breakEvenPerWeek, fixedMonthly) plus catalog counts, and `{ev:'done'}` to the page.
 - **/start**: `#try-done` shows her result under the app; the "dozen places" section (`.dz`, `#one-plan`) replaces Section 2 (One calm workspace) and Section 4 (the spreadsheet comparison); tracking demo-done, buy-dozen.
 
+### Claude | Build 233: Services by skin focus, the corner price tag, Backbar; library 20, engine 1.8.51 (December 12)
+
+**Engine 1.8.51, guide 51, library 20, plan format 15. Nothing new is saved.**
+
+**Why.** Lu, December 12: "Option B (Corner Price Tag): Anchors $37 right beside the + button so someone scanning a 2-column grid can compare prices down a single vertical line", and "we have to understand a provider, works in these focuses acne hydration brightening, not by cleansers ... our data base needs to upgrade ... these are prices on consumer, prob better deals as vendor and in bulk, that okay if we dont know them ... they can select a product, we will figure out later more approx cost". Then your build note (three updates: Services, Edit service, My Suite with the Opening Binder) and the mockups. This build is the first of the three. One piece per round.
+
+**Where I did not follow your note, and why.**
+
+- **Card:** your note says Options A and C (the price inline). Lu's own message names Option B, the corner tag, so the price is a tag beside the plus. From Option C I took the amber state for a price with no number.
+- **Product shape:** no second shape was added. The library already separates what you call `priceBasis`: an offer's price kind is `retail` (a number, a reference, never her cost), `wholesale` (a professional number) or `account` / `quote` (no number at all). `productType` is `category`, `skinFocus` is `focus`, `sizeLabel` is `quantity` plus the price basis words. New fields: `summary` and `usageRole` only.
+- **Focus ids:** `aging` stays the id and the screens say "Wrinkles"; `barrier` is new and the screens say "Barrier Restore".
+
+**Library 20 (`scripts/library.mjs`, `knowledge/research/library.json`).**
+
+- `FOCUS` gains `barrier`. A focus is one or two different ones, the leading one first; `general` stands alone.
+- `barrier` is set on nine products, only where the maker's own name or line names the skin barrier (the name leads when it says it): Face Reality Barrier Balance Creamy Cleanser `[barrier, acne]` and Barrier Care Gel Cream `[barrier, hydration]`; Simple Body Barrier Defense Serum for Sensitive Skin `[barrier, hydration]`; Circadia Lipid Replacing Cleansing Gel `[barrier]` (was general); Dermalogica Intensive Moisture Balance Moisturizer, Daily Milkfoliant Exfoliator `[hydration, barrier]` and Dynamic Skin Strengthening Serum `[aging, barrier]`; PCA Skin Dual Action Redness Relief and Cosmedix PHA Hydration Peel `[hydration, barrier]`. **Please review these nine**; a test keeps the rule (every product whose words say barrier carries it, and no other).
+- Optional `summary` (at most 80 characters, our plain line for the card) and `usageRole` (`backbar`, `retail`, `both`). Both are compiled into the guide and passed on by the engine.
+
+**Engine 1.8.51 (`public/launch-guide.js`).** `G.discover` items and a brand's offers carry `summary` (`''` when none) and `usageRole` (`backbar` when none); a product in her collection carries `focus`, `summary` and `usageRole` too. No number changes. `docs/contracts/engine-parts.md` has the section.
+
+**Screens (yours; changed on Lu's request with his mockups).**
+
+- `components.js`: `priceTag(o)` gives the tag (`{big, small, ask}`), `focusOrder`, `focusLabel(id)`. `offerPrice()` is unchanged and still words the details sheet.
+- `facial-discovery.js`: `catalogCard()` draws a product (not a machine, not while Replacing) as `.fd-card-b`: photo, name, one line (`item.summary || firstSentence(item.purpose)`), the tag, the plus, the note under them, and the type pill with the leading focus. `skincare()` filters by `filter.focus` (a focus the open brand does not carry is left aside), shows the `.fd-focus-on` pill and the `.has-focus` dot, and with a focus and no brand lists products across brands. `pickerOptions()` returns `focus` and `focuses`, and counts the types inside the focus. The switch says Backbar.
+- `candle-01.js`: `choose(title, options, current, onPick, top)` takes an optional row of pills above the list; `type-pick` opens "Product focus & type" with it; `facial-focus` clears the focus. A new focus resets the type.
+- `candle-01.css` (end of file, marked Build 233): the card grid, the tag, the pill and dot, the sheet pills, and the filter button pinned at the right of the scrolling pill row (on a phone it used to scroll out of view; her focus lives behind it now).
+
+**Research asked of you (I do not write these; the screens show each as soon as the library has it).**
+
+1. `summary` for the 385 items: one plain line each, at most 80 characters, no claim words. Today the card shows the maker's first sentence, and 174 of those lines are clipped at 110 characters.
+2. `focus` for the 25 Christina items (none today), a second focus where the maker's page supports one, and a check of the 93 `general` items.
+3. **Equipment by what it treats** (Lu: "what are they treating is what they care about and then what machine offers that, they can figure out the pricing after"). I need, per machine in the ledger, the maker's own stated uses with the page, as `focus` on the device product or a new field you name. I will not sort machines by what they treat without it: that is a claim about a device.
+4. `usageRole` where a product is retail or both, and any published professional price (`wholesale` on the offer).
+
+**Checked.** `tests/library-20.test.mjs` (5 tests: the library and the barrier rule, the focus rules, summary and usage role through the compile, the shelf item, no number is never a zero). `check.cjs` (scratchpad b233; Edge, the worktree over the test site, 390 and 1280): the switch, 30 new cards in Face Reality, the Barrier Balance card ($37, retail · pro rate, Cleansers · Barrier Restore), the tag beside the plus and nothing overlapping, the sheet and its six pills, Barrier Restore leaves two products with the dot and the pill, types counted inside the focus, the pill clears it, the Cleansers pill still filters, Acne across brands lists products from nine brands, a login-priced product shows the amber tag and has no amount in Money. No sideways scroll, no page errors.
+
+**Next from your note:** Build 234 the slim Edit service sheet (margin strip, add-ons from her Services); Build 235 My Suite with the four tiles and the Opening Binder. `G.selectInventorySummary`, `dismissed_preset_ids`, the `blueprint` part and "Where you stand" already exist here; I will check each guardrail against the code before building.
+
 ### Claude | Build 232: an emptied vision starts the service again; Add a service keeps the thumbnail (December 12)
 
 **App only: `public/companion/candle-01.js`, `menu-quick-add.js`, `menu-add-one.css`. Engine 1.8.50, guide 50, library 19: all unchanged.**

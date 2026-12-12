@@ -17,7 +17,12 @@ export const PRODUCT_KINDS = ['line', 'bundle', 'kit', 'sample', 'training', 'pr
 export const CATEGORIES = ['cleanser', 'exfoliant', 'mask', 'serum', 'moisturiser', 'spf', 'treatment', 'tool', 'kit', 'consumable', 'program', 'activator'];
 /* Where she can find an item while browsing. Its category first; a product can carry more than one (a mask that is an enzyme). */
 export const TAGS = CATEGORIES.concat(['enzyme']);
-export const FOCUS = ['general', 'acne', 'hydration', 'aging', 'brightening'];
+/* What a product is for on the skin, the way a provider shops (the founder, December 12, 2026: "a provider works in these
+   focuses, acne, hydration, brightening, not by cleansers"). One or two, the leading one first; "general" (any skin) stands
+   alone. "barrier" joined in library 20: it is set only where the maker's own name or line names the skin barrier. */
+export const FOCUS = ['general', 'acne', 'hydration', 'aging', 'brightening', 'barrier'];
+/* Where she uses it: in the treatment room (backbar), sold to clients (retail), or both. Optional; the app reads a missing one as backbar. */
+export const USAGE_ROLES = ['backbar', 'retail', 'both'];
 /* What a number is. A retail price is never a professional cost, a promotion is never the
    regular price, and an account-only or quote-only price has no number at all. */
 export const PRICE_KINDS = ['regular', 'retail', 'wholesale', 'promo', 'financing', 'account', 'quote'];
@@ -54,7 +59,11 @@ export function validateLibrary(lib, context) {
   const status = r => { if (!STATUS.includes(r.status)) push(r.id, 'status must be draft, published or held'); return r.status === 'published'; };
   /* Which approach a brand, product or machine serves, as the guide declares them for its services. */
   const approachesOk = (r, list) => { if (!Array.isArray(list) || !list.length) { push(r.id, 'approaches must be a nonempty list'); return; } list.forEach(a => { if (!(ctx.approaches ? ctx.approaches.has(a) : true) || typeof a !== 'string') push(r.id, 'unknown approach ' + a); }); };
-  const focusOk = (r, list) => { if (!Array.isArray(list) || list.some(f => !FOCUS.includes(f))) push(r.id, 'focus must be from ' + FOCUS.join(', ')); };
+  const focusOk = (r, list) => {
+    if (!Array.isArray(list) || list.some(f => !FOCUS.includes(f))) push(r.id, 'focus must be from ' + FOCUS.join(', '));
+    else if (list.length > 2 || new Set(list).size !== list.length) push(r.id, 'focus is one or two different ones, the leading one first');
+    else if (list.length > 1 && list.includes('general')) push(r.id, 'general stands alone as a focus');
+  };
   const words = (r, fields) => fields.forEach(([name, max]) => { if (r[name] !== undefined) { if (!said(r[name], max)) push(r.id, name + ' must be text of at most ' + max); else { if (/—/.test(r[name])) push(r.id, name + ' uses an em dash'); if (CLAIMS.test(r[name])) push(r.id, name + ' makes a claim we do not make'); } } });
 
   const sources = new Map();
@@ -98,7 +107,8 @@ export function validateLibrary(lib, context) {
     if (p.nanoSource && (p.kind !== 'device' || !p.ledger || !sources.has(p.nanoSource))) push(p.id, 'nanoinfusion needs a device, ledger record and verified source');
     if (!PRODUCT_KINDS.includes(p.kind)) push(p.id, 'unknown kind');
     if (p.prices !== undefined) push(p.id, 'a product has no price of its own. A price belongs to an offer');
-    words(p, [['note', 220], ['package', 200], ['sku', 40], ['for', 110]]);
+    words(p, [['note', 220], ['package', 200], ['sku', 40], ['for', 110], ['summary', 80]]);
+    if (p.usageRole !== undefined && !USAGE_ROLES.includes(p.usageRole)) push(p.id, 'usageRole must be backbar, retail or both');
     if (p.category !== undefined && !CATEGORIES.includes(p.category)) push(p.id, 'unknown category');
     if (p.tags !== undefined) {
       if (!Array.isArray(p.tags) || !p.tags.length || p.tags.some(t => !TAGS.includes(t)) || new Set(p.tags).size !== p.tags.length) push(p.id, 'tags must be a list of different tags from ' + TAGS.join(', '));
@@ -267,6 +277,9 @@ export function joinLibrary(lib) {
     if (p.category) out.category = p.category;
     if (p.tags) out.tags = p.tags.slice(); else if (p.category) out.tags = [p.category];
     if (p.for) out.for = p.for;
+    /* Library 20: one plain line of our own for the card (the maker's line stays in `for`), and where she uses it. */
+    if (p.summary) out.summary = p.summary;
+    if (p.usageRole) out.usageRole = p.usageRole;
     if (p.approaches) out.approaches = p.approaches.slice();
     if (p.focus) out.focus = p.focus.slice();
     if (p.pack) out.pack = { count: p.pack.count, unit: p.pack.unit };

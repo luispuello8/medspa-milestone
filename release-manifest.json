@@ -16,6 +16,40 @@
   },
   "builds": [
     {
+      "build": 233,
+      "date": "2026-12-12",
+      "by": "Claude",
+      "engine": "1.8.51",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "Services: shop by skin focus, a price tag beside the plus, and Backbar",
+      "review": "founder",
+      "whatsNew": [
+        "Services, Facials (Lu: \"a provider works in these focuses, acne, hydration, brightening, not by cleansers\"): the filter button now opens Product focus & type. Skin focus is on top: All niches, Acne, Wrinkles, Barrier Restore, Brightening, Hydration. Product type is under it.",
+        "Pick a focus and the shelf shows only those products, inside one brand or across every brand. A dot on the filter button and a small \"Skin focus\" pill show it is on. Tap the pill to clear it.",
+        "Product cards (Lu chose Option B, the corner price tag): the price is a tag beside the plus, with \"retail · pro rate\" under it. On a laptop the prices line up down the column.",
+        "Each card has one line that says what the product is for, and its pill pairs type and focus: \"Cleansers · Barrier Restore\".",
+        "When a price needs a pro login, the tag is amber and says \"Pro price · with account\". It never shows $0, here or in Money.",
+        "The switch says \"1 Backbar | 2 Equipment\" (it said Skincare).",
+        "On a phone the filter button stays in view at the right edge. It used to slide off the screen with the pills."
+      ],
+      "known": [
+        "ChatGPT's build note asked for the price inline (Options A and C). Lu chose Option B, the corner tag, so that is what is built, with the amber state from Option C.",
+        "The line on each card is the maker's own first sentence for now. Plain lines of ours are ChatGPT's to write; the card shows one as soon as the library has it.",
+        "Barrier Restore holds 9 products: the ones whose maker names the skin barrier. Wrinkles is the group the library calls aging. 25 Christina products have no focus yet.",
+        "Equipment is not sorted by what it treats yet. We have no recorded line from each maker on that, and we do not guess what a machine treats. Asked of ChatGPT.",
+        "Edit service and My Suite with the Opening Binder, from the same note, are the next two builds.",
+        "Checked in Edge at 390 and 1280 wide. Not yet seen on a real phone."
+      ],
+      "toTest": [
+        "Services, Facials, pick an approach, open Face Reality. Each card should show a price tag beside the plus.",
+        "Tap the round filter button. Tap Barrier Restore. You should see two products, a dot on the button and a Skin focus pill.",
+        "Tap the pill. All 30 products should come back.",
+        "Go back to All brands, tap the filter button, tap Acne. You should see acne products from many brands.",
+        "Open Circadia. The bundles should show an amber \"Pro price\" tag, not a dollar amount."
+      ]
+    },
+    {
       "build": 232,
       "date": "2026-12-12",
       "by": "Claude",

@@ -207,3 +207,14 @@ The contract for all of it is [candle-01.md](candle-01.md). None of it is a reco
 - **Pictures.** None of these products carries a maker's photo. Each shows our illustration of its type, labelled "Illustration only", and links to its page on the maker's site (the founder, December 2).
 - **Descriptions.** The first sentence of the maker's own description, cut at a whole word (110 characters). Thirty products whose description gave no usable sentence say only what they are ("A serum from iS Clinical"). 194 carry no size because the list gave none.
 - **Brand id.** `brand:dermalogica` is the device brand (the PRO Pen); the skincare line is `brand:dermalogica-skincare`, shown as "Dermalogica". The eleven held IMAGE records of library 12 stay held; the same products read on their public pages have their own ids.
+
+## Library 20: skin focus, a plain line, a usage role (December 12, 2026)
+
+The founder: "a provider works in these focuses, acne, hydration, brightening, not by cleansers. Yes there is a serum, a mask, but some masks do different things."
+
+- `focus` on a product or brand: one or two different ones from `general`, `acne`, `hydration`, `aging`, `brightening`, `barrier`. The leading one comes first. `general` (any skin) stands alone.
+- `barrier` is recorded only where the maker's own product name or line names the skin barrier. When the name itself says it, `barrier` leads; otherwise it is the second one. Nine products carry it in library 20.
+- `summary` (optional, at most 80 characters): one plain line of ours for the card, for example "A gentle gel wash for skin that breaks out". No em dash, and none of the claim words the library refuses. The maker's line stays in `for`.
+- `usageRole` (optional): `backbar`, `retail` or `both`. Missing means backbar.
+- Prices did not change. A retail number is a reference and never her cost, and an account-only or quote-only price has no number at all. A blank is never a zero.
+
