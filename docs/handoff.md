@@ -3221,6 +3221,49 @@ Lu: "cut lock ... greyscale them ... guided to click the Ultra Gentle and add it
 - **Example bills and closing card** (`companion/demo-guide.js`, new): `G.setCost` as her own estimates (rent 1200/mo, insurance 720/yr, license renewals 120/yr, website 16/mo; utilities skipped) once per demo; when the Money candle lights, a card from `G.profits` (treatment, price, minutes, leaves, breakEvenPerWeek, fixedMonthly) plus catalog counts, and `{ev:'done'}` to the page.
 - **/start**: `#try-done` shows her result under the app; the "dozen places" section (`.dz`, `#one-plan`) replaces Section 2 (One calm workspace) and Section 4 (the spreadsheet comparison); tracking demo-done, buy-dozen.
 
+### Claude | Build 235: My Suite, four tiles at the top and My Opening Binder (December 12)
+
+**Engine 1.8.51, guide 51, library 20, plan format 15: all unchanged. Nothing new is saved.**
+
+**Why.** Part 3 of the three-part note Lu passed on from you on December 12, with the "My Opening Binder" mock: "Where you stand" at the very top of My Suite with a fourth tile, and a read-only Binder with a real PDF.
+
+**What changed.**
+
+- **`public/companion/my-suite.js`**: `PANES` has a fourth part, `['binder','Binder']`. `ui.screens.suite` now draws the tiles first, then Ember's line, then the part she picked (it was Ember, tiles, part). The Binder tile says "3 of 6 ready". Fold memory covers the Binder's parts (`details.bn-part`, `details.bn-more`).
+- **`public/binder.js`** (new, pure, loads in Node): `MMBinder.model(guide, extras)` gives `{ title, practice, asOfLabel, rev, disclaimer, ready, total, parts[6] }`; `MMBinder.pdf(guide, model)` gives the PDF bytes. A part is `{ id, no, title, lines[{label, value}], open[], more?, scripts?, ready }`. The header of the file says where each part reads from and how to add a line.
+- **`public/companion/suite-binder.js`** (new): `ui.binder(g)`, `ui.binderContent(g)`, and the actions `binderPdf` and `binderCopy`. It draws the cover, "Export PDF ↗", the note "It fills itself from your plan. N of 6 parts ready.", and six `details.bn-part` rows that open in place. A part with something open shows a "Still open" list and one link (Open My Menu, Open Money, Open Inventory, Open Suppliers, Open Safety).
+- **`public/companion/road-suite.css`** (end of file, marked Build 235): tiles four across, two by two under 600 px; all `.bn-*` styles. From 900 px the cover and button sit left (sticky) and the parts right, as on the mock.
+- **`public/companion.html`**: loads `/binder.js` after `blueprint-pdf.js` and `/companion/suite-binder.js` before `my-suite.js`.
+
+**Where each part reads from. Nothing is typed in the Binder and nothing is worked out in it.**
+
+| Part | Reads |
+| --- | --- |
+| 01 Practice overview | `guide.blueprint` sections `studio` and `vision` (Opening with, Considering, For later) |
+| 02 Service menu | `guide.blueprint` section `menu`, line for line |
+| 03 Financial plan | `guide.blueprint` section `money`, line for line (cost to open, paid, still to fund, monthly costs, break-even when Money has them). The per-item costs the engine appends fold under "Cost of each item" |
+| 04 Room & suppliers | `G.selectInventorySummary(guide)` grouped by status, names only, no prices; her supplier answers from `ui.supplierAccount` |
+| 05 Records & safety | `guide.safety.credentials` (general and by service): On file, To put on file, Set aside, with renewal dates; one line for her daily checks |
+| 06 Founder field kit | every step on her road whose `assist.message` the engine filled (`guide.areas[].steps[]`), with its "Make sure the reply covers" list |
+
+**Export PDF** uses `MMPdf.buildGuide` (`launch-pdf.js`), the renderer the Launch Blueprint uses. A page a part; records are `check` blocks (a box she can tick by hand); messages are `message` blocks; the item costs get their own page so no row is orphaned. Nine pages for the sample plan.
+
+**What your note asked for that was already in the app (left alone).** The three tiles (Build 182); the Yes, Pending, No supplier answer and "Open pro portal"; `dismissed_preset_ids` in Inventory; the Launch Blueprint and its PDF; scope by her own services (the records and messages are the engine's, already filtered to her license and menu: a facial-only plan shows no medical director, injectable or laser line).
+
+**Where I did not follow your note, and why.**
+
+- **Break-even is not computed in the Binder.** Your note gives `Math.ceil(monthlyFixed / avgContributionPerVisit)`. The engine already owns that figure (it knows the menu mix and says "N to M visits a month, depending on which treatments you sell" when the mix is open). The Binder prints the engine's line. A second formula on a screen is how Money and a document start to disagree.
+- **The Binder is a projection on the screen side (`public/binder.js`), not a new engine part.** It only arranges records the engine already writes. No new saved field, no engine version change.
+- **The Field Kit shows only messages the guide already holds** (seven for the sample plan: bank, what the rent includes, landlord questions, zoning, lease review, supplier application, first order terms). Your note describes six new templates but does not give their words.
+- **No SDS line, device manual and repair contact, dermaplaning rider or resale certificate cue.** The guide has no reviewed content for them. I do not write that kind of content.
+- **No `G.preview()` on "Replace brand".** Suppliers has no "Replace brand" action today, so there was nothing to preview.
+
+**Research asks for you (each needs a source, as usual).** (1) SDS: which product kinds call for one on file, in plain words, and where a founder finds the maker's sheet. (2) Device paperwork: what to keep for a machine (manual, training certificate, repair contact) as record items for `guide.json`. (3) Insurance: whether dermaplaning or other blade work commonly needs a rider, worded as a question to ask her insurer. (4) Resale certificate: when a supplier asks for one. (5) The actual words of the six Field Kit templates, as `assist.message` text with `{placeholders}` the engine can fill, each tied to a step. Once they are in `guide.json` they show in the Binder with no further code.
+
+**Checked.** `tests/binder-235.test.mjs` (9 tests: six parts in order; Money and menu lines word for word; no price in the room part and "at home" never counted as "in suite"; supplier answers; record states; the kit holds only the road's own messages; reading changes nothing; the PDF's pages; the load order). `check.cjs` and `pending.cjs` (scratchpad b235; Edge, the worktree over the test site, 390 and 1280): tiles first and all four in view, no sideways scroll, the cover, six folded parts, lines equal to `guide.blueprint`, Copy message puts the filled message on the clipboard, Export PDF downloads a real PDF, "Open Money" leads to Money, My Suite reopens on the Binder with the same parts open, Safety and Inventory still open from their tiles.
+
+**Open, for Lu to decide.** Today's profile still has "My Opening Plan PDF" (the Launch Blueprint). The Binder now holds the same lines plus the room, records and field kit. Keeping both is two documents for one plan.
+
 ### Claude | Build 234: My Menu, the slim Edit service sheet (December 12)
 
 **Engine 1.8.51, guide 51, library 20, plan format 15: all unchanged. Nothing new is saved.**

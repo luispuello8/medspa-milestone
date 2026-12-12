@@ -1,11 +1,13 @@
 /* My Suite (Claude, Build 165, after the founder's "Compact Espresso Candle Dial-Pad & My Suite" brief, December 9).
    The fifth tab, in place of My Milestone (its steps now live on My Road). Three parts on one standard filter row:
    Safety, Inventory and Suppliers. Each part is the screen that already existed (Service Safety, Opening inventory,
-   My suppliers), drawn in the page instead of a sheet; nothing here reads or saves anything new. */
+   My suppliers), drawn in the page instead of a sheet; nothing here reads or saves anything new.
+   Build 235 (the founder's note of December 12): a fourth part, Binder (suite-binder.js), and "Where you stand" is the
+   very top of the page, above Ember's line. */
 (function (ui) {
   'use strict';
   const {esc}=ui;
-  const PANES=[['safety','Safety'],['inventory','Inventory'],['suppliers','Suppliers']];
+  const PANES=[['safety','Safety'],['inventory','Inventory'],['suppliers','Suppliers'],['binder','Binder']];
   /* Build 174: My Suite reopens on the part she left, after a reload too ('suite:pane', this device only, never her
      plan), and each part keeps what she had open while she visits other tabs (this session). */
   let pane='', paneRead=false;
@@ -48,7 +50,7 @@
      and a group in the All view (audit, Build 170). The host's refresh then puts her back where she was on the page. */
   const foldKey=el=>[el.closest('[data-safety-section]')?.dataset.safetySection||'',el.closest('.ss-group')?.querySelector('h3')?.textContent||'',
     (el.querySelector('summary')?.textContent||'').replace(/[0-9]+/g,'')].join('|');
-  const OTHER='details.ss-more, details.task-service:not([data-safety-section])';
+  const OTHER='details.ss-more, details.task-service:not([data-safety-section]), details.bn-part, details.bn-more';
   function remembered(){
     const body=document.querySelector('#stage [data-suite-pane]');
     if(!body)return null;
@@ -83,6 +85,7 @@
       return '<div data-suite-inventory data-inventory class="td-content oi-content">'+ui.inventoryContent(ui.G.selectInventorySummary(fresh),inv.filter,inv.view)+'</div>';
     }
     if(pane==='suppliers')return '<div class="td-content su-suppliers">'+ui.suppliersContent(g)+'</div>';
+    if(pane==='binder')return ui.binderContent(g);
     return ui.openingSafety(g);
   }
   /* Build 182 (the founder, December 9: "finish my suite", after the My Suite & Opening Binder studio). The top of My
@@ -92,14 +95,16 @@
   const ICONS={
     safety:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-3 8.2-7 10-4-1.8-7-5.6-7-10V6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     inventory:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z M4 8l8 4 8-4 M12 12v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>',
-    suppliers:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10l1.5-5h13L20 10 M4 10h16 M5 10v9h14v-9 M10 19v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg>'
+    suppliers:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10l1.5-5h13L20 10 M4 10h16 M5 10v9h14v-9 M10 19v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg>',
+    binder:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h11a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6z M6 4v16 M4 8h3 M4 12h3 M4 16h3 M10 9h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg>'
   };
   function standing(g){
     const s=ui.suiteCounts(g), names=ui.supplierNames?ui.supplierNames(g):[];
     const state=names.map(name=>ui.supplierAccount(g,ui.supplierTarget(name)));
     const open=state.filter(x=>x==='yes').length, pending=state.filter(x=>x==='pending').length;
     const need=Math.max(0,s.items.total-s.items.have), files=records(g).filter(i=>!i.done&&!i.skipped).length;
-    return {s,names,state,open,pending,need,files};
+    const binder=ui.binder?ui.binder(g):null;
+    return {s,names,state,open,pending,need,files,binder};
   }
   function emberLine(g,w){
     const {s,names,state,open,pending,need,files}=w;
@@ -118,8 +123,9 @@
       (label?'<button type="button" class="su-ember-go" data-cx="suiteGo" data-id="'+to+(filter?':'+filter:'')+'">'+esc(label)+' <span aria-hidden="true">›</span></button>':'')+'</div></section>';
   }
   function tiles(g,w,pane){
-    const {s,names,open,pending,need}=w;
+    const {s,names,open,pending,need,binder}=w;
     const say={
+      binder:binder?binder.ready+' of '+binder.total+' ready':'',
       safety:s.safety.text||(s.safety.total?s.safety.done+' of '+s.safety.total+' on file':''),
       inventory:s.items.total?(need?need+' still needed':'All in hand ✓'):'',
       suppliers:names.length?(open===names.length?'All open ✓':open+' of '+names.length+' open'+(pending?' · '+pending+' pending':'')):''
@@ -142,7 +148,7 @@
     // The part on screen now, or what she left open in this part earlier in the session.
     const before=live&&live.pane===pane?live:memory[pane]||null;
     const w=standing(g);
-    let html=ui.page('<h1 class="rd-sr">My Suite</h1>'+emberLine(g,w)+tiles(g,w,pane)+'<div class="su-body" data-suite-pane="'+pane+'">'+body(g)+'</div>');
+    let html=ui.page('<h1 class="rd-sr">My Suite</h1>'+tiles(g,w,pane)+emberLine(g,w)+'<div class="su-body" data-suite-pane="'+pane+'">'+body(g)+'</div>');
     // Her folds are drawn open from the start (audit, Build 170). Reopened after drawing, the page was short for a
     // moment: the host could not put her back where she was, and Safari then pushed the page down by the folds' height.
     if(before&&before.pane===pane){

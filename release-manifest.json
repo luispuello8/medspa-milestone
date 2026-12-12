@@ -16,6 +16,41 @@
   },
   "builds": [
     {
+      "build": 235,
+      "date": "2026-12-12",
+      "by": "Claude",
+      "engine": "1.8.51",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "My Suite: four tiles at the top and My Opening Binder with Export PDF",
+      "review": "founder",
+      "whatsNew": [
+        "My Suite now opens with \"Where you stand\" at the very top: four tiles, Safety, Inventory, Suppliers and Binder. On a phone they sit two by two. Ember's line is under them.",
+        "Binder is new: My Opening Binder. A cover with her practice name, an Export PDF button, and six parts that open in place: Practice overview, Service menu, Financial plan, Room & suppliers, Records & safety, Founder field kit.",
+        "She types nothing in it. Each part fills itself from her plan and says \"Ready\" or how many things are still open, with one link to the place that fills it.",
+        "Financial plan shows the same lines as Money, word for word. Room & suppliers shows where each item is (in suite, at home, ordered, still needed) with no prices, and each supplier with her own answer to \"Account open?\".",
+        "Founder field kit: the messages her plan already wrote for her calls (bank, landlord, city, attorney, supplier), each with \"Copy message\".",
+        "Export PDF saves my-opening-binder.pdf: a page a part, her records as boxes she can tick by hand, item costs on a page of their own."
+      ],
+      "known": [
+        "Engine, guide, library and plan format are unchanged. Nothing new is saved: the Binder is a picture of her plan.",
+        "No number is worked out in the Binder. The money lines are the ones the engine already writes for the Launch Blueprint, so Money, the Blueprint and the Binder cannot disagree.",
+        "Not in this build, because the app's reviewed guide holds no such content yet: SDS records, a device manual and repair contact, a dermaplaning insurance rider, a resale certificate cue, and the six new Field Kit templates (cancellation policy, aftercare texts, \"books are open\" text, insurance and state board call scripts). The Field Kit shows the messages the guide already holds.",
+        "Suppliers has no \"Replace brand\" button, so there was nothing to put a preview on. Left as it is.",
+        "Already in the app before this build and left alone: the Yes, Pending, No supplier answer and \"Open pro portal\", and the memory of room items she removed.",
+        "There are now two documents: \"My Opening Plan PDF\" on Today (the Launch Blueprint) and the Binder. They read the same record. Whether to keep both is a decision for the founder.",
+        "Checked in Edge at 390 and 1280 wide. Not yet seen on a real phone."
+      ],
+      "toTest": [
+        "Open My Suite. The four tiles should be the first thing you see, with Binder last.",
+        "Tap Binder. You should see the plum cover with your practice name, Export PDF, and six parts numbered 01 to 06.",
+        "Open \"03 Financial plan\". The numbers should match Money. Tap \"Open Money\", change something, come back: the Binder should follow.",
+        "Open \"04 Room & suppliers\". Mark an item \"At home\" in Inventory, come back: it should move to \"At home\". No prices should show here.",
+        "Open \"06 Founder field kit\" and tap \"Copy message\". Paste it somewhere: it should be the whole message with your practice name in it.",
+        "Tap Export PDF. A file named my-opening-binder.pdf should download with the same six parts."
+      ]
+    },
+    {
       "build": 234,
       "date": "2026-12-12",
       "by": "Claude",
