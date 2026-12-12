@@ -38,7 +38,8 @@ test('Inventory and Supplies are one set of records, split by the engine\'s own 
   // the screens use that one split, and every Inventory list is scoped to what lasts
   assert.match(inventory, /if\(scope\)s=\{\.\.\.s,groups:s\.groups\.filter\(group=>\(group\.group==='products'\)===supplies\)\};/);
   assert.match(inventory, /body\.innerHTML=content\(summary\(\),filter,view,'durable'\);/);
-  assert.match(suite, /ui\.inventoryContent\(ui\.G\.selectInventorySummary\(fresh\),inv\.filter,inv\.view,'durable'\)/);
+  // Build 241: My Suite is the Binder; Inventory is Today's sheet only, so the tab draws no second list.
+  assert.ok(!suite.includes('ui.inventoryContent('), 'My Suite no longer draws an Inventory part');
   // Since Build 240 the Supplies sheet draws its own checklist; its Treatment rows are still the products group.
   assert.match(inventory, /body\.innerHTML=suppliesContent\(s,view,open\);/);
   assert.match(inventory, /const products=s\.groups\.find\(group=>group\.group==='products'\)\?\.items\|\|\[\], count=ui\.suiteCounts\(g\)\.supplies;/);
@@ -70,7 +71,8 @@ test('My Vendors: a picture of the vendor\'s kind from the library, and one stat
   assert.match(drawers, /state==='no'\?'Not open yet':'Not started';/);
   assert.ok(!drawers.includes('su-check'), 'the second status line is gone');
   assert.match(drawers, /drawer\('My Vendors',ui\.suppliersContent\)/);
-  assert.match(suite, /\['suppliers','Vendors'\]/);
+  // Build 241: the Vendors part left My Suite; an older link to it opens this sheet.
+  assert.match(suite, /if\(id==='suppliers'\)return ui\.actions\.todaySuppliers\(\);/);
   assert.ok(drawers.includes("ui.G.setSupplierAccount(p,ui.K,target,next,ui.host.today(),name)"), 'the account answer is saved the same way as before');
 });
 

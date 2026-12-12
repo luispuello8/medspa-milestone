@@ -3221,6 +3221,72 @@ Lu: "cut lock ... greyscale them ... guided to click the Ultra Gentle and add it
 - **Example bills and closing card** (`companion/demo-guide.js`, new): `G.setCost` as her own estimates (rent 1200/mo, insurance 720/yr, license renewals 120/yr, website 16/mo; utilities skipped) once per demo; when the Money candle lights, a card from `G.profits` (treatment, price, minutes, leaves, breakEvenPerWeek, fixedMonthly) plus catalog counts, and `{ev:'done'}` to the page.
 - **/start**: `#try-done` shows her result under the app; the "dozen places" section (`.dz`, `#one-plan`) replaces Section 2 (One calm workspace) and Section 4 (the spreadsheet comparison); tracking demo-done, buy-dozen.
 
+### Claude | Build 241: My Suite is My Opening Binder with nine chapters; no engine change (December 12)
+
+**What it is.** Sections 7 and 8 of Luis's finalized direction: "My Suite should become the home of the interactive
+Opening Binder. Remove the existing four-tile navigation", "Service Safety lives inside the Opening Binder". The
+Binder of Build 235 had six dividers and sat behind a tile. It is the whole tab now, with the nine approved
+chapters. The contract is `docs/contracts/opening-binder.md`. Engine, guide, library and plan format are those of
+Build 240. Nothing new is saved.
+
+- `public/binder.js` (the model and the PDF, rewritten)
+  - `PARTS`: business, menu, money, space, safety, records, products, kit, roadmap. Each has a title and one plain
+    line (`about`). `MMBinder.parts` gives the ids.
+  - A chapter is `{ id, no, title, about, lines, open, more?, scripts?, note?, state, ok }`. The model has no `ready`
+    and no `total` any more: there is no count across chapters.
+  - `state` is a count the app already shows: "Ready" (business, menu, money: something in it, nothing open),
+    "3 still needed" (space, the measure of Today's Inventory card), "1 of 6 on file" (records), "0 of 2 accounts
+    open" (products), "10 of 37 steps done" (roadmap, `guide.roadmap.counts`). Safety takes the words Safety leads
+    with and is never `ok`; its `note` is `guide.safety.banner`.
+  - The old "Room and inventory" divider is split: what lasts is My Space, products are Products & Suppliers (with
+    the `guide.supplyList` count and her vendors). The old "Safety and records" divider is split: service records in
+    05, general records in 06. A record is in one chapter only.
+  - Vendor words are the Vendors sheet's own (Account open, Pending, Not open yet, Not started).
+  - The PDF: a page a chapter, `note` first, records as tick boxes, "03 · Cost of each item" on its own page.
+- `public/companion/suite-binder.js` (the screen, rewritten)
+  - Cover with Luis's words, one Export PDF, nine `<details class="bn-part" data-binder-part="id">`.
+  - 05 draws `ui.openingSafety(g, 'services')` under the banner line. 06 draws each record as a `ss-row` button with
+    `data-cx="safetyItem"`. 08 draws `ui.fieldKitGallery(g)` and the call messages.
+  - `GO`: the link under a chapter (`foundation`, `tab myMenu`, `tab money`, `todayInventory`, `todaySupplies`,
+    `todaySuppliers`, `binderRoad`). All are actions that existed, except `binderRoad`, which calls `ui.openRoad('')`.
+- `public/companion/my-suite.js` (rewritten, LF)
+  - Gone: `PANES`, the tiles, Ember's line, the standing line, the in-page Inventory and Vendors parts, `suiteGo`,
+    `suitePane`, the remembered pane. Kept: `records()`, `ui.suiteCounts`, `ui.suiteDone`. New: `ui.safetyWords(g)`.
+  - `ui.screens.suite` draws the Binder. Open chapters are remembered by id for the session, with the safety
+    sections, smaller folds and the safety view, as before.
+  - `ui.actions.suiteOpen(id, after)`: a chapter id opens that chapter in view. `'inventory'` and `'suppliers'` open
+    Today's sheets, so an older link is never a dead end.
+- `public/companion/inventory.js`: `ui.openingSafety(g, scope)`. With `'services'` the records fold is "Service
+  records and notes" and holds only her services' records (left out when she has none). The Safety sheet
+  (`todaySafety`, no scope) is unchanged; no screen links to it now.
+- `public/companion/task-detail.js`: `ui.safetyOverview(g, scope)`, the same scope.
+- `public/companion/search.js`: a license or insurance result opens chapter 06, a service record chapter 05.
+- `public/companion/ember-tour.js`: step t1 points at the Binder's cover ("Your Opening Binder is here. It fills in
+  as you plan."). Steps t2 and t3 are unchanged.
+- `public/companion/road-suite.css`: the tile styles (Builds 182 and 235) are removed; `bn-part` gets a second line,
+  a wrapping state, `bn-about`, `bn-links`, `bn-records`.
+- `public/companion.html`: `?v=241` on the eight files above.
+
+**Decisions I made (minor, per the brief).**
+
+- The chapter's one line promises only what the chapter shows. "Duration" became "visit times"; "Policies & Field
+  Kit" is "Field Kit", as Luis said.
+- The cover's "N of 6 parts ready" is gone. The direction says no invented readiness percentage, and a count of
+  ready chapters reads like one.
+- "Still open" is not repeated in 05 and 06: Safety's own card and each record's row already say it.
+- All chapters start closed. On a phone the nine names fit on about one and a half screens.
+
+**Tests changed on purpose.** `tests/binder-235.test.mjs` pinned six dividers, `ready` and `total`, the old vendor
+words and the old PDF pages; it now holds the nine chapters. `tests/today-workspace-238.test.mjs`: two pins of the
+in-page Inventory and Vendors in My Suite now pin the hand-off to Today's sheets. New: `tests/binder-241.test.mjs` (7).
+
+**Checks:** `npm test`, the Linen and Supplies candidate tests, release, guide and parts checks. Browser: 35 checks
+at 320, 390 and 1280 wide (see the contract, section 6). The Build 237 to 240 browser checks were run again against
+the new My Suite.
+
+**Not done.** A real phone. One PDF: the "My Opening Plan PDF" button on Today, Ember's step t3 and the demo's locked
+card still speak of two documents. That is the next build. `tests/browser/*.cjs` still describe the old tiles.
+
 ### Claude | Build 240: Supplies is one opening checklist with everyday suggestions; engine 1.8.52, plan format 16 (December 12)
 
 **What it is.** Luis said yes, for now, to one small saved list for suggested everyday supplies ("Yes sure for now

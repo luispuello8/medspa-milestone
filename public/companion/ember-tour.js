@@ -188,8 +188,8 @@
     {id:'d2', act:'road', at:'today', read:true, el:()=>$('.tw-work'),
       title:'This is your workspace.', text:'Four places you will use often: what you have, your supplies, your vendors and your calendar.'},
     // 6. My Suite
-    {id:'t1', act:'suite', at:'suite', read:true, el:()=>unionOf([$('.su-ember'), $('.su-stand')].filter(Boolean)),
-      title:'This is My Suite.', text:'Your safety checks, your room and your binder are here.'},
+    {id:'t1', act:'suite', at:'suite', read:true, el:()=>$('.bn-side'),
+      title:'This is My Suite.', text:'Your Opening Binder is here. It fills in as you plan.'},
     {id:'t2', act:'suite', at:'suite', el:()=>seenOne('.th-profile:not([open]) > summary'),
       title:'Your plan, on paper.', text:'I write down every choice you make. Tap your picture to get it.'},
     {id:'t3', act:'suite', at:'suite', read:true, el:()=>unionOf([...document.querySelectorAll('.th-profile[open] [data-cx=decisionLog], .th-profile[open] [data-cx=blueprint]')]),

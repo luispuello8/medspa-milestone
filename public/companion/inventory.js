@@ -389,8 +389,11 @@
     if(sheet)ui.host.closeThen(sheet,()=>ui.host.showTab('myMenu'));
     else ui.host.showTab('myMenu');
   };
-  ui.openingSafety=g=>{
+  /* Build 241: in the Binder, Service Safety (scope 'services') keeps the records her services bring; her license and
+     insurance are the next chapter. With no scope (the Safety sheet) every practice record is here, as before. */
+  ui.openingSafety=(g,scope)=>{
     const binder=g.safety.binder, expiring=g.safety.expiringProducts || [];
+    const own=scope==='services', held=g.safety.credentials.services.items.length>0;
     const reminders=expiring.length?'<section class="oi-group"><h3>Expiration reminders</h3>'+expiring.map(i=>button(i.name+' · '+i.expiryYm,'openingItem',i.id)).join('')+'</section>':'';
     const checks=binder.locked?'<p>Price a treatment in My Menu to see your safety rules.</p>'+button('Open My Menu','tab','myMenu'):
       ['before','during','after'].map(phase=>{
@@ -401,7 +404,7 @@
       }).join('') || '<p>No published checks match this menu yet.</p>';
     return '<div class="ss-workspace">'+safetyFocus(g)+reminders+'<div class="ss-sections fl-card fl-bento">'+
       '<details class="task-service" data-safety-section="checks"><summary>Today’s safety checks</summary>'+checks+'</details>'+
-      '<details class="task-service" data-safety-section="records"><summary>Practice records and notes</summary>'+ui.safetyOverview(g)+'</details>'+
+      (own&&!held?'':'<details class="task-service" data-safety-section="records"><summary>'+(own?'Service records and notes':'Practice records and notes')+'</summary>'+ui.safetyOverview(g,scope)+'</details>')+
       '<details class="task-service oi-safety-guide" data-safety-section="guide"><summary>Full safety guide</summary>'+ui.safety(g)+'</details></div></div>';
   };
   ui.actions.todaySafety=()=>{

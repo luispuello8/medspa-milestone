@@ -16,6 +16,44 @@
   },
   "builds": [
     {
+      "build": 241,
+      "date": "2026-12-12",
+      "by": "Claude",
+      "engine": "1.8.52",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "My Suite is My Opening Binder: nine chapters, Service Safety and Field Kit inside, the four tiles gone",
+      "review": "founder",
+      "whatsNew": [
+        "My Suite is My Opening Binder now. The four tiles are gone: Inventory, Supplies and Vendors open from Today.",
+        "The cover uses the approved words: \"Every decision. Every number. Every step.\" and \"Everything you've worked toward, together in one place.\"",
+        "Nine chapters that open in place: My Business, My Service Menu, My Financial Plan, My Space, Service Safety, Licenses & Insurance, Products & Suppliers, Field Kit, My Opening Roadmap.",
+        "Each chapter shows what her plan already says, then a link to the place where it is filled in: My Profile, My Menu, Money, Inventory, Supplies, Vendors, My Road.",
+        "Service Safety lives in chapter 05, with today's checks, the records her services bring and the full guide. A tick there counts the same as before.",
+        "Licenses & Insurance is chapter 06. Each record is a row; a tap opens the same sheet as before (To confirm, Asked, On file).",
+        "A few words beside each chapter say where it stands, with a count the app already shows: \"3 still needed\", \"1 of 6 on file\", \"10 of 37 steps done\". No score and no percentage. Service Safety is never called ready.",
+        "Export PDF makes one binder with the same nine chapters.",
+        "Nothing new is saved. The Binder only reads her plan. The engine is the same as Build 240."
+      ],
+      "known": [
+        "Not checked on a real phone.",
+        "Today still has the \"My Opening Plan PDF\" button. It folds into the Binder's Export PDF in the next build. The private Decision Log stays its own file.",
+        "Ember's tour still speaks of the Decision Log and the Opening Plan as two downloads. That changes with the one PDF.",
+        "Field Kit is chapter 08 with the pages and messages that exist today. There is no Policies chapter: no reviewed policy content exists yet.",
+        "The one-line words for an empty chapter are plain placeholders by Claude. ChatGPT can replace them.",
+        "The research in design/research (product, device and safety records) is not in the library. Each brand is checked against its source before it is promoted. Safety and legal guidance waits for a professional review.",
+        "Typed Field Kit details (links, hours, terms) are forgotten when the app closes. Remembering them on her device is still Luis's decision.",
+        "Her own everyday supplies as their own saved list still waits for Luis."
+      ],
+      "toTest": [
+        "Tap My Suite. Does it open on the Binder, with nine chapters?",
+        "Open 05 Service Safety and tick a check. Does the count beside the chapter go down?",
+        "Open 06 Licenses & Insurance, tap a record and choose On file. Does the row say On file?",
+        "Open 07, tap Open Vendors, then close it. Are you back in the Binder with the chapter still open?",
+        "Tap Export PDF. Does the file hold the nine chapters?"
+      ]
+    },
+    {
       "build": 240,
       "date": "2026-12-12",
       "by": "Claude",

@@ -162,8 +162,9 @@
       return;
     }
     if (a.kind === 'check-rules') {
-      // Build 165: Service Safety is My Suite's first part.
-      ui.actions.suiteOpen('safety', () => { if (a.id.startsWith('comp:')) ui.actions.safetyItem(a.id); });
+      // Build 241: Service Safety is chapter 05 of the Binder; her license and insurance records are chapter 06.
+      const general = (ui.guide().safety?.credentials?.general?.items || []).some(i => i.id === a.id);
+      ui.actions.suiteOpen(general ? 'records' : 'safety', () => { if (a.id.startsWith('comp:')) ui.actions.safetyItem(a.id); });
       return;
     }
     if (a.kind === 'open-tab') {

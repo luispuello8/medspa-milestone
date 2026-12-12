@@ -126,8 +126,9 @@
     });
     return sheet;
   };
-  ui.safetyOverview=g=>{
-    const c=g.safety.credentials, items=c.services.items.concat(c.general.items);
+  // scope 'services' (Build 241, the Binder's Service Safety chapter): only the records her services bring.
+  ui.safetyOverview=(g,scope)=>{
+    const c=g.safety.credentials, items=scope==='services'?c.services.items:c.services.items.concat(c.general.items);
     function row(i){
       const answers=ui.G.hasMilestoneQuestions(i.id)?ui.G.milestoneAnswers(g,i.id)?.questions:[];
       const next=answers?.find(q=>q.active && q.state==='open');
