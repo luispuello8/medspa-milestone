@@ -52,7 +52,7 @@ test('the page starts each sample on the visits that cover its bills', () => {
   for (const id of Object.keys(P.SCENARIOS)) {
     const sample = P.SCENARIOS[id].services.map(s => s.weeklyVisits), v = P.start(id), plan = P.mini(id, v);
     assert.ok(plan.net >= 0, id + ' opens with its bills covered');
-    assert.equal(plan.visitsPerWeek, plan.coverPerWeek, id + ': the visits it opens on are the visits the answer card names');
+    assert.equal(plan.visitsPerWeek, plan.coverPerWeek, id + ': the visits it opens on are exactly the visits that cover its bills');
     v.forEach((n, i) => {
       assert.ok(n >= sample[i], id + ': never fewer visits than the sample');
       if (n === sample[i]) return;
@@ -64,7 +64,10 @@ test('the page starts each sample on the visits that cover its bills', () => {
   assert.equal(P.start('nope'), null);
   const html = readFileSync(new URL('../public/start.html', import.meta.url), 'utf8');
   assert.match(html, /MMStartPlan\.start\(id\)/, 'the page takes its starting visits from the shared file');
-  assert.doesNotMatch(html, /Plan visits by/, 'the sliders ask the question the answer card answers');
+  assert.doesNotMatch(html, /Plan visits by/, 'the sliders ask a question: How many visits a week?');
+  assert.doesNotMatch(html, /data-ans|ans-card/, 'Build 231: no answer cards; the result is profit and bills');
+  assert.match(html, /<div class="net-label">Estimated monthly profit<\/div>/);
+  assert.doesNotMatch(html, /#bills-box\.closed\{display:none\}/, 'the monthly bills row is always in view');
 });
 
 test('her three steps follow what she tapped, and say why', () => {

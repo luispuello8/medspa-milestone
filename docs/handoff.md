@@ -3221,6 +3221,22 @@ Lu: "cut lock ... greyscale them ... guided to click the Ultra Gentle and add it
 - **Example bills and closing card** (`companion/demo-guide.js`, new): `G.setCost` as her own estimates (rent 1200/mo, insurance 720/yr, license renewals 120/yr, website 16/mo; utilities skipped) once per demo; when the Money candle lights, a card from `G.profits` (treatment, price, minutes, leaves, breakEvenPerWeek, fixedMonthly) plus catalog counts, and `{ev:'done'}` to the page.
 - **/start**: `#try-done` shows her result under the app; the "dozen places" section (`.dz`, `#one-plan`) replaces Section 2 (One calm workspace) and Section 4 (the spreadsheet comparison); tracking demo-done, buy-dozen.
 
+### Claude | Build 231: sales page, the answer cards are removed; profit and monthly bills (December 11)
+
+**Sales page only: `public/start.html`. Engine 1.8.50, guide 50, library 19: all unchanged.**
+
+**Why.** Lu, on the Build 230 picture: "just remove the card in the middle and lets just focus on the monthly expense and your profit that is it", then "everything else you can build".
+
+- **Removed** (Builds 224, 225, 228, 230): the answer cards in the result box ("Before you sign anything": Before you open, Before the lease, the locked Before the machine), their "See it in the app" pictures, the "Sample numbers" line and the "See the sample bills" link. With them: the `.ans*` styles, `ANSWERS`, `ANSWER_PEEK`, `renderAnswers()`, `answerLocked()` (and its `buy-answer_locked` funnel name), the open-together listener, `BILL_ICONS` / `billIcon()` (only the cards used them), and `images/start/tour/week4.webp` (made for the card one build earlier).
+- **The result is two numbers.** The banner label is "Estimated monthly profit" (was "What you'd have left each month"), the app's own wording, to pair with the row under it. `#bills-box` is always in view again as a row, "Estimated monthly bills $1,513/mo", and a tap opens the list (the rule `#bills-box.closed{display:none}` from Build 224 is gone; `.closed` only folds the list, as before 224).
+- **One line keeps the card's point**: until she moves a slider, the line under the profit reads "4 visits a week cover your bills. Drag a slider to see more." (phones: without the second sentence). After a move it is the old pair: "Bills covered! ..." or "Need $X more a month ...".
+- Unchanged from Build 230: samples open on the visits that cover their bills (`MMStartPlan.start`), and the heading "How many visits a week?" with her total.
+- Test: `tests/mini-plan.test.mjs` also asserts no answer card markup, the new label, and that the bills row is not hidden.
+
+**Checked (Edge, the worktree page over the test site, 320 / 390 / 768 / 1280):** no cards; profit, bills, question, sliders in that order; the bills row opens and folds; one visit fewer gives -$248; six a week; Boutique and Advanced; "How your profit adds up"; no sideways scroll; no page errors. 60 checks pass.
+
+**Open:** `q-landlord.webp` and the frosted use of `app-to-open.webp` are no longer referenced by this part of the page (the files stay; other sections use `app-to-open`). `tests/browser/start-page.cjs` is still the old script.
+
 ### Claude | Build 230: sales page, the numbers open on the answer (December 11)
 
 **Sales page only: `public/start.html`, `public/start-scenarios.js`, one new picture. Engine 1.8.50, guide 50, library 19: all unchanged.**

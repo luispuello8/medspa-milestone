@@ -16,6 +16,35 @@
   },
   "builds": [
     {
+      "build": 231,
+      "date": "2026-12-11",
+      "by": "Claude",
+      "engine": "1.8.50",
+      "guide": "2026-12-11.guide.50",
+      "library": "2026-12-11.library.19",
+      "title": "Sales page: the card in the middle is gone. The numbers are your monthly bills and your profit",
+      "review": "founder",
+      "whatsNew": [
+        "Sales page (/start), the numbers part (Lu: \"just remove the card in the middle and lets just focus on the monthly expense and your profit\"): the Before you open card, its app picture, and the lease and machine cards are removed.",
+        "Two numbers now: Estimated monthly profit on top (+$186 a month for Solo), and Estimated monthly bills right under it ($1,513 a month). Tap the bills row to see the 7 bills.",
+        "One line under the profit keeps what the card said: \"4 visits a week cover your bills.\"",
+        "The rest is as in Build 230: \"How many visits a week?\" with a big 4, and sliders that start there."
+      ],
+      "known": [
+        "The top label changed from \"What you'd have left each month\" to \"Estimated monthly profit\", to pair with \"Estimated monthly bills\". It is the app's own wording.",
+        "Boutique and Advanced no longer show the lease and locked machine cards. They show the same two numbers.",
+        "Solo has three treatments, so the 4 is split 2, 1 and 1.",
+        "Checked in Edge at 320, 390, 768 and 1280 wide. Not yet seen on a real phone.",
+        "The free plan still cannot send on test until the test address is added to Turnstile (on Lu's list)."
+      ],
+      "toTest": [
+        "Open /start and go to the numbers. You should see the green profit, then the monthly bills row, then the sliders. No card in the middle.",
+        "Tap the monthly bills row. The 7 bills should open. Tap again to fold them.",
+        "Tap minus once on Signature Facial. The profit should turn rose, -$248.",
+        "Tap Boutique, then Advanced. Each should open green with its own bills total."
+      ]
+    },
+    {
       "build": 230,
       "date": "2026-12-11",
       "by": "Claude",
