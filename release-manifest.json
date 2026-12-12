@@ -16,6 +16,34 @@
   },
   "builds": [
     {
+      "build": 229,
+      "date": "2026-12-11",
+      "by": "Claude",
+      "engine": "1.8.50",
+      "guide": "2026-12-11.guide.50",
+      "library": "2026-12-11.library.19",
+      "title": "Sales page: fresh pictures of today's app in the first screen and the visits answer",
+      "review": "founder",
+      "whatsNew": [
+        "Sales page (/start): the eleven app pictures in the first screen are new, taken today in one sitting from the demo a visitor walks.",
+        "They show the app as it is now: the photo at the top right, and the Signature facial at $120 that the demo makes. The old ones said Acne-focused facial at $150.",
+        "The Before you open card uses the same new picture: A typical week, Signature facial, 5 a week.",
+        "Nothing else on the page moved. Same order, same words, same tour steps."
+      ],
+      "known": [
+        "The other app pictures on the page (What it does, the plan demo in the dark part, the lease card) are from earlier builds. Where the top of the app shows, it is the old order. A fresh set is a later round.",
+        "The profit numbers in the pictures changed with the treatment: $1,217.05 a month at 5 visits a week, up to $3,747.05 at 10. Sample numbers, straight from the app.",
+        "The app itself is unchanged: same engine, guide and library as Build 227.",
+        "Checked in Edge at 390 and 1280 wide. Not yet seen on a real phone.",
+        "The free plan still cannot send on test until the test address is added to Turnstile (on Lu's list)."
+      ],
+      "toTest": [
+        "Open /start. Watch the phones at the top play through. The menu should say Signature facial, $120.",
+        "Tap the dots under the phones. Each step should show a sharp picture, no blank phone.",
+        "In the numbers part, open See it in the app on the Before you open card. It should show A typical week with Signature facial."
+      ]
+    },
+    {
       "build": 228,
       "date": "2026-12-11",
       "by": "Claude",

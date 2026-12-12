@@ -3221,6 +3221,18 @@ Lu: "cut lock ... greyscale them ... guided to click the Ultra Gentle and add it
 - **Example bills and closing card** (`companion/demo-guide.js`, new): `G.setCost` as her own estimates (rent 1200/mo, insurance 720/yr, license renewals 120/yr, website 16/mo; utilities skipped) once per demo; when the Money candle lights, a card from `G.profits` (treatment, price, minutes, leaves, breakEvenPerWeek, fixedMonthly) plus catalog counts, and `{ev:'done'}` to the page.
 - **/start**: `#try-done` shows her result under the app; the "dozen places" section (`.dz`, `#one-plan`) replaces Section 2 (One calm workspace) and Section 4 (the spreadsheet comparison); tracking demo-done, buy-dozen.
 
+### Claude | Build 229: sales page, fresh pictures of today's app (December 11)
+
+**Sales page only: `public/start.html` and `public/images/start/tour/*.webp`. Engine 1.8.50, guide 50, library 19: all unchanged.**
+
+**Why.** Build 227 renamed the facials and moved the photo to the top right, and since Build 220 the visitor demo makes a Signature facial at $120. The first screen pictures were from Build 216: "Acne-focused facial" at $150, the old top bar. The page promises real screens, so they are retaken.
+
+- Eleven pictures, one sitting, on the live test demo (`/companion?sample=1&demo=1&fresh=1&bar=0`): the demo walked the way a visitor walks it (Face Reality, Ultra Gentle Gel Cleanser, Add Signature facial at $120 for 60 minutes), practice name Skyn Haven, Money marked reviewed so My Road shows three candles. Then My Road, Services, My Menu, Money To open, Profits at 5 to 10 visits a week, My Suite. 600 by 1298 webp, same names as before: `menu, open, p0 to p5, road, services, suite`.
+- `start.html`: the pictures are asked for with `?v=229` (three tags, the tour's `V`, and `ANSWER_PEEK.open`). The My Menu alt text now says a signature facial at 120 dollars. Nothing else changed: the layout under the top bar is the same, so the tap marker on the plus button and the answer card's window (`pos: "0 60.5%"`) still fit.
+- Not retaken: `app-to-open`, `app-today`, `app-suite-b`, `app-safety`, `q-landlord`, `plan/*`, `app-demo-poster`. They come from other sittings and still show the old top bar where it is in view.
+
+**Checked (Edge, the worktree page and pictures over the test site, 390 and 1280):** six tour steps, every picture in every step loaded, the page asks for `v=229` only, the answer card picture loads, no page errors. Unit tests and the release check pass.
+
 ### Claude | Build 228: sales page, the founder story as a plum band; the visits answer shows the visits screen (December 11)
 
 **Sales page only (`public/start.html`). Engine 1.8.50, guide 50, library 19: all unchanged. Nothing in the app changed.**

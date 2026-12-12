@@ -808,14 +808,14 @@
           <div class="fs-show">
             <div class="fs-phones" id="fs-phones">
               <figure class="fs-ph fs-side fs-left"><div class="fs-reel" data-slot="l" aria-hidden="true">
-                <img class="on" data-f="menu" src="/images/start/tour/menu.webp?v=216" width="600" height="1298" alt="" decoding="async">
+                <img class="on" data-f="menu" src="/images/start/tour/menu.webp?v=229" width="600" height="1298" alt="" decoding="async">
               </div></figure>
               <figure class="fs-ph fs-mid"><div class="fs-reel" data-slot="m">
-                <img class="on" data-f="road" src="/images/start/tour/road.webp?v=216" width="600" height="1298" alt="My Road in the app: candles lit for Services, Menu and Money" fetchpriority="high">
+                <img class="on" data-f="road" src="/images/start/tour/road.webp?v=229" width="600" height="1298" alt="My Road in the app: candles lit for Services, Menu and Money" fetchpriority="high">
                 <span class="fs-tap" id="fs-tap"></span>
               </div></figure>
               <figure class="fs-ph fs-side fs-right"><div class="fs-reel" data-slot="r" aria-hidden="true">
-                <img class="on" data-f="p0" src="/images/start/tour/p0.webp?v=216" width="600" height="1298" alt="" decoding="async">
+                <img class="on" data-f="p0" src="/images/start/tour/p0.webp?v=229" width="600" height="1298" alt="" decoding="async">
               </div></figure>
             </div>
             <div class="fs-ctl" id="fs-ctl" role="group" aria-label="App tour">
@@ -1605,7 +1605,7 @@
     const ANSWERS = { solo: ["open"], boutique: ["open", "lease"], advanced: ["open", "lease", "machine"] };
     const ANSWER_PEEK = {
       /* Build 228: this card answers in visits a week, so the picture is the same real screen lower down, on "A typical week" and the visits slider. */
-      open: { img: "/images/start/tour/p0.webp", pos: "0 60.5%", alt: "The app’s Money screen, on Profits: visits a week for one treatment", title: "Plan your visits a week", line: "In Money › Profits, slide your visits and see what you keep." },
+      open: { img: "/images/start/tour/p0.webp?v=229", pos: "0 60.5%", alt: "The app’s Money screen, on Profits: visits a week for one treatment", title: "Plan your visits a week", line: "In Money › Profits, slide your visits and see what you keep." },
       lease: { img: "/images/start/q-landlord.webp", pos: "0 82%", alt: "A suite’s tour questions in the app", title: "Compare suites before you sign", line: "Tour questions, with the landlord’s answers." },
       machine: { img: "/images/start/app-to-open.webp", pos: "0 27%" }
     };
@@ -2050,7 +2050,7 @@
     (function () {
       var root = document.getElementById("top");
       if (!root) return;
-      var BASE = "/images/start/tour/", V = ".webp?v=216";
+      var BASE = "/images/start/tour/", V = ".webp?v=229";
       var STEPS = [
         { l: "menu",     m: ["road"],     r: "p0",    t: "My Road",  s: "A candle lights for each part you finish." },
         { l: "road",     m: ["services"], r: "menu",  t: "Services", s: "Pick what you want to offer." },
@@ -2061,7 +2061,7 @@
       ];
       var ALT = {
         services: "Services in the app: her service vision, opening with facials",
-        menu: "My Menu in the app: the Skyn Haven treatment menu, an acne-focused facial at 150 dollars",
+        menu: "My Menu in the app: the Skyn Haven treatment menu, a signature facial at 120 dollars",
         open: "Money in the app: what it costs to open, with estimates filled in",
         p0: "Money in the app: estimated monthly profit at 5 visits a week",
         p5: "Money in the app: estimated monthly profit at 10 visits a week",
