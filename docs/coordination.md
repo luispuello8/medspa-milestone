@@ -126,8 +126,10 @@ into this list.
   ChatGPT's pictures and words. Build 240 finished Supplies as one checklist (workstream 2). Build 241 made My Suite
   the Opening Binder: nine chapters, Service Safety (05) and the Field Kit (08) inside, the four tiles gone. The
   contract is `docs/contracts/opening-binder.md`.
-- **Next:** one PDF (the Opening Plan PDF folds into the Binder's export; the private Decision Log stays separate).
-  Then the sweep.
+  Build 242 made it one PDF: the Opening Plan PDF is retired, the Binder's export holds what it held, and the
+  private Decision Log stays its own file.
+- **Next:** the sweep: wording ("supplier" to "vendor" where a screen still says it), Ember's tour, the empty
+  My Calendar week, the stale browser tests, then pictures.
 - **Order:** Today's four workspace cards (Inventory, Supplies, Vendors, My Calendar), with the week strip and the
   My Suite card removed. Vendors (the existing Suppliers screen, header "My Vendors", one status per vendor).
   My Calendar as its own place. Inventory groups. Supplies (workstream 2). My Suite becomes My Opening Binder with
@@ -157,6 +159,17 @@ into this list.
    example `vision:prod:skinpen-precision-kit`), so I can check each against a real plan before wiring it.
 
 ## Log
+
+**December 12, 2026, Claude, Build 242.** One PDF. What changes for you:
+
+- A picture or a line that names "My Opening Plan", "Opening Plan PDF" or "Launch Blueprint" is out of date. The
+  one document is **My Opening Binder**. The private one is still **My Decision Log**.
+- The PDF now has a cover and a contents page, and ends with "Steps still open". If you design a cover or a page
+  style for it, the builder is `public/launch-pdf.js` (`cover`, `contents`, `box`, `check`, `message`, `sub`
+  blocks); the Binder's pages are put together in `pdf()` in `public/binder.js`.
+- Share PDF sits beside Export PDF where the browser can share a file. Words for both are in `suite-binder.js`.
+- Service Safety in the PDF prints the daily checks with the guide's own note and source. I added no words to
+  them. Any change to those words goes through the reviewed guide, as before.
 
 **December 12, 2026, Claude, Build 241.** My Suite is the Opening Binder. What you can rely on:
 

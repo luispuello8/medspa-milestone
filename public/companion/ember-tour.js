@@ -192,8 +192,8 @@
       title:'This is My Suite.', text:'Your Opening Binder is here. It fills in as you plan.'},
     {id:'t2', act:'suite', at:'suite', el:()=>seenOne('.th-profile:not([open]) > summary'),
       title:'Your plan, on paper.', text:'I write down every choice you make. Tap your picture to get it.'},
-    {id:'t3', act:'suite', at:'suite', read:true, el:()=>unionOf([...document.querySelectorAll('.th-profile[open] [data-cx=decisionLog], .th-profile[open] [data-cx=blueprint]')]),
-      title:'Download them any time.', text:'Decision Log: your choices.\nOpening Plan: your steps.\nThey grow as you go.'}
+    {id:'t3', act:'suite', at:'suite', read:true, el:()=>unionOf([...document.querySelectorAll('.th-profile[open] [data-cx=decisionLog], .th-profile[open] [data-cx=binderPdf]')]),
+      title:'Download them any time.', text:'Decision Log: your choices.\nOpening Binder: your whole plan.\nThey grow as you go.'}
   ];
   // Somewhere else: Ember points at the tab the act lives on.
   const away=act=>({id:'go-'+act, act, dot:act==='demo-menu' ? 'menu' : act==='demo-money' ? 'money' : undefined, el:()=>seenOne('nav [data-v="'+HOME[act]+'"]'),

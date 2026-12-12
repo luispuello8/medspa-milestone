@@ -14,7 +14,8 @@
    - Everything off that path stays on screen in greyscale with a small lock (PATH below). A tap says what it holds
      in the full app, with numbers read from the app's own catalog, and offers "Get the app · $89".
    - A thin bar on top: "Example practice" and "Get the app · $89" (not with ?bar=0, where the page draws its own).
-   - The Opening Plan PDF, the Decision Log PDF and My Practice are locked the same way.
+   - The Opening Binder PDF (its export and its share, Build 242), the Decision Log PDF and My Practice are locked
+     the same way. The Binder itself stays open to read.
    - Inside the sales page (an iframe), it tells the page what she does (ready, tab, locked, buy, done), so the page
      can track it and open checkout. Opened on its own, the buy button goes to /start.
    demo-guide.js (after the app) adds the example bills and the closing card (after her client menu). This file must load before companion.js. */
@@ -64,7 +65,7 @@
   function lockOf(el) {
     if (!el || !el.closest) return null;
     var b, id;
-    if ((b = el.closest('[data-cx="blueprint"]'))) return { key: 'blueprint', btn: b, card: b, title: 'Your Opening Plan PDF', text: 'In the full app, your Opening Plan writes itself from every choice you make: services, menu, money, road and safety. Print it or share it.' };
+    if ((b = el.closest('[data-cx="binderPdf"],[data-cx="binderShare"]'))) return { key: 'binder', btn: b, card: b, title: 'Your Opening Binder PDF', text: 'In the full app, your Opening Binder writes itself from every choice you make: services, menu, money, road and safety. Print it or share it.' };
     if ((b = el.closest('[data-cx="decisionLog"]'))) return { key: 'decisionLog', btn: b, card: b, title: 'Your Decision Log PDF', text: 'In the full app, every decision and every answer you get from a landlord or supplier is kept with its date, ready to print.' };
     if ((b = el.closest('[data-cx="tab"][data-id="practice"]'))) return { key: 'practice', btn: b, card: b, title: 'My Practice', text: 'In the full app, your practice page keeps your opening guide, brand kit, documents and an online copy of your plan.' };
     if ((b = el.closest('[data-v-action="service"],[data-v-action="status-add"]')) && (id = b.getAttribute('data-v-id')) && id !== PATH.service)

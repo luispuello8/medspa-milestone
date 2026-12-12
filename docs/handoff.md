@@ -3221,6 +3221,71 @@ Lu: "cut lock ... greyscale them ... guided to click the Ultra Gentle and add it
 - **Example bills and closing card** (`companion/demo-guide.js`, new): `G.setCost` as her own estimates (rent 1200/mo, insurance 720/yr, license renewals 120/yr, website 16/mo; utilities skipped) once per demo; when the Money candle lights, a card from `G.profits` (treatment, price, minutes, leaves, breakEvenPerWeek, fixedMonthly) plus catalog counts, and `{ev:'done'}` to the page.
 - **/start**: `#try-done` shows her result under the app; the "dozen places" section (`.dz`, `#one-plan`) replaces Section 2 (One calm workspace) and Section 4 (the spreadsheet comparison); tracking demo-done, buy-dozen.
 
+### Claude | Build 242: one Opening Binder, one PDF; the Opening Plan PDF is retired; no engine change (December 12)
+
+**What it is.** Section 9 of Luis's finalized direction: "Retire the separate My Opening Plan PDF as a standalone
+customer-facing document. Consolidate the existing Opening Plan and Opening Binder exports into one professional
+Opening Binder", with his later line "Keep the private Decision Log and its export separate". The contract is
+`docs/contracts/opening-binder.md`, section 5. Engine, guide, library and plan format are those of Build 240.
+Nothing new is saved.
+
+**Review before consolidating (he asked for it).** I built both PDFs from one plan and compared them line by line.
+Two things only the Opening Plan PDF held: which costs it marked "Pending quote", and her daily safety checks by
+name. Both are in the Binder now. Privacy: the Opening Plan PDF could take `privatePages`, but nothing passed them;
+the Decision Log has its own pages (`G.decisionLogPages`) and its own file. The Binder reads none of it.
+
+- `public/binder.js`
+  - Model: `tagline` (the cover words, one copy for screen and PDF). Chapter 03 gets `waiting`
+    (`{ label: 'Costs that still need an amount', lines: [To open (n), Monthly (n)] }`): names from
+    `guide.money.verified` lines with `evidence: 'needed'`. This is the one place the file opens the money record,
+    and it reads labels only. Chapter 05 gets `checks` (`guide.safety.binder.rules`: title, note, source label) in
+    place of the old count line. Chapter 09 gets `steps`: `guide.tiles` order, items that are on her road, not done
+    and not set aside.
+  - PDF: a `cover` page, an "Inside your binder" page (a `contents` block; `{{bnmoney}}` becomes that page's
+    number, so page ids are letters only), a page a chapter, "03 · Cost of each item" (item costs, then the waiting
+    costs), "09 · Steps still open" (a `sub` heading a part, a `check` a step). The closing note is on the last page.
+- `public/companion/suite-binder.js`
+  - `pdfNow()` makes the file once for both buttons. `binderPdf` saves it. New `binderShare` hands a `File` to
+    `navigator.share`; closing the sheet (`AbortError`) is silent, any other failure says "Sharing did not work
+    here. Use Export PDF."
+  - `shareable()` asks `navigator.canShare` with a PDF file; Share PDF is drawn only when it says yes.
+  - Chapter 03 draws the `waiting` fold under "Cost of each item". The screen does not draw `checks` (the Safety
+    screen shows them) or `steps` (chapter 09 links to My Road).
+- `public/companion/today.js`: the profile menu entry is `data-cx="binderPdf"`, "My Opening Binder PDF".
+- Retired: `ui.actions.blueprint` (`connected-records.js`), `ui.blueprintFiles` (`launch-actions.js`),
+  `ui.blueprintCard` (`connected-milestone.js`, it had no caller), `downloadBlueprint` (`companion.js`), and the
+  `/blueprint-pdf.js` tag in `companion.html`.
+- Words: `ember-tour.js` step t3 ("Opening Binder: your whole plan.", ringed on the new entry),
+  `launch-guideposts.js` ("Your Opening Binder in My Suite holds your whole plan."), `demo-mode.js` and
+  `demo-mode.css` (the lock is on `binderPdf` and `binderShare`).
+- `public/companion/road-suite.css`: `bn-actions` (one row), `bn-share` (outlined, 50 px).
+- `public/companion.html`: `?v=242` on every file above.
+
+**Left alone on purpose.** `engine/parts/blueprint.js` (the Binder is built from `guide.blueprint`),
+`G.blueprintText`, `public/blueprint-pdf.js` (the Worker imports it; two tests use it, one of them to prove nothing
+was lost) and the Worker route `/api/plan/blueprint-email`. No screen calls that route now. It would mail the old
+document, so it has to move to the Binder or go before saved-plan email is switched on. It needs the vendor and
+safety words on the server (`ui.supplierNames`, `ui.supplierAccount`, `ui.safetyLead` live in screen files).
+
+**Decisions I made (minor, per the brief).**
+
+- The menu entry exports in one tap. The Binder is its own preview, so a second preview sheet would be a layer.
+- Share PDF replaces "Email PDF". On a phone the share sheet covers mail, messages, print and Files.
+- "Print" and "Download text" are not offered on their own.
+- The cover shows her opening day and state, two short facts she gave. No candles and no progress picture on it.
+- Steps print as empty boxes even if a daily check was ticked today: paper is for her own ticks.
+- The demo locks the Binder's export and share, as it locked the Opening Plan PDF. The Binder reads freely there.
+
+**Tests changed on purpose.** `tests/binder-235.test.mjs`: the PDF's page list (cover, contents, steps page), the
+daily checks as `checks`, "opens the money record once, for names, never an amount" in place of "never opens it",
+and the word check ignores the engine field `i.required`. `tests/binder-241.test.mjs`: the cover line is read from
+the model. New: `tests/one-pdf-242.test.mjs` (8).
+
+**Checks:** `npm test`, the Linen and Supplies candidate tests, release, guide and parts checks. Browser: 27 new
+checks at 320, 390 and 1280 wide, and the Build 237 to 241 checks again.
+
+**Not done.** A real phone (Share PDF most of all). The server route above. `tests/browser/*.cjs` are still stale.
+
 ### Claude | Build 241: My Suite is My Opening Binder with nine chapters; no engine change (December 12)
 
 **What it is.** Sections 7 and 8 of Luis's finalized direction: "My Suite should become the home of the interactive

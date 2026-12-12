@@ -5,6 +5,8 @@
 // renderer as the Launch Blueprint.
 // Build 241: nine chapters (the founder's finalized direction). The room part became My Space (what lasts) and
 // Products & Suppliers; records became Service Safety and Licenses & Insurance. tests/binder-241.test.mjs holds the rest.
+// Build 242: this PDF is the one document she exports (tests/one-pdf-242.test.mjs). It opens with a cover and a contents
+// page, lists her daily checks by name, and closes with her open steps.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -50,8 +52,12 @@ test('the financial plan and the menu are the engine\'s own lines, word for word
   const early = guide(lockedMenu()), em = B.model(early, {});
   assert.equal(part(em, 'money').more, undefined);
   assert.deepEqual(part(em, 'money').lines.map(pair), section(early, 'money').lines.map(l => pair({ label: l.label, value: String(l.value) })));
-  /* The file holds no sums of its own: it never opens the money record, only the finished blueprint. */
-  assert.ok(!/\b(g|guide)\.money\b/.test(src), 'binder.js does not read guide.money');
+  /* The file holds no sums of its own. Since Build 242 it opens the money record in one place, for the names of the
+     costs that still need an amount, and never for an amount. */
+  const code = src.slice(src.indexOf('(function'));
+  assert.equal((code.match(/\b(g|guide)\.money\b/g) || []).length, 1, 'binder.js opens guide.money once');
+  assert.match(code, /const book = obj\(obj\(g\.money\)\.verified\);/);
+  assert.ok(!/\.(amount|paid|remaining|unknown)\b/.test(code), 'and reads no amount from it');
   assert.ok(!/\.money\b|Math\.|reduce\(/.test(view), 'the screen part works nothing out');
 });
 
@@ -115,7 +121,8 @@ test('records show what is on file, what is not, and what does not apply, in Saf
   assert.deepEqual(made.lines.map(pair), ['License: On file · renews June 1, 2027', 'Insurance: To confirm', 'Facility license: Does not apply']);
   assert.deepEqual(made.lines.map(l => l.done), [true, false, false]);
   assert.deepEqual(made.open, ['1 record to confirm']); assert.equal(made.state, '1 of 2 on file'); assert.equal(made.ok, false);
-  assert.deepEqual(svc.lines.map(pair), ['Sharps pickup: Does not apply', 'Device training: To confirm', 'Daily safety checks: 2 checks matched to your menu']);
+  assert.deepEqual(svc.lines.map(pair), ['Sharps pickup: Does not apply', 'Device training: To confirm']);
+  assert.equal(svc.checks.length, 2, 'her daily checks are listed one by one (Build 242)');
   assert.deepEqual(svc.open, ['1 service record to confirm']);
   /* Service Safety is never called ready: it says what Safety says, and carries the guide's own line. */
   assert.equal(svc.state, '2 checks left'); assert.equal(svc.ok, false); assert.equal(svc.note, 'A guide, not legal advice.');
@@ -133,8 +140,9 @@ test('the field kit holds only the messages her own road already wrote', () => {
   assert.equal(new Set(kit.scripts.map(s => s.id)).size, kit.scripts.length);
   for (const s of kit.scripts) assert.ok(!/\{[a-zA-Z]+\}/.test(s.message), 'the message is filled in: ' + s.id);
   assert.equal(B.asksLabel, 'Make sure the reply covers');
-  /* No advice is written in the two files: nothing a founder could read as an order, and no em dash. */
-  for (const text of [src.slice(src.indexOf('(function')), view.slice(view.indexOf('(function'))]) {
+  /* No advice is written in the two files: nothing a founder could read as an order, and no em dash. (The engine's
+     own field `required`, read once to list her open steps, is a name in code, not a word she sees.) */
+  for (const text of [src.slice(src.indexOf('(function')).replace(/\bi\.required\b/g, ''), view.slice(view.indexOf('(function'))]) {
     assert.ok(!/\bmust\b|\brequired\b/i.test(text)); assert.ok(!text.includes('\u2014'));
   }
 });
@@ -145,7 +153,7 @@ test('reading the Binder changes nothing in her plan', () => {
   assert.deepEqual(p, before); assert.equal(JSON.stringify(g), frozen);
 });
 
-test('Export PDF is the same nine chapters, drawn by the renderer the Launch Blueprint uses', () => {
+test('Export PDF is a cover, a contents page and the same nine chapters, drawn by the app\'s own renderer', () => {
   const g = guide(edit(sync(lockedMenu()), BED, { owned: true, whereStatus: 'at_home' })), m = binder(g, [{ name: 'Face Reality', state: 'pending' }]);
   const bytes = B.pdf(g, m);
   assert.equal(Buffer.from(bytes.slice(0, 5)).toString('latin1'), '%PDF-');
@@ -153,15 +161,16 @@ test('Export PDF is the same nine chapters, drawn by the renderer the Launch Blu
   globalThis.MMPdf.buildGuide = model => { sent = model; return real(model); };
   try { B.pdf(g, m); } finally { globalThis.MMPdf.buildGuide = real; }
   assert.equal(sent.documentLabel, 'My Opening Binder');
-  assert.deepEqual(sent.pages.map(p => p.title), ['01 · My Business', '02 · My Service Menu', '03 · My Financial Plan', '03 · Cost of each item', '04 · My Space', '05 · Service Safety', '06 · Licenses & Insurance', '07 · Products & Suppliers', '08 · Field Kit', '09 · My Opening Roadmap']);
-  const by = Object.fromEntries(sent.pages.map(p => [p.title.slice(0, 2) + (p.id.endsWith('b') ? 'b' : ''), p.blocks]));
-  assert.deepEqual(by['03'].filter(b => b.type === 'box').map(b => b.label + ': ' + b.text).concat(by['03b'].map(b => b.text)), section(g, 'money').lines.map(l => l.label + ': ' + l.value));
+  assert.deepEqual(sent.pages.map(p => p.title), ['My Opening Binder', 'Inside your binder', '01 · My Business', '02 · My Service Menu', '03 · My Financial Plan', '03 · Cost of each item', '04 · My Space', '05 · Service Safety', '06 · Licenses & Insurance', '07 · Products & Suppliers', '08 · Field Kit', '09 · My Opening Roadmap', '09 · Steps still open']);
+  const key = { bnmoneymore: '03b', bnroadmapsteps: '09b' };
+  const by = Object.fromEntries(sent.pages.filter(p => /^\d\d/.test(p.title)).map(p => [key[p.id] || p.title.slice(0, 2), p.blocks]));
+  assert.deepEqual(by['03'].filter(b => b.type === 'box').map(b => b.label + ': ' + b.text).concat(by['03b'].filter(b => !b.type).map(b => b.text)), section(g, 'money').lines.map(l => l.label + ': ' + l.value));
   assert.ok(!by['04'].some(b => /\$/.test((b.label || '') + ' ' + b.text)), 'no price on the space page');
   assert.ok(!by['07'].some(b => /\$/.test((b.label || '') + ' ' + b.text)), 'no price on the products page');
   assert.equal(by['05'][0].text, g.safety.banner, 'the safety page opens with the guide\'s own line');
   assert.ok(by['06'].filter(b => b.type === 'check').length >= 5 && by['06'].filter(b => b.type === 'check').every(b => b.done === false), 'records print as boxes she can tick');
   assert.equal(by['08'].filter(b => b.type === 'message').length, part(m, 'kit').scripts.length);
-  assert.deepEqual(by['09'].filter(b => b.type === 'box').map(b => b.label + ': ' + b.text), section(g, 'roadmap').lines.map(l => l.label + ': ' + l.value).concat(['About this binder: ' + by['09'].at(-1).text]), 'the roadmap page is the engine\'s own lines');
+  assert.deepEqual(by['09'].filter(b => b.type === 'box').map(b => b.label + ': ' + b.text), section(g, 'roadmap').lines.map(l => l.label + ': ' + l.value), 'the roadmap page is the engine\'s own lines');
   assert.equal(sent.pages.at(-1).blocks.at(-1).label, 'About this binder');
   assert.throws(() => { const keep = globalThis.MMPdf; globalThis.MMPdf = null; try { B.pdf(g, m); } finally { globalThis.MMPdf = keep; } }, /launch-pdf\.js/);
 });

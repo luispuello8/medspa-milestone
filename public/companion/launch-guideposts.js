@@ -48,7 +48,7 @@
       note = next.whyFirst || next.why || '';
     } else if (guide.roadmap.complete) {
       title = 'Your launch steps are complete';
-      note = 'Your Blueprint on Today includes the decisions you recorded.';
+      note = 'Your Opening Binder in My Suite holds your whole plan.';
     }
     const add = !week.length && next && !next.week && ui.host.canWrite();
     return '<section class="lp-bridge"><p class="c-eyebrow">' +

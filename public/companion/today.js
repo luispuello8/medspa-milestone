@@ -11,7 +11,8 @@
     return '<details class="th-profile'+(pro?' is-pro':'')+'"><summary aria-label="Profile menu'+(pro?', Pro':'')+'">'+portrait+(pro?'<b class="th-pro" aria-hidden="true">PRO</b>':'')+'</summary>'+
       '<div class="th-profile-list"><button data-cx="foundation">My Profile <small>'+g.foundation.answered+'/'+g.foundation.total+'</small></button>'+
       '<button data-cx="decisionLog">My Decision Log <small>PDF</small></button>'+
-      '<button data-cx="blueprint" aria-label="Preview your Launch Blueprint">My Opening Plan <small>PDF</small></button>'+
+      // Build 242: one PDF. The Opening Plan PDF is retired into the Binder; this is the Binder's own export (suite-binder.js).
+      '<button data-cx="binderPdf">My Opening Binder <small>PDF</small></button>'+
       // My Practice (opening guide, brand kit, documents, online copy) lost its only way in with Build 134 (Build 158).
       '<button data-cx="tab" data-id="practice">My Practice</button>'+
       // Build 185 (Lu: "so I can always go through the walkthrough"): always here on her own plan, even mid-tour (it starts again).

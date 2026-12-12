@@ -59,7 +59,8 @@ test('My Suite draws the Binder and nothing else', () => {
   assert.ok(!/PANES|suitePane|suiteGo|su-tile|su-ember|su-stand|inventoryContent|suppliersContent/.test(suite), 'no tiles, no Ember line, no in-page Inventory or Vendors');
   assert.ok(!/su-tile|su-ember\{|su-stand\{/.test(css), 'their styles are gone');
   // The approved header, in the founder's words.
-  assert.ok(view.includes('<h2>My Opening Binder</h2>') && view.includes('Every decision. Every number. Every step.') && view.includes('Everything you’ve worked toward, together in one place.'));
+  assert.ok(view.includes('<h2>My Opening Binder</h2>') && view.includes("'<span>'+esc(m.tagline)+'</span>") && view.includes('Everything you’ve worked toward, together in one place.'));
+  assert.equal(B.model({}).tagline, 'Every decision. Every number. Every step.', 'one copy of the cover words, for the screen and the PDF');
   assert.ok(!/parts ready|of '\+m\.total/.test(view), 'the cover counts nothing');
   assert.equal((view.match(/data-cx="binderPdf"/g) || []).length, 1, 'one Export PDF');
 });

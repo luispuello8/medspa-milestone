@@ -1,7 +1,7 @@
 # My Opening Binder: nine chapters in My Suite
 
 Owner: Claude (the model, the screen, the PDF). Pictures and wording per chapter: ChatGPT. First built as six dividers
-in Build 235. Nine chapters, and the whole My Suite tab, since Build 241 (December 12, 2026).
+in Build 235. Nine chapters, and the whole My Suite tab, since Build 241. The one PDF since Build 242 (December 12, 2026).
 Checked against engine 1.8.52, plan format 16, guide `2026-12-12.guide.51`, on the engine's own test plan and in a real browser.
 
 Luis's direction (December 12): "My Suite should become the home of the interactive Opening Binder. Remove the
@@ -43,8 +43,10 @@ create nine new independent workflows."
 
 ## 3. The files
 
-- `public/binder.js`: `MMBinder.model(guide, extras)` gives `{ title, practice, asOfLabel, rev, disclaimer, parts[] }`.
-  A chapter is `{ id, no, title, about, lines[], open[], more?, scripts?, note?, state, ok }`. `MMBinder.parts` is the
+- `public/binder.js`: `MMBinder.model(guide, extras)` gives `{ title, practice, tagline, asOfLabel, rev, disclaimer, parts[] }`.
+  A chapter is `{ id, no, title, about, lines[], open[], more?, waiting?, checks?, steps?, scripts?, note?, state, ok }`.
+  `waiting` (chapter 03) names the costs that still need an amount, `checks` (05) is her daily checks with the
+  guide's note and source, `steps` (09) is her open steps by part of her road. `MMBinder.parts` is the
   nine ids in order: business, menu, money, space, safety, records, products, kit, roadmap. `MMBinder.pdf` draws the
   same model on paper. This file reads only; it runs in tests without a browser.
 - `public/companion/suite-binder.js`: the screen. `ui.binderContent(g)` draws the cover, Export PDF and the nine
@@ -64,16 +66,58 @@ Older links still land somewhere real: `'inventory'` opens the Inventory sheet, 
 
 The engine still puts open safety steps on Today and My Road. Those open the step's own sheet, as before.
 
-## 5. One PDF
+## 5. One PDF (Build 242)
 
-Export PDF makes `my-opening-binder.pdf`: a page a chapter, records as tick boxes, each call message ready to read,
-and "Cost of each item" on its own page after chapter 03. It uses the same model as the screen, so no figure is
-worked out twice.
+Luis: "Retire the separate My Opening Plan PDF as a standalone customer-facing document. Consolidate the existing
+Opening Plan and Opening Binder exports into one professional Opening Binder."
 
-Still to do in the next build: retire the separate "My Opening Plan PDF" button on Today into this one export.
-Luis: "Keep the private Decision Log and its export separate. Do not merge private decision notes into a shareable
-Binder." Reviewed for this build: the Binder PDF holds nothing that the Opening Plan PDF or the app's own screens
-did not already show her, and nothing from the Decision Log (her notes, her replies, her suite terms).
+**What she sees.** One document, `my-opening-binder.pdf`, from two places that do the same thing: Export PDF on the
+Binder, and "My Opening Binder PDF" in the profile menu (where "My Opening Plan PDF" was). Beside Export there is
+Share PDF, which hands the same file to the phone's own share sheet (Mail, Messages, Print, Save to Files). It is
+drawn only where the browser can share a file. The private "My Decision Log PDF" keeps its own menu entry and file.
+
+**What is in it.** The same model as the screen, so no figure is worked out twice.
+
+| Page | What it holds |
+| --- | --- |
+| Cover | "My Opening Binder", her practice, the three-sentence line, her opening day and state, "Your plan as of ..." |
+| Inside your binder | The nine chapters with their page numbers |
+| 01 to 09 | A page a chapter. Records and daily checks are boxes to tick by hand. Each call message is ready to read |
+| 03 · Cost of each item | Each item's cost, then "Costs that still need an amount": the names, To open and Monthly |
+| 05 · Service Safety | The guide's own line first, then "Daily safety checks, matched to your menu": each check with the guide's note and source |
+| 09 · Steps still open | Her open steps by part of her road, in the engine's order, as boxes to tick. The closing note |
+
+**Nothing the Opening Plan PDF said was lost.** A test builds both documents from one plan and holds that every
+figure line, every "still open" line, every item, every safety record and check, and every cost the old document
+marked "Pending quote" is in the Binder (`tests/one-pdf-242.test.mjs`).
+
+**The rules it keeps.**
+
+- No amount is worked out for the PDF. The names of the waiting costs come from the money record's labels; a test
+  changes every amount and the list does not move. The counts beside them equal the engine's own
+  "12 startup costs still need an amount".
+- The open steps are listed by the engine's own measure, and a test holds each part's count equal to the engine's.
+- Service Safety is still never called ready. Boxes print empty: a tick on paper is hers to make.
+- The Decision Log stays out. Luis: "Keep the private Decision Log and its export separate. Do not merge private
+  decision notes into a shareable Binder." `public/binder.js` reads no notes, replies, follow-ups or receipts; a
+  test plants a private note in every such place and finds it nowhere in the Binder.
+
+**What was retired from the app.** The "My Opening Plan PDF" menu entry, its preview sheet (Download PDF, Email PDF,
+Print, Download text), `ui.blueprintFiles`, `ui.blueprintCard`, `host.downloadBlueprint`, and the page's
+`/blueprint-pdf.js` tag. Ember's tour, the demo's lock and the road's last line now name the Opening Binder.
+
+**What was left alone, and why.**
+
+- `engine/parts/blueprint.js` and `guide.blueprint`: the Binder is built from them. No engine change.
+- `public/blueprint-pdf.js` and the Worker's `/api/plan/blueprint-email`: the server still imports that file, and
+  the route still exists, but no screen calls it. It mails the old document, so it should move to the Binder or be
+  removed before saved-plan email is switched on. Doing it needs the vendor and safety words (today worked out in
+  screen files) on the server, which is its own small build.
+- "Print" and "Download text" are not offered separately: the PDF prints from any viewer or from the share sheet,
+  and `G.blueprintText` still exists for anyone who needs the plain text.
+
+**The demo on the sales page.** The Binder reads freely. Export PDF and Share PDF carry the small lock and say what
+the full app does, like the Opening Plan entry did.
 
 ## 6. Tests
 
@@ -81,8 +125,11 @@ did not already show her, and nothing from the Decision Log (her notes, her repl
   words, vendor words equal to the Vendors sheet, nothing changed by reading, the PDF pages in order.
 - `tests/binder-241.test.mjs` (7): the approved list, counts and no score, never ready, the reused screens and
   links, older links, the tab draws the Binder only, the tour, the page and these notes.
-- Browser: 35 checks at 320, 390 and 1280 wide on the sample plan (nothing cut or off the side, each link, a safety
-  tick, a record set On file, the chapters still open on return, the PDF, the plan unchanged by viewing).
+- `tests/one-pdf-242.test.mjs` (8): the cover and contents page, nothing lost from the Opening Plan PDF, names and
+  never amounts, the daily checks, the open steps, the Decision Log kept out, one export in the app, the page.
+- Browser: 35 checks (Build 241) and 27 checks (Build 242) at 320, 390 and 1280 wide on the sample plan: nothing cut
+  or off the side, each link, a safety tick, a record set On file, the chapters still open on return, the menu
+  entry, Export and Share, the file handed to the share sheet, the PDF's pages, the demo's lock, the plan unchanged.
 
 ## 7. To change it
 
@@ -92,4 +139,6 @@ did not already show her, and nothing from the Decision Log (her notes, her repl
 - **The words for an empty chapter:** the `p.open.push('...')` lines in `public/binder.js`. They are Claude's plain
   words; ChatGPT may replace them.
 - **New safety, policy or legal content:** not here. It goes through the reviewed guide intake first.
+- **A page in the PDF:** `pdf()` in `public/binder.js`. Page ids are letters only (`bnmoney`), because the contents
+  page finds a chapter's page number by its id.
 - **Anything to save:** a new saved field. It needs Luis's yes first.

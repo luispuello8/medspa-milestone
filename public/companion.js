@@ -1849,7 +1849,6 @@
     G: G, knowledge: GK, logic: C, syncMenuTab: syncMenuTab, reduceMotion: reduce,
     saveFile: saveFile, offerCloudSave: () => real && !online.planId,
     guide: guide, today: today, editProfile: editPlanningProfile,
-    downloadBlueprint: () => saveFile(G.blueprintText(engineInput()), "text/plain;charset=utf-8", "launch-blueprint.txt"),
     openWeekItem: function (id) {
       if (window.MMConnected.supportsTaskSheet(guide().sheet?.tasks[id])) return window.MMConnected.openTaskSheet(id);
       var item = guide().roadmap.items.find(x => x.id === id);

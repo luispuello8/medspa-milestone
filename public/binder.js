@@ -4,21 +4,29 @@
    is worked out in this file: every money line is a line the engine wrote for guide.blueprint, word for word, so the
    Binder, Money and the Launch Blueprint cannot disagree.
 
-     MMBinder.model(guide, extras)   -> { title, practice, asOfLabel, rev, disclaimer, parts[] }
+     MMBinder.model(guide, extras)   -> { title, practice, tagline, asOfLabel, rev, disclaimer, parts[] }
      MMBinder.pdf(guide, model)      -> the same nine chapters as a US Letter PDF (launch-pdf.js draws it)
 
-   A chapter is { id, no, title, about, lines[{label, value}], open[], more?, scripts?, note?, state, ok }
-   (a record's line also says `id` and `done`):
+   Build 242: this PDF is the one document she exports. The separate Opening Plan PDF (blueprint-pdf.js) is retired
+   from the app, and what only it held is here now: which costs still need an amount (`waiting`), her daily safety
+   checks by name (`checks`), and, new, her open steps as a list to tick (`steps`). The PDF opens with a cover and a
+   contents page. The private Decision Log is a different document and nothing of it is read here.
+
+   A chapter is { id, no, title, about, lines[{label, value}], open[], more?, waiting?, checks?, steps?, scripts?,
+   note?, state, ok } (a record's line also says `id` and `done`):
      business   her practice, license, state, space, opening day, and the services she opens with   (blueprint: studio, vision)
      menu       her finished menu, each offer with its length and price                              (blueprint: menu)
-     money      cost to open, paid, still to fund, monthly costs, break-even                         (blueprint: money)
+     money      cost to open, paid, still to fund, monthly costs, break-even; the names of the
+                costs that still need an amount (names only, never an amount)                        (blueprint: money; guide.money.verified labels)
      space      where each thing that lasts is (in suite, at home, ordered, still needed), no prices (inventory summary, every group but products)
-     safety     the records her services bring, and her daily checks                                (guide.safety)
+     safety     the records her services bring, and her daily checks with the guide's own note
+                and source                                                                           (guide.safety)
      records    her license, insurance and business records, on file or not, with renewal dates     (guide.safety.credentials.general)
      products   where each product is, her everyday supplies count, and each vendor with her own
                 answer to "Account open?"                                                            (inventory summary, guide.supplyList, extras.suppliers)
      kit        the messages her plan already wrote for the calls she will make                     (guide.areas steps)
-     roadmap    steps done in each part of her road, what waits on others, what is still open        (blueprint: roadmap)
+     roadmap    steps done in each part of her road, what waits on others, what is still open,
+                and her open steps by part in the engine's own order                                 (blueprint: roadmap; guide.tiles)
 
    `extras` is what only the screen knows: { suppliers: [{ name, state: 'yes' | 'pending' | 'no' | '' }], inventory (the
    engine's own G.selectInventorySummary, read here when it is not passed), date (a formatter for a renewal date),
@@ -52,6 +60,7 @@
   const PLACES = [['in_suite', 'In suite'], ['at_home', 'At home'], ['ordered', 'Ordered'], ['still_need', 'Still needed']];
   const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
   const ASKS = 'Make sure the reply covers'; // the step page's own heading over the same list (companion.js)
+  const TAGLINE = 'Every decision. Every number. Every step.'; // the founder's words for the cover (December 12, 2026)
   const where = i => i.status === 'arriving_today' ? 'ordered' : i.status;
 
   function model(guide, extras) {
@@ -90,6 +99,14 @@
       p.lines = split ? all.slice(0, all.length - each.length) : all;
       if (split) p.more = { label: 'Cost of each item', lines: tail };
       p.open = open('money'); answered(p);
+      /* The names behind the engine's "12 startup costs still need an amount". Names only: no amount is read here. */
+      const book = obj(obj(g.money).verified);
+      const named = (pipe, word) => {
+        const names = arr(obj(book[pipe]).groups).reduce((list, grp) => list.concat(arr(obj(grp).lines)), []).filter(l => l && l.evidence === 'needed').map(l => l.label);
+        return names.length ? [{ label: word + ' (' + names.length + ')', value: names.join(', ') }] : [];
+      };
+      const waiting = named('setup', 'To open').concat(named('monthly', 'Monthly')); // Money's own two tab names
+      if (waiting.length) p.waiting = { label: 'Costs that still need an amount', lines: waiting };
     });
     /* What lasts: her bed, her trolley, her machines. The count beside the name is the one on Today's Inventory card. */
     const space = part(3, p => {
@@ -105,7 +122,9 @@
       p.lines = recordLines(obj(c.services).items);
       const todo = toConfirm(p.lines), daily = obj(safety.binder);
       if (todo) p.open.push(plural(todo, 'service record', 'service records') + ' to confirm');
-      if (!daily.locked && arr(daily.rules).length) p.lines.push({ label: 'Daily safety checks', value: plural(daily.rules.length, 'check', 'checks') + ' matched to your menu' });
+      /* Her daily checks by name, with the guide's own note and source. The screen shows them in the Safety screen;
+         on paper they are boxes to tick by hand. */
+      if (!daily.locked && arr(daily.rules).length) p.checks = daily.rules.map(r => ({ title: r.title, note: r.note || '', source: obj(r.source).label || '' }));
       else if (daily.locked) p.open.push('Your safety checks (they come with your first priced treatment)');
       p.note = safety.banner || ''; p.state = x.safetyState || '';
     });
@@ -140,29 +159,50 @@
       p.lines = lines('roadmap'); p.open = open('roadmap');
       const n = obj(obj(g.roadmap).counts);
       if (n.total > 0) { p.state = n.done + ' of ' + n.total + ' steps done'; p.ok = n.done === n.total; }
+      /* Her open steps by part of her road, in the engine's own order (guide.tiles) and by its own measure: a step
+         counts while it is on her road, not done and not set aside. For the PDF; the screen links to My Road. */
+      const byId = Object.create(null); arr(obj(g.roadmap).items).forEach(i => { byId[i.id] = i; });
+      const steps = arr(g.tiles).map(tile => ({ label: tile.label, items: arr(tile.items).map(id => byId[id]).filter(i => i && i.required && !i.done && i.state !== 'skipped').map(i => ({ title: i.title, waiting: i.state === 'waiting' })) })).filter(grp => grp.items.length);
+      if (steps.length) p.steps = steps;
     });
 
-    return { title: 'My Opening Binder', practice: g.practiceName || '', asOfLabel: b.asOfLabel || '', rev: b.rev || '', disclaimer: b.disclaimer || '',
+    return { title: 'My Opening Binder', practice: g.practiceName || '', tagline: TAGLINE, asOfLabel: b.asOfLabel || '', rev: b.rev || '', disclaimer: b.disclaimer || '',
       parts: [business, menu, money, space, care, records, stock, kit, roadmap] };
   }
 
-  /* The same nine chapters on paper, drawn by launch-pdf.js like the Launch Blueprint: a page a chapter, a record as a
-     tick box she can check by hand, each message ready to read out, and the item costs on a page of their own. */
+  /* The one document she exports, drawn by launch-pdf.js: a cover, a contents page with page numbers, then a page a
+     chapter. A record and a daily check are boxes she can tick by hand, each message is ready to read out, the item
+     costs have a page of their own, and her open steps close the roadmap as a list. Page ids are letters only: the
+     contents page finds each chapter's page number by its id ({{bnmoney}}). */
   function pdf(guide, m) {
     if (!root.MMPdf) throw Error('Load launch-pdf.js before exporting the binder.');
     const g = obj(guide), binder = m || model(g), studio = binder.practice || 'My practice', pages = [];
-    binder.parts.forEach((p, at) => {
+    const said = label => { const l = binder.parts[0].lines.find(x => x.label === label); return l ? l.value : ''; };
+    pages.push({ type: 'cover', id: 'cover', kicker: binder.tagline, title: binder.title, subtitle: studio, candles: [],
+      facts: ['Opening day', 'State'].filter(said).map(label => ({ label: label, value: said(label) })), prepared: 'Your plan as of ' + binder.asOfLabel + '.' });
+    pages.push({ id: 'inside', kicker: studio, title: 'Inside your binder', intro: [g.roleWord, binder.asOfLabel].filter(Boolean).join(' · '),
+      blocks: [{ type: 'contents', title: 'Nine chapters', rows: binder.parts.map(p => [p.no, p.title + ', page {{bn' + p.id + '}}']) }] });
+    binder.parts.forEach(p => {
       const blocks = [];
       if (p.note) blocks.push({ text: p.note, small: true });
       p.lines.forEach(l => blocks.push(typeof l.done === 'boolean' ? { type: 'check', title: l.label, text: l.value, done: l.done } : { type: 'box', label: l.label, text: l.value }));
+      if (arr(p.checks).length) {
+        blocks.push({ type: 'sub', text: 'Daily safety checks, matched to your menu' });
+        p.checks.forEach(c => blocks.push({ type: 'check', title: c.title, text: [c.note, c.source ? 'Source: ' + c.source + '.' : ''].filter(Boolean).join(' '), done: false }));
+      }
       arr(p.scripts).forEach(s => {
         blocks.push({ type: 'message', label: s.title + (s.to ? ' · To: ' + s.to : ''), text: s.message });
         if (s.asks.length) blocks.push({ text: ASKS + ': ' + s.asks.join('; ') + '.', small: true });
       });
       p.open.forEach(note => blocks.push({ text: 'Still open: ' + note }));
-      if (!p.lines.length && !arr(p.scripts).length && !p.open.length) blocks.push({ text: 'Nothing here yet.' });
-      pages.push({ id: 'binder' + p.no, kicker: studio, title: p.no + ' · ' + p.title, intro: at === 0 ? [g.roleWord, binder.asOfLabel].filter(Boolean).join(' · ') : undefined, blocks: blocks });
-      if (p.more) pages.push({ id: 'binder' + p.no + 'b', kicker: studio, title: p.no + ' · ' + p.more.label, blocks: p.more.lines.map(l => ({ text: l.label + ': ' + l.value })) });
+      // The costs that still need an amount close the page of item costs; without that page they close the chapter.
+      const waiting = p.waiting ? p.waiting.lines.map(l => ({ type: 'box', label: p.waiting.label + ' · ' + l.label, text: l.value })) : [];
+      if (!p.more) waiting.forEach(b => blocks.push(b));
+      if (!blocks.length && !arr(p.steps).length) blocks.push({ text: 'Nothing here yet.' });
+      pages.push({ id: 'bn' + p.id, kicker: studio, title: p.no + ' · ' + p.title, blocks: blocks });
+      if (p.more) pages.push({ id: 'bn' + p.id + 'more', kicker: studio, title: p.no + ' · ' + p.more.label, blocks: p.more.lines.map(l => ({ text: l.label + ': ' + l.value })).concat(waiting) });
+      if (arr(p.steps).length) pages.push({ id: 'bn' + p.id + 'steps', kicker: studio, title: p.no + ' · Steps still open', blocks: p.steps.reduce((list, grp) => list.concat(
+        [{ type: 'sub', text: grp.label + ' · ' + grp.items.length + ' open' }], grp.items.map(s => ({ type: 'check', title: s.title, text: s.waiting ? 'Waiting' : '', done: false }))), []) });
     });
     pages[pages.length - 1].blocks.push({ type: 'box', label: 'About this binder', text: 'It reflects your plan as of ' + binder.asOfLabel + '. ' + binder.disclaimer });
     return root.MMPdf.buildGuide({ title: studio + ' · My Opening Binder', owner: studio, documentLabel: 'My Opening Binder', footerNote: 'Your plan as of ' + binder.asOfLabel + '.', pages: pages });

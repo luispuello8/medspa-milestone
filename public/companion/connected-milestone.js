@@ -180,8 +180,6 @@
     const id=current(g);
     return ui.page(views+pillars(g,id)+list(g,id)+followUps(g,id));
   };
-  /* The Launch Blueprint card. It sits on Today, as what her candles lead to. */
-  ui.blueprintCard=g=>'<section class="cx-blueprint"><h2>Launch Blueprint</h2><p>'+(g.blueprint.ready?'Your current opening plan is ready.':'Your opening plan so far, including the details still to fill in.')+'</p>'+button('Preview my Blueprint','blueprint')+'</section>';
   /* My Milestone retired into My Road (Build 165, the founder's dial-pad brief). Everything that opened a milestone
      opens My Road on that candle, scrolled to its steps. */
   ui.openLaunchTile = (id, after) => ui.openRoad(id, () => {

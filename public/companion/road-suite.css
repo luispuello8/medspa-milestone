@@ -226,6 +226,9 @@ html:has(.th-home[data-view=journey]) .c-nav button,html[data-tab=suite] .c-nav 
 #stage .bn-cover em{font:italic 500 19px/1.2 var(--font-display);color:#e6cb98}
 #stage .bn-cover span{font-size:12.5px;line-height:1.35;color:#d3b888}
 #stage .bn-export{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border:0;border-radius:12px;background:#541E32;color:#fff;font:700 15.5px var(--font-ui);cursor:pointer}
+#stage .bn-actions{display:flex;gap:10px}
+#stage .bn-actions .bn-export{flex:1 1 auto;width:auto}
+#stage .bn-share{flex:0 0 auto;min-height:50px;padding:0 18px;border:1.5px solid #541E32;border-radius:12px;background:none;color:#541E32;font:700 15px var(--font-ui);cursor:pointer}
 #stage .bn-note{margin:0;text-align:center;font-size:13.5px;line-height:1.4;color:#6f5a53}
 #stage .bn-parts{display:grid;gap:8px;min-width:0}
 #stage .bn-part{border:1px solid #e6dacd;border-radius:14px;background:#fffdfa}

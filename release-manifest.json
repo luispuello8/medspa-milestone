@@ -16,6 +16,45 @@
   },
   "builds": [
     {
+      "build": 242,
+      "date": "2026-12-12",
+      "by": "Claude",
+      "engine": "1.8.52",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "One Opening Binder, one PDF: the Opening Plan PDF is retired into the Binder",
+      "review": "founder",
+      "whatsNew": [
+        "There is one document to take with her now: My Opening Binder. The separate \"My Opening Plan PDF\" is gone.",
+        "The profile menu (her picture, top right) says \"My Opening Binder PDF\" where \"My Opening Plan PDF\" was. One tap saves the binder. \"My Decision Log PDF\" is still there, private and separate.",
+        "The PDF opens with a cover (My Opening Binder, her practice, opening day, state) and a contents page with page numbers.",
+        "Everything the Opening Plan PDF said is in the Binder PDF. A test builds both and compares them.",
+        "New in chapter 03: \"Costs that still need an amount\", by name, for To open and Monthly. Names only, no new numbers.",
+        "Service Safety in the PDF lists her daily checks one by one, with the guide's own note and source, as boxes to tick by hand.",
+        "The PDF ends with \"Steps still open\": her open steps by part of her road, as a checklist.",
+        "Share PDF sits beside Export PDF. On a phone it opens the share sheet: Mail, Messages, Print, Save to Files.",
+        "Ember's tour says \"Opening Binder: your whole plan.\" Nothing new is saved, and the engine is the same as Build 240."
+      ],
+      "known": [
+        "Not checked on a real phone. Share PDF uses the phone's own share sheet, which a test can only stand in for: please try it on yours.",
+        "The old preview sheet had \"Print\" and \"Download text\". They are not offered on their own any more: print from the PDF or the share sheet.",
+        "The server can still email the old Opening Plan (a route no screen calls). It moves to the Binder, or goes, before saved-plan email is switched on.",
+        "In the sales page demo, Export PDF and Share PDF are locked with the small lock, like the Opening Plan PDF was. The Binder itself can be read.",
+        "A long chapter runs onto a second page marked \"(continued)\".",
+        "Field Kit is chapter 08 with the pages and messages that exist today. There is no Policies chapter: no reviewed policy content exists yet.",
+        "The research in design/research (product, device and safety records) is not in the library. Each brand is checked against its source before it is promoted. Safety and legal guidance waits for a professional review.",
+        "Typed Field Kit details (links, hours, terms) are forgotten when the app closes. Remembering them on her device is still Luis's decision.",
+        "Her own everyday supplies as their own saved list still waits for Luis."
+      ],
+      "toTest": [
+        "Tap your picture, top right. Is there one \"My Opening Binder PDF\" and no \"My Opening Plan\"?",
+        "Tap it. Open the file. Does it start with a cover and a contents page?",
+        "In the file, find Service Safety. Are your daily checks listed with boxes to tick?",
+        "Go to the last pages. Are your open steps there as a checklist?",
+        "On your phone, open My Suite and tap Share PDF. Can you send the binder to yourself?"
+      ]
+    },
+    {
       "build": 241,
       "date": "2026-12-12",
       "by": "Claude",

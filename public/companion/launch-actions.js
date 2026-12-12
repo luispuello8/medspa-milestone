@@ -1,24 +1,5 @@
 (function(ui){
   const {esc,button}=ui;
-  ui.blueprintFiles=(sheet,g)=>{
-    const actions=sheet.querySelector('.cx-actions');
-    actions.insertAdjacentHTML('afterbegin','<button class="cx-button primary" data-pdf-file>Download PDF</button><button class="cx-button" data-email-pdf>Email PDF</button>');
-    actions.insertAdjacentHTML('afterend','<p role="status" data-export-note></p>');
-    const blob=()=>new File([window.MMBlueprintPdf.build(g,g.asOf)],'launch-blueprint.pdf',{type:'application/pdf'});
-    const note=sheet.querySelector('[data-export-note]');
-    // The Blueprint is the document she shares. My Decision Log (her suites, notes and replies) has its own PDF.
-    sheet.querySelector('[data-pdf-file]').onclick=()=>ui.host.saveFile(window.MMBlueprintPdf.build(g,g.asOf),'application/pdf','launch-blueprint.pdf');
-    sheet.querySelector('[data-email-pdf]').onclick=async()=>{
-      const file=blob();
-      if(navigator.canShare?.({files:[file]})){
-        try{await navigator.share({files:[file],title:'My Launch Blueprint'});}catch(e){if(e.name!=='AbortError')note.textContent='Sharing is unavailable. Download the PDF to attach it.';}return;
-      }
-      if(ui.host.isSample()){note.textContent='Download the sample PDF to attach it to an email.';return;}
-      try{const r=await fetch('/api/plan/blueprint-email',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({rev:g.blueprint.rev})});
-        const body=await r.json();note.textContent=r.ok?'Your Blueprint was sent to your verified email.':body.error||'Download the PDF to attach it to an email.';
-      }catch{note.textContent='Email is unavailable. Your PDF can still be downloaded.';}
-    };
-  };
   ui.actions.taskDate=id=>{
     const item=ui.guide().roadmap.items.find(i=>i.id===id);
     if(!item)return;
