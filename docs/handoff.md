@@ -3221,6 +3221,26 @@ Lu: "cut lock ... greyscale them ... guided to click the Ultra Gentle and add it
 - **Example bills and closing card** (`companion/demo-guide.js`, new): `G.setCost` as her own estimates (rent 1200/mo, insurance 720/yr, license renewals 120/yr, website 16/mo; utilities skipped) once per demo; when the Money candle lights, a card from `G.profits` (treatment, price, minutes, leaves, breakEvenPerWeek, fixedMonthly) plus catalog counts, and `{ev:'done'}` to the page.
 - **/start**: `#try-done` shows her result under the app; the "dozen places" section (`.dz`, `#one-plan`) replaces Section 2 (One calm workspace) and Section 4 (the spreadsheet comparison); tracking demo-done, buy-dozen.
 
+### Claude | Build 228: sales page, the founder story as a plum band; the visits answer shows the visits screen (December 11)
+
+**Sales page only (`public/start.html`). Engine 1.8.50, guide 50, library 19: all unchanged. Nothing in the app changed.**
+
+**1. Founder story is its own band.** Lu, on the pictures of plum, near-black and today's column: "i like the plum look".
+
+- The block `#why-founder` moved out of the questions grid into its own `section.fb`, between What it does (`section.qs`) and the questions. Styles are the `.fb` rules after `.draft-tag`: plum gradient, a soft champagne glow, cream words, the photo in a gold ring.
+- Below 900px: one column, centred, photo on top. From 900px: photo left (240px), words right.
+- The draft gate is the same script as before (`FOUNDER_DRAFT_HOSTS`): on test the band shows and `#why-team` hides; on any other host the band stays hidden and "Why we built this" shows. The words still carry the Draft tag until Lu confirms them.
+- The questions grid is one column again; its markup did not change.
+
+**2. "See it in the app" matches the card.** Lu, on the Before you open card: "see it in the app don't make sense with visits a week but love the concept". The card answers in visits a week; the picture showed the monthly profit total.
+
+- `ANSWER_PEEK.open` keeps the same real screen (`/images/start/tour/p0.webp`, Money › Profits) and moves the window down to "Plan visits by Week / A typical week / the visits slider" (`pos: "0 60.5%"`). No new picture file.
+- Caption: "Plan your visits a week" and "In Money › Profits, slide your visits and see what you keep." Alt text updated.
+
+**Checked (Edge, the worktree file over the test site):** the band at 320, 390, 768 and 1280 (full width, no sideways scroll, photo loaded, all five pieces arrive on scroll, reduced motion shows everything, another host hides the band and shows Why we built this), and the card picture at 390 and 1280. Unit tests and the release check pass.
+
+**Open:** the founder words (Draft). The tour pictures still say "Acne-focused facial"; the app says "Acne facial" since Build 227, so the pictures need a fresh capture in a later round. `tests/browser/start-page.cjs` is still the old script.
+
 ### Claude | Build 227: candles follow real outcomes, her photo top right, six Quick add facials (December 11)
 
 **Four things, all asked by Lu on December 11. Engine 1.8.50, guide 50, library 19, plan format 15. Nothing new is saved.**

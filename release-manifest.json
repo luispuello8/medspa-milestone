@@ -16,6 +16,36 @@
   },
   "builds": [
     {
+      "build": 228,
+      "date": "2026-12-11",
+      "by": "Claude",
+      "engine": "1.8.50",
+      "guide": "2026-12-11.guide.50",
+      "library": "2026-12-11.library.19",
+      "title": "Sales page: the founder story is a plum band of its own. The visits answer now shows the visits screen",
+      "review": "founder",
+      "whatsNew": [
+        "Sales page (/start): the founder story left the column beside the questions. It is now its own plum band, between What it does and Questions. Lu chose plum.",
+        "On a laptop the photo is on the left and the words on the right. On a phone the photo is on top, centred.",
+        "The questions have the page to themselves again.",
+        "Before you open card: See it in the app now shows the visits part of Money › Profits (A typical week and the visits slider). The card talks in visits a week, and now the picture does too.",
+        "Its caption: Plan your visits a week. In Money › Profits, slide your visits and see what you keep."
+      ],
+      "known": [
+        "The founder words still carry the Draft tag and show on the test site only. Anywhere else the page keeps Why we built this, until Lu confirms the words.",
+        "The app picture is a sample at 5 visits a week. The number on the card moves with the sliders; the picture does not.",
+        "The sales page pictures still say Acne-focused facial. The app says Acne facial since Build 227. New pictures are a later round.",
+        "The app itself is unchanged: same engine, guide and library as Build 227.",
+        "Checked in Edge at 320, 390, 768 and 1280 wide. Not yet seen on a real phone.",
+        "The free plan still cannot send on test until the test address is added to Turnstile (on Lu's list)."
+      ],
+      "toTest": [
+        "Open /start on your phone. Scroll past What it does. The plum band with your photo comes next, then Questions.",
+        "Read the words in the band. Tell me what to change, or say they are right and the Draft tag comes off.",
+        "In the numbers part, open See it in the app on the Before you open card. The picture should show A typical week and the visits slider."
+      ]
+    },
+    {
       "build": 227,
       "date": "2026-12-11",
       "by": "Claude",
