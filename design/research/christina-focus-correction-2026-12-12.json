@@ -1,0 +1,19 @@
+{
+  "asOf": "2026-12-12",
+  "baseline": "a2d389837c4e9ec5d00ce08dd5403bda2fb6702f",
+  "status": "intake_correction_pending_promotion",
+  "supersedes": "design/research/product-summary-focus-intake-2026-12-12.json#/verifiedChristina",
+  "records": [
+    {
+      "id": "prod:christina-line-repair-firm-collagen-boost-mask",
+      "focus": [
+        "aging",
+        "hydration"
+      ],
+      "sourcePage": "https://christina-cosmeceuticals.com/products/line-repair-firm-collagen-boost-mask-60",
+      "reviewedOn": "2026-12-12",
+      "reason": "Exact maker headline emphasizes hydration and firmness. The detailed description also names barrier support, but the contract permits only two focus tags; retain primary positioning and omit the third tag."
+    }
+  ],
+  "note": "Apply this correction when promoting Christina; no changes to canonical library."
+}

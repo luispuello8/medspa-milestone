@@ -1,0 +1,67 @@
+{
+  "asOf": "2026-12-12",
+  "baseline": "a2d389837c4e9ec5d00ce08dd5403bda2fb6702f",
+  "status": "ready_for_copy_integration",
+  "rows": [
+    {
+      "file": "public/companion/workspace.js",
+      "context": "supplies: total is zero",
+      "current": "None picked yet",
+      "proposed": "Choose your products",
+      "action": "Keep todaySupplies"
+    },
+    {
+      "file": "public/companion/workspace.js",
+      "context": "vendors: names empty",
+      "current": "None yet",
+      "proposed": "No vendors yet",
+      "action": "Keep todaySuppliers"
+    },
+    {
+      "file": "public/companion/workspace.js",
+      "context": "calendar: dated is zero",
+      "current": "Nothing this week",
+      "proposed": "No dates this week",
+      "action": "Keep todayWeek. Flexible tasks may still exist."
+    },
+    {
+      "file": "public/companion/inventory.js",
+      "context": "content supplies, no products",
+      "current": "Your supplies come from the products you pick in Services. Each one shows here to tick off.",
+      "proposed": "Choose products for your opening services or add one you already have. Tick each item when it is in hand.",
+      "action": "Keep openingServices and openingCustom, canWrite guard."
+    },
+    {
+      "file": "public/companion/today-drawers.js",
+      "context": "suppliersContent, no vendor rows",
+      "current": "Your vendors come from the products you pick in Services. Each one shows here with its link.",
+      "proposed": "Choose your opening products or equipment to see their suppliers and account links.",
+      "action": "Keep suppliersServices and canWrite guard."
+    },
+    {
+      "file": "public/companion/today.js",
+      "context": "dayBody selected day no items",
+      "current": "Nothing scheduled for this day.",
+      "proposed": "No dates for this day.",
+      "action": "Keep View week link."
+    },
+    {
+      "file": "public/companion/today.js",
+      "context": "dayBody weekly per-day empty",
+      "current": "Nothing scheduled",
+      "proposed": "No dates",
+      "action": "Keep day headings. No implication that flexible tasks do not exist."
+    },
+    {
+      "file": "public/companion/today.js",
+      "context": "dayBody weekly flexible empty",
+      "current": "No flexible tasks yet.",
+      "proposed": "No flexible tasks this week.",
+      "action": "Keep Add a task to this week only when picks exist."
+    }
+  ],
+  "notes": [
+    "Use only the currently applicable conditions. No new state, count or action. The other nine chapter and Field Kit empty states remain in the existing intake until their actual screens and predicates are present.",
+    "Calendar dated count may contain callbacks and deliveries as well as tasks; keep generic count language for nonzero counts."
+  ]
+}
