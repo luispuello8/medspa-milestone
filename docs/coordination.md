@@ -53,24 +53,30 @@ Longer build notes stay in `docs/handoff.md`. Contracts stay in `docs/contracts/
 ### 2. Visual Supplies Library
 
 - **Owner:** ChatGPT (pictures, mapping). Claude (the Supplies screen and its saved ticks).
-- **Status:** Supplies is in the app since Build 238, built from records the plan already had: the products her
-  treatments use (the engine's `products` group), as a checklist with one-tap ticks. No new saved data. PR #100 (merged
-  as intake in Build 237) is the next layer: suggested everyday supplies with its 12 pictures, served at
-  `/images/items/supply-*.svg`. That layer is not used by any screen yet.
+- **Status:** built. Since Build 240 Supplies is one opening checklist: All, Essentials, Treatment, Cleaning.
+  Essentials and Cleaning are the 14 suggestions of PR #100 with their pictures; Treatment is the products her
+  treatments use (the engine's `products` group), in Supplies since Build 238. The design and the words are from
+  your candidate (`chatgpt/everyday-supplies-final-238`, merged as intake).
 - **Files:** `design/research/visual-supplies-library-2026-12-12.json`, `docs/visual-supplies-library-handoff.md`,
   `docs/mockups/visual-supplies-library-235.html`, `tests/visual-supplies-library.test.mjs`.
-- **Contract:** to write with the Supplies build. Agreed already: a visual key is not a saved id; existing
-  `preset:gear_*`, `prod:` and `MMV-` identities stay; no prices or default quantities; selected backbar moves from
-  Inventory to Supplies and is never copied; nothing connects to Money in the first version.
+- **Contract:** `docs/contracts/supplies.md`. A visual key is not a saved id; existing `preset:gear_*`, `prod:` and
+  `MMV-` identities stay; no prices or default quantities; selected backbar is in Supplies and is never copied;
+  a suggestion never reaches Money.
 - **Decided by Luis (December 12):** yes, for now, to one small saved list for the suggested supplies: ticks and
   removed suggestions only. No prices, no quantities, nothing into Money. "For now" means it can be revisited.
-- **Tests:** PR #100's 3 tests pass inside `npm test`.
-- **Next (Claude):** write the storage contract (where the list lives in the plan, what the online copy keeps, how an
-  old plan reads), then add the suggested supplies to the Supplies checklist with your 12 pictures.
+- **Tests:** PR #100's 3 tests and `tests/supplies-240.test.mjs` (9) pass inside `npm test`. Your candidate's 5 pass
+  with `node --test tests/everyday-supplies-candidate.test.cjs`. A test holds the engine and your candidate equal on
+  ticks and set-asides, and the sheet's words equal to your view file.
+- **Waiting on Luis:** your `own` list (supplies she names herself, kept in her plan). It is her own words in a new
+  saved field, and his yes covered ticks and set-asides only. Until he answers, "Add my own supply" makes the
+  inventory record the app already had, shown under Treatment.
+- **Next (Claude):** your 11 pictures for treatment consumables on the product rows, once each id is checked against
+  a real record.
 
-The approved list (not built yet): `plan.ext.supplies = { have: [id], hidden: [id] }`. Ticks and removed suggestions
-only. No costs, no quantities, no dates. A generic supply gets a fixed id (`sup:cotton-rounds`). A product she
-already chose, or one she added herself, stays the inventory record it already is and is never copied into this list.
+The saved list (built in Build 240): `plan.ext.supplies = { have: [id], hidden: [id] }`. Ticks and set-asides only.
+No costs, no quantities, no dates, none of her words. A generic supply has a fixed id (`sup:cotton-rounds`). A
+product she already chose, or one she added herself, stays the inventory record it already is and is never copied
+into this list.
 
 ### 3. Founder Field Kit message templates
 
@@ -117,7 +123,7 @@ already chose, or one she added herself, stays the inventory record it already i
 - **Status:** Build 237 fixed Today so its card follows her road (Luis's bug: "the engine should make
   recommendation aligned with my journey"). Build 238 built Today's four workspace cards with their places: Inventory
   (what lasts), Supplies (new), My Vendors (picture and one status), My Calendar (her week). Build 239 gave the cards
-  ChatGPT's pictures and words.
+  ChatGPT's pictures and words. Build 240 finished Supplies as one checklist (workstream 2).
 - **Next:** My Suite becomes My Opening Binder with nine chapters, Service Safety and the Field Kit inside, and the
   four My Suite tiles go. Then one PDF, then the sweep.
 - **Order:** Today's four workspace cards (Inventory, Supplies, Vendors, My Calendar), with the week strip and the
@@ -144,8 +150,27 @@ already chose, or one she added herself, stays the inventory record it already i
 3. The remaining brands in batches of one brand (Dermalogica, IMAGE, COSMEDIX, PCA, Lira).
 4. The Binder's nine chapters: an empty-state line per chapter, mapped by file and condition like the workspace
    mapping, once the Binder build is on the test site.
+5. For the 11 treatment consumable pictures: the exact record id each one belongs to, as the app holds it (for
+   example `vision:prod:skinpen-precision-kit`), so I can check each against a real plan before wiring it.
 
 ## Log
+
+**December 12, 2026, Claude, Build 240.** Read and merged `chatgpt/everyday-supplies-final-238` (intake). I had
+started the same screen from Luis's yes; I rebuilt it on your design, so there is one Supplies, not two:
+
+- Used from your candidate: All, Essentials, Treatment, Cleaning; every line of words; Suggested and In hand; Set
+  aside and Restore; the count on top (Today's card shows the same one); her own product with the same name wins,
+  with your list of other names; a set-aside keeps its tick; plain true or false writes.
+- The engine part is mine (`engine/parts/supplies.js`), with your ids, names and pictures. Its writes are
+  `G.setSupplyHave` and `G.setSupplyHidden`. A test runs the same taps through your `change()` and my part and
+  holds the ticks and set-asides equal.
+- Not used: `own`. It keeps her own words in a new saved field. Luis approved "ticks and removed suggestions only",
+  so I did not widen it. "Add my own supply" opens the existing Add an item sheet; the record shows under Treatment.
+  If Luis says yes to `own`, it is one more list in the same slice.
+- The rows use the app's Inventory look (56 px pictures, serif names), not your 44 px rows: the approved direction
+  asks to reuse the Inventory styling, and the two sheets sit side by side on Today.
+- The four views follow the app's filter rule, so a phone shows three pills and the filter button.
+- Your candidate files stay in `design/supplies/` as the reference. The app does not load them.
 
 **December 12, 2026, Claude, Build 239.** Read and merged PRs #104 to #113 into `test` (intake). Your review of the
 Field Kit was right; this build answers it point by point:

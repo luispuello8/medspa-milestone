@@ -198,7 +198,7 @@ test('Today\'s cards use ChatGPT\'s pictures and its lines for an empty place', 
 
 test('Build 239: the page loads the new files, plain words, and ChatGPT\'s research stays intake', () => {
   for (const src of ['/companion/field-kit.css', '/companion/workspace.css', '/field-kit/linen-layouts.js', '/field-kit/linen-render.js', '/companion/field-kit.js', '/companion/workspace.js', '/companion/today.js', '/companion/today-drawers.js', '/companion/inventory.js'])
-    assert.ok(page.includes(src + '?v=239'), src + ' is loaded fresh');
+    { const m = new RegExp(src.replace(/[.\/]/g, '\\$&') + '\\?v=(\\d+)').exec(page); assert.ok(m && +m[1] >= 239, src + ' is loaded fresh (239 or a later build)'); }
   for (const rel of ['../public/companion/field-kit.js', '../public/field-kit/linen-render.js', '../public/field-kit/linen-layouts.js', '../public/companion/workspace.js', '../public/companion/workspace.css', '../public/companion/field-kit.css'])
     assert.ok(!read(rel).includes('—'), rel + ' has an em dash');
   // the research ChatGPT delivered in PRs #104 to #113 is in the repo to be checked, and none of it is published yet
@@ -206,7 +206,7 @@ test('Build 239: the page loads the new files, plain words, and ChatGPT\'s resea
     const hit = ['../design/research/' + name].filter(rel => existsSync(new URL(rel, import.meta.url)));
     assert.equal(hit.length, 1, name + ' is in design/research');
   }
-  const manifest = JSON.parse(read('../release-manifest.json')), head = manifest.builds[0];
-  assert.ok(head.build >= 239);
-  if (head.build === 239) { assert.equal(head.library, '2026-12-12.library.20'); assert.equal(head.guide, '2026-12-12.guide.51'); assert.equal(head.engine, '1.8.51'); }
+  const manifest = JSON.parse(read('../release-manifest.json')), b239 = manifest.builds.find(b => b.build === 239);
+  assert.ok(manifest.builds[0].build >= 239);
+  assert.equal(b239.library, '2026-12-12.library.20'); assert.equal(b239.guide, '2026-12-12.guide.51'); assert.equal(b239.engine, '1.8.51');
 });

@@ -26,7 +26,8 @@
     const dated = ui.G.todayAgenda(g, g.desk.weekOf, g.desk.weekEnd).days.reduce((n, d) => n + d.items.length, 0);
     return [
       ['inventory', 'Inventory', s.items.total ? (need ? need + ' still needed' : 'All in hand ✓') : '', 'todayInventory'],
-      ['supplies', 'Supplies', s.supplies.total ? (stock ? stock + ' to stock' : 'All stocked ✓') : 'Choose your products', 'todaySupplies'],
+      // The same words as the top of the Supplies sheet (Build 240): a count of her checklist, never a demand.
+      ['supplies', 'Supplies', s.supplies.total ? (stock ? s.supplies.have + ' of ' + s.supplies.total + ' in hand' : 'All stocked ✓') : 'Choose your products', 'todaySupplies'],
       ['vendors', 'Vendors', names.length ? (open === names.length ? 'All open ✓' : open + ' of ' + names.length + ' open') : 'No vendors yet', 'todaySuppliers'],
       ['calendar', 'My Calendar', dated ? plural(dated, 'thing', 'things') + ' this week' : 'No dates this week', 'todayWeek']
     ];

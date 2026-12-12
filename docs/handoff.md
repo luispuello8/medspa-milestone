@@ -3221,6 +3221,61 @@ Lu: "cut lock ... greyscale them ... guided to click the Ultra Gentle and add it
 - **Example bills and closing card** (`companion/demo-guide.js`, new): `G.setCost` as her own estimates (rent 1200/mo, insurance 720/yr, license renewals 120/yr, website 16/mo; utilities skipped) once per demo; when the Money candle lights, a card from `G.profits` (treatment, price, minutes, leaves, breakEvenPerWeek, fixedMonthly) plus catalog counts, and `{ev:'done'}` to the page.
 - **/start**: `#try-done` shows her result under the app; the "dozen places" section (`.dz`, `#one-plan`) replaces Section 2 (One calm workspace) and Section 4 (the spreadsheet comparison); tracking demo-done, buy-dozen.
 
+### Claude | Build 240: Supplies is one opening checklist with everyday suggestions; engine 1.8.52, plan format 16 (December 12)
+
+**What it is.** Luis said yes, for now, to one small saved list for suggested everyday supplies ("Yes sure for now
+that is fine"). While I built it, ChatGPT pushed a finished candidate for the same screen
+(`chatgpt/everyday-supplies-final-238`). I merged it as intake and rebuilt my screen on its design and words, so the
+sheet follows the approved direction: **All, Essentials, Treatment, Cleaning**. The contract is
+`docs/contracts/supplies.md`.
+
+- `engine/parts/supplies.js` (new part, last in `engine/parts/index.js`, needs `inventory`)
+  - Gives `guide.supplyList = { rows, hidden, covered, total, have }`: fourteen suggestions (8 essentials, 6
+    cleaning) with the names and pictures of `design/research/visual-supplies-library-2026-12-12.json`.
+  - Saves `plan.ext.supplies = { have: [id], hidden: [id] }`. Fixed ids only. Everything else is dropped on read.
+  - Writes: `G.setSupplyHave(plan, K, id, true|false)`, `G.setSupplyHidden(plan, K, id, true|false)`.
+  - A set-aside keeps its tick. A product of her own with the same name (or one of the other names in `ALSO`)
+    covers the suggestion: one row, hers.
+- `public/launch-guide.js`: `VERSION` 1.8.52, `FORMAT` 16. `level()` gives 16 only while `ext.supplies` exists.
+  Nothing else in the engine changed. `public/launch-guide-parts.js` is compiled again (18 parts).
+- `public/companion/inventory.js`
+  - `suppliesContent(s, view, asideOpen)` draws the sheet: the line, the count, four views, the blocks, "Add my
+    own supply", the "Set aside (n)" list. `suggestionLine` is one suggestion row.
+  - `todaySupplies` keeps the view and scrolls a supply she just added into view.
+  - `suppliesHave`, `suppliesHide`, `suppliesRestore`: one engine write each through `supplyWrite`, which draws
+    every open list again and refreshes the page under the sheet.
+  - `content()` lost its Supplies branches: it draws what lasts (Inventory) and the whole list (My Suite).
+- `public/companion/my-suite.js`: `ui.suiteCounts(g).supplies` is her products plus the suggestions on her list.
+- `public/companion/workspace.js`: the Supplies card says "3 of 15 in hand", the same words as the sheet.
+- `public/companion/workspace.css`: classes `es-*`.
+- `public/companion.html`: `?v=240` on the engine, its parts, `inventory.js`, `my-suite.js`, `workspace.js`,
+  `workspace.css`.
+
+**From ChatGPT's candidate, used:** the views, every line of words, Suggested and In hand, Set aside and Restore, the
+count, "her own product wins" with its list of other names, "a set-aside keeps its tick", true or false writes.
+**Not used:** its `own` list (her own supply names in a new saved field: Luis approved ticks and set-asides only, so
+that is his to decide; "Add my own supply" makes the inventory record the app already had), its row styles (the app's
+Inventory rows are used), its 11 treatment pictures (each id needs a check against a real record first).
+
+**Storage review.** A new part is the right home: an engine that does not know the slice treats the plan as newer and
+never rewrites it, the Worker of each site runs that site's engine, and the online copy holds ids only. Money, the
+inventory records, the roadmap and Today are byte for byte the same with and without ticks (a test compares the
+whole guide).
+
+**Tests changed on purpose.** Sixteen files pinned plan format 15, engine 1.8.51 or the 17 parts; they now say 16,
+1.8.52 and 18. Three older build tests read their own manifest entry (237, 239) or ask for "1.8.51 or later"
+(library 20, shelf 236). `tests/today-workspace-238.test.mjs` follows the Supplies sheet to `suppliesContent`.
+`tests/fixtures/engine-baseline-lib.mjs` lists `supplyList` as new since 1.7.4. The Candle 01 fixtures were
+regenerated (the engine number).
+
+**Checks:** `npm test`, `node --test tests/field-kit-linen-v2.test.cjs`,
+`node --test tests/everyday-supplies-candidate.test.cjs`, release, guide and parts checks. Browser: 34 checks at
+320, 390 and 1280 wide (tick, set aside, Undo, Restore, reload, the four views through the filter list, her own
+supply, the same-name case, Money and inventory unchanged, Today's card equal to the sheet). The Build 238 and 239
+browser checks were run again.
+
+**Not done.** A real phone. Her own everyday supplies as their own list (Luis's decision). The treatment pictures.
+
 ### Claude | Build 239: Field Kit review fixes, real thumbnails, workspace art and words; pull requests 104 to 113 merged as intake (December 12)
 
 **What it is.** ChatGPT's source review of the Field Kit (`docs/field-kit-237-qa-review.md`) was right on every point

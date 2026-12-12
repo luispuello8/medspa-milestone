@@ -53,7 +53,8 @@
      filter out"); a group's own view has no heading, since its name is already on the view. */
   /* Build 238 (the finalized MVP direction, December 12): Inventory is what lasts (room essentials, treatment equipment,
      content creation). Supplies is the products her treatments use. They are the same records: `scope` shows a record
-     in one place or the other, never both, and nothing is copied or saved anew. No scope shows everything. */
+     in one place or the other, never both, and nothing is copied or saved anew. No scope shows everything.
+     Since Build 240 the Supplies sheet has its own drawing (suppliesContent, below); this one draws what lasts. */
   const plainSupply=i=>!i.provided && !i.receivedOn && !i.paid && !['ordered','arriving_today'].includes(i.status);
   function supplyLine(i){
     const write=ui.host.canWrite(), plain=plainSupply(i);
@@ -63,9 +64,6 @@
     if(!s)return '<p>Open your launch plan to see your essentials.</p>';
     const supplies=scope==='supplies';
     if(scope)s={...s,groups:s.groups.filter(group=>(group.group==='products')===supplies)};
-    if(supplies && !s.groups.some(group=>group.items.length))return '<p class="oi-lead">The products your treatments use.</p><div class="su-empty"><p class="td-empty">Choose products for your opening services or add one you already have. Tick each item when it is in hand.</p>'+
-      (ui.host.canWrite()?button('Choose products in Services','openingServices','','primary')+button('Add my own product','openingCustom'):'')+'</div>';
-    if(supplies)view='products';
     if(view!=='all' && !s.groups.some(group=>group.group===view))view='all';
     const one=view!=='all';
     const matches=i=>filter==='all' || (filter==='have'?i.hasItem:!i.hasItem && !i.optional);   // optional is neither had nor needed
@@ -75,16 +73,53 @@
     const count=key=>s.groups.filter(group=>key==='all'||group.group===key).reduce((n,group)=>n+group.items.filter(matches).length,0);
     const views=[['all','All']].concat(ordered(s.groups).map(group=>[group.group,groupName(group.group)])).map(([key,label])=>'<button type="button" data-oi-view="'+key+'" data-count="'+count(key)+'" aria-pressed="'+(view===key)+'">'+label+'</button>').join('');
     const filters=[['all','All'],['have','Have it'],['need','Still need']].map(([key,label])=>'<button type="button" data-oi-filter="'+key+'" aria-pressed="'+(filter===key)+'">'+label+'</button>').join('');
-    // Supplies is one group, so its one row is the have / need filter.
-    const rows=supplies?'<div data-category-filter class="oi-views" role="group" aria-label="Show">'+filters+'</div>'
-      :'<div data-category-filter class="oi-views" role="group" aria-label="Show">'+views+'</div><div data-category-filter data-filter-into="Show" data-filter-title="What you have" class="oi-filters" role="group" aria-label="Filter inventory">'+filters+'</div>';
-    return '<p class="oi-lead">'+(supplies?'The products your treatments use. Tick what you have.':'What you have and where it is.')+'</p>'+rows+
+    const rows='<div data-category-filter class="oi-views" role="group" aria-label="Show">'+views+'</div><div data-category-filter data-filter-into="Show" data-filter-title="What you have" class="oi-filters" role="group" aria-label="Filter inventory">'+filters+'</div>';
+    return '<p class="oi-lead">What you have and where it is.</p>'+rows+
       (groups.some(group=>group.items.length)||(!one&&groups.length)?'':'<p class="oi-none">No items match this filter.</p>')+groups.map(group=>'<section class="oi-group">'+(one?'':'<header><h3>'+groupName(group.group)+'</h3></header>')+
-        group.items.map(supplies?supplyLine:line).join('')+(group.group==='products'?button('Add my own product','openingCustom')+(!group.items.length && filter==='all'?button('Open Services','openingServices'):''):'')+'</section>').join('')+
+        group.items.map(line).join('')+(group.group==='products'?button('Add my own product','openingCustom')+(!group.items.length && filter==='all'?button('Open Services','openingServices'):''):'')+'</section>').join('')+
       (!one && !groups.some(group=>group.group==='products')?(scope==='durable'?button('Add my own item','openingCustom','gear'):button('Add my own product','openingCustom')):'');
 
   }
   ui.inventoryContent=content;   // My Suite draws the same list in the page (Build 165)
+  /* Supplies (Build 240): one opening checklist, the way the founder approved it on December 12 ("a shopping checklist
+     she can use while walking through a store"): All, Essentials, Treatment, Cleaning. The design and the words are
+     ChatGPT's (design/supplies/, merged as intake); the rows keep the look of Inventory.
+       Essentials, Cleaning   suggestions from the engine's `supplies` part (guide.supplyList). One tap ticks "in hand",
+                              Set aside takes one off her list, and it waits under "Set aside" to be restored. Ticks
+                              only: no price, no quantity, nothing in Money.
+       Treatment              the products her treatments use: the inventory records Supplies has shown since Build
+                              238, with the same tick and the same Edit. A supply she adds herself is one of these.
+     The count is ui.suiteCounts, the same numbers Today's Supplies card shows. */
+  const SUPPLY_VIEWS=[['all','All'],['essentials','Essentials'],['treatment','Treatment'],['cleaning','Cleaning']];
+  function suggestionLine(r,write){
+    return '<div class="es-row" data-supply="'+esc(r.id)+'"><button type="button" class="es-tick" data-cx="suppliesHave" data-id="'+esc(r.id)+'" aria-pressed="'+r.have+'" aria-label="'+esc(r.name+(r.have?': in hand, uncheck':': mark in hand'))+'"'+(write?'':' disabled')+'>'+
+      '<img alt="" src="/images/'+esc(r.art)+'" width="56" height="56" loading="lazy" decoding="async"><span class="es-copy"><strong>'+esc(r.name)+'</strong><span class="oi-state" data-tone="'+(r.have?'owned':'optional')+'">'+(r.have?'In hand':'Suggested')+'</span></span></button>'+
+      (write?'<button type="button" class="es-more" data-cx="suppliesHide" data-id="'+esc(r.id)+'" aria-label="'+esc('Set aside '+r.name)+'">Set aside</button>':'')+'</div>';
+  }
+  function suppliesContent(s,view,asideOpen){
+    if(!s)return '<p>Open your launch plan to see your supplies.</p>';
+    const g=ui.guide(), write=ui.host.canWrite(), list=g.supplyList||{rows:[],hidden:[]};
+    const products=s.groups.find(group=>group.group==='products')?.items||[], count=ui.suiteCounts(g).supplies;
+    const one=view!=='all', from=key=>list.rows.filter(r=>r.group===key), aside=list.hidden.filter(r=>!one||r.group===view);
+    const set=aside.length?'<details class="es-aside"'+(asideOpen?' open':'')+'><summary>Set aside ('+aside.length+')</summary>'+aside.map(r=>'<div class="es-restore"><span>'+esc(r.name)+'</span>'+
+      (write?'<button type="button" class="es-more" data-cx="suppliesRestore" data-id="'+esc(r.id)+'" aria-label="'+esc('Restore '+r.name)+'">Restore</button>':'')+'</div>').join('')+'</details>':'';
+    // Nothing on her list at all: no products yet, and every suggestion set aside.
+    if(!count.total)return '<p class="oi-lead">The products your treatments use.</p><div class="su-empty"><p class="td-empty">Choose products for your opening services or add one you already have. Tick each item when it is in hand.</p>'+
+      (write?button('Choose products in Services','openingServices','','primary')+button('Add my own supply','openingCustom'):'')+'</div>'+set;
+    const size={all:count.total,essentials:from('essentials').length,treatment:products.length,cleaning:from('cleaning').length};
+    const pills='<div data-category-filter class="oi-views" role="group" aria-label="Show">'+SUPPLY_VIEWS.map(([key,label])=>'<button type="button" data-supply-view="'+key+'" data-count="'+size[key]+'" aria-pressed="'+(view===key)+'">'+label+'</button>').join('')+'</div>';
+    const body={
+      essentials:from('essentials').map(r=>suggestionLine(r,write)).join(''),
+      cleaning:from('cleaning').map(r=>suggestionLine(r,write)).join(''),
+      treatment:products.length?products.map(supplyLine).join(''):'<p class="td-empty">Products you choose for your opening services appear here.</p>'+(write?button('Choose products','openingServices'):'')
+    };
+    // A group's own view has no heading: its name is already on the view.
+    const blocks=(one?[view]:['essentials','treatment','cleaning']).map(key=>body[key]?'<section class="oi-group" data-supply-group="'+key+'">'+(one?'':'<header><h3>'+SUPPLY_VIEWS.find(v=>v[0]===key)[1]+'</h3></header>')+body[key]+'</section>'
+      :one?'<p class="oi-none">Nothing on this list right now.</p>':'').join('');
+    return '<p class="oi-lead">Check what you have for opening. Set aside anything you do not need.</p>'+
+      '<div class="es-progress"><strong>'+count.have+' of '+count.total+' in hand</strong><small>Opening checklist, not a safety approval.</small></div>'+pills+blocks+
+      (write && (!one || view==='treatment')?button('Add my own supply','openingCustom'):'')+set;
+  }
   ui.actions.todayInventory=()=>{
     ui.host.openInventory();
     const sheet=ui.sheet('Inventory','<div data-inventory class="td-content oi-content"></div>', true);
@@ -111,10 +146,43 @@
     ui.host.openInventory();
     const sheet=ui.sheet('Supplies','<div data-inventory data-supplies class="td-content oi-content"></div>', true);
     sheet.dataset.homeList='';
-    let filter='all';
-    sheet.addEventListener('click',e=>{const b=e.target.closest('[data-oi-filter]');if(b){filter=b.dataset.oiFilter;sheet._render();sheet.querySelector('[data-oi-filter="'+filter+'"]')?.focus({preventScroll:true});}});
-    sheet._render=()=>{sheet.querySelector('.oi-content').innerHTML=content(summary(),filter,'all','supplies');};
+    let view='all', known=null;
+    sheet.addEventListener('click',e=>{const b=e.target.closest('[data-supply-view]');if(b){view=b.dataset.supplyView;sheet._render();sheet.querySelector('[data-supply-view="'+view+'"]')?.focus({preventScroll:true});}});
+    sheet._render=()=>{
+      const body=sheet.querySelector('.oi-content'), s=summary(), open=!!body.querySelector('.es-aside')?.open;
+      const ids=(s?.items||[]).filter(i=>i.group==='products').map(i=>i.id), added=known && ids.find(id=>!known.includes(id));
+      known=ids;
+      body.innerHTML=suppliesContent(s,view,open);
+      // A supply she just added shows where it lives, under Treatment.
+      if(added)body.querySelector('[data-supply="'+CSS.escape(added)+'"]')?.scrollIntoView({block:'center'});
+    };
     sheet._render();
+  };
+  /* The three taps on a suggestion. Each is one engine write; every open list is drawn again, Today's card follows,
+     and the tap keeps its place for a keyboard. */
+  function supplyWrite(fn){
+    if(!ui.host.canWrite())return false;
+    ui.host.change(fn,true);
+    for(const parent of document.querySelectorAll('[data-home-list]'))parent._render?.();
+    ui.host.refresh();
+    return true;
+  }
+  const supplyFocus=selector=>{const el=document.querySelector('.c-layer.is-open '+selector);if(el)el.focus({preventScroll:true});return !!el;};
+  const supplyAt=(cx,id)=>'[data-cx='+cx+'][data-id="'+CSS.escape(id)+'"]';
+  ui.actions.suppliesHave=id=>{
+    const row=ui.guide().supplyList?.rows.find(r=>r.id===id);
+    if(row && supplyWrite(p=>ui.G.setSupplyHave(p,ui.K,id,!row.have)))supplyFocus(supplyAt('suppliesHave',id));
+  };
+  ui.actions.suppliesHide=id=>{
+    const rows=ui.guide().supplyList?.rows||[], at=rows.findIndex(r=>r.id===id);
+    if(at<0 || !supplyWrite(p=>ui.G.setSupplyHidden(p,ui.K,id,true)))return;
+    ui.host.toast(rows[at].name+' set aside.','Undo',()=>{if(supplyWrite(p=>ui.G.setSupplyHidden(p,ui.K,id,false)))supplyFocus(supplyAt('suppliesHave',id));});
+    const next=rows[at+1]||rows[at-1];
+    if(!(next && supplyFocus(supplyAt('suppliesHide',next.id))))supplyFocus('.es-aside summary');
+  };
+  ui.actions.suppliesRestore=id=>{
+    if(!supplyWrite(p=>ui.G.setSupplyHidden(p,ui.K,id,false)))return;
+    if(!supplyFocus(supplyAt('suppliesHave',id)))supplyFocus('.es-aside summary');
   };
   ui.actions.supplyTick=id=>{
     if(!ui.host.canWrite())return;

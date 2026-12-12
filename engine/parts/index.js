@@ -31,7 +31,8 @@ const INSTALL = {
   room: require('./room.js'),              // what to ask in each Space & Room task, from what she already told the plan
   today: require('./today.js'),            // the cards on Today: up to three things to do now, and what she can swap one for
   brand: require('./brand.js'),            // her brand colours, and what she decided about her logo
-  sheet: require('./sheet.js')             // one sheet per task: its kind, what her plan fills in, and the true sentence after each tap
+  sheet: require('./sheet.js'),            // one sheet per task: its kind, what her plan fills in, and the true sentence after each tap
+  supplies: require('./supplies.js')       // everyday supplies: a checklist of suggestions, her ticks and the ones she took off
 };
 const PARTS = Object.keys(INSTALL);
 

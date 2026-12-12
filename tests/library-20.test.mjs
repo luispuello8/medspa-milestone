@@ -58,7 +58,7 @@ test('a plain summary and a usage role are optional, checked, and passed on by t
 });
 
 test('the shelf gives each product its focus, a summary (empty until the library has one) and a usage role (backbar unless it says)', () => {
-  assert.equal(G.VERSION, '1.8.51');
+  assert.ok(G.VERSION.localeCompare('1.8.51', undefined, { numeric: true }) >= 0, 'engine 1.8.51 or later (1.8.52, Build 240, added the supplies part and changed nothing here)');
   const items = shelf();
   const barrier = items.find(i => i.id === BARRIER_CLEANSER);
   assert.deepEqual(barrier.focus, ['barrier', 'acne']);

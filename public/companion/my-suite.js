@@ -31,13 +31,16 @@
      while Safety said "7 checks left today", and a tick never moved it. `text` is the row's words; '' leaves it out. */
   const safetyText=lead=>lead.kind==='questions'?lead.left+' '+(lead.left===1?'question':'questions')+' left'
     :lead.kind==='checks'?lead.left+' '+(lead.left===1?'check':'checks')+' left':lead.kind==='done'?'Checks done today':'';
+  /* Build 240: Supplies is one checklist, so its count is her products plus the everyday suggestions still on her
+     list (the engine's `supplies` part). Today's card and the Supplies sheet both read this. */
+  const supplies=(used,g)=>{const list=g.supplyList||{have:0,total:0};return {have:used.filter(i=>i.hasItem).length+list.have,total:used.length+list.total};};
   ui.suiteCounts=g=>{
-    const items=records(g), stock=ui.G.selectInventorySummary(ui.host.openInventory?.()||g)?.items||[];
+    const items=records(g), opened=ui.host.openInventory?.()||g, stock=ui.G.selectInventorySummary(opened)?.items||[];
     // Build 238: Inventory counts what lasts; the products her treatments use are Supplies, counted on their own.
     const lasting=stock.filter(i=>i.group!=='products'), used=stock.filter(i=>i.group==='products'&&!i.optional);
     const have=lasting.filter(i=>i.hasItem).length, need=lasting.filter(i=>!i.hasItem&&!i.optional).length;
     const lead=ui.safetyLead?ui.safetyLead(g):{kind:'none',left:0};
-    return {safety:{done:items.filter(i=>i.done).length,total:items.length,text:safetyText(lead),lead:lead.kind,left:lead.left},items:{have,total:have+need},supplies:{have:used.filter(i=>i.hasItem).length,total:used.length},suppliers:ui.supplierNames?ui.supplierNames(g).length:0};
+    return {safety:{done:items.filter(i=>i.done).length,total:items.length,text:safetyText(lead),lead:lead.kind,left:lead.left},items:{have,total:have+need},supplies:supplies(used,opened),suppliers:ui.supplierNames?ui.supplierNames(g).length:0};
   };
   /* Build 179 (the founder, December 9: "remove my suite from home page after my suite is done"). Done means her suite
      is set up: every item she still needed is in hand, every safety record is on file (or set aside) with no question

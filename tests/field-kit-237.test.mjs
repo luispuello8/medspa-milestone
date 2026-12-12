@@ -118,6 +118,7 @@ test('Field Kit: plain words, no em dash, and ChatGPT\'s intake files are in the
     assert.ok(existsSync(new URL(rel, import.meta.url)), rel);
   // nothing from the intake reached the published library or guide in this build
   const lib = JSON.parse(read('../knowledge/research/library.json')), manifest = JSON.parse(read('../release-manifest.json'));
-  assert.equal(manifest.builds[0].library, '2026-12-12.library.20'); assert.equal(manifest.builds[0].guide, '2026-12-12.guide.51'); assert.equal(manifest.builds[0].engine, '1.8.51');
+  const b237 = manifest.builds.find(b => b.build === 237);   // its own entry: later builds may move the engine on
+  assert.equal(b237.library, '2026-12-12.library.20'); assert.equal(b237.guide, '2026-12-12.guide.51'); assert.equal(b237.engine, '1.8.51');
   assert.ok(lib);
 });

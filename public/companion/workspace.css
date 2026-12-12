@@ -21,6 +21,29 @@
 .sp-tick:focus-visible{outline:2px solid #733a50;outline-offset:-4px;border-radius:50%}
 .sp-tick:disabled{opacity:.55;cursor:default}
 
+/* Supplies checklist (Build 240): a count on top, suggestion rows that look like the product rows beside them, and
+   the list of what she set aside. On a suggestion the whole row is the tick; Set aside sits at its end. */
+.es-progress{display:flex;flex-direction:column;gap:3px;margin:0 0 14px;padding:12px 14px;border:1px solid #e6dacd;border-radius:14px;background:#faf4ef}
+.es-progress strong{font:700 15px/1.25 var(--font-ui,system-ui);color:#542c38}
+.es-progress small{font:500 12.5px/1.3 var(--font-ui,system-ui);color:#76645b}
+.es-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-bottom:1px solid #e7dbcf}
+.es-tick{appearance:none;display:grid;grid-template-columns:44px 3.5rem minmax(0,1fr);align-items:center;min-height:48px;padding:.65rem 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.es-tick::before{content:"";grid-area:1/1;justify-self:center;box-sizing:border-box;width:24px;height:24px;border:1.6px solid #b9a79d;border-radius:50%;background:#fffdfb;transition:background .15s,border-color .15s}
+.es-tick[aria-pressed=true]::before{border-color:#64795d;background:#64795d}
+.es-tick[aria-pressed=true]::after{content:"";grid-area:1/1;justify-self:center;width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.es-tick img{grid-area:1/2;display:block;width:3.5rem;height:3.5rem;border-radius:10px;background:#f0e7dc;object-fit:cover}
+.es-copy{grid-area:1/3;min-width:0;margin-left:.8rem}
+.es-copy strong{display:block;color:#442432;font:600 1.02rem/1.25 Georgia,serif;overflow-wrap:anywhere}
+.es-tick:disabled{cursor:default}
+.es-tick:disabled::before{opacity:.55}
+.es-more{appearance:none;min-width:44px;min-height:44px;padding:0 0 0 10px;border:0;background:none;font:inherit;font-size:.8rem;color:#724653;text-decoration:underline;text-underline-offset:.17em;white-space:nowrap;cursor:pointer}
+.es-tick:focus-visible,.es-more:focus-visible,.es-aside summary:focus-visible{outline:2px solid #733a50;outline-offset:-2px;border-radius:10px}
+.es-aside{margin:18px 0 4px;color:#665953}
+.es-aside summary{padding:14px 0;font:600 14px/1.2 var(--font-ui,system-ui);color:#542c38;cursor:pointer}
+.es-restore{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;border-bottom:1px solid #e7dbcf;font-size:.95rem}
+.es-restore span{min-width:0;overflow-wrap:anywhere}
+@media(max-width:350px){.es-tick{grid-template-columns:40px 3rem minmax(0,1fr)}.es-tick img{width:3rem;height:3rem}.es-copy{margin-left:.6rem}.es-copy strong{font-size:.98rem}}
+
 /* My Vendors (Build 238): a picture of the vendor's kind and one status line. */
 .td-stock-row.su-row{grid-template-columns:44px minmax(0,1fr) auto}
 .td-stock-row.su-row>div:first-of-type{min-width:0}

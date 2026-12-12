@@ -16,6 +16,41 @@
   },
   "builds": [
     {
+      "build": 240,
+      "date": "2026-12-12",
+      "by": "Claude",
+      "engine": "1.8.52",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "Supplies: one opening checklist with everyday suggestions (All, Essentials, Treatment, Cleaning)",
+      "review": "founder",
+      "whatsNew": [
+        "Supplies is one opening checklist now, as the approved direction describes it: All, Essentials, Treatment, Cleaning.",
+        "Essentials and Cleaning hold 14 everyday suggestions with pictures (cotton rounds, gloves, hand soap). One tap on a row ticks it \"In hand\".",
+        "\"Set aside\" takes a suggestion off her list. It waits under \"Set aside\" at the bottom and comes back with Restore, tick included. The message after the tap offers Undo.",
+        "Treatment is the products her treatments use, as before, with the same tick and Edit. \"Add my own supply\" adds one of her own there.",
+        "If she adds her own product with the same name as a suggestion (her own \"Cotton rounds\"), the suggestion steps aside: one row, never two.",
+        "One count on top (\"3 of 15 in hand\"). Today's Supplies card shows the same count.",
+        "What is saved: the ids she ticked and the ids she set aside. No prices, no quantities, nothing in Money. Luis approved this for the test site, for now.",
+        "The design and the words are ChatGPT's (its checklist candidate is merged as a reference). The rows keep the look of Inventory."
+      ],
+      "known": [
+        "Not checked on a real phone.",
+        "A supply she adds herself is saved as one of her products and shows under Treatment, also when it is a cleaning item. ChatGPT's design keeps a separate list of her own supply names. That would be a new saved field, so it waits for Luis.",
+        "A plan on the test site that holds a tick is plan format 16. The app (production) is not changed.",
+        "ChatGPT's 11 pictures for treatment consumables (blades, cartridges, tips) are not on the product rows yet.",
+        "My Suite still has its four tiles until it becomes the Binder with nine chapters.",
+        "The research in design/research (product, device and safety records) is not in the library. Each brand is checked against its source before it is promoted. Safety and legal guidance waits for a professional review.",
+        "Typed Field Kit details (links, hours, terms) are forgotten when the app closes. Remembering them on her device is still Luis's decision."
+      ],
+      "toTest": [
+        "Today, Supplies: tick a few rows. Do the count on top and the count on the Today card follow?",
+        "Tap \"Set aside\" on one you do not use. Find it under \"Set aside\" at the bottom and restore it.",
+        "Tap the filter button and pick Cleaning. Does it show only the cleaning items?",
+        "Tap \"Add my own supply\" and add one. Is it easy to find after?"
+      ]
+    },
+    {
       "build": 239,
       "date": "2026-12-12",
       "by": "Claude",

@@ -79,6 +79,7 @@ A scoped fee or bill published through a cost definition's native `estimate` use
 | `today` | `engine/parts/today.js` | `today` | nothing | roadmap, desk, room, safety, candles, calendar |
 | `brand` | `engine/parts/brand.js` | `brand` | `plan.ext.brand`: her colour codes (Build 140) | none |
 | `sheet` | `engine/parts/sheet.js` | `sheet` | nothing (Builds 144 and 145) | roadmap, ledger, room |
+| `supplies` | `engine/parts/supplies.js` | `supplyList` | `plan.ext.supplies`: the ids of the everyday suggestions she ticked and the ones she set aside (Build 240) | inventory |
 
 ### 3.1 `ledger`: her money in two pipes
 
@@ -1025,6 +1026,16 @@ Build 178 uses engine 1.8.49, guide 49 and plan format 15. Nothing new is saved.
 - **Pending** schedules a check-back on the day the Ask and wait sheet calls "In a week" (`connect.sheet.check.weekDays`). It is a follow-up on `step:sup-apply` for that supplier, so Today shows it when it is due, and the step reads Applied · Waiting (the Ask and wait sheet, when it is not asked per suite, now counts every party's follow-up).
 - **Yes** completes "Apply for your first supplier account", read from her answers each time: `completionSource: 'suppliers'`, `answeredBy: 'Account open: Circadia, …'`. Marking every supplier No or Undo opens the step again; her own tick still stands. The Vendors candle counts it like any finished step.
 - **Unknown is not No.** A supplier she has not answered has no pill pressed and is not counted.
+
+## Build 240: suggested everyday supplies
+
+Build 240 uses engine 1.8.52, guide 51, library 20 and plan format 16. One slice is new in a saved plan: `plan.ext.supplies`, kept by the new `supplies` part. A plan is level 16 only while she has ticked or set aside a suggestion, and returns to its earlier level when she clears them. The founder approved it for the test site on December 12 ("for now"). The whole contract is [supplies.md](supplies.md).
+
+- **What it is.** Fourteen generic things a treatment room uses up (cotton rounds, gloves, hand soap), as suggestions. Not inventory records: no price, no quantity, no vendor, no date, no line in Money, and no part of her roadmap or her readiness.
+- **Reading it.** `g.supplyList` is `{ rows, hidden, covered, total, have }`. A row is `{ id, name, group, art, have }`: `group` is `essentials` or `cleaning`, `art` is a picture path under `/images/`. `hidden` are the ones she set aside, each with the tick it comes back with. `covered` are ids left out because a product of her own has the same name: her record is the one row.
+- **Writing it.** `G.setSupplyHave(plan, K, id, true)` ticks a suggestion and `false` unticks it. `G.setSupplyHidden(plan, K, id, true)` sets one aside and `false` brings it back. An unknown id, or a value that is not true or false, changes nothing. A suggestion that is set aside cannot be ticked.
+- **What is saved.** `have` and `hidden`, two lists of fixed ids (`sup:cotton-rounds`). None of her words. An empty slice is not kept.
+- **What leaves her device.** The same two lists. `tests/supplies-240.test.mjs` proves each line here.
 
 ## Build 233: a product's skin focus, plain line and usage role
 

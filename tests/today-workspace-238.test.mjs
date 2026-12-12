@@ -39,7 +39,9 @@ test('Inventory and Supplies are one set of records, split by the engine\'s own 
   assert.match(inventory, /if\(scope\)s=\{\.\.\.s,groups:s\.groups\.filter\(group=>\(group\.group==='products'\)===supplies\)\};/);
   assert.match(inventory, /body\.innerHTML=content\(summary\(\),filter,view,'durable'\);/);
   assert.match(suite, /ui\.inventoryContent\(ui\.G\.selectInventorySummary\(fresh\),inv\.filter,inv\.view,'durable'\)/);
-  assert.match(inventory, /content\(summary\(\),filter,'all','supplies'\)/);
+  // Since Build 240 the Supplies sheet draws its own checklist; its Treatment rows are still the products group.
+  assert.match(inventory, /body\.innerHTML=suppliesContent\(s,view,open\);/);
+  assert.match(inventory, /const products=s\.groups\.find\(group=>group\.group==='products'\)\?\.items\|\|\[\], count=ui\.suiteCounts\(g\)\.supplies;/);
   assert.match(suite, /const lasting=stock\.filter\(i=>i\.group!=='products'\), used=stock\.filter\(i=>i\.group==='products'&&!i\.optional\);/);
 });
 
@@ -50,7 +52,7 @@ test('Supplies: a tick is the Edit sheet\'s "I own this", and never undoes a pur
   // the same rule the Edit sheet saves with
   assert.match(inventory, /patch\.owned=have && !incoming && !item\.receivedOn && !item\.paid && item\.confirmedPrice==null;/);
   assert.match(inventory, /if\(!item \|\| item\.group!=='products'\)return;/, 'only a supply can be ticked here');
-  assert.ok(!/plan\.ext\.supplies|ext\.supplies/.test(inventory + work), 'no new saved list');
+  assert.ok(!/plan\.ext\.supplies|ext\.supplies/.test(inventory + work), 'a screen never touches a saved list itself (the everyday ticks of Build 240 go through the engine)');
 });
 
 test('My Vendors: a picture of the vendor\'s kind from the library, and one status', () => {

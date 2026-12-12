@@ -39,7 +39,9 @@ export const NEW_IN_1_7_5 = ['version', 'outside', 'estimate', 'estimatedOn', 'p
 export const NEW_BRANCHES_1_8_0 = ['parts', 'roadmap', 'tiles', 'recommended', 'completedSteps', 'feasibility', 'desk', 'pace', 'safety', 'foundation', 'candles', 'candleFocus', 'homeJourney', 'practiceOpening', 'brand', 'blueprint', 'calendar',
   'money.verified', 'money.setup', 'money.monthly', 'money.expenses', 'money.visit', 'money.review', 'money.neededFor', 'money.sourced', 'money.supplyBasis', 'money.board', 'search', 'room', 'today', 'sheet',
   // Added by 1.8.48 (Candle 00): her treatments in the order her strategy gives them, with Ember's reasons.
-  'direction'];
+  'direction',
+  // Added by 1.8.52 (Build 240): the suggested everyday supplies and her ticks, given by the supplies part.
+  'supplyList'];
 
 export function withoutNew(value, drop = NEW_IN_1_7_5, branches = NEW_BRANCHES_1_8_0, path = '') {
   if (Array.isArray(value)) return value.map(v => withoutNew(v, drop, branches, path + '[]'));

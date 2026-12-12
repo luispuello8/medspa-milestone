@@ -105,7 +105,7 @@ test('Today\'s three rows stay quiet until one of them has something of hers to 
 });
 
 test('nothing new is saved: the plan format and her saved plan are as they were', () => {
-  assert.equal(G.FORMAT, 15);
+  assert.equal(G.FORMAT, 16);
   const p = planned(), before = JSON.stringify(p);
   guide(p); G.journeyChapter(guide(p), 'space');
   assert.equal(JSON.stringify(p), before);

@@ -26,7 +26,7 @@ test('a read retail price says est.; a price behind an account or a quote never 
 });
 
 test('nothing is estimated from other products, and the engine is the one Build 235 shipped', () => {
-  assert.equal(G.VERSION, '1.8.51');
+  assert.ok(G.VERSION.localeCompare('1.8.51', undefined, { numeric: true }) >= 0, 'engine 1.8.51 or later (1.8.52, Build 240, added the supplies part and changed nothing here)');
   for (const text of [words, shelf, page, read('../public/launch-guide.js')]) assert.ok(!/typical/i.test(text.replace(/typically/gi, '')), 'no "typical" estimate anywhere');
   const gated = K.brands.flatMap(b => b.offers || []).filter(o => o.priceKind === 'account');
   assert.ok(gated.length >= 50 && gated.every(o => o.amount == null), 'account prices in the library hold no number');
