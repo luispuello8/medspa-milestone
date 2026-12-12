@@ -16,6 +16,39 @@
   },
   "builds": [
     {
+      "build": 230,
+      "date": "2026-12-11",
+      "by": "Claude",
+      "engine": "1.8.50",
+      "guide": "2026-12-11.guide.50",
+      "library": "2026-12-11.library.19",
+      "title": "Sales page: the numbers open on the answer. 4 visits a week, sliders at 4, bills covered",
+      "review": "founder",
+      "whatsNew": [
+        "Sales page (/start), the numbers part (Lu: \"the slider starts at 4 ... 4 cover every bill\"): it used to open at 3 visits and -$248 while the card said 4. Now everything opens on the same number.",
+        "Solo suite opens at 4 visits a week (2, 1 and 1). The top says +$186 a month. The card says 4 visits a week cover every bill, and you planned 4.",
+        "Over the sliders: \"How many visits a week?\" with a big 4. It was \"Plan visits by\". The 4 moves as she slides.",
+        "See it in the app: the real Profits screen, now with its slider at 4 a week too.",
+        "Boutique opens at 5 visits a week and Advanced at 6. Each opens covered.",
+        "One visit fewer still turns the top rose and shows what she would be short. More visits show what she keeps."
+      ],
+      "known": [
+        "Solo has three treatments, so the 4 is split 2, 1 and 1. No single slider reads 4.",
+        "The app picture is one sample screen at 4 visits. It does not change with the sample or the sliders. Its facial is $120; the page sample is $115.",
+        "Day and Month still work. The question changes with them (\"How many visits a month?\"). The card always speaks in visits a week.",
+        "The buy button in the box now opens as \"Make my real plan\" because the bills start covered. It reads \"Get my own numbers\" when she is short.",
+        "The emailed free plan uses the visits she leaves the sliders on, so it now starts from 4 a week too.",
+        "Checked in Edge at 320, 390, 768 and 1280 wide. Not yet seen on a real phone.",
+        "The free plan still cannot send on test until the test address is added to Turnstile (on Lu's list)."
+      ],
+      "toTest": [
+        "Open /start and go to the numbers. The top should be green, +$186 a month. The card and the line over the sliders should both say 4 visits a week.",
+        "Tap minus once on Signature Facial. The top should turn rose, -$248, and the card should say you planned 3.",
+        "Open See it in the app. The picture should show A typical week with 4 visits.",
+        "Tap Boutique, then Advanced. Each should open green, with the same number on the card and over the sliders."
+      ]
+    },
+    {
       "build": 229,
       "date": "2026-12-11",
       "by": "Claude",

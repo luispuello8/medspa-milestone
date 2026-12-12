@@ -3221,6 +3221,22 @@ Lu: "cut lock ... greyscale them ... guided to click the Ultra Gentle and add it
 - **Example bills and closing card** (`companion/demo-guide.js`, new): `G.setCost` as her own estimates (rent 1200/mo, insurance 720/yr, license renewals 120/yr, website 16/mo; utilities skipped) once per demo; when the Money candle lights, a card from `G.profits` (treatment, price, minutes, leaves, breakEvenPerWeek, fixedMonthly) plus catalog counts, and `{ev:'done'}` to the page.
 - **/start**: `#try-done` shows her result under the app; the "dozen places" section (`.dz`, `#one-plan`) replaces Section 2 (One calm workspace) and Section 4 (the spreadsheet comparison); tracking demo-done, buy-dozen.
 
+### Claude | Build 230: sales page, the numbers open on the answer (December 11)
+
+**Sales page only: `public/start.html`, `public/start-scenarios.js`, one new picture. Engine 1.8.50, guide 50, library 19: all unchanged.**
+
+**Why.** Lu, on the numbers part: "here is the disconnect ... plan visits by should be more like how many a week 4 and the slider starts at 4. -248 is connected to the outcome. so 1/wk should be 4 cover every bill." The answer card said 4 visits a week cover every bill, while the sliders sat at 1 each and the top said -$248.
+
+- **Where the sliders start** (`public/start-scenarios.js`, new `MMStartPlan.start(id)`): the sample's own visits are raised one at a time until `mini()` says the bills are covered. Each added visit goes to the first treatment that gets her there, so the total is never more than it has to be. Solo 2/1/1 (4 a week, +$186), Boutique 2/2/1 (5, +$118), Advanced 3/2/1 (6, +$556). In all three the visits it opens on equal `coverPerWeek`, so the card reads "N visits a week ... You planned N". The samples' own `weeklyVisits` are not changed: `mini()` without visits, the server and the emailed plan's fallback behave as before.
+- **The page** (`start.html`): `startServices(id)` sets the state on load and on a sample switch. The result box opens sage ("+$186 / mo"), and its static markup matches so nothing flashes rose first. Until she touches a slider the hint still invites a drag ("Drag any slider below to see what each visit adds"; phones: "Drag a slider to see what you keep").
+- **The heading over the sliders**: "How many visits a week?" and her total in the answer card's big number (`#pv-ask`, `#pv-num`, `#working-days-label`), in place of the "Plan visits by" label. Day and Month change the question and the unit. On phones the question now sits above the sliders (`.pv-row{display:contents}`, `.pv-head`); the Day/Week/Month switch (`.pv-toggle`) still follows them.
+- **The picture behind the card**: `images/start/tour/week4.webp`, the real Profits screen from the same demo walk as Build 229 with the slider at 4 a week. `ANSWER_PEEK.open` points at it.
+- Test: `tests/mini-plan.test.mjs`, "the page starts each sample on the visits that cover its bills" (the three mixes, covered, equal to the card's number, one visit fewer is not enough, samples unchanged, the page uses the shared function).
+
+**Checked (Edge, worktree files over the test site, 320 / 390 / 768 / 1280):** opens covered with the same number in the top box, the card and the heading; one visit fewer gives -$248 and "You planned 3"; six a week; Day and Month; Boutique and Advanced; the picture loads; no sideways scroll; no page errors. 76 checks pass. 915 unit tests pass.
+
+**Open:** Solo keeps three treatments, so no single slider reads 4. `tests/browser/start-page.cjs` is still the old script (it expects the old hint line).
+
 ### Claude | Build 229: sales page, fresh pictures of today's app (December 11)
 
 **Sales page only: `public/start.html` and `public/images/start/tour/*.webp`. Engine 1.8.50, guide 50, library 19: all unchanged.**

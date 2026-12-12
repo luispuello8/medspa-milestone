@@ -263,5 +263,25 @@
     var chips = [sc.label, wk + ' visits a week'].concat(treatment ? [TREATMENT_LABEL[treatment]] : [], worries.map(function (w) { return WORRY_LABEL[w]; }));
     return { id: id, label: sc.label, article: id === 'advanced' ? 'an' : 'a', bills: bills, visitsPerWeek: wk, net: net, perVisit: Math.round(perVisit), coverPerWeek: cover, rows: rows, steps: steps, chips: chips, worries: worries, treatment: treatment, ember: ember };
   }
-  root.MMStartPlan = { SCENARIOS: SCENARIOS, WEEKS_PER_MONTH: WEEKS_PER_MONTH, WORRIES: WORRIES, TREATMENTS: TREATMENTS, mini: mini };
+  /* Build 230: where the page's sliders start. Lu: "the slider starts at 4 ... 4 cover every bill". The sample's own visits
+     are raised one at a time until its bills are covered, so the page opens on the answer: this many visits a week cover
+     every bill. Each added visit goes to the first treatment that gets her there, so the total is never more than it has
+     to be; while no single visit does, the visits are spread in order. The sample's own numbers are not changed. */
+  function start(id) {
+    var sc = SCENARIOS[id];
+    if (!sc) return null;
+    var v = sc.services.map(function (s) { return s.weeklyVisits; }), n = v.length;
+    for (var i = 0; i < 60 && mini(id, v).net < 0; i++) {
+      var pick = i % n;
+      for (var j = 0; j < n; j++) {
+        var k = (i + j) % n, t = v.slice();
+        t[k] += 1;
+        if (t[k] <= 12 && mini(id, t).net >= 0) { pick = k; break; }
+      }
+      v[pick] = Math.min(12, v[pick] + 1);
+    }
+    return v;
+  }
+
+  root.MMStartPlan = { SCENARIOS: SCENARIOS, WEEKS_PER_MONTH: WEEKS_PER_MONTH, WORRIES: WORRIES, TREATMENTS: TREATMENTS, mini: mini, start: start };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
