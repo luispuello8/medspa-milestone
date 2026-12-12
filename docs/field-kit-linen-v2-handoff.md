@@ -4,7 +4,7 @@ Baseline: Build 236, 56549883d97ea424f59f1748cc349cb55c791c5b. Isolated design w
 
 ## Delivered
 
-15 visual designs (7 refreshed and 8 added) plus appointment reminder and client follow-up. Luis has the actual PDF and PNG exports, original seven samples, the reusable Python generator, and test results in the downloadable Linen V2 archive. This branch contains the browser-friendly pure projection and layout spec, a static HTML design preview, and tests. The Python exports and JS preview have matching intended visual language, not pixel-identical layouts. The archive is not attached to GitHub by this connector; ask Luis for the delivered archive if you need the original export generator.
+15 visual designs (7 refreshed and 8 added) plus appointment reminder and client follow-up. Luis has the actual PDF and PNG exports, original seven samples, the reusable Python generator, and test results in the downloadable Linen V2 archive. This branch contains the browser-friendly pure projection and layout spec, a static HTML design preview, and tests. The Python exports and JS preview have matching intended visual language, not pixel-identical layouts. Archive filename: Medspa_Milestone_Linen_V2_Complete.zip (56 files). It is delivered to Luis in ChatGPT, not attached to GitHub by this connector. Ask Luis for the archive if you need the original export generator.
 
 ## Files
 
@@ -28,4 +28,4 @@ Use three families: printable professional document (US Letter), client card (5 
 
 ## Checks performed
 
-11 pure JS assertions run against the exact factory used to write this module. Local Python generator has a separate five-test suite covering all 15 documents, social dimensions, missing input gates, 40-row pagination, QR decode and real-mode footer. Full integration and staging mobile tests are not run. Review brand logo rendering and the engine contract before wiring.
+11 pure JS assertions run against the exact factory used to write this module. Local Python generator now passes six tests covering all 15 documents, social dimensions, missing input gates, 40-row pagination, QR decode, local logo/color and real-mode footer. The local gallery was rendered in Chromium at 320, 375, 390, 430 and 1280 px using embedded thumbnail bytes (file URL navigation blocked by browser policy): all 15 images loaded, 30 links present, no horizontal overflow. Link targets checked for existence, not clicked. Archive CRC verified and combined PDF contains 15 pages. Full integration and staging mobile tests are not run. Review brand logo rendering and the engine contract before wiring.
