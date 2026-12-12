@@ -1,0 +1,205 @@
+{
+  "asOf": "2026-12-12",
+  "baseline": "56549883d97ea424f59f1748cc349cb55c791c5b",
+  "status": "copy_review_only",
+  "messages": [
+    {
+      "id": "vision-saved",
+      "trigger": "Successful opening Vision save; confirmed selection projection is current.",
+      "copy": "Your selections now shape your opening plan.",
+      "destination": "My Road",
+      "suppression": "Once per first successful save; no repeat on reload.",
+      "status": "integration_copy_review"
+    },
+    {
+      "id": "menu-ready",
+      "trigger": "At least one ready priced/timed treatment and client menu preview available.",
+      "copy": "Your first priced service is ready. See it the way clients will.",
+      "destination": "My Menu / Preview client menu",
+      "suppression": "First transition only; do not claim exported menu before export is live.",
+      "status": "integration_copy_review"
+    },
+    {
+      "id": "treatment-priced",
+      "trigger": "Successful price save, with per-visit cost known and engine margin available.",
+      "copy": "Your price is saved. See what each visit leaves after supplies.",
+      "destination": "Money / Profits",
+      "suppression": "On first meaningful price save only; omit if cost is unknown.",
+      "status": "integration_copy_review"
+    },
+    {
+      "id": "missing-supply-cost",
+      "trigger": "Price saved but per-visit cost unknown.",
+      "copy": "Add what you spend on supplies for one visit to see what it leaves.",
+      "destination": "Money / Profits",
+      "suppression": "Inline only; suppress when cost is known.",
+      "status": "integration_copy_review"
+    },
+    {
+      "id": "products-selected",
+      "trigger": "Opening selected products successfully saved and supplier projection available.",
+      "copy": "Your selected products are linked to your supplier list.",
+      "destination": "Vendors",
+      "suppression": "Only if current selection yields matching suppliers; no message for browsing.",
+      "status": "integration_copy_review"
+    },
+    {
+      "id": "equipment-selected",
+      "trigger": "Selected opening device present in Inventory projection.",
+      "copy": "Your selected equipment is on your opening list.",
+      "destination": "Inventory",
+      "suppression": "Only when new canonical device appears.",
+      "status": "integration_copy_review"
+    },
+    {
+      "id": "practice-named",
+      "trigger": "Successful name save; Field Kit integration is enabled.",
+      "copy": "Your Field Kit can use your business name now.",
+      "destination": "My Suite / Field Kit",
+      "suppression": "First named transition; never show before Field Kit is available.",
+      "status": "integration_copy_review"
+    },
+    {
+      "id": "supplier-opened",
+      "trigger": "Account changes to confirmed open.",
+      "copy": "Your supplier account is marked open.",
+      "destination": "Vendors",
+      "suppression": "Once per state transition; not for Pending.",
+      "status": "integration_copy_review"
+    },
+    {
+      "id": "safety-reviewed",
+      "trigger": "Existing reviewed safety step saved; Binder projection reflects it.",
+      "copy": "Your review is now in your Opening Binder.",
+      "destination": "My Suite / Service Safety",
+      "suppression": "Review state only; no compliance or qualification claim.",
+      "status": "integration_copy_review"
+    },
+    {
+      "id": "task-scheduled",
+      "trigger": "Existing task date saved and calendar projection contains task.",
+      "copy": "Your task is on My Calendar.",
+      "destination": "My Calendar",
+      "suppression": "Once per actual schedule action; never claim external sync.",
+      "status": "integration_copy_review"
+    },
+    {
+      "id": "binder-updated",
+      "trigger": "Binder projection has meaningful new record; already in Binder.",
+      "copy": "Your new information is here with the rest of your plan.",
+      "destination": "My Opening Binder",
+      "suppression": "Inline and quiet; no toast every time a field changes.",
+      "status": "integration_copy_review"
+    }
+  ],
+  "emptyStates": [
+    {
+      "surface": "today",
+      "condition": "No suggested or pinned task",
+      "heading": "Ready for your next step?",
+      "body": "Choose one step from your opening plan.",
+      "cta": "Open My Road",
+      "destination": "My Road",
+      "status": "copy_draft_verify_trigger_on_integrated_ui"
+    },
+    {
+      "surface": "services",
+      "condition": "No selected opening service",
+      "heading": "Start with your services",
+      "body": "Pick what you plan to offer when you open.",
+      "cta": "Choose services",
+      "destination": "Services",
+      "status": "copy_draft_verify_trigger_on_integrated_ui"
+    },
+    {
+      "surface": "my-menu",
+      "condition": "No ready priced service",
+      "heading": "Give your first service a price",
+      "body": "Add a price and time for a service you plan to offer.",
+      "cta": "Add a service",
+      "destination": "My Menu",
+      "status": "copy_draft_verify_trigger_on_integrated_ui"
+    },
+    {
+      "surface": "money",
+      "condition": "Missing known price or supply cost",
+      "heading": "Finish your numbers",
+      "body": "Add the missing amount so we can show your opening costs or visit margin.",
+      "cta": "Review missing amounts",
+      "destination": "Money",
+      "status": "copy_draft_verify_trigger_on_integrated_ui"
+    },
+    {
+      "surface": "inventory",
+      "condition": "No applicable opening equipment records",
+      "heading": "Your room list starts here",
+      "body": "Choose your services or add the room items you already own.",
+      "cta": "Review my room",
+      "destination": "Inventory",
+      "status": "copy_draft_verify_trigger_on_integrated_ui"
+    },
+    {
+      "surface": "supplies",
+      "condition": "No applicable or selected supplies",
+      "heading": "Stock your suite",
+      "body": "Review the opening supplies for the services you chose.",
+      "cta": "Review supplies",
+      "destination": "Supplies",
+      "status": "copy_draft_verify_trigger_on_integrated_ui"
+    },
+    {
+      "surface": "vendors",
+      "condition": "No selected vendors",
+      "heading": "Your suppliers will appear here",
+      "body": "Choose your opening products or equipment to see their suppliers.",
+      "cta": "Open Services",
+      "destination": "Services",
+      "status": "copy_draft_verify_trigger_on_integrated_ui"
+    },
+    {
+      "surface": "calendar",
+      "condition": "No dated tasks or callbacks",
+      "heading": "Nothing scheduled yet",
+      "body": "Choose a date for an opening step when you are ready.",
+      "cta": "Open My Road",
+      "destination": "My Road",
+      "status": "copy_draft_verify_trigger_on_integrated_ui"
+    },
+    {
+      "surface": "road",
+      "condition": "No remaining applicable steps",
+      "heading": "Your opening steps are reviewed",
+      "body": "Check your Opening Binder for anything you still need to prepare.",
+      "cta": "Open my binder",
+      "destination": "My Suite",
+      "status": "copy_draft_verify_trigger_on_integrated_ui"
+    },
+    {
+      "surface": "binder",
+      "condition": "No projected menu/business data yet",
+      "heading": "Your binder is taking shape",
+      "body": "Start with your services. Your plan will fill in as you make decisions.",
+      "cta": "Build my vision",
+      "destination": "Services",
+      "status": "copy_draft_verify_trigger_on_integrated_ui"
+    },
+    {
+      "surface": "field-kit",
+      "condition": "Missing required document data",
+      "heading": "Make this your own",
+      "body": "Add the missing details before exporting your document.",
+      "cta": "Review details",
+      "destination": "Field Kit preview",
+      "status": "copy_draft_verify_trigger_on_integrated_ui"
+    },
+    {
+      "surface": "safety",
+      "condition": "No reviewed applicable safety tasks",
+      "heading": "Review your selected services",
+      "body": "Open the preparation guidance for the services you plan to offer.",
+      "cta": "Review service safety",
+      "destination": "My Suite / Service Safety",
+      "status": "copy_draft_verify_trigger_on_integrated_ui"
+    }
+  ]
+}
