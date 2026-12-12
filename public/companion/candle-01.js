@@ -211,17 +211,22 @@ function updateVisionCount(v){
  const hint=currentPickHint(progress);
  let label='Start my vision';
  const finished=finishedService(v);
- if(adjustingService)label='Back to my vision';
+ /* Build 226 (the founder: "if all product is removed they go back to start of the service"): once her vision is saved,
+    a service with nothing in it never sends her through the first-time steps again. The button goes back to her vision. */
+ const backToSaved=!adjustingService && v.saved && !progress.ready;
+ if(adjustingService || backToSaved)label='Back to my vision';
  else if(finished && next)label='Continue to '+next.name;
  else if(progress.ready)label='Build my vision';
  else if(hint)label=hint.label;
  else if(next)label=stage==='define'?'Personalize my services':'Continue to '+next.name;
- const adjustingIn=adjustingService && v.services.find(s=>s.id===adjustingService),inThere=adjustingIn?(v.collection.byService[adjustingIn.id]?.items||[]).filter(i=>!i.unavailable).length:0;
+ const shelfOf=adjustingService || (backToSaved && ['facialApproach','facialDiscovery','discover'].includes(stage)?browsing():'');
+ const adjustingIn=shelfOf && v.services.find(s=>s.id===shelfOf),inThere=adjustingIn?(v.collection.byService[adjustingIn.id]?.items||[]).filter(i=>!i.unavailable).length:0;
  workspace.classList.toggle('is-replacing',!!filter.replacing);
- const detail=adjustingIn?inThere+(inThere===1?' item in ':' items in ')+adjustingIn.name:v.deferredPen?progress.complete+' of '+progress.total+' reviewed · Pen deferred':progress.total?progress.complete+' of '+progress.total+(progress.facial?' steps complete':' services complete'):'Choose your first service'; /* a hybrid facial is two steps (Build 64) */
+ const inVisionCount=v.services.filter(x=>x.inVision).length;
+ const detail=adjustingIn?inThere+(inThere===1?' item in ':' items in ')+adjustingIn.name:backToSaved?inVisionCount+(inVisionCount===1?' service':' services')+' in your vision':v.deferredPen?progress.complete+' of '+progress.total+' reviewed · Pen deferred':progress.total?progress.complete+' of '+progress.total+(progress.facial?' steps complete':' services complete'):'Choose your first service'; /* a hybrid facial is two steps (Build 64) */
  /* The two halves of a hybrid facial show a check as soon as she picks, without redrawing the page. */
  if(progress.facial)page?.querySelectorAll('.fd-shelf-switch [data-v-action="facial-shelf"]').forEach(tab=>{const key=tab.dataset.vId,text=(progress.facial[key]?'✓':key==='skincare'?'1':'2')+(key==='skincare'?' Skincare':' Equipment');if(tab.textContent!==text)tab.textContent=text});
- button.dataset.direction=(finished && next) || (stage==='define' && progress.total)?'forward':'';
+ button.dataset.direction=!backToSaved && ((finished && next) || (stage==='define' && progress.total))?'forward':'';
  button.querySelector('[data-ember-label]').textContent=label;
  const status=button.querySelector('[data-ember-detail]');
  const reviewHint=label==='Build my vision' && host.canWrite() && !root.MMEmber.learned(host,'build')?' · Review your picks':'';
@@ -241,6 +246,9 @@ function learnProductDetails(){
 function continueOn(){
  const v=M.vision(), progress=v.buildProgress;
  if(adjustingService){paint('offerings','',true);return;}
+ /* Build 226: a saved vision is always one tap away, even with an empty service (the engine guides, it never blocks).
+    Her vision shows each service with its own Add, so nothing is lost. The first-time steps below are for a vision not yet saved. */
+ if(v.saved && !progress.ready){paint('offerings','',true);root.scrollTo?.(0,0);return;}
  if(finishedService(v) && progress.next){openService(progress.next);return;}
  const hint=currentPickHint(progress);
  if(hint){

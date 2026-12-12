@@ -3221,6 +3221,30 @@ Lu: "cut lock ... greyscale them ... guided to click the Ultra Gentle and add it
 - **Example bills and closing card** (`companion/demo-guide.js`, new): `G.setCost` as her own estimates (rent 1200/mo, insurance 720/yr, license renewals 120/yr, website 16/mo; utilities skipped) once per demo; when the Money candle lights, a card from `G.profits` (treatment, price, minutes, leaves, breakEvenPerWeek, fixedMonthly) plus catalog counts, and `{ev:'done'}` to the page.
 - **/start**: `#try-done` shows her result under the app; the "dozen places" section (`.dz`, `#one-plan`) replaces Section 2 (One calm workspace) and Section 4 (the spreadsheet comparison); tracking demo-done, buy-dozen.
 
+### Claude | Build 226: the plan demo in the dark section, and the empty saved vision bug (December 11)
+
+**Two things, both asked by Lu on December 11.**
+
+**1. /start, the phone in "dozen places" plays one task.** Lu: "nice animation that when you [tap] who will set up your business ... it transforms into Today with the card showing, like I'm controlling the tasks. The only thing truly missing is showing how tasks are used."
+
+- Three real screens, taken in one sitting from the test app after the demo walk: `public/images/start/plan/road.webp` (My Road, plan 0/3), `picked.webp` (after + Today on "Who will help you set up the business?", plan 1/3), `today.webp` (Today, "Your pick", Open task).
+- The script is the block marked "Build 226, the plan demo" in `public/start.html`, right after the first-screen tour. `STEPS` holds the picture, the line under the phone, how long it stays, and where the ring lands (percent of the screen, the middle of the real button). To change the story, change `STEPS` and the pictures.
+- Only two things are drawn on top of the app: the tap ring (same look as the first screen) and a gold line around the slot that filled.
+- It plays only while the phone is at least 45% on screen and the tab is open. The pause button (`#dz-pause`) stops it. Reduced motion: it waits for Play, no ring. Data saver: one still picture, no button. The two extra pictures load after the page has loaded.
+- The first picture is no longer `app-road.webp` (three lit candles). The app folds lit candles into Completed the next time My Road draws, so a tap would have changed the top card and the slot at once. The new first picture is My Road as it looks from the second visit on. `app-road.webp` is still in the repo, unused on /start.
+- One tap, not two. The app lets her add three; one keeps the story short (tap, plan, Today).
+- Event: `plan-demo-use` (pause or play), once per visit.
+
+**2. Services: "if all product is removed they go back to start of the service" (Lu, with a screenshot of a lit vision with no products).**
+
+- Reproduced on test: Services candle lit, remove every product, tap "+ Add or edit services". The bottom button read "Personalize my services, 0 of 2 services complete" and opened Facials · Discover with "Choose a product". She could not get back to her saved vision from that button.
+- Cause: `continueOn()` and the button label in `public/companion/candle-01.js` only looked at `buildProgress.ready`, never at `vision.saved`.
+- Fix (same file, marked Build 226): when the vision is saved and a service has nothing in it, the button says "Back to my vision" and paints her vision. On a service shelf the small line says how many items that service has; on the list it says how many services are in her vision.
+- Not changed: a vision that is not saved yet still needs one pick per service before Finished lights the candle (the engine rule from 1.7.26). A saved vision with all picks in place still says "Build my vision".
+- ChatGPT: the Services screens are yours; this was a navigation fix only, no layout or wording beyond that button.
+
+**Checked.** `check226.cjs` (scratchpad b226): the demo at 320, 390, 768, 1280 and reduced motion, all pass. `repro.cjs` + `verify.sh` (scratchpad bug-remove): the bug before, the fix after, and the unchanged paths. Unit tests and release check as usual.
+
 ### Claude | Build 225: one, two, three answer cards, a dropdown and a lock (December 11)
 
 Lu, after Build 224 and with the picture of my third idea (each bill opens a real app screen): "something like this but only if they click the drop down", "solo suite should be the most basic, like how much would need to open, 1 card; boutique two; advanced gets 3 cards ... you provide value, just lock the third one or something".

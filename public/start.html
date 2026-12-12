@@ -516,8 +516,27 @@
     .dz-pics i:nth-child(4){background:linear-gradient(135deg,#CFC6BA,#8E7F70)}
     /* Build 214: the real app, where the card used to be. */
     .dz-shot{margin:0 auto;width:min(280px,100%)}
-    .dz-shot img{display:block;width:100%;height:auto;border-radius:30px;border:8px solid #0B0809;background:#0B0809;box-shadow:0 0 0 1px rgba(201,160,95,.5),0 24px 70px -20px rgba(201,160,95,.6)}
-    .dz-shot figcaption{margin-top:12px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#C9A05F}
+    /* Build 226: the phone plays one task. Three real screens fade in the same frame; the ring marks her tap. See "plan demo" in the script. */
+    .dz-reel{position:relative;padding:8px;border-radius:30px;background:#0B0809;box-shadow:0 0 0 1px rgba(201,160,95,.5),0 24px 70px -20px rgba(201,160,95,.6)}
+    .dz-screen{position:relative;aspect-ratio:600/1298;border-radius:22px;overflow:hidden;background:#FCF8F3}
+    .dz-screen img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;opacity:0;transition:opacity .5s ease}
+    .dz-screen img.on{opacity:1}
+    .dz-screen.fast img{transition:none}
+    .dz-tap{position:absolute;left:80.3%;top:68.5%;width:15%;aspect-ratio:1;margin:-7.5% 0 0 -7.5%;border-radius:50%;background:rgba(88,49,70,.22);box-shadow:0 0 0 2px rgba(255,255,255,.85),0 0 0 3.5px rgba(88,49,70,.55);opacity:0;transform:scale(.7);pointer-events:none}
+    .dz-tap.hit{animation:fs-tap .46s ease-out}
+    .dz-glow{position:absolute;left:3.6%;top:48.7%;width:30%;height:9.25%;border-radius:8px;box-shadow:0 0 0 2px rgba(201,160,95,.95),0 0 16px 3px rgba(201,160,95,.6);opacity:0;pointer-events:none}
+    .dz-glow.hit{animation:dz-glow 1.1s ease-out}
+    @keyframes dz-glow{0%{opacity:0;transform:scale(1.14)}22%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+    .dz-ctl{display:grid;grid-template-columns:34px 1fr 34px;align-items:center;gap:4px;min-height:34px;margin-top:10px}
+    .dz-pause{grid-column:3;width:34px;height:34px;padding:0;border-radius:50%;border:1px solid rgba(201,160,95,.6);background:transparent;color:#C9A05F;display:flex;align-items:center;justify-content:center;cursor:pointer}
+    .dz-pause[hidden]{display:none}
+    .dz-pause svg{width:12px;height:12px}
+    .dz-pause .pl,.dz-pause[aria-pressed="true"] .pa{display:none}
+    .dz-pause[aria-pressed="true"] .pl{display:block}
+    .dz-pause:focus-visible{outline:3px solid #C9A05F;outline-offset:3px}
+    .dz-now{grid-column:2;margin:0;text-align:center;font-size:14px;line-height:20px;font-weight:600;color:#FCF8F3}
+    .dz-shot figcaption{margin-top:4px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#C9A05F}
+    @media (prefers-reduced-motion:reduce){.dz-screen img{transition:none}.dz-tap,.dz-glow{display:none}}
     .dz-arrow{display:flex;justify-content:center;color:#C9A05F}
     .dz-arrow svg{width:120px;height:56px}
     .dz-arrow .h{display:none}
@@ -817,7 +836,16 @@
               <div class="dz-bit" data-rv="bit" style="--r:3deg;--x:10px;--y:16px"><b><i class="dz-ico" style="--c:#D9423A"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="15.5" text-anchor="middle" font-size="8" font-weight="800" fill="currentColor" font-family="Arial,sans-serif">PDF</text></svg></i>Machine quote.pdf</b><span>2 pages · Not opened yet</span></div>
             </div>
             <div class="dz-arrow" data-rv="draw" aria-hidden="true"><svg class="v" viewBox="0 0 120 56"><path d="M10 4 C14 30 52 30 60 50 M60 4 V50 M110 4 C106 30 68 30 60 50" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 5"/><path d="M53 44 l7 8 7 -8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><svg class="h" viewBox="0 0 90 220" preserveAspectRatio="none"><path d="M4 20 C40 30 50 100 86 110 M4 110 H86 M4 200 C40 190 50 120 86 110" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 5"/><path d="M78 103 l8 7 -8 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
-            <figure class="dz-shot" data-rv="shot"><img src="/images/start/app-road.webp" width="600" height="1298" alt="My Road in the app: the Services, Menu and Money candles lit, up next Business, and every step in order, with the five tabs at the bottom." loading="lazy" decoding="async"><figcaption>One plan · the real app</figcaption></figure>
+            <figure class="dz-shot" data-rv="shot">
+              <div class="dz-reel">
+                <div class="dz-screen" id="dz-screen" role="img" aria-label="The real app, three screens in a row. On My Road, she taps + Today beside the step Who will help you set up the business. The step goes into today’s plan. Then Today shows it as her pick, with an Open task button.">
+                  <img class="on" data-f="road" src="/images/start/plan/road.webp?v=226" width="600" height="1298" alt="" loading="lazy" decoding="async">
+                  <span class="dz-glow" id="dz-glow"></span><span class="dz-tap" id="dz-tap"></span>
+                </div>
+              </div>
+              <div class="dz-ctl"><p class="dz-now" id="dz-now"></p><button type="button" class="dz-pause" id="dz-pause" aria-pressed="false" aria-label="Pause the app demo" hidden><svg class="pa" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5h2.8v11H3zM8.2 1.5H11v11H8.2z" fill="currentColor"/></svg><svg class="pl" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 1.5l8.5 5.5-8.5 5.5z" fill="currentColor"/></svg></button></div>
+              <figcaption>One plan · the real app</figcaption>
+            </figure>
           </div>
           <p class="dz-big" data-rv="words" data-rv-beat="sentence">One dream. One plan. One clear path forward.</p>
           <p class="dz-sub" data-rv="soft">From uncertainty to clarity.</p>
@@ -2088,6 +2116,79 @@
           im.src = BASE + f + V;
         }
         STEPS.forEach(function (st) { frame("l", st.l); st.m.forEach(function (f) { frame("m", f); }); frame("r", st.r); });
+      }
+      sync();
+      if (saving) return;
+      if (document.readyState === "complete") load(); else window.addEventListener("load", load);
+    })();
+
+    /* Build 226, the plan demo (Lu, December 11: tap the step and "it transforms into Today with the card showing",
+       so she feels she controls the tasks). The phone in "dozen places" plays one real task. Three real screens,
+       taken in one sitting: My Road, the step in today's plan, Today with her pick. The ring marks where she taps and
+       the gold line marks the slot that filled; nothing else is drawn on the app.
+       It plays only while the phone is on screen and the tab is open, until she pauses it. Reduced motion: it waits
+       for Play. Data saver: one still picture, no button. To change the story, change STEPS and the three pictures. */
+    (function () {
+      var screen = document.getElementById("dz-screen"); if (!screen) return;
+      var tap = document.getElementById("dz-tap"), glow = document.getElementById("dz-glow"), now = document.getElementById("dz-now"), btn = document.getElementById("dz-pause");
+      var BASE = "/images/start/plan/", V = ".webp?v=226";
+      /* f: the picture. say: the line under the phone. hold: how long it stays. tap: where the ring lands (percent of the
+         screen, the middle of the real button) before the next picture. fast: a tap changed it, so it switches quickly. */
+      var STEPS = [
+        { f: "road", say: "1 · Tap + Today on a step", hold: 1700, tap: [80.3, 68.5] },
+        { f: "picked", say: "2 · It joins today’s plan", hold: 1800, tap: [84.2, 45.4], fast: true, glow: true },
+        { f: "today", say: "3 · Today shows your pick", hold: 3600 }
+      ];
+      var TAP = 240;
+      var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var saving = navigator.connection && navigator.connection.saveData;
+      var at = 0, wants = !still, ready = false, seen = false, running = false, timer = null, told = false;
+
+      function wait(fn, ms) { clearTimeout(timer); timer = setTimeout(fn, ms); }
+      function pulse(el) { el.classList.remove("hit"); void el.offsetWidth; el.classList.add("hit"); }
+      function show(i) {
+        clearTimeout(timer);
+        at = (i + STEPS.length) % STEPS.length;
+        var st = STEPS[at];
+        screen.classList.toggle("fast", !!st.fast);
+        Array.prototype.forEach.call(screen.querySelectorAll("img"), function (im) { im.classList.toggle("on", im.getAttribute("data-f") === st.f); });
+        now.textContent = st.say;
+        if (!running) return;
+        if (st.glow) pulse(glow);
+        wait(function () {
+          if (!st.tap) { show(at + 1); return; }
+          tap.style.left = st.tap[0] + "%"; tap.style.top = st.tap[1] + "%";
+          pulse(tap);
+          wait(function () { show(at + 1); }, TAP);
+        }, st.hold);
+      }
+      /* Plays only when she has not paused it, the pictures are loaded, the phone is on screen and the tab is open. */
+      function sync() {
+        var play = wants && ready && seen && !document.hidden;
+        if (play && !running) { running = true; show(at); }
+        else if (!play && running) { running = false; clearTimeout(timer); }
+        btn.setAttribute("aria-pressed", wants ? "false" : "true");
+      }
+      btn.addEventListener("click", function () {
+        if (!told && window.mmTrack) { told = true; window.mmTrack("plan-demo-use", { what: wants ? "pause" : "play" }); }
+        wants = !wants; sync();
+      });
+      document.addEventListener("visibilitychange", sync);
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; sync(); }, { threshold: 0.45 }).observe(screen);
+      else seen = true;
+
+      /* The two pictures after the first: asked for once the page has loaded, so they never slow the first screen down. */
+      function load() {
+        var need = 0, done = 0, failed = false;
+        STEPS.slice(1).forEach(function (st) {
+          var im = new Image();
+          need += 1;
+          im.width = 600; im.height = 1298; im.alt = ""; im.decoding = "async"; im.setAttribute("data-f", st.f);
+          im.onload = function () { done += 1; if (done === need && !failed) { ready = true; btn.hidden = false; now.textContent = STEPS[at].say; sync(); } };
+          im.onerror = function () { failed = true; };
+          screen.insertBefore(im, glow);
+          im.src = BASE + st.f + V;
+        });
       }
       sync();
       if (saving) return;

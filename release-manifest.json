@@ -16,6 +16,34 @@
   },
   "builds": [
     {
+      "build": 226,
+      "date": "2026-12-11",
+      "by": "Claude",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "title": "/start: the phone in \"dozen places\" plays one task. Services: an empty saved vision no longer restarts the steps",
+      "review": "founder",
+      "whatsNew": [
+        "/start, the dark \"dozen places\" section: the phone now plays one real task. A tap on + Today, the step joins today's plan, then Today shows it as her pick.",
+        "A ring marks each tap. A short line under the phone says what happens. A small pause button sits beside it.",
+        "Services (Lu's bug): with the candle lit and every product removed, the bottom button says \"Back to my vision\" and goes there. It no longer sends her through the first-time steps."
+      ],
+      "known": [
+        "The demo was checked in Edge at 320, 390, 768 and 1280 wide, and with reduced motion. Not yet seen on a real phone.",
+        "The phone's first picture changed: My Road now shows Business up next with 4 completed, not the three lit candles. That way only the task moves when she taps. The first screen still shows the three candles.",
+        "The Today picture shows a date (Fri, Dec 11). It is a sample screen; it will look older over time.",
+        "Services: a vision that is not saved yet still asks for one pick in each service before Finished lights the candle. That part is unchanged.",
+        "The link says Mini Opening Plan; the sheet, the email and the PDF say Starter Opening Plan. One name is needed (Lu to pick).",
+        "The free plan still cannot send on test until the test address is added to Turnstile (on Lu's list)."
+      ],
+      "toTest": [
+        "On your phone open test.medspamilestone.com/start and scroll to the dark section. Watch the phone: + Today, the step lands in today's plan, then Today shows the pick.",
+        "Tap the small pause button beside the line under the phone. It stops. Tap again and it plays.",
+        "In the app, with your Services candle lit, remove every product, tap \"+ Add or edit services\", then the bottom button. It should say \"Back to my vision\" and take you there."
+      ]
+    },
+    {
       "build": 225,
       "date": "2026-12-11",
       "by": "Claude",
