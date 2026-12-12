@@ -1,0 +1,213 @@
+{
+  "status": "design_review",
+  "baseline": "56549883d97ea424f59f1748cc349cb55c791c5b",
+  "asOf": "2026-12-12",
+  "formats": {
+    "document": "US Letter PDF",
+    "card": "5 x 7 in PDF/PNG",
+    "landscape": "7 x 5 in PDF/PNG",
+    "social": "1080 x 1080 PNG"
+  },
+  "fields": {
+    "practice": "guide.practiceName",
+    "colors": "guide.brand.colors",
+    "logo": "MMDeviceLogo.read() (device only)",
+    "menu": "guide.vision.offerings ready and not missing, seriesAmount ?? amount",
+    "openingDate": "guide.feasibility.openingDate when mode dated",
+    "manual": "temporary inputs only; no persistence requested"
+  },
+  "resources": [
+    {
+      "id": "service-menu",
+      "title": "Service menu",
+      "layout": "document",
+      "required": [
+        "practice",
+        "menu"
+      ]
+    },
+    {
+      "id": "cancellation-policy",
+      "title": "Cancellation policy",
+      "layout": "document",
+      "required": [
+        "practice",
+        "notice",
+        "bookingContact",
+        "latePolicy",
+        "exceptionPolicy"
+      ]
+    },
+    {
+      "id": "client-welcome",
+      "title": "Client welcome",
+      "layout": "card",
+      "required": [
+        "practice"
+      ]
+    },
+    {
+      "id": "business-contact",
+      "title": "Business contact",
+      "layout": "landscape",
+      "required": [
+        "practice",
+        "contact"
+      ]
+    },
+    {
+      "id": "booking-qr",
+      "title": "Booking QR",
+      "layout": "card",
+      "required": [
+        "practice",
+        "bookingUrl"
+      ]
+    },
+    {
+      "id": "books-are-open",
+      "title": "Books are open",
+      "layout": "social",
+      "required": [
+        "practice",
+        "bookingUrl"
+      ]
+    },
+    {
+      "id": "coming-soon",
+      "title": "Coming soon",
+      "layout": "social",
+      "required": [
+        "practice"
+      ]
+    },
+    {
+      "id": "business-hours",
+      "title": "Business hours",
+      "layout": "document",
+      "required": [
+        "practice",
+        "hours"
+      ]
+    },
+    {
+      "id": "price-list",
+      "title": "Price list",
+      "layout": "document",
+      "required": [
+        "practice",
+        "menu"
+      ]
+    },
+    {
+      "id": "gift-certificate",
+      "title": "Gift certificate",
+      "layout": "landscape",
+      "required": [
+        "practice",
+        "giftValue",
+        "giftReference",
+        "giftTerms"
+      ]
+    },
+    {
+      "id": "thank-you",
+      "title": "Thank-you card",
+      "layout": "landscape",
+      "required": [
+        "practice"
+      ]
+    },
+    {
+      "id": "review-request",
+      "title": "Review request",
+      "layout": "card",
+      "required": [
+        "practice",
+        "reviewUrl"
+      ]
+    },
+    {
+      "id": "instagram-card",
+      "title": "Follow us on Instagram",
+      "layout": "card",
+      "required": [
+        "practice",
+        "instagramHandle",
+        "instagramUrl"
+      ]
+    },
+    {
+      "id": "soft-opening",
+      "title": "Soft opening invitation",
+      "layout": "social",
+      "required": [
+        "practice",
+        "eventDate",
+        "eventTime",
+        "eventLocation",
+        "rsvp"
+      ]
+    },
+    {
+      "id": "meet-provider",
+      "title": "Meet your provider",
+      "layout": "social",
+      "required": [
+        "practice",
+        "providerName",
+        "providerIntro"
+      ]
+    }
+  ],
+  "communications": [
+    "appointment-reminder",
+    "client-follow-up"
+  ],
+  "checks": [
+    {
+      "name": "15 designs",
+      "passed": true
+    },
+    {
+      "name": "price list uses menu source",
+      "passed": true
+    },
+    {
+      "name": "unknown price omitted",
+      "passed": true
+    },
+    {
+      "name": "missing practice blocked",
+      "passed": true
+    },
+    {
+      "name": "demo link blocked for real export",
+      "passed": true
+    },
+    {
+      "name": "gift terms blocked",
+      "passed": true
+    },
+    {
+      "name": "announcement explicit confirmation",
+      "passed": true
+    },
+    {
+      "name": "HTML escaped",
+      "passed": true
+    },
+    {
+      "name": "no generic contact inferred",
+      "passed": true
+    },
+    {
+      "name": "manual does not override menu",
+      "passed": true
+    },
+    {
+      "name": "client text uses practice",
+      "passed": true
+    }
+  ]
+}
