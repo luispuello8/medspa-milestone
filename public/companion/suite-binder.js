@@ -22,7 +22,9 @@
     const open=p.open.length?'<p class="bn-open-label">Still open</p><ul class="bn-open">'+p.open.map(o=>'<li>'+esc(o)+'</li>').join('')+'</ul>'+
       (go?'<button type="button" class="bn-go" data-cx="'+go[0]+'" data-id="'+go[1]+'">'+go[2]+' <span aria-hidden="true">›</span></button>':''):'';
     return '<details class="bn-part" data-binder-part="'+p.id+'"><summary><b>'+p.no+'</b><span>'+esc(p.title)+'</span>'+state+'</summary><div class="bn-in">'+
-      (p.lines.length?rows(p.lines):'')+more+scripts+open+'</div></details>';
+      (p.lines.length?rows(p.lines):'')+more+scripts+open+
+      // Build 237: the Linen collection (menu, cards, announcements) lives in her Field Kit. public/companion/field-kit.js
+      (p.id==='kit'&&ui.fieldKitGallery?ui.fieldKitGallery(ui.guide()):'')+'</div></details>';
   }
   ui.binderContent=g=>{
     const m=ui.binder(g), first=m.parts[0], say=label=>first.lines.find(l=>l.label===label)?.value||'';

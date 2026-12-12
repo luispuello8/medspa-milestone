@@ -16,6 +16,38 @@
   },
   "builds": [
     {
+      "build": 237,
+      "date": "2026-12-12",
+      "by": "Claude",
+      "engine": "1.8.51",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "Today follows her road; the Founder Field Kit (Linen) with PDF and PNG export",
+      "review": "founder",
+      "whatsNew": [
+        "Today now says what My Road says. With nothing lined up and nothing due, the card is her road's Up next: \"Finish your service vision\", \"Price your first treatment\", \"See what opening will cost\" with its own button. Before, Today offered three launch tasks while her road was still on Services, My Menu or Money.",
+        "Once her three planning candles are lit, the first row of \"Where would you like to start?\" is the step My Road marks Up next, with an \"Up next\" tag. The auto-suggested card follows the same step.",
+        "My Suite, Binder, Founder field kit: the Linen collection. 15 pieces (service menu, price list, hours, policy, welcome, thank-you, contact, QR cards, gift certificate, announcements). Tap one to see the real page.",
+        "Each piece fills itself from her plan: practice name, her colors, her logo when her device has one, her priced menu. What her plan does not hold (booking link, hours, contact) is typed on that piece and reused across the collection for this visit.",
+        "Save PDF and Save PNG make the file on her device. A QR card makes its code on her device from her own link.",
+        "Two messages to copy: appointment reminder and client follow-up.",
+        "ChatGPT's four pull requests are in the test branch as intake: the supplies pictures (#100), six message drafts (#101), the Linen designs (#102), product, device and vendor research with Ember wording (#103). Nothing from the research is published yet."
+      ],
+      "known": [
+        "What she types on a Field Kit piece is not remembered after she closes the app. Remembering it on her device is a decision for Luis.",
+        "The eight newest Linen designs are drawn from ChatGPT's words in the shared layouts; they are not yet matched to ChatGPT's own sample pictures, which are not in the repository.",
+        "The collection tiles are small drawn cards, not pictures of each document.",
+        "Checked in a desktop browser at phone size. Saving a file on a real iPhone is not checked yet.",
+        "Today still shows the week strip and the My Suite card. The four workspace cards are the next build."
+      ],
+      "toTest": [
+        "Open Today on a plan where Services and My Menu are done but Money is not. The card should say \"Up next · 03 Money\" with \"Open Money\", the same as My Road.",
+        "Open My Suite, Binder, Founder field kit. Tap Service menu. Is it your menu, with your prices? Tap Save PDF.",
+        "Tap Booking QR. Type your booking link. Scan the code on the screen with your phone camera.",
+        "On a phone: does Save PNG put the picture where you can find it?"
+      ]
+    },
+    {
       "build": 236,
       "date": "2026-12-12",
       "by": "Claude",

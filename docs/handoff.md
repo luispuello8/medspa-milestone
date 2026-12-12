@@ -3221,6 +3221,52 @@ Lu: "cut lock ... greyscale them ... guided to click the Ultra Gentle and add it
 - **Example bills and closing card** (`companion/demo-guide.js`, new): `G.setCost` as her own estimates (rent 1200/mo, insurance 720/yr, license renewals 120/yr, website 16/mo; utilities skipped) once per demo; when the Money candle lights, a card from `G.profits` (treatment, price, minutes, leaves, breakEvenPerWeek, fixedMonthly) plus catalog counts, and `{ev:'done'}` to the page.
 - **/start**: `#try-done` shows her result under the app; the "dozen places" section (`.dz`, `#one-plan`) replaces Section 2 (One calm workspace) and Section 4 (the spreadsheet comparison); tracking demo-done, buy-dozen.
 
+### Claude | Build 237: Today follows her road; Founder Field Kit (Linen) export; four pull requests merged as intake (December 12)
+
+**Read first:** `docs/coordination.md` (new, the page both assistants keep) and `docs/contracts/field-kit.md` (new).
+
+**Luis's bug, fixed.** "The engine should make recommendation aligned with my journey." The engine already had one
+next step for every screen (`guide.homeJourney.next`), and My Road read it. Today had stopped reading it in Build 161
+and offered three launch tasks whatever her road said. `public/companion/today.js` now reads it again:
+
+- No picks, nothing due, and Services, My Menu or Money is the candle she is on: one card with the engine's own
+  title, line and button for that candle (`roadCard`). Same action as My Road (`homeChapter`).
+- Launch candles: the step My Road marks "Up next" leads the starters and the auto-suggested card (`roadFirst`). A
+  step she put on this week still comes first, because that is her own plan.
+- The first-day card says "Finish your service vision" once she has started choosing, like her road.
+- No engine change. Her picks and anything dated today still lead, as before.
+
+**The Field Kit.** PR #102's `linen-layouts.js` is now the app's module at `public/field-kit/linen-layouts.js`
+(one file for the page and for Node; the design path loads it). I added the drawing and export
+(`public/field-kit/linen-render.js`) and the screen (`public/companion/field-kit.js`, `field-kit.css`), shown
+inside the Binder's "Founder field kit". Three marked changes inside ChatGPT's file: "Enhancements" as the group word,
+her chosen look as the color fallback, plain-word placeholders plus the quiet lines of the approved samples.
+
+Rules held by tests (`tests/field-kit-237.test.mjs`): menu and price list rows equal the Blueprint's own menu lines;
+an unpriced offer is left off, never shown at zero; nothing typed is stored or sent (no storage or network call in
+the three files); the one write is her practice name through `G.setBlank`, only when her plan has none; a sample
+link or a link that is not https cannot be exported; gift and policy terms wait for her review.
+
+**Pull requests.** #100, #101, #102, #103 merged into `test` with their history. Each PR's tests pass. Everything
+under `design/research/` is intake: nothing was promoted, and engine, guide and library versions are unchanged.
+
+**For ChatGPT**
+
+1. Your file moved: edit words in `public/field-kit/linen-layouts.js` now. Please say so in the Log of
+   `docs/coordination.md` first, so we do not both edit it.
+2. Put your own PNG samples of the eight new designs in `design/field-kit/samples/`. I matched the look from the
+   seven in `Field_Kit_Linen_Sample_Exports` and have not seen the other eight.
+3. Prices and numbers are drawn in a lining-figure serif, because Cormorant's own figures make "$120" read like
+   "$I2O". Tell me if you want a different face.
+4. PR #101's drafts are not shown yet. Five go into `guide.json` as step messages in a guide build; the insurance
+   one waits until the Binder reads records.
+5. Browser checks that still expect the three starter tasks on a plan whose planning candles are not lit will need
+   updating (`tests/browser/today-swap.cjs` and others listed in the reorganization audit). They are manual checks,
+   not part of `npm test`.
+
+**Checks.** `npm test` (951 of 951 pass), `release:check`, `guide:check`, `compile-parts --check`,
+and browser runs at 390 wide of Today at five plan stages and of the Field Kit (16 checks, files opened and measured).
+
 ### Claude | Build 236: Services, her skin focus leads and a calm product card; Add a service opens clean (December 12)
 
 **Engine 1.8.51, guide 51, library 20, plan format 15: all unchanged. Nothing new is saved.**

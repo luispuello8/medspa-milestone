@@ -121,22 +121,31 @@
   }
   // Ember's order (the engine's queue), with a Space & Room task asked of suites shown on its first suite.
   const emberOrder=g=>g.today.queue.map(c=>c.kind==='task'&&g.today.choices.find(x=>x.ref.indexOf(c.ref+'@')===0)||c).concat(g.today.choices);
-  // Ember's next task: what she put on this week, then the recommended order; one she skipped today comes last.
+  /* Build 237 (Lu, December 12: "the engine should make recommendation aligned with my journey"). Her road's Up next is
+     the engine's one next step (g.homeJourney.next, the step My Road marks "Up next"). Today follows it: a step she put
+     on this week leads (her own plan), then that step, then the rest of its candle, then Ember's order. */
+  const roadStep=g=>{const n=g.homeJourney.next;return n&&n.kind==='launch'?n:{step:'',chapter:''};};
+  function roadFirst(g,pool){
+    const n=roadStep(g), score=c=>c.status==='this-week'?0:c.id===n.step?1:c.chapter===n.chapter?2:3;
+    return pool.map((c,i)=>[c,i]).sort((a,b)=>score(a[0])-score(b[0])||a[1]-b[1]).map(x=>x[0]);
+  }
+  // Ember's next task: what she put on this week, then her road's Up next and its candle; one she skipped today comes last.
   function autoNext(g,t){
     const used=new Set(t.picks.map(identity)), seen=new Set(), pool=[];
     for(const c of emberOrder(g)){
       if(c.kind!=='task' || !ready(g,c) || used.has(identity(c)) || seen.has(identity(c)))continue;
       seen.add(identity(c)); pool.push(c);
     }
-    const aside=t.model.aside;
-    return pool.find(c=>!aside.includes(c.ref)) || pool[0] || null;
+    const aside=t.model.aside, order=roadFirst(g,pool);
+    return order.find(c=>!aside.includes(c.ref)) || order[0] || null;
   }
-  // Three ways to start: the first ready task in Business, Space & Room and Vendors (Opening when one has none), in
-  // Ember's order, so a step she planned for this week comes first in its chapter (the engine's queue).
+  // Three ways to start: the first ready task in each launch candle, beginning with the candle her road is on (Build
+  // 237), so the first row is the step My Road marks "Up next". A step she planned for this week comes first in its candle.
   function starters(g){
-    const out=[], seen=new Set(), pool=emberOrder(g).filter(c=>c.kind==='task' && ready(g,c));
+    const out=[], seen=new Set(), pool=roadFirst(g,emberOrder(g).filter(c=>c.kind==='task' && ready(g,c)));
     const take=c=>{out.push(c);seen.add(identity(c));};
-    for(const chapter of ['business','space','vendors','digital']){
+    const all=['business','space','vendors','digital'], at=Math.max(0,all.indexOf(roadStep(g).chapter));
+    for(const chapter of all.slice(at).concat(all.slice(0,at))){
       if(out.length===TRAY)break;
       const c=pool.find(x=>x.chapter===chapter && !seen.has(identity(x)));
       if(c)take(c);
@@ -203,18 +212,29 @@
       (write?'<div class="tc-actions">'+ui.button('Start this task','todayStart',c.ref,'primary fl-primary')+'<button type="button" class="tc-skip" data-cx="todaySkip" data-id="'+esc(c.ref)+'">Skip to another</button></div>':'')+'</article>','Today’s task');
   }
   function startersCard(g,list){
-    const write=ui.host.canWrite();
+    const write=ui.host.canWrite(), up=roadStep(g).step;
     const rows=list.map(c=>'<li><button type="button" class="tc-starter" data-cx="todayStart" data-id="'+esc(c.ref)+'"'+(write?'':' disabled')+'>'+
-      '<span class="tc-starter-icon is-'+esc(c.chapter)+'">'+chapterIcon(c.chapter)+'</span><span class="tc-starter-text"><strong>'+esc(titleOf(c))+'</strong><small>'+esc(subOf(c,g))+'</small></span><span class="tc-start-chip" aria-hidden="true">Start</span></button></li>').join('');
+      '<span class="tc-starter-icon is-'+esc(c.chapter)+'">'+chapterIcon(c.chapter)+'</span><span class="tc-starter-text"><strong>'+esc(titleOf(c))+'</strong><small>'+(c.id===up?'<span class="mr-next">Up next</span> ':'')+esc(subOf(c,g))+'</small></span><span class="tc-start-chip" aria-hidden="true">Start</span></button></li>').join('');
     return deckOf('<article class="tc-card fl-card fl-hero tc-starters" data-state="start">'+
       '<header class="tc-starters-head"><h2>Where would you like to start?</h2><p>Pick one small win for today, or plan on My Road.</p></header>'+
       '<ul class="tc-starter-list">'+rows+'</ul>'+
       '<button type="button" class="tc-road-link" data-cx="todayEdit">Or pick on My Road <span aria-hidden="true">→</span></button></article>','Ways to start');
   }
+  /* Her road's Up next while Services, My Menu or Money is the candle she is on (Build 237): the engine's own words
+     and button for that candle, the same ones My Road shows. One card, one action. */
+  const ROAD_PHOTO={services:'vision-candle.webp',menu:'industry/treatments/signature-facial.webp',money:'purchasing.jpg'};
+  function roadCard(g,n){
+    return deckOf('<article class="tc-card fl-card fl-hero tc-road-next" data-state="road" data-chapter="'+esc(n.chapter)+'">'+
+      '<header><span class="tc-status is-road">'+esc('Up next · '+n.n+' '+n.label)+'</span>'+editLink('Pick on My Road')+'</header>'+
+      '<div class="tc-body"><div class="tc-text"><h2>'+esc(n.title)+'</h2>'+(n.text?'<p>'+esc(n.text)+'</p>':'')+'</div><img class="tc-photo" src="/images/'+(ROAD_PHOTO[n.chapter]||'hero.jpg')+'" alt=""></div>'+
+      '<div class="tc-actions">'+ui.button(n.cta||'Open '+n.label,'homeChapter',n.chapter,'primary fl-primary')+'</div></article>','Up next on your road');
+  }
   function todayCard(g,t){
     if(t.picks.length)return pickCard(g,t);
     const due=g.today.queue.find(c=>c.kind!=='task');
     if(due)return urgentCard(g,due);
+    const up=g.homeJourney.next;
+    if(up&&up.kind==='plan'&&up.chapter)return roadCard(g,up);
     if(t.model.auto){const next=autoNext(g,t);if(next)return previewCard(g,next);}
     const list=starters(g);
     if(list.length)return startersCard(g,list);
@@ -616,7 +636,8 @@
       ui.host.closeThen(sheet,()=>done(slot));
     });
   };
-  const firstDay=g=>{const start=ui.launchOnboarding(g,true);return start&&((ui.foundation00Card&&ui.foundation00Card(g))||start);};
+  // Build 237: once she has started her services, the first-day card says what her road says ("Finish your service vision").
+  const firstDay=g=>{const start=ui.launchOnboarding(g,true);if(!start)return '';const up=g.homeJourney.next;return (ui.foundation00Card&&ui.foundation00Card(g))||(up&&up.kind==='plan'&&up.state==='ember'?roadCard(g,up):start);};
   ui.today = (g,greeting) => {
     const t=tray(g), j=g.homeJourney;
     resumeDay();
