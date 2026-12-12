@@ -1,0 +1,621 @@
+{
+  "schemaVersion": 1,
+  "brand": "brand:is-clinical",
+  "baseline": "a2d389837c4e9ec5d00ce08dd5403bda2fb6702f",
+  "asOf": "2026-12-12",
+  "status": "research_intake_pending_review",
+  "counts": {
+    "items": 24,
+    "exactPageReads": 24,
+    "bothProposed": 2,
+    "rolesHeld": 22,
+    "wholesaleVerified": 0
+  },
+  "checks": {
+    "exactCoverage": true,
+    "summaryLength": true,
+    "focusSchema": true,
+    "allSources": true,
+    "noWholesaleInferred": true
+  },
+  "records": [
+    {
+      "id": "prod:is-clinical-daily-dynamic-hydrator",
+      "sourceId": "src:is-clinical-daily-dynamic-hydrator",
+      "sourcePage": "https://isclinical.com/products/daily-dynamic-hydrator",
+      "verifiedPage": "https://www.isclinical.com/products/daily-dynamic-hydrator",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Light cream with vitamin C, peptides and hyaluronic acid.",
+      "existingFocus": [
+        "hydration"
+      ],
+      "focus": [
+        "hydration",
+        "aging"
+      ],
+      "evidenceParaphrase": "Maker positions it for lasting moisture and visible fine lines.",
+      "evidenceQuote": "Lightweight, intense hydration",
+      "usageRole": null,
+      "usageRoleSources": [
+        "https://www.isclinical.com/products/daily-dynamic-hydrator"
+      ],
+      "usageRoleEvidence": "Retail presentation observed; exact professional treatment use not established in this pass. Leave role unchanged pending review.",
+      "wholesale": null,
+      "wholesaleEvidence": "Consumer storefront is retail; no professional price verified."
+    },
+    {
+      "id": "prod:is-clinical-hydra-cool-serum",
+      "sourceId": "src:is-clinical-hydra-cool-serum",
+      "sourcePage": "https://isclinical.com/products/hydra-cool-serum",
+      "verifiedPage": "https://www.isclinical.com/products/hydra-cool-serum",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Lightweight hydrating serum with botanical extracts.",
+      "existingFocus": [
+        "hydration"
+      ],
+      "focus": [
+        "hydration",
+        "aging"
+      ],
+      "evidenceParaphrase": "Maker emphasizes dry skin and also the appearance of aging skin.",
+      "evidenceQuote": "Provides intensive hydration",
+      "usageRole": null,
+      "usageRoleSources": [
+        "https://www.isclinical.com/products/hydra-cool-serum"
+      ],
+      "usageRoleEvidence": "Retail presentation observed; exact professional treatment use not established in this pass. Leave role unchanged pending review.",
+      "wholesale": null,
+      "wholesaleEvidence": "Consumer storefront is retail; no professional price verified."
+    },
+    {
+      "id": "prod:is-clinical-tri-active-exfoliating-masque",
+      "sourceId": "src:is-clinical-tri-active-exfoliating-masque",
+      "sourcePage": "https://isclinical.com/products/tri-active-exfoliating-masque",
+      "verifiedPage": "https://www.isclinical.com/products/tri-active-exfoliating-masque",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Exfoliating mask with fruit enzymes and salicylic acid.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "aging",
+        "brightening"
+      ],
+      "evidenceParaphrase": "Maker emphasizes aging appearance and brightness, also notes blemish-prone skin. Two-tag cap.",
+      "evidenceQuote": "AGE-DEFYING, RESURFACING, SMOOTHING",
+      "usageRole": null,
+      "usageRoleSources": [
+        "https://www.isclinical.com/products/tri-active-exfoliating-masque"
+      ],
+      "usageRoleEvidence": "Retail presentation observed; exact professional treatment use not established in this pass. Leave role unchanged pending review.",
+      "wholesale": null,
+      "wholesaleEvidence": "Consumer storefront is retail; no professional price verified."
+    },
+    {
+      "id": "prod:is-clinical-youth-serum",
+      "sourceId": "src:is-clinical-youth-serum",
+      "sourcePage": "https://isclinical.com/products/youth-serum",
+      "verifiedPage": "https://www.isclinical.com/products/youth-serum",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Serum with copper tripeptide and antioxidants.",
+      "existingFocus": [
+        "aging"
+      ],
+      "focus": [
+        "aging"
+      ],
+      "evidenceParaphrase": "Maker explicitly targets visible fine lines and wrinkles.",
+      "evidenceQuote": "visibly reduce fine lines and wrinkles",
+      "usageRole": null,
+      "usageRoleSources": [
+        "https://www.isclinical.com/products/youth-serum"
+      ],
+      "usageRoleEvidence": "Retail presentation observed; exact professional treatment use not established in this pass. Leave role unchanged pending review.",
+      "wholesale": null,
+      "wholesaleEvidence": "Consumer storefront is retail; no professional price verified."
+    },
+    {
+      "id": "prod:is-clinical-super-serum-advance",
+      "sourceId": "src:is-clinical-super-serum-advance",
+      "sourcePage": "https://isclinical.com/products/super-serum-advance",
+      "verifiedPage": "https://www.isclinical.com/products/super-serum-advance",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Serum with 15% vitamin C and copper tripeptide.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "aging",
+        "brightening"
+      ],
+      "evidenceParaphrase": "Maker names uneven tone and fine lines.",
+      "evidenceQuote": "visibly diminish uneven skin tone",
+      "usageRole": null,
+      "usageRoleSources": [
+        "https://www.isclinical.com/products/super-serum-advance"
+      ],
+      "usageRoleEvidence": "Retail presentation observed; exact professional treatment use not established in this pass. Leave role unchanged pending review.",
+      "wholesale": null,
+      "wholesaleEvidence": "Consumer storefront is retail; no professional price verified."
+    },
+    {
+      "id": "prod:is-clinical-poly-vitamin-serum",
+      "sourceId": "src:is-clinical-poly-vitamin-serum",
+      "sourcePage": "https://isclinical.com/products/poly-vitamin-serum",
+      "verifiedPage": "https://www.isclinical.com/products/poly-vitamin-serum",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Multivitamin serum with hydrating and antioxidant ingredients.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "hydration",
+        "aging"
+      ],
+      "evidenceParaphrase": "Maker emphasizes moisture and visible aging; its usage section has a pregnancy/nursing caution.",
+      "evidenceQuote": "appearance of aging and compromised skin",
+      "usageRole": null,
+      "usageRoleSources": [
+        "https://www.isclinical.com/products/poly-vitamin-serum"
+      ],
+      "usageRoleEvidence": "Retail presentation observed; exact professional treatment use not established in this pass. Leave role unchanged pending review.",
+      "wholesale": null,
+      "wholesaleEvidence": "Consumer storefront is retail; no professional price verified."
+    },
+    {
+      "id": "prod:is-clinical-pro-heal-serum-advance",
+      "sourceId": "src:is-clinical-pro-heal-serum-advance",
+      "sourcePage": "https://isclinical.com/products/pro-heal-serum-advance",
+      "verifiedPage": "https://www.isclinical.com/products/pro-heal-serum-advance",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Vitamin C serum with olive leaf extract and vitamins A and E.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "aging"
+      ],
+      "evidenceParaphrase": "Maker names fine lines and mature or sensitive skin; product name alone is not a healing or acne claim.",
+      "evidenceQuote": "Helps smooth the look of fine lines and wrinkles",
+      "usageRole": null,
+      "usageRoleSources": [
+        "https://www.isclinical.com/products/pro-heal-serum-advance"
+      ],
+      "usageRoleEvidence": "Retail presentation observed; exact professional treatment use not established in this pass. Leave role unchanged pending review.",
+      "wholesale": null,
+      "wholesaleEvidence": "Consumer storefront is retail; no professional price verified."
+    },
+    {
+      "id": "prod:is-clinical-genexc-serum",
+      "sourceId": "src:is-clinical-genexc-serum",
+      "sourcePage": "https://isclinical.com/products/genexc-serum",
+      "verifiedPage": "https://www.isclinical.com/products/genexc-serum",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "20% vitamin C serum with botanical enzymes and fruit acids.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "aging",
+        "brightening"
+      ],
+      "evidenceParaphrase": "Maker describes uneven-looking tone and fine lines.",
+      "evidenceQuote": "evening the appearance of skin tone",
+      "usageRole": null,
+      "usageRoleSources": [
+        "https://www.isclinical.com/products/genexc-serum"
+      ],
+      "usageRoleEvidence": "Retail presentation observed; exact professional treatment use not established in this pass. Leave role unchanged pending review.",
+      "wholesale": null,
+      "wholesaleEvidence": "Consumer storefront is retail; no professional price verified."
+    },
+    {
+      "id": "prod:is-clinical-brightening-serum",
+      "sourceId": "src:is-clinical-brightening-serum",
+      "sourcePage": "https://isclinical.com/products/brightening-serum",
+      "verifiedPage": "https://www.isclinical.com/products/brightening-serum",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Light serum with alpha-arbutin and exfoliating acids.",
+      "existingFocus": [
+        "brightening"
+      ],
+      "focus": [
+        "brightening",
+        "barrier"
+      ],
+      "evidenceParaphrase": "Maker targets dark spots and uneven tone, explicitly describes barrier support.",
+      "evidenceQuote": "support the skin barrier",
+      "usageRole": null,
+      "usageRoleSources": [
+        "https://www.isclinical.com/products/brightening-serum"
+      ],
+      "usageRoleEvidence": "Retail presentation observed; exact professional treatment use not established in this pass. Leave role unchanged pending review.",
+      "wholesale": null,
+      "wholesaleEvidence": "Consumer storefront is retail; no professional price verified."
+    },
+    {
+      "id": "prod:is-clinical-active-serum",
+      "sourceId": "src:is-clinical-active-serum",
+      "sourcePage": "https://isclinical.com/products/active-serum",
+      "verifiedPage": "https://www.isclinical.com/products/active-serum",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Exfoliating serum with lactic acid and botanical acid sources.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "brightening",
+        "aging"
+      ],
+      "evidenceParaphrase": "Maker describes visible uneven tone and fine lines; does not establish acne treatment.",
+      "evidenceQuote": "reduce the look of fine lines and wrinkles",
+      "usageRole": null,
+      "usageRoleSources": [
+        "https://www.isclinical.com/products/active-serum"
+      ],
+      "usageRoleEvidence": "Retail presentation observed; exact professional treatment use not established in this pass. Leave role unchanged pending review.",
+      "wholesale": null,
+      "wholesaleEvidence": "Consumer storefront is retail; no professional price verified."
+    },
+    {
+      "id": "prod:is-clinical-sheald-recovery-balm",
+      "sourceId": "src:is-clinical-sheald-recovery-balm",
+      "sourcePage": "https://isclinical.com/products/sheald-recovery-balm",
+      "verifiedPage": "https://www.isclinical.com/products/sheald-recovery-balm",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Rich moisture balm with ceramides, glycerin and oat extract.",
+      "existingFocus": [
+        "hydration"
+      ],
+      "focus": [
+        "barrier",
+        "hydration"
+      ],
+      "evidenceParaphrase": "Maker describes protective barrier and dry sensitized skin; also mentions post-treatment use, not a general procedure protocol.",
+      "evidenceQuote": "helps maintain the skin’s protective barrier",
+      "usageRole": null,
+      "usageRoleSources": [
+        "https://www.isclinical.com/products/sheald-recovery-balm"
+      ],
+      "usageRoleEvidence": "Retail presentation observed; exact professional treatment use not established in this pass. Leave role unchanged pending review.",
+      "wholesale": null,
+      "wholesaleEvidence": "Consumer storefront is retail; no professional price verified."
+    },
+    {
+      "id": "prod:is-clinical-youth-intensive-cre-me",
+      "sourceId": "src:is-clinical-youth-intensive-cre-me",
+      "sourcePage": "https://isclinical.com/products/youth-intensive-creme",
+      "verifiedPage": "https://www.isclinical.com/products/youth-intensive-creme",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Rich cream with peptides, hyaluronic acid and fruit acids.",
+      "existingFocus": [
+        "aging"
+      ],
+      "focus": [
+        "aging",
+        "hydration"
+      ],
+      "evidenceParaphrase": "Maker explicitly describes hydration and visible lines.",
+      "evidenceQuote": "Provides deep, lasting hydration",
+      "usageRole": null,
+      "usageRoleSources": [
+        "https://www.isclinical.com/products/youth-intensive-creme"
+      ],
+      "usageRoleEvidence": "Retail presentation observed; exact professional treatment use not established in this pass. Leave role unchanged pending review.",
+      "wholesale": null,
+      "wholesaleEvidence": "Consumer storefront is retail; no professional price verified."
+    },
+    {
+      "id": "prod:is-clinical-retinol-emulsion-0-3",
+      "sourceId": "src:is-clinical-retinol-emulsion-0-3",
+      "sourcePage": "https://isclinical.com/products/retinol-emulsion-0-3",
+      "verifiedPage": "https://www.isclinical.com/products/retinol-emulsion-0-3",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Retinol emulsion with bakuchiol and botanical ingredients.",
+      "existingFocus": [
+        "aging"
+      ],
+      "focus": [
+        "aging",
+        "brightening"
+      ],
+      "evidenceParaphrase": "Maker names fine lines and uneven tone; its page carries retinol sun-sensitivity and pregnancy/nursing cautions.",
+      "evidenceQuote": "Diminishes the appearance of uneven skin tones",
+      "usageRole": null,
+      "usageRoleSources": [
+        "https://www.isclinical.com/products/retinol-emulsion-0-3"
+      ],
+      "usageRoleEvidence": "Retail presentation observed; exact professional treatment use not established in this pass. Leave role unchanged pending review.",
+      "wholesale": null,
+      "wholesaleEvidence": "Consumer storefront is retail; no professional price verified."
+    },
+    {
+      "id": "prod:is-clinical-reparative-moisture-emulsion",
+      "sourceId": "src:is-clinical-reparative-moisture-emulsion",
+      "sourcePage": "https://isclinical.com/products/reparative-moisture-emulsion",
+      "verifiedPage": "https://www.isclinical.com/products/reparative-moisture-emulsion",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Moisturizer with peptides, squalane and hyaluronic acid.",
+      "existingFocus": [
+        "hydration"
+      ],
+      "focus": [
+        "hydration",
+        "aging"
+      ],
+      "evidenceParaphrase": "Maker describes surface and deeper hydration and visible lines.",
+      "evidenceQuote": "Helps reduce the appearance of fine lines and wrinkles",
+      "usageRole": null,
+      "usageRoleSources": [
+        "https://www.isclinical.com/products/reparative-moisture-emulsion"
+      ],
+      "usageRoleEvidence": "Retail presentation observed; exact professional treatment use not established in this pass. Leave role unchanged pending review.",
+      "wholesale": null,
+      "wholesaleEvidence": "Consumer storefront is retail; no professional price verified."
+    },
+    {
+      "id": "prod:is-clinical-moisturizing-complex",
+      "sourceId": "src:is-clinical-moisturizing-complex",
+      "sourcePage": "https://isclinical.com/products/moisturizing-complex",
+      "verifiedPage": "https://www.isclinical.com/products/moisturizing-complex",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Daily moisturizer with jojoba oil and hyaluronic acid.",
+      "existingFocus": [
+        "hydration"
+      ],
+      "focus": [
+        "hydration",
+        "barrier"
+      ],
+      "evidenceParaphrase": "Maker explicitly describes moisture and protective barrier.",
+      "evidenceQuote": "Provides antioxidant-rich protective barrier",
+      "usageRole": null,
+      "usageRoleSources": [
+        "https://www.isclinical.com/products/moisturizing-complex"
+      ],
+      "usageRoleEvidence": "Retail presentation observed; exact professional treatment use not established in this pass. Leave role unchanged pending review.",
+      "wholesale": null,
+      "wholesaleEvidence": "Consumer storefront is retail; no professional price verified."
+    },
+    {
+      "id": "prod:is-clinical-extreme-protect-spf-40",
+      "sourceId": "src:is-clinical-extreme-protect-spf-40",
+      "sourcePage": "https://isclinical.com/products/extreme-protect-spf-40",
+      "verifiedPage": "https://www.isclinical.com/products/extreme-protect-spf-40",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Mineral SPF 40 sunscreen in translucent and tinted options.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "general"
+      ],
+      "evidenceParaphrase": "Maker identifies mineral actives and broad-spectrum protection. Variant and retail price not changed.",
+      "evidenceQuote": "Provides all-physical broad-spectrum UVA/UVB protection",
+      "usageRole": null,
+      "usageRoleSources": [
+        "https://www.isclinical.com/products/extreme-protect-spf-40"
+      ],
+      "usageRoleEvidence": "Retail presentation observed; exact professional treatment use not established in this pass. Leave role unchanged pending review.",
+      "wholesale": null,
+      "wholesaleEvidence": "Consumer storefront is retail; no professional price verified."
+    },
+    {
+      "id": "prod:is-clinical-liprotect-spf-35",
+      "sourceId": "src:is-clinical-liprotect-spf-35",
+      "sourcePage": "https://isclinical.com/products/liprotect-spf-35",
+      "verifiedPage": "https://www.isclinical.com/products/liprotect-spf-35",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Mineral SPF 35 lip balm with coconut oil and vitamin E.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "hydration",
+        "barrier"
+      ],
+      "evidenceParaphrase": "Maker describes hydration and skin barrier function for lips, not a facial treatment.",
+      "evidenceQuote": "Supports skin barrier function",
+      "usageRole": null,
+      "usageRoleSources": [
+        "https://www.isclinical.com/products/liprotect-spf-35"
+      ],
+      "usageRoleEvidence": "Retail presentation observed; exact professional treatment use not established in this pass. Leave role unchanged pending review.",
+      "wholesale": null,
+      "wholesaleEvidence": "Consumer storefront is retail; no professional price verified."
+    },
+    {
+      "id": "prod:is-clinical-hydra-intensive-cooling-masque",
+      "sourceId": "src:is-clinical-hydra-intensive-cooling-masque",
+      "sourcePage": "https://isclinical.com/products/hydra-intensive-cooling-masque",
+      "verifiedPage": "https://www.isclinical.com/products/hydra-intensive-cooling-masque",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Cooling gel mask with aloe, green tea and hyaluronic acid.",
+      "existingFocus": [
+        "hydration"
+      ],
+      "focus": [
+        "hydration"
+      ],
+      "evidenceParaphrase": "Maker describes hydration. Professional facial page names the exact mask; consumer product page has home-use instructions.",
+      "evidenceQuote": "Delivers powerful hydration",
+      "usageRole": "both",
+      "usageRoleSources": [
+        "https://www.isclinical.com/products/hydra-intensive-cooling-masque",
+        "https://www.isclinical.com/pages/foaming-enzyme-facial"
+      ],
+      "usageRoleEvidence": "Retail use and the exact named product in professional facial use are both stated by the maker.",
+      "wholesale": null,
+      "wholesaleEvidence": "Consumer storefront is retail; no professional price verified."
+    },
+    {
+      "id": "prod:is-clinical-cream-cleanser",
+      "sourceId": "src:is-clinical-cream-cleanser",
+      "sourcePage": "https://isclinical.com/products/cream-cleanser",
+      "verifiedPage": "https://www.isclinical.com/products/cream-cleanser",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Cream cleanser with glycerin, coconut oil and squalane.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "hydration",
+        "barrier"
+      ],
+      "evidenceParaphrase": "Maker positions cleanser for dry skin and its barrier. Exact professional use not established here.",
+      "evidenceQuote": "gentle enough to be used on dry, sensitive skin",
+      "usageRole": null,
+      "usageRoleSources": [
+        "https://www.isclinical.com/products/cream-cleanser"
+      ],
+      "usageRoleEvidence": "Retail presentation observed; exact professional treatment use not established in this pass. Leave role unchanged pending review.",
+      "wholesale": null,
+      "wholesaleEvidence": "Consumer storefront is retail; no professional price verified."
+    },
+    {
+      "id": "prod:is-clinical-warming-honey-cleanser",
+      "sourceId": "src:is-clinical-warming-honey-cleanser",
+      "sourcePage": "https://isclinical.com/products/warming-honey-cleanser",
+      "verifiedPage": "https://www.isclinical.com/products/warming-honey-cleanser",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Warming cleanser with honey, green tea and papaya enzymes.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "hydration"
+      ],
+      "evidenceParaphrase": "Maker positions it as moisturizing; oil/pores alone are not evidence of acne treatment.",
+      "evidenceQuote": "DEEP-CLEANSING, MOISTURIZING, SOOTHING",
+      "usageRole": null,
+      "usageRoleSources": [
+        "https://www.isclinical.com/products/warming-honey-cleanser"
+      ],
+      "usageRoleEvidence": "Retail presentation observed; exact professional treatment use not established in this pass. Leave role unchanged pending review.",
+      "wholesale": null,
+      "wholesaleEvidence": "Consumer storefront is retail; no professional price verified."
+    },
+    {
+      "id": "prod:is-clinical-cleansing-complex-polish",
+      "sourceId": "src:is-clinical-cleansing-complex-polish",
+      "sourcePage": "https://isclinical.com/products/cleansing-complex-polish",
+      "verifiedPage": "https://www.isclinical.com/products/cleansing-complex-polish",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Foaming gel scrub with cellulose and jojoba particles.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "general"
+      ],
+      "evidenceParaphrase": "Maker states all skin types; general texture and pore claims do not establish a specific concern.",
+      "evidenceQuote": "Suitable for all skin types and ages",
+      "usageRole": null,
+      "usageRoleSources": [
+        "https://www.isclinical.com/products/cleansing-complex-polish"
+      ],
+      "usageRoleEvidence": "Retail presentation observed; exact professional treatment use not established in this pass. Leave role unchanged pending review.",
+      "wholesale": null,
+      "wholesaleEvidence": "Consumer storefront is retail; no professional price verified."
+    },
+    {
+      "id": "prod:is-clinical-cleansing-complex",
+      "sourceId": "src:is-clinical-cleansing-complex",
+      "sourcePage": "https://isclinical.com/products/cleansing-complex",
+      "verifiedPage": "https://www.isclinical.com/products/cleansing-complex",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Light gel cleanser with willow bark and sugarcane extracts.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "general"
+      ],
+      "evidenceParaphrase": "Maker explicitly names professional facials and consumer use; all skin types.",
+      "evidenceQuote": "for use in professional facials",
+      "usageRole": "both",
+      "usageRoleSources": [
+        "https://www.isclinical.com/products/cleansing-complex"
+      ],
+      "usageRoleEvidence": "Retail use and the exact named product in professional facial use are both stated by the maker.",
+      "wholesale": null,
+      "wholesaleEvidence": "Consumer storefront is retail; no professional price verified."
+    },
+    {
+      "id": "prod:is-clinical-extreme-protect-spf-30",
+      "sourceId": "src:is-clinical-extreme-protect-spf-30",
+      "sourcePage": "https://isclinical.com/products/extreme-protect-spf-30",
+      "verifiedPage": "https://www.isclinical.com/products/extreme-protect-spf-30",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "SPF 30 sunscreen with zinc oxide and octinoxate.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "hydration",
+        "aging"
+      ],
+      "evidenceParaphrase": "Maker specifically describes hydration and visible fine lines, in addition to UV protection.",
+      "evidenceQuote": "Provides lightweight hydration",
+      "usageRole": null,
+      "usageRoleSources": [
+        "https://www.isclinical.com/products/extreme-protect-spf-30"
+      ],
+      "usageRoleEvidence": "Retail presentation observed; exact professional treatment use not established in this pass. Leave role unchanged pending review.",
+      "wholesale": null,
+      "wholesaleEvidence": "Consumer storefront is retail; no professional price verified."
+    },
+    {
+      "id": "prod:is-clinical-eclipse-spf-50",
+      "sourceId": "src:is-clinical-eclipse-spf-50",
+      "sourcePage": "https://isclinical.com/products/eclipse-spf-50",
+      "verifiedPage": "https://www.isclinical.com/products/eclipse-spf-50",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Mineral SPF 50+ sunscreen with a matte finish.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "general"
+      ],
+      "evidenceParaphrase": "Maker names daily/outdoor use and mineral sunscreen actives; no niche tag inferred.",
+      "evidenceQuote": "non-greasy matte finish",
+      "usageRole": null,
+      "usageRoleSources": [
+        "https://www.isclinical.com/products/eclipse-spf-50"
+      ],
+      "usageRoleEvidence": "Retail presentation observed; exact professional treatment use not established in this pass. Leave role unchanged pending review.",
+      "wholesale": null,
+      "wholesaleEvidence": "Consumer storefront is retail; no professional price verified."
+    }
+  ],
+  "notes": [
+    "All 24 exact product pages opened and descriptions read in this session; Tri-Active needed www host on retry.",
+    "Manufacturer positioning is classification evidence, not independent efficacy or clinical permission.",
+    "Two-focus cap applied. Unverified roles and prices left unchanged. No clinical protocol, retail price or pack size changes."
+  ]
+}
