@@ -1,0 +1,754 @@
+{
+  "schemaVersion": 1,
+  "baseline": "a2d389837c4e9ec5d00ce08dd5403bda2fb6702f",
+  "asOf": "2026-12-12",
+  "brand": "brand:jan-marini",
+  "status": "research_intake_pending_review",
+  "brandSourceCorrection": {
+    "existingId": "brand:jan-marini",
+    "proposedDisplay": "Marini SkinSolutions (formerly Jan Marini)",
+    "currentWebsite": "https://mariniskinsolutions.com/",
+    "source": "https://mariniskinsolutions.com/blogs/press-releases/jan-marini-skin-research-announces-official-rebrand-to-marini-skinsolutions-ushering-in-a-new-era-of-innovation-product-integrity-and-market-expansion",
+    "announcementDate": "2025-06-09",
+    "note": "Old host did not open in this session. Official rebrand confirms current name and continuity. Preserve all existing product and brand IDs and founder records; update evidence links only after review."
+  },
+  "counts": {
+    "items": 29,
+    "directPageReads": 28,
+    "indexedMakerPageRecheck": 1,
+    "bothProposed": 1,
+    "rolesHeld": 28,
+    "wholesaleVerified": 0
+  },
+  "checks": {
+    "exactCoverage": true,
+    "summaryLength": true,
+    "validFocus": true,
+    "allSourcePages": true,
+    "noWholesale": true
+  },
+  "records": [
+    {
+      "id": "prod:jan-marini-c-esta-face-serum",
+      "sourceId": "src:jan-marini-c-esta-face-serum",
+      "sourcePage": "https://www.janmarini.com/products/c-esta-face-serum",
+      "verifiedPage": "https://mariniskinsolutions.com/products/c-esta-face-serum",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Vitamin C and DMAE serum with hyaluronic acid.",
+      "existingFocus": [
+        "brightening"
+      ],
+      "focus": [
+        "brightening",
+        "aging"
+      ],
+      "evidenceParaphrase": "Maker targets discoloration and fine lines.",
+      "usageRole": null,
+      "usageRoleEvidence": "Consumer presentation verified; no item-specific backbar role confirmed. Leave existing role unchanged.",
+      "usageRoleSources": [
+        "https://mariniskinsolutions.com/products/c-esta-face-serum"
+      ],
+      "wholesale": null,
+      "wholesaleEvidence": "Public consumer listing or clearance price is not a professional account price.",
+      "caution": null
+    },
+    {
+      "id": "prod:jan-marini-regeneration-booster",
+      "sourceId": "src:jan-marini-regeneration-booster",
+      "sourcePage": "https://www.janmarini.com/products/regeneration-booster",
+      "verifiedPage": "https://mariniskinsolutions.com/products/regeneration-booster",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Serum with growth factors, peptides, CoQ10 and hyaluronic acid.",
+      "existingFocus": [
+        "aging"
+      ],
+      "focus": [
+        "aging",
+        "brightening"
+      ],
+      "evidenceParaphrase": "Maker describes visible lines and uneven tone.",
+      "usageRole": null,
+      "usageRoleEvidence": "Consumer presentation verified; no item-specific backbar role confirmed. Leave existing role unchanged.",
+      "usageRoleSources": [
+        "https://mariniskinsolutions.com/products/regeneration-booster"
+      ],
+      "wholesale": null,
+      "wholesaleEvidence": "Public consumer listing or clearance price is not a professional account price.",
+      "caution": null
+    },
+    {
+      "id": "prod:jan-marini-night-zyme",
+      "sourceId": "src:jan-marini-night-zyme",
+      "sourcePage": "https://www.janmarini.com/products/night-zyme",
+      "verifiedPage": "https://mariniskinsolutions.com/products/night-zyme",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Overnight enzyme mask with peptides and moisturizing ingredients.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "hydration",
+        "barrier"
+      ],
+      "evidenceParaphrase": "Maker describes overnight hydration and barrier support.",
+      "usageRole": null,
+      "usageRoleEvidence": "Consumer presentation verified; no item-specific backbar role confirmed. Leave existing role unchanged.",
+      "usageRoleSources": [
+        "https://mariniskinsolutions.com/products/night-zyme"
+      ],
+      "wholesale": null,
+      "wholesaleEvidence": "Public consumer listing or clearance price is not a professional account price.",
+      "caution": null
+    },
+    {
+      "id": "prod:jan-marini-marini-reboot-pdrn-face-serum",
+      "sourceId": "src:jan-marini-marini-reboot-pdrn-face-serum",
+      "sourcePage": "https://www.janmarini.com/products/marini-reboot-pdrn-face-serum",
+      "verifiedPage": "https://mariniskinsolutions.com/products/marini-reboot-pdrn-face-serum",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Topical serum with salmon-derived PDRN, squalane and ceramide.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "aging",
+        "hydration"
+      ],
+      "evidenceParaphrase": "Maker identifies daily topical use, visible aging and moisture support.",
+      "usageRole": "both",
+      "usageRoleEvidence": "Maker's launch release and item page explicitly name home daily use and professional service integration, topical use only.",
+      "usageRoleSources": [
+        "https://mariniskinsolutions.com/products/marini-reboot-pdrn-face-serum",
+        "https://mariniskinsolutions.com/blogs/press-releases/marini-skinsolutions%C2%AE-launches-marini-reboot%E2%84%A2-pdrn-serum-advancing-regenerative-skin-care-and-longevity-innovation"
+      ],
+      "wholesale": null,
+      "wholesaleEvidence": "Public consumer listing or clearance price is not a professional account price.",
+      "caution": null
+    },
+    {
+      "id": "prod:jan-marini-marini-physical-protectant-spf-45-tinte",
+      "sourceId": "src:jan-marini-marini-physical-protectant-spf-45-tinte",
+      "sourcePage": "https://www.janmarini.com/products/marini-physical-protectant-spf-45-tinted-fair-to-light",
+      "verifiedPage": "https://mariniskinsolutions.com/products/marini-physical-protectant-spf-45-tinted-fair-to-light",
+      "reviewedOn": "2026-12-12",
+      "status": "indexed_maker_page_recheck",
+      "summary": "Fair-to-light tinted SPF 45 mineral sunscreen.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "general"
+      ],
+      "evidenceParaphrase": "Exact legacy shade page names zinc and titanium dioxide. Clearance listing and availability must be rechecked.",
+      "usageRole": null,
+      "usageRoleEvidence": "Consumer presentation verified; no item-specific backbar role confirmed. Leave existing role unchanged.",
+      "usageRoleSources": [
+        "https://mariniskinsolutions.com/products/marini-physical-protectant-spf-45-tinted-fair-to-light"
+      ],
+      "wholesale": null,
+      "wholesaleEvidence": "Public consumer listing or clearance price is not a professional account price.",
+      "caution": "Verify shade, current SKU, stock and expiry. Never merge rows automatically."
+    },
+    {
+      "id": "prod:jan-marini-hyla3d-face-mask",
+      "sourceId": "src:jan-marini-hyla3d-face-mask",
+      "sourcePage": "https://www.janmarini.com/products/hyla3d-face-mask",
+      "verifiedPage": "https://mariniskinsolutions.com/products/hyla3d-face-mask",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Moisturizing mask with hyaluronic acid, peptides and ceramide.",
+      "existingFocus": [
+        "aging"
+      ],
+      "focus": [
+        "hydration",
+        "aging"
+      ],
+      "evidenceParaphrase": "Maker emphasizes moisture and appearance of fine lines.",
+      "usageRole": null,
+      "usageRoleEvidence": "Consumer presentation verified; no item-specific backbar role confirmed. Leave existing role unchanged.",
+      "usageRoleSources": [
+        "https://mariniskinsolutions.com/products/hyla3d-face-mask"
+      ],
+      "wholesale": null,
+      "wholesaleEvidence": "Public consumer listing or clearance price is not a professional account price.",
+      "caution": null
+    },
+    {
+      "id": "prod:jan-marini-marini-clear-corrective-pads",
+      "sourceId": "src:jan-marini-marini-clear-corrective-pads",
+      "sourcePage": "https://www.janmarini.com/products/marini-clear-corrective-peel-pads",
+      "verifiedPage": "https://mariniskinsolutions.com/products/marini-clear-corrective-peel-pads",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "At-home pads with three acids and niacinamide for blemish-prone skin.",
+      "existingFocus": [
+        "brightening"
+      ],
+      "focus": [
+        "acne",
+        "brightening"
+      ],
+      "evidenceParaphrase": "Maker describes blemishes and discoloration following acne.",
+      "usageRole": null,
+      "usageRoleEvidence": "Consumer presentation verified; no item-specific backbar role confirmed. Leave existing role unchanged.",
+      "usageRoleSources": [
+        "https://mariniskinsolutions.com/products/marini-clear-corrective-peel-pads"
+      ],
+      "wholesale": null,
+      "wholesaleEvidence": "Public consumer listing or clearance price is not a professional account price.",
+      "caution": null
+    },
+    {
+      "id": "prod:jan-marini-marini-resurface-peel-pads",
+      "sourceId": "src:jan-marini-marini-resurface-peel-pads",
+      "sourcePage": "https://www.janmarini.com/products/marini-resurface-peel-pads",
+      "verifiedPage": "https://mariniskinsolutions.com/products/marini-resurface-peel-pads",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "At-home exfoliating pads with glycolic, salicylic and two other acids.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "aging",
+        "brightening"
+      ],
+      "evidenceParaphrase": "Maker identifies four acids and targets lines and discoloration.",
+      "usageRole": null,
+      "usageRoleEvidence": "Consumer presentation verified; no item-specific backbar role confirmed. Leave existing role unchanged.",
+      "usageRoleSources": [
+        "https://mariniskinsolutions.com/products/marini-resurface-peel-pads"
+      ],
+      "wholesale": null,
+      "wholesaleEvidence": "Public consumer listing or clearance price is not a professional account price.",
+      "caution": null
+    },
+    {
+      "id": "prod:jan-marini-marini-luminate-face-mask",
+      "sourceId": "src:jan-marini-marini-luminate-face-mask",
+      "sourcePage": "https://www.janmarini.com/products/marini-luminate-face-mask",
+      "verifiedPage": "https://mariniskinsolutions.com/products/marini-luminate-face-mask",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Clay mask with alpha-arbutin, lactic acid and mandelic acid.",
+      "existingFocus": [
+        "brightening"
+      ],
+      "focus": [
+        "brightening",
+        "aging"
+      ],
+      "evidenceParaphrase": "Maker targets uneven tone and names fine lines in its concern list.",
+      "usageRole": null,
+      "usageRoleEvidence": "Consumer presentation verified; no item-specific backbar role confirmed. Leave existing role unchanged.",
+      "usageRoleSources": [
+        "https://mariniskinsolutions.com/products/marini-luminate-face-mask"
+      ],
+      "wholesale": null,
+      "wholesaleEvidence": "Public consumer listing or clearance price is not a professional account price.",
+      "caution": null
+    },
+    {
+      "id": "prod:jan-marini-retinol-plus-mask",
+      "sourceId": "src:jan-marini-retinol-plus-mask",
+      "sourcePage": "https://www.janmarini.com/products/retinol-plus-mask",
+      "verifiedPage": "https://mariniskinsolutions.com/products/retinol-plus-mask",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Face mask with retinol, peptides, salicylic acid and antioxidants.",
+      "existingFocus": [
+        "aging"
+      ],
+      "focus": [
+        "aging",
+        "brightening"
+      ],
+      "evidenceParaphrase": "Maker targets visible lines and pigmentation.",
+      "usageRole": null,
+      "usageRoleEvidence": "Consumer presentation verified; no item-specific backbar role confirmed. Leave existing role unchanged.",
+      "usageRoleSources": [
+        "https://mariniskinsolutions.com/products/retinol-plus-mask"
+      ],
+      "wholesale": null,
+      "wholesaleEvidence": "Public consumer listing or clearance price is not a professional account price.",
+      "caution": null
+    },
+    {
+      "id": "prod:jan-marini-skin-zyme-face-mask",
+      "sourceId": "src:jan-marini-skin-zyme-face-mask",
+      "sourcePage": "https://www.janmarini.com/products/skin-zyme",
+      "verifiedPage": "https://mariniskinsolutions.com/products/skin-zyme",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Exfoliating face mask with a papaya-derived enzyme.",
+      "existingFocus": [
+        "brightening"
+      ],
+      "focus": [
+        "brightening",
+        "aging"
+      ],
+      "evidenceParaphrase": "Maker describes removing dull surface cells and lists discoloration and fine lines.",
+      "usageRole": null,
+      "usageRoleEvidence": "Consumer presentation verified; no item-specific backbar role confirmed. Leave existing role unchanged.",
+      "usageRoleSources": [
+        "https://mariniskinsolutions.com/products/skin-zyme"
+      ],
+      "wholesale": null,
+      "wholesaleEvidence": "Public consumer listing or clearance price is not a professional account price.",
+      "caution": null
+    },
+    {
+      "id": "prod:jan-marini-antioxidant-daily-face-protectant-spf-3",
+      "sourceId": "src:jan-marini-antioxidant-daily-face-protectant-spf-3",
+      "sourcePage": "https://www.janmarini.com/products/antioxidant-daily-face-protectant-spf-33",
+      "verifiedPage": "https://mariniskinsolutions.com/products/antioxidant-daily-face-protectant-spf-33",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "SPF 33 sunscreen with antioxidants and hyaluronic acid.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "hydration"
+      ],
+      "evidenceParaphrase": "Maker identifies broad-spectrum daily protection and added moisture.",
+      "usageRole": null,
+      "usageRoleEvidence": "Consumer presentation verified; no item-specific backbar role confirmed. Leave existing role unchanged.",
+      "usageRoleSources": [
+        "https://mariniskinsolutions.com/products/antioxidant-daily-face-protectant-spf-33"
+      ],
+      "wholesale": null,
+      "wholesaleEvidence": "Public consumer listing or clearance price is not a professional account price.",
+      "caution": null
+    },
+    {
+      "id": "prod:jan-marini-bioclear-face-lotion",
+      "sourceId": "src:jan-marini-bioclear-face-lotion",
+      "sourcePage": "https://www.janmarini.com/products/bioclear-face-lotion",
+      "verifiedPage": "https://mariniskinsolutions.com/products/bioclear-face-lotion",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Lotion with glycolic, salicylic and azelaic acids.",
+      "existingFocus": [
+        "acne"
+      ],
+      "focus": [
+        "acne",
+        "aging"
+      ],
+      "evidenceParaphrase": "Maker lists blemishes and visible fine lines; lotion is not cream.",
+      "usageRole": null,
+      "usageRoleEvidence": "Consumer presentation verified; no item-specific backbar role confirmed. Leave existing role unchanged.",
+      "usageRoleSources": [
+        "https://mariniskinsolutions.com/products/bioclear-face-lotion"
+      ],
+      "wholesale": null,
+      "wholesaleEvidence": "Public consumer listing or clearance price is not a professional account price.",
+      "caution": null
+    },
+    {
+      "id": "prod:jan-marini-bioclear-face-cream",
+      "sourceId": "src:jan-marini-bioclear-face-cream",
+      "sourcePage": "https://www.janmarini.com/products/bioclear-face-cream",
+      "verifiedPage": "https://mariniskinsolutions.com/products/bioclear-face-cream",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Face cream with glycolic, salicylic and azelaic acids.",
+      "existingFocus": [
+        "acne"
+      ],
+      "focus": [
+        "acne",
+        "aging"
+      ],
+      "evidenceParaphrase": "Maker lists blemishes and visible fine lines; cream is a distinct item.",
+      "usageRole": null,
+      "usageRoleEvidence": "Consumer presentation verified; no item-specific backbar role confirmed. Leave existing role unchanged.",
+      "usageRoleSources": [
+        "https://mariniskinsolutions.com/products/bioclear-face-cream"
+      ],
+      "wholesale": null,
+      "wholesaleEvidence": "Public consumer listing or clearance price is not a professional account price.",
+      "caution": null
+    },
+    {
+      "id": "prod:jan-marini-biorefine-aha-face-cream",
+      "sourceId": "src:jan-marini-biorefine-aha-face-cream",
+      "sourcePage": "https://www.janmarini.com/products/biorefine-face-cream",
+      "verifiedPage": "https://mariniskinsolutions.com/products/biorefine-face-cream",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Glycolic acid face cream with hyaluronic acid and comfrey extract.",
+      "existingFocus": [
+        "hydration"
+      ],
+      "focus": [
+        "hydration",
+        "aging"
+      ],
+      "evidenceParaphrase": "Maker describes moisture and names fine lines in concern list.",
+      "usageRole": null,
+      "usageRoleEvidence": "Consumer presentation verified; no item-specific backbar role confirmed. Leave existing role unchanged.",
+      "usageRoleSources": [
+        "https://mariniskinsolutions.com/products/biorefine-face-cream"
+      ],
+      "wholesale": null,
+      "wholesaleEvidence": "Public consumer listing or clearance price is not a professional account price.",
+      "caution": null
+    },
+    {
+      "id": "prod:jan-marini-c-esta-face-cream",
+      "sourceId": "src:jan-marini-c-esta-face-cream",
+      "sourcePage": "https://www.janmarini.com/products/c-esta-face-cream",
+      "verifiedPage": "https://mariniskinsolutions.com/products/c-esta-face-cream",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Vitamin C and DMAE face cream with hyaluronic acid.",
+      "existingFocus": [
+        "brightening"
+      ],
+      "focus": [
+        "brightening",
+        "aging"
+      ],
+      "evidenceParaphrase": "Maker lists discoloration and fine lines.",
+      "usageRole": null,
+      "usageRoleEvidence": "Consumer presentation verified; no item-specific backbar role confirmed. Leave existing role unchanged.",
+      "usageRoleSources": [
+        "https://mariniskinsolutions.com/products/c-esta-face-cream"
+      ],
+      "wholesale": null,
+      "wholesaleEvidence": "Public consumer listing or clearance price is not a professional account price.",
+      "caution": null
+    },
+    {
+      "id": "prod:jan-marini-age-intervention-face-cream",
+      "sourceId": "src:jan-marini-age-intervention-face-cream",
+      "sourcePage": "https://www.janmarini.com/products/age-intervention-face-cream",
+      "verifiedPage": "https://mariniskinsolutions.com/products/age-intervention-face-cream",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Moisturizer with soy, red clover and CoQ10 for dry, mature skin.",
+      "existingFocus": [
+        "aging"
+      ],
+      "focus": [
+        "aging",
+        "hydration"
+      ],
+      "evidenceParaphrase": "Maker targets dry and aging skin.",
+      "usageRole": null,
+      "usageRoleEvidence": "Consumer presentation verified; no item-specific backbar role confirmed. Leave existing role unchanged.",
+      "usageRoleSources": [
+        "https://mariniskinsolutions.com/products/age-intervention-face-cream"
+      ],
+      "wholesale": null,
+      "wholesaleEvidence": "Public consumer listing or clearance price is not a professional account price.",
+      "caution": null
+    },
+    {
+      "id": "prod:jan-marini-transformation-face-cream",
+      "sourceId": "src:jan-marini-transformation-face-cream",
+      "sourcePage": "https://www.janmarini.com/products/transformation-face-cream",
+      "verifiedPage": "https://mariniskinsolutions.com/products/transformation-face-cream",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Midweight moisturizer with peptides, growth factors and hyaluronic acid.",
+      "existingFocus": [
+        "hydration"
+      ],
+      "focus": [
+        "hydration",
+        "aging"
+      ],
+      "evidenceParaphrase": "Maker emphasizes hydration and visible wrinkles.",
+      "usageRole": null,
+      "usageRoleEvidence": "Consumer presentation verified; no item-specific backbar role confirmed. Leave existing role unchanged.",
+      "usageRoleSources": [
+        "https://mariniskinsolutions.com/products/transformation-face-cream"
+      ],
+      "wholesale": null,
+      "wholesaleEvidence": "Public consumer listing or clearance price is not a professional account price.",
+      "caution": null
+    },
+    {
+      "id": "prod:jan-marini-hyla3d-face-cream-hyaluronic-acid-compl",
+      "sourceId": "src:jan-marini-hyla3d-face-cream-hyaluronic-acid-compl",
+      "sourcePage": "https://www.janmarini.com/products/hyla3d-face-cream",
+      "verifiedPage": "https://mariniskinsolutions.com/products/hyla3d-face-cream",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Light face cream with several forms of hyaluronic acid.",
+      "existingFocus": [
+        "aging"
+      ],
+      "focus": [
+        "hydration",
+        "barrier"
+      ],
+      "evidenceParaphrase": "Maker describes moisture retention and skin barrier support.",
+      "usageRole": null,
+      "usageRoleEvidence": "Consumer presentation verified; no item-specific backbar role confirmed. Leave existing role unchanged.",
+      "usageRoleSources": [
+        "https://mariniskinsolutions.com/products/hyla3d-face-cream"
+      ],
+      "wholesale": null,
+      "wholesaleEvidence": "Public consumer listing or clearance price is not a professional account price.",
+      "caution": null
+    },
+    {
+      "id": "prod:jan-marini-hyla3d-face-serum-hyaluronic-acid-compl",
+      "sourceId": "src:jan-marini-hyla3d-face-serum-hyaluronic-acid-compl",
+      "sourcePage": "https://www.janmarini.com/products/hyla3d-face-serum",
+      "verifiedPage": "https://mariniskinsolutions.com/products/hyla3d-face-serum",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Light serum with several hyaluronic acid forms and peptides.",
+      "existingFocus": [
+        "hydration"
+      ],
+      "focus": [
+        "hydration",
+        "aging"
+      ],
+      "evidenceParaphrase": "Maker emphasizes hydration and lists fine lines.",
+      "usageRole": null,
+      "usageRoleEvidence": "Consumer presentation verified; no item-specific backbar role confirmed. Leave existing role unchanged.",
+      "usageRoleSources": [
+        "https://mariniskinsolutions.com/products/hyla3d-face-serum"
+      ],
+      "wholesale": null,
+      "wholesaleEvidence": "Public consumer listing or clearance price is not a professional account price.",
+      "caution": null
+    },
+    {
+      "id": "prod:jan-marini-gentle-cleanser",
+      "sourceId": "src:jan-marini-gentle-cleanser",
+      "sourcePage": "https://www.janmarini.com/products/gentle-cleanser",
+      "verifiedPage": "https://mariniskinsolutions.com/products/gentle-cleanser",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Non-foaming cleanser for sensitive skin.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "general"
+      ],
+      "evidenceParaphrase": "Maker describes sensitive and post-procedure skin; no separate approved focus tag inferred.",
+      "usageRole": null,
+      "usageRoleEvidence": "Consumer presentation verified; no item-specific backbar role confirmed. Leave existing role unchanged.",
+      "usageRoleSources": [
+        "https://mariniskinsolutions.com/products/gentle-cleanser"
+      ],
+      "wholesale": null,
+      "wholesaleEvidence": "Public consumer listing or clearance price is not a professional account price.",
+      "caution": null
+    },
+    {
+      "id": "prod:jan-marini-clean-zyme-face-cleanser",
+      "sourceId": "src:jan-marini-clean-zyme-face-cleanser",
+      "sourcePage": "https://www.janmarini.com/products/clean-zyme",
+      "verifiedPage": "https://mariniskinsolutions.com/products/clean-zyme",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Papaya enzyme cleanser for home exfoliation.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "general"
+      ],
+      "evidenceParaphrase": "Maker describes supplemental home care exfoliation. No protocol copied.",
+      "usageRole": null,
+      "usageRoleEvidence": "Consumer presentation verified; no item-specific backbar role confirmed. Leave existing role unchanged.",
+      "usageRoleSources": [
+        "https://mariniskinsolutions.com/products/clean-zyme"
+      ],
+      "wholesale": null,
+      "wholesaleEvidence": "Public consumer listing or clearance price is not a professional account price.",
+      "caution": null
+    },
+    {
+      "id": "prod:jan-marini-c-esta-cleansing-gel",
+      "sourceId": "src:jan-marini-c-esta-cleansing-gel",
+      "sourcePage": "https://www.janmarini.com/products/c-esta-cleansing-gel",
+      "verifiedPage": "https://mariniskinsolutions.com/products/c-esta-cleansing-gel",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Lathering daily cleanser with vitamin C and DMAE.",
+      "existingFocus": [
+        "brightening"
+      ],
+      "focus": [
+        "brightening",
+        "aging"
+      ],
+      "evidenceParaphrase": "Maker lists discoloration and lines; ingredient presence alone not used.",
+      "usageRole": null,
+      "usageRoleEvidence": "Consumer presentation verified; no item-specific backbar role confirmed. Leave existing role unchanged.",
+      "usageRoleSources": [
+        "https://mariniskinsolutions.com/products/c-esta-cleansing-gel"
+      ],
+      "wholesale": null,
+      "wholesaleEvidence": "Public consumer listing or clearance price is not a professional account price.",
+      "caution": null
+    },
+    {
+      "id": "prod:jan-marini-bioglycolic-oily-skin-cleansing-gel",
+      "sourceId": "src:jan-marini-bioglycolic-oily-skin-cleansing-gel",
+      "sourcePage": "https://www.janmarini.com/products/bioglycolic-oily-skin-cleansing-gel",
+      "verifiedPage": "https://mariniskinsolutions.com/products/bioglycolic-oily-skin-cleansing-gel",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Foaming glycolic acid cleanser for oily skin.",
+      "existingFocus": [
+        "acne"
+      ],
+      "focus": [
+        "acne"
+      ],
+      "evidenceParaphrase": "Maker names acne in product concern list and specifies oily skin.",
+      "usageRole": null,
+      "usageRoleEvidence": "Consumer presentation verified; no item-specific backbar role confirmed. Leave existing role unchanged.",
+      "usageRoleSources": [
+        "https://mariniskinsolutions.com/products/bioglycolic-oily-skin-cleansing-gel"
+      ],
+      "wholesale": null,
+      "wholesaleEvidence": "Public consumer listing or clearance price is not a professional account price.",
+      "caution": null
+    },
+    {
+      "id": "prod:jan-marini-bioglycolic-face-cleanser",
+      "sourceId": "src:jan-marini-bioglycolic-face-cleanser",
+      "sourcePage": "https://www.janmarini.com/products/bioglycolic-face-cleanser",
+      "verifiedPage": "https://mariniskinsolutions.com/products/bioglycolic-face-cleanser",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Non-foaming glycolic acid cleanser with sorbitol.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "acne",
+        "aging"
+      ],
+      "evidenceParaphrase": "Maker names acne and fine lines in product concern list.",
+      "usageRole": null,
+      "usageRoleEvidence": "Consumer presentation verified; no item-specific backbar role confirmed. Leave existing role unchanged.",
+      "usageRoleSources": [
+        "https://mariniskinsolutions.com/products/bioglycolic-face-cleanser"
+      ],
+      "wholesale": null,
+      "wholesaleEvidence": "Public consumer listing or clearance price is not a professional account price.",
+      "caution": null
+    },
+    {
+      "id": "prod:jan-marini-benzoyl-peroxide-acne-treatment-lotion",
+      "sourceId": "src:jan-marini-benzoyl-peroxide-acne-treatment-lotion",
+      "sourcePage": "https://www.janmarini.com/products/benzoyl-peroxide-acne-treatment-lotion-10",
+      "verifiedPage": "https://mariniskinsolutions.com/products/benzoyl-peroxide-acne-treatment-lotion-10",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Acne lotion containing 10% benzoyl peroxide.",
+      "existingFocus": [
+        "acne"
+      ],
+      "focus": [
+        "acne"
+      ],
+      "evidenceParaphrase": "Exact product label identifies 10% active ingredient.",
+      "usageRole": null,
+      "usageRoleEvidence": "Consumer presentation verified; no item-specific backbar role confirmed. Leave existing role unchanged.",
+      "usageRoleSources": [
+        "https://mariniskinsolutions.com/products/benzoyl-peroxide-acne-treatment-lotion-10"
+      ],
+      "wholesale": null,
+      "wholesaleEvidence": "Public consumer listing or clearance price is not a professional account price.",
+      "caution": "Keep exact active strength and format separate. No treatment protocol or dosage recommendation."
+    },
+    {
+      "id": "prod:jan-marini-benzoyl-peroxide-acne-treatment-loti-2",
+      "sourceId": "src:jan-marini-benzoyl-peroxide-acne-treatment-loti-2",
+      "sourcePage": "https://www.janmarini.com/products/benzoyl-peroxide-acne-treatment-lotion-5",
+      "verifiedPage": "https://mariniskinsolutions.com/products/benzoyl-peroxide-acne-treatment-lotion-5",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Acne lotion containing 5% benzoyl peroxide.",
+      "existingFocus": [
+        "acne"
+      ],
+      "focus": [
+        "acne"
+      ],
+      "evidenceParaphrase": "Exact product label identifies 5% active ingredient.",
+      "usageRole": null,
+      "usageRoleEvidence": "Consumer presentation verified; no item-specific backbar role confirmed. Leave existing role unchanged.",
+      "usageRoleSources": [
+        "https://mariniskinsolutions.com/products/benzoyl-peroxide-acne-treatment-lotion-5"
+      ],
+      "wholesale": null,
+      "wholesaleEvidence": "Public consumer listing or clearance price is not a professional account price.",
+      "caution": "Keep exact active strength and format separate. No treatment protocol or dosage recommendation."
+    },
+    {
+      "id": "prod:jan-marini-benzoyl-peroxide-acne-treatment-wash-2",
+      "sourceId": "src:jan-marini-benzoyl-peroxide-acne-treatment-wash-2",
+      "sourcePage": "https://www.janmarini.com/products/benzoyl-peroxide-acne-treatment-wash",
+      "verifiedPage": "https://mariniskinsolutions.com/products/benzoyl-peroxide-acne-treatment-wash",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Acne wash containing 2.5% benzoyl peroxide.",
+      "existingFocus": [
+        "acne"
+      ],
+      "focus": [
+        "acne"
+      ],
+      "evidenceParaphrase": "Exact product label identifies 2.5% active ingredient.",
+      "usageRole": null,
+      "usageRoleEvidence": "Consumer presentation verified; no item-specific backbar role confirmed. Leave existing role unchanged.",
+      "usageRoleSources": [
+        "https://mariniskinsolutions.com/products/benzoyl-peroxide-acne-treatment-wash"
+      ],
+      "wholesale": null,
+      "wholesaleEvidence": "Public consumer listing or clearance price is not a professional account price.",
+      "caution": "Keep exact active strength and format separate. No treatment protocol or dosage recommendation."
+    },
+    {
+      "id": "prod:jan-marini-marini-physical-protectant-spf-45-ti-2",
+      "sourceId": "src:jan-marini-marini-physical-protectant-spf-45-ti-2",
+      "sourcePage": "https://www.janmarini.com/products/marini-physical-protectant-tinted-spf-45",
+      "verifiedPage": "https://mariniskinsolutions.com/products/marini-physical-protectant-tinted-spf-45",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Tinted SPF 45 mineral sunscreen with zinc and titanium dioxide.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "general"
+      ],
+      "evidenceParaphrase": "Maker lists multiple shades; legacy fair-to-light listing may overlap current variants. Confirm active SKU before purchase.",
+      "usageRole": null,
+      "usageRoleEvidence": "Consumer presentation verified; no item-specific backbar role confirmed. Leave existing role unchanged.",
+      "usageRoleSources": [
+        "https://mariniskinsolutions.com/products/marini-physical-protectant-tinted-spf-45"
+      ],
+      "wholesale": null,
+      "wholesaleEvidence": "Public consumer listing or clearance price is not a professional account price.",
+      "caution": "Verify shade, current SKU, stock and expiry. Never merge rows automatically."
+    }
+  ],
+  "notes": [
+    "Do not use unrelated lookalike brand domains. Use current official maker host.",
+    "One legacy fair-to-light sunscreen listing was retrieved in search but direct access was inconsistent; hold commercial promotion until reopened. Its variant relationship to the main sunscreen remains unresolved.",
+    "No clinical instructions or new prices. Keep product concentration distinctions and identifiers. Manufacturer positioning is discovery evidence, not independent clinical efficacy."
+  ]
+}
