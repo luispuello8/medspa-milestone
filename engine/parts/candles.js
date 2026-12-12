@@ -46,8 +46,11 @@
      'lit'     complete
 
    WHAT LIGHTS EACH ONE
-     services   lit: she completed her service vision (and has not unlocked it). ember: she saved a vision or chose
-                anything herself. Services that only came from the questionnaire do not start the candle
+     services   lit: she saved her service vision AND it is still complete as it stands (vision.buildProgress.ready:
+                every service in it has a real choice). Build 227, the founder: "all these cards need to be attached
+                to real outcomes". A saved vision she has emptied, or added an empty service to, is an ember again
+                and lights by itself once each service has a pick. ember: she saved a vision or chose anything
+                herself. Services that only came from the questionnaire do not start the candle
      menu       lit: her menu counts (a treatment ready, priced and timed; Build 154). ember: she has any offering
      money      lit: she reviewed her numbers as they stand today (G.reviewMoney, the visit part); `note` is
                 'paused' while a finished menu is open and nothing she reviewed has changed. ember: she
@@ -99,8 +102,8 @@
   const RULES = {
     services(c, guide, t) {
       const v = t.obj(guide.vision), chose = t.arr(t.obj(guide.menu).items).some(m => m.chosen);
-      // Build 154: nothing is locked. Saved once, her vision lights the candle and stays open.
-      if (v.completionMode === 'saved') return ['lit', 'complete', ''];
+      // Build 154: nothing is locked. Build 227: saved AND still complete lights the candle; it follows her vision as it stands.
+      if (v.completionMode === 'saved' && t.obj(v.buildProgress).ready) return ['lit', 'complete', ''];
       if (v.saved || chose) return ['ember', 'started', 'complete'];
       return ['unlit', '', 'start'];
     },

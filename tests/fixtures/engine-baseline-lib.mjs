@@ -27,7 +27,9 @@ export const NEW_IN_1_7_5 = ['version', 'outside', 'estimate', 'estimatedOn', 'p
   // Added by 1.7.28 on each selected service so its own completion can guide the return trip.
   'personalized', 'deferredPen', 'reviewSnapshot', 'lockedRates', 'completionMode', 'orderingHint',
   // Added by 1.8.27 (plan format 11): on each need, the suite she chose when that suite provides the item (null otherwise).
-  'providedBy'];
+  'providedBy',
+  // Added by 1.8.50 (Build 227): on each treatment of a service, whether her menu's Quick add offers it as a name.
+  'quick'];
 
 /* Added by 1.8.0 (the connected engine): whole new branches of the guide, each given by a part (engine/parts/).
    They are named by where they are, not by name alone: a short name such as `monthly` or `safety` may also be an

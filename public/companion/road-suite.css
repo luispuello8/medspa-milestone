@@ -125,8 +125,8 @@ button.mr-chip{border:1px solid #c9dccb;background:var(--tint-sage-card);color:v
 #stage .th-home[data-view=journey] :is(button,summary,small,input),#stage :is(.su-panes,.su-body,.su-ember,.su-stand) :is(button,summary,small,strong,span,p,a,label,input,li){font-family:var(--font-ui)}
 #stage .su-body :is(h2,h3),#stage .su-body .oi-content .oi-group>header h3{font-family:var(--font-display)}
 #stage .su-body :is(h2,h3) *{font-family:inherit}
-#stage .th-home[data-view=journey] .th-profile summary>:is(img,span){display:none}
-#stage .th-home[data-view=journey] .th-profile summary::before{content:"";width:23px;height:23px;background:var(--plum-primary);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='3.5'/%3E%3Cpath d='M4.5 20a7.5 7.5 0 0 1 15 0Z'/%3E%3C/svg%3E") center/contain no-repeat}
+/* Build 227 (Lu, December 11: "give me this view with a real avatar ... so when I demo it people feel it's real"): My Road
+   shows her photo (or her initial) like Today, not an outline person. */
 html:has(.th-home[data-view=journey]) .c-nav button,html[data-tab=suite] .c-nav button{font-family:var(--font-ui)}
 
 /* Build 178: per supplier, "Account open?" No · Pending · Yes, one tap each. The milestone tag shows once, above. */

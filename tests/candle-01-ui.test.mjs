@@ -33,7 +33,7 @@ const modules=['components.js','vision-money.js','ember-guidance.js','candle-01-
     const {M,V}=setup(fixtures.find(f=>f.id==='undecided'));
     const before=M.vision();
     const preview=V.render('kitPreview',before,'kit:advanced');
-    assert.ok(preview.includes('Signature facial') && preview.includes('Microneedling') && preview.includes('Hydrodermabrasion'));
+    assert.ok(preview.includes('Signature facial') && preview.includes('Microneedling') && preview.includes('Hydro facial'));
     assert.equal(M.vision().kit,before.kit);
     M.write('applyKit','kit:advanced');
     M.updatePref('skin',{brands:['brand:circadia']});

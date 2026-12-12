@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-12-09.guide.49",
+  "id": "2026-12-11.guide.50",
   "reviewBy": "2027-05-29",
   "moneyExamples": {
     "facial": {
@@ -3217,25 +3217,32 @@
     {
       "id": "trt:acne",
       "service": "skin",
-      "name": "Acne-focused facial"
+      "name": "Acne facial"
     },
     {
       "id": "trt:hydro",
       "service": "skin",
-      "name": "Hydrodermabrasion",
+      "name": "Hydro facial",
       "need": "hydro",
       "note": "Needs a hydro facial system. Opening with it adds that machine to your list."
     },
     {
       "id": "trt:dermaplaning",
       "service": "skin",
-      "name": "Dermaplaning",
+      "name": "Dermaplane facial",
+      "note": "We have not researched what this needs yet."
+    },
+    {
+      "id": "trt:anti-aging",
+      "service": "skin",
+      "name": "Anti-aging facial",
       "note": "We have not researched what this needs yet."
     },
     {
       "id": "trt:led",
       "service": "skin",
       "name": "LED-enhanced facial",
+      "quick": false,
       "need": "led",
       "note": "Needs an LED panel. Opening with it adds one to your list."
     },
@@ -3257,6 +3264,7 @@
       "id": "trt:microdermabrasion",
       "service": "skin",
       "name": "Microdermabrasion",
+      "quick": false,
       "note": "Exploration only. Confirm license scope, training, equipment and facility requirements before offering.",
       "need": "microderm-device"
     },

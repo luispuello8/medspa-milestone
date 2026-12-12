@@ -3221,6 +3221,42 @@ Lu: "cut lock ... greyscale them ... guided to click the Ultra Gentle and add it
 - **Example bills and closing card** (`companion/demo-guide.js`, new): `G.setCost` as her own estimates (rent 1200/mo, insurance 720/yr, license renewals 120/yr, website 16/mo; utilities skipped) once per demo; when the Money candle lights, a card from `G.profits` (treatment, price, minutes, leaves, breakEvenPerWeek, fixedMonthly) plus catalog counts, and `{ev:'done'}` to the page.
 - **/start**: `#try-done` shows her result under the app; the "dozen places" section (`.dz`, `#one-plan`) replaces Section 2 (One calm workspace) and Section 4 (the spreadsheet comparison); tracking demo-done, buy-dozen.
 
+### Claude | Build 227: candles follow real outcomes, her photo top right, six Quick add facials (December 11)
+
+**Four things, all asked by Lu on December 11. Engine 1.8.50, guide 50, library 19, plan format 15. Nothing new is saved.**
+
+**1. My Road: "all these cards need to be attached to real outcomes".** Lu removed every product from a lit Services vision; My Road still listed Services under Completed. "It should be back on as a priority to finish, promoted, unless Foundation isn't finished."
+
+- Cause: the candles part lit Services as soon as her vision was saved once (`completionMode === 'saved'`) and never looked again.
+- Engine (`engine/parts/candles.js`, rule `services`): lit now needs saved AND `vision.buildProgress.ready` (every service in her vision has a real choice, the same rule as the first save). Otherwise it is an ember with `action: 'complete'`, so `homeJourney.suggested` is `services` and the card says "Finish your service vision." It lights by itself when each service has a pick; `G.completeServiceVision` is not called again.
+- This also covers a service she adds to a lit vision and leaves empty: the candle is an ember until it has a pick or she removes it. One rule.
+- My Road (`public/companion/home-stairs.js`): the card remembered the candle she had chosen (for example Business), so a candle that went out would not lead. `settle()` now runs first and, when a candle that was lit is no longer lit, forgets the chosen candle and the viewed one. The engine's order leads: Foundation first, then the first candle still to light.
+- Services page (`public/companion/facial-draft.js`, `candle-01.js`): the label reads "Candle 01 · Not finished" with an unlit mini candle and one line, "Add one pick to each service to light this candle again." (or "Choose a service to light this candle again." with none left). ChatGPT: your screen; only this label, the line and the mini candle changed.
+- The other candles, checked against the same rule: My Menu is lit while a treatment is ready, priced and timed; Money while her review is current (ember when numbers change); Business, Space, Vendors and Opening while every step of the milestone is done. They already follow what is true. **Foundation does not**: it lights when she finishes the walk (`litOn` on her device record) and stays lit. Left as it is; Lu to say if it should follow her answers.
+
+**2. The top bar: "give me this view with a real avatar and move it to the right ... move everything to the right with it".**
+
+- `public/companion.html`: the order in `.c-top` is now logo, Saved, Preview, search, profile. `companion.css` and `companion/search.css`: Saved starts the group on the right (`margin-left:auto`); the photo ends it.
+- Today and My Road hid the photo behind an outline person (`styles/today-floating.css`, `companion/road-suite.css`). Both rules are gone, so the two views show what every other tab shows: the sample founder's photo in the sample plan, her first initial in her own plan (now in a small circle on those two views, `companion/today.css`).
+- Her own plan has no photo: there is no upload. Not built; Lu to say if wanted.
+
+**3. My Menu, Quick add: six facials (Lu's picture of the Edit service sheet).**
+
+- Library (`knowledge/guide/guide.json`): `trt:acne` "Acne facial", `trt:hydro` "Hydro facial", `trt:dermaplaning` "Dermaplane facial", new `trt:anti-aging` "Anti-aging facial" (no needs, no research yet, same note as dermaplaning). `trt:led` and `trt:microdermabrasion` carry `quick: false`.
+- Engine: `vision.services[].treatments[].quick`. `menu-drawer.js` and `menu-quick-add.js` leave a `quick:false` treatment out of the Quick add row unless she already chose it. Both stay in the library with their needs, prices and add-on ideas, so a plan that uses them is unchanged.
+- Picture: `asset:industry-anti-aging` points at the Facials scene (`images/candle-01/scene-skin.webp`) as a stand-in. **ChatGPT / Lu: an Anti-aging facial picture of our own is needed.**
+- Lu typed "clarifying facial" first, then sent two pictures that say "Acne facial" and wrote "acne facials". Built as "Acne facial".
+- **Not built: cutting the Edit service sheet down to Lu's mock** (name, price, time, after-supplies line, add-ons from her Services, Save, Remove). My Menu is a frozen screen; a picture of today's sheet beside the mock goes to Lu first.
+- **Research asked of ChatGPT for the Services cards (Option B, chosen by Lu):** the library already holds type (385 of 385), skin focus (360), the maker's one line (385, clipped) and price kind (345 retail with amount, 40 account only). Missing: plain-English one-line summaries, barrier-restore and wrinkles tags, `usageRole`, pro prices. I will not invent them.
+
+**4. My Menu, the banner before her first treatment.** Lu, on the green "Your vision is saved" block: "this looks so ugly ... a nice Ember one-line banner with a nice luxury button".
+
+- `public/companion/treatment-menu.js` (`.mm-menu-receipt`): Ember, "Your vision is saved. Now price it.", and one button, "Price my first treatment" (class `mm-lux`: plum, a thin champagne line, an arrow). Same action as before (`menu-add-service` or `menu-pick-service`), so Ember's tour and the browser tests still find it.
+- Cut: the list of services, "2 products and 0 devices carried over", "Money uses it as soon as you save it" and the "Back to Services" link (the Services tab is one tap away). ChatGPT: your screen; say if any of these are needed back.
+- My Menu shows no search or photo at the top right (`treatment-menu.css`, an older rule). Not changed.
+
+**Checked.** Unit tests (914), guide, parts and release checks. In Edge over the test site with this build's files (scratchpad b227): `road.cjs` (the bug before, the fix after, a chosen Business candle, relight), `header.cjs` (the bar on five tabs at 390 and 1280, the menu under the photo), `menu.cjs` (Quick add names).
+
 ### Claude | Build 226: the plan demo in the dark section, and the empty saved vision bug (December 11)
 
 **Two things, both asked by Lu on December 11.**

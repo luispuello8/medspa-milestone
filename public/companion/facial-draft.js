@@ -15,7 +15,7 @@
      a purchase, so nothing reads like a cart. `world` is [{ service, items }], and `other` is anything saved for a service
      that is no longer in her vision. */
   const typeNames={cleanser:'Cleanser',exfoliant:'Exfoliant',mask:'Mask',serum:'Serum',moisturiser:'Moisturizer',spf:'SPF',treatment:'Treatment',activator:'Activator',tool:'Tool',consumable:'Supply',kit:'Kit',program:'Training',sample:'Sample kit',bundle:'Bundle',line:'Product line'};
-  const deviceNames={led:'LED device',hydro:'Hydrodermabrasion device','micro-device':'Microneedling device'};
+  const deviceNames={led:'LED device',hydro:'Hydro facial device','micro-device':'Microneedling device'};
   function typeOf(p){
     if(p.kind==='system')return {key:'device',label:deviceNames[p.need]||'Device'};
     if((p.tags||[]).includes('enzyme'))return {key:'enzyme',label:p.category==='mask'?'Enzyme mask':'Enzyme'};
@@ -70,7 +70,9 @@
       const group=services.filter(s=>s.intent===intent);
       return intent==='later' && !group.length?'':'<div data-intent="'+intent+'"><strong>'+group.length+' '+label+'</strong><small>'+c.e(group.map(s=>s.name).join(', ')||'None yet')+'</small></div>';
     }).join('');
-    const header='<header class="mmv-head mm-review-head"><p class="mmv-kicker fa-lit">'+(state.candle||'')+(vision.saved?'Candle 01 · Lit':'Candle 01 · Your vision')+'</p><div class="mm-vision-title"><h1>My service vision</h1></div><p>'+(vision.saved?'Your opening services. Change them any time; My Menu and Money follow what you choose.':'Review your opening services. Once you save your vision, you can turn one into a priced treatment in My Menu.')+'</p><div class="mm-snapshot">'+chips+'</div></header>';
+    // Build 227: the label follows her vision as it stands, like the candle on My Road. Saved and emptied is not lit.
+    const progressNow=vision.buildProgress||{}, litNow=vision.saved&&!!progressNow.ready;
+    const header='<header class="mmv-head mm-review-head"><p class="mmv-kicker fa-lit">'+(state.candle||'')+(litNow?'Candle 01 · Lit':vision.saved?'Candle 01 · Not finished':'Candle 01 · Your vision')+'</p><div class="mm-vision-title"><h1>My service vision</h1></div><p>'+(litNow?'Your opening services. Change them any time; My Menu and Money follow what you choose.':vision.saved?(progressNow.total?'Add one pick to each service to light this candle again.':'Choose a service to light this candle again.'):'Review your opening services. Once you save your vision, you can turn one into a priced treatment in My Menu.')+'</p><div class="mm-snapshot">'+chips+'</div></header>';
     const names=snap.flags.map(f=>f.name);
     const notes=names.length?'<button type="button" class="mm-rule-card" data-v-action="review-requirements"><img src="/images/ember/default.svg" alt="" width="35" height="38"><span><strong>Heads up on '+c.e(names.join(', '))+'</strong><small>'+c.e(snap.role)+' profile · Check training and oversight rules in your state before buying equipment.</small><b>Requirements ›</b></span></button>':'';
     const handoff='<div class="mm-vision-dock"><button type="button" class="mm-vision-back" data-v-action="define" aria-label="Back to service selection" title="Back to service selection"><span aria-hidden="true">‹</span></button>'+

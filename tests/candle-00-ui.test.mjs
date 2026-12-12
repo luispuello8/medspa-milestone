@@ -100,6 +100,6 @@ test('a machine past what she has left says so with the amounts, on its service'
   assert.deepEqual(s.names, KNOWLEDGE, 'a fact moves nothing');
   assert.equal(s.lines.length, 1);
   assert.equal(s.lines[0].reason, 'over');
-  assert.match(s.lines[0].text, /^Hydrodermabrasion · Machines for this start at \$2,950 on our list, more than the \$2,000 you have left to invest\./);
+  assert.match(s.lines[0].text, /^Hydro facial · Machines for this start at \$2,950 on our list, more than the \$2,000 you have left to invest\./);
   assert.ok(!/—|\bmust\b|\brequired\b/i.test(s.lines[0].text));
 });

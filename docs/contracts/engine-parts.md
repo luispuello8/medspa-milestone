@@ -287,6 +287,8 @@ Since Build 175 (Candle 00) the list has 14 fields: `strategy` (How you want to 
 
 Money lights only on `G.reviewMoney`, and goes back to ember (`note: 'changed'`) when her numbers change. Milestone starts on her own action, never on a Foundation credit.
 
+**Services follows her vision as it stands (1.8.50, Build 227).** Lit means she saved her vision and `vision.buildProgress.ready` is still true: every service in it has a real choice. A saved vision she emptied, or added an empty service to, is an ember again (`action: 'complete'`), it is `homeJourney.suggested`, and it lights by itself when each service has a pick. Nothing is saved twice.
+
 ### 3.8 `blueprint`: the Launch Blueprint
 
 **Reads:** `g.blueprint`: `{ ready, missing[], title, asOf, asOfLabel, rev, disclaimer, sections[], openCount }`. Five sections, ids `studio`, `vision`, `menu`, `money`, `roadmap`, each `{ id, title, lines[], open[] }`. A line is `{ label, value, amount? }`; `open` names what she has not given yet. `G.blueprintText(input)` is the same plan as plain text.
@@ -1023,3 +1025,11 @@ Build 178 uses engine 1.8.49, guide 49 and plan format 15. Nothing new is saved.
 - **Pending** schedules a check-back on the day the Ask and wait sheet calls "In a week" (`connect.sheet.check.weekDays`). It is a follow-up on `step:sup-apply` for that supplier, so Today shows it when it is due, and the step reads Applied · Waiting (the Ask and wait sheet, when it is not asked per suite, now counts every party's follow-up).
 - **Yes** completes "Apply for your first supplier account", read from her answers each time: `completionSource: 'suppliers'`, `answeredBy: 'Account open: Circadia, …'`. Marking every supplier No or Undo opens the step again; her own tick still stands. The Vendors candle counts it like any finished step.
 - **Unknown is not No.** A supplier she has not answered has no pill pressed and is not counted.
+
+## Build 227: Quick add names, and a Services candle that follows her vision
+
+Build 227 uses engine 1.8.50, guide 50, library 19 and plan format 15. Nothing new is saved.
+
+- **`quick` on a treatment.** A treatment in the guide may say `quick: false`. `vision.services[].treatments[].quick` is then false, and her menu's Quick add row leaves that name out unless she already chose it. The treatment stays in the library with its needs, prices and add-on ideas. Today `trt:led` (an add-on) and `trt:microdermabrasion` (exploration only) say it. A value that is not true or false fails `G.validateKnowledge`.
+- **Names.** `trt:acne` is "Acne facial", `trt:hydro` is "Hydro facial", `trt:dermaplaning` is "Dermaplane facial". `trt:anti-aging` ("Anti-aging facial") is new: we have not researched what it needs, so it carries no needs and no prices, and its picture is the Facials scene until one of our own is reviewed.
+- **The Services candle** (section 3.7): lit only while her saved vision is still complete. On December 11 the founder removed every product from a lit vision and My Road still said Completed: "all these cards need to be attached to real outcomes".

@@ -1,6 +1,6 @@
 {
  "schemaVersion": "library-2",
- "id": "2026-12-09.library.18",
+ "id": "2026-12-11.library.19",
  "note": "The shared research library. Records point at each other by id. Rules and how to add to it: docs/contracts/knowledge-library.md. Filled from the drafts on chatgpt/candle-01-relational-research (cd68676, 302f611); what was and was not promoted is in docs/contracts/candle-01-research-review.md. Library 12 (December 1, 2026): individual Face Reality products with published retail prices, and the approach each facial line serves. Library 13 (December 1, 2026): eleven Christina masks and exfoliators with regular retail prices, and held photo references with no permission requested yet. Library 14 (December 2): fourteen more Christina masks and peels and the Face Reality Brighten-C Mask, all with published retail prices; Face Reality publishes three masks and no enzyme.",
  "sources": [
   {
@@ -25188,6 +25188,7 @@
    "trt:acne": "facial",
    "trt:hydro": "hydro",
    "trt:dermaplaning": "facial",
+   "trt:anti-aging": "facial",
    "trt:led": "led",
    "trt:neurotoxin": "consultation",
    "trt:filler": "consultation",
@@ -25439,6 +25440,17 @@
    "label": "Illustration only",
    "status": "published",
    "source": "Original generated editorial category photograph, local file integrity checked 2026-12-01."
+  },
+  {
+   "id": "asset:industry-anti-aging",
+   "subject": "trt:anti-aging",
+   "type": "representative_service",
+   "path": "public/images/candle-01/scene-skin.webp",
+   "rights": "own",
+   "alt": "Clay mask being brushed onto a cheek",
+   "label": "AI-generated service scene",
+   "status": "published",
+   "source": "Stand-in (Build 227): the Facials service scene, shown until an Anti-aging facial picture of our own is reviewed. Original generated editorial photography-style scene; unbranded. Visually reviewed 2026-12-01."
   },
   {
    "id": "asset:industry-led",

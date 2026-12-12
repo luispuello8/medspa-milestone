@@ -326,5 +326,40 @@
       "art": "trolley",
       "why": "Keeps what you need within reach during a treatment."
     }
+  },
+  "treatments": {
+    "trt:acne": {
+      "id": "trt:acne",
+      "service": "skin",
+      "name": "Acne-focused facial"
+    },
+    "trt:hydro": {
+      "id": "trt:hydro",
+      "service": "skin",
+      "name": "Hydrodermabrasion",
+      "need": "hydro",
+      "note": "Needs a hydro facial system. Opening with it adds that machine to your list."
+    },
+    "trt:dermaplaning": {
+      "id": "trt:dermaplaning",
+      "service": "skin",
+      "name": "Dermaplaning",
+      "note": "We have not researched what this needs yet."
+    },
+    "trt:anti-aging": null,
+    "trt:led": {
+      "id": "trt:led",
+      "service": "skin",
+      "name": "LED-enhanced facial",
+      "need": "led",
+      "note": "Needs an LED panel. Opening with it adds one to your list."
+    },
+    "trt:microdermabrasion": {
+      "id": "trt:microdermabrasion",
+      "service": "skin",
+      "name": "Microdermabrasion",
+      "note": "Exploration only. Confirm license scope, training, equipment and facility requirements before offering.",
+      "need": "microderm-device"
+    }
   }
 }

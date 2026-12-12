@@ -212,13 +212,23 @@ function draftVision() {
   return p;
 }
 
-test('01 Services: ember while she builds her vision, lit once she saves it, and lit while she changes it (Build 154)', () => {
+test('01 Services: ember while she builds her vision, lit once she saves it, and it follows her vision as it stands (Build 227)', () => {
   let p = draftVision();
   assert.deepEqual([candle(guide(p), 'services').state, candle(guide(p), 'services').action], ['ember', 'complete']);
   p = G.completeServiceVision(input(p), 'know');
   assert.deepEqual([candle(guide(p), 'services').state, candle(guide(p), 'services').note], ['lit', 'complete']);
   assert.equal(candle(guide(G.unlockServiceVision(p)), 'services').state, 'lit', 'nothing to unlock');
-  assert.equal(candle(guide(G.setIntent(p, K, 'micro', 'considering', D)), 'services').state, 'lit', 'she changes her vision and it stays lit');
+  assert.equal(candle(guide(G.collect(p, K, ENZYME, null, D)), 'services').state, 'lit', 'she changes her vision, each service still has a pick, and it stays lit');
+  // Build 227 (the founder: "all these cards need to be attached to real outcomes"). Lit means saved AND still complete.
+  let emptied = p;
+  [CLEANSER, MASK, ENZYME].forEach(id => { emptied = G.collect(emptied, K, id, null, D); });
+  const out = guide(emptied);
+  assert.equal(out.vision.saved, true, 'her vision is still saved');
+  assert.deepEqual([candle(out, 'services').state, candle(out, 'services').action], ['ember', 'complete'], 'every product removed: the candle is an ember again');
+  assert.deepEqual([out.homeJourney.suggested, out.homeJourney.next.chapter, out.homeJourney.next.title], ['services', 'services', 'Finish your service vision.'], 'and Services is the one to finish, first');
+  assert.equal(out.homeJourney.chapters.find(x => x.id === 'services').state, 'ember');
+  assert.equal(candle(guide(G.collect(emptied, K, MASK, { state: 'planned' }, D)), 'services').state, 'lit', 'one pick again and it lights by itself: nothing to save twice');
+  assert.equal(candle(guide(G.setIntent(p, K, 'micro', 'considering', D)), 'services').state, 'ember', 'a service added with nothing picked yet is not a finished vision');
   assert.equal(candle(guide(vision()), 'services').state, 'lit');
   // Services that only came from the questionnaire do not start the candle.
   assert.equal(candle(guide(begin(), { answers: MICRO }), 'services').state, 'unlit');

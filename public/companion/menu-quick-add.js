@@ -230,7 +230,9 @@
       '<p data-family-note hidden></p><footer><button class="tm-quick-add" type="submit"></button></footer></form>', true);
     const form = sheet.querySelector('form'), box = sel => form.querySelector(sel), field = name => form.elements.namedItem(name);
     const savedOffer = (visit, name) => vision.offerings.find(o => o.service === family.id && o.kind === 'treatment' && (visit ? o.visit === visit : sameName(o.label, name)));
-    const presetsOf = s => s.treatments.length ? s.treatments.slice().sort((a,b) => Number(b.selected) - Number(a.selected)) : [s];
+    /* Build 227: a treatment marked quick:false in the library stays out of Quick add unless she already chose it. */
+    const quickOf = s => s.treatments.filter(t => t.quick !== false || t.selected);
+    const presetsOf = s => s.treatments.length ? quickOf(s).sort((a,b) => Number(b.selected) - Number(a.selected)) : [s];
     const ready = () => Boolean(draft && draft.name.trim() && draft.amount !== '' && Number(draft.amount) > 0);
     // Build 174: a treatment without a visit time is not counted in Money, so the button asks for it like the price.
     const needsTime = () => ready() && !(Number(draft.minutes) > 0);
@@ -463,7 +465,7 @@
         const items = available(family.id);
         const ideas = family.inVision ? host.menuSuggestions(family.id, true) : [];
         const extras = extrasFor(host, family, items);
-        const presets = family.treatments.length ? family.treatments.slice().sort((a,b) => Number(b.selected) - Number(a.selected)) : [family];
+        const presets = family.treatments.length ? family.treatments.filter(t => t.quick !== false || t.selected).sort((a,b) => Number(b.selected) - Number(a.selected)) : [family];
         cache.set(family.id, {items, ideas, extras, presets});
       }
       return cache.get(family.id);

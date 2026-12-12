@@ -267,13 +267,13 @@
       const view=studio(vision);
       // Build 158: once she has a treatment the card only repeated her vision above her menu, so it goes.
       if(!vision.saved || vision.offerings.some(o=>o.kind==='treatment'))return view;
-      const services=vision.services.filter(s=>s.inVision), snap=vision.reviewSnapshot;
-      const qty=(n,label)=>n+' '+label+(n===1?'':'s');
       const firstTreatment=!vision.offerings.some(o=>o.kind==='treatment');
       const choices=options(vision);
       const start=firstTreatment && choices.length && host.canWrite()
-        ? '<button type="button" class="cx-button primary" data-v-action="'+(choices.length===1?'menu-add-service':'menu-pick-service')+'" data-v-id="'+(choices.length===1?c.e(choices[0].id):'')+'">Price my first treatment</button>' : '';
-      return '<aside class="mm-menu-receipt"><strong>Your vision is saved · '+qty(services.length,'service')+'</strong><span>'+services.map(s=>c.e(s.name)).join(' · ')+'</span><small>'+qty(snap.products,'product')+' and '+qty(snap.devices,'device')+' carried over.</small><p>'+(firstTreatment?'Give your first treatment a price and visit time. Money uses it as soon as you save it.':'Review your treatments. Money shows what each visit leaves after supplies.')+'</p>'+start+'<button class="mmv-text" type="button" data-v-action="edit-review-services">Back to Services</button></aside>'+view;
+        ? '<button type="button" class="mm-lux" data-v-action="'+(choices.length===1?'menu-add-service':'menu-pick-service')+'" data-v-id="'+(choices.length===1?c.e(choices[0].id):'')+'">Price my first treatment <span aria-hidden="true">→</span></button>' : '';
+      /* Build 227 (Lu, December 11: "this needs to be a nice Ember one-line banner with a nice luxury button"). Ember, one line,
+         one button. What carried over and the way back to Services are gone: her menu below and the Services tab say both. */
+      return '<aside class="mm-menu-receipt"><img src="/images/ember/default.svg" alt="" width="42" height="42"><p>Your vision is saved. Now price it.</p>'+start+'</aside>'+view;
     }
     /* Build 174: one editor per treatment. The pencil, Set price, Set time, the lock hint and Money's "Set price" all open
        this sheet (menu-drawer.js); the older offering editor (facial-draft.js) stays for add-ons, packages and bundles.

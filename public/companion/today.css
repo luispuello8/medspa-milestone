@@ -20,7 +20,7 @@ html[data-tab=today] .c-top > :not(#saved){display:none}
 .lp-bridge{background:#faf6f0;border:1px solid #ded0c2;border-radius:16px;color:#382a2d;padding:18px 20px;margin:12px 0 16px;text-align:left}
 .lp-bridge h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(22px,4vw,30px);line-height:1.13;margin:6px 0}
 .lp-bridge p:not(.c-eyebrow),.lp-guide p{font-size:14px;line-height:1.45;margin:6px 0 12px}
-.lp-bridge .cx-button{white-space:normal}.mm-menu-receipt .cx-button{padding:9px 13px;margin:6px 0 2px}.lp-bridge .c-text{display:block;margin-top:8px}
+.lp-bridge .cx-button{white-space:normal}.lp-bridge .c-text{display:block;margin-top:8px}
 .lp-link{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-block-end:1px solid #e0d5cc;padding:6px 2px;color:#541e32}
 .lp-guide{padding-left:1.4rem}.lp-guide li{padding-left:.2rem;margin:.7rem 0}
 @media print{.lp-bridge,.lp-link{display:none}}
@@ -311,6 +311,9 @@ html[data-tab=today],html[data-tab=today] body{background:#FAF5F0}
   width:44px;height:44px;border:0;background:transparent;box-shadow:none;
 }
 .th-home .th-mast .th-profile summary img {width:32px;height:32px;border-radius:50%;object-fit:cover}
+/* Build 227: without a photo, her initial (or the outline person) sits in the same small circle. */
+.th-home .th-mast .th-profile summary>span {display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#efe1df;font:600 15px/1 var(--font-ui,inherit);color:var(--plum-primary,#541e32)}
+.th-home .th-mast .th-profile summary>span svg {width:19px;height:19px}
 .th-home .th-mast .th-periods {
   display:inline-flex;align-items:center;gap:0;padding:2px;margin:0;
   border:1px solid #e6d9cb;border-radius:99px;background:#eee5d9;

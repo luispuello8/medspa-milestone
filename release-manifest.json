@@ -16,6 +16,41 @@
   },
   "builds": [
     {
+      "build": 227,
+      "date": "2026-12-11",
+      "by": "Claude",
+      "engine": "1.8.50",
+      "guide": "2026-12-11.guide.50",
+      "library": "2026-12-11.library.19",
+      "title": "My Road: a candle stays lit only while the real thing is still true. Her photo top right. Six Quick add facials. My Menu: an Ember banner",
+      "review": "founder",
+      "whatsNew": [
+        "My Road (Lu's bug): with every product removed from her Services, the Services candle is no longer under Completed. It is Up next again, after Foundation, and says \"Finish your service vision\".",
+        "It lights again by itself as soon as each service has one pick. Nothing to save twice.",
+        "The Services page says the same: \"Candle 01 · Not finished\" and \"Add one pick to each service to light this candle again.\"",
+        "Top bar: her photo is now at the far right, with Saved, Preview and search beside it. Today and My Road show the photo too, not the outline person.",
+        "My Menu, before the first treatment: the green block is now one Ember line (\"Your vision is saved. Now price it.\") and one plum button, Price my first treatment.",
+        "My Menu, Quick add: six facials. Signature, Hydrating, Acne, Hydro, Dermaplane and Anti-aging. LED and Microdermabrasion left the row (LED is an add-on)."
+      ],
+      "known": [
+        "A service added to a lit vision with nothing picked yet also puts the candle back to Up next. One rule: every service in her vision has a pick.",
+        "Foundation is the one candle that does not go out: it lights when she finishes the walk, and stays lit if she changes her answers later.",
+        "The photo shows in the sample plan. Her own plan shows her first initial in the same spot; the app has no photo upload yet.",
+        "My Menu has no search or photo at the top right. That tab was built without them; unchanged.",
+        "Anti-aging facial is new and not researched yet: no needs, no price examples. Its picture is the Facials picture until we have one of our own.",
+        "The Edit service sheet itself is not cut down yet. A picture of today's sheet beside Lu's mock comes first.",
+        "Checked in Edge at phone and laptop width. Not yet seen on a real phone.",
+        "The free plan still cannot send on test until the test address is added to Turnstile (on Lu's list)."
+      ],
+      "toTest": [
+        "With your Services candle lit, remove every product. Open Today, then My Road. Services should be Up next, not under Completed.",
+        "Add one product back to each service. Go to My Road again. Services should light and fold into Completed.",
+        "Look at the top right on Today, My Road, Services, Money and My Suite. The photo (or your initial) should be last on the right. Tap it: the menu still opens.",
+        "With a saved vision and no treatment yet, open My Menu. You should see Ember, one line and one button. Tap it: Add a service opens.",
+        "My Menu: open a facial, look at Quick add. Six names, no LED, no Microdermabrasion."
+      ]
+    },
+    {
       "build": 226,
       "date": "2026-12-11",
       "by": "Claude",

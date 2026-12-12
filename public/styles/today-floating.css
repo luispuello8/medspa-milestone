@@ -86,11 +86,8 @@ html:has(.th-home[data-view=today]) .c-nav-pill { background: transparent; }
 }
 #stage .th-home[data-view=today] .th-strip { gap: 3px; }
 #stage .th-home[data-view=today] .th-date-line { margin-bottom: 0; }
-#stage .th-home[data-view=today] .th-profile summary > :is(img,span) { display: none; }
-#stage .th-home[data-view=today] .th-profile summary::before {
-  content: ""; width: 23px; height: 23px; background: var(--plum-primary);
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='3.5'/%3E%3Cpath d='M4.5 20a7.5 7.5 0 0 1 15 0Z'/%3E%3C/svg%3E") center/contain no-repeat;
-}
+/* Build 227 (Lu, December 11: "a real avatar ... so when I demo it people feel it's real"): Today shows her photo, or her
+   initial, where the outline person was. The same on My Road (road-suite.css). */
 #stage .th-home[data-view=today] .le-week { margin: 0; }
 #stage .th-home[data-view=today] .le-week h3 { font: 650 15px/1.35 var(--font-ui); color: var(--ink-primary); }
 #stage .th-home[data-view=today] .le-week button { border-color: var(--border-whisper); }

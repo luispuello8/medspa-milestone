@@ -28,7 +28,8 @@
     products=[...items.values()].filter(i=>!isDevice(i));
     brands=[...new Set(products.map(i=>i.brandName).filter(Boolean))];
     shelf=products.length||!devices.length?'products':'device';brand='';expanded=false;
-    presets=service.treatments.slice().sort((a,b)=>Number(!!b.selected)-Number(!!a.selected));
+    /* Build 227: Quick add leaves out a treatment the library marks quick:false (an add-on, or one kept only for plans that have it), unless she chose it. */
+    presets=service.treatments.filter(t=>t.quick!==false||t.selected).sort((a,b)=>Number(!!b.selected)-Number(!!a.selected));
     if(!presets.length && service.id==='skin')presets.push({name:'Signature Facial'},{name:'Custom Facial'});
     visit=existing.visit||'';preset=presets.find(t=>t.id&&t.id===existing.visit)?.id||'';
     const heading='Edit service';

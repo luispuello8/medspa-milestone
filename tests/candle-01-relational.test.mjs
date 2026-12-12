@@ -27,7 +27,7 @@ const intent = (p, id, value) => G.setTreatmentIntent(p, K, id, value, TODAY);
 test('she can open with one facial, consider another and keep a third for later', () => {
   let p = intent(intent(intent(start(), 'trt:signature', 'open'), 'trt:acne', 'considering'), 'trt:led', 'later');
   let g = build(p, answers([]));
-  assert.deepEqual(svc(g, 'skin').treatments.filter(t => t.selected).map(t => [t.name, t.intent]), [['Signature facial', 'open'], ['Acne-focused facial', 'considering'], ['LED-enhanced facial', 'later']]);
+  assert.deepEqual(svc(g, 'skin').treatments.filter(t => t.selected).map(t => [t.name, t.intent]), [['Signature facial', 'open'], ['Acne facial', 'considering'], ['LED-enhanced facial', 'later']]);
   assert.deepEqual([svc(g, 'skin').inVision, svc(g, 'skin').intent, svc(g, 'skin').fromAssessment], [true, 'open', false], 'ticking a treatment puts its service in her vision');
   assert.deepEqual(g.vision.pricing.items.map(x => x.name), ['Signature facial'], 'only what she opens with asks for a price');
   // When every facial she ticked is only being considered, so are facials: nothing reaches her opening list.
@@ -81,7 +81,7 @@ test('a group covers the treatments it answers, and is shown when one of them is
   p = G.setIntent(p, K, 'micro', 'considering', TODAY);
   const g = build(p, answers([]));
   assert.deepEqual(g.vision.preferences.map(x => [x.key, x.kind, x.relevant, x.appliesTo.map(a => a.name).join()]), [
-    ['skincare', 'skincare', true, 'Signature facial'], ['trt:dermaplaning', 'supplies', true, 'Dermaplaning'], ['hydro', 'device', true, 'Hydrodermabrasion'],
+    ['skincare', 'skincare', true, 'Signature facial'], ['trt:dermaplaning', 'supplies', true, 'Dermaplane facial'], ['hydro', 'device', true, 'Hydro facial'],
     ['led', 'device', false, 'LED-enhanced facial'], ['micro-device', 'device', true, 'Microneedling'],
     // Library 10: a group for each treatment that now has purchasing research. Not relevant until she picks one.
     ['microderm-device', 'device', false, ''], ['laser-hair', 'device', false, ''], ['ipl-device', 'device', false, ''], ['resurfacing-laser', 'device', false, ''],
@@ -108,8 +108,8 @@ test('one treatment can have a choice of its own, and until it does it follows t
   p = G.setPreference(p, K, 'trt:acne', { brands: ['brand:face-reality'], other: 'A spot serum I love' }, TODAY);
   g = build(p, answers([]));
   assert.deepEqual(trt(g, 'trt:acne').prefers, ['Face Reality', 'A spot serum I love']);
-  assert.deepEqual(group(g, 'skincare').overrides.map(o => [o.name, o.chosen]), [['Acne-focused facial', ['Face Reality', 'A spot serum I love']]]);
-  assert.deepEqual(group(g, 'skincare').appliesTo.map(a => [a.name, a.hasOwn]), [['Signature facial', false], ['Acne-focused facial', true], ['Hydrating facial', false]]);
+  assert.deepEqual(group(g, 'skincare').overrides.map(o => [o.name, o.chosen]), [['Acne facial', ['Face Reality', 'A spot serum I love']]]);
+  assert.deepEqual(group(g, 'skincare').appliesTo.map(a => [a.name, a.hasOwn]), [['Signature facial', false], ['Acne facial', true], ['Hydrating facial', false]]);
   assert.equal(p.prefer['trt:acne'].own, true);
   assert.deepEqual(trt(g, 'trt:signature').prefers, ['Circadia'], 'the others still follow the group');
   // Reusing brands from another facial copies the brands and nothing else.
@@ -175,7 +175,7 @@ test('offers carry what the vendor says, and nothing is worked out from it', () 
   const g = build(intent(start(), 'trt:signature', 'open')), by = name => group(g, 'skincare').brands.find(b => b.name === name);
   assert.deepEqual(by('Circadia').offers.slice(0, 6).map(o => [o.name, o.priceKind, o.amount, o.forTreatments.join()]), [
     ['Retail and Pro Treatment Sample Kit', 'account', null, ''], ['Dream Signature Facial bundle', 'account', null, 'Signature facial'], ['Luxe Lift Signature Facial bundle', 'account', null, 'Signature facial'],
-    ['C2O2 Signature Facial bundle', 'account', null, 'Acne-focused facial'], ['Glass Skin Professional Protocol', 'account', null, 'Hydrating facial'], ['Circadia Plus Business Accelerator', 'regular', 49, '']]);
+    ['C2O2 Signature Facial bundle', 'account', null, 'Acne facial'], ['Glass Skin Professional Protocol', 'account', null, 'Hydrating facial'], ['Circadia Plus Business Accelerator', 'regular', 49, '']]);
   // Library 15: its individual masks, enzymes, activators and cleansers, every one behind the professional login, with no number.
   assert.deepEqual(by('Circadia').offers.slice(6).map(o => [o.kind, o.priceKind, o.amount]), Array(28).fill(['item', 'account', null]));
   const training = by('Face Reality').offers[0];
@@ -429,4 +429,15 @@ test('single observations are gathered by visit length for browsing, and never b
   // A kind of visit with enough practices for a range stays a comparison and is not repeated in the list.
   assert.deepEqual([sig.examples[0].evidence, sig.browse.count, sig.browse.buckets.map(b => b.title)], ['enough', 2, ['45-minute visits', 'Visit length not listed']]);
   assert.deepEqual(peels.examples.map(e => [e.low, e.high, e.suggested]), peels.examples.map(() => [null, null, null]), 'the comparison groups themselves are unchanged');
+});
+
+/* ---- Quick add on her menu (Build 227, the founder's picture of the Edit service sheet) ---- */
+
+test('Quick add offers six facials; LED and microdermabrasion stay in the library and leave the row', () => {
+  const skin = svc(build(start()), 'skin');
+  assert.deepEqual(skin.treatments.filter(t => t.quick).map(t => t.name), ['Signature facial', 'Hydrating facial', 'Acne facial', 'Hydro facial', 'Dermaplane facial', 'Anti-aging facial']);
+  assert.deepEqual(skin.treatments.filter(t => !t.quick).map(t => t.id), ['trt:led', 'trt:microdermabrasion'], 'an add-on and an exploration: still treatments, no longer offered as a name');
+  assert.equal(trt(build(start()), 'trt:anti-aging').image.rights, 'own', 'the new one shows a picture of ours');
+  const bad = clone(K); bad.treatments.find(t => t.id === 'trt:led').quick = 'no';
+  assert.match(G.validateKnowledge(bad).errors.join(' | '), /quick must be true or false/);
 });

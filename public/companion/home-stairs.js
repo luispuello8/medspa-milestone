@@ -102,6 +102,10 @@
     const lit=list.filter(x=>x.lit).map(x=>x.id), stored=recall('lit');
     if (stored) {
       const seen=new Set(String(stored).split(',').filter(Boolean)), now=performance.now();
+      /* Build 227 (Lu, December 11: "it should be back on as a priority to finish"). A candle that went out is the
+         priority again: forget the candle she had chosen, so the engine's order leads (Foundation first, then the
+         first candle still to light). */
+      if ([...seen].some(id=>!lit.includes(id))) { remember('focus', ''); remember('view', ''); }
       for (const id of lit) if (!seen.has(id)) {
         // Build 183: a candle she was looking at that has just lit is done; the steps below follow the next one.
         if (recall('view')===id) remember('view', '');
@@ -149,10 +153,10 @@
   }
   function draw(g, view) {
     const j=g.homeJourney, review=j.review.includes(recall('review')) ? recall('review') : '';
+    const list=candles(g), has00=list[0]?.id==='foundation';
+    settle(list);   // first: a candle that went out clears the candle she had chosen (Build 227)
     const chosen=j.chapters.find(c=>c.id===recall('focus') && c.state!=='lit');
     const focus=chosen?.id || j.suggested;
-    const list=candles(g), has00=list[0]?.id==='foundation';
-    settle(list);
     if (view) view=recall('view') || '';
     const viewed=(j.chapters.find(c=>c.id===view) || j.chapters.find(c=>c.id===focus) || j.chapters.find(c=>c.state!=='lit') || j.chapters[0]).id;
     ui.homeStairs.viewed=viewed;
