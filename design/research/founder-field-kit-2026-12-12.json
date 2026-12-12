@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "status": "draft_for_review",
+  "asOf": "2026-12-12",
+  "baseline": "1ef6ea23302dcfa4f9919f83645fedfa2aac85d5",
+  "guide": "2026-12-12.guide.51",
+  "note": "Six authored Field Kit drafts; not a new runtime catalog or saved plan schema. Existing task asks are preserved. Review integration and wording before publishing.",
+  "templates": [
+    {
+      "id": "insurance-inquiry",
+      "category": "business",
+      "title": "Insurance inquiry",
+      "recordRefs": [
+        "comp:malpractice",
+        "comp:pro-liability",
+        "comp:business-liability"
+      ],
+      "integration": "record_context_review",
+      "assist": {
+        "to": "Your insurance provider",
+        "message": "Hello, I am a {role} opening {practice} in {state}. I plan to offer {services}. Could you send me a written quote and confirm which of these services the policy would cover? I would also like to know about exclusions, any extra coverage I may need, the coverage limits, the deductible, and the full cost. Can you tell me when coverage would start and how to get proof of insurance? Thank you.",
+        "asks": [
+          "Coverage for each opening service, in writing",
+          "Any exclusions or extra coverage",
+          "Coverage limits, deductible and total cost",
+          "Start date and proof of coverage"
+        ]
+      },
+      "review": "Check role and planned services before sending. Use the applicable existing insurance record and do not mark it complete when the message is copied."
+    },
+    {
+      "id": "state-board-inquiry",
+      "category": "business",
+      "title": "State board inquiry",
+      "stepId": "step:open-comply",
+      "recordRefs": [
+        "comp:license",
+        "comp:establishment",
+        "comp:supervision"
+      ],
+      "integration": "existing_step_assist",
+      "assist": {
+        "to": "Your state licensing board",
+        "message": "Hello, I am a {role} planning to open {practice} in {state}. My planned services are {services}. Could you point me to the current rules for my license and these services? I would like to confirm which services I can offer, whether I need supervision or another license, and whether my space needs a separate approval or inspection. If another board handles any of these questions, could you direct me to it? Thank you.",
+        "asks": [
+          "Which rules apply to your license and each service",
+          "Any supervision, training or separate license to check",
+          "Space approval or inspection, if applicable",
+          "A link to the current rules or the right board"
+        ]
+      },
+      "review": "A request for guidance, not a statement of scope or permission. If role/state is unknown, edit first. Keep existing official board links and task checks.",
+      "existingAssist": {
+        "asks": [
+          "Every item is on file or marked as not for you",
+          "Renewal dates are saved",
+          "Anything unsure is with your board or adviser"
+        ],
+        "sources": true
+      }
+    },
+    {
+      "id": "cancellation-policy",
+      "category": "clients",
+      "title": "Cancellation and rescheduling policy",
+      "stepId": "step:booking-forms",
+      "integration": "existing_step_assist",
+      "assist": {
+        "to": "Your clients",
+        "message": "At {practice}, we set aside time just for you. If you need to cancel or move your appointment, please contact us at [booking contact] at least [notice period] before your visit. For late cancellations or missed visits, our policy is [your policy, including any fee or deposit terms]. If you have an emergency or an unexpected change, please contact us so we can discuss your options. Thank you for respecting our time and the time of other clients.",
+        "asks": [
+          "Choose your notice period and contact method",
+          "Decide whether any fee or deposit applies",
+          "Explain exceptions and how to reschedule",
+          "Review the policy and show it before clients book"
+        ]
+      },
+      "review": "Editable example only; no default fee, timing, enforceability or legal claim. Review applicable law and booking/payment terms before adopting. Keep bracketed fields visible until filled.",
+      "existingAssist": {
+        "asks": [
+          "Wording approved by your medical director or attorney",
+          "Each service has its own consent",
+          "Forms are sent before the visit"
+        ]
+      }
+    },
+    {
+      "id": "books-open",
+      "category": "opening",
+      "title": "Books are open",
+      "stepId": "step:open-announce",
+      "integration": "existing_step_assist",
+      "assist": {
+        "to": "Your clients and community",
+        "message": "It's official! {practice} is now taking appointments. I'm so excited to welcome you into a space I've been working hard to create. You can explore my services and book a visit here: [booking link]. Thank you for being part of this new chapter. I can't wait to see you!",
+        "asks": [
+          "Confirm you are ready to accept bookings",
+          "Add and test your booking link",
+          "Check that the live menu matches your opening services",
+          "Review before posting or sending"
+        ]
+      },
+      "review": "Only use when genuinely open for booking. No outcome promises, invented dates or automatic sending.",
+      "existingAssist": {
+        "asks": [
+          "One post, one email, your booking link",
+          "Claims about treatments match what your license allows"
+        ]
+      }
+    },
+    {
+      "id": "aftercare-followup",
+      "category": "clients",
+      "title": "Aftercare and follow-up message",
+      "stepId": "step:open-soft",
+      "integration": "existing_step_assist_review",
+      "assist": {
+        "to": "Your client",
+        "message": "Thank you for visiting {practice}. Please follow the aftercare instructions we reviewed with you at your visit. If you have questions or notice something that worries you, contact us using the number or secure contact method in your instructions. If you have a medical emergency, call emergency services right away. We look forward to seeing you again.",
+        "asks": [
+          "Prepare reviewed instructions for each opening service",
+          "Check the right device or product instructions when relevant",
+          "Include your approved contact and urgent-care guidance",
+          "Use a suitable contact method for private health details"
+        ]
+      },
+      "review": "Communication wrapper only, not treatment-specific aftercare. Do not publish standalone clinical instructions or invent symptoms, timing, products, or treatment protocols. The founder's approved service-specific instructions accompany the message.",
+      "sourcePages": [
+        "https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/microneedling-devices",
+        "https://www.aad.org/public/cosmetic/younger-looking/chemical-peels-faqs"
+      ],
+      "existingAssist": {
+        "asks": [
+          "A date before the big announcement",
+          "A few friendly clients invited"
+        ]
+      }
+    },
+    {
+      "id": "appointment-confirmation",
+      "category": "clients",
+      "title": "Appointment confirmation",
+      "stepId": "step:booking-test",
+      "integration": "existing_step_assist",
+      "assist": {
+        "to": "Your client",
+        "message": "Hi! Your appointment at {practice} is confirmed for [date and time]. We look forward to welcoming you. You can find us at [address and arrival details]. Please review any forms and visit instructions we sent you before arriving. If you need to move your appointment or have questions, contact us at [booking contact]. See you soon!",
+        "asks": [
+          "Add the real date, time and location",
+          "Check that booking details and contact information match",
+          "Send any approved service-specific preparation separately",
+          "Test the message before using it with clients"
+        ]
+      },
+      "review": "Use a real confirmed appointment. No health or treatment details in a general SMS. No automated sending.",
+      "existingAssist": {
+        "asks": [
+          "You booked as a client, start to finish",
+          "The reminder arrived",
+          "The payment and the form both worked"
+        ]
+      }
+    }
+  ]
+}
