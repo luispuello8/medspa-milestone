@@ -1,0 +1,575 @@
+{
+  "asOf": "2026-12-12",
+  "baseline": "56549883d97ea424f59f1748cc349cb55c791c5b",
+  "status": "review_only",
+  "records": [
+    {
+      "id": "MMV-001",
+      "vendor": "Glownar",
+      "model": "TruHydro 2-in-1",
+      "category": "Hydro facial systems",
+      "sourcePage": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+      "previousCapability": "Hydrodermabrasion; microdermabrasion",
+      "previousReadOn": "2026-11-30",
+      "status": "needs_exact_model_source_read",
+      "note": "Existing ledger category/capability is not enough to infer treatment concerns.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-002",
+      "vendor": "Glownar",
+      "model": "Oxylune",
+      "category": "Hydro facial systems",
+      "sourcePage": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+      "previousCapability": "Hydrodermabrasion; oxygen infusion",
+      "previousReadOn": "2026-11-30",
+      "status": "needs_exact_model_source_read",
+      "note": "Existing ledger category/capability is not enough to infer treatment concerns.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-003",
+      "vendor": "Glownar",
+      "model": "Hydroglow 3-in-1",
+      "category": "Hydro facial systems",
+      "sourcePage": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+      "previousCapability": "Multifunction hydro facial",
+      "previousReadOn": "2026-11-30",
+      "status": "needs_exact_model_source_read",
+      "note": "Existing ledger category/capability is not enough to infer treatment concerns.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-004",
+      "vendor": "Glownar",
+      "model": "PureHydro 2-in-1",
+      "category": "Hydro facial systems",
+      "sourcePage": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+      "previousCapability": "Hydrodermabrasion; wet microdermabrasion",
+      "previousReadOn": "2026-11-30",
+      "status": "needs_exact_model_source_read",
+      "note": "Existing ledger category/capability is not enough to infer treatment concerns.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-005",
+      "vendor": "Glownar",
+      "model": "Hydro Soline 4-in-1",
+      "category": "Hydro facial systems",
+      "sourcePage": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+      "previousCapability": "Multifunction hydro facial",
+      "previousReadOn": "2026-11-30",
+      "status": "needs_exact_model_source_read",
+      "note": "Existing ledger category/capability is not enough to infer treatment concerns.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-006",
+      "vendor": "Glownar",
+      "model": "Hydro Soline 5-in-1",
+      "category": "Hydro facial systems",
+      "sourcePage": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+      "previousCapability": "Hydro; diamond dermabrasion; EMS; electroporation; oxygen",
+      "previousReadOn": "2026-11-30",
+      "status": "needs_exact_model_source_read",
+      "note": "Existing ledger category/capability is not enough to infer treatment concerns.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-007",
+      "vendor": "Glownar",
+      "model": "Crown 7-in-1",
+      "category": "Hydro facial systems",
+      "sourcePage": "https://glownar.com/collections/hydrodermabrasion-machines-professional",
+      "previousCapability": "Hydro facial and scalp platform",
+      "previousReadOn": "2026-11-30",
+      "status": "needs_exact_model_source_read",
+      "note": "Existing ledger category/capability is not enough to infer treatment concerns.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-008",
+      "vendor": "Zemits",
+      "model": "DermeLuxx Pro",
+      "category": "Hydro facial systems",
+      "sourcePage": "https://zemits.com/collections/hydradermabrasion-machine",
+      "previousCapability": "Hydrodermabrasion; serum spray; cooling",
+      "previousReadOn": "2026-11-30",
+      "status": "needs_exact_model_source_read",
+      "note": "Existing ledger category/capability is not enough to infer treatment concerns.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-009",
+      "vendor": "Zemits",
+      "model": "Verstand HD Pro",
+      "category": "Hydro facial systems",
+      "sourcePage": "https://zemits.com/collections/hydradermabrasion-machine",
+      "previousCapability": "Eight-function hydro facial platform",
+      "previousReadOn": "2026-11-30",
+      "status": "needs_exact_model_source_read",
+      "note": "Existing ledger category/capability is not enough to infer treatment concerns.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-010",
+      "vendor": "Zemits",
+      "model": "DermeLuxx Ultra",
+      "category": "Hydro facial systems",
+      "sourcePage": "https://zemits.com/collections/hydradermabrasion-machine",
+      "previousCapability": "Eight-technology facial platform",
+      "previousReadOn": "2026-11-30",
+      "status": "needs_exact_model_source_read",
+      "note": "Existing ledger category/capability is not enough to infer treatment concerns.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-011",
+      "vendor": "Zemits",
+      "model": "Verstand HD",
+      "category": "Hydro facial systems",
+      "sourcePage": "https://zemits.com/collections/hydradermabrasion-machine",
+      "previousCapability": "Eight-function hydro facial platform",
+      "previousReadOn": "2026-11-30",
+      "status": "needs_exact_model_source_read",
+      "note": "Existing ledger category/capability is not enough to infer treatment concerns.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-012",
+      "vendor": "SkinAct / Spa & Equipment",
+      "model": "Aquasure H2",
+      "category": "Hydro facial systems",
+      "sourcePage": "https://www.spaandequipment.com/collections/hydro-dermabrasion",
+      "previousCapability": "Hydrodermabrasion; water galvanic",
+      "previousReadOn": "2026-11-30",
+      "status": "needs_exact_model_source_read",
+      "note": "Existing ledger category/capability is not enough to infer treatment concerns.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-013",
+      "vendor": "Hydrafacial",
+      "model": "Syndeo / Elite",
+      "category": "Branded facial systems",
+      "sourcePage": "https://www.hydrafacial.com/pages/frequently-asked-questions",
+      "previousCapability": "Branded hydro facial platform",
+      "previousReadOn": "2026-11-30",
+      "status": "needs_exact_model_source_read",
+      "note": "Existing ledger category/capability is not enough to infer treatment concerns.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-014",
+      "vendor": "Glo2Facial",
+      "model": "Geneo X Lease2Own",
+      "category": "Branded facial systems",
+      "sourcePage": "https://glo2facial.com/pages/become-a-provider",
+      "previousCapability": "Branded multi-technology facial; RF on RF variant",
+      "previousReadOn": "2026-12-01",
+      "status": "needs_exact_model_source_read",
+      "note": "Existing ledger category/capability is not enough to infer treatment concerns.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-015",
+      "vendor": "Glo2Facial",
+      "model": "Geneo X + RF Pro Lease2Own",
+      "category": "Branded facial systems",
+      "sourcePage": "https://glo2facial.com/pages/become-a-provider",
+      "previousCapability": "Branded multi-technology facial; RF on RF variant",
+      "previousReadOn": "2026-12-01",
+      "status": "needs_exact_model_source_read",
+      "note": "Existing ledger category/capability is not enough to infer treatment concerns.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-016",
+      "vendor": "SkinAct / Spa & Equipment",
+      "model": "Diamond Microdermabrasion Skin Care Unit",
+      "category": "Microdermabrasion systems",
+      "sourcePage": "https://www.spaandequipment.com/products/diamond-microdermabrasion-skin-care-unit",
+      "previousCapability": "Diamond microdermabrasion",
+      "previousReadOn": "2026-12-01",
+      "status": "needs_exact_model_source_read",
+      "note": "Existing ledger category/capability is not enough to infer treatment concerns.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-017",
+      "vendor": "SkinAct / Spa & Equipment",
+      "model": "Sono 14-function",
+      "category": "Facial equipment",
+      "sourcePage": "https://www.spaandequipment.com/collections/microdermabrasion-machines",
+      "previousCapability": "Multifunction facial station",
+      "previousReadOn": "2026-11-30",
+      "status": "needs_exact_model_source_read",
+      "note": "Existing ledger category/capability is not enough to infer treatment concerns.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-018",
+      "vendor": "SkinAct / Spa & Equipment",
+      "model": "Cosmo 15-function",
+      "category": "Facial equipment",
+      "sourcePage": "https://www.spaandequipment.com/collections/microdermabrasion-machines",
+      "previousCapability": "Multifunction facial station",
+      "previousReadOn": "2026-11-30",
+      "status": "needs_exact_model_source_read",
+      "note": "Existing ledger category/capability is not enough to infer treatment concerns.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-019",
+      "vendor": "SkinAct / Spa & Equipment",
+      "model": "OxyFusion",
+      "category": "Facial equipment",
+      "sourcePage": "https://www.spaandequipment.com/collections/microdermabrasion-machines",
+      "previousCapability": "Microdermabrasion and oxygen spray",
+      "previousReadOn": "2026-11-30",
+      "status": "needs_exact_model_source_read",
+      "note": "Existing ledger category/capability is not enough to infer treatment concerns.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-020",
+      "vendor": "Celluma",
+      "model": "PRO Series 2",
+      "category": "LED therapy",
+      "sourcePage": "https://www.celluma.com/products/celluma-pro",
+      "previousCapability": "Professional LED panel, three modes, battery powered; acne, wrinkles and pain indications per vendor",
+      "previousReadOn": "2026-11-30",
+      "status": "source_read_pending_promotion",
+      "reviewedOn": "2026-12-12",
+      "manufacturerStatedUses": [
+        "Acne",
+        "Aging skin",
+        "Pain management"
+      ],
+      "candidateFocus": [
+        "acne",
+        "aging"
+      ],
+      "evidenceParaphrase": "Maker names three modes for PRO Series 2.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-021",
+      "vendor": "LightStim",
+      "model": "Elipsa Standard",
+      "category": "LED therapy",
+      "sourcePage": "https://lightstim.com/pages/order-form",
+      "previousCapability": "Professional LED treatment room device",
+      "previousReadOn": "2026-11-30",
+      "status": "needs_exact_model_source_read",
+      "note": "Existing ledger category/capability is not enough to infer treatment concerns.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-022",
+      "vendor": "LightStim",
+      "model": "ProPanel wheel base",
+      "category": "LED therapy",
+      "sourcePage": "https://lightstim.com/pages/order-form",
+      "previousCapability": "Professional LED treatment room device",
+      "previousReadOn": "2026-11-30",
+      "status": "needs_exact_model_source_read",
+      "note": "Existing ledger category/capability is not enough to infer treatment concerns.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-023",
+      "vendor": "Zemits",
+      "model": "Light Expert Pro",
+      "category": "IPL systems",
+      "sourcePage": "https://zemits.com/products/zemits-light-expert-pro",
+      "previousCapability": "Laser / light platform; verify exact indications",
+      "previousReadOn": "2026-12-01",
+      "status": "source_read_pending_promotion",
+      "reviewedOn": "2026-12-12",
+      "manufacturerStatedUses": [
+        "Hair removal",
+        "Pigmentation",
+        "Acne concerns",
+        "Skin rejuvenation",
+        "Vascular concerns"
+      ],
+      "candidateFocus": [
+        "acne",
+        "brightening"
+      ],
+      "evidenceParaphrase": "Maker describes IPL and DPL with application-specific filters. Confirm regulatory labeling and the exact configuration; no universal suitability.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-024",
+      "vendor": "Zemits",
+      "model": "DuoCratus Pro diode laser + IPL",
+      "category": "Hair removal and IPL platforms",
+      "sourcePage": "https://zemits.com/products/zemits-duocratus-pro",
+      "previousCapability": "Laser / light platform; verify exact indications",
+      "previousReadOn": "2026-12-01",
+      "status": "source_read_pending_promotion",
+      "reviewedOn": "2026-12-12",
+      "manufacturerStatedUses": [
+        "Hair reduction",
+        "Pigmentation",
+        "Acne",
+        "Uneven tone",
+        "Vascular concerns"
+      ],
+      "candidateFocus": [
+        "acne",
+        "brightening"
+      ],
+      "evidenceParaphrase": "Maker separates diode laser and IPL/SHR uses; verify configuration and labeling.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-025",
+      "vendor": "Sciton",
+      "model": "mJOULE",
+      "category": "IPL and resurfacing platforms",
+      "sourcePage": "https://sciton.com/mjoule-with-super-moxi/",
+      "previousCapability": "Modular BBL / MOXI and other configurations",
+      "previousReadOn": "2026-12-01",
+      "status": "needs_exact_model_source_read",
+      "note": "Platform page read; uses depend on exact installed modules. No whole-platform concern tag.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-026",
+      "vendor": "Crown Aesthetics",
+      "model": "SkinPen Precision",
+      "category": "Medical microneedling",
+      "sourcePage": "https://info.skinpen.com/dna",
+      "previousCapability": "Medical microneedling system",
+      "previousReadOn": "2026-11-30",
+      "status": "source_read_pending_promotion",
+      "reviewedOn": "2026-12-12",
+      "manufacturerStatedUses": [
+        "Facial acne scars",
+        "Neck wrinkles"
+      ],
+      "candidateFocus": [
+        "aging"
+      ],
+      "evidenceParaphrase": "Manufacturer provider page describes these two uses in people age 22+. Acne scars are not active acne.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-078",
+      "vendor": "Crown Aesthetics",
+      "model": "SkinPen Precision Elite",
+      "category": "Medical microneedling",
+      "sourcePage": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?id=K241400",
+      "previousCapability": "Medical microneedling system; FDA 510(k) record K241400",
+      "previousReadOn": "2026-11-30",
+      "status": "needs_exact_model_source_read",
+      "note": "Existing ledger category/capability is not enough to infer treatment concerns.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-079",
+      "vendor": "Candela",
+      "model": "Exceed",
+      "category": "Medical microneedling",
+      "sourcePage": "https://marketing.candelamedical.com/NA-EB-2020-01-31-Exceed-Launch_LP.html",
+      "previousCapability": "Medical microneedling system with a standalone power unit and handpiece",
+      "previousReadOn": "2026-11-30",
+      "status": "source_read_pending_promotion",
+      "reviewedOn": "2026-12-12",
+      "manufacturerStatedUses": [
+        "Facial wrinkles",
+        "Facial acne scars"
+      ],
+      "candidateFocus": [
+        "aging"
+      ],
+      "evidenceParaphrase": "Manufacturer Exceed page names both facial uses. Acne scars are not active acne.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-080",
+      "vendor": "Refine USA",
+      "model": "Rejuvapen NXT",
+      "category": "Medical microneedling",
+      "sourcePage": "https://refineusa.com/product/rejuvapen-nxt/",
+      "previousCapability": "Microneedling system that uses the maker's ISO Tips",
+      "previousReadOn": "2026-11-30",
+      "status": "needs_exact_model_source_read",
+      "note": "Maker page read; device identity verified but no specific concern indication established on that page.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-081",
+      "vendor": "Dermalogica",
+      "model": "PRO Pen",
+      "category": "Medical microneedling",
+      "sourcePage": "https://pro.dermalogica.com/pro-pen-microneedling-system/",
+      "previousCapability": "Microneedling system with a 14-pin cartridge",
+      "previousReadOn": "2026-11-30",
+      "status": "source_read_pending_promotion",
+      "reviewedOn": "2026-12-12",
+      "manufacturerStatedUses": [
+        "Facial acne scars"
+      ],
+      "candidateFocus": [],
+      "evidenceParaphrase": "Manufacturer PRO Pen page specifies adults age 22+. Do not infer active acne or wrinkle use.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-082",
+      "vendor": "Zemits",
+      "model": "JoliPeel",
+      "category": "Microdermabrasion systems",
+      "sourcePage": "https://zemits.com/products/zemits-jolipeel",
+      "previousCapability": "Diamond microdermabrasion with serum application, one unit",
+      "previousReadOn": "2026-12-01",
+      "status": "needs_exact_model_source_read",
+      "note": "Existing ledger category/capability is not enough to infer treatment concerns.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-083",
+      "vendor": "Altair Instruments / DiamondTome",
+      "model": "DT2 Skin Resurfacing System",
+      "category": "Microdermabrasion systems",
+      "sourcePage": "https://www.diamondtomepro.com/products/",
+      "previousCapability": "Diamond-tip resurfacing with reusable wands",
+      "previousReadOn": "2026-12-01",
+      "status": "needs_exact_model_source_read",
+      "note": "Existing ledger category/capability is not enough to infer treatment concerns.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-084",
+      "vendor": "Zemits",
+      "model": "Quidion Lite Pro",
+      "category": "Hair removal lasers",
+      "sourcePage": "https://zemits.com/products/zemits-quidion-lite-pro",
+      "previousCapability": "Diode laser for hair removal",
+      "previousReadOn": "2026-12-01",
+      "status": "needs_exact_model_source_read",
+      "note": "Existing ledger category/capability is not enough to infer treatment concerns.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-085",
+      "vendor": "Zemits",
+      "model": "Quidion NG",
+      "category": "Hair removal lasers",
+      "sourcePage": "https://zemits.com/products/zemits-quidion-ng",
+      "previousCapability": "Diode laser for hair removal, with contact cooling",
+      "previousReadOn": "2026-12-01",
+      "status": "needs_exact_model_source_read",
+      "note": "Existing ledger category/capability is not enough to infer treatment concerns.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-086",
+      "vendor": "Candela",
+      "model": "GentleMax Pro Plus",
+      "category": "Hair removal lasers",
+      "sourcePage": "https://shop.candelamedical.com/products/dcd-hand-piece-medium-spot-gmpp",
+      "previousCapability": "Laser platform for hair removal with selectable delivery and cooling",
+      "previousReadOn": "2026-12-01",
+      "status": "needs_exact_model_source_read",
+      "note": "Existing ledger category/capability is not enough to infer treatment concerns.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-087",
+      "vendor": "BTL Industries",
+      "model": "EMSCULPT NEO",
+      "category": "Muscle stimulation platforms",
+      "sourcePage": "https://bodybybtl.com/solutions/emsculpt-neo",
+      "previousCapability": "Body device with muscle stimulation and RF heating in one applicator",
+      "previousReadOn": "2026-12-01",
+      "status": "needs_exact_model_source_read",
+      "note": "Existing ledger category/capability is not enough to infer treatment concerns.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-088",
+      "vendor": "Cutera",
+      "model": "truFlex",
+      "category": "Muscle stimulation platforms",
+      "sourcePage": "https://cutera.com/us-en/products/truflex/",
+      "previousCapability": "Muscle-stimulating device",
+      "previousReadOn": "2026-12-01",
+      "status": "needs_exact_model_source_read",
+      "note": "Existing ledger category/capability is not enough to infer treatment concerns.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-102",
+      "vendor": "Celluma",
+      "model": "PRO PLUS Series 2",
+      "category": "LED therapy",
+      "sourcePage": "https://www.celluma.com/products/celluma-pro-plus",
+      "previousCapability": "Large four-mode LED panel, battery powered, hairline-to-chin coverage per vendor",
+      "previousReadOn": "2026-12-02",
+      "status": "source_read_pending_promotion",
+      "reviewedOn": "2026-12-12",
+      "manufacturerStatedUses": [
+        "Acne",
+        "Aging skin",
+        "Body contouring",
+        "Pain management"
+      ],
+      "candidateFocus": [
+        "acne",
+        "aging"
+      ],
+      "evidenceParaphrase": "Maker names four modes for PRO PLUS Series 2.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-103",
+      "vendor": "Celluma",
+      "model": "NOVA",
+      "category": "LED therapy",
+      "sourcePage": "https://www.celluma.com/products/celluma-nova-led-red-light-therapy-device-5-mode",
+      "previousCapability": "Compact five-mode LED panel, battery powered, with two facial rest stands per vendor",
+      "previousReadOn": "2026-12-02",
+      "status": "source_read_pending_promotion",
+      "reviewedOn": "2026-12-12",
+      "manufacturerStatedUses": [
+        "Acne",
+        "Aging skin",
+        "Body contouring",
+        "Hair growth",
+        "Pain management"
+      ],
+      "candidateFocus": [
+        "acne",
+        "aging"
+      ],
+      "evidenceParaphrase": "Maker names five modes for NOVA.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    },
+    {
+      "id": "MMV-104",
+      "vendor": "Celluma",
+      "model": "MYSTIQUE LED Mask",
+      "category": "LED therapy",
+      "sourcePage": "https://www.celluma.com/products/celluma-mystique-led-light-therapy-mask",
+      "previousCapability": "Wearable LED mask for face and scalp with a rechargeable controller per vendor",
+      "previousReadOn": "2026-12-02",
+      "status": "source_read_pending_promotion",
+      "reviewedOn": "2026-12-12",
+      "manufacturerStatedUses": [
+        "Acne",
+        "Aging skin",
+        "Hair growth"
+      ],
+      "candidateFocus": [
+        "acne",
+        "aging"
+      ],
+      "evidenceParaphrase": "Maker names three targets and two combined modes for MYSTIQUE.",
+      "guardrail": "Manufacturer statements only; not independent clearance, suitability, outcomes or permission to practice."
+    }
+  ]
+}
