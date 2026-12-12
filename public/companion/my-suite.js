@@ -7,7 +7,7 @@
 (function (ui) {
   'use strict';
   const {esc}=ui;
-  const PANES=[['safety','Safety'],['inventory','Inventory'],['suppliers','Suppliers'],['binder','Binder']];
+  const PANES=[['safety','Safety'],['inventory','Inventory'],['suppliers','Vendors'],['binder','Binder']];
   /* Build 174: My Suite reopens on the part she left, after a reload too ('suite:pane', this device only, never her
      plan), and each part keeps what she had open while she visits other tabs (this session). */
   let pane='', paneRead=false;
@@ -33,9 +33,11 @@
     :lead.kind==='checks'?lead.left+' '+(lead.left===1?'check':'checks')+' left':lead.kind==='done'?'Checks done today':'';
   ui.suiteCounts=g=>{
     const items=records(g), stock=ui.G.selectInventorySummary(ui.host.openInventory?.()||g)?.items||[];
-    const have=stock.filter(i=>i.hasItem).length, need=stock.filter(i=>!i.hasItem&&!i.optional).length;
+    // Build 238: Inventory counts what lasts; the products her treatments use are Supplies, counted on their own.
+    const lasting=stock.filter(i=>i.group!=='products'), used=stock.filter(i=>i.group==='products'&&!i.optional);
+    const have=lasting.filter(i=>i.hasItem).length, need=lasting.filter(i=>!i.hasItem&&!i.optional).length;
     const lead=ui.safetyLead?ui.safetyLead(g):{kind:'none',left:0};
-    return {safety:{done:items.filter(i=>i.done).length,total:items.length,text:safetyText(lead),lead:lead.kind,left:lead.left},items:{have,total:have+need},suppliers:ui.supplierNames?ui.supplierNames(g).length:0};
+    return {safety:{done:items.filter(i=>i.done).length,total:items.length,text:safetyText(lead),lead:lead.kind,left:lead.left},items:{have,total:have+need},supplies:{have:used.filter(i=>i.hasItem).length,total:used.length},suppliers:ui.supplierNames?ui.supplierNames(g).length:0};
   };
   /* Build 179 (the founder, December 9: "remove my suite from home page after my suite is done"). Done means her suite
      is set up: every item she still needed is in hand, every safety record is on file (or set aside) with no question
@@ -82,7 +84,7 @@
     if(pane==='inventory'){
       // The same precheck the Opening inventory sheet runs: her list is brought up to date with her plan first.
       const fresh=ui.host.openInventory();
-      return '<div data-suite-inventory data-inventory class="td-content oi-content">'+ui.inventoryContent(ui.G.selectInventorySummary(fresh),inv.filter,inv.view)+'</div>';
+      return '<div data-suite-inventory data-inventory class="td-content oi-content">'+ui.inventoryContent(ui.G.selectInventorySummary(fresh),inv.filter,inv.view,'durable')+'</div>';
     }
     if(pane==='suppliers')return '<div class="td-content su-suppliers">'+ui.suppliersContent(g)+'</div>';
     if(pane==='binder')return ui.binderContent(g);
@@ -112,8 +114,8 @@
     const first=names[state.findIndex(x=>x!=='yes'&&x!=='pending')];
     const line=s.safety.lead==='questions'?[plural(s.safety.left,'safety question is','safety questions are')+' waiting for your answer.','Answer in Safety','safety','']
       :need>0?[plural(need,'thing','things')+' still to get for your room. Mark each one as it arrives.','See what is left','inventory','need']
-      :first?['Open your '+first+' account so you can order.','Go to Suppliers','suppliers','']
-      :pending?['Waiting to hear back from '+plural(pending,'supplier','suppliers')+'. Tap Yes when an account opens.','Go to Suppliers','suppliers','']
+      :first?['Open your '+first+' account so you can order.','Go to Vendors','suppliers','']
+      :pending?['Waiting to hear back from '+plural(pending,'vendor','vendors')+'. Tap Yes when an account opens.','Go to Vendors','suppliers','']
       :files?[plural(files,'practice record','practice records')+' to put on file.','Open Safety','safety','']
       :s.safety.lead==='checks'?[plural(s.safety.left,'safety check','safety checks')+' left today.','Open Safety','safety','']
       :names.length&&open===names.length&&s.items.total?['Your suite is set. Keep up the daily checks.','','','']:null;

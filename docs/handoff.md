@@ -3221,6 +3221,45 @@ Lu: "cut lock ... greyscale them ... guided to click the Ultra Gentle and add it
 - **Example bills and closing card** (`companion/demo-guide.js`, new): `G.setCost` as her own estimates (rent 1200/mo, insurance 720/yr, license renewals 120/yr, website 16/mo; utilities skipped) once per demo; when the Money candle lights, a card from `G.profits` (treatment, price, minutes, leaves, breakEvenPerWeek, fixedMonthly) plus catalog counts, and `{ev:'done'}` to the page.
 - **/start**: `#try-done` shows her result under the app; the "dozen places" section (`.dz`, `#one-plan`) replaces Section 2 (One calm workspace) and Section 4 (the spreadsheet comparison); tracking demo-done, buy-dozen.
 
+### Claude | Build 238: Today's workspace (Inventory, Supplies, Vendors, My Calendar) (December 12)
+
+**What it is.** The first screen build of the finalized MVP direction. Today keeps the greeting, the launch date, the
+task card and My Road. Under the card: four workspace cards, two by two. The week strip and the My Suite card are gone.
+
+- `public/companion/workspace.js` + `workspace.css` (new): the four cards. One entry per card in `ui.workspaceCards`.
+  The file saves nothing; counts come from `ui.suiteCounts`.
+- `public/companion/inventory.js`: `content(s,filter,view,scope)`. Scope `durable` leaves out the engine's
+  `products` group; scope `supplies` shows only that group, as a checklist. New actions `todaySupplies` and
+  `supplyTick`. The Inventory sheet is titled "Inventory".
+- `public/companion/today-drawers.js`: My Vendors. Picture by `brand.kind` from the library (skincare, device,
+  supplies; a vendor the library does not know gets the plain box). One status from `ui.vendorStatus`.
+- `public/companion/today.js`: `weekRow` and `suiteCard` removed; the week sheet is titled "My Calendar".
+- `public/companion/my-suite.js`: the tile says Vendors; Inventory part is scoped to what lasts; `suiteCounts` now
+  returns `items` (what lasts) and `supplies` separately.
+- `public/companion/ember-tour.js`: step `d2` points at `.tw-work`.
+
+**No engine change, no new saved data.** The engine already groups every inventory record as `gear`, `content` or
+`products` (devices are `gear`). Supplies is the `products` group, so a product is in Inventory or in Supplies and
+never in both. A tick writes what the Edit sheet writes for "I own this". A product that was ordered, paid, received or
+comes with her suite opens Edit instead, so one tap never undoes a purchase.
+
+**ChatGPT's vendor pictures are in use.** I did not copy the intake mapping into the app. The library's own
+`brand.kind` gives the same answer for all 34 brands (a test compares them), so the picture follows the library and a
+new brand needs no mapping row.
+
+**For ChatGPT**
+
+1. Today's four cards use line icons in the app's style. If you draw pictures for them, send four square SVGs and I
+   will swap them in (`ICON` in `workspace.js`).
+2. Supplies rows show the product's own picture. Your 12 supply pictures (PR #100) come in when the suggested supplies
+   do, after Luis decides on the saved list.
+3. Empty-state words used here are mine ("None picked yet", "Nothing this week", "Your supplies come from the products
+   you pick in Services."). Yours from PR #103 replace them when you map each one to its screen in the Log.
+
+**Checks.** `npm test` (956 of 956 pass), `release:check`, `guide:check`, `compile-parts --check`. Browser, local
+files over the test site, at 320, 390 and 1280 wide: 21 checks each (cards, sizes, each destination, add and tick a
+product, counts on Today follow, Money reads the same after untick and tick, vendor status, My Suite still works).
+
 ### Claude | Build 237: Today follows her road; Founder Field Kit (Linen) export; four pull requests merged as intake (December 12)
 
 **Read first:** `docs/coordination.md` (new, the page both assistants keep) and `docs/contracts/field-kit.md` (new).

@@ -254,25 +254,10 @@
     const label=card?.kind==='task'?'Why this task?':'Ember’s note';
     return '<details class="tc-ember-note fl-band"><summary>'+EMBER+esc(label)+'</summary><p>'+esc(text)+'</p></details>';
   }
-  /* One card under the week (Build 165, the founder's dial-pad brief): My Suite, with what is done in each of its three
-     parts. Counts are real or left out (unknown is not zero). The three old rows now live in the My Suite tab. */
-  function suiteCard(g){
-    // Build 179: once her suite is done the card leaves Home; the My Suite tab stays on the bar.
-    if(ui.suiteDone&&ui.suiteDone(g))return '';
-    const s=ui.suiteCounts?ui.suiteCounts(g):{};
-    const bits=[s.safety?.text||'',s.items?.total?s.items.have+'/'+s.items.total+' items':'',s.suppliers?s.suppliers+(s.suppliers===1?' supplier':' suppliers'):''].filter(Boolean);
-    return '<button type="button" class="tc-row tc-suite" data-cx="suiteOpen" data-id=""><span class="tc-icon fl-medallion">'+ICON.shield+'</span><span><strong>My Suite</strong><small>'+esc(bits.join(' · ')||'Safety, room and suppliers in one place')+'</small></span><span aria-hidden="true">›</span></button>';
-  }
-  /* The week, slim, above the five tabs. View week lists what is dated or planned for these seven days. */
   const short=d=>ui.host.fmt(d,'short');
-  function weekRow(g){
-    const agenda=ui.G.todayAgenda(g,g.desk.weekOf,g.desk.weekEnd);
-    const days=agenda.days.map((d,n)=>'<button type="button" data-cx="todayDay" data-id="'+d.date+'" class="'+(d.today?'current ':'')+(d.date===g.openingDate?'is-launch':'')+'" aria-label="'+esc(longDay(d.date)+(d.items.length?', '+d.items.length+' scheduled':''))+'">'+
-      ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][n]+'<b>'+Number(d.date.slice(-2))+'</b>'+(d.items.length?'<i aria-hidden="true"></i>':'')+'</button>').join('');
-    return '<section class="th-calendar"><header><span>'+esc(short(g.desk.weekOf)+' – '+short(g.desk.weekEnd))+'</span><button type="button" data-cx="todayWeek">View week <span aria-hidden="true">›</span></button></header>'+
-      '<div class="fu-week fl-card" role="group" aria-label="This week">'+days+'</div></section>';
-  }
-  /* The day sheet (the founder's addendum, December 7). A date opens that day; View week opens the same sheet with
+  /* Build 238: the week strip and the My Suite card left Today for the four workspace cards (workspace.js). The week
+     is My Calendar now: the same sheet, opened from its card.
+     The day sheet (the founder's addendum, December 7). A date opens that day; View week opens the same sheet with
      the week grouped by day and "Flexible this week". One action per row, on the same record Today's card uses, so
      a card she swapped off Today is still on its day. After an action the sheet comes back, read again from her plan. */
   const longDay=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
@@ -305,7 +290,7 @@
   function openDay(view){
     const g=ui.guide(), week=view.mode==='week';
     const sub=week?short(g.desk.weekOf)+' – '+short(g.desk.weekEnd):view.date===g.asOf?'Today':'';
-    const sheet=ui.sheet(week?'Your week':longDay(view.date),(sub?'<p class="tc-sub">'+esc(sub)+'</p>':'')+'<div class="td-body" data-day-sheet="'+(week?'week':esc(view.date))+'">'+dayBody(g,view)+'</div>');
+    const sheet=ui.sheet(week?'My Calendar':longDay(view.date),(sub?'<p class="tc-sub">'+esc(sub)+'</p>':'')+'<div class="td-body" data-day-sheet="'+(week?'week':esc(view.date))+'">'+dayBody(g,view)+'</div>');
     sheet._render=()=>{sheet.querySelector('[data-day-sheet]').innerHTML=dayBody(ui.guide(),view);};
     sheet.addEventListener('click',event=>{
       const b=event.target.closest('[data-day-act]');if(!b||sheet._leaving)return;
@@ -652,6 +637,6 @@
     const road=period==='journey';
     if(!road)ui.homeStairs.seen?.(g);
     return '<div class="th-home" data-view="'+period+'">'+statusStrip(g,greeting,tabs,road)+
-      (road?'<div class="tj-journey mr-road" data-launch-journey>'+myRoad(g,t)+'</div>':((!t.picks.length&&firstDay(g))||todayCard(g,t))+weekRow(g)+suiteCard(g))+installTip(g)+'</div>';
+      (road?'<div class="tj-journey mr-road" data-launch-journey>'+myRoad(g,t)+'</div>':((!t.picks.length&&firstDay(g))||todayCard(g,t))+(ui.todayWorkspace?ui.todayWorkspace(g):''))+installTip(g)+'</div>';
   };
 })(window.MMConnected);

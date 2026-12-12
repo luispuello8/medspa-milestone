@@ -1,0 +1,38 @@
+/* Today's workspace (Build 238): four cards, two by two at every width (Today is one narrow column on a wide screen too). */
+.tw-work{margin:18px 0 8px;font-family:var(--font-ui,system-ui)}
+.tw-label{margin:0 2px 8px;font:700 11.5px/1.2 var(--font-ui,system-ui);letter-spacing:.12em;text-transform:uppercase;color:#8a7067}
+.tw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tw-card{appearance:none;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:112px;padding:14px 14px 13px;border:1px solid var(--border-whisper,#e6dacd);border-radius:18px;background:var(--surface-card,#fffdfb);box-shadow:var(--shadow-card,0 1px 2px rgba(84,30,50,.05));color:#2a1e1b;text-align:left;cursor:pointer;font-family:var(--font-ui,system-ui)}
+.tw-icon{display:grid;place-items:center;width:38px;height:38px;margin-bottom:8px;border-radius:50%;background:var(--tint-blush-band,#f6e9ee);color:var(--plum-primary,#541e32)}
+.tw-icon svg{width:21px;height:21px}
+.tw-card strong{font:700 16px/1.2 var(--font-ui,system-ui);color:#5a2a41}
+.tw-card small{font:500 13px/1.3 var(--font-ui,system-ui);color:#6f5a53}
+.tw-card:focus-visible{outline:2px solid #733a50;outline-offset:2px}
+@media(hover:hover){.tw-card:hover{border-color:#d3bfb3}}
+@media(max-width:350px){.tw-card{min-height:104px;padding:12px 11px 11px}.tw-icon{width:34px;height:34px;margin-bottom:6px}.tw-icon svg{width:19px;height:19px}.tw-card strong{font-size:15px}.tw-card small{font-size:12.5px}}
+
+/* Supplies (Build 238): a tick in front of each product row. The row itself still opens Edit. */
+.sp-row{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;border-bottom:1px solid #e7dbcf}
+.sp-row .oi-row{border-bottom:0}
+.sp-tick{appearance:none;display:grid;place-items:center;width:44px;height:48px;padding:0;border:0;background:none;cursor:pointer}
+.sp-tick::before{content:"";grid-area:1/1;box-sizing:border-box;width:24px;height:24px;border:1.6px solid #b9a79d;border-radius:50%;background:#fffdfb;transition:background .15s,border-color .15s}
+.sp-tick[aria-pressed=true]::before{border-color:#64795d;background:#64795d}
+.sp-tick[aria-pressed=true]::after{content:"";grid-area:1/1;width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.sp-tick:focus-visible{outline:2px solid #733a50;outline-offset:-4px;border-radius:50%}
+.sp-tick:disabled{opacity:.55;cursor:default}
+
+/* My Vendors (Build 238): a picture of the vendor's kind and one status line. */
+.td-stock-row.su-row{grid-template-columns:44px minmax(0,1fr) auto}
+.td-stock-row.su-row>div:first-of-type{min-width:0}
+.su-row .su-pic{display:block;width:44px;height:44px;border-radius:12px}
+.su-row .su-status{margin-top:3px;font-weight:600;color:#5a2a41}
+.su-row[data-status=yes] .su-status,.su-row[data-status=ordered] .su-status{color:#24553a}
+.su-row[data-status=pending] .su-status{color:#7c5311}
+.su-row[data-status=none] .su-status{color:#6e5d64}
+.td-content h4.su-kind{margin:18px 0 0;font:700 11.5px/1.2 var(--font-ui,system-ui);letter-spacing:.12em;text-transform:uppercase;color:#8a7067}
+.td-content .su-head+h4.su-kind,.td-content h4.su-kind:first-child{margin-top:6px}
+@media(min-width:720px){
+  .td-stock-row.su-row{grid-template-columns:44px minmax(0,1fr) auto auto}
+  .su-row .su-account{grid-column:3;grid-row:1}
+  .su-row .su-acts{grid-column:4;grid-row:1}
+}

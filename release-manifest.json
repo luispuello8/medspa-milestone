@@ -16,6 +16,39 @@
   },
   "builds": [
     {
+      "build": 238,
+      "date": "2026-12-12",
+      "by": "Claude",
+      "engine": "1.8.51",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "Today's workspace: Inventory, Supplies, Vendors, My Calendar",
+      "review": "founder",
+      "whatsNew": [
+        "Today: under the task card there are four cards now, two by two: Inventory, Supplies, Vendors, My Calendar. Tap anywhere on a card. The week strip and the My Suite card left Today.",
+        "Each card says one real thing (\"9 still needed\", \"1 to stock\", \"0 of 1 open\", \"2 things this week\"), or that there is nothing yet. No made-up numbers.",
+        "Inventory is what lasts: room essentials, treatment equipment, content creation.",
+        "Supplies is new: the products her treatments use, as a checklist. One tap ticks \"I have this\"; the row still opens Edit. These are the same records that sat in Inventory under \"Opening products\". They moved. Nothing was copied and nothing new is saved.",
+        "My Vendors (was My suppliers): each vendor has a picture of its kind (ChatGPT's art, no logos) and one status line: Not started, Not open yet, Pending with its check-in date, Account open, or Ordered. The No / Pending / Yes buttons are unchanged.",
+        "My Calendar opens her week, the same week view as before.",
+        "My Suite: the tile says Vendors, and its Inventory part shows what lasts.",
+        "Ember's tour: the Today step that showed the week now shows the workspace."
+      ],
+      "known": [
+        "Supplies shows the products she picked in Services or added herself. Suggested everyday supplies (cotton rounds, gloves) wait for Luis's decision on saving a small list of ticks.",
+        "My Suite still has its four tiles, so Inventory and Vendors open from two places until My Suite becomes the Binder (the next build).",
+        "Some words still say \"supplier\" (the road step \"Apply for your first supplier account\", search). The wording sweep comes last.",
+        "Checked in a desktop browser at 320, 390 and 1280 wide. Not checked on a real phone.",
+        "The manual browser checks in tests/browser that look for the week strip or the My Suite card on Today are out of date. They are not part of npm test."
+      ],
+      "toTest": [
+        "Open Today. Do the four cards look right on your phone? Tap each one.",
+        "Supplies: tick a product. Does the Supplies card on Today change?",
+        "Vendors: tap Pending on a vendor. Does the line under its name say \"Pending · check in\" with a date?",
+        "My Calendar: is this the week view you expect as its own place?"
+      ]
+    },
+    {
       "build": 237,
       "date": "2026-12-12",
       "by": "Claude",

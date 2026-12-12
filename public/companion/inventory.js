@@ -51,8 +51,21 @@
   /* Two controls on top. The view picks a group (All, Room essentials, Opening products); the filter picks
      what she has or still needs inside it. Every row shows (Build 179, Lu: "remove show fewer or more and let the user
      filter out"); a group's own view has no heading, since its name is already on the view. */
-  function content(s,filter,view){
+  /* Build 238 (the finalized MVP direction, December 12): Inventory is what lasts (room essentials, treatment equipment,
+     content creation). Supplies is the products her treatments use. They are the same records: `scope` shows a record
+     in one place or the other, never both, and nothing is copied or saved anew. No scope shows everything. */
+  const plainSupply=i=>!i.provided && !i.receivedOn && !i.paid && !['ordered','arriving_today'].includes(i.status);
+  function supplyLine(i){
+    const write=ui.host.canWrite(), plain=plainSupply(i);
+    return '<div class="sp-row" data-supply="'+esc(i.id)+'"><button type="button" class="sp-tick" data-cx="'+(plain?'supplyTick':'openingItem')+'" data-id="'+esc(i.id)+'" aria-pressed="'+!!i.hasItem+'" aria-label="'+esc(i.name+(i.hasItem?': I have this':': mark that I have this'))+'"'+(write?'':' disabled')+'></button>'+line(i)+'</div>';
+  }
+  function content(s,filter,view,scope){
     if(!s)return '<p>Open your launch plan to see your essentials.</p>';
+    const supplies=scope==='supplies';
+    if(scope)s={...s,groups:s.groups.filter(group=>(group.group==='products')===supplies)};
+    if(supplies && !s.groups.some(group=>group.items.length))return '<p class="oi-lead">The products your treatments use.</p><div class="su-empty"><p class="td-empty">Your supplies come from the products you pick in Services. Each one shows here to tick off.</p>'+
+      (ui.host.canWrite()?button('Choose products in Services','openingServices','','primary')+button('Add my own product','openingCustom'):'')+'</div>';
+    if(supplies)view='products';
     if(view!=='all' && !s.groups.some(group=>group.group===view))view='all';
     const one=view!=='all';
     const matches=i=>filter==='all' || (filter==='have'?i.hasItem:!i.hasItem && !i.optional);   // optional is neither had nor needed
@@ -62,16 +75,19 @@
     const count=key=>s.groups.filter(group=>key==='all'||group.group===key).reduce((n,group)=>n+group.items.filter(matches).length,0);
     const views=[['all','All']].concat(ordered(s.groups).map(group=>[group.group,groupName(group.group)])).map(([key,label])=>'<button type="button" data-oi-view="'+key+'" data-count="'+count(key)+'" aria-pressed="'+(view===key)+'">'+label+'</button>').join('');
     const filters=[['all','All'],['have','Have it'],['need','Still need']].map(([key,label])=>'<button type="button" data-oi-filter="'+key+'" aria-pressed="'+(filter===key)+'">'+label+'</button>').join('');
-    return '<p class="oi-lead">What you have and where it is.</p><div data-category-filter class="oi-views" role="group" aria-label="Show">'+views+'</div><div data-category-filter data-filter-into="Show" data-filter-title="What you have" class="oi-filters" role="group" aria-label="Filter inventory">'+filters+'</div>'+
+    // Supplies is one group, so its one row is the have / need filter.
+    const rows=supplies?'<div data-category-filter class="oi-views" role="group" aria-label="Show">'+filters+'</div>'
+      :'<div data-category-filter class="oi-views" role="group" aria-label="Show">'+views+'</div><div data-category-filter data-filter-into="Show" data-filter-title="What you have" class="oi-filters" role="group" aria-label="Filter inventory">'+filters+'</div>';
+    return '<p class="oi-lead">'+(supplies?'The products your treatments use. Tick what you have.':'What you have and where it is.')+'</p>'+rows+
       (groups.some(group=>group.items.length)||(!one&&groups.length)?'':'<p class="oi-none">No items match this filter.</p>')+groups.map(group=>'<section class="oi-group">'+(one?'':'<header><h3>'+groupName(group.group)+'</h3></header>')+
-        group.items.map(line).join('')+(group.group==='products'?button('Add my own product','openingCustom')+(!group.items.length && filter==='all'?button('Open Services','openingServices'):''):'')+'</section>').join('')+
-      (!one && !groups.some(group=>group.group==='products')?button('Add my own product','openingCustom'):'');
+        group.items.map(supplies?supplyLine:line).join('')+(group.group==='products'?button('Add my own product','openingCustom')+(!group.items.length && filter==='all'?button('Open Services','openingServices'):''):'')+'</section>').join('')+
+      (!one && !groups.some(group=>group.group==='products')?(scope==='durable'?button('Add my own item','openingCustom','gear'):button('Add my own product','openingCustom')):'');
 
   }
   ui.inventoryContent=content;   // My Suite draws the same list in the page (Build 165)
   ui.actions.todayInventory=()=>{
     ui.host.openInventory();
-    const sheet=ui.sheet('Opening inventory','<div data-inventory class="td-content oi-content"></div>', true);
+    const sheet=ui.sheet('Inventory','<div data-inventory class="td-content oi-content"></div>', true);
     sheet.dataset.homeList='';
     let filter='all', view='all';
     sheet.addEventListener('click',e=>{
@@ -81,12 +97,33 @@
     });
     sheet._render=()=>{
       const body=sheet.querySelector('.oi-content');
-      body.innerHTML=content(summary(),filter,view);
+      body.innerHTML=content(summary(),filter,view,'durable');
       // The chip row scrolls sideways: keep the lit chip in full view after the list is drawn again.
       const row=body.querySelector('.oi-views'), lit=row?.querySelector('[aria-pressed=true]');
       if(row && lit && lit.offsetLeft+lit.offsetWidth>row.clientWidth)row.scrollLeft=lit.offsetLeft+lit.offsetWidth-row.clientWidth+20;
     };
     sheet._render();
+  };
+  /* Supplies (Build 238): the products group as a checklist. A tick is the Edit sheet's "I own this" in one tap, with the
+     same write; a product that was ordered, paid, received or comes with her suite opens its Edit sheet instead, so a
+     purchase is never undone by a tap. */
+  ui.actions.todaySupplies=()=>{
+    ui.host.openInventory();
+    const sheet=ui.sheet('Supplies','<div data-inventory data-supplies class="td-content oi-content"></div>', true);
+    sheet.dataset.homeList='';
+    let filter='all';
+    sheet.addEventListener('click',e=>{const b=e.target.closest('[data-oi-filter]');if(b){filter=b.dataset.oiFilter;sheet._render();sheet.querySelector('[data-oi-filter="'+filter+'"]')?.focus({preventScroll:true});}});
+    sheet._render=()=>{sheet.querySelector('.oi-content').innerHTML=content(summary(),filter,'all','supplies');};
+    sheet._render();
+  };
+  ui.actions.supplyTick=id=>{
+    if(!ui.host.canWrite())return;
+    const item=summary()?.items.find(i=>i.id===id);
+    if(!item || item.group!=='products')return;
+    if(!plainSupply(item))return openItem(id);
+    const on=!item.hasItem;
+    edit(id,on?{whereStatus:'at_home',owned:item.confirmedPrice==null}:{whereStatus:'still_need',owned:false});
+    document.querySelector('.c-layer.is-open [data-cx=supplyTick][data-id="'+CSS.escape(id)+'"]')?.focus({preventScroll:true});
   };
   ui.actions.openingServices=()=>{const sheet=document.querySelector('.c-layer [data-inventory]')?.closest('.c-layer');if(sheet)ui.host.closeThen(sheet,()=>ui.host.showTab('services'));else ui.host.showTab('services');};
   ui.stagingBar=g=>{
@@ -98,9 +135,9 @@
     for(const parent of document.querySelectorAll('[data-home-list],.c-layer:has([data-day-sheet])'))parent._render?.();
     ui.host.refresh();
   }
-  function openItem(id){
+  function openItem(id,kind){
     const g=ui.host.openInventory(), s=ui.G.selectInventorySummary(g);
-    const item=id?s?.items.find(x=>x.id===id) || s?.optional?.find(x=>x.id===id):{hasItem:true,status:'at_home',whereStatus:'at_home',group:'products'};
+    const item=id?s?.items.find(x=>x.id===id) || s?.optional?.find(x=>x.id===id):{hasItem:true,status:'at_home',whereStatus:'at_home',group:kind==='gear'?'gear':'products'};
     if(!item)return;
     const canWrite=ui.host.canWrite(), incoming=['ordered','arriving_today'].includes(item.status);
     const supplied=!!item.provided, suite=g.spaces.items.find(x=>x.picked);
@@ -211,7 +248,7 @@
       ui.host.closeThen(sheet,()=>{ui.host.refresh();ui.host.toast(incoming && have?'Delivery received':optional?'Added to your list':'Item saved');});
     };
   }
-  ui.actions.openingCustom=()=>{if(ui.host.canWrite())openItem();};
+  ui.actions.openingCustom=kind=>{if(ui.host.canWrite())openItem('',kind);};
   ui.actions.openingItem=id=>openItem(id);
   // "Choose your suite first" in an item: the suite's record, and this item again once she closes it.
   ui.actions.itemSuite=key=>{
