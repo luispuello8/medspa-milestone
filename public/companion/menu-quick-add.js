@@ -245,11 +245,15 @@
       const note = box('[data-family-note]');
       note.hidden = family.inVision;
       note.textContent = family.inVision ? '' : familyName(family)+' joins your vision as Opening when you save a menu item in this family.';
-      const presets = presetsOf(family);
+      /* Build 236 (the founder: "services always has thing auto selected for me", "if i finish a service it should reset"):
+         the sheet opens clean. Only the treatment she is on right now is drawn as picked. One already on her menu is not; it
+         follows the ones she can still add, with a quiet "On your menu". A tap on it still asks before taking it off. */
+      const onMenu = t => savedOffer(t === family ? '' : t.id, t.name);
+      const all = presetsOf(family), presets = [...all.filter(t => !onMenu(t)), ...all.filter(onMenu)];
       box('.md-names').innerHTML = (showAll ? presets : presets.slice(0, 6)).map(t => {
-        const saved = savedOffer(t === family ? '' : t.id, t.name);
+        const saved = onMenu(t);
         const name = e(t.name).replace(/^(Hydro|Micro|Electro|Radio|Photo|Cryo)(?=[a-z]{6,})/,'$1&shy;');
-        return '<button type="button" data-name="'+e(t.name)+'" data-visit="'+e(t.id)+'" aria-pressed="'+Boolean(saved || (draft && draft.service === family.id && draft.preset === t))+'"'+(saved?' data-saved="'+e(saved.id)+'"':'')+'><i>'+c.pic(t)+'</i><span>'+name+(saved?'<small>On your menu</small>':'')+'</span></button>';
+        return '<button type="button" data-name="'+e(t.name)+'" data-visit="'+e(t.id)+'" aria-pressed="'+Boolean(!saved && draft && draft.service === family.id && draft.preset === t)+'"'+(saved?' data-saved="'+e(saved.id)+'" aria-label="'+e(t.name+', on your menu')+'"':'')+'><i>'+c.pic(t)+'</i><span>'+name+(saved?'<small>On your menu</small>':'')+'</span></button>';
       }).join('');
       box('[data-more]').hidden = presets.length <= 6;
       box('[data-more]').textContent = showAll ? 'Show fewer treatments' : 'See all '+presets.length+' treatments';

@@ -84,7 +84,8 @@
     const priceTag=(o={})=>{
       const per=o.per==='month'?'/mo':o.per==='year'?'/yr':'';
       if(o.priceKind==='own')return o.amount!=null?{big:money(o.amount),small:'your price'}:{big:'Yours',small:'your product'};
-      if(o.amount!=null&&o.priceKind==='retail')return {big:money(o.amount),small:'retail · pro rate'};
+      /* Build 236 (the founder: "it should say an est"): a retail price that was read is her estimate, and says so. */
+      if(o.amount!=null&&o.priceKind==='retail')return {big:money(o.amount)+' est.',small:'retail price'};
       if(o.amount!=null&&o.priceKind==='wholesale')return {big:money(o.amount)+per,small:'pro price'};
       if(o.amount!=null&&['regular','promo'].includes(o.priceKind))return {big:money(o.amount)+per,small:o.priceKind==='promo'?'promo price':'listed price'};
       if(o.priceKind==='account')return {big:'Pro price',small:'with account',ask:true};

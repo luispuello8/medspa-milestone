@@ -16,6 +16,37 @@
   },
   "builds": [
     {
+      "build": 236,
+      "date": "2026-12-12",
+      "by": "Claude",
+      "engine": "1.8.51",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "Services: her skin focus leads and the product card is calm; Add a service opens clean",
+      "review": "founder",
+      "whatsNew": [
+        "Services, Facials: the pill row is now her skin focus. On a phone: All, Acne, Hydration, Wrinkles, then the filter button. A wider screen adds Brightening. The filter button still opens every focus and every product type.",
+        "A product type picked behind the filter button shows as a small \"Type Masks\" pill that one tap clears.",
+        "The product card is calmer. The name runs across the top with its one line, then her niche pill (\"Barrier Restore · Cleansers\"), then the price alone at the foot. The plus sits half way down the right edge.",
+        "A retail price we read now says \"est.\", like \"$37 est. retail price\". A price the maker shows only with an account reads \"Pro price with account\". No number is made up.",
+        "\"Illustration only\" is off the card. It still shows in the product's notes, one tap away, next to the link to the maker's own page.",
+        "My Menu, Add a service: the sheet opens clean. A treatment already on her menu is no longer drawn as picked. It sits after the ones she can still add, with a quiet \"On your menu\"."
+      ],
+      "known": [
+        "Engine, guide, library and plan format are unchanged. Nothing new is saved.",
+        "The 53 products whose maker shows prices only with an account (Circadia, Skin Script, DermaplanePro) still have no number. That is on purpose.",
+        "On a phone narrower than 375 px the row shows All and two focuses, so every name stays whole.",
+        "A tap on a treatment already on her menu, inside Add a service, still asks before taking it off. That is unchanged.",
+        "The sales page pictures still show the older card. They get retaken once the MVP screens are final."
+      ],
+      "toTest": [
+        "Services, Facials, Hybrid facial: the row reads All, Acne, Hydration, Wrinkles and the filter button, all in view. Tap Wrinkles.",
+        "Open Face Reality: each card shows the name across the top, the niche pill, and \"$37 est. retail price\" at the foot with the plus on the right.",
+        "Open Circadia: cards read \"Pro price with account\". Tap a card: its notes show \"Illustration only\" and \"Official product page\".",
+        "My Menu, Add a service, with one treatment on your menu: nothing is ticked. Add another, open the sheet again: still nothing ticked."
+      ]
+    },
+    {
       "build": 235,
       "date": "2026-12-12",
       "by": "Claude",

@@ -1503,26 +1503,33 @@ button.fd-filter-icon {flex:none;margin-left:auto;padding:0;cursor:pointer;borde
 .mmv-dir-line strong {font-weight:650;color:#342d2b;}
 @media(min-width:900px) {.mmv-dir > .mmv-status-card {flex:1 1 auto;}}
 
-/* Build 233 (the founder's Option B, the corner price tag): a product's price is a tag beside the plus, so prices line up down
-   the column; one line under the name says what the product is for; its pill pairs the type with its leading skin focus. */
-.fd-items .fd-catalog-card.fd-card-b,.fd-equipment .fd-catalog-card.fd-card-b {grid-template-columns:minmax(0,1fr) auto 44px;column-gap:2px;row-gap:0;}
-.fd-card-b > .fd-inspect {grid-column:1;grid-row:1 / span 2;align-self:stretch;align-items:flex-start;}
-.fd-card-b > .fd-price-tag {grid-column:2;grid-row:1;align-self:end;justify-self:end;}
-.fd-card-b > .fd-plus {grid-column:3;grid-row:1;align-self:end;}
-.fd-card-b > .fd-price-note {grid-column:2 / 4;grid-row:2;align-self:start;justify-self:end;padding:1px 7px 0 0;font:500 10px/1.25 var(--sans);color:var(--ink-2);white-space:nowrap;}
-.fd-card-b > .fd-tags {grid-row:3;}
+/* Build 233 (the founder's Option B): one line under the name says what the product is for, and its pill names its leading
+   skin focus with its type. Build 236 (the founder, on a card that read as cluttered: "the title needs to stretch across the
+   top", then "the plus symbol in the middle with the money on the bottom"): the picture, name and line; her niche pill; the
+   price alone at the foot, so prices still line up down the column; the plus half way down the right edge. */
+.fd-items .fd-catalog-card.fd-card-b,.fd-equipment .fd-catalog-card.fd-card-b {grid-template-columns:minmax(0,1fr) 44px;column-gap:6px;row-gap:4px;padding:7px 8px 10px 7px;}
+.fd-card-b > .fd-inspect {grid-column:1;grid-row:1;align-items:flex-start;}
+.fd-card-b > .fd-tags {grid-column:1;grid-row:2;}
+.fd-card-b > .fd-price-tag {grid-column:1;grid-row:3;justify-self:start;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;padding:2px 0 0 6px;}
+.fd-card-b > .fd-plus {grid-column:2;grid-row:1 / span 3;align-self:center;}
 .fd-card-b .fd-tile-copy {align-content:start;}
 .fd-card-b .fd-tile-line {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font:400 12.5px/1.4 var(--sans);color:var(--ink-2);}
-.fd-price-tag b {display:block;padding:6px 10px;border-radius:99px;background:#F3EBE2;color:#3a2c31;font:700 14.5px/1.1 var(--sans);white-space:nowrap;}
-.fd-price-tag.is-ask b {background:#FBF0D9;color:#6a4a14;font-size:12.5px;}
+.fd-price-tag b {font:700 17px/1.2 var(--sans);color:#3a2c31;white-space:nowrap;}
+.fd-price-tag .fd-price-note {font:500 12px/1.2 var(--sans);color:var(--ink-2);white-space:nowrap;}
+.fd-price-tag.is-ask b {font-weight:650;font-size:14px;color:#5f524c;}
 @media (min-width:900px) {
-  .fd-card-b > .fd-inspect {align-items:center;}
-  .fd-price-tag b {font-size:16px;padding:7px 12px;}
-  .fd-card-b > .fd-price-note {font-size:11px;}
+  .fd-price-tag b {font-size:18px;}
   .fd-card-b .fd-tile-line {font-size:13.5px;}
 }
-/* Her skin focus: a dot on the filter button while one is on, and a small pill that names it and clears it. */
-.fd-filter-icon.has-focus::after {content:'';position:absolute;top:6px;right:6px;width:10px;height:10px;border-radius:50%;background:#541E32;box-shadow:0 0 0 2px #f8edf0;}
+/* Build 236: her skin focus is the row. A product type she picked behind the filter button shows as a dot on the button
+   and a small pill that names it and clears it. */
+/* On a phone the focus row holds four pills and the filter button (the founder: "you can do 4 like anti aging then filter"):
+   the pills sit a little closer, still a full 44px tap and whole names. */
+@media (max-width:479px) {
+  :is(#app,#layers) [data-category-filter].fd-by-focus {gap:clamp(4px,1.3vw,8px);}
+  :is(#app,#layers) [data-category-filter].fd-by-focus > button:not(.fd-filter-icon) {padding-inline:clamp(8px,2.3vw,14px);font-size:clamp(12.5px,3.35vw,14px);}
+}
+.fd-filter-icon.has-type::after {content:'';position:absolute;top:6px;right:6px;width:10px;height:10px;border-radius:50%;background:#541E32;box-shadow:0 0 0 2px #f8edf0;}
 .fd-focus-on {display:inline-flex;align-items:center;gap:7px;justify-self:start;width:auto;min-height:36px;margin:8px 0 0;padding:5px 6px 5px 13px;border:1px solid #dcc2ca;border-radius:99px;background:#fbf1f3;color:#5b2740;font:500 12.5px/1.2 var(--sans);cursor:pointer;}
 .fd-focus-on strong {font-weight:700;}
 .fd-focus-on i {display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;color:#82465d;font:500 16px/1 var(--sans);font-style:normal;}

@@ -192,6 +192,9 @@
 .md-add .md-names button[data-name]{position:relative}
 .md-add .md-names button[data-name] span{min-width:0;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
 .md-add .md-names button[data-name][aria-pressed=true]:after{content:'✓';position:absolute;left:27px;top:2px;width:17px;height:17px;border-radius:50%;background:#335446;color:#fff;font:700 10px/17px var(--sans);text-align:center}
+/* Build 236: a treatment already on her menu sits quietly after the ones she can still add. It is not drawn as picked. */
+.md-add .md-names button[data-name][data-saved]{background:#f5f0e7;border-color:#ded5c5;color:#6a6152}
+.md-add .md-names button[data-name][data-saved]>i{opacity:.78}
 .md-add .md-preset-note{display:block;margin-top:9px;color:#6a6152;font:400 .8rem/1.45 var(--sans)}
 .md-add .md-money{display:flex;align-items:baseline;gap:6px;border-bottom:1px solid #b8ae97}
 .md-add .md-money:before{content:'$';font:500 1rem var(--sans);color:#5c574c}

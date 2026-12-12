@@ -3221,6 +3221,34 @@ Lu: "cut lock ... greyscale them ... guided to click the Ultra Gentle and add it
 - **Example bills and closing card** (`companion/demo-guide.js`, new): `G.setCost` as her own estimates (rent 1200/mo, insurance 720/yr, license renewals 120/yr, website 16/mo; utilities skipped) once per demo; when the Money candle lights, a card from `G.profits` (treatment, price, minutes, leaves, breakEvenPerWeek, fixedMonthly) plus catalog counts, and `{ev:'done'}` to the page.
 - **/start**: `#try-done` shows her result under the app; the "dozen places" section (`.dz`, `#one-plan`) replaces Section 2 (One calm workspace) and Section 4 (the spreadsheet comparison); tracking demo-done, buy-dozen.
 
+### Claude | Build 236: Services, her skin focus leads and a calm product card; Add a service opens clean (December 12)
+
+**Engine 1.8.51, guide 51, library 20, plan format 15: all unchanged. Nothing new is saved.**
+
+**Why.** Lu, on the Facials shelf and on Add a service, in Lu's own words through the day: "niche should be leading not cleanser enzymes mask"; "why does everything say pro price when it should say an EST"; "dont use 60 we have links we can really help them with"; "we already had all these prices done and for those you need an account"; "you dont have to build a link per say. as its gonna look messy"; "look how cluttered this is", "the title needs to stretch across the top", "illustration only needs to be removed", "Services can have a link to the product but only if they click the card"; "on the phone you can do 4 like anti aging then filter", "the plus symbol in the middle with the money on the bottom"; and the bug "services always has thing auto selected for me ... if i finish a service it should reset". These are your screens, so here is exactly what moved.
+
+**What changed.**
+
+- **`public/companion/facial-discovery.js`, `skincare()`**: when the shelf has any skin focus, the main pill row is the focus, not the product type. Order: Acne, Hydration, Wrinkles, Brightening, Barrier Restore. Room: All plus three on a phone, All plus two under 375 px, All plus four from 480 px. The focus she is on always shows; a long name she picked in the sheet (Brightening, Barrier Restore) takes the room of two on a phone. A product type she picked in the sheet shows as a "Type Masks ×" pill and a dot on the filter button. A shelf with no focus recorded (Christina today) keeps its row of types. The sheet "Product focus & type" is untouched.
+- **`public/companion/facial-discovery.js`, `catalogCard()` (the Option B card only)**: order is now notes button (picture, maker, name, one line), then the pill row, then the price, then the plus. The `fd-art-caption` line ("Illustration only") is no longer on this card. The pill leads with the niche: "Barrier Restore · Cleansers". No link was added to the card.
+- **`public/companion/candle-01.css`**: the Option B block is rewritten for that order: the price is the last row (`.fd-price-tag`, plain bold number with its small note beside it, no pill background), and the plus spans the card and sits half way down the right edge. A phone-only rule lets four pills and the filter button fit (a little less padding, 12.5 to 14 px type, still 44 px tall). `.has-focus` on the filter button is now `.has-type`.
+- **`public/companion/components.js`, `priceTag()`**: a read retail price returns `{big:'$37 est.', small:'retail price'}` (it was `$37` and "retail · pro rate"). Account, quote and unknown are unchanged: no number. `offerPrice()` (the notes sheet sentence, "Professional login for pricing") is unchanged.
+- **`public/companion/candle-01.js`**: `setFocus(value)` (one place that sets the focus from the row or the sheet and drops a product type the new focus does not have).
+- **`public/companion/menu-quick-add.js`, `openTreatment()` `renderFamily()`**: a treatment already on her menu is drawn with `aria-pressed="false"` and sorted after the ones she can still add. It keeps `data-saved`, its "On your menu" line, and the same tap (the "Take it off your menu?" question). Only the treatment she is on right now is drawn as picked. **`menu-finish.css`**: a quiet style for `[data-saved]`.
+
+**What I built and took out again the same day (not in this build).** An engine estimate for no-price products (the middle retail price of like products, "$60 est. · typical mask"): Lu said "dont use 60". Then a link on every no-price card and a banner on the maker's shelf: Lu said it would look messy and the link belongs behind the card. Neither shipped. The engine is exactly Build 235's.
+
+**Where I did not follow your note.** Your Build 233 note asked to keep the top pills as product types. Lu's own words above override that for shelves that have a focus.
+
+**For you.**
+
+1. The 53 account-only products (Circadia 33, Skin Script 17, DermaplanePro 3) stay without a number. Lu: "for those you need an account". Please do not send estimates for them. The account help already lives in Vendors (No, Pending, Yes and the maker's portal link).
+2. The focus name on the pill is the library's "Wrinkles". Lu said "anti aging" out loud. If you want the name changed, it is one word in `components.js` `focusLabel`, and "Anti-aging" is too long for four pills on a 375 px phone.
+3. Christina has no focus tags, so its row is still product types. Focus tags for Christina (your R02) will switch it over with no code change.
+4. Your PR #100 (supplies list and 12 thumbnails) is based on Build 235 and is not merged by this build. I will merge it with the Supplies screen.
+
+**Checked.** Unit: `tests/shelf-236.test.mjs` (6). Browser, worktree and then live, at 360, 390 and 1280: the row, every card on Face Reality, Circadia and the Acne list (no link, no caption, price at the foot, plus half way down and clear of the words, nothing outside its card), the notes sheet, the type pill, the plus still adds. Add a service at 390 and 1280: opens clean, still clean after finishing a second service, a pick shows as picked only while she is on it, a tap on a saved one still asks.
+
 ### Claude | Build 235: My Suite, four tiles at the top and My Opening Binder (December 12)
 
 **Engine 1.8.51, guide 51, library 20, plan format 15: all unchanged. Nothing new is saved.**

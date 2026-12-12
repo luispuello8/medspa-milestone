@@ -76,6 +76,12 @@ function collectOwnProduct(service,form){
     the current one checked. It replaces the browser's own dropdowns (the founder, December 2). */
 /* Build 233: a sheet may lead with a second, shorter choice as pills (her skin focus over the product types). `top` is
     { label, listLabel, options, current, onPick }; a tap on a pill is a choice like any row: it closes the sheet. */
+/* Her skin focus on the Facials shelf (the row's pills and the sheet's pills both land here). The type she had picked
+   stays when the new focus still has products of that type; otherwise she starts from every type. */
+function setFocus(value){
+ filter.focus=value;filter.batch=1;
+ if(filter.category && !facial.pickerOptions(M.vision(),filter).types.some(t=>t.id===filter.category))filter.category='';
+}
 function choose(title,options,current,onPick,top){
  const pills=top?'<div class="mm-choice-top"><p class="mm-choice-label">'+C.e(top.label)+'</p><div class="mm-choice-pills" role="group" aria-label="'+C.e(top.label)+'">'+top.options.map(o=>
   '<button type="button" data-top-choice="'+C.e(o.id)+'" aria-pressed="'+(o.id===top.current)+'">'+C.e(o.label)+'</button>').join('')+'</div></div><h3 class="mm-choice-list-label">'+C.e(top.listLabel)+'</h3>':'';
@@ -790,10 +796,10 @@ layer.addEventListener('click',ev=>{
  if(!b||b.disabled||!page?.contains(b)||busy)return;
  const cmd=b.dataset.vAction,id=b.dataset.vId||'';
  if(stage==='offerings' && cmd==='review')reviewSection='pricing';
- /* Build 233: the pill that shows her skin focus clears it. */
+ /* Build 236: a pill in the row is her skin focus. A type she had picked stays only if that focus has it. */
  if(stage==='facialDiscovery' && cmd==='facial-focus'){
-  filter.focus=id;filter.batch=1;redraw();
-  page.querySelector('.fd-filter-icon')?.focus({preventScroll:true});return;
+  setFocus(id);redraw();
+  page.querySelector('.fd-type-options [aria-pressed=true]')?.focus({preventScroll:true});return;
  }
  if(stage==='facialDiscovery' && cmd==='facial-tag'){
   filter.category=id;filter.batch=1;redraw();
@@ -1163,9 +1169,8 @@ layer.addEventListener('click',ev=>{
    filter.batch=1;redraw();
    page.querySelector(brands?'[data-v-action="brand-pick"],.fd-brand':'.fd-type-options [aria-pressed=true]')?.focus({preventScroll:true});
   },withFocus?{label:'Skin focus',listLabel:'Product type',options:options.focuses,current:options.focus,onPick:value=>{
-   /* A new focus starts from every type: the type she had may not exist in it. */
-   filter.focus=value;filter.category='';filter.batch=1;redraw();
-   page.querySelector('.fd-filter-icon')?.focus({preventScroll:true});
+   setFocus(value);redraw();
+   page.querySelector('.fd-type-options [aria-pressed=true]')?.focus({preventScroll:true});
   }}:null);return;
  }
  if(cmd==='intent'){
