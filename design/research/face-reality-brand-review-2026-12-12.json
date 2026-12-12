@@ -1,0 +1,741 @@
+{
+  "schemaVersion": 1,
+  "brand": "brand:face-reality",
+  "baseline": "a2d389837c4e9ec5d00ce08dd5403bda2fb6702f",
+  "asOf": "2026-12-12",
+  "status": "research_intake_pending_review",
+  "counts": {
+    "items": 30,
+    "exactPageReads": 30,
+    "proposedBoth": 13,
+    "roleHeld": 17,
+    "wholesalePrices": 0
+  },
+  "records": [
+    {
+      "id": "prod:face-reality-ultra-gentle-cleanser",
+      "sourceId": "src:face-reality-ultra-gentle-cleanser",
+      "sourcePage": "https://facerealityskincare.com/products/ultra-gentle-cleanser?variant=19895980425305",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Sulfate-free gel cleanser for everyday face and body washing.",
+      "existingFocus": [
+        "acne"
+      ],
+      "focus": [
+        "acne"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Exact product appears in the maker's Backbar collection and its consumer product page documents a retail presentation. This is a product-line role, not verification of pack-specific wholesale price.",
+      "usageRoleSources": [
+        "https://facerealityskincare.com/collections/backbar",
+        "https://facerealityskincare.com/products/ultra-gentle-cleanser?variant=19895980425305"
+      ],
+      "evidenceParaphrase": "Maker's cleanser page and its usage notes identify acne-prone skin and a mild sulfate-free gel.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Public price on the consumer product page is not a verified professional quote."
+    },
+    {
+      "id": "prod:face-reality-barrier-balance-creamy-cleanser",
+      "sourceId": "src:face-reality-barrier-balance-creamy-cleanser",
+      "sourcePage": "https://facerealityskincare.com/products/barrier-balance-creamy-cleanser?variant=42808571756683",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Creamy cleanser with amino acid surfactants and prebiotics.",
+      "existingFocus": [
+        "barrier",
+        "acne"
+      ],
+      "focus": [
+        "barrier",
+        "hydration"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Exact product appears in the maker's Backbar collection and its consumer product page documents a retail presentation. This is a product-line role, not verification of pack-specific wholesale price.",
+      "usageRoleSources": [
+        "https://facerealityskincare.com/collections/backbar",
+        "https://facerealityskincare.com/products/barrier-balance-creamy-cleanser?variant=42808571756683"
+      ],
+      "evidenceParaphrase": "Maker positions this around moisture, microbiome and barrier support, not acne treatment.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Public price on the consumer product page is not a verified professional quote."
+    },
+    {
+      "id": "prod:face-reality-active-clarity-gel-cleanser",
+      "sourceId": "src:face-reality-active-clarity-gel-cleanser",
+      "sourcePage": "https://facerealityskincare.com/products/active-clarity-gel-cleanser?variant=50528667107467",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Gel cleanser with 2% salicylic acid, AHAs and prebiotics.",
+      "existingFocus": [
+        "acne"
+      ],
+      "focus": [
+        "acne"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Exact product appears in the maker's Backbar collection and its consumer product page documents a retail presentation. This is a product-line role, not verification of pack-specific wholesale price.",
+      "usageRoleSources": [
+        "https://facerealityskincare.com/collections/backbar",
+        "https://facerealityskincare.com/products/active-clarity-gel-cleanser?variant=50528667107467"
+      ],
+      "evidenceParaphrase": "Maker targets oily, acne-prone skin and names 2% salicylic acid.",
+      "reviewNote": "Retail size is supplied through certified professionals, not direct online sales.",
+      "wholesale": null,
+      "wholesaleEvidence": "Public price on the consumer product page is not a verified professional quote."
+    },
+    {
+      "id": "prod:face-reality-antioxidant-scrub",
+      "sourceId": "src:face-reality-antioxidant-scrub",
+      "sourcePage": "https://facerealityskincare.com/products/antioxidant-scrub?variant=41394079924363",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Sulfate-free face and body scrub with cellulose beads.",
+      "existingFocus": [
+        "acne"
+      ],
+      "focus": [
+        "general"
+      ],
+      "usageRole": null,
+      "usageRoleEvidence": "Retail presentation is documented; exact backbar eligibility remains unresolved. Do not infer retail-only or backbar-only from sales-channel restrictions.",
+      "usageRoleSources": [
+        "https://facerealityskincare.com/products/antioxidant-scrub?variant=41394079924363"
+      ],
+      "evidenceParaphrase": "Current maker description emphasizes physical exfoliation and texture, not a specific acne indication.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Public price on the consumer product page is not a verified professional quote."
+    },
+    {
+      "id": "prod:face-reality-mandelic-face-and-body-scrub",
+      "sourceId": "src:face-reality-mandelic-face-and-body-scrub",
+      "sourcePage": "https://facerealityskincare.com/products/mandelic-face-and-body-scrub?variant=41394079858827",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Face and body scrub with L-mandelic acid and cellulose beads.",
+      "existingFocus": [
+        "acne"
+      ],
+      "focus": [
+        "brightening"
+      ],
+      "usageRole": null,
+      "usageRoleEvidence": "Retail presentation is documented; exact backbar eligibility remains unresolved. Do not infer retail-only or backbar-only from sales-channel restrictions.",
+      "usageRoleSources": [
+        "https://facerealityskincare.com/products/mandelic-face-and-body-scrub?variant=41394079858827"
+      ],
+      "evidenceParaphrase": "Maker describes chemical and physical exfoliation for dull surface skin; old acne tag is not supported by current description.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Public price on the consumer product page is not a verified professional quote."
+    },
+    {
+      "id": "prod:face-reality-hydracalm-mask",
+      "sourceId": "src:face-reality-hydracalm-mask",
+      "sourcePage": "https://facerealityskincare.com/products/hydracalm-mask?variant=41394079563915",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Hydrating gel-cream mask with agave and sodium hyaluronate.",
+      "existingFocus": [
+        "acne"
+      ],
+      "focus": [
+        "hydration"
+      ],
+      "usageRole": null,
+      "usageRoleEvidence": "Retail presentation is documented; exact backbar eligibility remains unresolved. Do not infer retail-only or backbar-only from sales-channel restrictions.",
+      "usageRoleSources": [
+        "https://facerealityskincare.com/products/hydracalm-mask?variant=41394079563915"
+      ],
+      "evidenceParaphrase": "Maker names dry and dehydrated skin and moisture support.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Public price on the consumer product page is not a verified professional quote."
+    },
+    {
+      "id": "prod:face-reality-soothing-clay-mask",
+      "sourceId": "src:face-reality-soothing-clay-mask",
+      "sourcePage": "https://facerealityskincare.com/products/soothing-clay-mask?variant=41394079465611",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Creamy clay mask with bentonite, kaolin, illite and charcoal.",
+      "existingFocus": [
+        "acne"
+      ],
+      "focus": [
+        "general"
+      ],
+      "usageRole": null,
+      "usageRoleEvidence": "Retail presentation is documented; exact backbar eligibility remains unresolved. Do not infer retail-only or backbar-only from sales-channel restrictions.",
+      "usageRoleSources": [
+        "https://facerealityskincare.com/products/soothing-clay-mask?variant=41394079465611"
+      ],
+      "evidenceParaphrase": "Maker focuses on oil and shine rather than explicitly on acne; retain general rather than infer treatment.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Public price on the consumer product page is not a verified professional quote."
+    },
+    {
+      "id": "prod:face-reality-8-l-mandelic-serum",
+      "sourceId": "src:face-reality-8-l-mandelic-serum",
+      "sourcePage": "https://facerealityskincare.com/products/8-mandelic-serum?variant=41394080055435",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "8% L-mandelic exfoliating serum for dull, uneven-looking skin.",
+      "existingFocus": [
+        "acne"
+      ],
+      "focus": [
+        "brightening"
+      ],
+      "usageRole": null,
+      "usageRoleEvidence": "Retail presentation is documented; exact backbar eligibility remains unresolved. Do not infer retail-only or backbar-only from sales-channel restrictions.",
+      "usageRoleSources": [
+        "https://facerealityskincare.com/products/8-mandelic-serum?variant=41394080055435"
+      ],
+      "evidenceParaphrase": "Current description targets dullness, texture and tone; no explicit acne focus found.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Public price on the consumer product page is not a verified professional quote."
+    },
+    {
+      "id": "prod:face-reality-salicylic-serum",
+      "sourceId": "src:face-reality-salicylic-serum",
+      "sourcePage": "https://facerealityskincare.com/products/salicylic-serum?variant=41394079400075",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Lightweight salicylic and lactic acid exfoliating serum.",
+      "existingFocus": [
+        "acne"
+      ],
+      "focus": [
+        "acne",
+        "brightening"
+      ],
+      "usageRole": null,
+      "usageRoleEvidence": "Retail presentation is documented; exact backbar eligibility remains unresolved. Do not infer retail-only or backbar-only from sales-channel restrictions.",
+      "usageRoleSources": [
+        "https://facerealityskincare.com/products/salicylic-serum?variant=41394079400075"
+      ],
+      "evidenceParaphrase": "Product page title names acne-prone skin; benefits describe pore clearing and brighter appearance.",
+      "reviewNote": "Sold through certified professionals. Backbar versus retail role remains unresolved.",
+      "wholesale": null,
+      "wholesaleEvidence": "Public price on the consumer product page is not a verified professional quote."
+    },
+    {
+      "id": "prod:face-reality-hydrabalance",
+      "sourceId": "src:face-reality-hydrabalance",
+      "sourcePage": "https://facerealityskincare.com/products/hydrabalance?variant=19895979540569",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Lightweight hydrating gel for oily and combination skin.",
+      "existingFocus": [
+        "acne"
+      ],
+      "focus": [
+        "hydration"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Exact product appears in the maker's Backbar collection and its consumer product page documents a retail presentation. This is a product-line role, not verification of pack-specific wholesale price.",
+      "usageRoleSources": [
+        "https://facerealityskincare.com/collections/backbar",
+        "https://facerealityskincare.com/products/hydrabalance?variant=19895979540569"
+      ],
+      "evidenceParaphrase": "Maker describes hydration and oil balance as its main purpose.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Public price on the consumer product page is not a verified professional quote."
+    },
+    {
+      "id": "prod:face-reality-clearderma-moisturizer",
+      "sourceId": "src:face-reality-clearderma-moisturizer",
+      "sourcePage": "https://facerealityskincare.com/products/clearderma-moisturizer?variant=41394079891595",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Lightweight moisturizer for hydration and antioxidant care.",
+      "existingFocus": [
+        "acne"
+      ],
+      "focus": [
+        "hydration",
+        "acne"
+      ],
+      "usageRole": null,
+      "usageRoleEvidence": "Retail presentation is documented; exact backbar eligibility remains unresolved. Do not infer retail-only or backbar-only from sales-channel restrictions.",
+      "usageRoleSources": [
+        "https://facerealityskincare.com/products/clearderma-moisturizer?variant=41394079891595"
+      ],
+      "evidenceParaphrase": "Maker expressly positions moisturizer for hydration and acne-prone skin; omit outdated benzoyl peroxide claim.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Public price on the consumer product page is not a verified professional quote."
+    },
+    {
+      "id": "prod:face-reality-cran-peptide-cream",
+      "sourceId": "src:face-reality-cran-peptide-cream",
+      "sourcePage": "https://facerealityskincare.com/products/cran-peptide-cream?variant=20756032061529",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Rich moisturizing cream with peptides and antioxidants.",
+      "existingFocus": [
+        "acne"
+      ],
+      "focus": [
+        "hydration",
+        "acne"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Exact product appears in the maker's Backbar collection and its consumer product page documents a retail presentation. This is a product-line role, not verification of pack-specific wholesale price.",
+      "usageRoleSources": [
+        "https://facerealityskincare.com/collections/backbar",
+        "https://facerealityskincare.com/products/cran-peptide-cream?variant=20756032061529"
+      ],
+      "evidenceParaphrase": "Maker describes dry skin and expressly positions moisturizer as acne-safe.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Public price on the consumer product page is not a verified professional quote."
+    },
+    {
+      "id": "prod:face-reality-daily-spf-30-plus",
+      "sourceId": "src:face-reality-daily-spf-30-plus",
+      "sourcePage": "https://facerealityskincare.com/products/daily-spf-30-plus?variant=43013423366283",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Lightweight broad-spectrum SPF 30 sunscreen.",
+      "existingFocus": [
+        "acne"
+      ],
+      "focus": [
+        "acne"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Exact product appears in the maker's Backbar collection and its consumer product page documents a retail presentation. This is a product-line role, not verification of pack-specific wholesale price.",
+      "usageRoleSources": [
+        "https://facerealityskincare.com/collections/backbar",
+        "https://facerealityskincare.com/products/daily-spf-30-plus?variant=43013423366283"
+      ],
+      "evidenceParaphrase": "Maker specifically positions sunscreen for acne-prone skin and lists broad-spectrum SPF 30.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Public price on the consumer product page is not a verified professional quote."
+    },
+    {
+      "id": "prod:face-reality-sulfur-spot-treatment",
+      "sourceId": "src:face-reality-sulfur-spot-treatment",
+      "sourcePage": "https://facerealityskincare.com/products/sulfur-spot-treatment?variant=31556263116939",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "6% sulfur acne spot treatment in a lightweight gel.",
+      "existingFocus": [
+        "acne"
+      ],
+      "focus": [
+        "acne"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Exact product appears in the maker's Backbar collection and its consumer product page documents a retail presentation. This is a product-line role, not verification of pack-specific wholesale price.",
+      "usageRoleSources": [
+        "https://facerealityskincare.com/collections/backbar",
+        "https://facerealityskincare.com/products/sulfur-spot-treatment?variant=31556263116939"
+      ],
+      "evidenceParaphrase": "Maker lists sulfur 6% as active ingredient and current inflamed blemishes as intended use.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Public price on the consumer product page is not a verified professional quote."
+    },
+    {
+      "id": "prod:face-reality-brighten-c-mask",
+      "sourceId": "src:face-reality-brighten-c-mask",
+      "sourcePage": "https://facerealityskincare.com/products/brighten-c-mask",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Creamy vitamin C mask for dull, uneven-looking skin.",
+      "existingFocus": [
+        "acne"
+      ],
+      "focus": [
+        "brightening"
+      ],
+      "usageRole": null,
+      "usageRoleEvidence": "Retail presentation is documented; exact backbar eligibility remains unresolved. Do not infer retail-only or backbar-only from sales-channel restrictions.",
+      "usageRoleSources": [
+        "https://facerealityskincare.com/products/brighten-c-mask"
+      ],
+      "evidenceParaphrase": "Maker positions the mask for uneven tone, discoloration and radiance.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Public price on the consumer product page is not a verified professional quote."
+    },
+    {
+      "id": "prod:face-reality-age-adaptive-clearing-serum",
+      "sourceId": "src:face-reality-age-adaptive-clearing-serum",
+      "sourcePage": "https://facerealityskincare.com/products/age-adaptive-clearing-serum",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Retinoid and acid serum for acne-prone, aging skin.",
+      "existingFocus": [
+        "aging"
+      ],
+      "focus": [
+        "acne",
+        "aging"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Exact product appears in the maker's Backbar collection and its consumer product page documents a retail presentation. This is a product-line role, not verification of pack-specific wholesale price.",
+      "usageRoleSources": [
+        "https://facerealityskincare.com/collections/backbar",
+        "https://facerealityskincare.com/products/age-adaptive-clearing-serum"
+      ],
+      "evidenceParaphrase": "Maker explicitly targets acne-prone aging skin; names mandelic, lactic and salicylic acids with retinoid technology.",
+      "reviewNote": "Listed in both collections; client access through certified professionals.",
+      "wholesale": null,
+      "wholesaleEvidence": "Public price on the consumer product page is not a verified professional quote."
+    },
+    {
+      "id": "prod:face-reality-brilliant-defense-spf-50",
+      "sourceId": "src:face-reality-brilliant-defense-spf-50",
+      "sourcePage": "https://facerealityskincare.com/products/brilliant-defense-spf-50",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Broad-spectrum SPF 50 sunscreen with a brightening blend.",
+      "existingFocus": [
+        "brightening"
+      ],
+      "focus": [
+        "brightening",
+        "aging"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Exact product appears in the maker's Backbar collection and its consumer product page documents a retail presentation. This is a product-line role, not verification of pack-specific wholesale price.",
+      "usageRoleSources": [
+        "https://facerealityskincare.com/collections/backbar",
+        "https://facerealityskincare.com/products/brilliant-defense-spf-50"
+      ],
+      "evidenceParaphrase": "Maker targets discoloration and visible aging, with SPF 50.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Public price on the consumer product page is not a verified professional quote."
+    },
+    {
+      "id": "prod:face-reality-powermineral-spf-50",
+      "sourceId": "src:face-reality-powermineral-spf-50",
+      "sourcePage": "https://facerealityskincare.com/products/powermineral-spf-50",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Mineral SPF 50 sunscreen with moisturizing ingredients.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "barrier",
+        "hydration"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Exact product appears in the maker's Backbar collection and its consumer product page documents a retail presentation. This is a product-line role, not verification of pack-specific wholesale price.",
+      "usageRoleSources": [
+        "https://facerealityskincare.com/collections/backbar",
+        "https://facerealityskincare.com/products/powermineral-spf-50"
+      ],
+      "evidenceParaphrase": "Maker explicitly describes moisture and barrier support as differentiators.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Public price on the consumer product page is not a verified professional quote."
+    },
+    {
+      "id": "prod:face-reality-barrier-care-gel-cream",
+      "sourceId": "src:face-reality-barrier-care-gel-cream",
+      "sourcePage": "https://facerealityskincare.com/products/barrier-care-gel-cream",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Gel cream with ceramides, squalane and essential lipids.",
+      "existingFocus": [
+        "barrier",
+        "hydration"
+      ],
+      "focus": [
+        "barrier",
+        "hydration"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Exact product appears in the maker's Backbar collection and its consumer product page documents a retail presentation. This is a product-line role, not verification of pack-specific wholesale price.",
+      "usageRoleSources": [
+        "https://facerealityskincare.com/collections/backbar",
+        "https://facerealityskincare.com/products/barrier-care-gel-cream"
+      ],
+      "evidenceParaphrase": "Maker identifies lipid and moisture support and the named ingredient groups.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Public price on the consumer product page is not a verified professional quote."
+    },
+    {
+      "id": "prod:face-reality-glowtone-corrective-serum",
+      "sourceId": "src:face-reality-glowtone-corrective-serum",
+      "sourcePage": "https://facerealityskincare.com/products/glowtone-corrective-serum",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Serum with azelaic acid and tranexamic acid for uneven tone.",
+      "existingFocus": [
+        "brightening"
+      ],
+      "focus": [
+        "brightening"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Exact product appears in the maker's Backbar collection and its consumer product page documents a retail presentation. This is a product-line role, not verification of pack-specific wholesale price.",
+      "usageRoleSources": [
+        "https://facerealityskincare.com/collections/backbar",
+        "https://facerealityskincare.com/products/glowtone-corrective-serum"
+      ],
+      "evidenceParaphrase": "Maker lists both ingredients and targets discoloration and dark spots.",
+      "reviewNote": "Listed in both collections; client access through certified professionals.",
+      "wholesale": null,
+      "wholesaleEvidence": "Public price on the consumer product page is not a verified professional quote."
+    },
+    {
+      "id": "prod:face-reality-hydraremedy-gel-serum",
+      "sourceId": "src:face-reality-hydraremedy-gel-serum",
+      "sourcePage": "https://facerealityskincare.com/products/hydraremedy-gel-serum",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Hydrating gel serum for dry or sensitive skin.",
+      "existingFocus": [
+        "acne"
+      ],
+      "focus": [
+        "hydration",
+        "barrier"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Exact product appears in the maker's Backbar collection and its consumer product page documents a retail presentation. This is a product-line role, not verification of pack-specific wholesale price.",
+      "usageRoleSources": [
+        "https://facerealityskincare.com/collections/backbar",
+        "https://facerealityskincare.com/products/hydraremedy-gel-serum"
+      ],
+      "evidenceParaphrase": "Maker primarily describes deep moisture and barrier support, especially for dry sensitive skin.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Public price on the consumer product page is not a verified professional quote."
+    },
+    {
+      "id": "prod:face-reality-antioxidant-peptide-serum",
+      "sourceId": "src:face-reality-antioxidant-peptide-serum",
+      "sourcePage": "https://facerealityskincare.com/products/antioxidant-peptide-face-serum",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Peptide and antioxidant serum for visible signs of aging.",
+      "existingFocus": [
+        "aging"
+      ],
+      "focus": [
+        "aging",
+        "brightening"
+      ],
+      "usageRole": null,
+      "usageRoleEvidence": "Retail presentation is documented; exact backbar eligibility remains unresolved. Do not infer retail-only or backbar-only from sales-channel restrictions.",
+      "usageRoleSources": [
+        "https://facerealityskincare.com/products/antioxidant-peptide-face-serum"
+      ],
+      "evidenceParaphrase": "Maker explicitly identifies fine lines, uneven tone and dullness.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Public price on the consumer product page is not a verified professional quote."
+    },
+    {
+      "id": "prod:face-reality-5-l-mandelic-serum",
+      "sourceId": "src:face-reality-5-l-mandelic-serum",
+      "sourcePage": "https://facerealityskincare.com/products/5-mandelic-serum",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "5% L-mandelic acid serum for dull, uneven-looking skin.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "brightening"
+      ],
+      "usageRole": null,
+      "usageRoleEvidence": "Retail presentation is documented; exact backbar eligibility remains unresolved. Do not infer retail-only or backbar-only from sales-channel restrictions.",
+      "usageRoleSources": [
+        "https://facerealityskincare.com/products/5-mandelic-serum"
+      ],
+      "evidenceParaphrase": "Maker describes exfoliation for dullness and tone at this concentration.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Public price on the consumer product page is not a verified professional quote."
+    },
+    {
+      "id": "prod:face-reality-5-glycolic-serum",
+      "sourceId": "src:face-reality-5-glycolic-serum",
+      "sourcePage": "https://facerealityskincare.com/products/5-glycolic-serum",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "5% glycolic acid exfoliating serum for dull skin.",
+      "existingFocus": [
+        "brightening"
+      ],
+      "focus": [
+        "brightening",
+        "aging"
+      ],
+      "usageRole": null,
+      "usageRoleEvidence": "Retail presentation is documented; exact backbar eligibility remains unresolved. Do not infer retail-only or backbar-only from sales-channel restrictions.",
+      "usageRoleSources": [
+        "https://facerealityskincare.com/products/5-glycolic-serum"
+      ],
+      "evidenceParaphrase": "Maker describes radiance, surface smoothing and firming.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Public price on the consumer product page is not a verified professional quote."
+    },
+    {
+      "id": "prod:face-reality-15-l-mandelic-serum",
+      "sourceId": "src:face-reality-15-l-mandelic-serum",
+      "sourcePage": "https://facerealityskincare.com/products/15-mandelic-serum",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "15% L-mandelic acid serum for dull, uneven-looking skin.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "brightening"
+      ],
+      "usageRole": null,
+      "usageRoleEvidence": "Retail presentation is documented; exact backbar eligibility remains unresolved. Do not infer retail-only or backbar-only from sales-channel restrictions.",
+      "usageRoleSources": [
+        "https://facerealityskincare.com/products/15-mandelic-serum"
+      ],
+      "evidenceParaphrase": "Maker identifies 15% concentration, exfoliation and uneven tone.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Public price on the consumer product page is not a verified professional quote."
+    },
+    {
+      "id": "prod:face-reality-11-l-mandelic-serum",
+      "sourceId": "src:face-reality-11-l-mandelic-serum",
+      "sourcePage": "https://facerealityskincare.com/products/11-mandelic-serum",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "11% L-mandelic acid serum for dull, uneven-looking skin.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "brightening"
+      ],
+      "usageRole": null,
+      "usageRoleEvidence": "Retail presentation is documented; exact backbar eligibility remains unresolved. Do not infer retail-only or backbar-only from sales-channel restrictions.",
+      "usageRoleSources": [
+        "https://facerealityskincare.com/products/11-mandelic-serum"
+      ],
+      "evidenceParaphrase": "Maker identifies 11% concentration, exfoliation and uneven tone.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Public price on the consumer product page is not a verified professional quote."
+    },
+    {
+      "id": "prod:face-reality-10-glycolic-serum",
+      "sourceId": "src:face-reality-10-glycolic-serum",
+      "sourcePage": "https://facerealityskincare.com/products/10-glycolic-serum",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "10% glycolic acid exfoliating serum for dull skin.",
+      "existingFocus": [
+        "brightening"
+      ],
+      "focus": [
+        "brightening",
+        "aging"
+      ],
+      "usageRole": null,
+      "usageRoleEvidence": "Retail presentation is documented; exact backbar eligibility remains unresolved. Do not infer retail-only or backbar-only from sales-channel restrictions.",
+      "usageRoleSources": [
+        "https://facerealityskincare.com/products/10-glycolic-serum"
+      ],
+      "evidenceParaphrase": "Maker describes radiance, surface smoothing and firming.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Public price on the consumer product page is not a verified professional quote."
+    },
+    {
+      "id": "prod:face-reality-retinal-b3-serum",
+      "sourceId": "src:face-reality-retinal-b3-serum",
+      "sourcePage": "https://facerealityskincare.com/products/vitamin-a-corrective-serum",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Retinal and niacinamide serum for blemishes and fine lines.",
+      "existingFocus": [
+        "acne"
+      ],
+      "focus": [
+        "acne",
+        "aging"
+      ],
+      "usageRole": null,
+      "usageRoleEvidence": "Retail presentation is documented; exact backbar eligibility remains unresolved. Do not infer retail-only or backbar-only from sales-channel restrictions.",
+      "usageRoleSources": [
+        "https://facerealityskincare.com/products/vitamin-a-corrective-serum"
+      ],
+      "evidenceParaphrase": "Maker identifies retinaldehyde and niacinamide, blemishes and wrinkles.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Public price on the consumer product page is not a verified professional quote."
+    },
+    {
+      "id": "prod:face-reality-retinol-peptide-serum",
+      "sourceId": "src:face-reality-retinol-peptide-serum",
+      "sourcePage": "https://facerealityskincare.com/products/vitamin-a-corrective-ii-serum",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Retinol and peptide serum for fine lines and uneven tone.",
+      "existingFocus": [
+        "aging"
+      ],
+      "focus": [
+        "aging",
+        "brightening"
+      ],
+      "usageRole": null,
+      "usageRoleEvidence": "Retail presentation is documented; exact backbar eligibility remains unresolved. Do not infer retail-only or backbar-only from sales-channel restrictions.",
+      "usageRoleSources": [
+        "https://facerealityskincare.com/products/vitamin-a-corrective-ii-serum"
+      ],
+      "evidenceParaphrase": "Maker's primary positioning names aging, fine lines and discoloration.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Public price on the consumer product page is not a verified professional quote."
+    },
+    {
+      "id": "prod:face-reality-mineral-matte-spf28",
+      "sourceId": "src:face-reality-mineral-matte-spf28",
+      "sourcePage": "https://facerealityskincare.com/products/ultimate-protection-spf28",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Broad-spectrum mineral SPF 28 sunscreen with a matte finish.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "general"
+      ],
+      "usageRole": null,
+      "usageRoleEvidence": "Retail presentation is documented; exact backbar eligibility remains unresolved. Do not infer retail-only or backbar-only from sales-channel restrictions.",
+      "usageRoleSources": [
+        "https://facerealityskincare.com/products/ultimate-protection-spf28"
+      ],
+      "evidenceParaphrase": "Maker names mineral sunscreen and matte finish; suitability wording does not establish an acne treatment purpose.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Public price on the consumer product page is not a verified professional quote."
+    }
+  ],
+  "notes": [
+    "Current product pages replace older marketing snippets where they conflict; focus represents manufacturer positioning, never efficacy or permission to perform a service.",
+    "Official Backbar collection supplies positive role evidence only. Absence from the current collection is not proof that a product is retail-only.",
+    "The maker's Acne Client Exclusive / For Professionals Only label is a sales-channel restriction; it does not on its own prove treatment-room-only use. Preserve the restriction in applicable notes.",
+    "No new SKU price, quantity, protocol or professional eligibility claims. Claude promotes only after independent schema and evidence checks."
+  ]
+}
