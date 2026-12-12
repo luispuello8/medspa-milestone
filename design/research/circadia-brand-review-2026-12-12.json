@@ -1,0 +1,678 @@
+{
+  "schemaVersion": 1,
+  "brand": "brand:circadia",
+  "baseline": "a2d389837c4e9ec5d00ce08dd5403bda2fb6702f",
+  "asOf": "2026-12-12",
+  "status": "research_intake_pending_promotion",
+  "counts": {
+    "canonical": 28,
+    "reviewed": 28,
+    "both": 7,
+    "backbar": 21,
+    "wholesaleVerified": 0
+  },
+  "records": [
+    {
+      "id": "prod:circadia-cocoa-enzyme-mask",
+      "sourceId": "src:circadia-cocoa-enzyme-mask",
+      "sourcePage": "https://circadia.com/products/cocoa-enzyme-mask-2-3-oz",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Cocoa enzyme exfoliating mask with papain and bromelain.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "acne"
+      ],
+      "usageRole": "backbar",
+      "usageRoleEvidence": "Maker identifies breakout-prone skin and professional size.",
+      "usageRoleSources": [
+        "https://circadia.com/products/cocoa-enzyme-mask-2-3-oz"
+      ],
+      "evidenceParaphrase": "Maker identifies breakout-prone skin and professional size.",
+      "reviewNote": "Backbar evidence is the maker's professional presentation or explicit treatment-room protocol, not proof that no retail presentation could exist.",
+      "wholesale": null,
+      "wholesaleEvidence": "Maker pricing requires professional login; no public price inferred."
+    },
+    {
+      "id": "prod:circadia-cocoa-enzyme-activator",
+      "sourceId": "src:circadia-cocoa-enzyme-activator",
+      "sourcePage": "https://circadia.com/products/cocoa-activator-8-oz",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Companion activator for the Cocoa Enzyme Mask.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "acne"
+      ],
+      "usageRole": "backbar",
+      "usageRoleEvidence": "Professional activator for the paired mask; focus reflects the paired system, not a standalone treatment claim.",
+      "usageRoleSources": [
+        "https://circadia.com/products/cocoa-activator-8-oz"
+      ],
+      "evidenceParaphrase": "Professional activator for the paired mask; focus reflects the paired system, not a standalone treatment claim.",
+      "reviewNote": "Backbar evidence is the maker's professional presentation or explicit treatment-room protocol, not proof that no retail presentation could exist.",
+      "wholesale": null,
+      "wholesaleEvidence": "Maker pricing requires professional login; no public price inferred."
+    },
+    {
+      "id": "prod:circadia-raspberry-enzyme-mask",
+      "sourceId": "src:circadia-raspberry-enzyme-mask",
+      "sourcePage": "https://circadia.com/products/raspberry-enzyme-mask-2-3-oz",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Raspberry seed and fruit enzyme exfoliating mask.",
+      "existingFocus": [
+        "brightening"
+      ],
+      "focus": [
+        "brightening",
+        "aging"
+      ],
+      "usageRole": "backbar",
+      "usageRoleEvidence": "Maker describes pigmentation and aging skin; professional presentation.",
+      "usageRoleSources": [
+        "https://circadia.com/products/raspberry-enzyme-mask-2-3-oz"
+      ],
+      "evidenceParaphrase": "Maker describes pigmentation and aging skin; professional presentation.",
+      "reviewNote": "Backbar evidence is the maker's professional presentation or explicit treatment-room protocol, not proof that no retail presentation could exist.",
+      "wholesale": null,
+      "wholesaleEvidence": "Maker pricing requires professional login; no public price inferred."
+    },
+    {
+      "id": "prod:circadia-raspberry-enzyme-activator",
+      "sourceId": "src:circadia-raspberry-enzyme-activator",
+      "sourcePage": "https://circadia.com/products/raspberry-enzyme-activator",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Companion activator for the Raspberry Enzyme Mask.",
+      "existingFocus": [
+        "brightening"
+      ],
+      "focus": [
+        "brightening",
+        "aging"
+      ],
+      "usageRole": "backbar",
+      "usageRoleEvidence": "Professional activator; focus reflects the paired mask.",
+      "usageRoleSources": [
+        "https://circadia.com/products/raspberry-enzyme-activator"
+      ],
+      "evidenceParaphrase": "Professional activator; focus reflects the paired mask.",
+      "reviewNote": "Backbar evidence is the maker's professional presentation or explicit treatment-room protocol, not proof that no retail presentation could exist.",
+      "wholesale": null,
+      "wholesaleEvidence": "Maker pricing requires professional login; no public price inferred."
+    },
+    {
+      "id": "prod:circadia-zymase-enzyme-mask",
+      "sourceId": "src:circadia-zymase-enzyme-mask",
+      "sourcePage": "https://circadia.com/products/zymase-enzyme-mask-2-3-oz",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Fruit enzyme exfoliating mask with vitamin C.",
+      "existingFocus": [
+        "brightening"
+      ],
+      "focus": [
+        "brightening",
+        "aging"
+      ],
+      "usageRole": "backbar",
+      "usageRoleEvidence": "Maker positions the professional mask for brightening and aged skin.",
+      "usageRoleSources": [
+        "https://circadia.com/products/zymase-enzyme-mask-2-3-oz"
+      ],
+      "evidenceParaphrase": "Maker positions the professional mask for brightening and aged skin.",
+      "reviewNote": "Backbar evidence is the maker's professional presentation or explicit treatment-room protocol, not proof that no retail presentation could exist.",
+      "wholesale": null,
+      "wholesaleEvidence": "Maker pricing requires professional login; no public price inferred."
+    },
+    {
+      "id": "prod:circadia-zymase-enzyme-activator",
+      "sourceId": "src:circadia-zymase-enzyme-activator",
+      "sourcePage": "https://circadia.com/products/zymase-activator-8-oz",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Companion activator for the Zymase Enzyme Mask.",
+      "existingFocus": [
+        "brightening"
+      ],
+      "focus": [
+        "brightening",
+        "aging"
+      ],
+      "usageRole": "backbar",
+      "usageRoleEvidence": "Professional activator; focus reflects the paired mask.",
+      "usageRoleSources": [
+        "https://circadia.com/products/zymase-activator-8-oz"
+      ],
+      "evidenceParaphrase": "Professional activator; focus reflects the paired mask.",
+      "reviewNote": "Backbar evidence is the maker's professional presentation or explicit treatment-room protocol, not proof that no retail presentation could exist.",
+      "wholesale": null,
+      "wholesaleEvidence": "Maker pricing requires professional login; no public price inferred."
+    },
+    {
+      "id": "prod:circadia-caviar-lime-passionfruit-mask",
+      "sourceId": "src:circadia-caviar-lime-passionfruit-mask",
+      "sourcePage": "https://circadia.com/products/caviar-lime-passionfruit-mask-8oztube",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Enzyme mask featuring lime pearl caviar.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "general"
+      ],
+      "usageRole": "backbar",
+      "usageRoleEvidence": "Professional exfoliating mask; no additional concern tag inferred.",
+      "usageRoleSources": [
+        "https://circadia.com/products/caviar-lime-passionfruit-mask-8oztube"
+      ],
+      "evidenceParaphrase": "Professional exfoliating mask; no additional concern tag inferred.",
+      "reviewNote": "Backbar evidence is the maker's professional presentation or explicit treatment-room protocol, not proof that no retail presentation could exist.",
+      "wholesale": null,
+      "wholesaleEvidence": "Maker pricing requires professional login; no public price inferred."
+    },
+    {
+      "id": "prod:circadia-marshmallow-whip-hydrating-mask",
+      "sourceId": "src:circadia-marshmallow-whip-hydrating-mask",
+      "sourcePage": "https://circadia.com/products/marshmallow-whip-hydrating-mask-8-oz-tube",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Hydrating botanical mask with a soft whipped texture.",
+      "existingFocus": [
+        "hydration"
+      ],
+      "focus": [
+        "hydration"
+      ],
+      "usageRole": "backbar",
+      "usageRoleEvidence": "Maker positions the professional mask for moisture and comfort.",
+      "usageRoleSources": [
+        "https://circadia.com/products/marshmallow-whip-hydrating-mask-8-oz-tube"
+      ],
+      "evidenceParaphrase": "Maker positions the professional mask for moisture and comfort.",
+      "reviewNote": "Backbar evidence is the maker's professional presentation or explicit treatment-room protocol, not proof that no retail presentation could exist.",
+      "wholesale": null,
+      "wholesaleEvidence": "Maker pricing requires professional login; no public price inferred."
+    },
+    {
+      "id": "prod:circadia-pumpkin-perfecting-mask",
+      "sourceId": "src:circadia-pumpkin-perfecting-mask",
+      "sourcePage": "https://circadia.com/products/pumpkin-perfecting-mask-with-bakuchiol-8-oz-tube",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Pumpkin mask with bakuchiol and antioxidant ingredients.",
+      "existingFocus": [
+        "aging"
+      ],
+      "focus": [
+        "aging"
+      ],
+      "usageRole": "backbar",
+      "usageRoleEvidence": "Maker describes firmer-looking skin and professional use.",
+      "usageRoleSources": [
+        "https://circadia.com/products/pumpkin-perfecting-mask-with-bakuchiol-8-oz-tube"
+      ],
+      "evidenceParaphrase": "Maker describes firmer-looking skin and professional use.",
+      "reviewNote": "Backbar evidence is the maker's professional presentation or explicit treatment-room protocol, not proof that no retail presentation could exist.",
+      "wholesale": null,
+      "wholesaleEvidence": "Maker pricing requires professional login; no public price inferred."
+    },
+    {
+      "id": "prod:circadia-australian-super-berry-mask",
+      "sourceId": "src:circadia-australian-super-berry-mask",
+      "sourcePage": "https://circadia.com/products/australian-super-berry-antioxidant-mask-8-oz-tube",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Berry mask with lactic and mandelic acids.",
+      "existingFocus": [
+        "brightening"
+      ],
+      "focus": [
+        "brightening",
+        "hydration"
+      ],
+      "usageRole": "backbar",
+      "usageRoleEvidence": "Maker describes moisture and radiance benefits for the professional mask.",
+      "usageRoleSources": [
+        "https://circadia.com/products/australian-super-berry-antioxidant-mask-8-oz-tube"
+      ],
+      "evidenceParaphrase": "Maker describes moisture and radiance benefits for the professional mask.",
+      "reviewNote": "Backbar evidence is the maker's professional presentation or explicit treatment-room protocol, not proof that no retail presentation could exist.",
+      "wholesale": null,
+      "wholesaleEvidence": "Maker pricing requires professional login; no public price inferred."
+    },
+    {
+      "id": "prod:circadia-pre-post-biotic-mask",
+      "sourceId": "src:circadia-pre-post-biotic-mask",
+      "sourcePage": "https://circadia.com/products/pre-post-biotic-nourishing-mask-with-royal-tea",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Nourishing mask with prebiotics, postbiotics and tea extract.",
+      "existingFocus": [
+        "hydration"
+      ],
+      "focus": [
+        "hydration",
+        "barrier"
+      ],
+      "usageRole": "backbar",
+      "usageRoleEvidence": "Maker describes hydration and barrier support and a treatment-room portion-cup application.",
+      "usageRoleSources": [
+        "https://circadia.com/products/pre-post-biotic-nourishing-mask-with-royal-tea"
+      ],
+      "evidenceParaphrase": "Maker describes hydration and barrier support and a treatment-room portion-cup application.",
+      "reviewNote": "Backbar evidence is the maker's professional presentation or explicit treatment-room protocol, not proof that no retail presentation could exist.",
+      "wholesale": null,
+      "wholesaleEvidence": "Maker pricing requires professional login; no public price inferred."
+    },
+    {
+      "id": "prod:circadia-snow-algae-spirulina-mask",
+      "sourceId": "src:circadia-snow-algae-spirulina-mask",
+      "sourcePage": "https://circadia.com/products/snow-algae-spirulina-cooling-mask-8-oz-tube",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Cooling algae mask for sensitive-looking skin.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "general"
+      ],
+      "usageRole": "backbar",
+      "usageRoleEvidence": "Maker describes cooling and visible redness; no separate clinical indication inferred.",
+      "usageRoleSources": [
+        "https://circadia.com/products/snow-algae-spirulina-cooling-mask-8-oz-tube"
+      ],
+      "evidenceParaphrase": "Maker describes cooling and visible redness; no separate clinical indication inferred.",
+      "reviewNote": "Backbar evidence is the maker's professional presentation or explicit treatment-room protocol, not proof that no retail presentation could exist.",
+      "wholesale": null,
+      "wholesaleEvidence": "Maker pricing requires professional login; no public price inferred."
+    },
+    {
+      "id": "prod:circadia-green-tea-mask",
+      "sourceId": "src:circadia-green-tea-mask",
+      "sourcePage": "https://circadia.com/products/green-tea-mask-8-oz-tube",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Green tea and clay mask for breakout-prone skin.",
+      "existingFocus": [
+        "acne"
+      ],
+      "focus": [
+        "acne"
+      ],
+      "usageRole": "backbar",
+      "usageRoleEvidence": "Maker names breakout-prone skin and professional presentation.",
+      "usageRoleSources": [
+        "https://circadia.com/products/green-tea-mask-8-oz-tube"
+      ],
+      "evidenceParaphrase": "Maker names breakout-prone skin and professional presentation.",
+      "reviewNote": "Backbar evidence is the maker's professional presentation or explicit treatment-room protocol, not proof that no retail presentation could exist.",
+      "wholesale": null,
+      "wholesaleEvidence": "Maker pricing requires professional login; no public price inferred."
+    },
+    {
+      "id": "prod:circadia-circadian-time-balancing-mask",
+      "sourceId": "src:circadia-circadian-time-balancing-mask",
+      "sourcePage": "https://circadia.com/products/circadian",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Malachite-containing mask for moisture and skin comfort.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "hydration"
+      ],
+      "usageRole": "backbar",
+      "usageRoleEvidence": "Maker describes hydrating properties; omit unsupported timing and blue-light claims.",
+      "usageRoleSources": [
+        "https://circadia.com/products/circadian"
+      ],
+      "evidenceParaphrase": "Maker describes hydrating properties; omit unsupported timing and blue-light claims.",
+      "reviewNote": "Backbar evidence is the maker's professional presentation or explicit treatment-room protocol, not proof that no retail presentation could exist.",
+      "wholesale": null,
+      "wholesaleEvidence": "Maker pricing requires professional login; no public price inferred."
+    },
+    {
+      "id": "prod:circadia-firming-peptide-mask",
+      "sourceId": "src:circadia-firming-peptide-mask",
+      "sourcePage": "https://circadia.com/products/firming-peptide-mask-110-g",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Professional peptide mask used with its companion activator.",
+      "existingFocus": [
+        "aging"
+      ],
+      "focus": [
+        "aging"
+      ],
+      "usageRole": "backbar",
+      "usageRoleEvidence": "Maker identifies aged and sagging skin and the paired activator; preserve existing quantity until separately checked.",
+      "usageRoleSources": [
+        "https://circadia.com/products/firming-peptide-mask-110-g"
+      ],
+      "evidenceParaphrase": "Maker identifies aged and sagging skin and the paired activator; preserve existing quantity until separately checked.",
+      "reviewNote": "Backbar evidence is the maker's professional presentation or explicit treatment-room protocol, not proof that no retail presentation could exist.",
+      "wholesale": null,
+      "wholesaleEvidence": "Maker pricing requires professional login; no public price inferred."
+    },
+    {
+      "id": "prod:circadia-firming-peptide-mask-activator",
+      "sourceId": "src:circadia-firming-peptide-mask-activator",
+      "sourcePage": "https://circadia.com/products/firming-peptide-mask-activator-8oz",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Companion activator for the Firming Peptide Mask.",
+      "existingFocus": [
+        "aging"
+      ],
+      "focus": [
+        "aging"
+      ],
+      "usageRole": "backbar",
+      "usageRoleEvidence": "Professional paired product; focus reflects the mask rather than activator ingredients.",
+      "usageRoleSources": [
+        "https://circadia.com/products/firming-peptide-mask-activator-8oz"
+      ],
+      "evidenceParaphrase": "Professional paired product; focus reflects the mask rather than activator ingredients.",
+      "reviewNote": "Backbar evidence is the maker's professional presentation or explicit treatment-room protocol, not proof that no retail presentation could exist.",
+      "wholesale": null,
+      "wholesaleEvidence": "Maker pricing requires professional login; no public price inferred."
+    },
+    {
+      "id": "prod:circadia-red-tea-mask",
+      "sourceId": "src:circadia-red-tea-mask",
+      "sourcePage": "https://circadia.com/products/red-tea-mask-8-oz-tube",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Rooibos tea and clay mask for hydration.",
+      "existingFocus": [
+        "hydration"
+      ],
+      "focus": [
+        "hydration",
+        "aging"
+      ],
+      "usageRole": "backbar",
+      "usageRoleEvidence": "Maker positions professional mask for moisture and aged skin.",
+      "usageRoleSources": [
+        "https://circadia.com/products/red-tea-mask-8-oz-tube"
+      ],
+      "evidenceParaphrase": "Maker positions professional mask for moisture and aged skin.",
+      "reviewNote": "Backbar evidence is the maker's professional presentation or explicit treatment-room protocol, not proof that no retail presentation could exist.",
+      "wholesale": null,
+      "wholesaleEvidence": "Maker pricing requires professional login; no public price inferred."
+    },
+    {
+      "id": "prod:circadia-charcoal-milk-clarifying-mask",
+      "sourceId": "src:circadia-charcoal-milk-clarifying-mask",
+      "sourcePage": "https://circadia.com/products/charcoal",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Charcoal and clay mask with exfoliating acids.",
+      "existingFocus": [
+        "acne"
+      ],
+      "focus": [
+        "hydration"
+      ],
+      "usageRole": "backbar",
+      "usageRoleEvidence": "Maker names hydration and congestion, with all skin types listed; avoid treating congestion alone as an acne indication.",
+      "usageRoleSources": [
+        "https://circadia.com/products/charcoal"
+      ],
+      "evidenceParaphrase": "Maker names hydration and congestion, with all skin types listed; avoid treating congestion alone as an acne indication.",
+      "reviewNote": "Backbar evidence is the maker's professional presentation or explicit treatment-room protocol, not proof that no retail presentation could exist.",
+      "wholesale": null,
+      "wholesaleEvidence": "Maker pricing requires professional login; no public price inferred."
+    },
+    {
+      "id": "prod:circadia-charcoal-milk-clarifying-activator",
+      "sourceId": "src:circadia-charcoal-milk-clarifying-activator",
+      "sourcePage": "https://circadia.com/products/charcoal-milk-clarifying-activator",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Finishing activator for the Charcoal Milk Clarifying Mask.",
+      "existingFocus": [
+        "acne"
+      ],
+      "focus": [
+        "hydration"
+      ],
+      "usageRole": "backbar",
+      "usageRoleEvidence": "Maker confirms professional size and paired mask application.",
+      "usageRoleSources": [
+        "https://circadia.com/products/charcoal-milk-clarifying-activator"
+      ],
+      "evidenceParaphrase": "Maker confirms professional size and paired mask application.",
+      "reviewNote": "Backbar evidence is the maker's professional presentation or explicit treatment-room protocol, not proof that no retail presentation could exist.",
+      "wholesale": null,
+      "wholesaleEvidence": "Maker pricing requires professional login; no public price inferred."
+    },
+    {
+      "id": "prod:circadia-green-coffee-adaptogen-mask",
+      "sourceId": "src:circadia-green-coffee-adaptogen-mask",
+      "sourcePage": "https://circadia.com/products/green-coffee-mask",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Non-exfoliating brightening mask with green coffee extract.",
+      "existingFocus": [
+        "brightening"
+      ],
+      "focus": [
+        "brightening"
+      ],
+      "usageRole": "backbar",
+      "usageRoleEvidence": "Maker names uneven tone and pigmentation and a professional spa protocol.",
+      "usageRoleSources": [
+        "https://circadia.com/products/green-coffee-mask"
+      ],
+      "evidenceParaphrase": "Maker names uneven tone and pigmentation and a professional spa protocol.",
+      "reviewNote": "Backbar evidence is the maker's professional presentation or explicit treatment-room protocol, not proof that no retail presentation could exist.",
+      "wholesale": null,
+      "wholesaleEvidence": "Maker pricing requires professional login; no public price inferred."
+    },
+    {
+      "id": "prod:circadia-alpha-gel-mask",
+      "sourceId": "src:circadia-alpha-gel-mask",
+      "sourcePage": "https://circadia.com/products/alpha-gel-mask",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Hydrating gel base for customized powder masks.",
+      "existingFocus": [
+        "hydration"
+      ],
+      "focus": [
+        "hydration"
+      ],
+      "usageRole": "backbar",
+      "usageRoleEvidence": "Maker describes mixing with its powders in a treatment-room portion cup.",
+      "usageRoleSources": [
+        "https://circadia.com/products/alpha-gel-mask"
+      ],
+      "evidenceParaphrase": "Maker describes mixing with its powders in a treatment-room portion cup.",
+      "reviewNote": "Backbar evidence is the maker's professional presentation or explicit treatment-room protocol, not proof that no retail presentation could exist.",
+      "wholesale": null,
+      "wholesaleEvidence": "Maker pricing requires professional login; no public price inferred."
+    },
+    {
+      "id": "prod:circadia-lipid-replacing-cleansing-gel",
+      "sourceId": "src:circadia-lipid-replacing-cleansing-gel",
+      "sourcePage": "https://circadia.com/products/lipid-replacing-cleansing-gel-tube",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Mild foaming cleanser for moisture and barrier support.",
+      "existingFocus": [
+        "barrier"
+      ],
+      "focus": [
+        "barrier",
+        "hydration"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Maker lists retail and professional sizes and describes moisture balance.",
+      "usageRoleSources": [
+        "https://circadia.com/products/lipid-replacing-cleansing-gel-tube"
+      ],
+      "evidenceParaphrase": "Maker lists retail and professional sizes and describes moisture balance.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Maker pricing requires professional login; no public price inferred."
+    },
+    {
+      "id": "prod:circadia-amandola-milk-cleanser",
+      "sourceId": "src:circadia-amandola-milk-cleanser",
+      "sourcePage": "https://circadia.com/products/amandola-milk-cleanser-6-7-oz",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Non-foaming cleanser with lactic and mandelic acids.",
+      "existingFocus": [
+        "brightening"
+      ],
+      "focus": [
+        "brightening",
+        "hydration"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Maker lists retail and professional sizes and names dry and pigmented skin.",
+      "usageRoleSources": [
+        "https://circadia.com/products/amandola-milk-cleanser-6-7-oz"
+      ],
+      "evidenceParaphrase": "Maker lists retail and professional sizes and names dry and pigmented skin.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Maker pricing requires professional login; no public price inferred."
+    },
+    {
+      "id": "prod:circadia-vitamin-veil-cleansing-oil",
+      "sourceId": "src:circadia-vitamin-veil-cleansing-oil",
+      "sourcePage": "https://circadia.com/products/vitamin-veil-8-oz",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Non-foaming oil cleanser for makeup and impurities.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "hydration",
+        "barrier"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Maker lists retail and professional sizes and describes moisture and barrier support.",
+      "usageRoleSources": [
+        "https://circadia.com/products/vitamin-veil-8-oz"
+      ],
+      "evidenceParaphrase": "Maker lists retail and professional sizes and describes moisture and barrier support.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Maker pricing requires professional login; no public price inferred."
+    },
+    {
+      "id": "prod:circadia-micro-exfoliating-honey-cleanser",
+      "sourceId": "src:circadia-micro-exfoliating-honey-cleanser",
+      "sourcePage": "https://circadia.com/products/micro-exfoliating-honey-cleanser-retailtube",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Foaming cleanser with wax beads and honey.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "general"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Maker lists retail and professional sizes; all skin types are listed.",
+      "usageRoleSources": [
+        "https://circadia.com/products/micro-exfoliating-honey-cleanser-retailtube"
+      ],
+      "evidenceParaphrase": "Maker lists retail and professional sizes; all skin types are listed.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Maker pricing requires professional login; no public price inferred."
+    },
+    {
+      "id": "prod:circadia-cleansing-gel-mandelic",
+      "sourceId": "src:circadia-cleansing-gel-mandelic",
+      "sourcePage": "https://circadia.com/products/cleansing-gel-with-mandelic-acid-6-7-oz",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Exfoliating gel cleanser with 4% mandelic acid.",
+      "existingFocus": [
+        "brightening"
+      ],
+      "focus": [
+        "brightening",
+        "acne"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Maker lists retail and professional sizes and identifies acne-prone and pigmented skin.",
+      "usageRoleSources": [
+        "https://circadia.com/products/cleansing-gel-with-mandelic-acid-6-7-oz"
+      ],
+      "evidenceParaphrase": "Maker lists retail and professional sizes and identifies acne-prone and pigmented skin.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Maker pricing requires professional login; no public price inferred."
+    },
+    {
+      "id": "prod:circadia-nourish-cream-cleanser",
+      "sourceId": "src:circadia-nourish-cream-cleanser",
+      "sourcePage": "https://circadia.com/products/nourish-cream-cleanser",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Cream cleanser for dry, sensitive skin.",
+      "existingFocus": [
+        "hydration"
+      ],
+      "focus": [
+        "hydration",
+        "barrier"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Maker lists retail and professional sizes and names dry and compromised skin.",
+      "usageRoleSources": [
+        "https://circadia.com/products/nourish-cream-cleanser"
+      ],
+      "evidenceParaphrase": "Maker lists retail and professional sizes and names dry and compromised skin.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Maker pricing requires professional login; no public price inferred."
+    },
+    {
+      "id": "prod:circadia-cleansing-gel-salicylic",
+      "sourceId": "src:circadia-cleansing-gel-salicylic",
+      "sourcePage": "https://circadia.com/products/cleansing-gel-with-salicylic-acid-6-7-oz",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Foaming salicylic acid cleanser for breakout-prone skin.",
+      "existingFocus": [
+        "acne"
+      ],
+      "focus": [
+        "acne"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Maker lists retail and professional sizes and identifies breakout-prone skin.",
+      "usageRoleSources": [
+        "https://circadia.com/products/cleansing-gel-with-salicylic-acid-6-7-oz"
+      ],
+      "evidenceParaphrase": "Maker lists retail and professional sizes and identifies breakout-prone skin.",
+      "reviewNote": null,
+      "wholesale": null,
+      "wholesaleEvidence": "Maker pricing requires professional login; no public price inferred."
+    }
+  ],
+  "notes": [
+    "Maker evidence supports role and focus; no claims of finished-product clinical efficacy.",
+    "Companion activators follow the mask's focus for catalog context only; do not market as standalone treatments.",
+    "No pack or price changes; maker login required.",
+    "All 28 IDs covered exactly once; summary length <=80, focus <=2, general exclusive."
+  ]
+}
