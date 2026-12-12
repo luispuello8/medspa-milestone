@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "baseline": "a2d389837c4e9ec5d00ce08dd5403bda2fb6702f",
+  "asOf": "2026-12-12",
+  "status": "draft_intake_professional_and_legal_review_required",
+  "purpose": "Complete the outstanding SDS, equipment paperwork, dermaplaning coverage and resale certificate research requested for the Opening Binder.",
+  "checks": {
+    "draftCount": true,
+    "allExistingTargets": true,
+    "allSourcesMapped": true,
+    "noDuplicateIds": true,
+    "plainCopyNoEmDash": true
+  },
+  "sources": [
+    {
+      "id": "osha-hazcom",
+      "publisher": "OSHA",
+      "title": "29 CFR 1910.1200, Hazard Communication",
+      "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1200",
+      "sections": [
+        "(b)(6)(viii)-(ix)",
+        "(g)(1)",
+        "(g)(6)-(8)"
+      ],
+      "evidence": "Covered employers must have required SDS available for hazardous chemicals used at work. Certain retail cosmetics and consumer-use products are excluded under the stated conditions.",
+      "checkedOn": "2026-12-12"
+    },
+    {
+      "id": "osha-coverage",
+      "publisher": "OSHA",
+      "title": "Am I covered by OSHA?",
+      "url": "https://www.osha.gov/node/59586",
+      "evidence": "The OSH Act generally covers employers and workers, not self-employed workers.",
+      "checkedOn": "2026-12-12"
+    },
+    {
+      "id": "osha-salon",
+      "publisher": "OSHA",
+      "title": "Hazard communication and independent contractors in beauty salons",
+      "url": "https://www.osha.gov/laws-regs%2Fstandardinterpretations%2F1990-03-13",
+      "evidence": "Actual employment relationships matter; the label independent contractor does not alone determine coverage.",
+      "checkedOn": "2026-12-12"
+    },
+    {
+      "id": "king-sds",
+      "publisher": "King Research",
+      "title": "SDS information",
+      "url": "https://pro.kingresearch.com/pages/sds-information",
+      "evidence": "Manufacturer maintains an SDS information page for its products.",
+      "checkedOn": "2026-12-12"
+    },
+    {
+      "id": "virox-sds",
+      "publisher": "Virox",
+      "title": "Safety Data Sheets",
+      "url": "https://virox.com/resources/sds/",
+      "evidence": "Manufacturer lists US beauty and wellness disinfectant SDS by exact formulation and language.",
+      "checkedOn": "2026-12-12"
+    },
+    {
+      "id": "fda-micro",
+      "publisher": "FDA",
+      "title": "Microneedling Devices",
+      "url": "https://www.fda.gov/medical-devices/aesthetic-cosmetic-devices/microneedling-devices",
+      "evidence": "Health care providers should have appropriate training, follow device cleaning instructions and report serious adverse events.",
+      "checkedOn": "2026-12-12"
+    },
+    {
+      "id": "glownar-warranty",
+      "publisher": "Glownar",
+      "title": "Warranty",
+      "url": "https://glownar.com/pages/warranty",
+      "evidence": "Warranty certificate is supplied in the manual, with repair or replacement described subject to warranty conditions.",
+      "checkedOn": "2026-12-12"
+    },
+    {
+      "id": "glownar-support",
+      "publisher": "Glownar",
+      "title": "Contact Us",
+      "url": "https://glownar.com/pages/contact-us",
+      "evidence": "Vendor provides a separate customer support form.",
+      "checkedOn": "2026-12-12"
+    },
+    {
+      "id": "ascp-coverage",
+      "publisher": "Associated Skin Care Professionals",
+      "title": "Esthetician Liability Insurance",
+      "url": "https://www.ascpskincare.com/node/4011",
+      "evidence": "Policy coverage for services and equipment can differ, including exclusions for dermaplaning blades.",
+      "checkedOn": "2026-12-12"
+    },
+    {
+      "id": "ascp-dermaplane",
+      "publisher": "Associated Skin Care Professionals",
+      "title": "Liability insurance Q&A",
+      "url": "https://www.ascpskincare.com/comment/1023",
+      "evidence": "Provider explains its own base policy includes dermaplaning subject to scope and training, and asks for proof of training. This is provider-specific, not a universal rule.",
+      "checkedOn": "2026-12-12"
+    },
+    {
+      "id": "mtc-resale",
+      "publisher": "Multistate Tax Commission",
+      "title": "Uniform Sales and Use Tax Certificate FAQ",
+      "url": "https://www.mtc.gov/resources/faq-uniform-sales-and-use-tax-certificate/",
+      "evidence": "State eligibility and acceptance vary; ask the applicable state revenue department.",
+      "checkedOn": "2026-12-12"
+    },
+    {
+      "id": "ri-resale",
+      "publisher": "Rhode Island Division of Taxation",
+      "title": "Sales and Use Tax FAQ",
+      "url": "https://tax.ri.gov/tax-sections/sales-excise-taxes/sales-use-tax",
+      "evidence": "RI resale certificates are for purchases intended for resale, not office supplies or furniture for the buyer's own use. This is a state example, not a national rule.",
+      "checkedOn": "2026-12-12"
+    }
+  ],
+  "drafts": [
+    {
+      "id": "binder-draft:sds",
+      "title": "Save product safety sheets",
+      "placement": "Opening Binder / Safety",
+      "existingTargets": [
+        "step:sup-list",
+        "step:open-comply",
+        "safe:disinfectant-label"
+      ],
+      "activation": "Offer as a safety record prompt when professional chemicals or disinfectants are selected. Never mark all cosmetics as hazardous. No new mandatory task without review.",
+      "copy": {
+        "why": "A safety data sheet (SDS) tells you about product hazards and safe handling.",
+        "asks": [
+          "Which products need a safety sheet for the way I use them?",
+          "Do I have the current sheet for each exact product?",
+          "Can anyone working with me find it when needed?"
+        ],
+        "record": [
+          "Product name and version",
+          "Maker's SDS link",
+          "Date checked",
+          "Where a copy is kept"
+        ],
+        "action": "Get the sheet from the maker or supplier. Ask your adviser which workplace rules apply.",
+        "message": "Hello, could you send me the current US safety data sheet and product label for the exact products in my order that need them? Please tell me where I can get updated copies. Thank you."
+      },
+      "sourceIds": [
+        "osha-hazcom",
+        "osha-coverage",
+        "osha-salon",
+        "king-sds",
+        "virox-sds"
+      ],
+      "review": "Federal OSHA coverage, product exemptions and state/local obligations need review. These questions are readiness guidance, not a determination of legal compliance. Do not add product-specific dilution or treatment instructions."
+    },
+    {
+      "id": "binder-draft:device-paperwork",
+      "title": "Keep your device papers together",
+      "placement": "Opening Binder / Safety and Equipment",
+      "existingTargets": [
+        "comp:device-training",
+        "step:room-device",
+        "safe:device-clean"
+      ],
+      "activation": "Use only when a device is actually in the plan, including owned equipment. Keep the existing training record and vendor quote; link rather than create duplicate completion.",
+      "copy": {
+        "why": "Keep the right instructions and know who to call if your device needs service.",
+        "asks": [
+          "Do I have the instructions for my exact model?",
+          "What training or proof of training is needed?",
+          "Who handles repairs, warranty claims and service?"
+        ],
+        "record": [
+          "Maker, model and serial number if available",
+          "Instruction manual or official link",
+          "Training record if applicable",
+          "Warranty and service contact",
+          "Purchase or quote reference"
+        ],
+        "action": "Ask the device company for the correct papers before use.",
+        "message": "Hello, could you send the instructions for the exact device model I am buying or already own, the training details and any certificate, and the written warranty and service contact? Thank you."
+      },
+      "sourceIds": [
+        "fda-micro",
+        "glownar-warranty",
+        "glownar-support"
+      ],
+      "review": "Vendor examples establish useful records, not blanket warranty rights, certificate requirements or authorization to operate. No clinical instructions, settings, or clinical clearance claims."
+    },
+    {
+      "id": "binder-draft:dermaplaning-coverage",
+      "title": "Ask if dermaplaning is covered",
+      "placement": "Existing professional liability or malpractice record",
+      "existingTargets": [
+        "comp:pro-liability",
+        "comp:malpractice",
+        "comp:license"
+      ],
+      "activation": "Show one contextual question only when the existing opening plan includes trt:dermaplaning. Do not create a second policy or a mandatory rider purchase.",
+      "copy": {
+        "why": "Your policy may have limits or training rules for this service.",
+        "asks": [
+          "Is dermaplaning covered under my policy?",
+          "Do I need an add-on to the policy or proof of training?",
+          "Are there limits for my license, tools or location?"
+        ],
+        "record": [
+          "Written reply from insurer",
+          "Policy or endorsement reference",
+          "Any training proof requested"
+        ],
+        "action": "Ask your insurer and state board before adding this service.",
+        "message": "Hello, I plan to offer dermaplaning. Could you confirm in writing whether my policy covers it, including any extra coverage, training proof, tools or location limits? Thank you."
+      },
+      "sourceIds": [
+        "ascp-coverage",
+        "ascp-dermaplane"
+      ],
+      "review": "Coverage is specific to actual contract, service, scope and training. Do not assert a separate endorsement is always needed or that coverage grants permission to practice."
+    },
+    {
+      "id": "binder-draft:resale-paperwork",
+      "title": "Ask about a resale certificate",
+      "placement": "Vendors / first supplier account",
+      "existingTargets": [
+        "step:sup-list",
+        "step:sup-apply"
+      ],
+      "activation": "Only if the founder intends to sell products to clients. Do not assume a sales-tax exemption or mark account ready merely because the form was submitted.",
+      "copy": {
+        "why": "A supplier may ask for a resale form when you buy items to sell to clients.",
+        "asks": [
+          "What tax registration and resale form do I need in my state?",
+          "Which items will I resell, and which will I use during services?",
+          "What does this supplier need from me?"
+        ],
+        "record": [
+          "State tax office or adviser reply",
+          "Supplier requirements",
+          "Certificate reference if applicable"
+        ],
+        "action": "Check your state tax office. Keep retail stock separate from products you use in services.",
+        "message": "Hello, I plan to buy products for my services and may also sell products to clients. Which resale form or registration details do you need for items I plan to resell? How should I separate the two types of orders? Thank you."
+      },
+      "sourceIds": [
+        "mtc-resale",
+        "ri-resale"
+      ],
+      "review": "Tax treatment depends on state and purchase purpose. No universal exemption, no automatic tax math change, no assumption that a professional account is a resale permit."
+    }
+  ],
+  "integrationNotes": [
+    "Use existing task, compliance, safety and purchase identities. Draft IDs are research identifiers, not new engine IDs.",
+    "No new storage, no duplicate progress or cost, no automatic completion or forced paperwork upload.",
+    "Reuse the existing message and record controls where feasible; unresolved eligibility stays with the existing board, adviser or insurer step.",
+    "Clinical, workplace safety, insurance and tax language must be reviewed before publication. These are prompts to confirm with appropriate sources, not individualized professional advice."
+  ]
+}
