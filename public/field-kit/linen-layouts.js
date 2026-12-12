@@ -1,6 +1,8 @@
 /* The Founder Field Kit, Linen collection: what each resource says, read from her plan.
    Written by ChatGPT (PR #102, design/field-kit/linen-layouts.js). Build 237 (Claude) moved it here so the app and Node
    load the same file: window.MMFieldKit in a page, module.exports under Node. Nothing here writes to her plan.
+   Build 239 (Claude): the lines under the titles, the small lines above and the closings of ChatGPT's eight reference
+   designs (design/field-kit/samples/reference-layouts.json).
    Contract: docs/contracts/field-kit.md. Who edits what: docs/coordination.md.
 
      project(guide, manual, options) -> data   her practice name, colours, opening date and priced menu, plus the
@@ -81,19 +83,24 @@ function build(id,data,options={}){
  "gift-certificate":[["Gift certificate",v("giftValue")],["Reference",v("giftReference")],["Terms",v("giftTerms")]],
  "thank-you":[["","It was a pleasure welcoming you. We hope to see you again soon."]],
  "booking-qr":[["","Scan to explore appointments."]],
- "review-request":[["","Share your honest experience."]],
- "instagram-card":[["",v("instagramHandle")]],
  "soft-opening":[["",v("eventDate")+" · "+v("eventTime")],["",v("eventLocation")],["RSVP",v("rsvp")]],
- "meet-provider":[["Meet your provider",v("providerIntro")]]
+ "meet-provider":[["",v("providerIntro")]]
  }[id]||[];
  const accent=obj({
  "service-menu":{subtitle:"A little time, just for you.",closing:"Reserve your moment."},
- "price-list":{closing:"Reserve your moment."},
+ "price-list":{subtitle:"A little time, just for you.",closing:"Reserve your moment."},
  "cancellation-policy":{subtitle:"Thoughtful care begins with mutual respect.",closing:"Thank you for respecting our time and yours."},
+ "client-welcome":{subtitle:"Your moment starts here.",closing:"We look forward to caring for you."},
+ "business-hours":{subtitle:"We look forward to welcoming you."},
+ "thank-you":{subtitle:"For making time for yourself."},
+ "review-request":{subtitle:"Share your honest experience.",closing:"Thank you for being here."},
+ "instagram-card":{subtitle:v("instagramHandle")},
  "books-are-open":{eyebrow:"A new chapter"},
- "coming-soon":{eyebrow:"Something beautiful"}
+ "coming-soon":{eyebrow:"Something beautiful"},
+ "soft-opening":{eyebrow:"You are invited"},
+ "meet-provider":{eyebrow:"A personal welcome"}
  }[id]);
- return {id,layout:d.layout,title,subtitle:accent.subtitle||"",eyebrow:accent.eyebrow||"",closing:accent.closing||"",closingLink:(id==="service-menu"||id==="price-list")?optionalLink("bookingUrl"):"",practice:v("practice"),colors:list(p.colors).filter(validColor),logoLocalOnly:p.logoLocalOnly===true,body,rows:id==="service-menu"||id==="price-list"?list(p.menu):id==="business-hours"?list(p.hours):[],qrUrl:qrKeys[id]&&safeUrl(p[qrKeys[id]],demo)?p[qrKeys[id]]:"",missing,canExport:!missing.length,formats:d.layout==="social"?["PNG"]:["PDF","PNG"],demo};
+ return {id,layout:d.layout,title,subtitle:accent.subtitle||"",eyebrow:accent.eyebrow||"",closing:accent.closing||"",closingLink:(id==="service-menu"||id==="price-list"||id==="business-hours")?optionalLink("bookingUrl"):"",practice:v("practice"),colors:list(p.colors).filter(validColor),logoLocalOnly:p.logoLocalOnly===true,body,rows:id==="service-menu"||id==="price-list"?list(p.menu):id==="business-hours"?list(p.hours):[],qrUrl:qrKeys[id]&&safeUrl(p[qrKeys[id]],demo)?p[qrKeys[id]]:"",missing,canExport:!missing.length,formats:d.layout==="social"?["PNG"]:["PDF","PNG"],demo};
 }
 const communications={
  "appointment-reminder":"Hi! This is a friendly reminder of your appointment at {practice} on [date and time]. Please review the visit details and any instructions we sent you. If you need to reschedule, contact us at [booking contact]. We look forward to seeing you!",

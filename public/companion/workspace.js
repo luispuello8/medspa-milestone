@@ -8,17 +8,14 @@
 
    Each card opens a place that already existed and says one real thing about it, or nothing at all: a count is read
    from her plan each time and is never a made-up zero. This file saves nothing.
-   To add or change a card: one entry in `cards` below. The counts come from ui.suiteCounts (my-suite.js). */
+   To add or change a card: one entry in `cards` below. The counts come from ui.suiteCounts (my-suite.js).
+   Build 239: the pictures are ChatGPT's four illustrations (public/images/items/workspace-*.svg, PR #106) and the
+   lines for an empty place are its words (design/research/workspace-copy-mapping-238.json). */
 (function (ui) {
   'use strict';
   const {esc} = ui;
-  const svg = d => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg>';
-  const ICON = {
-    inventory: svg('M4 8l8-4 8 4v8l-8 4-8-4z M4 8l8 4 8-4 M12 12v8'),
-    supplies: svg('M10 3h4 M12 3v3 M9 6h6l1.5 3v11a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1V9z M7.5 13h9'),
-    vendors: svg('M4 10l1.5-5h13L20 10 M4 10h16 M5 10v9h14v-9 M10 19v-5h4v5'),
-    calendar: svg('M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z M4 10.5h16 M8 4v4 M16 4v4')
-  };
+  // The whole picture shows in the card: it carries its own soft background. The words beside it name the card.
+  const picture = key => '<img src="/images/items/workspace-' + key + '.svg" alt="" width="44" height="44" decoding="async">';
   const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
   // What each card says. '' leaves the line out.
   ui.workspaceCards = g => {
@@ -29,13 +26,13 @@
     const dated = ui.G.todayAgenda(g, g.desk.weekOf, g.desk.weekEnd).days.reduce((n, d) => n + d.items.length, 0);
     return [
       ['inventory', 'Inventory', s.items.total ? (need ? need + ' still needed' : 'All in hand ✓') : '', 'todayInventory'],
-      ['supplies', 'Supplies', s.supplies.total ? (stock ? stock + ' to stock' : 'All stocked ✓') : 'None picked yet', 'todaySupplies'],
-      ['vendors', 'Vendors', names.length ? (open === names.length ? 'All open ✓' : open + ' of ' + names.length + ' open') : 'None yet', 'todaySuppliers'],
-      ['calendar', 'My Calendar', dated ? plural(dated, 'thing', 'things') + ' this week' : 'Nothing this week', 'todayWeek']
+      ['supplies', 'Supplies', s.supplies.total ? (stock ? stock + ' to stock' : 'All stocked ✓') : 'Choose your products', 'todaySupplies'],
+      ['vendors', 'Vendors', names.length ? (open === names.length ? 'All open ✓' : open + ' of ' + names.length + ' open') : 'No vendors yet', 'todaySuppliers'],
+      ['calendar', 'My Calendar', dated ? plural(dated, 'thing', 'things') + ' this week' : 'No dates this week', 'todayWeek']
     ];
   };
   ui.todayWorkspace = g => '<section class="tw-work" aria-label="Your workspace"><p class="tw-label">Your workspace</p><div class="tw-grid">' +
     ui.workspaceCards(g).map(([key, label, say, action]) =>
       '<button type="button" class="tw-card" data-cx="' + action + '" data-id="" data-work="' + key + '" aria-label="' + esc(label + (say ? ', ' + say : '')) + '">' +
-      '<span class="tw-icon">' + ICON[key] + '</span><strong>' + label + '</strong>' + (say ? '<small>' + esc(say) + '</small>' : '') + '</button>').join('') + '</div></section>';
+      '<span class="tw-icon">' + picture(key) + '</span><strong>' + label + '</strong>' + (say ? '<small>' + esc(say) + '</small>' : '') + '</button>').join('') + '</div></section>';
 })(window.MMConnected);

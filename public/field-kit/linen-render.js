@@ -1,10 +1,13 @@
-/* The Founder Field Kit, Linen collection: drawing and export (Claude, Build 237).
+/* The Founder Field Kit, Linen collection: drawing and export (Claude, Build 237; Build 239).
 
    Draws one resource (a spec from MMFieldKit.build, public/field-kit/linen-layouts.js) on a canvas in the approved
    Linen look, and saves it as a PNG or a PDF. What she previews is the file she gets. Nothing here reads or writes her
    plan. Her logo comes from her device (MMDeviceLogo) as a picture address the screen passes in; it never leaves it.
 
-     MMFieldKitRender.draw(spec, { logoUrl, scale }) -> Promise<canvas[]>  one canvas per page (a long menu runs on)
+     MMFieldKitRender.draw(spec, { logoUrl, scale }) -> Promise<canvas[]>  one canvas per page (a long menu runs on).
+                                                        The array has `.overflow`: true when her words do not fit
+                                                        the card or post at a readable size. The screen then asks
+                                                        her to shorten them and does not save a file.
      MMFieldKitRender.png(canvas)                    -> Promise<Blob>
      MMFieldKitRender.pdf(canvases, layout)          -> Uint8Array  one page per canvas, at the layout's paper size
      MMFieldKitRender.qr(url)                        -> matrix or null (the app's own encoder in launch-pdf.js;
@@ -17,14 +20,23 @@
      card       5 x 7 in, or 7 x 5 in ('landscape'). Welcome, thank-you, contact, QR cards, gift certificate.
      social     1080 x 1080. Coming soon, books are open, soft opening, meet your provider.
 
+   Build 239, from ChatGPT's review (docs/field-kit-237-qa-review.md) and its eight reference designs
+   (design/field-kit/samples/reference-layouts.json):
+     - a QR code is drawn on a light panel with four clear modules on every side, so it scans on any page colour;
+     - a card or post tries smaller (still readable) words before it reports that they do not fit; nothing is cut;
+     - a long link or word is broken to the line, a treatment name wraps instead of being shortened, and a long
+       policy section runs on to the next page;
+     - cards draw an italic line under the title and a closing line; the gift certificate leads with its value;
+       hours and the price list use the compact page top.
+
    To extend: a new resource is one line in linen-layouts.js (`defs`) with its words; it draws here by its layout.
    A new look is a second `T` below. Keep sizes in the base pixels of `sizes`; `scale` only sharpens the file. */
 (function (root) {
   'use strict';
-  var T = { ivory: '#F8F3EA', rose: '#E8D9D1', deep: '#552B33', ink: '#352C27', muted: '#766A5F', rule: '#DDD4C6', frame: '#BFA88A', gold: '#A98665', wine: '#7A3A41' };
+  var T = { ivory: '#F8F3EA', rose: '#E8D9D1', deep: '#552B33', ink: '#352C27', muted: '#766A5F', rule: '#DDD4C6', frame: '#BFA88A', gold: '#A98665', wine: '#7A3A41', panel: '#FFFDF9' };
   var SIZES = { document: { w: 1224, h: 1584, pt: [612, 792] }, card: { w: 900, h: 1260, pt: [360, 504] }, landscape: { w: 1260, h: 900, pt: [504, 360] }, social: { w: 1080, h: 1080, pt: [540, 540] } };
   var DARK = ['business-contact', 'books-are-open', 'thank-you', 'soft-opening'], ROSE = ['coming-soon', 'meet-provider', 'gift-certificate'];
-  var SPLIT = ['books-are-open', 'coming-soon', 'soft-opening'];
+  var SPLIT = ['books-are-open', 'coming-soon'], COMPACT = ['business-hours', 'price-list'];
   var SERIF = '"Cormorant Garamond", Georgia, "Times New Roman", serif', SANS = '"Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif';
   var serif = function (px, italic) { return (italic ? 'italic ' : '') + '500 ' + px + 'px ' + SERIF; };
   // Prices, hours and numbers: Cormorant's own figures are old-style (a 1 reads as an I), so these use lining figures.
@@ -44,7 +56,7 @@
     }
     var bg = t === 'rose' ? T.rose : T.ivory;
     var accent = colors.filter(function (c) { return contrast(c, bg) >= 4.5; })[0] || T.wine;
-    return { tone: t, bg: bg, text: t === 'rose' ? accent : T.ink, soft: T.muted, accent: accent, frame: T.frame, rule: T.rule, number: T.gold };
+    return { tone: t, bg: bg, text: t === 'rose' ? accent : T.ink, soft: T.muted, accent: accent, frame: T.frame, rule: t === 'rose' ? T.frame : T.rule, number: T.gold };
   }
 
   /* Text helpers. Spaced capitals are drawn letter by letter, so they look the same in every browser. */
@@ -54,9 +66,15 @@
     ctx.textAlign = 'left';
     for (var i = 0; i < text.length; i++) { ctx.fillText(text[i], x, y); x += ctx.measureText(text[i]).width + track; }
   }
+  // Lines that fit `max` wide. A word wider than the line (a long link) is broken to fit: nothing runs off the page.
   function wrap(ctx, text, max) {
     var out = [], line = '';
     String(text || '').split(/\s+/).filter(Boolean).forEach(function (word) {
+      while (word.length > 1 && ctx.measureText(word).width > max) {
+        var n = word.length; while (n > 1 && ctx.measureText(word.slice(0, n)).width > max) n -= 1;
+        if (line) { out.push(line); line = ''; }
+        out.push(word.slice(0, n)); word = word.slice(n);
+      }
       var next = line ? line + ' ' + word : word;
       if (line && ctx.measureText(next).width > max) { out.push(line); line = word; } else line = next;
     });
@@ -66,9 +84,10 @@
   // The largest size from `px` down to `min` at which the text fits `max` wide.
   function fit(ctx, text, max, px, min, font) { var size = px; for (; size > min; size -= 2) { ctx.font = font(size); if (ctx.measureText(text).width <= max) break; } ctx.font = font(size); return size; }
   var initials = function (name) { return str(name).replace(/\[[^\]]*\]/g, '').split(/\s+/).map(function (w) { return (w.match(/[A-Za-z0-9]/) || [''])[0]; }).filter(Boolean).slice(0, 2).join('').toUpperCase(); };
-  var nice = function (text) { return String(text || '').replace(/(\w)'(\w)/g, '$1\u2019$2'); };
-  var shown = function (text) { return /^https:\/\//i.test(text) ? bare(text) : nice(text); };
+  var nice = function (text) { return String(text || '').replace(/(\w)'(\w)/g, '$1’$2'); };
   var bare = function (url) { return str(url).replace(/^https?:\/\//i, '').replace(/\/$/, ''); };
+  var shown = function (text) { return /^https:\/\//i.test(text) ? bare(text) : nice(text); };
+  var sum = function (blocks) { return blocks.reduce(function (n, b) { return n + b.h; }, 0); };
 
   function frame(ctx, W, H, p) {
     ctx.fillStyle = p.bg; ctx.fillRect(0, 0, W, H);
@@ -94,27 +113,40 @@
     if (!spec.demo) return;
     ctx.fillStyle = p.soft; ctx.font = sans(11, 700); spaced(ctx, 'DESIGN SAMPLE  /  FICTIONAL BUSINESS', W / 2, H - 70, 2.2);
   }
-  function qrDraw(ctx, matrix, cx, top, size, color) {
-    var n = matrix.length, cell = size / n; ctx.fillStyle = color;
-    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (matrix[r][c]) ctx.fillRect(cx - size / 2 + c * cell, top + r * cell, Math.ceil(cell), Math.ceil(cell));
+  /* A QR code with its quiet zone: a light panel `size` wide, four clear modules on every side, whole pixels per
+     module. Drawn the same way as the QR codes in the app's other PDFs (launch-pdf.js). Returns the panel's width. */
+  function qrCell(matrix, size) { return Math.max(1, Math.floor(size / (matrix.length + 8))); }
+  function qrDraw(ctx, matrix, cx, top, size) {
+    var n = matrix.length, cell = qrCell(matrix, size), side = cell * (n + 8), x0 = Math.round(cx - side / 2), y0 = Math.round(top);
+    ctx.fillStyle = T.panel; ctx.fillRect(x0, y0, side, side);
+    ctx.fillStyle = T.ink;
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (matrix[r][c]) ctx.fillRect(x0 + (c + 4) * cell, y0 + (r + 4) * cell, cell, cell);
+    return side;
   }
   function qr(url) { try { return root.MMPdf && url ? root.MMPdf.qrMatrix(url) : null; } catch (e) { return null; } }
 
-  /* DOCUMENT. Rows (a menu, a price list, hours) run onto more pages when they do not fit; a policy is numbered. */
+  /* DOCUMENT. Rows (a menu, a price list, hours) run onto more pages when they do not fit; a policy is numbered and
+     runs on line by line. Hours and the price list use the compact top of ChatGPT's reference designs. */
   function documentPages(make, spec, p, logo) {
-    var S = SIZES.document, W = S.w, H = S.h, L = 150, R = W - 150, pages = [], ctx, y, limit = spec.closing ? H - 300 : H - 150;
-    var title = nice(spec.title), rows = list(spec.rows), tight = rows.length > 7, rowH = tight ? 66 : 84, nameSize = tight ? 32 : 38, priceSize = tight ? 28 : 32;
+    var S = SIZES.document, W = S.w, H = S.h, L = 150, R = W - 150, pages = [], ctx, y;
+    var limit = spec.closing ? H - 300 : spec.closingLink ? H - 230 : H - 150, compact = COMPACT.indexOf(spec.id) >= 0;
+    var title = nice(spec.title), rows = list(spec.rows), hours = rows.length && !rows[0].name, tight = rows.length > 7;
+    var rowH = tight ? 66 : hours ? 96 : 84, nameSize = tight ? 32 : 38, priceSize = tight ? 28 : 32;
     function page() {
       var first = !pages.length;
       ctx = make(W, H); pages.push(ctx.canvas); frame(ctx, W, H, p); header(ctx, W, 116, spec, p, logo);
       ctx.fillStyle = p.text; ctx.textAlign = 'center';
-      if (first) {
+      var rule;
+      if (first && compact) {
+        fit(ctx, title, R - L, 74, 48, function (px) { return serif(px); }); ctx.fillText(title, W / 2, 372);
+        if (spec.subtitle) { ctx.fillStyle = p.soft; ctx.font = serif(31, true); ctx.fillText(nice(spec.subtitle), W / 2, 422); }
+        rule = 462.5; y = 474;
+      } else if (first) {
         fit(ctx, title, R - L, 92, 54, function (px) { return serif(px); }); ctx.fillText(title, W / 2, 452);
         if (spec.subtitle) { ctx.fillStyle = p.soft; ctx.font = serif(36, true); ctx.fillText(nice(spec.subtitle), W / 2, 518); }
-      } else { fit(ctx, title, R - L, 46, 30, function (px) { return serif(px); }); ctx.fillText(title, W / 2, 340); }
-      var rule = first ? 574.5 : 380.5;
+        rule = 574.5; y = 600;
+      } else { fit(ctx, title, R - L, 46, 30, function (px) { return serif(px); }); ctx.fillText(title, W / 2, 340); rule = 380.5; y = 400; }
       ctx.strokeStyle = p.rule; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(L - 10, rule); ctx.lineTo(R + 10, rule); ctx.stroke();
-      y = first ? 600 : 400;
       footer(ctx, W, H, spec, p);
     }
     page();
@@ -123,12 +155,12 @@
       var name = nice(str(row.name || row.day)), right = str(row.price || row.hours), mid = str(row.duration), head = str(row.group);
       ctx.font = figures(priceSize); var rightW = ctx.measureText(right).width;
       ctx.font = sans(tight ? 19 : 21); var midW = mid ? ctx.measureText(mid).width : 0;
-      var midX = mid ? Math.min(770, R - rightW - 28 - midW) : R - rightW - 10, room = midX - L - 24;
-      // A name that does not fit at a readable size takes a second line.
+      var midX = mid ? Math.min(770, R - rightW - 28 - midW) : R - rightW - 10, room = Math.max(220, midX - L - 24);
+      // A name that does not fit at a readable size takes more lines. It is never shortened.
       var size = nameSize, lines = [name];
       for (; size > nameSize - 8; size -= 2) { ctx.font = serif(size); if (ctx.measureText(name).width <= room) break; }
       ctx.font = serif(size);
-      if (ctx.measureText(name).width > room) { lines = wrap(ctx, name, room).slice(0, 2); if (wrap(ctx, name, room).length > 2) lines[1] = lines[1].replace(/\s*\S*$/, '') + '…'; }
+      if (ctx.measureText(name).width > room) lines = wrap(ctx, name, room);
       var h = rowH + (lines.length - 1) * (size + 4), newGroup = head !== group;
       if (y + (newGroup && head ? 62 : 0) + h > limit) { page(); newGroup = true; }
       if (newGroup && head) { y += 30; ctx.fillStyle = p.accent; ctx.font = sans(16, 700); spaced(ctx, head.toUpperCase(), L, y + 14, 4, 'left'); y += 32; }
@@ -144,73 +176,124 @@
     var n = 0;
     list(spec.body).forEach(function (pair) {
       var head = nice(str(pair[0])), text = nice(str(pair[1]));
-      ctx.font = sans(24); var lines = wrap(ctx, text, R - L - 80 - 120), need = (head ? 64 : 0) + lines.length * 38 + 70;
-      if (y + need > limit && y > 640) page();
+      ctx.font = sans(24); var lines = wrap(ctx, text, R - L - 80 - 120);
+      // A heading stays with at least its first two lines.
+      if (y + 30 + (head ? 64 : 0) + Math.min(lines.length, 2) * 38 > limit && y > 640) page();
       y += 30; n += 1;
       if (head) {
         ctx.textAlign = 'left'; ctx.fillStyle = p.number; ctx.font = figures(38); ctx.fillText(String(n).padStart(2, '0'), L - 2, y + 44);
         ctx.fillStyle = p.text; fit(ctx, head, R - L - 80, 42, 28, function (px) { return serif(px); }); ctx.fillText(head, L + 80, y + 44); y += 64;
       }
-      ctx.fillStyle = p.soft; ctx.font = sans(24); ctx.textAlign = 'left';
-      lines.forEach(function (line) { y += 38; ctx.fillText(line, L + 80, y); });
+      lines.forEach(function (line) {
+        if (y + 38 > limit) { page(); y += 20; }   // a long section runs on to the next page
+        y += 38; ctx.fillStyle = p.soft; ctx.font = sans(24); ctx.textAlign = 'left'; ctx.fillText(line, L + 80, y);
+      });
       y += 40;
     });
-    if (spec.closing) {
-      ctx.textAlign = 'center'; ctx.fillStyle = p.accent; ctx.font = serif(42, true); ctx.fillText(nice(spec.closing), W / 2, H - 212);
-      if (spec.closingLink) { ctx.fillStyle = p.soft; ctx.font = sans(22); ctx.fillText(bare(spec.closingLink), W / 2, H - 164); }
-    }
+    ctx.textAlign = 'center';
+    if (spec.closing) { ctx.fillStyle = p.accent; ctx.font = serif(42, true); ctx.fillText(nice(spec.closing), W / 2, H - 212); }
+    if (spec.closingLink) { ctx.fillStyle = p.soft; fit(ctx, bare(spec.closingLink), R - L, 22, 14, function (px) { return sans(px); }); ctx.fillText(bare(spec.closingLink), W / 2, H - 164); }
     return pages;
   }
 
-  /* CARD (5 x 7 in, or 7 x 5 in). The words sit in the middle of the space under her name; a QR sits under them. */
+  /* CARD (5 x 7 in, or 7 x 5 in). The words sit in the middle of the space under her name: the title, an italic line,
+     a rule, the body, a QR code on its panel with its link, a closing line. */
   function cardPage(make, spec, p, logo, landscape) {
     var S = landscape ? SIZES.landscape : SIZES.card, W = S.w, H = S.h, ctx = make(W, H), max = W - 240;
     frame(ctx, W, H, p);
-    var top = header(ctx, W, landscape ? 86 : 110, spec, p, logo) + 40, bottom = H - (spec.demo ? 110 : 80);
-    var matrix = spec.qrUrl ? qr(spec.qrUrl) : null, blocks = [];
-    var title = nice(spec.title), titleSize = fit(ctx, title, max, landscape ? 84 : 78, 44, function (px) { return serif(px); });
-    blocks.push({ h: titleSize * 1.1, draw: function (y) { ctx.fillStyle = p.tone === 'dark' ? p.text : p.accent; ctx.textAlign = 'center'; ctx.font = serif(titleSize); ctx.fillText(title, W / 2, y + titleSize * 0.86); } });
-    if (landscape) blocks.push({ h: 46, draw: function (y) { ctx.strokeStyle = p.rule; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(W / 2 - 300, y + 22.5); ctx.lineTo(W / 2 + 300, y + 22.5); ctx.stroke(); } });
-    list(spec.body).forEach(function (pair) {
-      var head = str(pair[0]), text = str(pair[1]); if (!head && !text) return;
-      if (head) blocks.push({ h: 44, draw: function (y) { ctx.fillStyle = p.accent; ctx.font = sans(15, 700); spaced(ctx, head.toUpperCase(), W / 2, y + 34, 3.5); } });
-      ctx.font = sans(27);
-      wrap(ctx, shown(text), max).forEach(function (line) { blocks.push({ h: 42, draw: function (y) { ctx.fillStyle = p.tone === 'dark' ? p.text : p.soft; ctx.textAlign = 'center'; ctx.font = sans(27); ctx.fillText(line, W / 2, y + 30); } }); });
-      blocks.push({ h: 10, draw: function () {} });
-    });
-    if (matrix) {
-      var size = landscape ? 220 : 300;
-      blocks.push({ h: size + 44, draw: function (y) { qrDraw(ctx, matrix, W / 2, y + 30, size, T.ink); } });
-      blocks.push({ h: 46, draw: function (y) { ctx.fillStyle = p.soft; ctx.textAlign = 'center'; fit(ctx, bare(spec.qrUrl), max, 22, 14, function (px) { return sans(px); }); ctx.fillText(bare(spec.qrUrl), W / 2, y + 36); } });
+    var top = header(ctx, W, landscape ? 86 : 110, spec, p, logo) + 36, bottom = H - (spec.demo ? 108 : 78);
+    var ink = p.tone === 'dark' ? p.text : p.accent, soft = p.tone === 'dark' ? p.text : p.soft;
+    var matrix = spec.qrUrl ? qr(spec.qrUrl) : null, gift = spec.id === 'gift-certificate', title = nice(spec.title);
+    var body = list(spec.body).filter(function (pair) { return str(pair[0]) || str(pair[1]); });
+    var text = function (px, color, line, lineH) { return { h: lineH, draw: function (y) { ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.font = sans(px); ctx.fillText(line, W / 2, y + lineH * 0.72); } }; };
+    var caps = function (word) { return { h: 44, draw: function (y) { ctx.fillStyle = ink; ctx.font = sans(15, 700); spaced(ctx, word.toUpperCase(), W / 2, y + 34, 3.5); } }; };
+    var rule = function () { return { h: 50, draw: function (y) {
+      var half = Math.min(300, max / 2); ctx.strokeStyle = p.rule; ctx.fillStyle = p.rule; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(W / 2 - half, y + 24.5); ctx.lineTo(W / 2 + half, y + 24.5); ctx.stroke();
+      if (landscape) [-half, half].forEach(function (dx) { ctx.beginPath(); ctx.arc(W / 2 + dx, y + 24.5, 3, 0, Math.PI * 2); ctx.fill(); });
+    } }; };
+    var gap = function (h) { return { h: h, draw: function () {} }; };
+    function build(px) {
+      var blocks = [], lineH = Math.round(px * 1.56);
+      var titleSize = fit(ctx, title, max, landscape ? 84 : 78, 44, function (s) { return serif(s); });
+      blocks.push({ h: titleSize * 1.1, draw: function (y) { ctx.fillStyle = ink; ctx.textAlign = 'center'; ctx.font = serif(titleSize); ctx.fillText(title, W / 2, y + titleSize * 0.86); } });
+      if (spec.subtitle) {
+        ctx.font = serif(px + 9, true);
+        wrap(ctx, nice(spec.subtitle), max).forEach(function (line) { blocks.push({ h: px + 22, draw: function (y) { ctx.fillStyle = soft; ctx.textAlign = 'center'; ctx.font = serif(px + 9, true); ctx.fillText(line, W / 2, y + px + 8); } }); });
+      }
+      if (gift) {
+        // The gift certificate leads with its value; then her reference and her own terms.
+        var value = str((body[0] || [])[1]), ref = str((body[1] || [])[1]), terms = str((body[2] || [])[1]);
+        blocks.push(caps(str((body[0] || [])[0]) || 'Gift certificate'));
+        var number = /^[\s$€£¥\d.,]+$/.test(value), valueFont = function (s) { return number ? figures(s) : serif(s); };
+        var valueSize = fit(ctx, value, max, 76, 40, valueFont);
+        blocks.push({ h: valueSize * 1.2, draw: function (y) { ctx.fillStyle = ink; ctx.textAlign = 'center'; ctx.font = valueFont(valueSize); ctx.fillText(value, W / 2, y + valueSize * 0.92); } });
+        blocks.push(rule());
+        if (ref) blocks.push(text(px - 3, soft, (str(body[1][0]) || 'Reference') + '  ' + ref, lineH));
+        ctx.font = sans(px - 2);   // her terms stay readable in print: never under 19 px (7.6 pt)
+        wrap(ctx, nice(terms), max + 120).forEach(function (line) { blocks.push(text(px - 2, soft, line, Math.round((px - 2) * 1.5))); });
+      } else {
+        if (body.length && (landscape || spec.subtitle)) blocks.push(rule());
+        body.forEach(function (pair) {
+          var head = str(pair[0]), words = str(pair[1]);
+          if (head) blocks.push(caps(head));
+          ctx.font = sans(px);
+          wrap(ctx, shown(words), max).forEach(function (line) { blocks.push(text(px, soft, line, lineH)); });
+          blocks.push(gap(10));
+        });
+      }
+      if (matrix) {
+        var side = qrCell(matrix, landscape ? 240 : 400) * (matrix.length + 8);
+        blocks.push({ h: side + 40, draw: function (y) { qrDraw(ctx, matrix, W / 2, y + 22, landscape ? 240 : 400); } });
+        ctx.font = sans(px - 6);
+        wrap(ctx, bare(spec.qrUrl), max).forEach(function (line) { blocks.push(text(px - 6, soft, line, Math.round((px - 6) * 1.5))); });
+      }
+      if (spec.closing) {
+        blocks.push(gap(26)); ctx.font = serif(px + 9, true);
+        wrap(ctx, nice(spec.closing), max).forEach(function (line) { blocks.push({ h: px + 24, draw: function (y) { ctx.fillStyle = ink; ctx.textAlign = 'center'; ctx.font = serif(px + 9, true); ctx.fillText(line, W / 2, y + px + 8); } }); });
+      }
+      return blocks;
     }
-    var total = blocks.reduce(function (sum, b) { return sum + b.h; }, 0), y = top + Math.max(0, (bottom - top - total) / 2);
+    // Smaller words are tried before the card reports that her words do not fit. 21 px is 8.4 pt in print.
+    var sizes = [27, 24, 21], blocks, fits = false;
+    for (var i = 0; i < sizes.length && !fits; i++) { blocks = build(sizes[i]); fits = sum(blocks) <= bottom - top; }
+    var y = top + Math.max(0, (bottom - top - sum(blocks)) / 2);
     blocks.forEach(function (b) { b.draw(y); y += b.h; });
     footer(ctx, W, H, spec, p);
+    ctx.canvas.overflow = !fits;
     return [ctx.canvas];
   }
 
-  /* SOCIAL (1080 x 1080). An arch, a small line above, the words large, one line under. */
+  /* SOCIAL (1080 x 1080). An arch, a small line above, the words large, the details under. */
   function socialPage(make, spec, p, logo) {
-    var S = SIZES.social, W = S.w, H = S.h, ctx = make(W, H), max = 760;
+    var S = SIZES.social, W = S.w, H = S.h, ctx = make(W, H), max = 760, top = 440, bottom = 880;
     frame(ctx, W, H, p); header(ctx, W, 116, spec, p, logo);
     ctx.strokeStyle = p.frame; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(108, 872); ctx.lineTo(108, 610); ctx.ellipse(540, 610, 432, 188, 0, Math.PI, Math.PI * 2); ctx.lineTo(972, 872); ctx.stroke();
-    var ink = p.tone === 'dark' ? p.text : p.accent, words = nice(str(spec.title)).split(/\s+/), blocks = [];
+    var ink = p.tone === 'dark' ? p.text : p.accent, words = nice(str(spec.title)).split(/\s+/);
     var split = SPLIT.indexOf(spec.id) >= 0 && words.length > 1, lines = split ? [[words.slice(0, -1).join(' '), false], [words[words.length - 1], true]] : [[nice(spec.title), false]];
-    if (spec.eyebrow) blocks.push({ h: 58, draw: function (y) { ctx.fillStyle = ink; ctx.font = sans(21, 600); spaced(ctx, spec.eyebrow.toUpperCase(), W / 2, y + 26, 6); } });
-    lines.forEach(function (line) {
-      var size = fit(ctx, line[0], max, 132, 56, function (px) { return serif(px, line[1]); });
-      blocks.push({ h: size * 0.98, draw: function (y) { ctx.fillStyle = ink; ctx.textAlign = 'center'; ctx.font = serif(size, line[1]); ctx.fillText(line[0], W / 2, y + size * 0.78); } });
-    });
-    blocks.push({ h: 34, draw: function () {} });
-    list(spec.body).forEach(function (pair) {
-      var head = str(pair[0]), text = str(pair[1]); if (!head && !text) return;
-      if (head) blocks.push({ h: 40, draw: function (y) { ctx.fillStyle = ink; ctx.font = sans(16, 700); spaced(ctx, head.toUpperCase(), W / 2, y + 28, 4); } });
-      ctx.font = sans(30);
-      wrap(ctx, shown(text), max).forEach(function (line) { blocks.push({ h: 44, draw: function (y) { ctx.fillStyle = ink; ctx.textAlign = 'center'; ctx.font = sans(30); ctx.fillText(line, W / 2, y + 32); } }); });
-    });
-    var total = blocks.reduce(function (sum, b) { return sum + b.h; }, 0), y = 440 + Math.max(0, (880 - 440 - total) / 2);
+    function build(px, k) {
+      var blocks = [], lineH = Math.round(px * 1.47);
+      if (spec.eyebrow) blocks.push({ h: 58, draw: function (y) { ctx.fillStyle = ink; ctx.font = sans(21, 600); spaced(ctx, spec.eyebrow.toUpperCase(), W / 2, y + 26, 6); } });
+      lines.forEach(function (line) {
+        var size = fit(ctx, line[0], max, Math.round((split ? 132 : 112) * k), 56, function (s) { return serif(s, line[1]); });
+        blocks.push({ h: size * 0.98, draw: function (y) { ctx.fillStyle = ink; ctx.textAlign = 'center'; ctx.font = serif(size, line[1]); ctx.fillText(line[0], W / 2, y + size * 0.78); } });
+      });
+      blocks.push({ h: 34, draw: function () {} });
+      list(spec.body).forEach(function (pair) {
+        var head = str(pair[0]), text = str(pair[1]); if (!head && !text) return;
+        if (head) blocks.push({ h: 40, draw: function (y) { ctx.fillStyle = ink; ctx.font = sans(16, 700); spaced(ctx, head.toUpperCase(), W / 2, y + 28, 4); } });
+        ctx.font = sans(px);
+        wrap(ctx, shown(text), max).forEach(function (line) { blocks.push({ h: lineH, draw: function (y) { ctx.fillStyle = ink; ctx.textAlign = 'center'; ctx.font = sans(px); ctx.fillText(line, W / 2, y + lineH * 0.73); } }); });
+      });
+      return blocks;
+    }
+    // Smaller words first, then a smaller headline, before the post reports that her words do not fit.
+    var tries = [[30, 1], [26, 1], [23, 1], [23, 0.8]], blocks, fits = false;
+    for (var i = 0; i < tries.length && !fits; i++) { blocks = build(tries[i][0], tries[i][1]); fits = sum(blocks) <= bottom - top; }
+    var y = top + Math.max(0, (bottom - top - sum(blocks)) / 2);
     blocks.forEach(function (b) { b.draw(y); y += b.h; });
     footer(ctx, W, H, spec, p);
+    ctx.canvas.overflow = !fits;
     return [ctx.canvas];
   }
 
@@ -224,7 +307,9 @@
     return Promise.all([loadImage(o.logoUrl), fonts()]).then(function (got) {
       var make = function (w, h) { var c = root.document.createElement('canvas'); c.width = Math.round(w * scale); c.height = Math.round(h * scale); var ctx = c.getContext('2d'); ctx.scale(scale, scale); ctx.textBaseline = 'alphabetic'; return ctx; };
       var p = palette(spec), logo = got[0];
-      return spec.layout === 'document' ? documentPages(make, spec, p, logo) : spec.layout === 'social' ? socialPage(make, spec, p, logo) : cardPage(make, spec, p, logo, spec.layout === 'landscape');
+      var pages = spec.layout === 'document' ? documentPages(make, spec, p, logo) : spec.layout === 'social' ? socialPage(make, spec, p, logo) : cardPage(make, spec, p, logo, spec.layout === 'landscape');
+      pages.overflow = pages.some(function (c) { return c.overflow === true; });
+      return pages;
     });
   }
   function png(canvas) { return new Promise(function (ok, bad) { canvas.toBlob(function (blob) { if (blob) ok(blob); else bad(new Error('encode')); }, 'image/png'); }); }

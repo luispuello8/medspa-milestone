@@ -16,6 +16,40 @@
   },
   "builds": [
     {
+      "build": 239,
+      "date": "2026-12-12",
+      "by": "Claude",
+      "engine": "1.8.51",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "Field Kit: real thumbnails, QR border, nothing cut off; ChatGPT's workspace pictures and words",
+      "review": "founder",
+      "whatsNew": [
+        "Field Kit: each tile in the Linen collection now shows the real page, drawn small from her own details, by the same code that makes the file.",
+        "Field Kit: the eight newer designs follow ChatGPT's reference (hours, price list, gift certificate, thank-you, review request, Instagram, soft opening, meet your provider): the italic line under the title, the small line above, the closing line. The gift certificate leads with its value.",
+        "QR codes sit on a light panel with a clear border, so a phone camera reads them on any page color. The saved PNG and PDF were scanned back to the link in a test.",
+        "Nothing is cut off. A long treatment name wraps. A long policy runs on to the next page. A long link breaks to the line. Words that do not fit a card or a post show \"This is too long to fit. Shorten your words.\" and Save waits.",
+        "A tick (\"I reviewed these terms\", \"I am ready to share this\") covers the words as they were. Changing one of those words unticks it, on every piece that uses that detail and on no other.",
+        "The soft opening asks \"These details are right and I am ready to share this.\" It has an RSVP, not a booking link.",
+        "What is typed while looking at the sample never follows into her own plan.",
+        "Today: the four workspace cards use ChatGPT's four pictures. Empty places use its words (\"Choose your products\", \"No vendors yet\", \"No dates this week\").",
+        "ChatGPT's pull requests 104 to 113 are merged as intake: seven brand reviews, device and safety records, reference designs. None of that research is published yet."
+      ],
+      "known": [
+        "Not checked on a real phone. Saving a file on an iPhone is the part to try.",
+        "The research in design/research (141 more product records, 31 device records, safety records) is not in the library. Each brand is checked against its source before it is promoted. Safety and legal guidance waits for a professional review.",
+        "Supplies still shows only products she picked or added. Suggested everyday supplies are approved by Luis for now (ticks only, no prices) and come in a later build.",
+        "My Suite still has its four tiles until it becomes the Binder with nine chapters.",
+        "Typed details (links, hours, terms) are forgotten when the app closes. Remembering them on her device is still Luis's decision."
+      ],
+      "toTest": [
+        "My Suite, Binder, Founder field kit: do the small pictures look like the pages?",
+        "Open Booking QR, type a booking link, save the PNG, and point a phone camera at it. Does it open the link?",
+        "Open Meet your provider and type a very long introduction. Does it ask you to shorten it?",
+        "Today: do the four pictures on the cards look right on your phone?"
+      ]
+    },
+    {
       "build": 238,
       "date": "2026-12-12",
       "by": "Claude",

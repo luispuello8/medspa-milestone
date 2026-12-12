@@ -3221,6 +3221,63 @@ Lu: "cut lock ... greyscale them ... guided to click the Ultra Gentle and add it
 - **Example bills and closing card** (`companion/demo-guide.js`, new): `G.setCost` as her own estimates (rent 1200/mo, insurance 720/yr, license renewals 120/yr, website 16/mo; utilities skipped) once per demo; when the Money candle lights, a card from `G.profits` (treatment, price, minutes, leaves, breakEvenPerWeek, fixedMonthly) plus catalog counts, and `{ev:'done'}` to the page.
 - **/start**: `#try-done` shows her result under the app; the "dozen places" section (`.dz`, `#one-plan`) replaces Section 2 (One calm workspace) and Section 4 (the spreadsheet comparison); tracking demo-done, buy-dozen.
 
+### Claude | Build 239: Field Kit review fixes, real thumbnails, workspace art and words; pull requests 104 to 113 merged as intake (December 12)
+
+**What it is.** ChatGPT's source review of the Field Kit (`docs/field-kit-237-qa-review.md`) was right on every point
+I could reproduce. This build fixes them, matches the eight newer designs to its reference
+(`design/field-kit/samples/reference-layouts.json`), and swaps in its workspace pictures and empty-state lines.
+
+- `public/field-kit/linen-render.js`
+  - **QR.** `qrDraw` paints a light panel, four clear modules on every side, whole pixels per module (the encoder's
+    matrix has no quiet zone of its own). Same approach as the QR codes in `launch-pdf.js`.
+  - **Nothing cut.** `wrap` breaks a word wider than the line (a long link). A treatment name that does not fit takes
+    more lines and is never shortened. A long policy section runs on line by line to the next page.
+  - **Fit, or say so.** A card tries body sizes 27, 24, 21 px; a post tries 30, 26, 23 px and then a smaller headline.
+    When nothing fits, the canvas is marked and `draw()` returns `pages.overflow === true`. Gift terms are never
+    under 19 px (7.6 pt).
+  - **The reference.** Cards draw `spec.subtitle` (italic), a rule, the body and `spec.closing`. The gift certificate
+    leads with its value. Hours and the price list use the compact page top. The soft opening title is one line.
+- `public/field-kit/linen-layouts.js`: the lines of the eight designs (subtitle, eyebrow, closing), marked in the
+  file header. Hours carries her booking link at the foot when it is a real link.
+- `public/companion/field-kit.js`
+  - `unconfirm(field)`: typing in a field removes `termsReviewed` and `readyToAnnounce` from every resource whose
+    `required` list has that field, and from no other. The practice name resets nothing.
+  - `CHECK_FOR`: a confirmation in the words of the piece it is on (soft opening).
+  - `own()`: moving between the sample and her own plan clears what was typed and ticked.
+  - `fillThumbs()`: each tile's `[data-fk-thumb]` spot gets the real first page, drawn at 300 px wide and kept until
+    her details change. A tile that cannot be drawn keeps the plain card.
+  - Save stays off and the screen says "This is too long to fit. Shorten your words." while `pages.overflow` is true.
+    `save()` checks it again on the full-size drawing before any file is made.
+  - Copy falls back to the older way where the clipboard is not offered.
+- `public/companion/workspace.js`, `workspace.css`: the four pictures from PR #106 as whole images (44 px, 38 px on a
+  narrow phone). The grid gives all four cards one height, also when a line wraps at 320 wide.
+- `inventory.js`, `today-drawers.js`, `today.js`: the eight lines from
+  `design/research/workspace-copy-mapping-238.json`. One word differs on purpose: "vendors", not "suppliers".
+
+**Merged as intake (not published):** PR #104 (reference designs, Skin Script 12, the QA review, two mockups), #105
+Simple Body 18, #106 workspace art and copy and the Christina focus correction, #107 Face Reality 30, #108 Circadia
+28, #109 the coordination log, #110 iS Clinical 24, #111 device records 31 (seven limited), #112 Binder safety
+records, #113 Jan Marini 29. Library stays `library.20`, guide `guide.51`, engine `1.8.51`.
+
+**No engine change, no new saved data, no network.** The Field Kit still writes one thing: her practice name, when
+her plan has none.
+
+**Not done, on purpose**
+
+- A real phone. File saving on iPhone and the browser back button were not tried on a device.
+- Promotion of the research. Each brand is checked against its source lines first. Safety and legal guidance waits for
+  a professional review.
+- The suggested supplies. Luis approved the small saved list for now (ticks and removed suggestions, no prices, no
+  quantities, nothing into Money). The storage contract is written before any code.
+
+**Checks.** `npm test`, `release:check`, `guide:check`, `compile-parts --check`, `tests/field-kit-linen-v2.test.cjs`.
+New: `tests/field-kit-239.test.mjs` (8 tests; the drawing is run against a stand-in canvas that records what is drawn).
+Browser, local files over the test site, at 320, 390 and 1280 wide: 28 checks each (pictures on Today, 15 real
+thumbnails, a review tick reset by a changed word, the shared booking link, an unrelated tick kept, the too-long
+message, QR border, PNG and PDF scanned back to the link at full size and at a quarter, nothing typed in the plan or
+in browser storage, a clean start when leaving the sample). The Build 237 check (16) and the Build 238 check (21)
+still pass.
+
 ### Claude | Build 238: Today's workspace (Inventory, Supplies, Vendors, My Calendar) (December 12)
 
 **What it is.** The first screen build of the finalized MVP direction. Today keeps the greeting, the launch date, the

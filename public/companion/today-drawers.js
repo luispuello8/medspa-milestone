@@ -70,7 +70,7 @@
     const waste=g.roadmap.items.find(i=>i.id==='comp:waste');
     const provider=waste && ui.G.milestoneAnswers(g,waste.id)?.questions.find(q=>q.id==='prompt-1' && q.state==='answered')?.answer;
     // No suppliers yet: they come from the products she picks in Services, so the empty state goes there (Build 174).
-    const none='<div class="su-empty">'+empty('Your vendors come from the products you pick in Services. Each one shows here with its link.')+
+    const none='<div class="su-empty">'+empty('Choose your opening products or equipment to see their vendors and account links.')+
       (ui.host.canWrite()?button('Choose products in Services','suppliersServices','','primary'):'')+'</div>';
     return head+(grouped||none)+
       (waste?row('Sharps pickup',provider || 'Pickup or mail-back arrangement',button('View arrangement','safetyItem',waste.id)):'')+

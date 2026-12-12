@@ -1,6 +1,7 @@
 # Founder Field Kit: data and export contract
 
 Owner: Claude (data, personalization, export). Design and words: ChatGPT. First built in Build 237, December 12, 2026.
+Updated in Build 239 (real thumbnails, QR border, long text, confirmations).
 Checked against engine 1.8.51, guide `2026-12-12.guide.51`, on the engine's own test plan and in a real browser.
 
 The Field Kit turns what a founder already decided into business materials. The experience is
@@ -15,7 +16,8 @@ The Field Kit turns what a founder already decided into business materials. The 
 | `public/companion/field-kit.js`, `field-kit.css` | The screen: the collection inside My Opening Binder, the preview sheet, the few inputs, Save PDF / Save PNG. | Claude builds; ChatGPT proposes look and wording. |
 | `design/field-kit/linen-layouts.js` | One line that loads the file above, so the old path and PR #102's test keep working. | nobody |
 | `design/field-kit/linen-contract.json`, `linen-preview.html` | ChatGPT's design inventory and static gallery. Reference only, not loaded by the app. | ChatGPT |
-| `tests/field-kit-237.test.mjs`, `tests/field-kit-linen-v2.test.cjs` | The rules below, held by tests. | whoever changes the rule |
+| `tests/field-kit-237.test.mjs`, `tests/field-kit-239.test.mjs`, `tests/field-kit-linen-v2.test.cjs` | The rules below, held by tests. | whoever changes the rule |
+| `design/field-kit/samples/` | ChatGPT's reference pictures and geometry for eight designs. The drawing follows their order and hierarchy. | ChatGPT |
 
 ## 2. Every field: where it is, when it exists, who can see it
 
@@ -65,6 +67,8 @@ terms, review link, Instagram name and link, event day, time and place, RSVP, pr
 
 - They live in the page's memory for this visit, shared across the collection (type the booking link once, the QR
   card, the menu footer and "Books are open" all have it). Closing the app forgets them.
+- What is typed while she looks at the sample practice is cleared when she moves to her own plan, and the other way
+  round.
 - They are **not** saved to her plan, her device or the server. There is no storage call and no network call in the
   three Field Kit files, and a test holds that.
 - The only thing the screen writes is her **practice name**, and only when her plan has none: it is the plan's own
@@ -97,15 +101,26 @@ Three layouts cover the collection. Sizes are in `MMFieldKitRender.sizes`.
 - **QR.** `MMFieldKitRender.qr(url)` uses the app's own encoder (`MMPdf.qrMatrix` in `public/launch-pdf.js`). It runs
   on her device, with no outside service. It holds up to 106 characters; a longer link is refused with a plain
   message, never cut short. Only a real `https` link is accepted; a sample link (`example.com`) is refused in a real
-  founder's document.
-- **Long and short names.** The practice name shrinks its size and spacing to fit. Titles and menu names shrink to
-  fit their line. A menu longer than a page continues on the next page.
+  founder's document. The code is drawn on a light panel with four clear modules on every side and whole pixels per
+  module, so it scans on the dark and rose pages too.
+- **Long and short names.** The practice name shrinks its size and spacing to fit. A title shrinks to fit its line. A
+  treatment name that does not fit takes a second line; it is never shortened. A menu longer than a page continues
+  on the next page, and so does a long policy section. A word wider than the line (a long link) is broken to the line.
+- **Words that do not fit.** A card and a post have one page. The drawing tries smaller, still readable sizes. When
+  her words still do not fit, `draw()` returns `pages.overflow === true`: the screen says "This is too long to fit.
+  Shorten your words." and no file is made. Nothing is ever clipped or dropped.
+- **Thumbnails.** The collection's tiles are the same drawing at 300 px wide, from her own details, made on her
+  device when the collection opens.
 - **No logo.** An oval with her initials takes its place.
 - **Colors.** Her first color that stays readable on the page (contrast 4.5 or more) becomes the accent. A color
   that would be hard to read is not used; the collection's own burgundy is.
 - **The sample practice.** Every file made in the sample practice carries "DESIGN SAMPLE / FICTIONAL BUSINESS".
-- **What waits for her.** Gift and cancellation terms wait for "I reviewed these terms". "Books are open" and the
-  soft opening wait for "My booking link works and I am ready to share this".
+- **What waits for her.** Gift and cancellation terms wait for "I reviewed these terms". "Books are open" waits for
+  "My booking link works and I am ready to share this"; the soft opening for "These details are right and I am ready
+  to share this".
+- **A tick covers the words as they were.** When she changes a detail, the review or go-ahead is taken back on every
+  resource whose field list has that detail (a booking link changed on the QR card unticks "Books are open"), and on
+  no other resource. Her practice name is on every piece and resets nothing.
 
 Existing PDF code, for reference (unchanged): `MMPdf` in `public/launch-pdf.js` is a block writer with embedded fonts
 (cover, facts, table, box, message, qr and more). `MMBlueprintPdf.build(guide, asOf, privatePages)` and
@@ -126,11 +141,9 @@ a canvas instead; the two do not share a second copy of any data.
 
 ## 7. Not done yet
 
-- Real thumbnails. The collection tiles are small drawn cards, not pictures of each document.
-- The eight new designs (hours, price list, gift certificate, thank-you, review, Instagram, soft opening, meet your
-  provider) are drawn from PR #102's words in the shared layouts. I have not seen ChatGPT's own PDF and PNG samples
-  for those eight, so they are not yet matched to them. The first seven follow the approved samples in
-  `Field_Kit_Linen_Sample_Exports` closely; they are not pixel-identical (the app's own fonts are used).
+- The designs follow the approved samples and ChatGPT's reference in order and hierarchy. They are not
+  pixel-identical: the app's own fonts are used, and the reference pictures are small.
 - PR #101's six message templates are not shown yet. Five attach to steps on her road and one to an insurance
   record; that placement needs the Binder to read compliance records, which is a later build.
-- Checked in a desktop browser at phone size. Not yet checked on a real phone (file saving on iPhone in particular).
+- Checked in a desktop browser at 320, 390 and 1280 wide, with the saved QR files decoded back to the link. Not yet
+  checked on a real phone (file saving on iPhone in particular) or printed on paper.

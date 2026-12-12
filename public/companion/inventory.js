@@ -63,7 +63,7 @@
     if(!s)return '<p>Open your launch plan to see your essentials.</p>';
     const supplies=scope==='supplies';
     if(scope)s={...s,groups:s.groups.filter(group=>(group.group==='products')===supplies)};
-    if(supplies && !s.groups.some(group=>group.items.length))return '<p class="oi-lead">The products your treatments use.</p><div class="su-empty"><p class="td-empty">Your supplies come from the products you pick in Services. Each one shows here to tick off.</p>'+
+    if(supplies && !s.groups.some(group=>group.items.length))return '<p class="oi-lead">The products your treatments use.</p><div class="su-empty"><p class="td-empty">Choose products for your opening services or add one you already have. Tick each item when it is in hand.</p>'+
       (ui.host.canWrite()?button('Choose products in Services','openingServices','','primary')+button('Add my own product','openingCustom'):'')+'</div>';
     if(supplies)view='products';
     if(view!=='all' && !s.groups.some(group=>group.group===view))view='all';

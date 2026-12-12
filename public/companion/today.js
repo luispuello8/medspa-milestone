@@ -278,11 +278,11 @@
     const list=items=>'<ul class="td-list">'+items.map(c=>dayRow(c,g)).join('')+'</ul>';
     if(!week){
       const items=agenda.days.length?agenda.days[0].items:[];
-      return items.length?list(items):'<p class="td-empty">Nothing scheduled for this day. <button type="button" class="td-link" data-day-act="week">View week</button></p>';
+      return items.length?list(items):'<p class="td-empty">No dates for this day. <button type="button" class="td-link" data-day-act="week">View week</button></p>';
     }
-    const days=agenda.days.map(d=>'<section><h3>'+esc(shortDay(d.date))+(d.today?' · Today':'')+'</h3>'+(d.items.length?list(d.items):'<p class="td-empty">Nothing scheduled</p>')+'</section>').join('');
+    const days=agenda.days.map(d=>'<section><h3>'+esc(shortDay(d.date))+(d.today?' · Today':'')+'</h3>'+(d.items.length?list(d.items):'<p class="td-empty">No dates</p>')+'</section>').join('');
     const picks=g.recommended.filter(i=>!i.week && !i.due && !i.done && !i.waitsOn.length);
-    const flexible='<section><h3>Flexible this week</h3>'+(agenda.flexible.length?list(agenda.flexible):'<p>No flexible tasks yet.</p>')+
+    const flexible='<section><h3>Flexible this week</h3>'+(agenda.flexible.length?list(agenda.flexible):'<p>No flexible tasks this week.</p>')+
       (picks.length?'<details><summary>Add a task to this week</summary>'+picks.map(i=>'<p>'+esc(i.title)+' <button type="button" class="cx-button" data-day-act="pin" data-key="'+esc(i.id)+'">+ This week</button></p>').join('')+'</details>':'')+'</section>';
     return (days||flexible?days+flexible:'<p class="td-empty">Nothing scheduled this week yet.</p>')+
       '<div class="td-foot"><button type="button" class="td-link" data-act="week-plan">Plan my week</button><button type="button" class="td-link" data-act="week-calendar">All dates</button></div>';
