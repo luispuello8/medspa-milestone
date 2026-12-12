@@ -339,6 +339,34 @@
     .ans-foot b{font-weight:700;color:#541E32}
     .ans-bills{display:block;margin:2px auto 0;padding:9px 8px;background:none;border:0;font:inherit;font-size:12.5px;font-weight:700;color:#541E32;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
     .ans-bills:focus-visible{outline:3px solid #C9A05F;outline-offset:2px;border-radius:8px}
+    /* Build 225 (Lu: "only if they click the drop down"; "just lock the third one"): each answer can open the real
+       app screen behind it. The third card is locked: a frosted real screen, and a tap leads to the buy button. */
+    .ans-more{margin-top:10px;border-top:1px solid #EFE9E3}
+    .ans-more summary{display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none;cursor:pointer;padding:10px 0 2px;font-size:12.5px;font-weight:700;color:#541E32}
+    .ans-more summary::-webkit-details-marker{display:none}
+    .ans-more summary::after{content:"";flex:none;width:7px;height:7px;margin:0 4px 3px 0;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:rotate(45deg);transition:transform .2s ease}
+    .ans-more[open] summary::after{transform:rotate(-135deg);margin-bottom:-3px}
+    .ans-more summary:focus-visible{outline:3px solid #C9A05F;outline-offset:3px;border-radius:6px}
+    .ans-peek{display:block;position:relative;height:210px;margin-top:10px;border-radius:14px;overflow:hidden;border:1px solid #E3D9D0;background:#FCF8F3}
+    .ans-peek img{display:block;width:100%;height:100%;object-fit:cover}
+    .ans-peek-t{margin:9px 0 2px;font-size:12.5px;line-height:1.4;color:#5F585B}
+    .ans-peek-t b{display:block;margin-bottom:2px;font-size:13px;line-height:1.25;font-weight:700;color:#141112}
+    button.ans-card{display:flex;flex-direction:column;justify-content:flex-start;width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none}
+    button.ans-card:focus-visible{outline:3px solid #C9A05F;outline-offset:2px}
+    .ans-locked .ans-txt{display:block}
+    .ans-locked .ans-peek{height:76px;margin-top:10px}
+    .ans-locked .ans-peek img{filter:blur(4.5px);transform:scale(1.08)}
+    .ans-locked .ans-peek::after{content:"";position:absolute;inset:0;background:rgba(252,248,243,.38)}
+    .ans-lock{position:absolute;left:50%;top:50%;z-index:1;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:#541E32;color:#fff;font-size:12px;line-height:1.2;font-weight:700;white-space:nowrap;box-shadow:0 8px 18px rgba(84,30,50,.28)}
+    .ans-lock svg{display:block;width:12px;height:12px;flex:none}
+    @media (min-width:640px){
+      .ans-grid[data-n="1"]{max-width:460px;margin-left:auto;margin-right:auto}
+      div.ans-card{display:flex;flex-direction:column}
+      div.ans-card .ans-txt{margin-bottom:10px}
+      .ans-more{margin-top:auto}
+      .ans-locked .ans-peek{height:92px}
+      .all-open .ans-locked .ans-peek{height:210px}
+    }
     .ans.in-card{margin-top:12px;padding:16px 14px 6px;border:1px solid #E8E3DE;border-radius:18px;background:#fff}
     .ans.in-banner{display:none;margin-top:14px;padding-top:14px;border-top:1px dashed rgba(20,17,18,.14)}
     #bills-box.closed{display:none}
@@ -1527,38 +1555,73 @@
       const hit = BILL_ICONS.find(([re]) => re.test(name));
       return hit ? '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + hit[1] + '</svg>' : "";
     }
-    /* Build 224 (Lu: "a great opportunity here to show real value"; "solo suite doesn't need [the machine] ... just
-       before the lease ... or before you open is two cards"): the result answers the decisions she is about to make.
-       The lease and opening for every sample; the machine only where the sample has a machine payment. The numbers
-       come from MMStartPlan.mini(), the same math as the emailed plan, and move with the sliders. */
+    /* Build 224 (Lu: "a great opportunity here to show real value"): the result answers the decisions she is about to
+       make. Build 225 (Lu: "solo suite should be the most basic ... 1 card, boutique two, advanced ... 3 cards ... just
+       lock the third one", and the real screen "only if they click the drop down"): each sample adds one card, a card
+       opens the real app screen behind it, and the third card is locked. The numbers come from MMStartPlan.mini(),
+       the same math as the emailed plan, and move with the sliders. */
+    const ANSWERS = { solo: ["open"], boutique: ["open", "lease"], advanced: ["open", "lease", "machine"] };
+    const ANSWER_PEEK = {
+      open: { img: "/images/start/tour/p0.webp", pos: "0 9%", alt: "The app’s Money screen, on Profits", title: "Plan your real month", line: "Money › Profits shows what you keep from your own prices and visits." },
+      lease: { img: "/images/start/q-landlord.webp", pos: "0 82%", alt: "A suite’s tour questions in the app", title: "Compare suites before you sign", line: "Tour questions, with the landlord’s answers." },
+      machine: { img: "/images/start/app-to-open.webp", pos: "0 27%" }
+    };
+    const LOCK_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>';
     function renderAnswers() {
       const sc = SCENARIOS[state.scenario];
       if (!sc) return;
       const plan = MMStartPlan.mini(state.scenario, state.services.map(s => s.weeklyVisits));
       const rent = sc.bills.find(([n]) => /rent/i.test(n));
       const machine = sc.bills.find(([n]) => /machine/i.test(n));
-      const hydro = state.services.find(s => s.id === "hydro");
       const wk = plan.visitsPerWeek, visits = wk + (wk === 1 ? " visit" : " visits") + " a week";
-      const cards = [];
-      if (rent) cards.push({
-        when: "Before the lease", icon: billIcon("rent"), num: usd(Math.max(0, rent[1] + plan.net)), unit: "rent a month",
-        text: "The most rent " + visits + " can carry. The sample " + rent[0].replace(/\s*rent/i, "").toLowerCase() + " asks <b>" + usd(rent[1]) + "</b>."
+      const all = {
+        open: { when: "Before you open", icon: billIcon("booking"), num: plan.coverPerWeek, unit: (plan.coverPerWeek === 1 ? "visit" : "visits") + " a week",
+          text: "That covers every bill. You planned <b>" + wk + "</b>" + (plan.net >= 0 ? ", so you are covered." : ".") },
+        lease: rent && { when: "Before the lease", icon: billIcon("rent"), num: usd(Math.max(0, rent[1] + plan.net)), unit: "rent a month",
+          text: "The most rent " + visits + " can carry. The sample " + rent[0].replace(/\s*rent/i, "").toLowerCase() + " asks <b>" + usd(rent[1]) + "</b>." },
+        machine: machine && { when: "Before the machine", icon: billIcon("machine"), locked: true, text: "Compare hydro machines before you commit to a monthly payment." }
+      };
+      const ids = (ANSWERS[state.scenario] || ["open"]).filter(id => all[id]);
+      document.querySelectorAll("[data-ans]").forEach(box => {
+        if (box.dataset.sample !== state.scenario) {   // the frame is drawn once per sample, so an open screen stays open while she slides
+          box.dataset.sample = state.scenario;
+          box.classList.remove("all-open");
+          box.innerHTML = '<p class="ans-head">Before you sign anything</p><div class="ans-grid" data-n="' + ids.length + '">' + ids.map(id => {
+            const c = all[id], peek = ANSWER_PEEK[id];
+            if (c.locked) return '<button type="button" class="ans-card ans-locked" data-card="' + id + '" onclick="answerLocked()"><span class="ans-when">' + c.icon + "<span>" + c.when + '</span></span>'
+              + '<span class="ans-peek"><img src="' + peek.img + '" alt="" style="object-position:' + peek.pos + '"><span class="ans-lock">' + LOCK_ICON + 'In the app</span></span><span class="ans-txt">' + c.text + "</span></button>";
+            return '<div class="ans-card" data-card="' + id + '"><div class="ans-when">' + c.icon + "<span>" + c.when + '</span></div><div class="ans-num font-serif-ed"><span data-num></span><small data-unit></small></div><p class="ans-txt" data-txt></p>'
+              + '<details class="ans-more"><summary>See it in the app</summary><div class="ans-peek"><img src="' + peek.img + '" alt="' + peek.alt + '" loading="lazy" decoding="async" style="object-position:' + peek.pos + '"></div><p class="ans-peek-t"><b>' + peek.title + "</b>" + peek.line + "</p></details></div>";
+          }).join("") + '</div><p class="ans-foot">Sample numbers. <b>In the app, they are your rent, your prices and your gear.</b></p>'
+            + '<button type="button" class="ans-bills" data-bills onclick="toggleBills(true)" aria-controls="bills-box"></button>';
+        }
+        ids.forEach(id => {
+          const c = all[id], card = box.querySelector('[data-card="' + id + '"]');
+          if (!card || c.locked) return;
+          card.querySelector("[data-num]").textContent = c.num;
+          card.querySelector("[data-unit]").textContent = c.unit;
+          card.querySelector("[data-txt]").innerHTML = c.text;
+        });
+        box.querySelector("[data-bills]").textContent = "See the " + sc.bills.length + " sample bills · " + usd(plan.bills) + " a month";
       });
-      if (machine && hydro) {
-        const need = Math.ceil(machine[1] / (hydro.price - hydro.supplies));
-        cards.push({when: "Before the machine", icon: billIcon("machine"), num: need, unit: (need === 1 ? "hydro facial" : "hydro facials") + " a month", text: "That covers the <b>" + usd(machine[1]) + "</b> machine payment."});
-      }
-      cards.push({
-        when: "Before you open", icon: billIcon("booking"), num: plan.coverPerWeek, unit: (plan.coverPerWeek === 1 ? "visit" : "visits") + " a week",
-        text: "That covers every bill. You planned <b>" + wk + "</b>" + (plan.net >= 0 ? ", so you are covered." : ".")
-      });
-      const count = ["", "One answer", "Two answers", "Three answers"][cards.length];
-      const html = '<p class="ans-head">' + count + ' before you sign anything</p><div class="ans-grid">'
-        + cards.map(c => '<div class="ans-card"><div class="ans-when">' + c.icon + "<span>" + c.when + '</span></div><div class="ans-num font-serif-ed">' + c.num + "<small>" + c.unit + '</small></div><p class="ans-txt">' + c.text + "</p></div>").join("")
-        + '</div><p class="ans-foot">Sample numbers. <b>In the app, they are your rent, your prices and your gear.</b></p>'
-        + '<button type="button" class="ans-bills" onclick="toggleBills(true)" aria-controls="bills-box">See the ' + sc.bills.length + " sample bills · " + usd(plan.bills) + " a month</button>";
-      document.querySelectorAll("[data-ans]").forEach(box => { box.innerHTML = html; });
     }
+    /* The locked answer leads where the card's own buy button leads, under its own name in the funnel. */
+    function answerLocked() {
+      const buy = document.getElementById("hero-card-cta-btn"), name = buy.getAttribute("data-track");
+      buy.setAttribute("data-track", "buy-answer_locked");
+      buy.click();
+      buy.setAttribute("data-track", name);
+    }
+    /* Side by side (tablets and up), opening one screen opens its neighbours, so the row keeps one height. */
+    document.addEventListener("toggle", e => {
+      const d = e.target;
+      if (!d.classList || !d.classList.contains("ans-more")) return;
+      if (d.open) demoUse("answer");
+      const box = d.closest("[data-ans]");
+      if (!box || !window.matchMedia("(min-width:640px)").matches) return;
+      box.classList.toggle("all-open", d.open);
+      box.querySelectorAll(".ans-more").forEach(o => { if (o.open !== d.open) o.open = d.open; });
+    }, true);
 
     /* Build 193: bills fold on phones and tablets. Build 211 (Lu: "tighten this up ... not as long"): on laptops too. */
     function toggleBills(open) {

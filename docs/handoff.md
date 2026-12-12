@@ -3221,6 +3221,24 @@ Lu: "cut lock ... greyscale them ... guided to click the Ultra Gentle and add it
 - **Example bills and closing card** (`companion/demo-guide.js`, new): `G.setCost` as her own estimates (rent 1200/mo, insurance 720/yr, license renewals 120/yr, website 16/mo; utilities skipped) once per demo; when the Money candle lights, a card from `G.profits` (treatment, price, minutes, leaves, breakEvenPerWeek, fixedMonthly) plus catalog counts, and `{ev:'done'}` to the page.
 - **/start**: `#try-done` shows her result under the app; the "dozen places" section (`.dz`, `#one-plan`) replaces Section 2 (One calm workspace) and Section 4 (the spreadsheet comparison); tracking demo-done, buy-dozen.
 
+### Claude | Build 225: one, two, three answer cards, a dropdown and a lock (December 11)
+
+Lu, after Build 224 and with the picture of my third idea (each bill opens a real app screen): "something like this but only if they click the drop down", "solo suite should be the most basic, like how much would need to open, 1 card; boutique two; advanced gets 3 cards ... you provide value, just lock the third one or something".
+
+Only `public/start.html` changed (LF only, no em dash).
+
+**What it is**
+- `ANSWERS` says which cards a sample shows, in order: solo `open`; boutique `open`, `lease`; advanced `open`, `lease`, `machine`. Each sample adds one card.
+- Each unlocked card ends in a `<details class="ans-more">` ("See it in the app"). It holds a crop of a real app capture (`ANSWER_PEEK`: Money, Profits for `open`; a suite's tour questions for `lease`) and one line that repeats what /start already promises. The picture is `loading="lazy"`, so it is fetched only when she opens it.
+- The `machine` card is locked: a `<button class="ans-card ans-locked">` with a frosted crop of the real To open screen, an "In the app" pill, and one line. `answerLocked()` presses the card's own buy button (`#hero-card-cta-btn`) with `data-track` set to `buy-answer_locked` for that press, so the checkout link, the reference and the funnel name are the page's own.
+- `renderAnswers()` now draws a sample's frame once (`data-sample` on the box) and afterwards only updates the numbers in place (`data-num`, `data-unit`, `data-txt`, `data-bills`), so an open screen stays open and its picture is not reloaded while she slides.
+- From 640 px the cards sit side by side; a `toggle` listener opens or folds the neighbours together (`.all-open` on the box) so the row keeps one height. On phones each card opens alone. The first open counts as `demo-use` (`what: answer`).
+- The heading is now "Before you sign anything" (no count, since one card can be locked).
+
+**My readings, not Lu's words**: the single Solo card is "Before you open"; "the drop down" is one per card; "lock the third one" is the machine card, moved to third place; the locked card no longer shows the "2 hydro facials a month" number.
+
+Checked with this file served over the live test site, Edge, 320 / 390 / 768 / 1280 wide, three samples: card count and order, the numbers, folded until tapped, a tap opens the real screen (picture loaded), neighbours follow side by side, one row height, numbers follow a slider with the screen still open, a second tap folds, the locked card is frosted with no number and presses the buy button as `buy-answer_locked`, a real tap on the lock leaves for the test checkout (nothing submitted), bills link, no sideways scroll, no errors. The Build 222 walk and its 18 edge checks still pass. Not seen on a real phone.
+
 ### Claude | Build 224: the /start result answers her decisions (December 11)
 
 Lu, on the red result box: "give me some mockups here ... we have a great opportunity here to show real value". I made three pictures on the real page (the month counted in visits; answers before she signs; each bill opening a real app screen). Lu on the second: "this is not bad, actually amazing ... hydro and skin pen maybe that is for advanced but solo suite doesn't need to have it, maybe just before the lease ... or before you open is two cards".

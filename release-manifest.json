@@ -16,6 +16,34 @@
   },
   "builds": [
     {
+      "build": 225,
+      "date": "2026-12-11",
+      "by": "Claude",
+      "engine": "1.8.49",
+      "guide": "2026-12-09.guide.49",
+      "library": "2026-12-09.library.18",
+      "title": "/start: one, two or three answer cards, the real screen behind a dropdown, the third card locked",
+      "review": "founder",
+      "whatsNew": [
+        "/start, \"Know your numbers\": Solo suite shows one card (Before you open). Boutique shows two (it adds Before the lease). Advanced shows three.",
+        "Each card has \"See it in the app\". A tap opens the real app screen behind that answer. It stays folded until she taps.",
+        "Advanced: the third card, Before the machine, is locked. It shows a frosted real screen with \"In the app\", and a tap goes to the buy step.",
+        "The cards still move with the sliders, and an open screen stays open while she slides."
+      ],
+      "known": [
+        "Checked in Edge at 320, 390, 768 and 1280 wide, for all three sample practices. Not yet seen on a real phone.",
+        "Solo suite: I read \"how much would need to open\" as the Before you open card (visits a week that cover the bills). If Lu meant what it costs to open, that card needs a sample opening total, which the page does not have yet.",
+        "The locked card no longer shows \"2 hydro facials a month cover the machine payment\". It says what the app does: compare hydro machines before a monthly payment.",
+        "The link says Mini Opening Plan; the sheet, the email and the PDF say Starter Opening Plan. One name is needed (Lu to pick).",
+        "The free plan still cannot send on test until the test address is added to Turnstile (on Lu's list)."
+      ],
+      "toTest": [
+        "On your phone open test.medspamilestone.com/start and scroll to \"Know your numbers\". Solo suite shows one card, Boutique two, Advanced three with the third locked.",
+        "Tap \"See it in the app\" on a card. A real app screen opens under it. Tap again to fold it.",
+        "On Advanced, tap the locked card. It should take you to the buy step (the test checkout). Come back with the back button."
+      ]
+    },
+    {
       "build": 224,
       "date": "2026-12-11",
       "by": "Claude",
