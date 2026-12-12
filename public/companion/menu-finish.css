@@ -350,3 +350,40 @@
 .mq-extras .mq-grid button strong{font-size:1rem}
 .mq-extras .mq-grid button>b{flex:0 0 auto;font-size:1.15rem}
 .mq-grid button>i.mq-thumb .mmv-monogram{display:none!important}
+
+/* Build 234: the slim Edit service sheet (menu-drawer.js). One line for what a visit leaves, add-ons as pills with
+   their pictures, and one folded row for what the treatment uses. Pieces were removed; the spacing is the sheet's own. */
+.md-slim .md-margin{margin:0;border-radius:12px;background:#e9f1ea;color:#2f5241;font:600 .84rem/1.4 var(--sans)}
+.md-slim .md-margin.is-loss{background:#f6e8e8;color:#8a3443}
+.md-slim .md-margin.is-quiet{padding:12px 14px;background:#f3efe6;color:#5c574c;font-weight:500;font-size:.86rem}
+.md-slim .md-margin summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;padding:8px 12px;cursor:pointer;list-style:none}
+.md-slim .md-margin summary::-webkit-details-marker{display:none}
+.md-slim .md-margin summary:after,.md-slim .md-uses>summary:after{content:'';flex:none;width:7px;height:7px;margin-top:-4px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);opacity:.55}
+.md-slim .md-margin details[open] summary:after,.md-slim .md-uses[open]>summary:after{transform:rotate(225deg);margin-top:4px}
+.md-slim .md-margin summary i{font-style:normal;opacity:.65;margin:0 1px}
+.md-slim .md-margin summary b{font-weight:700}
+.md-slim .md-margin small{display:block;padding:0 14px 12px;color:#557063;font:400 .78rem/1.45 var(--sans)}
+.md-slim .md-margin.is-loss small{color:#8a5560}
+.md-slim .md-margin small a{color:inherit}
+.md-slim .md-addons legend span{font-weight:500;letter-spacing:.02em;text-transform:none;color:#7a7262}
+.md-slim .md-pills{display:flex;flex-wrap:wrap;gap:8px}
+.md-slim .md-pills button{position:relative;display:inline-flex;align-items:center;gap:11px;max-width:100%;min-height:44px;padding:4px 14px 4px 4px;border:1px solid #c7bead;border-radius:99px;background:#fffcf7;color:#303c33;font:550 .84rem/1.25 var(--sans);text-align:left}
+.md-slim .md-pills button>i{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:50%;overflow:hidden;font-style:normal}
+.md-slim .md-pills button>i>*{width:100%!important;height:100%!important;min-width:0!important;object-fit:cover}
+.md-slim .md-pills button>span{min-width:0;overflow-wrap:anywhere}
+.md-slim .md-pills button small{display:block;color:#557063;font:400 .74rem/1.3 var(--sans)}
+.md-slim .md-pills button>em{font-style:normal;font-size:1rem;line-height:1;opacity:.55}
+.md-slim .md-pills button[aria-pressed=true]{background:#e6eee3;border-color:#80977d;color:#234638}
+.md-slim .md-pills button[aria-pressed=true]>i{box-shadow:0 0 0 2px #80977d}
+.md-slim .md-pills button[aria-pressed=true]:after{content:'\2713';position:absolute;left:27px;top:2px;width:17px;height:17px;border-radius:50%;background:#335446;color:#fff;font:700 10px/17px var(--sans);text-align:center}
+.md-slim .md-pills .md-pill-add{gap:6px;padding:4px 18px 4px 14px;border-style:dashed;border-color:#b9a9a0;background:transparent;color:#673c50;font-weight:650}
+.md-slim .md-pills .md-pill-add b{font:500 1.15rem/1 var(--sans)}
+.md-slim .md-addon-hint{margin:0;color:#6a6152;font:400 .8rem/1.45 var(--sans)}
+.md-slim .md-addons .md-extra-details{margin:0}
+.md-slim .md-extra-editor{display:grid;gap:8px}
+.md-slim .md-extra-editor:empty{display:none}
+.md-slim .md-uses{border-top:1px solid #ded4c4}
+.md-slim .md-uses>summary{display:flex;align-items:center;gap:12px;min-height:52px;cursor:pointer;list-style:none;color:#405547;font:600 .94rem var(--sans)}
+.md-slim .md-uses>summary::-webkit-details-marker{display:none}
+.md-slim .md-uses>summary small{margin-left:auto;color:#6a6152;font:400 .82rem var(--sans)}
+.md-slim .md-uses .md-strip{margin:2px 0 14px}

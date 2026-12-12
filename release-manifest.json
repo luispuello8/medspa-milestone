@@ -16,6 +16,40 @@
   },
   "builds": [
     {
+      "build": 234,
+      "date": "2026-12-12",
+      "by": "Claude",
+      "engine": "1.8.51",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "My Menu: the slim Edit service sheet, one margin line and add-on pills",
+      "review": "founder",
+      "whatsNew": [
+        "My Menu, Edit service: the two supply boxes (A, Per-visit supplies and B, One-time setup), the brand pills and the long product list are gone.",
+        "Under her price and time there is one line: \"After supplies → $110 / hr est. ($110 / visit)\". It follows what she types. A tap opens where the supply figure comes from.",
+        "Add-ons, From your Services: the masks, serums and LED she picked in Services show as pills with their pictures. One tap offers one with this treatment. Its row under the pills takes her extra price and minutes.",
+        "\"+ Add\" makes an add-on of her own (a name, a price, minutes), for an extra with no product behind it, such as dermaplaning.",
+        "What you use: one folded row. Opened, it lists her Services picks for this treatment with a tick each.",
+        "On a laptop the six Quick add names sit in two rows of three."
+      ],
+      "known": [
+        "No number changed. The line is the same engine figure as before (G.visitPreview), and Money, Profits shows the same price, supplies and per-visit amount.",
+        "The source of an estimate moved under a tap; it is not gone. An estimate still says \"est.\".",
+        "I kept \"What you use\" as one folded row. Taking it out would leave no way to tie a machine to a treatment, and that tie is what makes Money count the machine in To open.",
+        "\"+ Add\" adds her own add-on. To offer a new product or machine as an add-on she picks it in Services first; then it shows here as a pill.",
+        "Height on a phone with four add-on picks: about 1,030 px, from 1,265. It is not half: the six Quick add names and the add-on pills are the tall parts.",
+        "The Add a service sheet is unchanged.",
+        "Checked in Edge at 390 and 1280 wide. Not yet seen on a real phone."
+      ],
+      "toTest": [
+        "My Menu: tap the pencil on a treatment. You should see Quick add, the name, price and time, one green line, Add-ons and \"What you use\".",
+        "Change the price. The green line should follow. Tap the line: it should say where the supply figure comes from.",
+        "Tap an add-on pill, then its row under the pills, and type an extra price. The pill should show it.",
+        "Tap \"+ Add\", type a name and a price, then Save changes. Open the treatment again: both add-ons should still be there.",
+        "Open Money, Profits. The price, supplies and per-visit amount should match the green line."
+      ]
+    },
+    {
       "build": 233,
       "date": "2026-12-12",
       "by": "Claude",

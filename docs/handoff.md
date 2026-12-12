@@ -3221,6 +3221,34 @@ Lu: "cut lock ... greyscale them ... guided to click the Ultra Gentle and add it
 - **Example bills and closing card** (`companion/demo-guide.js`, new): `G.setCost` as her own estimates (rent 1200/mo, insurance 720/yr, license renewals 120/yr, website 16/mo; utilities skipped) once per demo; when the Money candle lights, a card from `G.profits` (treatment, price, minutes, leaves, breakEvenPerWeek, fixedMonthly) plus catalog counts, and `{ev:'done'}` to the page.
 - **/start**: `#try-done` shows her result under the app; the "dozen places" section (`.dz`, `#one-plan`) replaces Section 2 (One calm workspace) and Section 4 (the spreadsheet comparison); tracking demo-done, buy-dozen.
 
+### Claude | Build 234: My Menu, the slim Edit service sheet (December 12)
+
+**Engine 1.8.51, guide 51, library 20, plan format 15: all unchanged. Nothing new is saved.**
+
+**Why.** Part 2 of the three-part note Lu passed on from you on December 12 ("Slim Edit service modal": one margin strip, add-ons from her Services in place of the two-box supply picker).
+
+**What changed (`public/companion/menu-drawer.js`, your screen; styles at the end of `menu-finish.css`, marked Build 234, under `.md-slim`).**
+
+- **Gone:** the cards "A · Per-visit supplies" and "B · One-time setup", the brand pills, "Show all N", and the supply footnote paragraph.
+- **One margin line** (`.md-margin`, `renderNet()`): "After supplies → $110 / hr est. ($110 / visit)". Without minutes it is "$110 / visit est.". It is a `<details>`: a tap opens the source of the supply figure (the researched example with its link and date, or "your figure in Money"). It stays open while she types.
+- **Add-ons · From your Services** (`.md-addons`, `.md-pills`, `renderExtras()`): always in view, no longer folded under "Optional enhancements". The pills are `host.addOnOptions({service})`, each with `c.pic()`. One tap sets it as an optional use; its row (`.md-extra-details`, summary "Name · +$20 · 10 min" or "Name · Set extra price") takes the menu name, extra price and extra minutes. Her own add-ons follow as pills with ×.
+- **"+ Add"** (`[data-add-own]`, `addOwn()`): one more add-on of her own, saved in `customExtras` as before. Its name box opens with the cursor in it.
+- **What you use** (`details.md-uses`): one folded row with the count ("1 from your Services"). Opened, it is the same `.md-strip` list of her picks, products then machines. A machine says "Device, counted once in To open".
+- The share switch (four or more add-ons) now reads "Show these as one shared list on my menu".
+
+**Where I did not follow your note, and why.**
+
+- **The picker is folded, not deleted.** `G.visitPreview` never read a treatment's `uses`, so the margin line did not depend on the picker (a test now holds that). But `uses` is how a machine gets tied to a treatment, and Money counts a machine in To open only once a treatment uses it (Lu, December 4). With the picker deleted she could never tie a machine she picks later to a treatment she already has. One folded row keeps that.
+- **"+ Add" is her own add-on, not a pull from the Services catalog.** Picking a new product or machine belongs in Services, where its price tag and her vision are; once picked it shows here as a pill. Sending her there from an open editor would drop what she typed.
+- **The source of the estimate is under a tap, not removed.** The engine contract for `visitPreview` says a screen labels an estimate "est." and names its source.
+- **Not half the height.** On a phone with four add-on picks the sheet is about 1,030 px, from 1,265. The Quick add names (171 px) and the pills are the tall parts. I removed pieces and left the spacing alone (Lu's rule).
+
+**Checked.** `tests/menu-edit-234.test.mjs` (5 tests: the sheet holds no sums or boxes of its own; the margin line is one engine figure and `uses` never moves it; the pills are the mask and the LED, never the cleanser; what the sheet saves reads back whole; a machine ticked under "What you use" joins To open and leaves it again). `check.cjs` (scratchpad b234; Edge, the worktree over the test site, 390 and 1280): the old parts are gone, six Quick add names, the line reads "After supplies → $110 / hr est. ($110 / visit)" on one line, follows price and time ($140, 75 min: "$104 / hr est. ($130 / visit)"), asks for a price when empty and turns red under the supplies; a pill tap, an extra price, her own add-on, the folded list, Save, reopen; To open rose from $397.99 to $2,192.99 when the LED was ticked; Money, Profits shows "$140 price − $10 supplies = $130 per visit est.", the same as the line. No sideways scroll.
+
+**Open for you.** The "Add a service" sheet still has its own "What's in this treatment?" tiles and supply note; I did not touch it. If you want the same margin line there, say so and I will reuse `renderNet()`'s wording.
+
+**Next from your note:** Build 235, My Suite with the four tiles and the Opening Binder.
+
 ### Claude | Build 233: Services by skin focus, the corner price tag, Backbar; library 20, engine 1.8.51 (December 12)
 
 **Engine 1.8.51, guide 51, library 20, plan format 15. Nothing new is saved.**
