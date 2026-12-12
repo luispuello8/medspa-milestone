@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
+const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'));
+const m=read('design/research/visual-supplies-library-2026-12-12.json');
+const l=read('knowledge/research/library.json');
+const ledger=read('knowledge/research/vendor-ledger.json');
+const inventory=readFileSync(new URL('../engine/parts/inventory.js',import.meta.url),'utf8');
+test('visual intake has unique keys, short plain copy and local thumbnails',()=>{assert.equal(new Set(m.rows.map(r=>r.key)).size,m.rows.length);for(const r of m.rows){assert.ok(r.summary.length<=80,r.key);assert.ok(!/[—]/.test(r.name+r.summary));assert.match(r.thumbnail,/^\/images\/[a-zA-Z0-9/_-]+\.(svg|webp)$/);assert.ok(existsSync(new URL('../public'+r.thumbnail,import.meta.url)),r.thumbnail);assert.ok(!Object.hasOwn(r,'price'));assert.ok(!Object.hasOwn(r,'quantity'));}});
+test('canonical references and existing source IDs resolve',()=>{for(const r of m.rows){const id=r.existingRef||'';if(id.startsWith('preset:'))assert.ok(inventory.includes(id.slice(7)),id);if(id.startsWith('prod:'))assert.ok(l.products.some(p=>p.id===id&&p.status==='published'),id);if(id.startsWith('MMV-'))assert.ok(ledger.records.some(p=>p.id===id),id);for(const s of r.sourceIds||[])assert.ok(l.sources.some(x=>x.id===s&&x.url&&x.readOn),s);}});
+test('selected products are references, not extra purchases',()=>{assert.equal(m.rows.find(r=>r.key==='selected-backbar').applicability,'selected_existing_records_only');for(const r of m.rows.filter(r=>r.existingRef?.startsWith('prod:')))assert.equal(r.applicability,'existing_library_relation_only');assert.equal(m.status,'design_intake_not_published');});
