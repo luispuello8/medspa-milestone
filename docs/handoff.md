@@ -3655,3 +3655,9 @@ Lu sent a picture of the phone first screen and said "You should make it more li
 - `.try-bar button` and `.try-bar-note` used `font:700 14px/1 inherit`, which browsers drop (inherit cannot sit in the shorthand), so the buttons grew and cut "Example practice". Now plain properties.
 - Tailwind's base makes every `svg` a block: `.try-list .lk svg` is inline-block again.
 - `close()` of the phone sheet scrolls to `#try-done` when she finished the demo.
+
+### Codex | MVP check against Build 235, December 12
+- Isolated QA branch. The test-only report identifies the visible subview, offers optional last tap and expected result, and drops stale copy text on edit.
+- /start sliders now reach the existing weekly cap in all views. No changes to saved plans or the engine.
+- Updated the Hydro facial and landing page walks. 934 unit tests and 26/26 acceptance checks in Chromium and WebKit passed locally.
+- New tests/browser/mvp-report.cjs covers copy, share, PDF and sliders at 320, 375, 390 and 1280. Physical iPhone keyboard and native sharing remain open.
