@@ -164,7 +164,9 @@ test('Export PDF is a cover, a contents page and the same nine chapters, drawn b
   assert.deepEqual(sent.pages.map(p => p.title), ['My Opening Binder', 'Inside your binder', '01 · My Business', '02 · My Service Menu', '03 · My Financial Plan', '03 · Cost of each item', '04 · My Space', '05 · Service Safety', '06 · Licenses & Insurance', '07 · Products & Suppliers', '08 · Field Kit', '09 · My Opening Roadmap', '09 · Steps still open']);
   const key = { bnmoneymore: '03b', bnroadmapsteps: '09b' };
   const by = Object.fromEntries(sent.pages.filter(p => /^\d\d/.test(p.title)).map(p => [key[p.id] || p.title.slice(0, 2), p.blocks]));
-  assert.deepEqual(by['03'].filter(b => b.type === 'box').map(b => b.label + ': ' + b.text).concat(by['03b'].filter(b => !b.type).map(b => b.text)), section(g, 'money').lines.map(l => l.label + ': ' + l.value));
+  // Build 243: the one small line on the costs page is the note above the waiting costs; every figure line is the engine's.
+  assert.deepEqual(by['03'].filter(b => b.type === 'box').map(b => b.label + ': ' + b.text).concat(by['03b'].filter(b => !b.type && !b.small).map(b => b.text)), section(g, 'money').lines.map(l => l.label + ': ' + l.value));
+  assert.deepEqual(by['03b'].filter(b => !b.type && b.small).map(b => b.text), ['An estimate is a start. Add your real amount in Money when you know it.']);
   assert.ok(!by['04'].some(b => /\$/.test((b.label || '') + ' ' + b.text)), 'no price on the space page');
   assert.ok(!by['07'].some(b => /\$/.test((b.label || '') + ' ' + b.text)), 'no price on the products page');
   assert.equal(by['05'][0].text, g.safety.banner, 'the safety page opens with the guide\'s own line');

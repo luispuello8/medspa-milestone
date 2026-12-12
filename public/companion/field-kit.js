@@ -151,6 +151,8 @@
       pages.forEach((c,i)=>{c.className='fk-page is-'+s.layout;c.setAttribute('role','img');c.setAttribute('aria-label',s.title+(pages.length>1?', page '+(i+1)+' of '+pages.length:''));stage.appendChild(c);});
       // The drawing itself says whether her words fit. When they do not, Save stays off and she is told why.
       sheet._over=pages.overflow===true;stage.classList.toggle('is-over',sheet._over);
+      // Build 243: the reason sits under the picture as well as by the Save buttons, which are below the fold on a phone.
+      if(sheet._over){const say=document.createElement('p');say.className='fk-need fk-over';say.textContent=TOO_LONG;stage.appendChild(say);}
       actions.innerHTML=actionsOf(s,sheet._over);
     }catch(e){ if(sheet._fk===token)stage.innerHTML='<p class="fk-wait">The preview could not be drawn. Try again.</p>'; }
   }

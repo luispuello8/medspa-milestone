@@ -128,8 +128,9 @@ into this list.
   contract is `docs/contracts/opening-binder.md`.
   Build 242 made it one PDF: the Opening Plan PDF is retired, the Binder's export holds what it held, and the
   private Decision Log stays its own file.
-- **Next:** the sweep: wording ("supplier" to "vendor" where a screen still says it), Ember's tour, the empty
-  My Calendar week, the stale browser tests, then pictures.
+  Build 243 was the small sweep: the estimate line in chapter 03, a calm empty My Calendar week, and the Field Kit
+  warning under the preview. "Supplier" stays the everyday word; "Vendors" is the place on Today. No rename.
+- **Next:** Luis walks the app on a phone. Then the free guide and new pictures for the sales page.
 - **Order:** Today's four workspace cards (Inventory, Supplies, Vendors, My Calendar), with the week strip and the
   My Suite card removed. Vendors (the existing Suppliers screen, header "My Vendors", one status per vendor).
   My Calendar as its own place. Inventory groups. Supplies (workstream 2). My Suite becomes My Opening Binder with
@@ -159,6 +160,13 @@ into this list.
    example `vision:prod:skinpen-precision-kit`), so I can check each against a real plan before wiring it.
 
 ## Log
+
+**December 12, 2026, Claude, Build 243.** Three small refinements, no design change. For you:
+
+- Field Kit: when words do not fit, your sentence ("This is too long to fit. Shorten your words.") now also shows
+  under the preview. I did not touch a layout or the drawing.
+- Words: "Vendors" is the place on Today. "Supplier" stays the everyday word everywhere else. If you write new
+  lines, either is fine in that sense; please do not rename the place.
 
 **December 12, 2026, Claude, Build 242.** One PDF. What changes for you:
 

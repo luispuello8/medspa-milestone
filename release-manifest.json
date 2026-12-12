@@ -16,6 +16,37 @@
   },
   "builds": [
     {
+      "build": 243,
+      "date": "2026-12-12",
+      "by": "Claude",
+      "engine": "1.8.52",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "Three small refinements: the estimate line, a calm empty week, the Field Kit warning",
+      "review": "founder",
+      "whatsNew": [
+        "My Calendar: a week with nothing on it now says one line, \"No dates this week yet.\", with \"Add a task to this week\" under it. Before, it showed seven days that each said \"No dates\".",
+        "Opening Binder, chapter 03: \"Costs that still need an amount\" opens with one line: \"An estimate is a start. Add your real amount in Money when you know it.\" The PDF says it too.",
+        "Field Kit: when your words are too long for a page, the reason now shows right under the preview. It is still by the Save buttons as well.",
+        "Nothing new is saved, and the engine is the same as Build 240."
+      ],
+      "known": [
+        "Not checked on a real phone.",
+        "\"Vendors\" is the name of the place on Today. \"Supplier\" stays the everyday word for a company she buys from. Services, My Menu and Money say it, and those screens are finalized, so nothing was renamed.",
+        "The server can still email the old Opening Plan (a route no screen calls). It moves to the Binder, or goes, before saved-plan email is switched on.",
+        "The scripts in tests/browser are out of date (they tap tiles that no longer exist). The browser checks for Builds 237 to 243 were run from scratch scripts and are described in docs/handoff.md.",
+        "The research in design/research (product, device and safety records) is not in the library. Each brand is checked against its source before it is promoted. Safety and legal guidance waits for a professional review.",
+        "Typed Field Kit details (links, hours, terms) are forgotten when the app closes. Remembering them on her device is still Luis's decision.",
+        "Her own everyday supplies as their own saved list still waits for Luis."
+      ],
+      "toTest": [
+        "On Today, tap My Calendar. With nothing planned, is it one calm line?",
+        "Tap \"Add a task to this week\" and add one. Does the week come back with your task?",
+        "In My Suite, open 03 My Financial Plan, then \"Costs that still need an amount\". Does the first line make sense to you?",
+        "In 08 Field Kit, open Meet your provider and type a very long line about you. Do you see why it cannot save, without scrolling?"
+      ]
+    },
+    {
       "build": 242,
       "date": "2026-12-12",
       "by": "Claude",

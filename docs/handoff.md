@@ -3221,6 +3221,39 @@ Lu: "cut lock ... greyscale them ... guided to click the Ultra Gentle and add it
 - **Example bills and closing card** (`companion/demo-guide.js`, new): `G.setCost` as her own estimates (rent 1200/mo, insurance 720/yr, license renewals 120/yr, website 16/mo; utilities skipped) once per demo; when the Money candle lights, a card from `G.profits` (treatment, price, minutes, leaves, breakEvenPerWeek, fixedMonthly) plus catalog counts, and `{ev:'done'}` to the page.
 - **/start**: `#try-done` shows her result under the app; the "dozen places" section (`.dz`, `#one-plan`) replaces Section 2 (One calm workspace) and Section 4 (the spreadsheet comparison); tracking demo-done, buy-dozen.
 
+### Claude | Build 243: three small refinements (estimate line, empty week, Field Kit warning); no engine change (December 12)
+
+**What it is.** The sweep after the Binder builds, kept to what was real on the live test site. Engine, guide,
+library and plan format are those of Build 240. Nothing new is saved.
+
+- **The estimate line.** In chapter 03 an item can read "$479 est." under Cost of each item and also be named under
+  "Costs that still need an amount". Both are the engine's: the plan's money lines carry the estimate, and the money
+  record marks the same cost `evidence: 'needed'` until she gives her own amount. `public/binder.js` now puts
+  `note` on `waiting` ("An estimate is a start. Add your real amount in Money when you know it."),
+  `suite-binder.js` draws it above the names, and the PDF prints it in small text above the boxes.
+- **My Calendar, empty week.** `public/companion/today.js`, the week view: when no day holds a dated thing and no
+  flexible task exists, it draws one line ("No dates this week yet.") and the same "Add a task to this week" list,
+  then "Plan my week" and "All dates". A week with anything on it draws as before. The old fallback line could
+  never show (the seven day sections were never empty) and is removed.
+- **Field Kit, words that do not fit.** `public/companion/field-kit.js` `preview()` adds the same sentence under
+  the drawing (`.fk-over`, inside the stage, which is the live region), because the Save buttons and their reason
+  are below the fold on a phone. No layout or drawing change; the design stays ChatGPT's.
+- `public/companion.html`: `?v=243` on the five files.
+
+**Looked at and left alone.**
+
+- **"Supplier" and "vendor".** "Vendors" is the name of the place on Today and of its sheet. "Supplier" is the
+  everyday word for a company she buys from, and Services, My Menu, Money and the guide's steps say it (Services and
+  My Menu are finalized). Luis's own chapter title is "Products & Suppliers". No rename.
+- **Ember's tour.** Each step names a screen that exists (d2 the four workspace cards, t1 the Binder, t3 the two
+  documents). No change.
+
+**Tests.** New `tests/sweep-243.test.mjs` (4). Browser: 15 checks at 320, 390 and 1280 wide (the empty week, adding
+a task brings the week back, the line on the screen and in the PDF, the warning under the preview and its
+clearing), and the Build 237 to 242 checks again.
+
+**Not done.** A real phone. `tests/browser/*.cjs` are still stale. The server's `/api/plan/blueprint-email`.
+
 ### Claude | Build 242: one Opening Binder, one PDF; the Opening Plan PDF is retired; no engine change (December 12)
 
 **What it is.** Section 9 of Luis's finalized direction: "Retire the separate My Opening Plan PDF as a standalone

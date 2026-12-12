@@ -96,6 +96,9 @@ marked "Pending quote" is in the Binder (`tests/one-pdf-242.test.mjs`).
 - No amount is worked out for the PDF. The names of the waiting costs come from the money record's labels; a test
   changes every amount and the list does not move. The counts beside them equal the engine's own
   "12 startup costs still need an amount".
+- An item can show an estimate ("$479 est.") under Cost of each item and still be named as waiting, because the
+  engine counts an estimate as not yet her amount. One line says so above the names, on the screen and in the PDF
+  (Build 243): "An estimate is a start. Add your real amount in Money when you know it." It is `waiting.note`.
 - The open steps are listed by the engine's own measure, and a test holds each part's count equal to the engine's.
 - Service Safety is still never called ready. Boxes print empty: a tick on paper is hers to make.
 - The Decision Log stays out. Luis: "Keep the private Decision Log and its export separate. Do not merge private

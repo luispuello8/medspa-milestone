@@ -23,6 +23,7 @@
 .fk-stage{display:grid;gap:12px;justify-items:center;padding:14px;border-radius:16px;background:#efe6da;min-height:220px;align-content:center}
 .fk-stage .fk-page{display:block;width:auto;max-width:100%;height:auto;max-height:62vh;box-shadow:0 10px 24px -14px #3a2c3166}
 .fk-stage.is-over .fk-page{outline:2px solid #b9812f;outline-offset:3px}
+.fk-stage .fk-over{justify-self:stretch;text-align:center}
 .fk-wait{margin:0;font-size:14px;color:#6f5a53}
 .fk-form{display:grid;gap:12px;min-width:0}
 .fk-form h3{margin:0;font:600 22px/1.15 var(--font-display,"Cormorant Garamond",Georgia,serif);color:#2a1e1b}

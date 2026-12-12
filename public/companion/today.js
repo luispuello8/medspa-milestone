@@ -285,7 +285,10 @@
     const picks=g.recommended.filter(i=>!i.week && !i.due && !i.done && !i.waitsOn.length);
     const flexible='<section><h3>Flexible this week</h3>'+(agenda.flexible.length?list(agenda.flexible):'<p>No flexible tasks this week.</p>')+
       (picks.length?'<details><summary>Add a task to this week</summary>'+picks.map(i=>'<p>'+esc(i.title)+' <button type="button" class="cx-button" data-day-act="pin" data-key="'+esc(i.id)+'">+ This week</button></p>').join('')+'</details>':'')+'</section>';
-    return (days||flexible?days+flexible:'<p class="td-empty">Nothing scheduled this week yet.</p>')+
+    // Build 243: an empty week is one calm line and the way to add to it, not seven days that each say "No dates".
+    const quiet=!agenda.days.some(d=>d.items.length) && !agenda.flexible.length;
+    const add=picks.length?'<section class="td-quiet-add"><details><summary>Add a task to this week</summary>'+picks.map(i=>'<p>'+esc(i.title)+' <button type="button" class="cx-button" data-day-act="pin" data-key="'+esc(i.id)+'">+ This week</button></p>').join('')+'</details></section>':'';
+    return (quiet?'<p class="td-empty td-quiet">No dates this week yet.</p>'+add:days+flexible)+
       '<div class="td-foot"><button type="button" class="td-link" data-act="week-plan">Plan my week</button><button type="button" class="td-link" data-act="week-calendar">All dates</button></div>';
   }
   function openDay(view){

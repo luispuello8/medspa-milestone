@@ -41,7 +41,7 @@
     const scripts=(p.scripts||[]).map(s=>'<article class="bn-script"><h4>'+esc(s.title)+'</h4>'+(s.to?'<small>To: '+esc(s.to)+'</small>':'')+'<p>'+esc(s.message)+'</p>'+
       (s.asks.length?'<h5>'+esc(window.MMBinder.asksLabel)+'</h5><ul>'+s.asks.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul>':'')+'<button type="button" class="bn-copy" data-cx="binderCopy" data-id="'+esc(s.id)+'">Copy message</button></article>').join('');
     const more=(p.more?'<details class="bn-more"><summary>'+esc(p.more.label)+' ('+p.more.lines.length+')</summary>'+rows(p.more.lines)+'</details>':'')+
-      (p.waiting?'<details class="bn-more"><summary>'+esc(p.waiting.label)+'</summary>'+rows(p.waiting.lines)+'</details>':'');
+      (p.waiting?'<details class="bn-more"><summary>'+esc(p.waiting.label)+'</summary>'+(p.waiting.note?'<p class="bn-about">'+esc(p.waiting.note)+'</p>':'')+rows(p.waiting.lines)+'</details>':'');
     // Build 237: the Linen collection (menu, cards, announcements) lives in her Field Kit. public/companion/field-kit.js
     return (p.lines.length?rows(p.lines):'')+more+(p.id==='kit'&&ui.fieldKitGallery?ui.fieldKitGallery(g):'')+scripts;
   }

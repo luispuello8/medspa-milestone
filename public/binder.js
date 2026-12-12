@@ -60,7 +60,8 @@
   const PLACES = [['in_suite', 'In suite'], ['at_home', 'At home'], ['ordered', 'Ordered'], ['still_need', 'Still needed']];
   const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
   const ASKS = 'Make sure the reply covers'; // the step page's own heading over the same list (companion.js)
-  const TAGLINE = 'Every decision. Every number. Every step.'; // the founder's words for the cover (December 12, 2026)
+  const TAGLINE = 'Every decision. Every number. Every step.';
+  const WAITING_NOTE = 'An estimate is a start. Add your real amount in Money when you know it.'; // the founder's words for the cover (December 12, 2026)
   const where = i => i.status === 'arriving_today' ? 'ordered' : i.status;
 
   function model(guide, extras) {
@@ -106,7 +107,8 @@
         return names.length ? [{ label: word + ' (' + names.length + ')', value: names.join(', ') }] : [];
       };
       const waiting = named('setup', 'To open').concat(named('monthly', 'Monthly')); // Money's own two tab names
-      if (waiting.length) p.waiting = { label: 'Costs that still need an amount', lines: waiting };
+      // Build 243: a cost can show "$479 est." above and still be named here. One line says why, in the screen and the PDF.
+      if (waiting.length) p.waiting = { label: 'Costs that still need an amount', note: WAITING_NOTE, lines: waiting };
     });
     /* What lasts: her bed, her trolley, her machines. The count beside the name is the one on Today's Inventory card. */
     const space = part(3, p => {
@@ -196,7 +198,7 @@
       });
       p.open.forEach(note => blocks.push({ text: 'Still open: ' + note }));
       // The costs that still need an amount close the page of item costs; without that page they close the chapter.
-      const waiting = p.waiting ? p.waiting.lines.map(l => ({ type: 'box', label: p.waiting.label + ' · ' + l.label, text: l.value })) : [];
+      const waiting = p.waiting ? [{ text: p.waiting.note, small: true }].concat(p.waiting.lines.map(l => ({ type: 'box', label: p.waiting.label + ' · ' + l.label, text: l.value }))) : [];
       if (!p.more) waiting.forEach(b => blocks.push(b));
       if (!blocks.length && !arr(p.steps).length) blocks.push({ text: 'Nothing here yet.' });
       pages.push({ id: 'bn' + p.id, kicker: studio, title: p.no + ' · ' + p.title, blocks: blocks });
