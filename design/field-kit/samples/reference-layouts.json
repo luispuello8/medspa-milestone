@@ -1,0 +1,177 @@
+{
+  "status": "original_reference_designs",
+  "source": "Linen V2 original local exports, downsampled for repository review; not client exports",
+  "palette": {
+    "ivory": "#F6F1E8",
+    "rose": "#E8D9D1",
+    "burgundy": "#542C38",
+    "gold": "#A98665",
+    "ink": "#302925",
+    "muted": "#75675E",
+    "line": "#D2BFA9"
+  },
+  "referenceFonts": "Original PDF used Times-Roman, Times-Italic, Helvetica. Runtime Cormorant Garamond and Plus Jakarta Sans remain acceptable; match visual hierarchy rather than force identical fonts.",
+  "fictionalPractice": "Maison Vale",
+  "tagline": "Skin studio",
+  "designs": [
+    {
+      "id": "business-hours",
+      "paper": [
+        612,
+        792
+      ],
+      "bg": "ivory",
+      "title": "Hours of care",
+      "subtitle": "We look forward to welcoming you.",
+      "geometry": "Title baseline 170 pt from top; rule 218; rows start 262, 50 pt intervals, right-aligned hours; booking line near 725 if valid.",
+      "rows": [
+        [
+          "Monday - Tuesday",
+          "By appointment"
+        ],
+        [
+          "Wednesday - Friday",
+          "10 am - 5 pm"
+        ],
+        [
+          "Saturday",
+          "10 am - 2 pm"
+        ],
+        [
+          "Sunday",
+          "Closed"
+        ]
+      ],
+      "blobSha": "52d17f02a52e3f024f05f31d21024dd9dd6df8e7"
+    },
+    {
+      "id": "price-list",
+      "paper": [
+        612,
+        792
+      ],
+      "bg": "ivory",
+      "title": "Your price list",
+      "subtitle": "A little time, just for you.",
+      "geometry": "Menu rows start 207; group headings in small bold caps; name left, duration then price right, fine rule under each; footer reserve line.",
+      "rows": [
+        [
+          "Facials",
+          "Signature facial",
+          "60 min",
+          "$95"
+        ],
+        [
+          "Facials",
+          "Hydrating facial",
+          "60 min",
+          "$115"
+        ],
+        [
+          "Facials",
+          "Clarifying facial",
+          "60 min",
+          "$125"
+        ],
+        [
+          "Enhancements",
+          "LED light add-on",
+          "15 min",
+          "$25"
+        ],
+        [
+          "Enhancements",
+          "Hydrating mask add-on",
+          "10 min",
+          "$20"
+        ]
+      ],
+      "blobSha": "39323be9702fa6e38b4c83d790bdc9e1eb1056fa"
+    },
+    {
+      "id": "gift-certificate",
+      "paper": [
+        504,
+        360
+      ],
+      "bg": "rose",
+      "title": "A little something for you.",
+      "geometry": "Title baseline 139; GIFT CERTIFICATE at 165 small caps; value largest at 208; rule 226; reference 246; terms 266 onward. Preserve a readable terms area and reject overflow, no hidden truncation.",
+      "giftValue": "$100",
+      "giftReference": "SAMPLE-001",
+      "giftTerms": "[Add your reviewed redemption and other terms.]",
+      "blobSha": "a42f20ca16ee9ba52b98d33dfd7759cc0c9a6b61"
+    },
+    {
+      "id": "thank-you",
+      "paper": [
+        504,
+        360
+      ],
+      "bg": "burgundy",
+      "title": "Thank you.",
+      "subtitle": "For making time for yourself.",
+      "geometry": "Title 157, italic subtitle 182, rule 209, centered body at 242. Ivory text on dark field.",
+      "body": "It was a pleasure welcoming you. We hope to see you again soon.",
+      "blobSha": "53c039ea6587676acd030db05c1b06ee4f93e26d"
+    },
+    {
+      "id": "review-request",
+      "paper": [
+        360,
+        504
+      ],
+      "bg": "ivory",
+      "title": "Your thoughts matter.",
+      "subtitle": "Share your honest experience.",
+      "geometry": "Title 147; subtitle 172; square QR 161 pt starting at 207, with quiet zone; URL below; italic closing near bottom.",
+      "qr": "https://example.com/review",
+      "closing": "Thank you for being here.",
+      "blobSha": "576feed4a4f7663051ac664d9f8a265751590e37"
+    },
+    {
+      "id": "instagram-card",
+      "paper": [
+        360,
+        504
+      ],
+      "bg": "ivory",
+      "title": "Let's stay connected.",
+      "subtitle": "@maisonvale.demo",
+      "geometry": "Same QR card family; handle as subtitle and in closing, keep legible.",
+      "qr": "https://example.com/social",
+      "blobSha": "51c1b4088fac56410a1d34fa92acd005b0fc99bc"
+    },
+    {
+      "id": "soft-opening",
+      "paper": [
+        504,
+        504
+      ],
+      "bg": "burgundy",
+      "title": "A first look.",
+      "eyebrow": "You are invited",
+      "geometry": "Centered outline arch begins near y=180, ends y=411; eyebrow 211, title 264, date/time 299, address 324, RSVP 366. One title line, not split.",
+      "details": [
+        "Saturday, January 16",
+        "11 am - 2 pm",
+        "[Studio address]",
+        "hello@example.com"
+      ],
+      "blobSha": "2107232590b6eb70cd549e9c092efd6ccc195954"
+    },
+    {
+      "id": "meet-provider",
+      "paper": [
+        504,
+        504
+      ],
+      "bg": "rose",
+      "title": "Alex Morgan",
+      "eyebrow": "A personal welcome",
+      "geometry": "Same arch; small eyebrow 211, name 263, intro at 301; no invented title/credential or photo.",
+      "body": "I created this space to make every visit feel thoughtful, welcoming and personal.",
+      "blobSha": "30211822a3f324bc62529f82a0aeaa20fcfda15b"
+    }
+  ]
+}

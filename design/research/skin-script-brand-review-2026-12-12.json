@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "brand": "brand:skin-script",
+  "baseline": "0e415c9451a39686e5bea0582e714e2d5ee35dec",
+  "asOf": "2026-12-12",
+  "status": "research_intake_pending_review",
+  "counts": {
+    "items": 12,
+    "exactPageReads": 11,
+    "exactMakerSearchResult": 1,
+    "wholesalePrices": 0
+  },
+  "records": [
+    {
+      "id": "prod:skin-script-pineapple-enzyme",
+      "sourceId": "src:skin-script-pineapple-enzyme",
+      "sourcePage": "https://skinscript.com/product/pineapple-enzyme/",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Pineapple enzyme exfoliant with bromelain.",
+      "existingFocus": [
+        "acne"
+      ],
+      "focus": [
+        "brightening"
+      ],
+      "usageRole": "backbar",
+      "usageRoleEvidence": "Explicit professional-only wording on maker page.",
+      "evidenceParaphrase": "Maker describes dullness and uneven texture, and labels it professional only.",
+      "reviewNote": "Pineapple juice and bromelain are listed; papaya is not listed. Replace the unsupported acne tag rather than adding it.",
+      "wholesale": null,
+      "wholesaleEvidence": "Login needed; no public professional amount visible."
+    },
+    {
+      "id": "prod:skin-script-lemon-zest-enzyme",
+      "sourceId": "src:skin-script-lemon-zest-enzyme",
+      "sourcePage": "https://skinscript.com/product/lemon-zest-enzyme/",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Lemon enzyme exfoliant with vitamin C and fruit acids.",
+      "existingFocus": [
+        "brightening"
+      ],
+      "focus": [
+        "brightening"
+      ],
+      "usageRole": "backbar",
+      "usageRoleEvidence": "Explicit professional-only wording on maker page.",
+      "evidenceParaphrase": "Maker describes dullness and uneven tone, professional use only.",
+      "reviewNote": "Product update announced on page; do not assume formula or pricing is unchanged.",
+      "wholesale": null,
+      "wholesaleEvidence": "Login needed; no public professional amount visible."
+    },
+    {
+      "id": "prod:skin-script-agave-enzyme",
+      "sourceId": "src:skin-script-agave-enzyme",
+      "sourcePage": "https://skinscript.com/product/agave-enzyme/",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_search_result_reviewed_reopen_before_promotion",
+      "summary": "Agave exfoliant with glycolic acid, kojic acid and arbutin.",
+      "existingFocus": [
+        "brightening"
+      ],
+      "focus": [
+        "brightening"
+      ],
+      "usageRole": "backbar",
+      "usageRoleEvidence": "Explicit professional-only wording on maker page.",
+      "evidenceParaphrase": "Maker describes a brighter appearance for dull skin and professional use only.",
+      "reviewNote": "Exact product search result was retrieved; direct page initially inaccessible. Reopen at promotion.",
+      "wholesale": null,
+      "wholesaleEvidence": "Login needed; no public professional amount visible."
+    },
+    {
+      "id": "prod:skin-script-aloe-enzyme",
+      "sourceId": "src:skin-script-aloe-enzyme",
+      "sourcePage": "https://skinscript.com/product/aloe-enzyme/",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Exfoliant with lactic acid, mandelic acid and aloe.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "brightening",
+        "hydration"
+      ],
+      "usageRole": "backbar",
+      "usageRoleEvidence": "Explicit professional-only wording on maker page.",
+      "evidenceParaphrase": "Maker mentions dullness and a more hydrated-looking complexion; professional use only.",
+      "reviewNote": "Replace general with these two manufacturer-stated concerns.",
+      "wholesale": null,
+      "wholesaleEvidence": "Login needed; no public professional amount visible."
+    },
+    {
+      "id": "prod:skin-script-arctic-cranberry-enzyme",
+      "sourceId": "src:skin-script-arctic-cranberry-enzyme",
+      "sourcePage": "https://skinscript.com/product/arctic-cranberry-enzyme/",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Cranberry exfoliant with mandelic and lactic acids.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "brightening"
+      ],
+      "usageRole": "backbar",
+      "usageRoleEvidence": "Explicit professional-only wording on maker page.",
+      "evidenceParaphrase": "Maker describes dullness and uneven-looking tone and labels professional use only.",
+      "reviewNote": "Do not infer a hydration or acne indication from ingredients.",
+      "wholesale": null,
+      "wholesaleEvidence": "Login needed; no public professional amount visible."
+    },
+    {
+      "id": "prod:skin-script-blueberry-enzyme",
+      "sourceId": "src:skin-script-blueberry-enzyme",
+      "sourcePage": "https://skinscript.com/product/blueberry-enzyme/",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Blueberry exfoliant with glycolic and salicylic acids.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "brightening"
+      ],
+      "usageRole": "backbar",
+      "usageRoleEvidence": "Explicit professional-only wording on maker page.",
+      "evidenceParaphrase": "Maker describes dullness, mild congestion and brightness; professional use only.",
+      "reviewNote": "Congestion alone is not a specific active-acne indication.",
+      "wholesale": null,
+      "wholesaleEvidence": "Login needed; no public professional amount visible."
+    },
+    {
+      "id": "prod:skin-script-botanical-bloom-hydrating-mask",
+      "sourceId": "src:skin-script-botanical-bloom-hydrating-mask",
+      "sourcePage": "https://skinscript.com/product/botanical-bloom-hydrating-mask/",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Floral mask with hyaluronic acid, rose and orchid extracts.",
+      "existingFocus": [
+        "hydration"
+      ],
+      "focus": [
+        "hydration",
+        "brightening"
+      ],
+      "usageRole": "both",
+      "usageRoleEvidence": "Professional mask listing and maker's home-use article.",
+      "evidenceParaphrase": "Maker describes moisture and glow. Professional Masks collection and official home-care article both identify this product.",
+      "reviewNote": "Additional role evidence: https://skinscript.com/shop/masks/ and https://skinscript.com/beauty-bulletin-falling-for-great-skin-how-to-transition-your-treatments-this-season/",
+      "wholesale": null,
+      "wholesaleEvidence": "Login needed; no public professional amount visible."
+    },
+    {
+      "id": "prod:skin-script-charcoal-refining-mask",
+      "sourceId": "src:skin-script-charcoal-refining-mask",
+      "sourcePage": "https://skinscript.com/product/charcoal-refining-mask/",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Creamy mask with coconut charcoal and kaolin clay.",
+      "existingFocus": [
+        "acne"
+      ],
+      "focus": [
+        "general"
+      ],
+      "usageRole": "backbar",
+      "usageRoleEvidence": "Explicit professional-only wording on maker page.",
+      "evidenceParaphrase": "Maker states professional use only and describes oily skin and visible pores.",
+      "reviewNote": "Oiliness and congestion are not proof of acne. Hold existing acne tag for review; general is conservative until explicit acne evidence is found.",
+      "wholesale": null,
+      "wholesaleEvidence": "Login needed; no public professional amount visible."
+    },
+    {
+      "id": "prod:skin-script-retinol-exfoliating-scrub",
+      "sourceId": "src:skin-script-retinol-exfoliating-scrub",
+      "sourcePage": "https://skinscript.com/product/retinol-exfoliating-scrub-mask/",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Facial scrub with retinol and fine jojoba beads.",
+      "existingFocus": [
+        "aging"
+      ],
+      "focus": [
+        "brightening",
+        "hydration"
+      ],
+      "usageRole": null,
+      "usageRoleEvidence": "Retail listing documented; backbar versus both still unresolved. Do not replace the default based on size or login.",
+      "evidenceParaphrase": "Maker describes uneven tone and hydration; listed in Retail products > Exfoliants.",
+      "reviewNote": "Retail availability established; professional-use role not confirmed. Recheck before replacing default backbar. Role source: https://skinscript.com/shop/exfoliants/",
+      "wholesale": null,
+      "wholesaleEvidence": "Login needed; no public professional amount visible."
+    },
+    {
+      "id": "prod:skin-script-green-tea-citrus-cleanser",
+      "sourceId": "src:skin-script-green-tea-citrus-cleanser",
+      "sourcePage": "https://skinscript.com/product/green-tea-citrus-cleanser/",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Foaming cleanser with green tea and botanical extracts.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "general"
+      ],
+      "usageRole": null,
+      "usageRoleEvidence": "Retail listing documented; backbar versus both still unresolved. Do not replace the default based on size or login.",
+      "evidenceParaphrase": "Maker describes normal/combination skin, redness and daily cleansing.",
+      "reviewNote": "No approved focus is specific to redness. Retail category and official home-care article established; backbar status unconfirmed. Role source: https://skinscript.com/shop/cleansers/",
+      "wholesale": null,
+      "wholesaleEvidence": "Login needed; no public professional amount visible."
+    },
+    {
+      "id": "prod:skin-script-glycolic-cleanser",
+      "sourceId": "src:skin-script-glycolic-cleanser",
+      "sourcePage": "https://skinscript.com/product/glycolic-cleanser/",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Exfoliating cleanser with glycolic acid and other AHAs.",
+      "existingFocus": [
+        "general"
+      ],
+      "focus": [
+        "brightening"
+      ],
+      "usageRole": null,
+      "usageRoleEvidence": "Retail listing documented; backbar versus both still unresolved. Do not replace the default based on size or login.",
+      "evidenceParaphrase": "Maker describes dullness and uneven tone; calls it professional-strength, not professional-only.",
+      "reviewNote": "Retail category confirmed; backbar use not explicitly established. Role source: https://skinscript.com/shop/cleansers/",
+      "wholesale": null,
+      "wholesaleEvidence": "Login needed; no public professional amount visible."
+    },
+    {
+      "id": "prod:skin-script-charcoal-clay-cleanser",
+      "sourceId": "src:skin-script-charcoal-clay-cleanser",
+      "sourcePage": "https://skinscript.com/product/charcoal-clay-cleanser/",
+      "reviewedOn": "2026-12-12",
+      "status": "exact_maker_page_read_pending_promotion",
+      "summary": "Creamy cleanser with charcoal, kaolin and moringa.",
+      "existingFocus": [
+        "acne"
+      ],
+      "focus": [
+        "hydration"
+      ],
+      "usageRole": null,
+      "usageRoleEvidence": "Retail listing documented; backbar versus both still unresolved. Do not replace the default based on size or login.",
+      "evidenceParaphrase": "Maker describes excess oil, congestion and hydration support.",
+      "reviewNote": "Do not infer acne from oiliness. Retail category confirmed; professional-use role still open. Role source: https://skinscript.com/shop/cleansers/",
+      "wholesale": null,
+      "wholesaleEvidence": "Login needed; no public professional amount visible."
+    }
+  ],
+  "notes": [
+    "All 12 summaries use new manufacturer evidence. One product's exact maker search result was accessible when direct navigation was not; reopen it during promotion.",
+    "Focus general stands alone; no more than two other focus tags. Existing focus corrections are proposed, not silently applied. Oily skin is not automatically acne.",
+    "Four retail listings still need explicit professional-use classification; no usageRole change requested for those rows.",
+    "No professional price was visible. No new dollar amounts. No canonical knowledge writes."
+  ]
+}
