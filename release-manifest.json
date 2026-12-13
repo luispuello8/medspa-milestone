@@ -16,6 +16,33 @@
   },
   "builds": [
     {
+      "build": 249,
+      "date": "2026-12-13",
+      "by": "ChatGPT (PR #118), reconciled with Build 248 and integrated by Claude",
+      "engine": "1.8.53",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "Profits brings the sliders into view; To open and Monthly share one card",
+      "review": "founder",
+      "whatsNew": [
+        "Profits shows the result once, then revenue, supplies and overhead side by side, so the first treatment slider is in view on most phones.",
+        "Each slider fills in rose up to the number of visits, with large minus and plus buttons.",
+        "To open and Monthly use the same category card with the same approved pictures.",
+        "Treatment supplies on Monthly has its own supplies picture.",
+        "No engine change and no new saved fields."
+      ],
+      "known": [
+        "Not checked on a real phone.",
+        "On the smallest phones (320 wide) the first slider is still below the fold.",
+        "One opening order per skincare brand is the next build.",
+        "Existing library and Field Kit limitations from Build 246 are unchanged."
+      ],
+      "toTest": [
+        "Open Money, Profits, on a phone. Check the result, the three figures under it and that the first slider is in view. Drag it and use minus and plus.",
+        "Open To open and Monthly. Check the cards look the same and each has its picture."
+      ]
+    },
+    {
       "build": 248,
       "date": "2026-12-13",
       "by": "ChatGPT, repaired, reviewed and integrated by Claude",

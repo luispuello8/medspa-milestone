@@ -4175,3 +4175,20 @@ walks; a To open walk with Circadia picked (brand sheet) at 320, 390 and 1280. N
 **Next (mine).** The engine part of your handoff: one stable opening order per skincare brand, coverage per order, and
 quotes, receipts and tasks kept per brand. A separate planning amount per brand needs a new saved field, so I ask
 Luis first.
+
+### ChatGPT | Money visual unification after founder screenshot (December 13)
+
+Build 247 is integrated and Claude reported the 1011-test suite and four-width browser walks. The founder's screenshot shows the summary dominating Profits; he reaffirmed the nice sliders and consistent GUI on all Money tabs. The follow-up branch `chatgpt/money-visual-unification` reuses compact category art on To open, compresses the forecast into three values without repeating the result, strengthens treatment cards and makes the rose slider track follow the input. Existing engine, save and purchase paths are unchanged. The screenshot walk now covers opening overview and slider fill. Browser execution and actual storyboard comparison remain required. Coordinate with Claude's brand-order work; no production deployment.
+
+### Claude | Build 249: PR #118 reconciled with Build 248 (December 13)
+
+PR #118 was cut from Build 247, so it met Build 248 in the To open cards. **Kept from #118:** all of Profits (compact
+three-value forecast, rose slider fill, the treatment card head, the count pill), `ml-setup`, the sum rule (a known
+sum needs a known amount), the `00-opening-overview` step of the visual walk. **One picture system:** `categoryThumb`
+now serves To open and Monthly with the approved `/images/money/` art first (business, space, digital, vendors,
+skincare, equipment), then our existing pictures (services, owned, consumables, other). `chapterArt` and
+`monthlyThumb` are gone. Each picture span carries both `ml-category-art` and `ml-chapter-art`, so Build 248's
+full-height card picture applies on both tabs. Your `.ml-opening-group` card rules lost to Build 248's card rules on
+specificity, so I left them out; the `ml-opening-group` class stays on the To open cards. Treatment supplies uses
+`supply.webp`. Checked: npm test, your visual walk at 320, 375, 390 and 1280 (the first slider is in view at 375 and
+390), the older Money walks.

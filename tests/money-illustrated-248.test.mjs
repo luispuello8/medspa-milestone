@@ -13,14 +13,15 @@ const code = ledger.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/mg, ''
 
 test('the Money screen parses and holds one copy of itself', () => {
   assert.doesNotThrow(() => new vm.Script(ledger, { filename: 'money-ledger.js' }));
-  for (const once of ["const FOLDS='mm-money-folds-v2'", 'function donut(', 'function thumb(', 'function chapterArt(', 'function monthlyThumb(', '})(window.MMConnected);'])
+  for (const once of ["const FOLDS='mm-money-folds-v2'", 'function donut(', 'function thumb(', 'function categoryThumb(', '})(window.MMConnected);'])
     assert.equal(ledger.split(once).length - 1, 1, once + ' appears once');
   assert.doesNotMatch(code, /\bpeek\b/, 'the folded picture strip is gone everywhere, so nothing refers to it');
 });
 
 test('To open shows one picture per category; Monthly keeps the Build 247 cards', () => {
-  assert.match(ledger, /<summary>'\+chapterArt\(group\.key\)\+'<span class="ml-g-title">'\+chap/, 'To open category cards carry their picture');
-  assert.match(ledger, /class="ml-group ml-monthly-group" data-ledger-group[^\n]*monthlyThumb\(group\.key\)/, 'Monthly cards are the approved Build 247 ones');
+  // Since Build 249 To open and Monthly share one picture function (categoryThumb, approved art first).
+  assert.match(ledger, /ml-opening-group[^\n]*<summary>'\+categoryThumb\(group\.key\)\+'<span class="ml-g-title">'\+chap/, 'To open category cards carry their picture');
+  assert.match(ledger, /class="ml-group ml-monthly-group" data-ledger-group[^\n]*categoryThumb\(group\.key\)/, 'Monthly cards are the approved Build 247 ones');
   assert.match(ledger, /ml-variable-group[^\n]*Treatment supplies/, 'per-visit supplies stay apart from monthly bills');
   assert.match(ledger, /'Monthly overhead'/);
   for (const name of ['business', 'digital', 'equipment', 'skincare', 'space', 'vendors'])
@@ -28,7 +29,7 @@ test('To open shows one picture per category; Monthly keeps the Build 247 cards'
 });
 
 test('a category with no amount yet says what to add, and a known $0 still shows its sum', () => {
-  assert.match(ledger, /\(group\.total \|\| !group\.missing\)\?'<span class="ml-g-sum">'/);
+  assert.match(ledger, /\(group\.total \|\| \(!group\.missing && group\.lines\.some\(l=>l\.amount!==null\)\)\)\?'<span class="ml-g-sum">'/, 'since Build 249 (PR #118): a known sum needs a known amount');
   assert.match(ledger, /'<span class="ml-g-sum is-add">'\+\(group\.missing\?group\.missing\+' to add':''\)/);
 });
 
@@ -41,8 +42,7 @@ test('a brand opening line opens the supplier quote sheet; nothing about prices 
 
 test('Build 248 ships the new screen files and the engine of Build 247', () => {
   const page = read('../public/companion.html');
-  assert.match(page, /money-ledger\.css\?v=248/);
-  assert.match(page, /money-ledger\.js\?v=248/);
+  assert.ok(Number(page.match(/money-ledger\.js\?v=(\d+)/)[1]) >= 248, 'the Money screen is loaded at Build 248 or later');
   const b = JSON.parse(read('../release-manifest.json')).builds.find(x => x.build === 248);
   assert.ok(b && b.engine === '1.8.53', 'the manifest has Build 248 on engine 1.8.53 (no engine change in this build)');
 });

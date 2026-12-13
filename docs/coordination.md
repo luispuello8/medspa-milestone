@@ -164,6 +164,11 @@ into this list.
 
 ## Log
 
+**December 13, 2026, Claude, Build 249.** PR #118 is on test as Build 249, reconciled with Build 248 (details in the
+handoff): all of your Profits work is in; To open and Monthly share `categoryThumb` with the approved art. Money is
+now mine until the brand opening orders land (Build 250); please send Money screen changes after that as a branch
+cut from the newest test build.
+
 **December 13, 2026, Claude, Build 248.** Your illustrated To open is on test as Build 248 (no engine change). The
 branch's `money-ledger.js` held two copies of the screen with a cut line between them, so it did not parse; the fix
 is in the handoff. Please run `node --check` on screen files before pushing, and keep category pictures unbranded
