@@ -269,3 +269,28 @@ html[data-tab=money] body{background:#faf6f0}.ml-money{max-width:680px;margin:au
 .pc-payback-result small{font:11px/1.4 var(--ml-sans);margin:4px 0}
 .pc-payback-result button{min-height:44px}
 @media(max-width:374px){.ml-category-art{width:40px;height:40px}.ml-money .ml-monthly-group>summary{gap:6px;padding-inline:7px}.ml-monthly-group .ml-g-title>strong{font-size:15px}.ml-monthly-group .ml-g-sum{font-size:12px}.ml-monthly-group .ml-g-sum small{font-size:10px}.pc-wallet .pc-month-nav{font-size:17px}.pc-wallet .pf-period button{padding-inline:8px}}
+
+
+/* Visual-review refinement: keep financial figures and the first volume control close on phones.
+   The active app's navigation, type and illustration assets remain unchanged. */
+.ml-monthly-group .ml-g-title{min-width:0}
+.ml-monthly-group .ml-g-sum{overflow-wrap:anywhere}
+.pc-wallet .pc-outcome strong,.pc-wallet .pc-caption{overflow-wrap:anywhere}
+.pc-wallet .pc-forecast-line span{overflow-wrap:anywhere}
+.pc-wallet .pc-adjust .pc-step{flex:none}
+.pc-wallet .pc-treatment-head>div{min-width:0}
+.pc-wallet .pc-treatment-head strong{overflow-wrap:anywhere}
+@media(max-width:600px){
+  .pc-wallet .pc-month-nav{margin-bottom:5px}
+  .pc-wallet .pc-outcome{padding:9px 12px}
+  .pc-wallet #pf-month-result .pc-outcome strong{font-size:clamp(27px,8.8vw,38px);margin:2px 0}
+  .pc-wallet .pc-forecast{padding:2px 10px}
+  .pc-wallet .pc-forecast-line{padding:4px 0}
+  .pc-wallet .pc-forecast-line.is-result{padding:5px 4px;margin-block:2px}
+  .pc-wallet .pc-break-even{margin:4px 10px 7px;padding:5px 7px}
+  .pc-wallet .pc-switch{margin-top:6px}
+  .pc-wallet .pc-scenario-note{margin-bottom:5px}
+  .pc-wallet .pc-heading{margin:4px 0 6px}
+  .pc-wallet .pc-heading h2{font-size:18px}
+  .pc-wallet .pc-heading i{font-size:12px}
+}

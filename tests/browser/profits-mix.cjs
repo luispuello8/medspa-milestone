@@ -121,10 +121,10 @@ async function check(browser, width, f) {
       assert.equal(await headline.innerText(),summary);
       await shot(period);
     }
-    assert.match(await page.locator('.pc-table').innerText(),/3,195/);
+    assert.match(await page.locator('.pc-forecast').innerText(),/3,195/);
 
     await page.getByRole('slider',{name:'Signature facial visits per month'}).fill('19');
-    assert.match(await page.locator('.pc-table').innerText(),/28 visits/);
+    assert.match(await page.locator('.pc-forecast').innerText(),/28 visits/);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     assert.deepEqual(errors, []);
   } finally { await page.close(); }
