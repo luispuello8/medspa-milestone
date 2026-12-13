@@ -3221,6 +3221,34 @@ Lu: "cut lock ... greyscale them ... guided to click the Ultra Gentle and add it
 - **Example bills and closing card** (`companion/demo-guide.js`, new): `G.setCost` as her own estimates (rent 1200/mo, insurance 720/yr, license renewals 120/yr, website 16/mo; utilities skipped) once per demo; when the Money candle lights, a card from `G.profits` (treatment, price, minutes, leaves, breakEvenPerWeek, fixedMonthly) plus catalog counts, and `{ev:'done'}` to the page.
 - **/start**: `#try-done` shows her result under the app; the "dozen places" section (`.dz`, `#one-plan`) replaces Section 2 (One calm workspace) and Section 4 (the spreadsheet comparison); tracking demo-done, buy-dozen.
 
+### Claude | Build 244: the binder opens and turns its pages; screen only, no engine change (December 13)
+
+**What it is.** Luis, on the Build 243 binder: "have the binder animation flip through pages as you go through
+different topics but i love it". The cover on My Suite is now a book. Engine, guide, library and plan format are
+those of Build 240. Nothing is saved.
+
+- `public/companion/suite-binder.js`
+  - The cover section holds three layers: `.bn-page` (the page the book lies open on), `.bn-leaf` (one sheet that
+    turns, hidden between turns) and `.bn-front` (the plum board with the approved cover words).
+  - `pageOf(p)`: a chapter's number, name, one line and state, from `MMBinder.model`. `pages` is rebuilt on each draw.
+  - `turn(to)`: shut to open swings the board (a CSS transition on `.is-open`); chapter to chapter turns the sheet
+    with the Web Animations API, forward or back by `MMBinder.parts` order; to '' shuts the board. A running turn
+    is cancelled before the next, so quick taps end on the last one.
+  - It listens for a click on a chapter's `summary` (a tap or Enter), not for `toggle`: a redraw fires `toggle`
+    for every chapter drawn open, which would replay turns.
+  - `ui.binderBook(root, open, lead)`: sets the book on a fresh draw with no movement. Current chapter: the one a
+    link asked for, else the one it was on if still open, else the last open one.
+- `public/companion/my-suite.js`: `ui.screens.suite` calls `ui.binderBook` after it sets the chapters open.
+- `public/companion/road-suite.css`: the "Build 244" block. Phone pages leave out the one line to fit 176 px.
+- `prefers-reduced-motion`: no board transition, no sheet; the page text simply changes.
+
+**Tests.** New `tests/binder-book-244.test.mjs` (5). Browser: 19 checks at 320, 390 and 1280 wide (open, forward,
+back, quick taps, close order, redraw, another tab, a link to Safety, the keyboard, shut, plan unchanged, reduced
+motion), and the Build 237 to 243 checks again.
+
+**Not done.** A real phone. On a phone a chapter far down the list turns its page out of sight; I left the cover
+where it is, since a sticky cover would take a third of a small screen.
+
 ### Claude | Build 243: three small refinements (estimate line, empty week, Field Kit warning); no engine change (December 12)
 
 **What it is.** The sweep after the Binder builds, kept to what was real on the live test site. Engine, guide,

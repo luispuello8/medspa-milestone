@@ -13,6 +13,12 @@
    and the profile menu's "My Opening Binder PDF" is the same export. Share PDF hands the same file to the phone's
    own share sheet (Mail, Messages, Print, Save to Files), where the browser can share a file.
 
+   Build 244: the cover is a book (the founder, December 13: "have the binder animation flip through pages as you go
+   through different topics"). Opening a chapter opens the cover on that chapter's page; opening another turns a page,
+   forward or back by the chapter's place; closing the last one shuts the cover. The page repeats the chapter's own
+   number, name and state for the eye only (aria-hidden), and nothing about it is saved. A redraw draws the book
+   already open (ui.binderBook, called by my-suite.js), so a tick or a visit to another tab never replays a turn.
+
    The one existing precheck it runs is the inventory sync the Today cards already run on each draw.
    To add a link under a chapter: one entry in GO. To change what a chapter holds: public/binder.js. */
 (function (ui) {
@@ -53,11 +59,53 @@
       (p.state?'<small'+(p.ok?' class="bn-ok"':'')+'>'+esc(p.state)+'</small>':'<small></small>')+'</summary><div class="bn-in">'+inside(p,g)+open+(go?'<div class="bn-links">'+go+'</div>':'')+'</div></details>';
   }
   // Only where the browser can hand a file to the share sheet. A phone can; some desktop browsers cannot.
+  /* The book. `now` is the chapter it lies open on ('' when shut); `pages` is each chapter's page, from the last draw. */
+  let now='', pages=new Map();
+  const pageOf=p=>'<b>'+p.no+'</b><strong>'+esc(p.title)+'</strong><p>'+esc(p.about)+'</p>'+(p.state?'<i'+(p.ok?' class="is-ok"':'')+'>'+esc(p.state)+'</i>':'');
+  // A fresh draw: the book is drawn as it should lie, with no movement. `lead` is a chapter a link asked for.
+  ui.binderBook=(root,open,lead)=>{
+    const book=root.querySelector('[data-binder-book]');
+    if(!book)return;
+    now=lead&&open.includes(lead)?lead:open.includes(now)?now:(open[open.length-1]||'');
+    book.classList.toggle('is-open',!!now);
+    book.querySelector('[data-binder-page]').innerHTML=now?pages.get(now)||'':'';
+  };
+  function turn(to){
+    const book=document.querySelector('#stage [data-binder-book]');
+    if(!book||to===now)return;
+    const page=book.querySelector('[data-binder-page]'), leaf=book.querySelector('[data-binder-leaf]'), from=now, order=window.MMBinder.parts;
+    if(book._turn){const was=book._turn;book._turn=null;was.cancel();page.innerHTML=pages.get(from)||'';}
+    now=to;leaf.hidden=true;
+    if(!to){book.classList.remove('is-open');return;}                      // the last chapter closed: the cover shuts
+    const next=pages.get(to)||'';
+    if(!from){page.innerHTML=next;book.classList.add('is-open');return;}  // the cover opens on her chapter
+    if(!leaf.animate||window.matchMedia('(prefers-reduced-motion: reduce)').matches){page.innerHTML=next;return;}
+    // One sheet turns over the spine: forward it carries the page she leaves, back it brings the page she goes to.
+    const forward=order.indexOf(to)>order.indexOf(from), turned='rotateY(-180deg)', flat='rotateY(0deg)';
+    if(forward){leaf.innerHTML=page.innerHTML;page.innerHTML=next;}else leaf.innerHTML=next;
+    leaf.hidden=false;
+    const spin=book._turn=leaf.animate([{transform:forward?flat:turned},{transform:forward?turned:flat}],{duration:700,easing:'cubic-bezier(.45,.05,.35,1)'});
+    spin.onfinish=()=>{if(book._turn!==spin)return;book._turn=null;page.innerHTML=next;leaf.hidden=true;};
+  }
+  // A tap or a key on a chapter's own heading. (Not the toggle event: a redraw fires that for every open chapter.)
+  document.addEventListener('click',event=>{
+    const head=event.target.closest?.('#stage [data-binder] details.bn-part > summary');
+    if(!head)return;
+    const part=head.parentElement, id=part.dataset.binderPart;
+    setTimeout(()=>{
+      if(!part.isConnected)return;
+      const open=[...document.querySelectorAll('#stage [data-binder] details.bn-part[open]')].map(el=>el.dataset.binderPart);
+      turn(part.open?id:now===id?(open[open.length-1]||''):now);
+    },0);
+  },true);
   const shareable=()=>{try{return !!navigator.canShare&&navigator.canShare({files:[new File(['%PDF'],'my-opening-binder.pdf',{type:'application/pdf'})]});}catch(e){return false;}};
   ui.binderContent=g=>{
     const m=ui.binder(g);
-    return '<div class="td-content bn" data-binder><div class="bn-side"><section class="bn-cover" aria-label="My Opening Binder"><small>Medspa Milestone</small><h2>My Opening Binder</h2>'+
-      (m.practice?'<em>'+esc(m.practice)+'</em>':'')+'<span>'+esc(m.tagline)+'</span></section>'+
+    pages=new Map(m.parts.map(p=>[p.id,pageOf(p)]));
+    return '<div class="td-content bn" data-binder><div class="bn-side"><section class="bn-cover" data-binder-book aria-label="My Opening Binder">'+
+      '<div class="bn-page" data-binder-page aria-hidden="true"></div><div class="bn-leaf" data-binder-leaf aria-hidden="true" hidden></div>'+
+      '<div class="bn-front"><small>Medspa Milestone</small><h2>My Opening Binder</h2>'+
+      (m.practice?'<em>'+esc(m.practice)+'</em>':'')+'<span>'+esc(m.tagline)+'</span></div></section>'+
       '<div class="bn-actions"><button type="button" class="bn-export" data-cx="binderPdf">Export PDF <span aria-hidden="true">↗</span></button>'+
       (shareable()?'<button type="button" class="bn-share" data-cx="binderShare">Share PDF</button>':'')+'</div>'+
       '<p class="bn-note">Everything you’ve worked toward, together in one place.</p></div>'+

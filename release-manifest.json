@@ -16,6 +16,39 @@
   },
   "builds": [
     {
+      "build": 244,
+      "date": "2026-12-13",
+      "by": "Claude",
+      "engine": "1.8.52",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "The binder opens and turns its pages as you go through the chapters",
+      "review": "founder",
+      "whatsNew": [
+        "Open a chapter and the binder cover swings open on that chapter's page: its number, its name and where it stands.",
+        "Open another chapter and a page turns. A later chapter turns forward. An earlier one turns back.",
+        "Close the last open chapter and the cover shuts again.",
+        "The page is a picture of the chapter you are in. It saves nothing and changes no number.",
+        "If your phone is set to reduce motion, the page simply changes with no movement."
+      ],
+      "known": [
+        "Not checked on a real phone.",
+        "On a phone the binder sits at the top of the screen. If you open a chapter far down the list, the page turns out of sight.",
+        "The sales page still shows the old My Suite pictures and says \"Opening Plan PDF\". That is the next build.",
+        "The server can still email the old Opening Plan (a route no screen calls). That is also next.",
+        "The research in design/research (product, device and safety records) is not in the library. Each brand is checked against its source before it is promoted.",
+        "Typed Field Kit details are forgotten when the app closes. Remembering them is still Luis's decision.",
+        "Her own everyday supplies as their own saved list still waits for Luis."
+      ],
+      "toTest": [
+        "Open My Suite on a computer. Tap 01 My Business. Does the binder open on page 01?",
+        "Tap 03 My Financial Plan. Does a page turn forward?",
+        "Tap 02 My Service Menu. Does a page turn back?",
+        "Close every chapter. Does the cover shut?",
+        "On your phone, do the same with the first three chapters. Does it feel smooth?"
+      ]
+    },
+    {
       "build": 243,
       "date": "2026-12-12",
       "by": "Claude",

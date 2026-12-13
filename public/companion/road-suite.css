@@ -266,10 +266,29 @@ html:has(.th-home[data-view=journey]) .c-nav button,html[data-tab=suite] .c-nav 
 #stage .bn-about{margin:0;font-size:13px;line-height:1.45;color:#6f5a53}
 #stage .bn-links{display:flex;flex-wrap:wrap;gap:0 22px}
 #stage .bn-records .ss-row:last-child{border-bottom:0}
+/* Build 244: the cover is a book. The front board swings open on its spine, a page lies under it, one sheet turns. */
+#stage .bn-cover{position:relative;justify-items:stretch;align-content:stretch;gap:0;padding:0;background:#3d1323;perspective:1300px}
+#stage .bn-front{position:relative;z-index:3;display:grid;justify-items:center;align-content:center;gap:4px;padding:24px 18px 22px 30px;border-radius:inherit;background:linear-gradient(90deg,#3d1323 0,#3d1323 11px,#63293f 11px,#63293f 13px,#541E32 13px);transform-origin:0 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .72s cubic-bezier(.35,.1,.25,1)}
+#stage .bn-cover.is-open .bn-front{transform:rotateY(-122deg);pointer-events:none}
+#stage .bn-page,#stage .bn-leaf{position:absolute;inset:7px 9px 7px 17px;display:grid;justify-items:center;align-content:center;gap:5px;padding:12px 14px;border-radius:3px 10px 10px 3px;background:radial-gradient(circle at 9px 20%,#cbb69d 0 2.6px,transparent 3.3px),radial-gradient(circle at 9px 50%,#cbb69d 0 2.6px,transparent 3.3px),radial-gradient(circle at 9px 80%,#cbb69d 0 2.6px,transparent 3.3px),linear-gradient(90deg,#eadccb 0,#fbf6ee 7%,#fffdfa 16%);color:#2a1e1b;text-align:center;box-shadow:2px 0 0 #f4ebdf,4px 0 0 #e7dacb}
+#stage .bn-page{z-index:1}
+#stage .bn-leaf{z-index:2;transform-origin:0 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#stage .bn-leaf[hidden]{display:none}
+#stage .bn-page b,#stage .bn-leaf b{font:500 38px/1 var(--font-display);color:#9A5667}
+#stage .bn-page b:after,#stage .bn-leaf b:after{content:'';display:block;width:30px;height:1.5px;margin:9px auto 3px;background:#C9A05F}
+#stage .bn-page strong,#stage .bn-leaf strong{font:600 21px/1.14 var(--font-display);color:#541E32}
+#stage .bn-page p,#stage .bn-leaf p{display:none;margin:0;max-width:24ch;font:400 12.5px/1.4 var(--font-ui);color:#6f5a53}
+#stage .bn-page i,#stage .bn-leaf i{margin-top:3px;font:700 10.5px/1.2 var(--font-ui);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#8a7067}
+#stage .bn-page i.is-ok,#stage .bn-leaf i.is-ok{color:#4f6b4a}
+@media(prefers-reduced-motion:reduce){#stage .bn-front{transition:none}}
 @media(min-width:900px){
 #stage .bn{grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start}
 #stage .bn-side{position:sticky;top:16px;gap:14px}
 #stage .bn-cover{min-height:350px}
 #stage .bn-cover h2{font-size:36px}
+#stage .bn-page,#stage .bn-leaf{gap:8px;padding:18px}
+#stage .bn-page b,#stage .bn-leaf b{font-size:58px}
+#stage .bn-page strong,#stage .bn-leaf strong{font-size:27px}
+#stage .bn-page p,#stage .bn-leaf p{display:block}
 #stage .bn-part>summary small{max-width:none}
 }

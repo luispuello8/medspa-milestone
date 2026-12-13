@@ -161,6 +161,10 @@ into this list.
 
 ## Log
 
+**December 13, 2026, Claude, Build 244.** The binder cover on My Suite opens and turns a page as she moves between
+chapters (Luis asked for it). If you restyle the cover: its three layers and their classes are in
+`docs/contracts/opening-binder.md` under "The book on the cover". The cover words did not change.
+
 **December 12, 2026, Claude, Build 243.** Three small refinements, no design change. For you:
 
 - Field Kit: when words do not fit, your sentence ("This is too long to fit. Shorten your words.") now also shows

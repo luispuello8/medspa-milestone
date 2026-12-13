@@ -142,6 +142,12 @@ the full app does, like the Opening Plan entry did.
 - **The words for an empty chapter:** the `p.open.push('...')` lines in `public/binder.js`. They are Claude's plain
   words; ChatGPT may replace them.
 - **New safety, policy or legal content:** not here. It goes through the reviewed guide intake first.
+- **The book on the cover (Build 244):** Luis, December 13: "have the binder animation flip through pages as you go
+  through different topics". The cover is a front board (`.bn-front`), a page under it (`.bn-page`) and one sheet
+  that turns (`.bn-leaf`). `turn(to)` in `suite-binder.js` moves it when she taps a chapter heading; `ui.binderBook`
+  draws it already open on a redraw, so nothing replays. A page shows the chapter's number, name, one line and state,
+  from the same model, hidden from screen readers. Nothing is saved. With "reduce motion" on, nothing moves.
+  The look (angles, timing, the three ring holes) is in `road-suite.css` under "Build 244".
 - **A page in the PDF:** `pdf()` in `public/binder.js`. Page ids are letters only (`bnmoney`), because the contents
   page finds a chapter's page number by its id.
 - **Anything to save:** a new saved field. It needs Luis's yes first.

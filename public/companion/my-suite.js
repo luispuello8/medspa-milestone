@@ -76,7 +76,7 @@
   ui.screens.suite=g=>{
     const before=remembered()||memory||{parts:[],sections:[],folds:[],view:''};
     if(wanted&&!before.parts.includes(wanted))before.parts=before.parts.concat(wanted);
-    wanted='';memory=before;
+    const lead=wanted;wanted='';memory=before;
     const draft=document.createElement('template');
     draft.innerHTML=ui.page('<h1 class="rd-sr">My Suite</h1><div class="su-body" data-suite-pane="binder">'+ui.binderContent(g)+'</div>');
     // Her folds are drawn open from the start (audit, Build 170). Reopened after drawing, the page was short for a
@@ -84,6 +84,8 @@
     for(const el of draft.content.querySelectorAll('details.bn-part'))el.open=before.parts.includes(el.dataset.binderPart);
     for(const el of draft.content.querySelectorAll('[data-safety-section]'))el.open=before.sections.includes(el.dataset.safetySection);
     for(const el of draft.content.querySelectorAll(OTHER))if(before.folds.includes(foldKey(el)))el.open=true;
+    // Build 244: the book on the cover is drawn open on her chapter from the start (suite-binder.js).
+    if(ui.binderBook)ui.binderBook(draft.content,before.parts,lead);
     restore(before);
     return draft.innerHTML;
   };
