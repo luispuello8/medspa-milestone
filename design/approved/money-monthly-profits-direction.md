@@ -37,3 +37,14 @@ The founder said to ensure the GUI looks like the mockups. Treat that as a relea
 ### Required visual evidence
 
 Run `tests/browser/money-visual-acceptance.cjs` with `MM_SHOT_DIR` on the candidate checkout, then again against the integrated test address. Capture Monthly folded/expanded/edit/variable states, Profits overview, volume, updated projection, treatment edit, payback/blocked recovery and missing-cost states. Also walk the existing `money-polish.cjs`, `money-mixed-profits.cjs`, `profits-mix.cjs` and Ember/demo checks. Compare the saved screenshots side by side with the approved storyboard before declaring the visual work accepted. Record the tested commit/build, viewports, screenshots and any differences in the handoff. Do not mark the candidate ready or promote it to the app just because markup or engine checks pass.
+
+## Founder review of Build 247 (December 13)
+
+The founder's actual screenshot shows the Profits summary taking over the screen before treatment sliders. All three tabs must follow the approved premium visual direction.
+
+- To open and Monthly: matching compact illustrated expandable cards, existing costs, sources, filters and actions. When Claude integrates brand-level orders, show real selected brands and their linked purchases with matching skincare/equipment art. No extra or inferred costs.
+- Profits: one prominent result, a three-column revenue/supplies/overhead strip, visible warnings and compact break-even. Do not repeat the same result as a fourth row. Make the first treatment slider reachable in the opening viewport at normal phone sizes.
+- Slider: rose progress that follows the thumb, visit count, accessible +/- controls, live projection, pictured treatment, contribution per visit, existing price/time/supplies editor.
+- Compare real screen captures with the original approved artwork. Claude's Build 247 review reported that the storyboard was not available in the checkout; visual fidelity is not certified until compared.
+
+Presentation-only follow-up branch: `chatgpt/money-visual-unification`. Merge with brand-order work in coordination with Claude, use the next available build number and rerun the existing visual acceptance checks. No business logic or new fields.

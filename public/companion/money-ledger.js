@@ -38,9 +38,9 @@
     return '<span class="ml-thumb'+(small?' is-small':'')+'" aria-hidden="true"><img src="'+src+'" alt="" loading="'+(small?'eager':'lazy')+'" decoding="async">'+(!small&&it.maker?'<span class="ml-mono">'+esc(initials(it.maker))+'</span>':'')+'</span>';
   }
   // Reuse existing category illustrations; they are not representations of purchased items.
-  const MONTHLY_ART={space:ITEMS+'bed.webp',digital:ITEMS+'workspace-calendar.svg',vendors:ITEMS+'vendor-supplies.svg',services:ILL+'device.webp',other:ITEMS+'workspace-inventory.svg'};
-  function monthlyThumb(key){
-    const src=MONTHLY_ART[key];
+  const CATEGORY_ART={space:ITEMS+'bed.webp',digital:ITEMS+'workspace-calendar.svg',vendors:ITEMS+'vendor-supplies.svg',services:ILL+'device.webp',equipment:ILL+'device.webp',skincare:ILL+'kit.webp',products:ILL+'skincare.webp',supplies:ITEMS+'vendor-supplies.svg',other:ITEMS+'workspace-inventory.svg'};
+  function categoryThumb(key){
+    const src=CATEGORY_ART[key];
     if(src)return '<span class="ml-category-art" aria-hidden="true"><img src="'+src+'" alt="" loading="lazy" decoding="async"></span>';
     const glyph=key==='business'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5h8l3 3v12H5V5h3m0 0V3h8v2M8 11h8m-8 4h8"/></svg>':esc(GLYPH[key]||'•');
     return '<span class="ml-category-art is-glyph" aria-hidden="true">'+glyph+'</span>';
@@ -160,7 +160,7 @@
       const key=pane+'-'+group.key, [title,lead]=TITLES[pane][group.key]||[group.label,''], n=group.lines.length;
       const unit=group.key==='services'&&!monthly?(n===1?'purchase':'purchases'):(n===1?'item':'items');
       const sum=group.key==='owned'?'<span class="ml-g-sum">$0 needed<small>'+n+' '+unit+'</small></span>':
-        (group.total || (monthly && !group.missing && group.lines.some(l=>l.amount!==null)))?'<span class="ml-g-sum">'+esc(whole(group.total)+(group.estimated?' est.':'')+(monthly?'/mo':''))+'<small>'+n+' '+unit+(group.missing?' · '+group.missing+' to add':'')+'</small></span>':
+        (group.total || (!group.missing && group.lines.some(l=>l.amount!==null)))?'<span class="ml-g-sum">'+esc(whole(group.total)+(group.estimated?' est.':'')+(monthly?'/mo':''))+'<small>'+n+' '+unit+(group.missing?' · '+group.missing+' to add':'')+'</small></span>':
         '<span class="ml-g-sum is-add">'+(group.missing?group.missing+' to add':'')+'<small>'+n+' '+unit+'</small></span>';
       const chap=group.chapter?'<span class="ml-chap is-'+esc(group.key)+'">M'+esc(Number(group.chapter.number))+' · '+esc(group.chapter.label)+'</span>':'';
       const peek='<span class="ml-peek">'+group.lines.slice(0,3).map(l=>thumb(l,group.key,true)).join('')+(n>3?'<span class="ml-thumb is-small is-more">+'+(n-3)+'</span>':'')+'</span>';
@@ -171,13 +171,13 @@
       }).join(''):group.lines.map(l=>row(l,group.key,monthly)).join('');
       if(monthly){
         const source=sourceOf(group.key);
-        return '<details class="ml-group ml-monthly-group" data-ledger-group="'+esc(key)+'"'+(isOpen(key,false)?' open':'')+'><summary>'+monthlyThumb(group.key)+'<span class="ml-g-title"><strong>'+esc(title)+'</strong>'+(lead?'<small>'+esc(lead)+'</small>':'')+'</span>'+sum+'<span class="ml-chev" aria-hidden="true"></span></summary><div class="ml-card">'+body+(source?'<div class="ml-monthly-source">'+sourceLink(source,'View source in your plan')+'</div>':'')+'</div></details>';
+        return '<details class="ml-group ml-monthly-group" data-ledger-group="'+esc(key)+'"'+(isOpen(key,false)?' open':'')+'><summary>'+categoryThumb(group.key)+'<span class="ml-g-title"><strong>'+esc(title)+'</strong>'+(lead?'<small>'+esc(lead)+'</small>':'')+'</span>'+sum+'<span class="ml-chev" aria-hidden="true"></span></summary><div class="ml-card">'+body+(source?'<div class="ml-monthly-source">'+sourceLink(source,'View source in your plan')+'</div>':'')+'</div></details>';
       }
-      return '<details class="ml-group" data-ledger-group="'+esc(key)+'"'+(isOpen(key,false)?' open':'')+'><summary><span class="ml-g-title">'+chap+'<strong>'+sourceLink(sourceOf(group.key),title)+'</strong>'+(lead?'<small>'+esc(lead)+'</small>':'')+peek+'</span>'+sum+'<span class="ml-chev" aria-hidden="true"></span></summary><div class="ml-card">'+body+'</div></details>';
+      return '<details class="ml-group ml-opening-group" data-ledger-group="'+esc(key)+'"'+(isOpen(key,false)?' open':'')+'><summary>'+categoryThumb(group.key)+'<span class="ml-g-title">'+chap+'<strong>'+sourceLink(sourceOf(group.key),title)+'</strong>'+(lead?'<small>'+esc(lead)+'</small>':'')+peek+'</span>'+sum+'<span class="ml-chev" aria-hidden="true"></span></summary><div class="ml-card">'+body+'</div></details>';
     }).join('');
     const anyOpen=visibleGroups.some(group=>isOpen(pane+'-'+group.key,false));
     const foldAll=visibleGroups.length>1?'<p class="ml-folds"><button type="button" class="ml-link" data-cx="moneyFolds" data-id="'+(anyOpen?'close':'open')+'">'+(anyOpen?'Close all':'Open all')+'</button></p>':'';
-    const consumables=cons.length && (!selected || selected==='consumables')?'<details class="ml-group ml-monthly-group ml-variable-group" data-ledger-group="monthly-consumables"'+(isOpen('monthly-consumables',false)?' open':'')+'><summary>'+monthlyThumb('vendors')+'<span class="ml-g-title"><strong>Treatment supplies</strong><small>Per visit, separate from monthly bills</small></span><span class="ml-g-sum">Per visit</span><span class="ml-chev" aria-hidden="true"></span></summary><div class="ml-card">'+cons.map(c=>{
+    const consumables=cons.length && (!selected || selected==='consumables')?'<details class="ml-group ml-monthly-group ml-variable-group" data-ledger-group="monthly-consumables"'+(isOpen('monthly-consumables',false)?' open':'')+'><summary>'+categoryThumb('vendors')+'<span class="ml-g-title"><strong>Treatment supplies</strong><small>Per visit, separate from monthly bills</small></span><span class="ml-g-sum">Per visit</span><span class="ml-chev" aria-hidden="true"></span></summary><div class="ml-card">'+cons.map(c=>{
       const write=ui.host.canWrite(), open=editing.has('supply:'+c.id);
       const l={status:c.status,amount:c.amount,source:c.source,note:'',neededFor:[],remaining:null};
       const edit=write?'<button type="button" class="ml-edit" data-cx="editRow" data-id="supply:'+esc(c.id)+'">'+(open?'Close':c.status==='missing'?'Add amount':'Edit')+'</button>':'';
@@ -214,7 +214,7 @@
     const tone=incomplete?'is-partial':c.profit<0?'is-loss':'is-complete';
     const notes=[c.estimated?'Includes estimates':'',c.fixedMissing?c.fixedMissing+' bill amounts to add':'',omitted?omitted+' menu '+(omitted===1?'item':'items')+' not counted yet':'',c.supplies===null?'Supply cost needed':''].filter(Boolean);
     const result='<div class="pc-outcome '+tone+'"><span class="pc-eyebrow">Your potential</span><strong>'+esc(value)+(c.profit!==null||c.left!==null?'<small>/ month</small>':'')+'</strong><span class="pc-caption">'+esc(caption)+'</span><small>Before taxes and owner pay.</small></div>';
-    const breakdown='<div class="pc-forecast" aria-label="How your profit adds up">'+forecastLine('Revenue · '+c.visits+' visits',currency(c.sales))+forecastLine('Treatment supplies',c.supplies===null?'Amount needed':'−'+currency(c.supplies))+forecastLine('Monthly overhead',c.fixed===null?'Amount needed':'−'+currency(c.fixed))+forecastLine(caption,c.profit!==null?currency(c.profit):c.left!==null?currency(c.left):'Amount needed','is-result')+'</div>';
+    const breakdown='<div class="pc-forecast pc-forecast-compact" aria-label="How your profit adds up">'+forecastLine('Revenue · '+c.visits+' visits',currency(c.sales))+forecastLine('Treatment supplies',c.supplies===null?'Amount needed':'−'+currency(c.supplies))+forecastLine('Monthly overhead',c.fixed===null?'Amount needed':'−'+currency(c.fixed))+'</div>';
     const warning=notes.length?'<p class="pc-figures-note'+(incomplete?' is-attention':'')+'">'+esc(notes.join(' · '))+'</p>':'';
     const be=c.breakEvenVisits===null?'Set visit volume and costs to see break-even.':c.breakEvenVisits===0?'No entered monthly bills to cover.':c.breakEvenVisits+' '+(c.breakEvenVisits===1?'visit':'visits')+' / month to cover '+(c.fixedMissing?'entered bills':'monthly bills')+'.';
     return result+breakdown+warning+'<div class="pc-break-even"><span aria-hidden="true">◎</span><div><b>Break-even</b><small>'+esc(be)+'</small>'+(omitted||c.fixedMissing?'<small>Based on the visits and bills counted above.</small>':'')+'</div></div>';
@@ -272,11 +272,13 @@
     }else return;
     ui.host.refresh();
   });
+  // Track fill is visual only; visits and dollar values still come from MMGuide.
+  const sliderFill=(value,max)=>Math.max(0,Math.min(100,Math.round(Number(value)/Number(max)*1000)/10))+'%';
   function calendarSlider(row,write,name){
     const value=row[calendar.view], unit=calendar.view==='day'?'working day':calendar.view;
     const max=Math.max(Math.ceil(value),calendar.view==='month'?200:40);
     const step=(dir,sign)=>'<button type="button" class="pc-step" data-step="'+dir+'" aria-label="'+(dir<0?'Decrease':'Increase')+' visits for '+esc(name)+'"'+(write?'':' disabled')+'>'+sign+'</button>';
-    return '<div class="pc-adjust">'+step(-1,'−')+'<input class="pf-range" type="range" min="0" max="'+max+'" step="1" value="'+Math.round(value)+'" data-pf="calendar" data-offer="'+esc(row.id)+'" aria-label="'+esc(name)+' visits per '+unit+'"'+(write?'':' disabled')+'><output>'+value+'</output>'+step(1,'+')+'</div>';
+    return '<div class="pc-adjust">'+step(-1,'−')+'<input class="pf-range" type="range" min="0" max="'+max+'" step="1" value="'+Math.round(value)+'" style="--fill:'+sliderFill(Math.round(value),max)+'" data-pf="calendar" data-offer="'+esc(row.id)+'" aria-label="'+esc(name)+' visits per '+unit+'"'+(write?'':' disabled')+'><output>'+value+'</output>'+step(1,'+')+'</div>';
 
   }
   function profitsData(g){return ui.G.profits(g,{perWeek:sandbox.perWeek,perTreatment:sandbox.perTreatment,edits:sandbox.edits});}
@@ -302,7 +304,7 @@
       const daily=calendar.view==='day', count=row[calendar.view];
       const badge=daily?perVisit(r):count+(calendar.view==='week'?' / week':' visits');
       const adjust=calendarSlider(row,write,r.name);
-      return '<article class="pc-treatment pf-card"><div class="pc-treatment-head"><img src="'+esc(image)+'" alt=""><div><strong>'+esc(r.name)+'</strong><small data-count-label="'+esc(r.id)+'">'+esc(badge)+'</small></div></div>'+
+      return '<article class="pc-treatment pf-card"><div class="pc-treatment-head"><img src="'+esc(image)+'" alt=""><div class="pc-treatment-name"><strong>'+esc(r.name)+'</strong></div><small class="pc-count" data-count-label="'+esc(r.id)+'">'+esc(badge)+'</small></div>'+
         adjust+'<p class="pc-equation" data-equation="'+esc(r.id)+'">'+equation(r)+'</p><details class="pc-edit"'+(r.supplies===null||editing.has('supply:'+r.id)||keptOpen.has(r.id)?' open':'')+'><summary>Edit price, time &amp; supplies</summary><small>'+esc(supplyText)+source+edit+'</small>'+supplyForm+'<div class="pf-controls">'+price+'<label>Time <input type="number" data-pf="minutes" data-offer="'+esc(r.id)+'" min="5" max="480" step="5" value="'+esc(r.minutes)+'"'+(write?'':' disabled')+'> min</label></div></details></article>';
 
     }).join('');
@@ -357,6 +359,7 @@
     const el=e.target, kind=el.dataset&&el.dataset.pf;
     if(!kind||!el.closest('.ml-money'))return;
     if(kind==='calendar'){
+      el.style.setProperty('--fill',sliderFill(el.value,el.max));
       const overrides=calendar.monthlyRates[calendar.month] ||= {};
       if(calendar.view!=='month')delete overrides[el.dataset.offer];
       const rates=calendar.view==='month'?overrides:calendar.rates;
@@ -513,7 +516,7 @@
   ui.money=g=>{
     pane ??= 'setup';
     const receipts=g.money.verified.receipts;
-    return '<article class="ml-money ml-ledger'+(pane==='profits'?' pc-wallet':pane==='monthly'?' ml-monthly':'')+'"><header><h1>Money</h1>'+button('Receipts ('+receipts.length+') ›','receipts')+'</header><div class="ml-tabs" role="group" aria-label="Money views">'+Object.entries(panes).map(([id,name])=>'<button data-cx="moneyPane" data-id="'+id+'" aria-pressed="'+(id===pane)+'">'+name+'</button>').join('')+'</div>'+
+    return '<article class="ml-money ml-ledger'+(pane==='profits'?' pc-wallet':pane==='monthly'?' ml-monthly':' ml-setup')+'"><header><h1>Money</h1>'+button('Receipts ('+receipts.length+') ›','receipts')+'</header><div class="ml-tabs" role="group" aria-label="Money views">'+Object.entries(panes).map(([id,name])=>'<button data-cx="moneyPane" data-id="'+id+'" aria-pressed="'+(id===pane)+'">'+name+'</button>').join('')+'</div>'+
       (pane==='profits'?profits(g):ledger(g))+'</article>';
   };
   ui.actions.receipts=()=>{

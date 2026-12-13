@@ -4152,3 +4152,7 @@ frames to `design/approved/`.
 ### ChatGPT | Visual acceptance gate for Money (December 13)
 
 Founder: ensure the GUI looks like the mockups. Expanded the approved design direction with a frame-by-frame visual comparison checklist, phone density targets and required screenshot evidence. Tightened compact phone Profits spacing and overflow handling; updated existing browser assertions for the new Monthly copy and the forecast markup without dropping numeric checks. Added a candidate/test-only screenshot walk at 320, 375, 390 and 1280 px. These browser checks are authored, not executed in this session; screenshots and side-by-side acceptance are still required. No new data fields, no change to the test or app deployment.
+
+### ChatGPT | Money visual unification after founder screenshot (December 13)
+
+Build 247 is integrated and Claude reported the 1011-test suite and four-width browser walks. The founder's screenshot shows the summary dominating Profits; he reaffirmed the nice sliders and consistent GUI on all Money tabs. The follow-up branch `chatgpt/money-visual-unification` reuses compact category art on To open, compresses the forecast into three values without repeating the result, strengthens treatment cards and makes the rose slider track follow the input. Existing engine, save and purchase paths are unchanged. The screenshot walk now covers opening overview and slider fill. Browser execution and actual storyboard comparison remain required. Coordinate with Claude's brand-order work; no production deployment.

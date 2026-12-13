@@ -62,6 +62,12 @@ const dollar = n => n.toLocaleString('en-US',{style:'currency',currency:'USD',mi
         if(shots){await page.waitForTimeout(250);await page.screenshot({path:path.join(shots,width+'-'+name+'.png'),fullPage:full});}
       };
       await page.locator('nav [data-v=money]').click();
+      await tab('setup');
+      await top();
+      const setupCards=page.locator('.ml-opening-group > summary');
+      assert.ok(await setupCards.count()>=2,'opening uses illustrated category cards');
+      assert.equal(await setupCards.locator('.ml-category-art').count(),await setupCards.count());
+      await shot('00-opening-overview');
       await tab('monthly');
       await page.locator('.ml-monthly-group').first().waitFor();
       await top();
@@ -103,6 +109,9 @@ const dollar = n => n.toLocaleString('en-US',{style:'currency',currency:'USD',mi
       await shot('06-treatment-volume');
       await slider.fill('12');
       assert.notEqual(await headline.innerText(),before,'slider updates headline');
+      const filled=await slider.evaluate(el=>({fill:el.style.getPropertyValue('--fill'),value:Number(el.value),max:Number(el.max)}));
+      assert.equal(filled.fill,Math.round(filled.value/filled.max*1000)/10+'%','rose track matches the native slider position');
+      assert.equal(await page.locator('.pc-forecast-compact .pc-forecast-line').count(),3,'result is not duplicated above the sliders');
       await top();
       await shot('07-live-projection');
       const editor=page.locator('.pc-treatment .pc-edit').first();
