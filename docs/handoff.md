@@ -4125,3 +4125,8 @@ Lu sent a picture of the phone first screen and said "You should make it more li
 - `.try-bar button` and `.try-bar-note` used `font:700 14px/1 inherit`, which browsers drop (inherit cannot sit in the shorthand), so the buttons grew and cut "Example practice". Now plain properties.
 - Tailwind's base makes every `svg` a block: `.try-list .lk svg` is inline-block again.
 - `close()` of the phone sheet scrolls to `#try-done` when she finished the demo.
+
+
+### ChatGPT · Illustrated Money and brand opening orders (December 13)
+
+Branch: `chatgpt/illustrated-money-brand-opening` from integrated test Build 246. Founder approved compact illustrated Money, chart and colors and asked to build and hand off to Claude. Six approved overview crops in `public/images/money/`. Money markup/CSS uses one compact category illustration, stable chart colors, existing accordions and cost editor; brand-only records show a styled quote sheet. Shared HTML cache change released for review. [Approved implementation and acceptance](../design/approved/illustrated-money-opening-orders.md). Engine files unchanged: Claude owns stable per-brand expenses, coverage, allowance vs quote, manual add, legacy records, receiving/Binder and tests. No deployment; exact source anchors checked; no local app runtime or CI validation in this chat. Integrate only after complete checks against current test.

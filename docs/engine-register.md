@@ -1,5 +1,9 @@
 # Engine register
 
+## December 13 · Brand opening-order financial connection
+
+**Integration gap, source-inspected on Build 246:** `engine/parts/inventory.js` openingSources emits a brand-only row only when no selected product of that brand exists; `engine/parts/ledger.js` and inventory summary have a generic `delivery:skincare` coverage guard. Result: fragmented brand opening budget and potential cross-brand suppression. Claude to reproduce and reconcile by brand/explicit coverage, preserve quotes/receipts, update board, inventory, binder and per-party tasks. See [approved acceptance cases](../design/approved/illustrated-money-opening-orders.md). Not runtime-verified or resolved.
+
 ## Sprint 1 release candidate · Build 93
 
 E-56 through E-61 are resolved in source. Build 93 moves the four launch chapter numbers and short labels into their roadmap tile records. The earlier entries below record when each issue was found.
