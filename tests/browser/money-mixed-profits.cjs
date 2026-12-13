@@ -51,7 +51,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core')
       await form(SERIES).getByRole('spinbutton').fill('20');
       await form(SERIES).getByRole('button', {name:'Save'}).click();
       assert.match(await page.locator('[data-equation="' + SERIES + '"]').innerText(), /\$180 per visit/);
-      assert.match(await hero.locator('strong').innerText(), /monthly (profit|costs)/);
+      assert.match(await hero.locator('.pc-caption').innerText(), /Estimated monthly profit|After known costs|Before monthly bills/);
       await tab('monthly');
       await openInsurance();
       const annual = form('cost:insurance');

@@ -206,3 +206,91 @@ html[data-tab=money] body{background:#faf6f0}.ml-money{max-width:680px;margin:au
 .ml-summary h2:not(.pf-figure){font-size:clamp(44px,13vw,60px);line-height:1;margin:6px 0 10px;color:#3f1426;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px}
 .ml-summary h2:not(.pf-figure) small{font-family:var(--ml-sans);font-size:15px;font-weight:600;letter-spacing:0;color:#6f5a5e}
 .ml-summary h2.pf-figure{font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1}
+
+
+/* Monthly and Profits: compact illustrated financial binder. */
+.ml-monthly .ml-summary{margin-bottom:4px}
+.ml-money .ml-monthly-group{margin:7px 0 0}
+.ml-money .ml-monthly-group>summary,.ml-money .ml-monthly-group[open]>summary{padding:8px 10px;gap:9px;border:1px solid #ecdfd2;border-radius:14px;background:#fffdf9;min-height:62px}
+.ml-money .ml-monthly-group[open]>summary{border-color:#d8b9c0;background:#f9efed;border-radius:14px 14px 0 0}
+.ml-monthly-group .ml-g-title>strong{font:600 16px/1.15 var(--ml-serif);margin:0;overflow-wrap:anywhere}
+.ml-monthly-group .ml-g-title>small{font:12px/1.3 var(--ml-sans);margin-top:3px}
+.ml-category-art{flex:none;width:52px;height:48px;border-radius:10px;background:#f3e8dc;display:grid;place-items:center;overflow:hidden;color:#805766}
+.ml-category-art img{width:100%;height:100%;object-fit:contain}
+.ml-category-art.is-glyph svg{width:27px;height:27px}
+.ml-category-art.is-glyph{font-size:25px}
+.ml-monthly-group .ml-g-sum{font-size:14px;max-width:100px;white-space:normal}
+.ml-monthly-group .ml-g-sum small{font-size:10px;line-height:1.2}
+.ml-monthly-group .ml-chev{width:22px;height:22px}
+.ml-monthly-group[open]>.ml-card{border-radius:0 0 14px 14px;border-top:0;box-shadow:none}
+.ml-monthly-source{padding:8px 12px;border-top:1px solid #f0e6dc}
+.ml-monthly-source .ml-src{min-height:44px;font-size:12px;color:#7f4453}
+.ml-variable-label{font-size:12px;font-weight:600;color:#7a6a62;margin:18px 0 4px}
+.ml-variable-group>summary{background:#f7f2e9!important}
+.pc-wallet .pf-calendar{padding:4px 0 10px}
+.pc-wallet .pc-month-nav{font:600 19px/1.25 var(--ml-serif);margin-bottom:8px}
+.pc-wallet .pc-month-nav button,.pc-wallet .pc-step{min-width:44px;min-height:44px}
+.pc-wallet #pf-month-result{background:#fffdf9;border:1px solid #ecdfd2;border-radius:16px;text-align:left;padding:0;color:#35332e;overflow:hidden}
+.pc-outcome{padding:12px 15px;background:#e8eee4;color:#3e593c}
+.pc-outcome.is-partial{background:#f7eee1;color:#684e35}
+.pc-outcome.is-loss{background:#f6e8ea;color:#813d50}
+.pc-outcome .pc-eyebrow{display:block;font:600 11px/1.2 var(--ml-sans);letter-spacing:.06em;text-transform:uppercase}
+.pc-wallet #pf-month-result .pc-outcome strong{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px;font:600 clamp(30px,10vw,47px)/1.12 var(--ml-serif);font-variant-numeric:lining-nums tabular-nums;margin:4px 0;color:inherit}
+.pc-wallet #pf-month-result .pc-outcome strong small{font:600 13px var(--ml-sans);display:inline;margin:0}
+.pc-caption{font:600 13px/1.3 var(--ml-sans);display:block}
+.pc-wallet #pf-month-result .pc-outcome>small{font:11px/1.3 var(--ml-sans);margin:4px 0 0}
+.pc-forecast{padding:3px 12px}
+.pc-forecast-line{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #eee4da;font:13px/1.35 var(--ml-sans)}
+.pc-forecast-line span{min-width:0;flex:1}
+.pc-forecast-line b{font-variant-numeric:tabular-nums;text-align:right;flex:none;max-width:48%;overflow-wrap:anywhere}
+.pc-forecast-line.is-result{font-weight:600;border:0;background:#f3eee8;margin:3px -4px;padding:7px 4px;border-radius:7px}
+.pc-figures-note{margin:4px 12px 6px;padding:6px 8px;border-radius:8px;background:#f3eee8;font-size:11px;line-height:1.4}
+.pc-figures-note.is-attention{background:#fbeed6;color:#75501e}
+.pc-break-even{display:flex;align-items:center;gap:9px;margin:5px 12px 10px;padding:7px 9px;border:1px solid #e5dccd;border-radius:10px;background:#faf7f2}
+.pc-break-even>span,.pc-payback-head>span{flex:none;width:30px;height:30px;display:grid;place-items:center;background:#f6e8ea;color:#7f4453;font-size:20px;border-radius:9px}
+.pc-break-even b{font:600 12px var(--ml-sans)}
+.pc-wallet #pf-month-result .pc-break-even small{font:12px/1.35 var(--ml-sans);margin:2px 0 0}
+.pc-wallet .pc-switch{margin-top:10px;font:600 13px var(--ml-sans)}
+.pc-wallet .pf-period button{min-height:44px;padding:4px 10px;font:600 12px var(--ml-sans)}
+.pc-wallet .pf-period button[aria-pressed=true]{background:#7f4453;color:#fffdf9}
+.pc-scenario-note{margin:1px 0 8px;color:#6f5a5e;font:11px/1.4 var(--ml-sans)}
+.pc-wallet .pc-heading{margin:5px 0 8px}
+.pc-wallet .pc-heading h2{font:600 20px var(--ml-serif);font-style:normal}
+.pc-wallet .pc-treatment-head img{width:54px;height:48px;border-radius:10px}
+.pc-wallet .pc-treatment-head strong{font:600 16px/1.25 var(--ml-serif)}
+.pc-wallet .pc-treatment-head small{font:12px var(--ml-sans)}
+.pc-wallet .pc-edit summary{min-height:44px}
+.pc-payback{margin:10px 0;padding:11px 12px;border:1px solid #ecdfd2;border-radius:14px;background:#fffdf9}
+.pc-payback-head{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.pc-payback h2{margin:0;font:600 17px/1.2 var(--ml-serif);color:#541e32}
+.pc-payback-result{margin-top:7px;padding:9px;border-radius:9px;background:#f4eee6}
+.pc-payback-result strong,.pc-payback-result small{display:block}
+.pc-payback-result strong{font:600 15px/1.25 var(--ml-sans);color:#541e32}
+.pc-payback-result small{font:11px/1.4 var(--ml-sans);margin:4px 0}
+.pc-payback-result button{min-height:44px}
+@media(max-width:374px){.ml-category-art{width:40px;height:40px}.ml-money .ml-monthly-group>summary{gap:6px;padding-inline:7px}.ml-monthly-group .ml-g-title>strong{font-size:15px}.ml-monthly-group .ml-g-sum{font-size:12px}.ml-monthly-group .ml-g-sum small{font-size:10px}.pc-wallet .pc-month-nav{font-size:17px}.pc-wallet .pf-period button{padding-inline:8px}}
+
+
+/* Visual-review refinement: keep financial figures and the first volume control close on phones.
+   The active app's navigation, type and illustration assets remain unchanged. */
+.ml-monthly-group .ml-g-title{min-width:0}
+.ml-monthly-group .ml-g-sum{overflow-wrap:anywhere}
+.pc-wallet .pc-outcome strong,.pc-wallet .pc-caption{overflow-wrap:anywhere}
+.pc-wallet .pc-forecast-line span{overflow-wrap:anywhere}
+.pc-wallet .pc-adjust .pc-step{flex:none}
+.pc-wallet .pc-treatment-head>div{min-width:0}
+.pc-wallet .pc-treatment-head strong{overflow-wrap:anywhere}
+@media(max-width:600px){
+  .pc-wallet .pc-month-nav{margin-bottom:5px}
+  .pc-wallet .pc-outcome{padding:9px 12px}
+  .pc-wallet #pf-month-result .pc-outcome strong{font-size:clamp(27px,8.8vw,38px);margin:2px 0}
+  .pc-wallet .pc-forecast{padding:2px 10px}
+  .pc-wallet .pc-forecast-line{padding:4px 0}
+  .pc-wallet .pc-forecast-line.is-result{padding:5px 4px;margin-block:2px}
+  .pc-wallet .pc-break-even{margin:4px 10px 7px;padding:5px 7px}
+  .pc-wallet .pc-switch{margin-top:6px}
+  .pc-wallet .pc-scenario-note{margin-bottom:5px}
+  .pc-wallet .pc-heading{margin:4px 0 6px}
+  .pc-wallet .pc-heading h2{font-size:18px}
+  .pc-wallet .pc-heading i{font-size:12px}
+}

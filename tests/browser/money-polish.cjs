@@ -64,8 +64,8 @@ async function check(browser, width, fixture, motion) {
     // Monthly: the brief's eyebrow and lead.
     await page.evaluate(()=>MMConnected.showMoneyRow('monthly',''));
     await page.locator('.ml-tabs [data-id=monthly][aria-pressed=true]').waitFor();
-    assert.equal(await money.locator('.ml-eyebrow').innerText(),'MONTHLY BILLS');
-    assert.match(await money.locator('.ml-summary').innerText(),/Simple monthly estimates · Consumables auto-estimated per visit/);
+    assert.equal(await money.locator('.ml-eyebrow').innerText(),'MONTHLY OVERHEAD');
+    assert.match(await money.locator('.ml-summary').innerText(),/Recurring bills to keep your practice open\. Edit any amount anytime\./);
     assert.match(await money.locator('.ml-cta p').innerText(),/See how many patients cover these bills/);
     // Profits: two arcs, the 0 to 40 slider, synced until she changes something.
     await money.locator('.ml-tabs [data-id=profits]').click();

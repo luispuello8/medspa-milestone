@@ -16,6 +16,36 @@
   },
   "builds": [
     {
+      "build": 247,
+      "date": "2026-12-13",
+      "by": "ChatGPT",
+      "engine": "1.8.52",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "Monthly and Profits make the financial outcome clear",
+      "review": "founder",
+      "whatsNew": [
+        "Monthly uses compact illustrated expense categories with the existing amounts, edit controls and links to the plan.",
+        "Treatment supplies per visit are visually separate from recurring bills.",
+        "Profits puts the projected monthly result, revenue, supplies and overhead before the treatment controls.",
+        "Break-even and opening-investment recovery follow the selected calendar scenario. Incomplete figures and losses do not produce an optimistic recovery estimate.",
+        "Day, week and month, working days, price and supply edits, receipts and the Money candle are preserved. No new saved fields."
+      ],
+      "known": [
+        "Candidate only: full npm, guide, release checks and real-browser acceptance are required before integration.",
+        "The To open redesign and per-brand skincare opening-order reconciliation are separate work and are not included.",
+        "Visit slider scenarios are temporary. Existing saved expected mix, price, time and supply controls keep their current behavior.",
+        "Existing library and Field Kit limitations from Build 246 are unchanged."
+      ],
+      "toTest": [
+        "Open Monthly at phone and desktop widths; expand a category, change a bill, and confirm the amount persists and updates Profits.",
+        "Verify monthly overhead excludes per-visit consumables. Edit a supply cost and check that the same treatment's profit changes once.",
+        "Open Profits and adjust each treatment's volume in day, week and month views. Check that the projection, break-even and recovery agree.",
+        "Leave a price, supply amount, opening cost or monthly bill missing. Check the explicit incomplete state and that recovery is withheld.",
+        "Set zero visits and then a profitable mix. Confirm loss and recovery states; check My Menu, Money review and the existing demo and tour."
+      ]
+    },
+    {
       "build": 246,
       "date": "2026-12-13",
       "by": "Claude",
