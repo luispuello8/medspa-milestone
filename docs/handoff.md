@@ -4125,3 +4125,9 @@ Lu sent a picture of the phone first screen and said "You should make it more li
 - `.try-bar button` and `.try-bar-note` used `font:700 14px/1 inherit`, which browsers drop (inherit cannot sit in the shorthand), so the buttons grew and cut "Example practice". Now plain properties.
 - Tailwind's base makes every `svg` a block: `.try-list .lk svg` is inline-block again.
 - `close()` of the phone sheet scrolls to `#try-done` when she finished the demo.
+
+### ChatGPT | Monthly and Profits visual refinement (December 13, Build 247 candidate)
+
+- Branch: `chatgpt/monthly-profits-visual-refinement`, based on Build 246 on test. Founder approved the concept direction. Compact illustrated recurring-cost cards and distinct treatment supplies, a live outcome-first forecast, break-even and recovery from the same calendar scenario. No new saved fields. To open and brand-specific skincare reconciliation are not part of this branch.
+- Validation performed in the connected JavaScript runtime: actual MMGuide source, generated parts and guide knowledge; all 34 connected-visit, 18 connected-ledger and 3 new projection scenarios passed (55 total). Ten rendered-markup checks with a synthetic plan passed. The generated parts file exactly matches a reconstruction from all 18 source parts. This was not the Node full-suite command or a real-browser test.
+- Open: Claude review of the derived engine fields and version policy; full npm test, guide and release checks; real browser at 320/375px and desktop, persistence and demo/Ember tour. The local runner cannot reach GitHub and the connected browser is read-only, so integration and deployment are held. Neither test nor app was changed.
