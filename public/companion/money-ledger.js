@@ -305,7 +305,7 @@
   function equation(r){return esc(currency(r.price)+' price − '+(r.supplies===null?'unknown':currency(r.supplies))+' supplies = ')+'<b>'+esc(perVisit(r))+'</b>';}
   function profits(g){
     const pf=profitsData(g), write=ui.host.canWrite();
-    if(pf.state==='none')return '<section><div class="ml-summary" id="pf-hero"><strong>My Profits</strong></div><p>Add a treatment with a price and a time in My Menu, and Profits shows how many patients cover your bills.</p>'+cta('Your menu is where prices start','<button class="cx-button primary" data-act="tab" data-v="myMenu">Open My Menu →</button>')+'</section>';
+    if(pf.state==='none')return startCard(g);
     // Build 174: no freezing the first default here. Until she picks a pace, Profits follows the engine's steady default.
     const projection=calendarData(g);
     const cards=pf.treatments.map((r,i)=>{
@@ -344,6 +344,26 @@
     settle();
     return '<section class="pc-plan pc-'+calendar.view+'">'+calendarHeader(projection,g)+'<p class="pc-scenario-note">Explore a scenario. Visit sliders are temporary; price, time and supply edits save to your plan.</p><div id="pc-heading">'+heading(projection)+'</div>'+cards+nudge+'<div id="pc-recap">'+recap(projection,g)+'</div>'+workdayEditor()+mix+ui.review(g.money.review,'profits',g)+(g.vision.myMenu.locked?ui.practiceLink(g):'')+ui.profitsToday(g,!pf.changes.length)+'</section>';
   }
+  /* Build 251 (Lu, December 13: "tie it together if they dont have a service nice + button nice gui saying start a service").
+     Profits with nothing to count yet: one picture card, the three steps that lead here (a service, its price and time,
+     then her profit) and one button. No service yet: + Start a service opens My Menu's own Add a service sheet (or
+     Services, when she has not chosen her services). A service without a price or time: Set price and time opens it. */
+  function startCard(g){
+    const first=(g.vision?.offerings||[]).find(o=>o.kind==='treatment');
+    const button=first?'<button type="button" class="mm-start-btn" data-cx="fixInMenu" data-id="'+esc(first.id)+'">Set price and time <span class="mm-start-go" aria-hidden="true">→</span></button>':
+      ui.host.startButton('Start a service','data-cx="startService"');
+    return '<div class="pf-start">'+ui.host.startCard({id:'pf-start-title',art:ILL+'facial.webp',eyebrow:'Your profit starts here',step:first?2:1,button,
+      title:first?'Finish your first service':'Start your first service',
+      text:first?'Give '+(first.name||'your service')+' a price and a time. Then you will see what you keep each month.':'Add a service with a price and a time. Then you will see what you keep each month.'})+'</div>';
+  }
+  // + Start a service: My Menu's own Add a service sheet, on the first service she chose that has no treatment yet.
+  ui.actions.startService=()=>{
+    if(!ui.guide().vision?.saved)return ui.host.showTab('services');
+    ui.host.showTab('myMenu',()=>setTimeout(()=>{
+      const button=document.querySelector('.mm-menu-receipt .mm-lux')||document.querySelector('[data-v-action="menu-add-service"]');
+      if(button){button.scrollIntoView({block:'center'});button.click();}
+    },60));
+  };
   // Opens My Menu, then presses that treatment's own Set price (or its card) once the menu is drawn.
   ui.actions.fixInMenu=id=>ui.host.showTab('myMenu',()=>setTimeout(()=>{
     const scope=document.querySelector('.tm-menu'), sel=a=>'[data-v-action="'+a+'"][data-v-id="'+CSS.escape(id)+'"]';

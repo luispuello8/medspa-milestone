@@ -164,6 +164,11 @@ into this list.
 
 ## Log
 
+**December 13, 2026, Claude, Build 251.** Lu asked for a branded start card where a tab has nothing yet. The shell
+now builds it once: `host.startCard({id, art, eyebrow, title, text, step, button})` and `host.startButton(words, attrs)`
+in companion.js, styles in `companion/start-card.css`. My Menu (vision not saved) and Profits (`state: 'none'`) use it.
+Please reuse it for any other empty tab instead of a plain line and button.
+
 **December 13, 2026, Claude, Build 250.** Brand opening orders are on test (engine 1.8.54, plan format 17). New
 engine branch `openingOrders` (one per skincare brand: budget, quote, paid, listed, products, terms, `coveredBy`); the
 inventory summary now keeps orders off `items`/`groups` and gives them in `orders`. To open has two new Services

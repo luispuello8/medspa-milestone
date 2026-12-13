@@ -4210,3 +4210,16 @@ quote, paid, picks, how to order), a payment sheet, and Add a skincare line. **C
 reload, receipts), ChatGPT's visual walk and the other Money walks; `to-open-items.cjs` updated to the current cards.
 `opening-inventory.cjs` and `suite-provides-spot.cjs` fail on Build 249 too. **Not built:** a supplier task per brand,
 the brief's order size chooser. Money is frozen for MVP acceptance after this build.
+
+### Claude | Build 251: Start a service, one card on My Menu and Profits (December 13)
+
+Lu, on the empty Profits tab: "tie it together if they dont have a service nice + button nice gui saying start a
+service", then on the empty My Menu page: "needs to feel on brand". **One card, built once:** `startCard` in
+companion.js (exposed as `host.startCard`, with `host.startButton` for the gold-plus button), styles in
+`public/companion/start-card.css`. A picture, one line on top, a title, one sentence, the three steps (Service, Price &
+time, Profit) with her step marked, one filled button. **My Menu** before her vision is saved: + Start a service opens
+Services. **Profits** with `state: 'none'`: no treatment yet, + Start a service opens My Menu's own Add a service sheet
+(its `.mm-lux` or `menu-add-service` button), or Services when her vision is not saved; a treatment with no price or
+time, Set price and time opens it (`fixInMenu`). **Checked:** npm test, `tests/start-card-251.test.mjs`, a browser walk
+at 320, 390 and 1280 for three founders (no services, services but no menu, a treatment with no price): each card, its
+picture, no sideways scroll, the button in view, and where each tap lands.

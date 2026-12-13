@@ -18,6 +18,23 @@
   /* ---------- small helpers ---------- */
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function el(html) { var t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; }
+  /* Build 251 (Lu, December 13: "nice + button nice gui saying start a service", "needs to feel on brand"): the card a tab
+     shows before it has anything to show. One picture, one line on top, a title, one sentence, the three steps from a
+     service to her profit (Service, Price & time, Profit) with hers marked, and one button. My Menu and Profits use it,
+     so the path reads the same on both. o: {id, art, eyebrow, title, text, step (1 to 3), button (markup)}.
+     Styles: companion/start-card.css. */
+  function startCard(o) {
+    var now = o.step || 1;
+    var steps = ['Service', 'Price & time', 'Profit'].map(function (label, i) {
+      var n = i + 1, state = n < now ? 'done' : n === now ? 'now' : 'next';
+      return '<li class="is-' + state + '"' + (state === 'now' ? ' aria-current="step"' : '') + '><span aria-hidden="true">' + (state === 'done' ? '\u2713' : n) + '</span>' + esc(label) + '</li>';
+    }).join('');
+    return '<section class="mm-start" aria-labelledby="' + esc(o.id) + '"><div class="mm-start-art"><img src="' + esc(o.art) + '" alt="" decoding="async"></div>' +
+      '<div class="mm-start-body"><span class="mm-start-eyebrow">' + esc(o.eyebrow) + '</span><h2 id="' + esc(o.id) + '">' + esc(o.title) + '</h2><p>' + esc(o.text) + '</p>' +
+      '<ol class="mm-start-steps" aria-label="Three steps to your profit">' + steps + '</ol>' + (o.button || '') + '</div></section>';
+  }
+  // The start card's + button: a gold plus, then the words.
+  function startButton(words, attrs) { return '<button type="button" class="mm-start-btn" ' + attrs + '><span class="mm-start-plus" aria-hidden="true">+</span> ' + esc(words) + '</button>'; }
   function copy(v) { return JSON.parse(JSON.stringify(v)); }
   function today() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function fmt(date, style) {
@@ -1789,7 +1806,9 @@
     syncMenuTab(current.vision.saved || tab === 'today' || tab === 'myMenu');
     window.MMConnected.header(host,current);
     if (tab === 'openingGuide' && real) stage.innerHTML=openingGuideView();
-    else if (tab === 'myMenu' && !current.vision.saved) stage.innerHTML = '<section class="cx-page"><h1>My Menu</h1><p>Choose your opening services to start your menu.</p><button class="cx-button" data-act="tab" data-v="services">Choose my services</button></section>';
+    else if (tab === 'myMenu' && !current.vision.saved) stage.innerHTML = '<section class="cx-page mm-start-page"><h1>My Menu</h1>' + startCard({ id: 'menu-start-title', art: '/images/candle-01/treatment-menu.jpg',
+      eyebrow: 'Your menu starts here', title: 'Start with your services', text: 'Pick the services you would love to offer. Each one comes here, ready for a price and a time.', step: 1,
+      button: startButton('Start a service', 'data-act="tab" data-v="services"') }) + '</section>';
     else if (tab === 'services' || tab === 'myMenu') {
       var workspace = document.createElement('section');
       workspace.className = 'mm-services';
@@ -1969,7 +1988,7 @@
     openFlow: function (label, tag, reuseEntry) { return openLayer('flow', label, flowShell(tag || '', 0, 0), '', reuseEntry); },
     openSheet: function (label, html, tall) { return openLayer('sheet', label, '<div class="c-grab-zone"><span class="c-grab"></span></div><div class="c-sheet-body">' + (html || '') + '</div>', tall === 'compact' ? 'is-compact' : tall ? 'is-tall' : ''); },
     swap: swap, setSegs: setSegs, close: close, closeThen: closeThen, confirmSheet: confirmSheet, toast: toast, buzz: buzz, after: after, refresh: refresh,
-    esc: esc, fmt: fmt, money: money, candle: candle, art: art, icon: icon, thumb: thumb, vmark: vmark,
+    esc: esc, startCard: startCard, startButton: startButton, fmt: fmt, money: money, candle: candle, art: art, icon: icon, thumb: thumb, vmark: vmark,
     nextCta: nextCta, startDecision: function (id, layer) { decisionFlow(id, layer); }, startSteps: function (areaId, stepId, layer) { stepFlow(areaId, stepId, layer); }, openArea: function (id) { areaSheet(id); }, openNeed: function (id) { needSheet(id); }, showTab: function (t, afterRender) { show(t, afterRender); }
   };
   window.MMCompanionHost = host;

@@ -16,6 +16,31 @@
   },
   "builds": [
     {
+      "build": 251,
+      "date": "2026-12-13",
+      "by": "Claude",
+      "engine": "1.8.54",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "Start a service: one card on My Menu and Profits",
+      "review": "founder",
+      "whatsNew": [
+        "My Menu, before she chooses her services, shows a picture card with + Start a service. It opens Services.",
+        "Profits, before she has a priced service, shows the same card. + Start a service opens Add a service in My Menu, or Services if she has not chosen any yet.",
+        "If she has a service with no price or time, the card says Finish your first service and Set price and time opens it.",
+        "Both cards show the same three steps: Service, Price & time, Profit, with her step marked.",
+        "No engine change and no new saved fields."
+      ],
+      "known": [
+        "Not checked on a real phone.",
+        "Money is otherwise frozen for MVP acceptance; this was Lu's own request."
+      ],
+      "toTest": [
+        "Open My Menu as a new founder. Tap + Start a service. Check it opens Services.",
+        "Choose a service in Services, then open Money, Profits. Tap + Start a service. Check Add a service opens in My Menu."
+      ]
+    },
+    {
       "build": 250,
       "date": "2026-12-13",
       "by": "Claude",
