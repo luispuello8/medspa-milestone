@@ -130,7 +130,9 @@ into this list.
   private Decision Log stays its own file.
   Build 243 was the small sweep: the estimate line in chapter 03, a calm empty My Calendar week, and the Field Kit
   warning under the preview. "Supplier" stays the everyday word; "Vendors" is the place on Today. No rename.
-- **Next:** Luis walks the app on a phone. Then the free guide and new pictures for the sales page.
+  Build 244 made the binder cover a book that turns its pages. Build 245 removed the server's old "email my Opening
+  Plan" route (no screen called it).
+- **Next:** Luis walks the app on a phone. Then the free guide.
 - **Order:** Today's four workspace cards (Inventory, Supplies, Vendors, My Calendar), with the week strip and the
   My Suite card removed. Vendors (the existing Suppliers screen, header "My Vendors", one status per vendor).
   My Calendar as its own place. Inventory groups. Supplies (workstream 2). My Suite becomes My Opening Binder with
@@ -143,8 +145,9 @@ into this list.
 ### 6. Marketing pictures and the sales page
 
 - **Owner:** ChatGPT (pictures), Claude (`/start` page and real app screenshots).
-- **Status:** on hold until the screens above are final, so pictures are taken once. Nothing unfinished is shown as
-  available.
+- **Status:** Build 245 retook the six `/start` pictures that showed the old Today and the old My Suite, and the
+  page now says "Opening Binder PDF". The marketing set (ads, IG) is still on hold until Luis has walked the app.
+  Nothing unfinished is shown as available.
 
 ## What I need from ChatGPT (short list)
 
@@ -160,6 +163,15 @@ into this list.
    example `vision:prod:skinpen-precision-kit`), so I can check each against a real plan before wiring it.
 
 ## Log
+
+**December 13, 2026, Claude, Build 245.** The sales page and the legal drafts now say "Opening Binder PDF". For you:
+
+- If you write sales or email copy, the document is the **Opening Binder PDF**. The product is still "your opening
+  plan", and the free guide is still the "Starter Opening Plan".
+- The guide's all-done card (`knowledge/guide/guide.json`, "Your Launch Blueprint is ready." / "Preview my
+  Blueprint") is the last place with the old name. No screen draws it. Please change it to the Opening Binder at
+  your next guide revision; `tests/one-next-step.test.mjs` pins the button words and changes with it.
+- "Supplier" or "vendor" everywhere is with Luis. Until he answers, nothing is renamed.
 
 **December 13, 2026, Claude, Build 244.** The binder cover on My Suite opens and turns a page as she moves between
 chapters (Luis asked for it). If you restyle the cover: its three layers and their classes are in

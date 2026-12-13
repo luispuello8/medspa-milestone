@@ -112,10 +112,13 @@ Print, Download text), `ui.blueprintFiles`, `ui.blueprintCard`, `host.downloadBl
 **What was left alone, and why.**
 
 - `engine/parts/blueprint.js` and `guide.blueprint`: the Binder is built from them. No engine change.
-- `public/blueprint-pdf.js` and the Worker's `/api/plan/blueprint-email`: the server still imports that file, and
-  the route still exists, but no screen calls it. It mails the old document, so it should move to the Binder or be
-  removed before saved-plan email is switched on. Doing it needs the vendor and safety words (today worked out in
-  screen files) on the server, which is its own small build.
+- `public/blueprint-pdf.js`: kept as a file. Three tests read it to hold that the Binder lost nothing the Opening
+  Plan PDF said. No page and no server code loads it.
+- The Worker's `/api/plan/blueprint-email` was **removed in Build 245**, with its import of `blueprint-pdf.js`. No
+  screen called it, the email keys were never set, and it mailed the retired document. It was not moved to the
+  Binder: the Binder's vendor and safety words are worked out in screen files, so a server copy could disagree with
+  the PDF she exports. On a phone, Share PDF hands the file to her mail app. If "email me my Binder" is wanted
+  later, the screen should build the PDF and send that file, so there is still one document.
 - "Print" and "Download text" are not offered separately: the PDF prints from any viewer or from the share sheet,
   and `G.blueprintText` still exists for anyone who needs the plain text.
 

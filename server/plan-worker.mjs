@@ -1,6 +1,5 @@
 import { handleGuides, isGuidePath } from "./guides.mjs";
 import {membershipQuery,storePractice} from './practice-store.mjs';
-import '../public/blueprint-pdf.js';
 import {preference,setPreference,unsubscribe,runFollowUps} from "./test-followups.mjs";
 import {checkoutConfig,startTestCheckout,handleTestWebhook} from "./test-checkout.mjs";
 import {renderPlanEmail} from "./plan-email.mjs";
@@ -219,15 +218,6 @@ const plan={async fetch(req,env,ctx){
  if(path==="/api/plan/test-webhook"&&req.method==="POST")return handleTestWebhook(req,env);
  if(req.method!=="GET"&&req.headers.get("Origin")!==env.PLAN_ORIGIN)return json({error:"Invalid origin."},403);
  try{
- if(path==="/api/plan/blueprint-email"&&req.method==="POST"){
-  const p=await session(req,env);if(!p||p.role!=="owner")return json({error:"Save your plan and open your verified link to email it."},403);
-  const b=await body(req),g=guideFromSnapshot(JSON.parse(p.snapshot));if(g.blueprint.rev!==b.rev)return json({error:"Your latest changes have not synced. Download the current PDF or save your plan first."},409);
-  if(!await rate(env,"blueprint:"+p.id,3))return json({error:"Try again later."},429);
-  const user=await query(env,"SELECT email FROM users u JOIN practice_members m ON m.user_id=u.id WHERE m.practice_id=? AND u.id=? AND m.role='owner'",p.id,p.user_id).first();
-  if(!user)return json({error:"Practice access changed."},403);
-  const sent=await fetch("https://api.resend.com/emails",{method:"POST",headers:{Authorization:"Bearer "+env.RESEND_API_KEY,"Content-Type":"application/json"},body:JSON.stringify({from:env.PLAN_FROM_EMAIL,to:[user.email],subject:"Your Launch Blueprint",text:"Your current Medspa Milestone Launch Blueprint is attached.",attachments:[{filename:"launch-blueprint.pdf",content:btoa(globalThis.MMBlueprintPdf.build(g,g.asOf))}]})});
-  return sent.ok?json({sent:true}):json({error:"Email delivery is unavailable. Download the PDF."},502);
- }
  if(path==="/api/plan/report"&&req.method==="GET"){
   const p=await session(req,env);if(!p)return json({error:"Open a verified email link first."},401);
   if(!await rate(env,"report:"+p.id,20))return json({error:"Too many report downloads. Try again later."},429);

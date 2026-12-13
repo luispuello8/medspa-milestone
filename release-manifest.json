@@ -16,6 +16,38 @@
   },
   "builds": [
     {
+      "build": 245,
+      "date": "2026-12-13",
+      "by": "Claude",
+      "engine": "1.8.52",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "The sales page shows today's app and names the Opening Binder PDF",
+      "review": "founder",
+      "whatsNew": [
+        "The sales page says \"Opening Binder PDF\" where it said \"Opening Plan PDF\". So do the privacy and terms drafts, the page after payment and the welcome email.",
+        "The tour on the first screen ends on My Opening Binder, not the old My Suite.",
+        "The \"+ Today\" pictures show Today with your workspace cards.",
+        "The safety picture shows the binder open on Service Safety. The Today picture shows the three small steps.",
+        "The server can no longer email the old Opening Plan. No screen used it. Share PDF sends your binder from your phone."
+      ],
+      "known": [
+        "Not checked on a real phone.",
+        "\"Supplier\" was not renamed to \"vendor\". It is the everyday word on Services, My Menu and Money, and in the chapter name \"Products & Suppliers\". That is Luis's call.",
+        "The guide has one line that still says \"Launch Blueprint\". No screen shows it. It changes at the next guide revision.",
+        "The other sales page pictures (Services, My Menu, Money, My Road, Suite B) were not retaken. Those screens did not change.",
+        "The research in design/research (product, device and safety records) is not in the library. Each brand is checked against its source before it is promoted.",
+        "Typed Field Kit details are forgotten when the app closes. Remembering them is still Luis's decision.",
+        "Her own everyday supplies as their own saved list still waits for Luis."
+      ],
+      "toTest": [
+        "Open the sales page (/start). Watch the phones on the first screen. Does the last step show My Opening Binder?",
+        "Scroll to \"+ Today\". Does the last picture show Today with your pick and the workspace cards?",
+        "Open the four worries. Do \"suppliers and safety\" and \"next move\" show the app as it looks now?",
+        "Does the page say \"Opening Binder PDF\" everywhere?"
+      ]
+    },
+    {
       "build": 244,
       "date": "2026-12-13",
       "by": "Claude",

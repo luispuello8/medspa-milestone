@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { randomBytes, createHash } from 'node:crypto';
 import { backend, guest, medical, reading } from './fixtures/practice-backend.mjs';
 import { G, K, D, OPENING } from './fixtures/connected-lib.mjs';
+import '../public/launch-pdf.js';
+import Binder from '../public/binder.js';
 
 const maya = 'maya@example.test', chloe = 'chloe@example.test';
 const expenses = g => g.money.verified.setup.groups.flatMap(group => group.lines);
@@ -60,7 +62,8 @@ test('RN menu, safety, owned gear, paid registration, missing quotes and PDF sur
   const missing = lines.filter(l => l.evidence === 'needed');
   assert(missing.length > 0); assert(missing.every(l => l.amount === null));
   assert.deepEqual(practiceRows(db, 'receipts', restored.planId).map(r => r.amount), [150]);
-  const pdf = globalThis.MMBlueprintPdf.build(g);
+  // Build 245: the one document she exports is the Opening Binder (the server no longer loads the retired Opening Plan PDF).
+  const pdf = Binder.pdf(g, Binder.model(g, { inventory: G.selectInventorySummary(g), suppliers: [], safetyState: '' }));
   assert(pdf.startsWith('%PDF-')); assert.doesNotMatch(pdf, /\b(?:null|NaN|undefined)\b/);
 });
 

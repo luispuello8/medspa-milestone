@@ -24,7 +24,7 @@ test('verified practice can reopen and save through the Worker; obsolete and for
  assert.equal(db.prepare("SELECT amount FROM ledger_items WHERE practice_id='a' AND source_entity_id='preset:gear_bed'").get().amount,749);
  assert.equal((await request('POST',{},'/api/plan/test-checkout')).status,503);
  db.exec("UPDATE practice_members SET role='advisor' WHERE practice_id='a'");
- assert.equal((await request('PUT',{...save,revision:2})).status,403);assert.equal((await request('POST',{},'/api/plan/blueprint-email')).status,403);
+ assert.equal((await request('PUT',{...save,revision:2})).status,403);assert.equal((await request('POST',{},'/api/plan/blueprint-email')).status,404);
  db.exec("DELETE FROM practice_members WHERE practice_id='a'");assert.equal((await request('GET')).status,401);
  db.close();
 });

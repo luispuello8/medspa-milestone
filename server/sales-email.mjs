@@ -68,7 +68,7 @@ export function renderWelcomeEmail({ link, amountCents, paidAt, accessUntil, sup
       { label: 'Renewal', value: 'None. No subscription.' }
     ],
     stepsTitle: 'WHAT HAPPENS NEXT',
-    steps: ['Answer a few questions about your practice. About 3 minutes.', 'Your plan opens with a short tour from Ember.', 'Download your Opening Plan PDF any time.'],
+    steps: ['Answer a few questions about your practice. About 3 minutes.', 'Your plan opens with a short tour from Ember.', 'Download your Opening Binder PDF any time.'],
     button: { label: 'Build my plan', href: link },
     note: 'This link signs you in for the next 7 days. Keep this email private. Changed your mind? Reply within 14 days of purchase for a full refund.',
     footer: 'Questions? Reply to this email or write to ' + esc(support) + '.<br>' + NOT_ADVICE + '<br>You received this email because you bought Medspa Milestone with this address. Stripe sends your receipt separately.'

@@ -3221,6 +3221,35 @@ Lu: "cut lock ... greyscale them ... guided to click the Ultra Gentle and add it
 - **Example bills and closing card** (`companion/demo-guide.js`, new): `G.setCost` as her own estimates (rent 1200/mo, insurance 720/yr, license renewals 120/yr, website 16/mo; utilities skipped) once per demo; when the Money candle lights, a card from `G.profits` (treatment, price, minutes, leaves, breakEvenPerWeek, fixedMonthly) plus catalog counts, and `{ev:'done'}` to the page.
 - **/start**: `#try-done` shows her result under the app; the "dozen places" section (`.dz`, `#one-plan`) replaces Section 2 (One calm workspace) and Section 4 (the spreadsheet comparison); tracking demo-done, buy-dozen.
 
+### Claude | Build 245: sales page pictures and words catch up; the old email route is removed (December 13)
+
+**What it is.** Luis, on my "not done yet" list from Build 243: "complete this as well". Engine, guide, library and
+plan format are those of Build 240. Nothing new is saved.
+
+- `public/start.html` (test only)
+  - "Opening Plan PDF" became "Opening Binder PDF" in four places. "Build my opening plan · $89" and the free
+    "Starter Opening Plan" keep their names: they are the product and the free guide, not the document.
+  - The first-screen tour's last step: "Your Opening Binder. Nine chapters, one PDF."
+  - Six pictures retaken from the live Build 244 app in the usual demo walk (Skyn Haven, three candles):
+    `tour/suite`, `app-safety`, `app-today`, `plan/road`, `plan/picked`, `plan/today`. All ask for `?v=245`.
+    The "+ Today" reel's tap points did not move, so `STEPS` is unchanged.
+- `public/privacy.html`, `public/terms.html`, `public/welcome.html` and the welcome email in
+  `server/sales-email.mjs`: the same name change, eight places. Nothing else in them moved.
+- `server/plan-worker.mjs`: `/api/plan/blueprint-email` and the `blueprint-pdf.js` import are gone. Why it was
+  removed and not moved is in `docs/contracts/opening-binder.md`, "What was left alone".
+- Test pins changed on purpose: `tests/practice-http.test.mjs` (that path now answers 404),
+  `tests/one-pdf-242.test.mjs` (the server no longer has the route) and `tests/backend-foundation.test.mjs` (the
+  PDF that survives cloud recovery is now the Binder; it used to reach the old builder through the server's import).
+
+**Tests.** New `tests/loose-ends-245.test.mjs` (4). Browser: the sales page at 390 and 1280 wide with the new
+pictures, and the Build 241 to 244 app checks again.
+
+**Not done, on purpose.** "Supplier" to "vendor": about 76 places on screens and 41 in the engine and guide,
+including the frozen Services and My Menu screens and Luis's own chapter name "Products & Suppliers". I asked Luis.
+The guide's all-done card still says "Launch Blueprint" and "Preview my Blueprint" (`knowledge/guide/guide.json`);
+no screen draws that card, and `tests/one-next-step.test.mjs` pins its words, so it waits for the next guide
+revision. `tests/browser/start-page.cjs` is still stale.
+
 ### Claude | Build 244: the binder opens and turns its pages; screen only, no engine change (December 13)
 
 **What it is.** Luis, on the Build 243 binder: "have the binder animation flip through pages as you go through

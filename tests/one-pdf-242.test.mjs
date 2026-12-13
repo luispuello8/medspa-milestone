@@ -149,9 +149,9 @@ test('the app offers one export: the Opening Plan entry, its sheet and its butto
   assert.ok(read('../public/companion/demo-mode.js').includes(`el.closest('[data-cx="binderPdf"],[data-cx="binderShare"]')`));
   assert.ok(read('../public/companion/demo-mode.css').includes('.is-demo [data-cx="binderPdf"]'));
   assert.ok(read('../public/companion/launch-guideposts.js').includes("note = 'Your Opening Binder in My Suite holds your whole plan.';"));
-  // The engine and the server are not touched by this build: the plain-text plan and the email route still exist.
+  // The engine is not touched by this build: the plain-text plan still exists. The old email route went in Build 245.
   assert.equal(typeof G.blueprintText, 'function');
-  assert.ok(read('../server/plan-worker.mjs').includes('/api/plan/blueprint-email'));
+  assert.ok(!read('../server/plan-worker.mjs').includes('/api/plan/blueprint-email'));
 });
 
 test('the page loads the changed files fresh, and the notes say what was retired', () => {
