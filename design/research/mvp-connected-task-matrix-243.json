@@ -1,0 +1,1776 @@
+{
+  "baseline": "f48b2222bdb6a83d663f6848fc145c556f14e283",
+  "build": 243,
+  "engine": "1.8.52",
+  "format": 16,
+  "guide": "2026-12-12.guide.51",
+  "asOf": "2026-12-12",
+  "method": "Executed exact compiled engine and knowledge in isolated JavaScript. All scenario data synthetic. No browser interaction or live site verification. Structural coverage is not end-to-end acceptance.",
+  "counts": {
+    "cases": 74,
+    "taskInstances": 2961,
+    "uniqueRoadmapOrRecordDefinitions": 72,
+    "totalGuideDefinitions": 73,
+    "structuralProblems": 0
+  },
+  "cases": [
+    {
+      "name": "esthetician:skin",
+      "count": 38
+    },
+    {
+      "name": "esthetician:micro",
+      "count": 39
+    },
+    {
+      "name": "esthetician:peels",
+      "count": 35
+    },
+    {
+      "name": "esthetician:inject",
+      "count": 37
+    },
+    {
+      "name": "esthetician:devices",
+      "count": 37
+    },
+    {
+      "name": "esthetician:body",
+      "count": 35
+    },
+    {
+      "name": "esthetician:skin+micro+peels+inject+devices+body",
+      "count": 47
+    },
+    {
+      "name": "np:skin",
+      "count": 39
+    },
+    {
+      "name": "np:micro",
+      "count": 39
+    },
+    {
+      "name": "np:peels",
+      "count": 36
+    },
+    {
+      "name": "np:inject",
+      "count": 37
+    },
+    {
+      "name": "np:devices",
+      "count": 37
+    },
+    {
+      "name": "np:body",
+      "count": 36
+    },
+    {
+      "name": "np:skin+micro+peels+inject+devices+body",
+      "count": 45
+    },
+    {
+      "name": "rn:skin",
+      "count": 39
+    },
+    {
+      "name": "rn:micro",
+      "count": 39
+    },
+    {
+      "name": "rn:peels",
+      "count": 36
+    },
+    {
+      "name": "rn:inject",
+      "count": 38
+    },
+    {
+      "name": "rn:devices",
+      "count": 38
+    },
+    {
+      "name": "rn:body",
+      "count": 36
+    },
+    {
+      "name": "rn:skin+micro+peels+inject+devices+body",
+      "count": 47
+    },
+    {
+      "name": "md:skin",
+      "count": 39
+    },
+    {
+      "name": "md:micro",
+      "count": 38
+    },
+    {
+      "name": "md:peels",
+      "count": 36
+    },
+    {
+      "name": "md:inject",
+      "count": 36
+    },
+    {
+      "name": "md:devices",
+      "count": 36
+    },
+    {
+      "name": "md:body",
+      "count": 36
+    },
+    {
+      "name": "md:skin+micro+peels+inject+devices+body",
+      "count": 44
+    },
+    {
+      "name": "pa:skin",
+      "count": 39
+    },
+    {
+      "name": "pa:micro",
+      "count": 39
+    },
+    {
+      "name": "pa:peels",
+      "count": 36
+    },
+    {
+      "name": "pa:inject",
+      "count": 37
+    },
+    {
+      "name": "pa:devices",
+      "count": 37
+    },
+    {
+      "name": "pa:body",
+      "count": 36
+    },
+    {
+      "name": "pa:skin+micro+peels+inject+devices+body",
+      "count": 45
+    },
+    {
+      "name": "unsure:skin",
+      "count": 38
+    },
+    {
+      "name": "unsure:micro",
+      "count": 40
+    },
+    {
+      "name": "unsure:peels",
+      "count": 35
+    },
+    {
+      "name": "unsure:inject",
+      "count": 38
+    },
+    {
+      "name": "unsure:devices",
+      "count": 38
+    },
+    {
+      "name": "unsure:body",
+      "count": 35
+    },
+    {
+      "name": "unsure:skin+micro+peels+inject+devices+body",
+      "count": 48
+    },
+    {
+      "name": "priced facial",
+      "count": 40
+    },
+    {
+      "name": "dec:biz-help=attorney",
+      "count": 41
+    },
+    {
+      "name": "dec:biz-help=cpa",
+      "count": 41
+    },
+    {
+      "name": "dec:space-type=suite",
+      "count": 40
+    },
+    {
+      "name": "dec:space-type=sublease",
+      "count": 40
+    },
+    {
+      "name": "dec:space-type=lease",
+      "count": 40
+    },
+    {
+      "name": "dec:email=google",
+      "count": 44
+    },
+    {
+      "name": "dec:email=microsoft",
+      "count": 44
+    },
+    {
+      "name": "dec:booking=ar",
+      "count": 45
+    },
+    {
+      "name": "dec:booking=gg",
+      "count": 44
+    },
+    {
+      "name": "dec:booking=square",
+      "count": 44
+    },
+    {
+      "name": "dec:brand-feel=calm",
+      "count": 40
+    },
+    {
+      "name": "dec:brand-feel=luxe",
+      "count": 40
+    },
+    {
+      "name": "dec:brand-feel=bold",
+      "count": 40
+    },
+    {
+      "name": "dec:logo=simple",
+      "count": 41
+    },
+    {
+      "name": "dec:logo=designer",
+      "count": 41
+    },
+    {
+      "name": "dec:room-buy=essentials",
+      "count": 40
+    },
+    {
+      "name": "dec:room-buy=full",
+      "count": 40
+    },
+    {
+      "name": "dec:skincare=circadia",
+      "count": 40
+    },
+    {
+      "name": "dec:skincare=skinscript",
+      "count": 40
+    },
+    {
+      "name": "dec:skincare=facereality",
+      "count": 40
+    },
+    {
+      "name": "dec:bed=manual",
+      "count": 43
+    },
+    {
+      "name": "dec:bed=electric",
+      "count": 43
+    },
+    {
+      "name": "dec:bed=owned",
+      "count": 41
+    },
+    {
+      "name": "dec:cancellation=day",
+      "count": 40
+    },
+    {
+      "name": "dec:cancellation=two-days",
+      "count": 40
+    },
+    {
+      "name": "dec:cancellation=none",
+      "count": 40
+    },
+    {
+      "name": "dec:medical-oversight=arranged",
+      "count": 46
+    },
+    {
+      "name": "dec:medical-oversight=na",
+      "count": 46
+    },
+    {
+      "name": "NP email google",
+      "count": 48
+    },
+    {
+      "name": "NP email microsoft",
+      "count": 48
+    },
+    {
+      "name": "NP email other",
+      "count": 45
+    }
+  ],
+  "problems": [],
+  "rows": [
+    {
+      "id": "step:adviser-call",
+      "title": "Book a first call",
+      "definitionKind": "step",
+      "guideArea": "",
+      "observedSheet": "confirm",
+      "observedMilestone": "business",
+      "scenarioOccurrences": 2,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "You learn what they need from you and what it will cost before any work starts.",
+      "dependencies": [],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:biz-name",
+      "title": "Choose your business name",
+      "definitionKind": "step",
+      "guideArea": "business",
+      "observedSheet": "confirm",
+      "observedMilestone": "business",
+      "scenarioOccurrences": 74,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Your registration, your bank account and your web address all carry this name.",
+      "dependencies": [],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:biz-register",
+      "title": "Register the business",
+      "definitionKind": "step",
+      "guideArea": "business",
+      "observedSheet": "wait",
+      "observedMilestone": "business",
+      "scenarioOccurrences": 74,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Your tax ID and your bank account both ask for the registered business.",
+      "dependencies": [
+        "dec:biz-help",
+        "step:biz-name"
+      ],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:ein",
+      "title": "Get your tax ID (EIN)",
+      "definitionKind": "step",
+      "guideArea": "business",
+      "observedSheet": "confirm",
+      "observedMilestone": "business",
+      "scenarioOccurrences": 74,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Your bank and your suppliers ask for it.",
+      "dependencies": [
+        "step:biz-register"
+      ],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:bank",
+      "title": "Open a business bank account",
+      "definitionKind": "step",
+      "guideArea": "business",
+      "observedSheet": "confirm",
+      "observedMilestone": "business",
+      "scenarioOccurrences": 74,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "It keeps the practice's money apart from your own from the first payment.",
+      "dependencies": [
+        "step:ein"
+      ],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:space-needs",
+      "title": "List what the room must have",
+      "definitionKind": "step",
+      "guideArea": "space",
+      "observedSheet": "own",
+      "observedMilestone": "space",
+      "scenarioOccurrences": 74,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "It turns every visit into a quick yes or no.",
+      "dependencies": [],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:space-tour",
+      "title": "Visit two spaces",
+      "definitionKind": "step",
+      "guideArea": "space",
+      "observedSheet": "own",
+      "observedMilestone": "space",
+      "scenarioOccurrences": 74,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Seeing two side by side makes the differences plain.",
+      "dependencies": [
+        "dec:space-type",
+        "step:space-needs"
+      ],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:space-landlord",
+      "title": "Ask the landlord your questions",
+      "definitionKind": "step",
+      "guideArea": "space",
+      "observedSheet": "wait",
+      "observedMilestone": "space",
+      "scenarioOccurrences": 74,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "The answers decide what you can do in the room.",
+      "dependencies": [
+        "step:space-tour"
+      ],
+      "applicability": null,
+      "configuredDestination": "documents",
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:space-review",
+      "title": "Have the lease reviewed before you sign",
+      "definitionKind": "step",
+      "guideArea": "space",
+      "observedSheet": "wait",
+      "observedMilestone": "space",
+      "scenarioOccurrences": 74,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "A lease is the largest commitment in your plan.",
+      "dependencies": [
+        "step:space-landlord",
+        "step:space-included",
+        "step:space-zoning"
+      ],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:domain-pick",
+      "title": "Pick your web address",
+      "definitionKind": "step",
+      "guideArea": "",
+      "observedSheet": "confirm",
+      "observedMilestone": "digital",
+      "scenarioOccurrences": 4,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Your email and your booking page both live at this address.",
+      "dependencies": [],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:domain-buy",
+      "title": "Buy the domain",
+      "definitionKind": "step",
+      "guideArea": "",
+      "observedSheet": "confirm",
+      "observedMilestone": "digital",
+      "scenarioOccurrences": 4,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Owning it in your own name keeps it yours whatever tools you change.",
+      "dependencies": [
+        "step:domain-pick"
+      ],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:google-create",
+      "title": "Create your Google Workspace account",
+      "definitionKind": "step",
+      "guideArea": "",
+      "observedSheet": "confirm",
+      "observedMilestone": "digital",
+      "scenarioOccurrences": 2,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "It gives you an address at your own name.",
+      "dependencies": [
+        "step:domain-buy"
+      ],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:ms-create",
+      "title": "Create your Microsoft 365 account",
+      "definitionKind": "step",
+      "guideArea": "",
+      "observedSheet": "confirm",
+      "observedMilestone": "digital",
+      "scenarioOccurrences": 2,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "It gives you an address at your own name.",
+      "dependencies": [
+        "step:domain-buy"
+      ],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:email-own",
+      "title": "Check it uses your own web address",
+      "definitionKind": "step",
+      "guideArea": "",
+      "observedSheet": "confirm",
+      "observedMilestone": "digital",
+      "scenarioOccurrences": 1,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Suppliers and clients trust an address at your own name.",
+      "dependencies": [],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:email-phone",
+      "title": "Add the new email to your phone",
+      "definitionKind": "step",
+      "guideArea": "",
+      "observedSheet": "confirm",
+      "observedMilestone": "digital",
+      "scenarioOccurrences": 5,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Supplier replies reach you wherever you are.",
+      "dependencies": [],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:email-baa",
+      "title": "Ask about the health-privacy agreement",
+      "definitionKind": "step",
+      "guideArea": "",
+      "observedSheet": "confirm",
+      "observedMilestone": "digital",
+      "scenarioOccurrences": 2,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "It decides whether client health details may ever touch this email.",
+      "dependencies": [],
+      "applicability": {
+        "any": [
+          {
+            "role": [
+              "np",
+              "rn",
+              "md",
+              "pa"
+            ]
+          },
+          {
+            "service": [
+              "inject",
+              "micro",
+              "devices"
+            ]
+          }
+        ]
+      },
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:booking-start",
+      "title": "Start a trial or book a demo",
+      "definitionKind": "step",
+      "guideArea": "",
+      "observedSheet": "confirm",
+      "observedMilestone": "digital",
+      "scenarioOccurrences": 3,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "You see the tool with your own services before you pay for it.",
+      "dependencies": [],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:booking-services",
+      "title": "Add your services and prices",
+      "definitionKind": "step",
+      "guideArea": "",
+      "observedSheet": "confirm",
+      "observedMilestone": "digital",
+      "scenarioOccurrences": 3,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Clients can only book what is listed.",
+      "dependencies": [
+        "step:booking-start"
+      ],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:booking-forms",
+      "title": "Set up intake and consent forms",
+      "definitionKind": "step",
+      "guideArea": "",
+      "observedSheet": "confirm",
+      "observedMilestone": "digital",
+      "scenarioOccurrences": 1,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Clients complete them before they arrive.",
+      "dependencies": [
+        "step:booking-start"
+      ],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:booking-pay",
+      "title": "Connect payments",
+      "definitionKind": "step",
+      "guideArea": "",
+      "observedSheet": "wait",
+      "observedMilestone": "digital",
+      "scenarioOccurrences": 3,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Without it you cannot take a card on opening day.",
+      "dependencies": [
+        "step:bank"
+      ],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:booking-test",
+      "title": "Book a test appointment",
+      "definitionKind": "step",
+      "guideArea": "",
+      "observedSheet": "confirm",
+      "observedMilestone": "digital",
+      "scenarioOccurrences": 3,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "You find what a client would trip over before a client does.",
+      "dependencies": [
+        "step:booking-services",
+        "step:booking-pay"
+      ],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:web-page",
+      "title": "Publish a simple booking page",
+      "definitionKind": "step",
+      "guideArea": "digital",
+      "observedSheet": "confirm",
+      "observedMilestone": "digital",
+      "scenarioOccurrences": 74,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "It gives people one link to book you.",
+      "dependencies": [],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:logo-download",
+      "title": "Download your simple logo",
+      "definitionKind": "step",
+      "guideArea": "",
+      "observedSheet": "confirm",
+      "observedMilestone": "digital",
+      "scenarioOccurrences": 1,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Your name in your colors is enough to open with.",
+      "dependencies": [],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:logo-brief",
+      "title": "Send a designer your colors and name",
+      "definitionKind": "step",
+      "guideArea": "",
+      "observedSheet": "confirm",
+      "observedMilestone": "digital",
+      "scenarioOccurrences": 1,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "A clear brief gets you a logo you like the first time.",
+      "dependencies": [],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:brand-apply",
+      "title": "Add your look to your booking page",
+      "definitionKind": "step",
+      "guideArea": "branding",
+      "observedSheet": "confirm",
+      "observedMilestone": "digital",
+      "scenarioOccurrences": 74,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "One look, used everywhere, makes a new practice feel established.",
+      "dependencies": [],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:brand-signature",
+      "title": "Add your name to your email signature",
+      "definitionKind": "step",
+      "guideArea": "branding",
+      "observedSheet": "confirm",
+      "observedMilestone": "digital",
+      "scenarioOccurrences": 74,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Every email you send then carries your booking link.",
+      "dependencies": [],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:sup-list",
+      "title": "List the products you will use first",
+      "definitionKind": "step",
+      "guideArea": "suppliers",
+      "observedSheet": "own",
+      "observedMilestone": "vendors",
+      "scenarioOccurrences": 74,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "It keeps your first order to what your opening services use.",
+      "dependencies": [],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:sup-apply",
+      "title": "Apply for your first supplier account",
+      "definitionKind": "step",
+      "guideArea": "suppliers",
+      "observedSheet": "wait",
+      "observedMilestone": "vendors",
+      "scenarioOccurrences": 74,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Professional lines sell only to approved accounts.",
+      "dependencies": [
+        "dec:skincare",
+        "step:sup-list",
+        "step:fr-cert"
+      ],
+      "applicability": null,
+      "configuredDestination": "purchases",
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:sup-terms",
+      "title": "Ask about the first order and returns",
+      "definitionKind": "step",
+      "guideArea": "suppliers",
+      "observedSheet": "wait",
+      "observedMilestone": "vendors",
+      "scenarioOccurrences": 44,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "The opening order total is one of your largest first costs.",
+      "dependencies": [
+        "step:sup-apply"
+      ],
+      "applicability": null,
+      "configuredDestination": "documents",
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:sup-order",
+      "title": "Place a small first order",
+      "definitionKind": "step",
+      "guideArea": "suppliers",
+      "observedSheet": "confirm",
+      "observedMilestone": "vendors",
+      "scenarioOccurrences": 44,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Your products have to be on the shelf before your first client.",
+      "dependencies": [
+        "step:sup-terms"
+      ],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:room-measure",
+      "title": "Measure the room",
+      "definitionKind": "step",
+      "guideArea": "room",
+      "observedSheet": "confirm",
+      "observedMilestone": "space",
+      "scenarioOccurrences": 74,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Everything you buy has to fit the room you have.",
+      "dependencies": [],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:room-own",
+      "title": "Mark what you already own",
+      "definitionKind": "step",
+      "guideArea": "room",
+      "observedSheet": "own",
+      "observedMilestone": "space",
+      "scenarioOccurrences": 74,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "What you already own comes off your list and out of your budget.",
+      "dependencies": [],
+      "applicability": null,
+      "configuredDestination": "purchases",
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:room-device",
+      "title": "Get the device terms in writing",
+      "definitionKind": "step",
+      "guideArea": "room",
+      "observedSheet": "confirm",
+      "observedMilestone": "space",
+      "scenarioOccurrences": 17,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Written terms let you compare offers and hold the vendor to them.",
+      "dependencies": [],
+      "applicability": {
+        "all": [
+          {
+            "service": [
+              "micro"
+            ]
+          },
+          {
+            "not": {
+              "answer": {
+                "q": "microDevice",
+                "is": "owned"
+              }
+            }
+          }
+        ]
+      },
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:room-order",
+      "title": "Order what is missing",
+      "definitionKind": "step",
+      "guideArea": "room",
+      "observedSheet": "own",
+      "observedMilestone": "space",
+      "scenarioOccurrences": 74,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Delivery times are set by each vendor, not by you.",
+      "dependencies": [
+        "dec:room-buy",
+        "step:room-measure",
+        "step:room-own"
+      ],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:open-comply",
+      "title": "Check your Stay compliant list",
+      "definitionKind": "step",
+      "guideArea": "opening",
+      "observedSheet": "confirm",
+      "observedMilestone": "business",
+      "scenarioOccurrences": 74,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Everything is on file before your first client.",
+      "dependencies": [],
+      "applicability": null,
+      "configuredDestination": "comply",
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:open-test",
+      "title": "Run a test appointment with a friend",
+      "definitionKind": "step",
+      "guideArea": "opening",
+      "observedSheet": "wait",
+      "observedMilestone": "digital",
+      "scenarioOccurrences": 74,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "You run the whole visit once before a client does.",
+      "dependencies": [
+        "step:booking-test",
+        "step:sup-receive",
+        "step:room-order"
+      ],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:open-soft",
+      "title": "Pick a quiet first day",
+      "definitionKind": "step",
+      "guideArea": "opening",
+      "observedSheet": "confirm",
+      "observedMilestone": "digital",
+      "scenarioOccurrences": 74,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "A quiet first day lets you settle before the announcement.",
+      "dependencies": [
+        "step:open-test"
+      ],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:open-announce",
+      "title": "Tell people you are open",
+      "definitionKind": "step",
+      "guideArea": "opening",
+      "observedSheet": "confirm",
+      "observedMilestone": "digital",
+      "scenarioOccurrences": 74,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "People can only book once they know you are open.",
+      "dependencies": [
+        "step:open-test"
+      ],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:fr-cert",
+      "title": "Confirm your Face Reality certification",
+      "definitionKind": "step",
+      "guideArea": "",
+      "observedSheet": "confirm",
+      "observedMilestone": "vendors",
+      "scenarioOccurrences": 29,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "The line is sold only to certified professionals.",
+      "dependencies": [],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:bed-check",
+      "title": "Get the delivered price in writing",
+      "definitionKind": "step",
+      "guideArea": "",
+      "observedSheet": "confirm",
+      "observedMilestone": "space",
+      "scenarioOccurrences": 2,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "The delivered price is the one that reaches your budget.",
+      "dependencies": [],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:space-included",
+      "title": "Ask what the rent includes",
+      "definitionKind": "step",
+      "guideArea": "space",
+      "observedSheet": "wait",
+      "observedMilestone": "space",
+      "scenarioOccurrences": 74,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "What the rent leaves out becomes a monthly cost of its own.",
+      "dependencies": [
+        "step:space-tour"
+      ],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:space-zoning",
+      "title": "Confirm the address allows your services",
+      "definitionKind": "step",
+      "guideArea": "space",
+      "observedSheet": "wait",
+      "observedMilestone": "space",
+      "scenarioOccurrences": 74,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "It is far easier to check before you sign than after.",
+      "dependencies": [
+        "step:space-tour"
+      ],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:bed-order",
+      "title": "Place the order when you are ready",
+      "definitionKind": "step",
+      "guideArea": "",
+      "observedSheet": "confirm",
+      "observedMilestone": "space",
+      "scenarioOccurrences": 2,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Your bed has to arrive before your first client.",
+      "dependencies": [
+        "step:bed-check"
+      ],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:bed-receive",
+      "title": "Receive and check your bed",
+      "definitionKind": "step",
+      "guideArea": "",
+      "observedSheet": "own",
+      "observedMilestone": "space",
+      "scenarioOccurrences": 2,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "You check it while there is still time to put it right.",
+      "dependencies": [
+        "step:bed-order"
+      ],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:bed-own",
+      "title": "Check the bed you already own",
+      "definitionKind": "step",
+      "guideArea": "",
+      "observedSheet": "own",
+      "observedMilestone": "space",
+      "scenarioOccurrences": 1,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "It confirms the bed you have suits what you will open with.",
+      "dependencies": [],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "step:sup-receive",
+      "title": "Receive and check your first order",
+      "definitionKind": "step",
+      "guideArea": "suppliers",
+      "observedSheet": "own",
+      "observedMilestone": "vendors",
+      "scenarioOccurrences": 44,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "You check what arrived while there is still time to put it right.",
+      "dependencies": [
+        "step:sup-order"
+      ],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "dec:biz-help",
+      "title": "Who will help you set up the business?",
+      "definitionKind": "decision",
+      "guideArea": "business",
+      "observedSheet": "choose",
+      "observedMilestone": "business",
+      "scenarioOccurrences": 74,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "The right structure depends on your license and your state. An adviser gets it right the first time.",
+      "dependencies": [],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "dec:space-type",
+      "title": "What kind of space fits your start?",
+      "definitionKind": "decision",
+      "guideArea": "space",
+      "observedSheet": "choose",
+      "observedMilestone": "space",
+      "scenarioOccurrences": 74,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Your space sets your rent, your room and what you can offer.",
+      "dependencies": [],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "dec:email",
+      "title": "Where will your business email live?",
+      "definitionKind": "decision",
+      "guideArea": "digital",
+      "observedSheet": "choose",
+      "observedMilestone": "digital",
+      "scenarioOccurrences": 74,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Suppliers and clients trust an address at your own name.",
+      "dependencies": [],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "dec:booking",
+      "title": "Which booking tool will you use?",
+      "definitionKind": "decision",
+      "guideArea": "digital",
+      "observedSheet": "choose",
+      "observedMilestone": "digital",
+      "scenarioOccurrences": 74,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "One tool for booking and payments saves you from paying twice.",
+      "dependencies": [],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "dec:brand-feel",
+      "title": "How should your practice feel?",
+      "definitionKind": "decision",
+      "guideArea": "branding",
+      "observedSheet": null,
+      "observedMilestone": null,
+      "scenarioOccurrences": 0,
+      "structuralStatus": "intentionally_not_in_roadmap_separate_branding_decision",
+      "purpose": "One look, used everywhere, makes a new practice feel established.",
+      "dependencies": [],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "dec:logo",
+      "title": "What about your logo?",
+      "definitionKind": "decision",
+      "guideArea": "branding",
+      "observedSheet": "choose",
+      "observedMilestone": "digital",
+      "scenarioOccurrences": 74,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "A simple, clear name is enough to open.",
+      "dependencies": [],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "dec:room-buy",
+      "title": "How will you furnish the room?",
+      "definitionKind": "decision",
+      "guideArea": "room",
+      "observedSheet": "choose",
+      "observedMilestone": "space",
+      "scenarioOccurrences": 74,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Buying in two rounds protects your budget.",
+      "dependencies": [],
+      "applicability": null,
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "dec:skincare",
+      "title": "Which skincare line will you start with?",
+      "definitionKind": "decision",
+      "guideArea": "suppliers",
+      "observedSheet": "choose",
+      "observedMilestone": "vendors",
+      "scenarioOccurrences": 44,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "One general line is enough to open. Add a specialty line when clients ask for it.",
+      "dependencies": [],
+      "applicability": {
+        "service": [
+          "skin"
+        ]
+      },
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "dec:bed",
+      "title": "Which treatment bed will you buy?",
+      "definitionKind": "decision",
+      "guideArea": "room",
+      "observedSheet": "choose",
+      "observedMilestone": "space",
+      "scenarioOccurrences": 74,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Compare how it adjusts, what it holds and the delivered price, not the brand.",
+      "dependencies": [],
+      "applicability": {
+        "not": {
+          "has": {
+            "q": "owned",
+            "value": "chair"
+          }
+        }
+      },
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "dec:cancellation",
+      "title": "How will you handle late cancellations?",
+      "definitionKind": "decision",
+      "guideArea": "digital",
+      "observedSheet": "choose",
+      "observedMilestone": "digital",
+      "scenarioOccurrences": 29,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Set the notice window and fee before clients book.",
+      "dependencies": [],
+      "applicability": {
+        "answer": {
+          "q": "menuPlanning",
+          "is": "active"
+        }
+      },
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "dec:medical-oversight",
+      "title": "Who confirmed your medical oversight plan?",
+      "definitionKind": "decision",
+      "guideArea": "business",
+      "observedSheet": "choose",
+      "observedMilestone": "business",
+      "scenarioOccurrences": 2,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Confirm who oversees your services and handles any pre-treatment exam in your state.",
+      "dependencies": [],
+      "applicability": {
+        "all": [
+          {
+            "answer": {
+              "q": "menuPlanning",
+              "is": "active"
+            }
+          },
+          {
+            "service": [
+              "micro",
+              "inject",
+              "devices"
+            ]
+          }
+        ]
+      },
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "comp:license",
+      "title": "Your professional license",
+      "definitionKind": "record",
+      "guideArea": "",
+      "observedSheet": "file",
+      "observedMilestone": null,
+      "scenarioOccurrences": 74,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Active, in the state where you will practice.",
+      "dependencies": [],
+      "applicability": {
+        "always": true
+      },
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "comp:scope-micro",
+      "title": "Microneedling",
+      "definitionKind": "record",
+      "guideArea": "",
+      "observedSheet": "file",
+      "observedMilestone": null,
+      "scenarioOccurrences": 2,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Some states limit this for estheticians. Ask before you book it.",
+      "dependencies": [],
+      "applicability": {
+        "all": [
+          {
+            "role": [
+              "esthetician"
+            ]
+          },
+          {
+            "service": [
+              "micro"
+            ]
+          }
+        ]
+      },
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "comp:scope-micro-license",
+      "title": "Microneedling",
+      "definitionKind": "record",
+      "guideArea": "",
+      "observedSheet": "file",
+      "observedMilestone": null,
+      "scenarioOccurrences": 2,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Confirm whether your license permits microneedling in your state before offering it.",
+      "dependencies": [],
+      "applicability": {
+        "all": [
+          {
+            "role": [
+              "other",
+              "unsure"
+            ]
+          },
+          {
+            "service": [
+              "micro"
+            ]
+          }
+        ]
+      },
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "comp:scope-inject",
+      "title": "Injectables",
+      "definitionKind": "record",
+      "guideArea": "",
+      "observedSheet": "file",
+      "observedMilestone": null,
+      "scenarioOccurrences": 6,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Who may inject, and under whose direction, is set by your state.",
+      "dependencies": [],
+      "applicability": {
+        "all": [
+          {
+            "role": [
+              "rn",
+              "esthetician",
+              "other",
+              "unsure"
+            ]
+          },
+          {
+            "service": [
+              "inject"
+            ]
+          }
+        ]
+      },
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "comp:scope-devices",
+      "title": "Laser and energy devices",
+      "definitionKind": "record",
+      "guideArea": "",
+      "observedSheet": "file",
+      "observedMilestone": null,
+      "scenarioOccurrences": 6,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "States differ on who may operate these. Ask your board first.",
+      "dependencies": [],
+      "applicability": {
+        "all": [
+          {
+            "role": [
+              "rn",
+              "esthetician",
+              "other",
+              "unsure"
+            ]
+          },
+          {
+            "service": [
+              "devices"
+            ]
+          }
+        ]
+      },
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "comp:scope-peels",
+      "title": "Chemical peels",
+      "definitionKind": "record",
+      "guideArea": "",
+      "observedSheet": "file",
+      "observedMilestone": null,
+      "scenarioOccurrences": 12,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Confirm whether your license, training and space permit the exact peels you plan to offer.",
+      "dependencies": [],
+      "applicability": {
+        "service": [
+          "peels"
+        ]
+      },
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "comp:scope-body",
+      "title": "Body treatments",
+      "definitionKind": "record",
+      "guideArea": "",
+      "observedSheet": "file",
+      "observedMilestone": null,
+      "scenarioOccurrences": 12,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Confirm who may operate the exact device you plan to use, and under whose oversight.",
+      "dependencies": [],
+      "applicability": {
+        "service": [
+          "body"
+        ]
+      },
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "comp:supervision",
+      "title": "Supervision or collaboration rules",
+      "definitionKind": "record",
+      "guideArea": "",
+      "observedSheet": "file",
+      "observedMilestone": null,
+      "scenarioOccurrences": 21,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Depends on your state. Your board can tell you what applies.",
+      "dependencies": [],
+      "applicability": {
+        "all": [
+          {
+            "role": [
+              "np",
+              "rn",
+              "pa",
+              "other",
+              "unsure"
+            ]
+          },
+          {
+            "service": [
+              "inject",
+              "micro",
+              "devices"
+            ]
+          }
+        ]
+      },
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "comp:malpractice",
+      "title": "Malpractice insurance",
+      "definitionKind": "record",
+      "guideArea": "",
+      "observedSheet": "file",
+      "observedMilestone": "business",
+      "scenarioOccurrences": 33,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Ask if it covers every service you plan to offer.",
+      "dependencies": [
+        "step:biz-register"
+      ],
+      "applicability": {
+        "role": [
+          "np",
+          "rn",
+          "md",
+          "pa"
+        ]
+      },
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "comp:pro-liability",
+      "title": "Professional liability insurance",
+      "definitionKind": "record",
+      "guideArea": "",
+      "observedSheet": "file",
+      "observedMilestone": "business",
+      "scenarioOccurrences": 41,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Ask if it covers every service you plan to offer.",
+      "dependencies": [
+        "step:biz-register"
+      ],
+      "applicability": {
+        "role": [
+          "esthetician",
+          "other",
+          "unsure"
+        ]
+      },
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "comp:business-liability",
+      "title": "Business liability insurance",
+      "definitionKind": "record",
+      "guideArea": "",
+      "observedSheet": "file",
+      "observedMilestone": "business",
+      "scenarioOccurrences": 74,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Your landlord may ask for proof.",
+      "dependencies": [
+        "step:biz-register"
+      ],
+      "applicability": {
+        "always": true
+      },
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "comp:business-license",
+      "title": "Local business license",
+      "definitionKind": "record",
+      "guideArea": "",
+      "observedSheet": "file",
+      "observedMilestone": "business",
+      "scenarioOccurrences": 74,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Your city or county tells you what it needs.",
+      "dependencies": [
+        "step:biz-register"
+      ],
+      "applicability": {
+        "always": true
+      },
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "comp:establishment",
+      "title": "Establishment or facility license",
+      "definitionKind": "record",
+      "guideArea": "",
+      "observedSheet": "file",
+      "observedMilestone": "space",
+      "scenarioOccurrences": 74,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Your space may need its own. Ask your board.",
+      "dependencies": [
+        "step:space-review"
+      ],
+      "applicability": {
+        "always": true
+      },
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "comp:device-training",
+      "title": "Device training certificate",
+      "definitionKind": "record",
+      "guideArea": "",
+      "observedSheet": "file",
+      "observedMilestone": null,
+      "scenarioOccurrences": 23,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "From the manufacturer or a recognized trainer.",
+      "dependencies": [],
+      "applicability": {
+        "service": [
+          "micro",
+          "devices"
+        ]
+      },
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "comp:waste",
+      "title": "Sharps and medical waste pickup",
+      "definitionKind": "record",
+      "guideArea": "",
+      "observedSheet": "file",
+      "observedMilestone": "vendors",
+      "scenarioOccurrences": 23,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Record your sharps pickup or mail-back arrangement.",
+      "dependencies": [],
+      "applicability": {
+        "any": [
+          {
+            "service": [
+              "micro",
+              "inject"
+            ]
+          },
+          {
+            "has": {
+              "q": "openingVisits",
+              "value": "trt:dermaplaning"
+            }
+          }
+        ]
+      },
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    },
+    {
+      "id": "comp:privacy",
+      "title": "Client privacy (HIPAA)",
+      "definitionKind": "record",
+      "guideArea": "",
+      "observedSheet": "file",
+      "observedMilestone": null,
+      "scenarioOccurrences": 41,
+      "structuralStatus": "full_sheet_observed",
+      "purpose": "Check whether it applies to you, and sign agreements with your software.",
+      "dependencies": [],
+      "applicability": {
+        "any": [
+          {
+            "role": [
+              "np",
+              "rn",
+              "md",
+              "pa"
+            ]
+          },
+          {
+            "service": [
+              "inject",
+              "micro",
+              "devices"
+            ]
+          }
+        ]
+      },
+      "configuredDestination": null,
+      "semanticReview": "pending_visible_UI_and_save_walk"
+    }
+  ],
+  "findings": [
+    {
+      "id": "MVP-A01",
+      "severity": "high",
+      "status": "reproduced_source_and_engine",
+      "area": "Inventory",
+      "finding": "Manual add exists and engine persists custom gear, quantity and private location. Inventory content only renders Add my own item when view is All (!one). Scoped views hide the add action; no persistent plus in this view.",
+      "repro": "Today > Inventory > All vs Room essentials/Content creation. Add custom gear, reopen after reload. In synthetic engine sample custom:audit-extra-lamp saved quantity 2, owned at home, amount 0; private location omitted from shareable.",
+      "expected": "Discoverable Add item control in every writable inventory view. Reuse openingCustom and existing gear group. No new storage.",
+      "owner": "Claude UI"
+    },
+    {
+      "id": "MVP-A02",
+      "severity": "high",
+      "status": "reproduced_engine_and_binder",
+      "area": "Licenses & Insurance",
+      "finding": "An expired on-file license is counted as done in Binder chapter 06. Synthetic plan with every general record on file and an expired license produces All on file and ok=true. Roadmap open-comply remains open, so the two signals conflict.",
+      "repro": "Set general records onfile, license renews 2025-12-12, asOf 2026-12-12. Inspect safety.credentials.general and Binder model.",
+      "expected": "Distinguish recorded from current; show renewal needed and no all-clear indicator. Preserve record history; verify roadmap/Today/printed Binder reflect expired status.",
+      "owner": "Claude engine/UI"
+    },
+    {
+      "id": "MVP-A03",
+      "severity": "high",
+      "status": "confirmed_missing_in_published_guide",
+      "area": "SDS and device documentation",
+      "finding": "Four safety paperwork drafts are in design/research/opening-binder-safety-records-2026-12-12.json, not the published guide. No organized product SDS register or per-selected-device documentation index in current Binder/milestone.",
+      "repro": "Open chapters 05 and 07 and the related supplier, device and compliance tasks; compare current guide and research intake.",
+      "expected": "Review applicable sources and professional/legal wording; then use existing supplier/device/compliance records to ask for and retain current exact-product SDS or exact-model instructions. One status and owner, reflected in Binder and roadmap. No claims that every cosmetic requires an SDS or that file presence proves compliance. No new stored fields without approval.",
+      "owner": "ChatGPT evidence + professional review + Claude integration"
+    },
+    {
+      "id": "MVP-A04",
+      "severity": "high",
+      "status": "confirmed_content_gap",
+      "area": "Service-specific protocol references",
+      "finding": "17 published safety rules include before/during/after habits plus treatment-specific triggers; this is not a full protocol/reference preparation workflow per selected service. No separate approved service-specific protocol index in Binder or milestone.",
+      "repro": "Compare K.safety, engine/parts/safety.js, Binder 05 and guide task definitions for selected service families.",
+      "expected": "For each selected opening treatment, review whether exact product/device instructions, applicable training/scope, clinician-approved procedure/consent/aftercare references and escalation guidance are relevant. Link to approved source or existing record. Record missing/review-needed honestly. Do not invent settings, procedure instructions, universal legal rules or clinical clearance. Do not create duplicate task completion or infer safety from a priced menu.",
+      "owner": "Professional review + ChatGPT evidence + Claude integration"
+    },
+    {
+      "id": "MVP-A05",
+      "severity": "review",
+      "status": "needs_semantic_walk",
+      "area": "Task sequence",
+      "finding": "Opening rehearsal depends on booking test, supplier receipt and room ordering in the guide, but open-comply is not a listed dependency. Some prerequisites are intentional soft recommendations, not hard locks.",
+      "repro": "Fresh and returning sample; review readiness and recommendation when applicable records still need confirmation, orders are pending and test appointment is available.",
+      "expected": "Surface appropriate incomplete preparation before live client visits without blocking harmless planning or implying authorization. Confirm intentional order with product owner.",
+      "owner": "Claude engine review"
+    },
+    {
+      "id": "MVP-A06",
+      "severity": "review",
+      "status": "needs_semantic_walk",
+      "area": "Vendors",
+      "finding": "A saved facial menu with selected Face Reality products correctly auto-completes skincare choice and product list and introduces certification. Need walk across multiple suppliers, owned products, generic supplies and changed opening intent.",
+      "repro": "Use selected Circadia/Face Reality, second supplier, already-owned items, then remove or defer a service. Compare vendor accounts, product list, Today/My Road, cost lines and Binder 07.",
+      "expected": "No repeated decision when already known, no unrelated account, no duplicate money, correct next recommendation and retained completed purchase records.",
+      "owner": "Claude + ChatGPT QA"
+    },
+    {
+      "id": "MVP-A07",
+      "severity": "review",
+      "status": "needs_semantic_walk",
+      "area": "Existing email and branding",
+      "finding": "NP choosing Google/Microsoft gets privacy-agreement task; choosing other/existing email yields email-own and email-phone but not email-baa in tested plan. Branding feel intentionally excluded from roadmap; verify it is reachable in its owning screen.",
+      "repro": "NP with selected services and existing business email; compare privacy questions. Check branding action and its effect on Field Kit.",
+      "expected": "Applicable privacy review should not depend merely on which provider was chosen. Confirm existing-email coverage and branding entry point.",
+      "owner": "Claude guide review"
+    },
+    {
+      "id": "MVP-A08",
+      "severity": "review",
+      "status": "needs_semantic_walk",
+      "area": "Safety and records",
+      "finding": "Published device-training record applies to micro and devices, not body service by default. Actual applicability of exact selected body equipment and other service-specific records needs review, not automatic expansion.",
+      "repro": "Body-only founder with selected exact device; inspect training documentation and license/insurance questions.",
+      "expected": "Review relevant equipment and role/state-specific record needs using approved sources; preserve applicability rules and no generic clearance.",
+      "owner": "Professional review + Claude"
+    }
+  ]
+}
