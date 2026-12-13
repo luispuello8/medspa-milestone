@@ -45,6 +45,18 @@
   const statuses=['still_need','at_home','in_suite','ordered','arriving_today'];
   const validId=id=>typeof id==='string' && /^(preset:gear_|vision:|custom:|delivery:)[a-zA-Z0-9:_-]{1,140}$/.test(id);
   const amount=v=>typeof v==='number' && Number.isFinite(v) && v>=0 && v<=10000000 ? Math.round(v*100)/100 : null;
+  /* Build 250 (engine 1.8.54, plan format 17): one opening order per skincare brand. Its record is the brand's:
+     `vision:brand:<brand id>` for a skincare brand of ours, `custom:line-<her words>` for a brand she names herself.
+     The record keeps what it always kept for an opening purchase (the supplier's quote in confirmedPrice, ordered,
+     received, the receipt reference) and two things of its own: `budget`, her opening budget for the order (the
+     founder approved this saved amount on December 13, test site only), and `manual`, true for an order she added
+     herself in Money. A budget is never a purchase: it marks nothing ordered, received or owned. Payments toward an
+     order are kept by the ledger, as every other payment is, under the order's Money line (`inv:<record id>`). */
+  const ORDER_ID=/^(vision:brand:brand:[a-z0-9][a-z0-9-]{0,50}|custom:line-[a-z0-9][a-z0-9-]{0,59})$/;
+  const isOrder=id=>typeof id==='string' && ORDER_ID.test(id);
+  const lineSlug=s=>String(s || '').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60);
+  // The orders with a payment in her ledger (Build 250), by record id: what she paid toward is never dropped.
+  const paidOrders=ext=>new Set(Object.entries(ext?.ledger?.costs || {}).filter(([id,e])=>/^inv:/.test(id) && Array.isArray(e?.payments) && e.payments.length).map(([id])=>id.slice(4)).filter(isOrder));
   const text=(v,n)=>G.tools.words(v,n);
   const month=v=>typeof v==='string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(v);
   /* Build 132 (engine 1.8.32): what a suite's `provides` holds for a row on her list: the room need the row is joined
@@ -80,6 +92,7 @@
       // Build 132 (plan format 13): where she keeps it, in her own words ("Backbar cabinet"). It stays on her device.
       if(key==='spot' && text(v,60))item[key]=text(v,60);
     }
+    if(isOrder(id)){const b=amount(raw.budget);if(b!==null && b>0)item.budget=b;if(raw.manual===true)item.manual=true;}
     return item;
   }
   function clean(raw){
@@ -94,7 +107,7 @@
     return out;
   }
   function reconcileInventory(state){
-    const base=clean({...state,initialized:true}), records={}, active=new Set();
+    const base=clean({...state,initialized:true}), records={}, active=new Set(), keep=state.keepIds instanceof Set?state.keepIds:new Set();
     // Build 153: a content creation row is on her list only while she keeps a record of it.
     const sources=[...preset,...contentRows.filter(r=>base.records[r.sourceRefId]),...(state.vision?.openingProducts || []),...(state.vision?.openingDevices || [])];
     for(const input of sources){
@@ -115,17 +128,40 @@
         if(at && at.whereStatus==='still_need' && !at.owned && !at.paid)records[row.sourceRefId]={...item,id:row.sourceRefId,sourceRefId:row.sourceRefId,name:row.name,need:row.need};
         continue;
       }
-      if(item.id.startsWith('custom:') || item.whereStatus!=='still_need' || item.owned || item.paid)records[item.id]=item;
+      if((item.id.startsWith('custom:') && !isOrder(item.id)) || item.whereStatus!=='still_need' || item.owned || item.paid)records[item.id]=item;
+      // Build 250: what she said about a purchase outlives a change in her vision: a supplier's quote, her budget for an
+      // opening order, an order she added herself in Money, or a payment she recorded toward it.
+      else if(item.confirmedPrice!==null || item.budget!==undefined || item.manual || keep.has(item.id))records[item.id]=item;
     }
     return {...base,records};
   }
-  function openingSources(g){
-    const openingProducts=[],openingDevices=[], seen=new Set(), brands=new Map(), selectedBrands=new Set();
+  /* Build 250: the skincare lines of her opening vision, one per brand: a skincare brand she picked for a service she
+     opens with, or the brand of a product she plans to use or owns for one (a product of hers named with her own brand
+     words joins a line of that name). Each line lists those products, so the order and its products are one purchase. */
+  function visionLines(g,K){
+    const lines=new Map(), skincare=new Set((K?.brands || []).filter(b=>b.kind==='skincare').map(b=>b.id));
+    const add=(id,name,service)=>{if(!lines.has(id))lines.set(id,{id,name,service,products:[]});return lines.get(id);};
+    for(const service of g.vision.services.filter(s=>s.intent==='open')){
+      const picks=service.treatments?.some(t=>t.intent==='open')?service.treatments.filter(t=>t.intent==='open').map(t=>t.picks):[service.picks];
+      for(const pick of picks)if(pick && !pick.later && service.group==='skincare')for(const b of pick.brands || [])add('vision:brand:'+b.id,b.name,service.id);
+      for(const item of g.vision.collection.byService[service.id]?.items || []){
+        if(item.kind!=='product' || item.outOfView || item.unavailable || !['planned','owned','committed'].includes(item.state))continue;
+        const own=!item.brand && item.custom && service.group==='skincare' && lineSlug(item.brandName);
+        const id=item.brand && skincare.has(item.brand)?'vision:brand:'+item.brand:own?'custom:line-'+own:'';
+        if(!id)continue;
+        const line=add(id,item.brandName,service.id), known=item.price, listed=known && known.per==='once' && !known.reference && !item.priceStale && !item.custom && typeof known.amount==='number';
+        if(!line.products.some(p=>p.id==='vision:'+item.id))line.products.push({id:'vision:'+item.id,name:item.name,state:item.state,estPrice:listed?known.amount:null,
+          source:typeof item.source==='string' && /^https:\/\//.test(item.source)?item.source:'',checkedOn:G.isDate(item.checkedOn)?item.checkedOn:''});
+      }
+    }
+    return lines;
+  }
+  function openingSources(g,K){
+    const openingProducts=[],openingDevices=[], seen=new Set();
     for(const service of g.vision.services.filter(s=>s.intent==='open')){
       const picks=service.treatments?.some(t=>t.intent==='open')?service.treatments.filter(t=>t.intent==='open').map(t=>t.picks):[service.picks];
       for(const pick of picks){
         if(!pick || pick.later)continue;
-        if(service.group==='skincare')for(const b of pick.brands || [])brands.set(b.id,b.name);
         for(const device of pick.systems || [])if(!seen.has(device.id)){
           const it=g.vision.collection.byService[service.id]?.items.find(x=>x.id===device.id);
           if(it?.outOfView || it?.unavailable)continue;
@@ -138,14 +174,14 @@
       for(const item of items){
         if(item.outOfView || item.unavailable || !['planned','owned','committed'].includes(item.state) || seen.has(item.id))continue;
         seen.add(item.id);
-        if(item.brand)selectedBrands.add(item.brand);
         const known=item.price, professional=known && known.per==='once' && !known.reference && !item.priceStale;
         const device=item.kind==='system', dest=device?openingDevices:openingProducts;
         dest.push({sourceRefId:'vision:'+item.id,name:item.name,group:device?'gear':'products',owned:item.state==='owned',
           need:item.need,confirmedPrice:item.custom && known?.kind==='own'?known.amount:null,estPrice:professional && !item.custom?known.amount:null,source:item.brandName,sourceUrl:item.source,checkedOn:item.checkedOn});
       }
     }
-    for(const [id,name] of brands)if(!selectedBrands.has(id))openingProducts.push({sourceRefId:'vision:brand:'+id,name:name+' opening line',group:'products'});
+    // Build 250: every skincare line of her vision has its opening order, whether or not she picked its products yet.
+    for(const line of visionLines(g,K).values())openingProducts.push({sourceRefId:line.id,name:line.name+' opening order',group:'products'});
     for(const n of g.shop.needs.filter(n=>n.group==='room' && (n.providedBy || n.state==='owned' || n.buy?.product || n.buy?.quote!=null))){
       if(!preset.some(p=>p.need===n.id) && !['ordered','received'].includes(n.state))openingDevices.push({sourceRefId:'delivery:'+n.id,name:n.name || n.title,need:n.id,group:'gear'});
     }
@@ -157,13 +193,13 @@
     }
     return {openingProducts,openingDevices};
   }
-  function materialize(g,raw,K){
-    const sources=openingSources(g);
+  function materialize(g,raw,K,paid){
+    const sources=openingSources(g,K);
     for(const device of sources.openingDevices){
       const purchased=g.shop.needs.find(n=>n.id===device.need)?.buy?.product;
       if(purchased && device.sourceRefId.startsWith('vision:') && device.sourceRefId!=='vision:'+purchased)device.need='';
     }
-    const state=reconcileInventory({...raw,vision:sources});
+    const state=reconcileInventory({...raw,vision:sources,keepIds:paid instanceof Set?paid:new Set()});
     for(const item of Object.values(state.records)){
       const need=item.need && g.shop.needs.find(n=>n.id===item.need);
       if(!need)continue;
@@ -200,14 +236,57 @@
     });
     return state;
   }
+  /* Build 250: her opening orders, one per skincare brand, as Money, her opening list and the Binder read them. Read
+     every time from her vision, her opening list and her ledger; nothing here is saved. An order is shown when its brand
+     is in her opening vision, when she added it herself, or when something of hers is on record for it (a quote, a
+     payment, an order placed or received). A budget alone for a brand she took out of her vision waits, unseen, until
+     she picks the brand again.
+       products   the brand's products in her vision. A product is in the order unless she owns it or bought it apart
+                  (her own quote or payment on the product: `separate`). A product in the order has no line of its own.
+       listed     when every product in the order has a listed professional price, their sum (with the oldest day one
+                  was read); otherwise null. Unknown is never zero.
+       coveredBy  'line' when an order for her whole skincare line was placed, quoted or paid before brand orders
+                  existed (Build 126) and this order has nothing of its own: the older order already counts it. */
+  function openingOrders(g,inventory,K,paid){
+    const records=inventory?.records || {}, vision=visionLines(g,K), brands=new Map((K?.brands || []).map(b=>[b.id,b]));
+    const skin=(g.shop?.needs || []).find(n=>n.id==='skincare');
+    const legacy=!!records['delivery:skincare'] || !!(skin && (['ordered','received'].includes(skin.state) || ['paid','quote','listed-paid'].includes(skin.cost?.kind)));
+    const ids=[...vision.keys(),...Object.keys(records).filter(id=>isOrder(id) && !vision.has(id)).sort()];
+    const out=[];
+    for(const id of ids){
+      const rec=records[id] || null, line=vision.get(id) || null, brand=id.startsWith('vision:brand:')?brands.get(id.slice(13)):null;
+      const placed=!!rec && (rec.whereStatus!=='still_need' || !!rec.receivedOn);
+      const committed=!!rec && (rec.confirmedPrice!==null || !!rec.paid || placed) || paid.has(id);
+      if(!line && !rec?.manual && !committed)continue;
+      const name=brand?.name || line?.name || (rec?.name || '').replace(/ opening (order|line)$/i,'') || 'Skincare';
+      const products=(line?.products || []).map(p=>{const r=records[p.id];return {id:p.id,name:p.name,owned:!!r?.owned || p.state==='owned',separate:!!r && (r.confirmedPrice!==null || !!r.paid),estPrice:p.estPrice,source:p.source,checkedOn:p.checkedOn};});
+      const inOrder=products.filter(p=>!p.separate && !p.owned), dates=inOrder.map(p=>p.checkedOn).filter(Boolean).sort();
+      // A listed sum says where its prices were read: a product's page, else the brand's page.
+      const url=inOrder.find(p=>p.source)?.source || (brand && /^https:\/\//.test(brand.source || '')?brand.source:'');
+      const listed=inOrder.length && inOrder.every(p=>p.estPrice!==null) && url && dates.length===inOrder.length?
+        {amount:G.tools.cents(inOrder.reduce((n,p)=>n+p.estPrice,0)),count:inOrder.length,source:'Listed prices of '+inOrder.length+' '+(inOrder.length===1?'pick':'picks'),sourceUrl:url,checkedOn:dates[0]}:null;
+      const ownFigure=!!rec && (rec.budget!==undefined || committed);
+      out.push({id,line:'inv:'+id,brand:brand?brand.id:'',name,label:name+' opening order',service:line?.service || 'skin',inVision:!!line,manual:!!rec?.manual,
+        budget:rec?.budget ?? null,quote:rec && rec.confirmedPrice!==null && !rec.paid?rec.confirmedPrice:null,paidInFull:rec?.paid && rec.confirmedPrice!==null?rec.confirmedPrice:null,
+        status:rec?rec.whereStatus:'still_need',receivedOn:rec?.receivedOn || '',placed,products:products.map(({source,checkedOn,...p})=>p),listed,
+        coveredBy:legacy && !ownFigure?'line':'',
+        terms:brand?{account:brand.account || '',hint:brand.orderingHint || '',source:brand.source || '',checkedOn:brand.checkedOn || ''}:null});
+    }
+    return out;
+  }
   function selectInventorySummary(g){
     const data=g.openingInventory;
     if(!data)return null;
     const spaces=g.spaces?.items || [], suite=spaces.find(s=>s.picked);
     const rehearsal=data.rehearsalDate || g.roadmap?.items?.find(x=>x.id==='step:open-test')?.due || '';
     const lines=(g.money?.board?.setup?.groups || []).flatMap(group=>group.lines);
-    const lineOrder=!!data.records['delivery:skincare'];   // Build 126: an order for her whole skincare line covers its products
-    const items=Object.values(data.records).map(item=>{
+    // Build 250: a product is covered by its own brand's opening order (Build 126 covered every brand's products with one
+    // order for her whole skincare line). An opening order is covered when that older order already counts it.
+    const orders=g.openingOrders || [], inOrder=new Set(orders.flatMap(o=>o.products.filter(p=>!p.separate && !p.owned).map(p=>p.id)));
+    const lineOrder=!!data.records['delivery:skincare'];
+    // A product in an order already placed (her whole line's, or its brand's) is on its way: her list says so and keeps it there.
+    const placed=new Set(orders.filter(o=>o.placed).flatMap(o=>o.products.filter(p=>!p.separate && !p.owned).map(p=>p.id)));
+    const rows=Object.values(data.records).map(item=>{
       const line=lines.find(l=>l.sourceEntityId===item.id);
       const due=['ordered','arriving_today'].includes(item.whereStatus) && !!item.eta && item.eta<=g.asOf;
       const provided=item.providedBy || (item.need && g.shop.needs.find(n=>n.id===item.need)?.providedBy);
@@ -226,12 +305,19 @@
       const linked=g.vision.offerings.filter(o=>o.uses?.some(u=>'vision:'+u.id===item.id)).map(o=>o.name);
       const neededFor=[...new Set([...linked,...(line?.neededFor || [])])];
       const hasItem=status==='at_home' || status==='in_suite';
-      const covered=lineOrder && item.group==='products' && item.id.startsWith('vision:') && !line;
+      const order=isOrder(item.id)?orders.find(o=>o.id===item.id) || null:null;
+      const byLine=lineOrder && item.group==='products' && item.id.startsWith('vision:');
+      const covered=!line && (byLine || (item.group==='products' && inOrder.has(item.id)) || !!order?.coveredBy);
+      const orderPlaced=covered && (byLine || placed.has(item.id) || !!order?.coveredBy);
       // `spot` is shown only while she has the item or her suite provides it.
-      return {...item,spot:hasItem?item.spot || '':'',suiteOption,covered,hasItem,onHand:hasItem?(item.quantity??null):0,neededFor,provided:provided || null,status,place,amount:line?.amount??null,evidence:line?.status || 'missing',
+      return {...item,...(order?{order}:{}),spot:hasItem?item.spot || '':'',suiteOption,covered,orderPlaced,hasItem,onHand:hasItem?(item.quantity??null):0,neededFor,provided:provided || null,status,place,amount:line?.amount??null,evidence:line?.status || 'missing',
         expiryAlert:item.group==='products' && !!expires && expires<=G.addDays(g.asOf,60),
         timingRisk:!!(rehearsal && item.requiredForRehearsal && ['still_need','ordered','arriving_today'].includes(status) && arrival && arrival>rehearsal)};
     });
+    /* Build 250: an opening order is a budget and a quote for a brand, not a thing on her shelf. Her list (items and
+       groups: what she has and where it is, My Suite, the binder) leaves it out; `orders` carries the ones Money shows,
+       with their amount, so an estimate still counts them. */
+    const items=rows.filter(i=>!isOrder(i.id)), orderRows=rows.filter(i=>i.order);
     const isStaged=i=>i.status==='in_suite' && (i.provided || !suite || !i.suiteId || i.suiteId===suite.id);
     /* Build 153: the content creation rows she has not put on her list. They are shown in the content group, after the
        rows she has, and in `optional`; `items` stays her list. An optional row is not hers yet: no amount, no place,
@@ -248,14 +334,15 @@
         total:G.tools.cents(rows.reduce((n,i)=>n+(i.amount??0),0)),missing:rows.filter(i=>i.amount===null && !i.covered && !i.optional).length};
     });
     // Build 128: which rows still have no amount, by name, so a screen can say what would complete her estimate.
-    const unpriced=items.filter(i=>i.amount===null && !i.covered && !i.optional).map(i=>({id:i.id,name:i.name,group:i.group}));
-    return {items,groups,optional,unpriced,bedTypes:data.bedTypes || [],suite:suite?{id:suite.id,label:suite.name || 'Space '+(spaces.indexOf(suite)+1)}:null,suiteName:suite?.name || 'my suite',inSuite:items.filter(isStaged).length,
-      arriving:items.filter(i=>i.status==='arriving_today' && (!i.eta || i.eta===g.asOf)).length,total:G.tools.cents(groups.reduce((n,x)=>n+x.total,0)),missing:groups.reduce((n,x)=>n+x.missing,0),rehearsalDate:rehearsal};
+    const unpriced=items.concat(orderRows).filter(i=>i.amount===null && !i.covered && !i.optional).map(i=>({id:i.id,name:i.name,group:i.group}));
+    const orderTotal=orderRows.filter(i=>!i.covered).reduce((n,i)=>n+(i.amount??0),0), orderMissing=orderRows.filter(i=>i.amount===null && !i.covered).length;
+    return {items,orders:orderRows,groups,optional,unpriced,bedTypes:data.bedTypes || [],suite:suite?{id:suite.id,label:suite.name || 'Space '+(spaces.indexOf(suite)+1)}:null,suiteName:suite?.name || 'my suite',inSuite:items.filter(isStaged).length,
+      arriving:items.filter(i=>i.status==='arriving_today' && (!i.eta || i.eta===g.asOf)).length,total:G.tools.cents(groups.reduce((n,x)=>n+x.total,0)+orderTotal),missing:groups.reduce((n,x)=>n+x.missing,0)+orderMissing,rehearsalDate:rehearsal};
   }
   function syncOpeningInventory(input){
     const g=G.build(input), p=input.progress;
     if(G.newer(p))return p;
-    const prior=p?.ext?.inventory, state=materialize(g,prior || {},input.knowledge);
+    const prior=p?.ext?.inventory, state=materialize(g,prior || {},input.knowledge,paidOrders(p?.ext));
     if(!prior?.initialized){
       const suite=g.spaces.items.find(s=>s.picked);
       for(const shelf of Array.isArray(input.legacyShelf)?input.legacyShelf:[]){
@@ -323,6 +410,11 @@
     const need=old?.need && g.shop.needs.find(n=>n.id===old.need);
     if(need && ['received','ordered'].includes(need.state) && (patch.remove || patch.owned || patch.whereStatus==='still_need'))return p;
     if(old?.confirmedPrice!==null && old?.confirmedPrice!==undefined && patch.remove)return p;
+    // Build 250: an opening order she added herself in Money leaves the way it came. A payment or an order placed keeps it.
+    if(patch.remove && isOrder(id) && old?.manual){
+      if(old.paid || old.whereStatus!=='still_need' || paidOrders(p.ext).has(id))return p;
+      return syncOpeningInventory({...input,progress:G.editOpeningItem(p,K,id,{manual:false,budget:null},on)});
+    }
     if(patch.remove && old?.id.startsWith('vision:')){
       if(old.whereStatus!=='still_need')return p;
       const source=id.slice(7);
@@ -367,21 +459,34 @@
   /* Build 126: the gear on her opening list, for the suite record. `key` is what a suite's `provides` holds for an
      item with no need of its own. */
   function openingPresets(){return preset.map(p=>({id:p.sourceRefId,key:p.sourceRefId.slice(7),name:p.name,need:p.need}));}
-  G.extend({id:'inventory',gives:['openingInventory'],clean,share(slice){
+  G.extend({id:'inventory',gives:['openingInventory','openingOrders'],clean,share(slice){
     const result=clean(slice);
     for(const i of Object.values(result?.records || {})){
       delete i.spot;   // Build 132: where she keeps it is her own wording. It never leaves her device.
-      if(i.id.startsWith('custom:') || i.id.startsWith('vision:my:') || i.id.startsWith('delivery:'))i.name='Opening '+(i.group==='gear'?'equipment':'product');
+      if(i.id.startsWith('custom:') || i.id.startsWith('vision:my:') || i.id.startsWith('delivery:'))i.name=i.id.startsWith('custom:line-')?'Opening order':'Opening '+(i.group==='gear'?'equipment':'product');
     }
     return result;
-  },read(c,g){g.openingInventory=c.ext.inventory?.initialized?materialize(g,c.ext.inventory,c.k):null;},
+  },read(c,g){
+    const paid=paidOrders(c.ext);
+    g.openingInventory=c.ext.inventory?.initialized?materialize(g,c.ext.inventory,c.k,paid):null;
+    g.openingOrders=openingOrders(g,g.openingInventory,c.k,paid);
+  },
   commands:{
     syncInventoryRecords(ctx,state){const next=clean(state);if(next)Object.assign(ctx.slice,next);},
     editOpeningItem(ctx,id,patch,on){
       if(!G.isDate(on) || !validId(id) || !ctx.slice.initialized || !patch)return;
       // Build 153: an optional content creation row joins her list the first time she says she has it or will get it.
-      const row=contentRow(id), old=ctx.slice.records[id] || (row && !patch.remove?{sourceRefId:id,name:row.name}:undefined);
+      const row=contentRow(id);
+      let old=ctx.slice.records[id] || (row && !patch.remove?{sourceRefId:id,name:row.name}:undefined);
+      // Build 250: an opening order she adds herself in Money: a skincare brand of ours, or a brand she names.
+      if(!old && isOrder(id) && patch.manual===true && !patch.remove){
+        const brand=id.startsWith('vision:brand:')?(ctx.knowledge.brands || []).find(b=>b.id===id.slice(13) && b.kind==='skincare'):null;
+        const own=id.startsWith('custom:line-') && text(patch.name,60);
+        if(!brand && !(own && 'custom:line-'+lineSlug(own)===id))return;
+        old={sourceRefId:id,name:(brand?brand.name:own)+' opening order',group:'products'};
+      }
       if(!old && !id.startsWith('custom:'))return;
+      if(isOrder(id) && old)patch={...patch,name:old.name,group:'products'};
       if(patch.remove){
         if(!old || !['still_need','at_home'].includes(old.whereStatus) || old.paid || old.confirmedPrice!==null)return;
         // Build 153: a content creation row taken off her list is optional again, so it is never dismissed.

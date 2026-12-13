@@ -32,7 +32,8 @@ test('gear with no need of its own takes its estimate from the research library,
   assert.deepEqual([line(g, SPEAKER).amount, line(g, SPEAKER).status, line(g, SPEAKER).source], [null, 'missing', null]);
   const summary = G.selectInventorySummary(g);
   assert.deepEqual(summary.unpriced.filter(x => x.group === 'gear'), [{ id: SPEAKER, name: 'Speaker', group: 'gear' }], 'the summary names what still has no amount');
-  assert.equal(summary.unpriced.filter(x => x.group === 'products').length, 3, 'and her three products, which wait for her supplier price');
+  // Build 250: her three products are in their brands' opening orders, so what waits for a supplier price is the two orders.
+  assert.deepEqual(summary.unpriced.filter(x => x.group === 'products').map(x => x.name), ['Face Reality opening order', 'Christina opening order'], 'and her two opening orders, which wait for her supplier price');
   assert.equal(summary.missing, summary.unpriced.length);
   // To open for the sample plan: the room as before, and the three estimates.
   assert.equal(g.money.board.setup.total, 1343.98);

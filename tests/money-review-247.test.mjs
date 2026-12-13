@@ -41,12 +41,14 @@ test('a missing bill or an estimated opening total is said, not hidden', () => {
 });
 
 test('version policy and the review change', () => {
-  assert.equal(G.VERSION, '1.8.53', 'the engine moved on: calendarProfits gives new fields');
+  // Build 247 shipped with engine 1.8.53 (calendarProfits gave new fields); a later build may move the engine on.
+  const semver = v => v.split('.').map(Number), atLeast = (v, w) => { const a = semver(v), b = semver(w); for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] > b[i]; return true; };
+  assert.ok(atLeast(G.VERSION, '1.8.53'), 'the engine moved on: calendarProfits gives new fields');
   const b = JSON.parse(read('../release-manifest.json')).builds.find(x => x.build === 247);
   assert.ok(b && b.engine === '1.8.53');
   const screen = read('../public/companion/money-ledger.js');
   assert.ok(screen.includes(`currency(c.profit)+(c.estimated?' est.':'')+(c.fixedMissing||omitted?' before missing costs':'')`), 'the recovery card says est. when the month includes estimates');
-  assert.ok(/\/launch-guide\.js\?v=247/.test(read('../public/companion.html')), 'the page loads the new engine fresh');
+  assert.ok(Number((read('../public/companion.html').match(/\/launch-guide\.js\?v=(\d+)/) || [])[1]) >= 247, 'the page loads the new engine fresh');
   const ref = read('../docs/contracts/engine-parts.md');
   for (const f of ['breakEvenVisits', 'openingTotal', 'openingMissing', 'openingEstimated', 'paybackStatus', 'paybackMonths']) assert.ok(ref.includes('`' + f + '`'), 'the reference names ' + f);
 });

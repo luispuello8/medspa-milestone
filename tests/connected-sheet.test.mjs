@@ -336,7 +336,7 @@ test('G.clearMilestoneAnswer takes one answer and its follow-up away, and nothin
 test('the part saves nothing of its own, and a change that makes no sense changes nothing', () => {
   const part = G.parts().find(x => x.id === 'sheet');
   assert.deepEqual([part.saves, part.commands, part.functions, part.gives], [false, [], ['sheetSave'], ['sheet']]);
-  assert.equal(G.FORMAT, 16, 'no new plan format from this part (16 is the supplies part, Build 240)');
+  assert.equal(G.FORMAT, 17, 'no new plan format from this part (17 is the opening orders, Build 250)');
   let p = sample();
   const g = guide(p), same = q => assert.deepEqual(q, G.normalize(p));
   same(G.sheetSave(p, K, g, 'step:nope', { stand: 'done' }, D));

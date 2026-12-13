@@ -112,8 +112,11 @@ test('an order for her whole skincare line covers its products: no product is co
   // A price she gives a product herself is hers to count.
   const priced = guide(edit(p, 'vision:' + CLEANSER, { confirmedPrice: 38 }));
   assert.deepEqual(lines(priced).filter(skin).map(l => [l.label, l.amount]).sort(), [['Professional skincare line', 400], ['Ultra Gentle Gel Cleanser', 38]].sort());
-  // With no line order, each product has its own row, as before.
-  assert.equal(lines(guide(sync(suiteA()))).filter(l => /cleanser|mask|peel/i.test(l.label)).length, 3);
+  // With no line order, each product is in its own brand's opening order (Build 250): one row per brand, none per bottle.
+  const plain = guide(sync(suiteA()));
+  assert.equal(lines(plain).filter(l => /cleanser|mask|peel/i.test(l.label)).length, 0);
+  assert.deepEqual(lines(plain).filter(l => l.openingOrder).map(l => l.label), ['Face Reality opening order', 'Christina opening order']);
+  assert.ok(item(plain, 'vision:' + CLEANSER).covered, 'the cleanser is in the Face Reality order');
 });
 
 test('Service Safety follows her menu as it stands: none before a treatment is priced, kept while she edits (Build 154)', () => {

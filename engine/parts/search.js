@@ -196,7 +196,7 @@
         const per = pane === 'monthly' ? (l.cadence === 'annual' ? '/yr' : '/mo') : '';
         const figure = l.status === 'owned' ? 'You already own · $0 needed' : l.amount === null || l.amount === undefined ? 'No figure yet' : dollars(l.amount) + per + (l.status === 'estimate' ? ' est.' : '');
         push({ id: 'money:' + pane + ':' + l.id, kind: 'money', chapter: 'money', path: [chapter('money').label, label], title: l.label,
-          preview: [figure, l.status === 'owned' ? '' : l.note, group.key === 'owned' ? '' : group.label].filter(Boolean).join(' · '), image: group.key === 'services' && need ? serviceArt(t.arr(t.obj(t.arr(k.needs).find(n => n.id === need)).services)[0]) || art.money || '' : typeof art[group.key] === 'string' ? art[group.key] : art.money || '',
+          preview: [figure, l.status === 'owned' ? '' : l.note, group.key === 'owned' ? '' : group.label].filter(Boolean).join(' · '), image: ['services', 'skincare', 'equipment'].indexOf(group.key) >= 0 && need ? serviceArt(t.arr(t.obj(t.arr(k.needs).find(n => n.id === need)).services)[0]) || art.money || '' : typeof art[group.key] === 'string' ? art[group.key] : art.money || '',
           scope: '', inPlan: true, need: need,
           action: { kind: 'view-cost', label: act.viewCost, id: l.id, tab: 'money', pane: pane }, quick: null,
           text: { title: l.label, words: need ? needWords.get(need) || '' : '', body: group.label + ' ' + (l.note || '') } });

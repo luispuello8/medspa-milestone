@@ -58,7 +58,7 @@ test('a damaged slice keeps only what is a colour code', () => {
 });
 
 test('the plan level is 15 only once she has a colour, and the copy that leaves her device holds colour codes only', () => {
-  assert.equal(G.FORMAT, 16);
+  assert.equal(G.FORMAT, 17);
   const p = lockedMenu();
   assert.ok(p.v < 15, 'a plan without colours keeps its level');
   const q = G.setBrandColors(p, K, [WINE, SAGE]);

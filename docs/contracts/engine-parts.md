@@ -1027,6 +1027,33 @@ Build 178 uses engine 1.8.49, guide 49 and plan format 15. Nothing new is saved.
 - **Yes** completes "Apply for your first supplier account", read from her answers each time: `completionSource: 'suppliers'`, `answeredBy: 'Account open: Circadia, …'`. Marking every supplier No or Undo opens the step again; her own tick still stands. The Vendors candle counts it like any finished step.
 - **Unknown is not No.** A supplier she has not answered has no pill pressed and is not counted.
 
+## Build 250: one opening order per skincare brand
+
+Build 250 uses engine 1.8.54, guide 51, library 20 and plan format 17. The founder approved the saved opening budget on December 13, 2026, for the test site only. Claude wrote it.
+
+The `inventory` part also gives `openingOrders`: her opening orders, one per skincare brand, read every time from her vision, her opening list and her ledger. Nothing in it is saved.
+
+- **Which orders.** Every skincare line of her opening vision has one: a skincare brand she picked for a service she opens with, the brand of a product she plans to use or owns for one, or, for products of her own, the brand words she typed (`custom:line-<her words>`). An order she added in Money (`manual`) and an order with something of hers on record (a quote, a payment, an order placed or received) stay when her vision changes. A budget alone for a brand she took out waits, unseen, until she picks the brand again.
+- **Each order.** `id` (its record id, `vision:brand:<brand id>` or `custom:line-...`), `line` (its Money line, `inv:<id>`), `brand`, `name`, `label`, `service`, `inVision`, `manual`, `budget`, `quote`, `paidInFull`, `status`, `receivedOn`, `placed`, `products[{ id, name, owned, separate, estPrice }]`, `listed` (the sum of the listed prices of the products in it, only when every one has a price that can be checked, with `source`, `sourceUrl` and the oldest `checkedOn`; otherwise `null`), `coveredBy` (`'line'` when an order for her whole skincare line, placed, quoted or paid before Build 250, already counts it and it has nothing of its own) and `terms` (the brand's account, ordering hint, source and the day it was read).
+
+**What is saved (plan format 17).** On an order's record in `plan.ext.inventory`: `budget`, her opening budget (more than $0), and `manual`, true for an order she added in Money. In `plan.ext.ledger`: payments toward an order, under its Money line `inv:<record id>` (payments and settled only). A plan is level 17 only once it holds one of these.
+
+**Writes.**
+
+- `G.updateOpeningInventory(input, id, { budget })` sets her budget, and `{ budget: null }` clears it. `{ confirmedPrice }` is the supplier's quote, as before.
+- `G.updateOpeningInventory(input, id, { manual: true, budget, name })` adds an order: `id` is `vision:brand:<a skincare brand id>`, or `custom:line-<her words, lower case with dashes>` with `name`. `{ remove: true }` takes an order she added off again, unless she paid toward it or placed it.
+- `G.payCost(plan, K, 'inv:<id>', { id, amount, on, settles })` records a payment toward an order and `G.unpayCost` takes one back. `G.setCost`, `G.skipCost` and `G.startCost` refuse an order's line: its budget and quote are on the order.
+
+**Money.**
+
+- One line per order, with `openingOrder` on the line and on its row. The figure is the quote, else her budget, else `listed`, else unknown (status `missing`), never $0. A row keeps the order's figure when she has paid part of it; `openingOrder.paid` and `openingOrder.remaining` say what she paid and what is left.
+- A product in an order has no line of its own. One she owns, or quoted or paid for apart from the order (`separate`), keeps its line, so a starter bundle or a single product bought apart is counted once.
+- A budget marks nothing ordered, received or owned.
+- To open splits what Services brings into `skincare` (Professional skincare: each order, and skincare outside one), `equipment` (Treatment equipment: machines and tools, with `parts` per treatment) and `services` (For your services: supplies). All three are chapter 01 Services.
+- The opening-list summary (`selectInventorySummary`) keeps orders off her list: `items` and `groups` are bottles and gear (Opening inventory, My Suite, the binder), and the new `orders` list carries each shown order's row, with `order` and its amount. `total`, `missing` and `unpriced` still count an order once. A product inside an order has `covered` (no amount is asked for it) and `orderPlaced` (its order is placed, so the shelf sheet locks the row). The shelf sheet (`step:sup-list`) leaves orders out. An order whose products are all on her shelf, with no budget, quote or order of hers, does not hold "Place your first order" open.
+
+`tests/brand-opening-orders-250.test.mjs` holds each case.
+
 ## Build 247: break-even and recovery in the calendar forecast
 
 Build 247 uses engine 1.8.53, guide 51, library 20 and plan format 16. Nothing new is saved. ChatGPT wrote it (PR #117); Claude reviewed it.

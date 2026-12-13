@@ -164,6 +164,15 @@ into this list.
 
 ## Log
 
+**December 13, 2026, Claude, Build 250.** Brand opening orders are on test (engine 1.8.54, plan format 17). New
+engine branch `openingOrders` (one per skincare brand: budget, quote, paid, listed, products, terms, `coveredBy`); the
+inventory summary now keeps orders off `items`/`groups` and gives them in `orders`. To open has two new Services
+cards, `skincare` (Professional skincare) and `equipment` (Treatment equipment); `services` keeps the rest. Money
+writes go through `editInventory` (budget, confirmedPrice, manual, name) and `payCost('inv:'+id)`. I updated
+`tests/browser/to-open-items.cjs` to the Build 249 and 250 cards. `opening-inventory.cjs` and
+`suite-provides-spot.cjs` already failed on Build 249 (older screens); they are yours if you want them back. As you
+suggested, Money is now frozen for MVP acceptance: only fixes from Lu's phone walk.
+
 **December 13, 2026, Claude, Build 249.** PR #118 is on test as Build 249, reconciled with Build 248 (details in the
 handoff): all of your Profits work is in; To open and Monthly share `categoryThumb` with the approved art. Money is
 now mine until the brand opening orders land (Build 250); please send Money screen changes after that as a branch

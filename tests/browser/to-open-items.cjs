@@ -2,6 +2,8 @@
 // and Profits leads with the projected profit. A TruHydro picked in Services counts once a treatment on
 // her menu uses it; sections are chapters that fold (remembered), Services folds per treatment, rows carry a picture,
 // the product, its maker and a One-time purchase chip. Real engine and customer UI. SHOTS=dir saves screenshots.
+// Build 249: one picture per card (the peek strip is gone). Build 250: Services brings two cards, Treatment equipment
+// (the machine, by treatment) and Professional skincare (one opening order per brand; her picks are inside it).
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -39,18 +41,18 @@ async function check(browser, width, fx) {
     const money=page.locator('.ml-money');
     await money.waitFor();
     await page.evaluate(()=>document.fonts.ready);
-    const services=money.locator('details.ml-group[data-ledger-group="setup-services"]');
-    assert.match(await services.locator('summary').first().innerText(),/M1 · Services[\s\S]*For your services[\s\S]*est\./);
+    const services=money.locator('details.ml-group[data-ledger-group="setup-equipment"]');
+    assert.match(await services.locator('summary').first().innerText(),/M1 · Services[\s\S]*Treatment equipment[\s\S]*est\./);
     // Build 104: every section starts folded, with its total and a peek of its pictures, and Ember says how to open one.
     assert.equal(await money.locator('details.ml-group[open]').count(),0);
     assert.equal(await money.locator('[data-cx=moneyFolds]').innerText(),'Open all');
-    assert.ok(await services.locator('summary .ml-peek .ml-thumb').count()>=2);
+    assert.equal(await services.locator('summary .ml-category-art img').count(),1);
     const hint=money.locator('.mm-control-hint');
     assert.match(await hint.innerText(),/Tap a section to see its costs\./);
     if(shots)await page.screenshot({path:path.join(shots,'To-open-folded-'+width+'.png'),fullPage:true});
     // Tapping a section opens it, and its parts inside are open.
     await services.locator('summary').first().click();
-    await page.waitForFunction(()=>document.querySelector('.ml-money details.ml-group[data-ledger-group="setup-services"]').open);
+    await page.waitForFunction(()=>document.querySelector('.ml-money details.ml-group[data-ledger-group="setup-equipment"]').open);
     assert.equal(await services.locator('details.ml-part:not([open])').count(),0);
     // Got it: the tip does not come back.
     await hint.getByRole('button',{name:/Dismiss tip/}).click();
@@ -72,10 +74,11 @@ async function check(browser, width, fx) {
     assert.match(text,/One-time purchase/);assert.match(text,/Your pick/);assert.match(text,/est\./);
     assert.equal(await row.locator('.ml-thumb img').getAttribute('src'),'/images/candle-01/illustrations/hydro.webp');
     assert.ok(await row.locator('.ml-row-text a[href^="https://"]').count(),'the estimate links its source');
-    // Build 124: the skincare placeholder became a row per product from her vision, each a first purchase.
-    assert.match(await money.locator('.ml-row[data-row="inv:vision:'+fx.CLEANSER+'"]').innerText(),/First time purchase/);
+    // Build 250: her picks are in their brand's opening order, one row per brand, under Professional skincare.
+    assert.equal(await money.locator('.ml-row[data-row="inv:vision:'+fx.CLEANSER+'"]').count(),0);
+    assert.match(await money.locator('details[data-ledger-group="setup-skincare"] .ml-row[data-row="inv:vision:brand:brand:face-reality"]').innerText(),/Face Reality[\s\S]*Opening order[\s\S]*2 picks from Services/);
     // Space & Room is chapter M5, Business M4.
-    assert.match(await money.locator('details.ml-group[data-ledger-group="setup-space"] summary').first().innerText(),/M5 · Space & Room[\s\S]*Your treatment room/);
+    assert.match(await money.locator('details.ml-group[data-ledger-group="setup-space"] summary').first().innerText(),/M5 · Space & Room[\s\S]*Space & Room/);
     assert.match(await money.locator('details.ml-group[data-ledger-group="setup-business"] summary').first().innerText(),/M4 · Business[\s\S]*Business setup/);
     // The new type is on Money only.
     assert.match(await money.evaluate(el=>getComputedStyle(el).fontFamily),/Plus Jakarta Sans/);
@@ -85,22 +88,23 @@ async function check(browser, width, fx) {
     await money.locator('[data-cx=moneyFolds]').click();
     await page.waitForFunction(()=>Array.from(document.querySelectorAll('.ml-money details.ml-group')).every(d=>!d.open));
     assert.equal(await money.locator('[data-cx=moneyFolds]').innerText(),'Open all');
-    assert.ok(await services.locator('summary .ml-peek .ml-thumb').count()>=2);
+    assert.equal(await services.locator('summary .ml-category-art img').count(),1);
     // One section open; remembered after a reload.
     await services.locator('summary').first().click();
     await page.reload();await page.locator('.th-home').waitFor();
     await page.locator('.c-nav button:has-text("Money")').first().click();
     await money.waitFor();
-    assert.deepEqual(await page.evaluate(()=>Array.from(document.querySelectorAll('.ml-money details.ml-group')).filter(d=>d.open).map(d=>d.dataset.ledgerGroup)),['setup-services']);
+    assert.deepEqual(await page.evaluate(()=>Array.from(document.querySelectorAll('.ml-money details.ml-group')).filter(d=>d.open).map(d=>d.dataset.ledgerGroup)),['setup-equipment']);
     if(shots)await page.screenshot({path:path.join(shots,'To-open-one-open-'+width+'.png'),fullPage:true});
     // I own this still works on a row inside a part, and the machine leaves the total.
     await money.locator('.ml-row[data-row="need:hydro"] .ml-own').click();
     await page.waitForFunction(()=>MMCompanionHost.guide().shop.needs.find(n=>n.id==='hydro').state==='owned');
     // Profits leads with the projected profit at her weekly patients, with break-even under it (Build 104).
+    // Build 249 (ChatGPT's compact summary): "Your potential", the figure a month, then revenue, supplies and overhead.
     await money.locator('.ml-tabs [data-id=profits]').click();
     const hero=money.locator('#pf-month-result');await hero.waitFor();
     // Build 111 (6e9ec8c) reworded the hero for the month projection; bills with no amount are named, never counted as $0.
-    assert.match(await hero.innerText(),/^-?\$[\d,.]+ after known monthly costs\s+After supplies and entered bills\. Before taxes and owner pay\.[\s\S]*\d+ bill amounts to add/);
+    assert.match(await hero.innerText(),/^YOUR POTENTIAL\s+-?\$[\d,.]+\s+\/ month\s+After known costs\s+Before taxes and owner pay\.[\s\S]*Revenue[\s\S]*Treatment supplies[\s\S]*Monthly overhead[\s\S]*\d+ bill amounts to add/i);
     if(shots)await page.screenshot({path:path.join(shots,'Profits-'+width+'.png')});
     assert.deepEqual(errors,[]);
     console.log(width+' px passed: TruHydro counted from her menu with picture, maker and chip; folded by default with the Ember tip; M chapters; open, Open all, Close all, remembered fold; I own this; Profits figure.');

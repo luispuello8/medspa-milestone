@@ -4192,3 +4192,21 @@ full-height card picture applies on both tabs. Your `.ml-opening-group` card rul
 specificity, so I left them out; the `ml-opening-group` class stays on the To open cards. Treatment supplies uses
 `supply.webp`. Checked: npm test, your visual walk at 320, 375, 390 and 1280 (the first slider is in view at 375 and
 390), the older Money walks.
+
+### Claude | Build 250: one opening order per skincare brand (December 13)
+
+Lu approved a saved opening budget per skincare brand, on test only. **Engine (1.8.54, format 17):** every skincare
+brand of her open services gets one inventory record, `vision:brand:brand:<id>` (or `custom:line-<slug>` for her own
+line), and `openingOrders` reads them: budget (hers), quote (`confirmedPrice`), payments (ledger `inv:` entries only),
+a listed sum only when every product in it has a checked price, products, terms. Products in an order are `covered`
+(no row of their own); one bought apart, owned or a bundle keeps its own row. The ledger gives one line per order: quote,
+else budget, else listed; nothing else is saved on the ledger line. Orders with a quote, a payment, a placed order or
+added by her are kept when her vision changes; a budget alone waits for the brand to come back. The summary keeps
+orders off her list (`orders` list instead), the shelf sheet leaves them out, and an order with nothing left to buy
+does not hold "Place your first order" open. Format 17 only once a budget, a manual line or an order payment exists.
+**Money:** Professional skincare and Treatment equipment cards (chapter 01), one row per order with its sheet (budget,
+quote, paid, picks, how to order), a payment sheet, and Add a skincare line. **Checked:** npm test, the new
+`tests/brand-opening-orders-250.test.mjs`, my browser walk at 320, 375, 390 and 1280 (budget, line, quote, deposit,
+reload, receipts), ChatGPT's visual walk and the other Money walks; `to-open-items.cjs` updated to the current cards.
+`opening-inventory.cjs` and `suite-provides-spot.cjs` fail on Build 249 too. **Not built:** a supplier task per brand,
+the brief's order size chooser. Money is frozen for MVP acceptance after this build.

@@ -356,7 +356,11 @@
       });
       a.steps.forEach(s => {
         const def = stepDef[s.id] || { id: s.id }, staged = !!(s.assist && s.assist.stage);
-        const products=Object.values(guide.openingInventory?.records || {}).filter(i=>i.group==='products');
+        /* Build 250: an opening order whose products are all on her shelf, with no budget, quote or order of hers on it,
+           has nothing left to buy: it does not hold "Place your first order" open. Every other order counts like a product. */
+        const records=guide.openingInventory?.records || {}, orderOf=new Map((guide.openingOrders || []).map(o=>[o.id,o]));
+        const needed=i=>{const o=orderOf.get(i.id);return !o || !o.products.length || o.budget!==null || o.quote!==null || o.manual || o.products.some(x=>!x.owned && !x.separate && records[x.id]?.whereStatus==='still_need');};
+        const products=Object.values(records).filter(i=>i.group==='products' && needed(i));
         const inventoryDone=(s.id==='step:sup-order' && products.length>0 && products.every(i=>i.whereStatus!=='still_need')) ||
           (s.id==='step:sup-receive' && products.some(i=>i.receivedOn));
         const byMenu = !s.done && !inventoryDone && menuAnswers[s.id] || '';

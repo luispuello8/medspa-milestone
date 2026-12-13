@@ -377,3 +377,22 @@ html[data-tab=money] body{background:#faf6f0}.ml-money{max-width:680px;margin:au
 
 /* Build 249: To open and Monthly share one card. The approved picture fills the left edge of every category card. */
 .ml-money:not(.pc-wallet) .ml-group>summary>.ml-category-art{border-radius:0}
+/* Build 250: one opening order per skincare brand. The order sheet keeps her budget, the supplier's quote and what she
+   paid in three small tiles, folds the picks and the ordering terms, and keeps the two amount boxes side by side. */
+.ml-order-figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 10px}
+.ml-order-figs span{background:#fffdf9;border:1px solid #eadfd3;border-radius:12px;padding:8px 9px;min-width:0}
+.ml-order-figs small{display:block;font:600 10.5px/1.2 var(--ml-sans,'Plus Jakarta Sans',sans-serif);color:#8a7b7e;text-transform:uppercase;letter-spacing:.04em}
+.ml-order-figs b{display:block;margin-top:3px;font:600 15px/1.2 var(--ml-sans,'Plus Jakarta Sans',sans-serif);color:#541e32;overflow-wrap:anywhere}
+.ml-order-list{border:1px solid #eadfd3;border-radius:12px;padding:0 12px;margin:0 0 8px;background:#fffdf9}
+.ml-order-list>summary{cursor:pointer;padding:10px 0;font:600 13.5px/1.2 var(--ml-sans,'Plus Jakarta Sans',sans-serif);color:#4a2f38}
+.ml-order-list ul{list-style:none;margin:0;padding:0 0 8px}
+.ml-order-list li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid #f1e8dd;font-size:13px}
+.ml-order-list li small{flex:none;color:#4c6948;font-weight:600}
+.ml-order-list p{margin:0 0 8px;font-size:13px;line-height:1.4;color:#4a3d40}
+.ml-order-ask{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:#fbf3e4;color:#76572a;font-size:12.5px;line-height:1.35}
+.ml-order-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ml-order-fields .cx-field{margin:4px 0}
+.ml-order-acts{display:flex;flex-wrap:wrap;gap:14px;margin:4px 0 10px}
+.ml-money .ml-add-line{display:block;width:100%;margin:6px 0 2px;padding:10px 12px;border:1px dashed #d9c3c8;border-radius:12px;background:transparent;color:#9a5667;font:600 13.5px var(--ml-sans);text-align:left;cursor:pointer}
+.ml-money .ml-add-line:hover,.ml-money .ml-add-line:focus-visible{background:#f8eef0}
+@media (max-width:360px){.ml-order-figs b{font-size:13.5px}.ml-order-fields{grid-template-columns:1fr}.ml-order-hero img{width:84px;height:64px}.ml-order-hero p{font-size:19px!important}}

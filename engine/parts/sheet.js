@@ -927,12 +927,13 @@
       const opt = t.obj(it.suiteOption), suite = provided ? t.obj(it.provided).label || copy.placeSuite : '';
       /* A row she cannot flip here: it is on order, it arrived through an order, it is a product in her line's order
          (since 1.8.41: it read "In your order" beside a "To order" pill), or her first answers say she has it. */
-      const inOrder = !on && !!it.covered;
+      // Build 250: only an order she has placed locks it. A product counted in a brand's order not placed yet can still be on her shelf.
+      const inOrder = !on && !!it.covered && it.orderPlaced !== false;
       const locked = ordered ? copy.onOrder : arrived ? fill(copy.arrivedOn, { day: day(it.receivedOn) }) : inOrder ? copy.inOrder : opt.state === 'yours' && opt.why === 'answers' ? copy.lockAnswers : '';
       const place = provided ? 'provided' : it.whereStatus === 'in_suite' ? 'suite' : 'home';
       const options = [{ id: 'home', label: copy.placeHome }, { id: 'suite', label: copy.placeSuite }].concat(opt.state === 'on' || opt.state === 'off' ? [{ id: 'provided', label: copy.placeProvided }] : []);
       return { id: it.id, name: it.name, group: it.group || '', on: on, tap: !locked, locked: locked, keep: kept(it),
-        sub: on ? (o.tray === false ? '' : provided ? fill(copy.providedLine, { suite: suite }) : it.place || '') : ordered ? copy.onOrder : it.covered ? copy.inOrder : estLine(it),
+        sub: on ? (o.tray === false ? '' : provided ? fill(copy.providedLine, { suite: suite }) : it.place || '') : ordered ? copy.onOrder : inOrder ? copy.inOrder : estLine(it),
         tray: on && o.tray !== false ? {
           fields: [{ id: 'place', type: 'pills', label: copy.placeEyebrow, options: options, value: place, keep: { with: 'list', part: 'place' } },
             note('spot', copy.spotLabel, copy.spotPlaceholder, 60, it.spot, { with: 'list', part: 'spot' })],
@@ -994,7 +995,8 @@
         });
       } else {
         const list = mine();
-        views[''] = view('', '', mode === 'have' ? list.filter(it => !/^delivery:/.test(it.id)).map(it => haveRow(it, o))
+        // Build 250: an opening order is something she places, not a bottle on her shelf, so the shelf list leaves it out.
+        views[''] = view('', '', mode === 'have' ? list.filter(it => !/^delivery:/.test(it.id) && !it.order).map(it => haveRow(it, o))
           : mode === 'order' ? list.filter(it => !!it.receivedOn || (!it.hasItem && !it.provided)).map(orderRow)
           : list.filter(it => !!it.receivedOn || ON_ORDER.indexOf(it.whereStatus) >= 0).map(it => receiveRow(i, it)));
       }

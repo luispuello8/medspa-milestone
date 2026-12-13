@@ -37,7 +37,9 @@ test('bed variant and a custom purchase raise the same Money ledger by exactly $
   p=edit(p,'custom:lamp',{name:'Reading light',group:'gear',confirmedPrice:65,whereStatus:'still_need'});
   const g=guide(p),lines=moneyLines(g).filter(l=>l.sourceKind==='inventory_item');
   assert.equal(g.money.board.setup.total-base,964);
-  assert.equal(new Set(lines.map(l=>l.sourceEntityId)).size,summary(g).items.length);
+  // Every row on her list has one Money line, except a product inside its brand's opening order (Build 250), which the order
+  // counts. The orders are not on her list; the summary gives them in `orders`, one Money line each.
+  assert.equal(new Set(lines.map(l=>l.sourceEntityId)).size,summary(g).items.concat(summary(g).orders).filter(i=>!i.covered).length);
   assert.equal(lines.find(l=>l.sourceEntityId===bed).status,'estimate');
   assert.equal(lines.find(l=>l.sourceEntityId==='custom:lamp').status,'mine');
   assert.equal(domainRows(g).ledger_items.filter(row=>row.at(-1)===bed).length,1);

@@ -121,6 +121,16 @@
     if(l.remaining!=null)parts.push(esc(currency(l.remaining))+' remaining');
     return parts.join(' · ');
   }
+  /* Build 250: an opening order's line says her budget, the supplier's quote and what she paid, each apart. */
+  function orderSub(o,l){
+    const parts=[];
+    if(o.budget!=null)parts.push('Budget '+currency(o.budget));
+    if(o.quote!=null)parts.push('Quote '+currency(o.quote));
+    if(o.paid>0)parts.push('Paid '+currency(o.paid));
+    if(!parts.length&&l.status==='estimate')parts.push('Listed prices'+(l.source&&l.source.url?' · '+ui.link(l.source.url,'Source'):''));
+    if(!parts.length)parts.push('No budget or quote yet');
+    return parts.join(' · ');
+  }
   function inlineForm(id,kind,label,unit,value){
     return '<form class="ml-inline" data-id="'+esc(id)+'" data-kind="'+kind+'"><label><span aria-hidden="true">$</span><input type="number" name="value" min="0" max="'+(kind==='supply'?'100000':'1000000')+'" step=".01" inputmode="decimal" required value="'+(value==null?'':esc(value))+'" aria-label="'+esc(label)+'">'+(unit?'<span aria-hidden="true">'+unit+'</span>':'')+'</label><button>Save</button></form>';
   }
@@ -128,16 +138,18 @@
     const write=ui.host.canWrite(), per=monthly?'/mo':'', yearly=l.per==='year';
     const canInline=write&&inlineOk(l.id), open=editing.has(l.id);
     const it=l.item||{}, brandOrder=l.openingOrder || (l.sourceEntityId?.startsWith('vision:brand:') ? {name:l.label.replace(/ opening line$/i,'')} : null);
-    const name=brandOrder?.name||(l.sourceEntityId?l.label:it.product||l.label), detail=brandOrder?'Professional opening order':it.product?[it.maker,it.kind].filter(Boolean).join(' · '):(it.kind&&it.kind!==l.label?it.kind:'');
-    const linked=brandOrder && Array.isArray(brandOrder.products)?'<small class="ml-linked-products">'+esc(brandOrder.products.length+' '+(brandOrder.products.length===1?'product':'products')+' from Services')+'</small>':'';
+    const order=l.openingOrder||null;
+    const name=brandOrder?.name||(l.sourceEntityId?l.label:it.product||l.label), detail=brandOrder?(order&&order.manual&&!order.inVision?'Opening order · added by you':'Opening order'):it.product?[it.maker,it.kind].filter(Boolean).join(' · '):(it.kind&&it.kind!==l.label?it.kind:'');
+    const picks=order?order.products.length:0;
+    const linked=picks?'<small class="ml-linked-products">'+esc(picks+' '+(picks===1?'pick':'picks')+' from Services')+'</small>':'';
     const chips=(it.buy==='one-time'?'<span class="ml-chip is-once">One-time purchase</span>':it.buy==='first-order'?'<span class="ml-chip is-once">First order</span>':'')+
       (it.pick?'<span class="ml-chip is-pick">Your pick</span>':'')+(it.promo!=null&&l.status==='estimate'?'<span class="ml-chip">Promo '+esc(whole(it.promo))+' listed</span>':'');
     const own=l.sourceEntityId?'':write&&l.ownable?'<button type="button" class="ml-own" data-cx="ownThis" data-id="'+esc(l.id)+'">I own this</button>':
       write&&l.ownedFrom==='you'?'<button type="button" class="ml-own ml-unown" data-cx="unownThis" data-id="'+esc(l.id)+'">Need to buy</button>':'';
-    const edit=l.sourceEntityId?button(write?'Edit cost':'View cost','openingCost',l.sourceEntityId):!write||l.status==='owned'?'':canInline?'<button type="button" class="ml-edit" data-cx="editRow" data-id="'+esc(l.id)+'">'+(open?'Close':l.status==='missing'?'Add amount':'Edit')+'</button>':'<button type="button" class="ml-edit" data-cx="ledgerItem" data-id="'+esc(l.id)+'">'+(l.status==='missing'?'Add amount':'Edit')+'</button>';
+    const edit=l.sourceEntityId?button(order?(write?'Edit order':'View order'):write?'Edit cost':'View cost','openingCost',l.sourceEntityId):!write||l.status==='owned'?'':canInline?'<button type="button" class="ml-edit" data-cx="editRow" data-id="'+esc(l.id)+'">'+(open?'Close':l.status==='missing'?'Add amount':'Edit')+'</button>':'<button type="button" class="ml-edit" data-cx="ledgerItem" data-id="'+esc(l.id)+'">'+(l.status==='missing'?'Add amount':'Edit')+'</button>';
     const form=canInline&&open?inlineForm(l.id,'cost',(yearly?'Yearly amount for ':monthly?'Monthly amount for ':'Amount for ')+l.label,yearly?'/yr':monthly?'/mo':'',l.status==='mine'?(yearly?l.billed:l.amount):null):'';
     const arrangement=l.id==='cost:waste'?button('View arrangement','safetyItem','comp:waste'):'';
-    return '<div class="ml-row is-'+l.status+'" data-row="'+esc(l.id)+'">'+thumb(l,key)+'<span class="ml-row-text"><strong>'+esc(name)+'</strong>'+(detail?'<em>'+esc(detail)+'</em>':'')+'<small>'+sub(l,inTreatment)+'</small>'+linked+'</span><b>'+esc(figure(l,per))+'</b><span class="ml-meta">'+chips+'<span class="ml-acts">'+own+edit+arrangement+'</span></span>'+form+'</div>';
+    return '<div class="ml-row is-'+l.status+'" data-row="'+esc(l.id)+'">'+thumb(l,key)+'<span class="ml-row-text"><strong>'+esc(name)+'</strong>'+(detail?'<em>'+esc(detail)+'</em>':'')+'<small>'+(order?orderSub(order,l):sub(l,inTreatment))+'</small>'+linked+'</span><b>'+esc(figure(l,per))+'</b><span class="ml-meta">'+chips+'<span class="ml-acts">'+own+edit+arrangement+'</span></span>'+form+'</div>';
   }
   function cta(text,actions){return '<section class="ml-cta"><p>'+esc(text)+'</p><div>'+actions+'</div></section>';}
   function ledger(g){
@@ -152,7 +164,7 @@
     const lead=monthly?'Recurring bills to keep your practice open. Edit any amount anytime.':'Simple opening estimates · Edit any amount anytime';
     const counts=[b.estimated?b.estimated+' estimated':'',b.mine?b.mine+' yours':'',b.missing?b.missing+' to add':''].filter(Boolean).join(' · ');
     const hero='<div class="ml-summary">'+donut(groups.map(x=>({amount:x.total,color:x.color})),pane)+'<div><span class="ml-eyebrow">'+(monthly?'Monthly overhead':'To open')+'</span><h2>'+head+'</h2><p>'+esc(lead)+'</p>'+(counts?'<p class="ml-counts">'+esc(counts)+'</p>':'')+'</div></div>';
-    const categories = groups.map(group => [group.key, ['skincare','equipment'].includes(group.key)?(TITLES[pane][group.key]?.[0] || group.label):group.chapter?.label || group.label]);
+    const categories = groups.map(group => [group.key, {skincare:'Skincare',equipment:'Equipment'}[group.key] || group.chapter?.label || group.label]);
     if (cons.length) categories.push(['consumables', 'Consumables']);
     if (!categories.some(([key]) => key === categoryByPane[pane])) categoryByPane[pane] = '';
     const selected = categoryByPane[pane];
@@ -174,7 +186,7 @@
         const pk=key+'-'+part.key, rows=part.lines.map(id=>group.lines.find(l=>l.id===id)).filter(Boolean), m=rows.length;
         const what=part.kind==='treatment'?[rows[0]&&rows[0].item&&rows[0].item.kind,m+' '+(m===1?'purchase':'purchases')]:['Shared by your treatments',m+' '+(m===1?'purchase':'purchases')];
         return '<details class="ml-part" data-ledger-group="'+esc(pk)+'"'+(isOpen(pk,true)?' open':'')+'><summary><span class="ml-p-name"><strong>'+esc(part.label)+'</strong><small>'+esc(what.filter(Boolean).join(' · '))+'</small></span><b>'+(part.total?esc(whole(part.total)+(part.estimated?' est.':'')):'')+'</b><span class="ml-chev" aria-hidden="true"></span></summary>'+rows.map(l=>row(l,group.key,monthly,part.kind==='treatment')).join('')+'</details>';
-      }).join(''):group.lines.map(l=>row(l,group.key,monthly)).join('');
+      }).join(''):group.lines.map(l=>row(l,group.key,monthly)).join('')+(group.key==='skincare'&&!monthly&&ui.host.canWrite()?'<button type="button" class="ml-add-line" data-cx="addSkincareLine">+ Add a skincare line</button>':'');
       if(monthly){
         const source=sourceOf(group.key);
         return '<details class="ml-group ml-monthly-group" data-ledger-group="'+esc(key)+'"'+(isOpen(key,false)?' open':'')+'><summary>'+categoryThumb(group.key)+'<span class="ml-g-title"><strong>'+esc(title)+'</strong>'+(lead?'<small>'+esc(lead)+'</small>':'')+'</span>'+sum+'<span class="ml-chev" aria-hidden="true"></span></summary><div class="ml-card">'+body+(source?'<div class="ml-monthly-source">'+sourceLink(source,'View source in your plan')+'</div>':'')+'</div></details>';
@@ -194,7 +206,7 @@
     const review=write&&r.canReview&&!r.current?button('Mark numbers reviewed','review',r.rev):'';
     const end=monthly
       ? cta('See how many patients cover these bills',(write?button('+ Add a bill','newLedgerCost','monthly'):'')+review+'<button class="cx-button primary" data-cx="moneyNext" data-id="profits">Open Profits →</button>')
-      : cta('Add your own opening cost or continue',(write?button('+ Add a cost','newLedgerCost','setup'):'')+review+'<button class="cx-button primary" data-cx="moneyNext" data-id="monthly">Next: Monthly →</button>');
+      : cta('Add your own opening cost or continue',(write?button('+ Add a cost','newLedgerCost','setup')+(b.groups.some(x=>x.key==='skincare')?'':button('+ Add a skincare line','addSkincareLine','')):'')+review+'<button class="cx-button primary" data-cx="moneyNext" data-id="monthly">Next: Monthly →</button>');
     const budget=monthly?'':'<button class="ml-secondary" data-act="plan-capital">Opening budget · '+(g.money.capital===null?'Add amount':esc(currency(g.money.capital)))+'</button>';
     settle();
     return '<section>'+hero+filters+foldAll+list+(consumables?'<p class="ml-variable-label">Costs that depend on your visits</p>'+consumables:'')+budget+end+'</section>';
@@ -531,8 +543,9 @@
   };
   ui.actions.openingCost=id=>{
     const inventory=ui.G.selectInventorySummary(ui.guide());
-    const item=inventory?.items.find(i=>i.id===id);
+    const item=inventory?.items.find(i=>i.id===id) || inventory?.orders?.find(i=>i.id===id);   // Build 250: orders are their own list
     if(!item)return;
+    if(item.order)return orderSheet(item);
     const figure=item.provided?'Provided by '+item.provided.label:item.owned?'Owned · $0':item.amount===null?'Amount needed':currency(item.amount)+(item.evidence==='estimate'?' est.':'');
     const brand=id.startsWith('vision:brand:');
     const amount=brand?'<div class="ml-order-hero"><img src="/images/money/skincare.webp" alt="Illustration of professional skincare"><div><strong>Professional opening order</strong><p>'+esc(figure)+'</p><small>Use your supplier’s actual quote. Product choices are not orders.</small></div></div>':'<p>'+esc(figure)+'</p>';
@@ -567,6 +580,64 @@
       form.addEventListener('change',showSource);
       showSource();
     }
+    return sheet;
+  };
+  /* Build 250: one opening order per skincare brand (the founder approved the saved budget, December 13, test only).
+     Her budget, the supplier's quote and what she paid are three things, kept apart: the engine counts the quote, else
+     her budget, else listed prices, else nothing (unknown is never $0). A budget is not an order: nothing is marked
+     ordered, received or owned here. Words only; every figure is the engine's. */
+  const shortDay=d=>d?new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
+  function orderSheet(item){
+    const g=ui.guide(), o=item.order, row=g.money.board.setup.groups.flatMap(x=>x.lines).find(l=>l.sourceEntityId===item.id), paid=row?.openingOrder?.paid||0;
+    const write=ui.host.canWrite()&&!item.paid, figure=item.amount===null?'Amount needed':currency(item.amount)+(item.evidence==='estimate'?' est.':'');
+    const said=o.quote!=null?'The supplier’s quote counts.':o.budget!=null?'Your budget counts until you have a quote.':o.listed?'Listed prices of your picks count until you add a budget or a quote.':'Add your budget or the supplier’s quote.';
+    const hero='<div class="ml-order-hero"><img src="/images/money/skincare.webp" alt="Illustration of professional skincare"><div><strong>Professional opening order</strong><p>'+esc(figure)+'</p><small>'+esc(said)+'</small></div></div>';
+    const tile=(label,value)=>'<span><small>'+esc(label)+'</small><b>'+esc(value==null?'Not yet':currency(value))+'</b></span>';
+    const figs='<div class="ml-order-figs">'+tile('Your budget',o.budget)+tile('Supplier quote',o.quote)+tile('Paid',paid||null)+'</div>';
+    const products=o.products.length?'<details class="ml-order-list"><summary>'+esc(o.products.length+' '+(o.products.length===1?'pick':'picks')+' from Services')+'</summary><ul>'+o.products.map(p=>'<li><span>'+esc(p.name)+'</span><small>'+esc(p.owned?'You own this':p.separate?'Bought on its own':'In this order')+'</small></li>').join('')+'</ul></details>':'';
+    const t=o.terms||null, how=t&&(t.account||t.hint)?'<details class="ml-order-list"><summary>How to order</summary>'+(t.account?'<p>'+esc(t.account)+'</p>':'')+(t.hint?'<p>'+esc(t.hint)+'</p>':'')+(t.source?'<p>'+ui.link(t.source,'Their page')+(t.checkedOn?' <small>Checked '+esc(shortDay(t.checkedOn))+'</small>':'')+'</p>':'')+'</details>':'';
+    const ask=o.quote==null&&!o.listed?'<p class="ml-order-ask">Ask '+esc(o.name)+' for professional pricing, then add the quote here.</p>':'';
+    const info=hero+figs+ask+products+how;
+    if(!write)return ui.sheet(o.label,info);
+    const sheet=ui.form(o.label,info+'<div class="ml-order-fields">'+field('Your budget ($)','budget',o.budget??'','type="number" min="0" max="1000000" step=".01" inputmode="decimal"')+field('Supplier quote ($)','price',o.quote??'','type="number" min="0" max="1000000" step=".01" inputmode="decimal"')+'</div>'+
+      '<p class="ml-order-acts"><button type="button" class="ml-link" data-order-pay>Record a payment</button>'+(o.manual&&!o.inVision&&!paid?' <button type="button" class="ml-link" data-order-remove>Remove this line</button>':'')+'</p>','Save',f=>{
+      const n=k=>f.get(k)===''?null:Number(f.get(k));
+      ui.host.editInventory(item.id,{budget:n('budget'),confirmedPrice:n('price')});
+    });
+    sheet.querySelector('[data-order-pay]').onclick=()=>ui.host.closeThen(sheet,()=>payOrder(o));
+    const remove=sheet.querySelector('[data-order-remove]');
+    if(remove)remove.onclick=()=>ui.host.closeThen(sheet,()=>{ui.host.editInventory(item.id,{remove:true});ui.host.refresh();});
+    return sheet;
+  }
+  /* A payment toward an order: part of it, or the whole order. It goes to her receipts; Undo takes it back. */
+  function payOrder(o){
+    const receiptId='pay-'+crypto.randomUUID(), line='inv:'+o.id;
+    const sheet=ui.form('Payment to '+o.name,field('Amount paid ($)','value','','type="number" min=".01" max="1000000" step=".01" inputmode="decimal" required')+
+      ui.pills('This payment is','settles',[['part','Part of the order'],['whole','The whole order']],'part'),'Save payment',f=>{
+      if(ui.guide().money.verified.receipts.filter(r=>r.expense===line).length>=12){ui.host.toast('This order already has 12 recorded payments. Your existing receipts are saved.');return false;}
+      const amount=Number(f.get('value')), whole=f.get('settles')==='whole';
+      ui.undoable('Payment saved for '+o.label,p=>ui.G.payCost(p,ui.K,line,{id:receiptId,amount,on:ui.host.today(),settles:whole}));
+    });
+    return sheet;
+  }
+  /* Add a skincare line in Money: one of the professional lines we know, or one she names. Her budget is optional. */
+  const lineSlug=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60);
+  ui.actions.addSkincareLine=()=>{
+    const have=new Set((ui.guide().openingOrders||[]).map(o=>o.id));
+    const known=(ui.K.brands||[]).filter(b=>b.kind==='skincare'&&!have.has('vision:brand:'+b.id)).map(b=>[b.id,b.name]);
+    const sheet=ui.form('Add a skincare line',ui.pills('Brand','brand',[...known,['other','Another brand']],known[0]?.[0]||'other')+
+      '<div data-line-name>'+field('Brand name','name','','type="text" maxlength="60" autocomplete="off"')+'</div>'+
+      field('Your opening budget ($), optional','budget','','type="number" min="0" max="1000000" step=".01" inputmode="decimal"')+
+      '<p class="ml-order-ask">A budget is a plan, not an order. Add the supplier’s quote when you have it.</p>','Add line',f=>{
+      const other=f.get('brand')==='other', name=String(f.get('name')||'').trim(), budget=f.get('budget')===''?null:Number(f.get('budget'));
+      const id=other?'custom:line-'+lineSlug(name):'vision:brand:'+f.get('brand');
+      if(other&&!lineSlug(name)){ui.host.toast('Type the brand name first.');return false;}
+      ui.host.editInventory(id,{manual:true,...(other?{name}:{}),...(budget!=null&&budget>0?{budget}:{})});
+      folds.set('setup-skincare',true);keepFolds();
+    });
+    const form=sheet.querySelector('form');
+    const show=()=>{const other=form.elements.brand.value==='other';form.querySelector('[data-line-name]').hidden=!other;form.elements.name.required=other;};
+    form.addEventListener('change',show);show();
     return sheet;
   };
   ui.actions.newLedgerCost=id=>{

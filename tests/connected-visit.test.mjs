@@ -258,7 +258,7 @@ test('Money by milestone: every line sits under the milestone it comes from, own
   const base=lockedMenu(menu(vision(),{single:65}));
   const g=guide(base,{answers:A({owned:['chair'],region:'Rhode Island'})}), b=g.money.board;
   for (const pane of ['setup','monthly']) {
-    const keys=b[pane].groups.map(x=>x.key), order=['services','business','space','vendors','digital','owned','mine','other'];
+    const keys=b[pane].groups.map(x=>x.key), order=['skincare','equipment','services','business','space','vendors','digital','owned','mine','other'];
     assert.deepEqual(keys, order.filter(k=>keys.includes(k)), pane+': milestone order');
     assert.ok(b[pane].groups.every(x=>x.label!=='From My Milestone'), pane+': never a generic milestone');
     const shown=b[pane].groups.flatMap(x=>x.lines.map(l=>l.id));
@@ -273,7 +273,7 @@ test('Money by milestone: every line sits under the milestone it comes from, own
   assert.deepEqual([line('setup','need:light').ownable, line('setup','need:light').need, line('setup','need:chair').ownable, line('setup','need:skincare').ownable], [true, 'light', false, false]);
   const owned=guide(G.setBuy(base,K,'light',{status:'owned'},D),{answers:A({owned:['chair'],region:'Rhode Island'})}).money.board;
   assert.ok(owned.setup.groups.find(x=>x.key==='owned').lines.some(l=>l.id==='need:light' && l.amount===0));
-  assert.deepEqual([line('setup','need:skincare').group, line('setup','need:skincare').note, line('setup','need:skincare').status], ['services', 'First time purchase', 'estimate']);
+  assert.deepEqual([line('setup','need:skincare').group, line('setup','need:skincare').note, line('setup','need:skincare').status], ['skincare', 'First time purchase', 'estimate'], 'Build 250: her skincare line is in Professional skincare');
   assert.equal(line('setup','cost:business-registration').group, 'business');
   assert.equal(line('setup','cost:location-deposit').group, 'space');
   assert.equal(line('monthly','cost:insurance').group, 'business');
@@ -485,7 +485,8 @@ const withHydro = (offering) => {
   if (offering) p = G.setOffering(p, K, offering, D);
   return G.completeMenu(p, K, D);
 };
-const servicesGroup = g => g.money.board.setup.groups.find(x => x.key === 'services');
+// Build 250: what Services brings is in Professional skincare, Treatment equipment and For your services.
+const servicesGroup = g => ({ lines: g.money.board.setup.groups.filter(x => ['skincare', 'equipment', 'services'].includes(x.key)).flatMap(x => x.lines) });
 
 test('the device rule: picked in Services only, the machine is a wish and To open does not count it', () => {
   const g = guide(withHydro(null)), n = g.shop.needs.find(x => x.id === 'hydro');
@@ -503,11 +504,13 @@ test('the device rule: a treatment of that kind on her menu counts the machine s
   assert.ok(line.amount > 0 && line.source.url && line.source.checkedOn, 'an estimate always has its source and its day');
   assert.deepEqual([line.item.product, line.item.maker, line.item.pick, line.item.buy], [rec.product, rec.vendor.split(' / ')[0], 'menu', 'one-time']);
   assert.deepEqual(line.neededFor, ['Glownar'], 'needed for the treatment that uses it, not every facial');
-  // Services splits per treatment, then what the service's treatments share; the engine adds each part up.
-  assert.equal(group.parts[0].label, 'Glownar');
-  assert.deepEqual(group.parts[0].lines, [line.id]);
-  assert.equal(group.parts.reduce((s, p) => s + p.total, 0).toFixed(2), group.total.toFixed(2));
-  assert.equal(group.chapter.number, '01');
+  // Treatment equipment (Build 250; it was Services) splits per treatment, then what the service's treatments share; the engine adds each part up.
+  const equip = g.money.board.setup.groups.find(x => x.key === 'equipment');
+  assert.equal(equip.label, 'Treatment equipment');
+  assert.equal(equip.parts[0].label, 'Glownar');
+  assert.deepEqual(equip.parts[0].lines, [line.id]);
+  assert.equal(equip.parts.reduce((s, p) => s + p.total, 0).toFixed(2), equip.total.toFixed(2));
+  assert.equal(equip.chapter.number, '01');
   // It is counted in her opening money like any listed price.
   assert.ok(g.money.lines.some(x => x.id === 'hydro'));
 });

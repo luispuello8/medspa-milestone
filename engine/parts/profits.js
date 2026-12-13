@@ -65,7 +65,9 @@
     const needs = new Map(t.arr(guide.shop && guide.shop.needs).map(n => [n.id, n]));
     const offeringName = new Map(t.arr(guide.vision && guide.vision.offerings).map(o => [o.id, o.label || o.name || '']));
     const serviceName = new Map(t.arr(c.k.services).map(s => [s.id, s.name]));
-    const CHAPTER = { services: { number: '01', label: 'Services' } };
+    const CHAPTER = { services: { number: '01', label: 'Services' }, skincare: { number: '01', label: 'Services' }, equipment: { number: '01', label: 'Services' } };
+    // Build 250: her opening orders, one per skincare brand (the inventory part reads them).
+    const orders = new Map(t.arr(guide.openingOrders).map(o => [o.id, o]));
     const estimates = t.obj(money.sourced), lineEstimates = t.obj(estimates.lines), neededFor = t.obj(money.neededFor);
     const kinds = new Map(t.arr(c.k.costs).map(d => [d.id, d]));
     // A compliance item that is not a roadmap step (Service Safety, such as supervision) belongs to Business.
@@ -74,7 +76,16 @@
 
     function groupOf(line) {
       if (line.from === 'you') return 'mine';
-      if (line.from === 'services') return 'services';
+      /* Build 250: what Services brings is in two cards, as in the approved mockup: Professional skincare (each brand's
+         opening order and the products bought apart from one) and Treatment equipment (machines and tools). Supplies and
+         anything else stay "For your services". */
+      if (line.from === 'services') {
+        if (line.openingOrder) return 'skincare';
+        const rec = line.sourceEntityId && t.obj(t.obj(guide.openingInventory).records)[line.sourceEntityId], need = line.need && needs.get(line.need);
+        if ((need && need.group === 'skincare') || (!need && rec && rec.group === 'products')) return 'skincare';
+        if ((need && need.group === 'devices') || (!need && rec && rec.group === 'gear')) return 'equipment';
+        return 'services';
+      }
       for (const task of t.arr(line.tasks)) if (tileOfTask(task)) return tileOfTask(task);
       if (byCost[line.id]) return byCost[line.id];
       const need = line.need && needs.get(line.need);
@@ -107,12 +118,24 @@
           : line.note === 'sink-install-needed' ? 'You pay to install the sink at ' + sp.label + '. Add the quote when you have it'
           : 'From ' + sp.label + (sp.termsOn ? ', terms saved ' + sp.termsOn : '');
       }
+      /* Build 250: an opening order's row is its whole figure (the quote, else her budget, else the listed prices of its
+         products), with what she paid toward it beside it: a deposit never makes the order look smaller. */
+      const order = line.openingOrder ? orders.get(line.openingOrder) : null;
+      let orderRow = null;
+      if (order) {
+        const planned = t.obj(money.expenses)[line.id] || {};
+        const paid = t.cents(t.arr(planned.payments).reduce((s, p) => s + p.amount, 0)) || (order.paidInFull || 0);
+        if (line.partialPayment && planned.amount !== null && planned.amount > paid) { amount = planned.amount; status = 'mine'; evidence = planned.evidence; }
+        orderRow = { id: order.id, brand: order.brand, name: order.name, budget: order.budget, quote: order.quote, paid: paid, remaining: planned.amount !== null && planned.amount !== undefined ? t.cents(Math.max(0, planned.amount - paid)) : null,
+          listed: order.listed, manual: order.manual, inVision: order.inVision, status: order.status, receivedOn: order.receivedOn, terms: order.terms,
+          products: order.products.map(p => ({ id: p.id, name: p.name, owned: p.owned, separate: p.separate, estPrice: p.estPrice })) };
+      }
       const n = line.need ? needs.get(line.need) : null;
       // A machine one treatment on her menu brings is needed for that treatment, not for every treatment of its service.
       const forMenu = n && n.viaMenu ? offeringName.get(n.menuOffering) || '' : '';
       return { ...(line.sourceEntityId?{sourceEntityId:line.sourceEntityId,sourceKind:'inventory_item'}:{}), id: line.id, label: line.label, amount: amount, billed: billed, status: status, evidence: evidence, note: note, source: source, cadence: line.cadence, need: line.need || '', ownable: ownable(line, status), ownedFrom: ownedFrom(line, status),
         per: line.per || '', neededFor: forMenu ? [forMenu] : t.arr(neededFor[line.id]).slice(), addable: !!line.addable,
-        remaining: line.partialPayment ? line.remaining : null, item: itemOf(line, n, status, pane), fromSpace: sp ? sp.id : '', conflict: !!line.conflict };
+        remaining: orderRow ? null : line.partialPayment ? line.remaining : null, item: itemOf(line, n, status, pane), fromSpace: sp ? sp.id : '', conflict: !!line.conflict, ...(orderRow ? { openingOrder: orderRow } : {}) };
     }
     /* What a line is, for its picture and its words (Build 103). Read from the need; nothing is decided here. */
     function itemOf(line, n, status, pane) {
@@ -169,13 +192,13 @@
       const rows = lines.map(l => { const r = row(l, pane); return Object.assign(r, { group: r.status === 'owned' ? 'owned' : groupOf(l), _line: l }); });
       // The milestone groups follow the chapter order in the guide (04 to 07), so a rename or a reorder there is the only edit.
       const inOrder = t.arr(t.obj(t.obj(c.k.connect).roadmap).tiles).map(x => x.id).filter(id => TILES.indexOf(id) >= 0);
-      const order = ['services'].concat(inOrder.length === TILES.length ? inOrder : TILES, ['owned', 'mine', 'other']);
+      const order = ['skincare', 'equipment', 'services'].concat(inOrder.length === TILES.length ? inOrder : TILES, ['owned', 'mine', 'other']);
       const groups = order.map(key => {
         const inGroup = rows.filter(r => r.group === key);
         if (!inGroup.length) return null;
-        const parts = key === 'services' && pane === 'setup' ? partsOf(inGroup) : null;
+        const parts = (key === 'services' || key === 'equipment') && pane === 'setup' ? partsOf(inGroup) : null;
         inGroup.forEach(r => { delete r.group; delete r._line; });
-        const label = TILES.indexOf(key) >= 0 ? 'From ' + (chapters[key] || key) + ' milestone' : key === 'services' ? 'From Services' : key === 'owned' ? (inGroup.every(r => r.ownedFrom === 'suite') ? 'Your suite provides' : inGroup.some(r => r.ownedFrom === 'suite') ? 'You own or your suite provides' : 'You already own') : key === 'mine' ? 'Added by you' : pane === 'setup' ? 'Other opening costs' : 'Other monthly bills';
+        const label = TILES.indexOf(key) >= 0 ? 'From ' + (chapters[key] || key) + ' milestone' : key === 'services' ? 'From Services' : key === 'skincare' ? 'Professional skincare' : key === 'equipment' ? 'Treatment equipment' : key === 'owned' ? (inGroup.every(r => r.ownedFrom === 'suite') ? 'Your suite provides' : inGroup.some(r => r.ownedFrom === 'suite') ? 'You own or your suite provides' : 'You already own') : key === 'mine' ? 'Added by you' : pane === 'setup' ? 'Other opening costs' : 'Other monthly bills';
         const chapter = CHAPTER[key] || (chapterOf[key] ? { number: chapterOf[key].number, label: chapterOf[key].label } : null);
         return Object.assign({ key: key, label: label, chapter: chapter, total: t.cents(inGroup.reduce((s, r) => s + (r.amount || 0), 0)), estimated: inGroup.filter(r => r.status === 'estimate').length, missing: inGroup.filter(r => r.status === 'missing').length, lines: inGroup }, parts ? { parts: parts } : {});
       }).filter(Boolean);

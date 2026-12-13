@@ -77,6 +77,9 @@
   const COST_ID = /^cost:[a-z][a-z0-9-]{1,40}$/;
   const MINE_ID = /^mine:[1-9][0-9]{0,2}$/;
   const NEED_MONTHLY_ID = /^need:[a-z0-9][a-z0-9-]{0,40}:monthly$/;
+  /* Build 250: the Money line of an opening order for one skincare brand (the inventory part keeps the order). Her
+     budget and the supplier's quote live on the order; what she paid toward it lives here, as every payment does. */
+  const ORDER_LINE_ID = /^inv:(vision:brand:brand:[a-z0-9][a-z0-9-]{0,50}|custom:line-[a-z0-9][a-z0-9-]{0,59})$/;
   const PAYMENT_ID = /^[a-z0-9][a-z0-9:_-]{0,60}$/;
   const CADENCES = ['once', 'monthly', 'annual'];
   const ORIGINS = ['milestone', 'services', 'foundation', 'you'];
@@ -103,6 +106,8 @@
     let mine = 0;
     Object.keys(input).slice(0, 120).forEach(id => {
       const isMine = MINE_ID.test(id), isNeed = NEED_MONTHLY_ID.test(id);
+      // Build 250: an opening order's line keeps its payments and nothing else.
+      if (ORDER_LINE_ID.test(id)) { const paid = cleanPayments(t.obj(input[id]).payments, t); if (paid.length) costs[id] = t.obj(input[id]).settled === true ? { payments: paid, settled: true } : { payments: paid }; return; }
       if (!isMine && !isNeed && !COST_ID.test(id)) return;
       if (isMine && ++mine > MAX_MINE) return;
       const e = t.obj(input[id]), out = {};
@@ -387,8 +392,12 @@
       // Build 126: an order placed for her whole skincare line already pays for its products. A product keeps a row of
       // its own only when she gave it a price herself, so the same bottles are never counted twice.
       const lineOrder=records.some(r=>r.id==='delivery:skincare');
+      /* Build 250: so does the opening order of its own brand. A product in an order has no row of its own; one she
+         owns, quoted or paid for apart from the order keeps its row. Each order is one line, below. */
+      const orders=t.arr(guide.openingOrders), inOrder=new Set(orders.flatMap(o=>o.products.filter(p=>!p.separate && !p.owned).map(p=>p.id)));
       for(const item of records){
         if(lineOrder && item.group==='products' && item.id.startsWith('vision:') && item.confirmedPrice===null && !item.paid)continue;
+        if(ORDER_LINE_ID.test('inv:'+item.id) || (inOrder.has(item.id) && item.confirmedPrice===null && !item.paid && !item.owned))continue;
         const existing=!used.has(item.need) && previous.get(item.need);
         if(existing)used.add(item.need);
         const line=existing?{...existing}:{id:'inv:'+item.id,need:'',cost:'',cadence:'once',from:item.group==='products'?'services':'milestone',
@@ -406,6 +415,22 @@
         }
         // Build 153: content creation gear belongs with telling people you are open (Booking & Opening).
         if(!line.tasks.length)line.tasks=[item.group==='products'?'step:sup-order':item.group==='content'?'step:open-announce':'step:room-own'];
+        setupLines.push(line);
+      }
+      /* Build 250: one line per opening order. The supplier's quote counts when there is one, else her budget, else the
+         listed prices of the products in it when every one has a price that can be checked; otherwise it needs an amount
+         (unknown is never zero). What she paid toward it is kept with the line, and an order she said was paid in full
+         (before payments were kept) reads paid. An order the whole-line order already counts has no line of its own. */
+      for(const o of orders){
+        if(o.coveredBy)continue;
+        const id=o.line, entry=t.obj(slice[id]);
+        const base={id,need:'',cost:'',label:o.label,from:'services',cadence:'once',refundable:false,job:'',tasks:['step:sup-order'],services:[o.service].filter(Boolean),
+          sourceKind:'inventory_item',sourceEntityId:o.id,openingOrder:o.id};
+        const figure=o.paidInFull!==null?null:o.quote!==null?{amount:o.quote,kind:'quote'}:o.budget!==null?{amount:o.budget,kind:'allowance'}:null;
+        const listed=o.listed?{amount:o.listed.amount,evidence:'listed',source:o.listed.source,sourceUrl:o.listed.sourceUrl,checkedOn:o.listed.checkedOn}:null;
+        const line=o.paidInFull!==null && !t.arr(entry.payments).length?Object.assign(entryLine(base,{},null,t,asOf),{amount:o.paidInFull,evidence:'paid',state:'paid',paid:o.paidInFull,remaining:0})
+          :entryLine(base,Object.assign({},figure||{},{payments:entry.payments,settled:entry.settled}),listed,t,asOf);
+        if(!figure && !listed && line.amount===null && !line.paid)line.note='needs-a-price';
         setupLines.push(line);
       }
     }
@@ -500,7 +525,9 @@
 
   const isNeedMonthly = (ctx, id) => typeof id === 'string' && NEED_MONTHLY_ID.test(id) && ctx.tools.arr(ctx.knowledge.needs).some(n => 'need:' + n.id + ':monthly' === id);
   const isCost = (ctx, id) => typeof id === 'string' && ((COST_ID.test(id) && ctx.tools.arr(ctx.knowledge.costs).some(c => c.id === id)) || isNeedMonthly(ctx, id));
-  const entryOf = (ctx, id) => { const costs = ctx.slice.costs || (ctx.slice.costs = {}); return costs[id] || (isCost(ctx, id) ? (costs[id] = {}) : null); };
+  // Build 250: an opening order's line takes payments (G.payCost, G.unpayCost) and nothing else: its budget and quote are on the order.
+  const isOrderLine = (ctx, id) => typeof id === 'string' && ORDER_LINE_ID.test(id) && !!ctx.tools.obj(ctx.tools.obj(ctx.plan.ext).inventory).records && !!ctx.plan.ext.inventory.records[id.slice(4)];
+  const entryOf = (ctx, id, order) => { const costs = ctx.slice.costs || (ctx.slice.costs = {}); if (ORDER_LINE_ID.test(String(id)) && !(order && isOrderLine(ctx, id))) return null; return costs[id] || (isCost(ctx, id) || (order && isOrderLine(ctx, id)) ? (costs[id] = {}) : null); };
 
   const commands = {
     /* Her number for a cost: G.setCost(plan, K, id, { amount, kind: 'quote' | 'allowance' }, asOf).
@@ -527,7 +554,7 @@
        planned amount. Without it the cost is part paid, and what is outstanding is kept. */
     payCost(ctx, id, payment) {
       if (isNeedMonthly(ctx,id) && (!payment || payment.settles !== true)) return;
-      const t = ctx.tools, e = entryOf(ctx, id), p = t.obj(payment), value = t.amount(p.amount); if (!e || value === null || value <= 0) return;
+      const t = ctx.tools, e = entryOf(ctx, id, true), p = t.obj(payment), value = t.amount(p.amount); if (!e || value === null || value <= 0) return;
       const list = t.arr(e.payments), key = typeof p.id === 'string' && PAYMENT_ID.test(p.id) ? p.id : 'p' + (list.length + 1);
       const kept = { id: key, amount: value }; if (t.isDate(p.on)) kept.on = p.on;
       const at = list.findIndex(x => x.id === key);

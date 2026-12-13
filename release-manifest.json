@@ -16,6 +16,40 @@
   },
   "builds": [
     {
+      "build": 250,
+      "date": "2026-12-13",
+      "by": "Claude",
+      "engine": "1.8.54",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "One opening order per skincare brand in Money",
+      "review": "founder",
+      "whatsNew": [
+        "Each skincare brand she picked in Services gets one opening order in Money, under Professional skincare. Her products from that brand are counted inside it, once.",
+        "An order keeps three amounts apart: her budget, the supplier quote and what she paid. A payment never makes the order cost less.",
+        "She can add a skincare line from Money, one of our brands or her own, with an optional budget.",
+        "A product she buys on its own or already owns is not counted in the order. A starter bundle or a single product keeps its own row.",
+        "If she changes her vision, a quote, a payment or a line she added stays. A budget alone waits until the brand comes back.",
+        "An order with no budget, quote or checked listed prices says No budget or quote yet. It never counts as zero.",
+        "A budget never marks anything ordered, received or owned. Orders stay off her list of things she has and where they are.",
+        "Treatment equipment has its own card. Plan format 17, saved only once she gives a budget, adds a line or pays toward an order."
+      ],
+      "known": [
+        "Not checked on a real phone.",
+        "Most of our library prices are retail prices for reference, so most orders show No budget or quote yet until she adds one.",
+        "Two older screen walks (opening-inventory and suite-provides-spot) fail on Build 249 and Build 250 alike; they test screens that changed before this build.",
+        "No supplier follow-up task per brand yet, and no order size chooser.",
+        "Existing library and Field Kit limitations from Build 246 are unchanged."
+      ],
+      "toTest": [
+        "Open Money, To open, on a phone. Open Professional skincare. Check one row per brand and that your Services picks are inside it.",
+        "Tap a brand row. Add a budget, then a supplier quote. Check the total moves once, by the difference.",
+        "Tap Record a payment and save part of the order. Check the total does not change and the payment is in Receipts.",
+        "Tap Add a skincare line. Add a brand with a budget, then one of your own.",
+        "Remove a product from your vision in Services. Check an order with a quote or a payment is still in Money."
+      ]
+    },
+    {
       "build": 249,
       "date": "2026-12-13",
       "by": "ChatGPT (PR #118), reconciled with Build 248 and integrated by Claude",
