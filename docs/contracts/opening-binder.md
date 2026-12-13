@@ -151,6 +151,12 @@ the full app does, like the Opening Plan entry did.
   draws it already open on a redraw, so nothing replays. A page shows the chapter's number, name, one line and state,
   from the same model, hidden from screen readers. Nothing is saved. With "reduce motion" on, nothing moves.
   The look (angles, timing, the three ring holes) is in `road-suite.css` under "Build 244".
+- **A ring binder at every size (Build 246):** Luis, December 13, on a phone: "mobile needs to be fixed it looks
+  not like a binder". The boards stop 12px short of the right edge so nine chapter tabs (`.bn-tabs`, one `<i>`
+  per chapter, numbered 1 to 9) stick out; the open chapter's tab lights (`is-on`, set by `mark` on a turn and on a
+  redraw). Three rings (`.bn-rings`) hold the pages when the cover is open. The front board has a stitched edge and
+  two rivets. On a phone (under 900px) the binder stands upright, about 4 by 5, with the note, Export PDF and Share
+  PDF beside it; on a computer the Build 244 size stays. All of it is aria-hidden and nothing is saved.
 - **A page in the PDF:** `pdf()` in `public/binder.js`. Page ids are letters only (`bnmoney`), because the contents
   page finds a chapter's page number by its id.
 - **Anything to save:** a new saved field. It needs Luis's yes first.

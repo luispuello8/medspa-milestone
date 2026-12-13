@@ -19,6 +19,11 @@
    number, name and state for the eye only (aria-hidden), and nothing about it is saved. A redraw draws the book
    already open (ui.binderBook, called by my-suite.js), so a tick or a visit to another tab never replays a turn.
 
+   Build 246: it reads as a ring binder at every size (the founder, on a phone: "it looks not like a binder"). Nine
+   chapter tabs stick out past the boards and the one for the open chapter lights (`mark`); three rings hold the
+   pages. On a phone it stands upright with Export and Share beside it (road-suite.css, "Build 246"). All of it is
+   for the eye only (aria-hidden). If a chapter opens some other way than a tap on its heading, the book follows.
+
    The one existing precheck it runs is the inventory sync the Today cards already run on each draw.
    To add a link under a chapter: one entry in GO. To change what a chapter holds: public/binder.js. */
 (function (ui) {
@@ -63,19 +68,23 @@
   let now='', pages=new Map();
   const pageOf=p=>'<b>'+p.no+'</b><strong>'+esc(p.title)+'</strong><p>'+esc(p.about)+'</p>'+(p.state?'<i'+(p.ok?' class="is-ok"':'')+'>'+esc(p.state)+'</i>':'');
   // A fresh draw: the book is drawn as it should lie, with no movement. `lead` is a chapter a link asked for.
+  // The tab of the chapter the book lies open on.
+  const mark=book=>{for(const tab of book.querySelectorAll('[data-tab]'))tab.classList.toggle('is-on',tab.dataset.tab===now);};
   ui.binderBook=(root,open,lead)=>{
     const book=root.querySelector('[data-binder-book]');
     if(!book)return;
+    if(book._turn){const was=book._turn;book._turn=null;was.cancel();book.querySelector('[data-binder-leaf]').hidden=true;}
     now=lead&&open.includes(lead)?lead:open.includes(now)?now:(open[open.length-1]||'');
     book.classList.toggle('is-open',!!now);
     book.querySelector('[data-binder-page]').innerHTML=now?pages.get(now)||'':'';
+    mark(book);
   };
   function turn(to){
     const book=document.querySelector('#stage [data-binder-book]');
     if(!book||to===now)return;
     const page=book.querySelector('[data-binder-page]'), leaf=book.querySelector('[data-binder-leaf]'), from=now, order=window.MMBinder.parts;
     if(book._turn){const was=book._turn;book._turn=null;was.cancel();page.innerHTML=pages.get(from)||'';}
-    now=to;leaf.hidden=true;
+    now=to;leaf.hidden=true;mark(book);
     if(!to){book.classList.remove('is-open');return;}                      // the last chapter closed: the cover shuts
     const next=pages.get(to)||'';
     if(!from){page.innerHTML=next;book.classList.add('is-open');return;}  // the cover opens on her chapter
@@ -98,12 +107,25 @@
       turn(part.open?id:now===id?(open[open.length-1]||''):now);
     },0);
   },true);
+  // A chapter that opens or shuts some other way (find in page, a script): the book follows, with no movement.
+  // It waits a moment so a tap's own turn, above, always goes first.
+  document.addEventListener('toggle',event=>{
+    if(!event.target.matches?.('#stage [data-binder] details.bn-part'))return;
+    setTimeout(()=>{
+      const root=document.querySelector('#stage [data-binder]');
+      if(!root)return;
+      const open=[...root.querySelectorAll('details.bn-part[open]')].map(el=>el.dataset.binderPart);
+      if(now?!open.includes(now):open.length)ui.binderBook(root,open,'');
+    },80);
+  },true);
   const shareable=()=>{try{return !!navigator.canShare&&navigator.canShare({files:[new File(['%PDF'],'my-opening-binder.pdf',{type:'application/pdf'})]});}catch(e){return false;}};
   ui.binderContent=g=>{
     const m=ui.binder(g);
     pages=new Map(m.parts.map(p=>[p.id,pageOf(p)]));
     return '<div class="td-content bn" data-binder><div class="bn-side"><section class="bn-cover" data-binder-book aria-label="My Opening Binder">'+
+      '<div class="bn-tabs" data-binder-tabs aria-hidden="true">'+m.parts.map((p,i)=>'<i data-tab="'+p.id+'">'+(i+1)+'</i>').join('')+'</div>'+
       '<div class="bn-page" data-binder-page aria-hidden="true"></div><div class="bn-leaf" data-binder-leaf aria-hidden="true" hidden></div>'+
+      '<div class="bn-rings" aria-hidden="true"><i></i><i></i><i></i></div>'+
       '<div class="bn-front"><small>Medspa Milestone</small><h2>My Opening Binder</h2>'+
       (m.practice?'<em>'+esc(m.practice)+'</em>':'')+'<span>'+esc(m.tagline)+'</span></div></section>'+
       '<div class="bn-actions"><button type="button" class="bn-export" data-cx="binderPdf">Export PDF <span aria-hidden="true">↗</span></button>'+

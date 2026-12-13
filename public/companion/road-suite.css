@@ -280,8 +280,44 @@ html:has(.th-home[data-view=journey]) .c-nav button,html[data-tab=suite] .c-nav 
 #stage .bn-page p,#stage .bn-leaf p{display:none;margin:0;max-width:24ch;font:400 12.5px/1.4 var(--font-ui);color:#6f5a53}
 #stage .bn-page i,#stage .bn-leaf i{margin-top:3px;font:700 10.5px/1.2 var(--font-ui);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#8a7067}
 #stage .bn-page i.is-ok,#stage .bn-leaf i.is-ok{color:#4f6b4a}
+/* Build 246: it reads as a ring binder at every size. The boards stop 12px short of the right edge so nine chapter
+   tabs stick out; three rings hold the pages; the front board is stitched and riveted. On a phone the binder stands
+   upright (a wide flat cover read as a banner) and Export and Share sit beside it. */
+#stage .bn-cover{padding:0 12px 0 0;border-radius:0;background:none;box-shadow:none}
+#stage .bn-cover:before{content:'';position:absolute;inset:0 12px 0 0;border-radius:8px 16px 16px 8px;background:#3d1323;box-shadow:0 16px 28px -18px #3b1424b3}
+#stage .bn-front{border-radius:8px 16px 16px 8px}
+#stage .bn-front:before{content:'';position:absolute;inset:7px 7px 7px 20px;border:1px dashed #dcb87866;border-radius:3px 10px 10px 3px;pointer-events:none}
+#stage .bn-front:after{content:'';position:absolute;left:2.5px;top:0;bottom:0;width:6px;background:radial-gradient(circle at 50% 12%,#e6cb98 0 1.8px,transparent 2.5px),radial-gradient(circle at 50% 88%,#e6cb98 0 1.8px,transparent 2.5px);pointer-events:none}
+#stage .bn-page,#stage .bn-leaf{right:21px}
+#stage .bn-tabs{position:absolute;z-index:1;top:12px;bottom:12px;right:0;width:23px;display:grid;grid-template-rows:repeat(9,minmax(0,1fr));gap:2px}
+#stage .bn-tabs i{display:grid;place-items:center;padding-left:10px;border-radius:0 5px 5px 0;background:#ead9c6;color:#7b6258;font:700 8.5px/1 var(--font-ui);transition:background .3s,color .3s}
+#stage .bn-tabs i:nth-child(3n+2){background:#e6d0cb}
+#stage .bn-tabs i:nth-child(3n){background:#dcdfcd}
+#stage .bn-tabs i.is-on{background:#C9A05F;color:#3d1323}
+#stage .bn-rings{position:absolute;z-index:2;left:5px;top:7px;bottom:7px;width:24px;pointer-events:none}
+#stage .bn-rings i{position:absolute;left:0;width:24px;height:11px;margin-top:-5.5px;border:2.5px solid #d6b77c;border-top-color:#f0dcae;border-bottom-color:#a8814a;border-radius:7px;box-shadow:0 1.5px 2px #3d132355}
+#stage .bn-rings i:nth-child(1){top:20%}
+#stage .bn-rings i:nth-child(2){top:50%}
+#stage .bn-rings i:nth-child(3){top:80%}
+@media(max-width:899px){
+#stage .bn-side{grid-template-columns:min(46%,200px) minmax(0,1fr);grid-template-areas:"cover note" "cover actions";gap:12px 16px}
+#stage .bn-cover{grid-area:cover;min-height:0;aspect-ratio:4/5}
+#stage .bn-front{gap:3px;padding:14px 10px 14px 24px}
+#stage .bn-cover small{font-size:8px;letter-spacing:.16em}
+#stage .bn-cover h2{margin:8px 0 3px;font-size:clamp(18px,5.6vw,22px)}
+#stage .bn-cover em{font-size:15px}
+#stage .bn-cover span{font-size:10.5px}
+#stage .bn-note{grid-area:note;align-self:end;text-align:left;font-size:14px}
+#stage .bn-actions{grid-area:actions;align-self:start;flex-direction:column;gap:8px;max-width:280px}
+#stage .bn-actions .bn-export,#stage .bn-share{width:100%;min-height:46px;padding:0 10px;font-size:14.5px;text-align:center}
+#stage .bn-page,#stage .bn-leaf{padding:10px 8px 10px 20px}
+#stage .bn-page b,#stage .bn-leaf b{font-size:34px}
+#stage .bn-page strong,#stage .bn-leaf strong{font-size:18px}
+}
 @media(prefers-reduced-motion:reduce){#stage .bn-front{transition:none}}
+@media(prefers-reduced-motion:reduce){#stage .bn-tabs i{transition:none}}
 @media(min-width:900px){
+#stage .bn-tabs i{font-size:10px}
 #stage .bn{grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start}
 #stage .bn-side{position:sticky;top:16px;gap:14px}
 #stage .bn-cover{min-height:350px}

@@ -16,6 +16,37 @@
   },
   "builds": [
     {
+      "build": 246,
+      "date": "2026-12-13",
+      "by": "Claude",
+      "engine": "1.8.52",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "My Opening Binder looks like a real binder on a phone",
+      "review": "founder",
+      "whatsNew": [
+        "On a phone the binder stands up like a real one, with Export PDF and Share PDF beside it.",
+        "Nine chapter tabs stick out of the side. The tab of the chapter you are reading lights up gold.",
+        "When the cover opens, three rings hold the pages.",
+        "The cover has a stitched edge, like a leather binder.",
+        "On a computer the binder keeps its size, with the same tabs and rings."
+      ],
+      "known": [
+        "Not checked on a real phone.",
+        "The tabs are a picture. To open a chapter, tap its name in the list, as before.",
+        "\"Supplier\" was not renamed to \"vendor\". That is Luis's call.",
+        "The research in design/research (product, device and safety records) is not in the library. Each brand is checked against its source before it is promoted.",
+        "Typed Field Kit details are forgotten when the app closes. Remembering them is still Luis's decision.",
+        "Her own everyday supplies as their own saved list still waits for Luis."
+      ],
+      "toTest": [
+        "Open My Suite on your phone. Does it look like a binder now?",
+        "Tap 01 My Business. Does the cover open on page 01 with the rings showing, and tab 1 light up?",
+        "Tap 03 My Financial Plan. Does a page turn, and tab 3 light up?",
+        "Close every chapter. Does the cover shut?"
+      ]
+    },
+    {
       "build": 245,
       "date": "2026-12-13",
       "by": "Claude",

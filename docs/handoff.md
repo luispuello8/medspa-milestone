@@ -3221,6 +3221,30 @@ Lu: "cut lock ... greyscale them ... guided to click the Ultra Gentle and add it
 - **Example bills and closing card** (`companion/demo-guide.js`, new): `G.setCost` as her own estimates (rent 1200/mo, insurance 720/yr, license renewals 120/yr, website 16/mo; utilities skipped) once per demo; when the Money candle lights, a card from `G.profits` (treatment, price, minutes, leaves, breakEvenPerWeek, fixedMonthly) plus catalog counts, and `{ev:'done'}` to the page.
 - **/start**: `#try-done` shows her result under the app; the "dozen places" section (`.dz`, `#one-plan`) replaces Section 2 (One calm workspace) and Section 4 (the spreadsheet comparison); tracking demo-done, buy-dozen.
 
+### Claude | Build 246: the binder looks like a binder on a phone; screen only, no engine change (December 13)
+
+**What it is.** Luis, with a phone screenshot of My Suite: "mobile needs to be fixed it looks not like a binder but
+like idk something weird". On a phone the cover was a wide plum banner across the screen. Engine, guide, library and
+plan format are those of Build 240. Nothing is saved.
+
+- `public/companion/road-suite.css`, block "Build 246"
+  - The boards (`.bn-cover:before` and `.bn-front`) stop 12px short of the right edge, so nine chapter tabs stick
+    out. A stitched line and two rivets on the front board.
+  - Under 900px: `.bn-side` is a grid. The binder stands upright on the left (`aspect-ratio:4/5`, at most 200px
+    wide); the note, Export PDF and Share PDF stack on the right. Smaller cover and page type to fit.
+  - At 900px and up the Build 244 sizes stay; the tabs get a larger number.
+- `public/companion/suite-binder.js`
+  - `.bn-tabs` (nine, from the model's chapter order) and `.bn-rings` (three) in the cover, aria-hidden.
+  - `mark(book)` lights the open chapter's tab on a turn and on a redraw. A redraw also ends a turn still running.
+  - A `toggle` listener: if a chapter opens or shuts some way other than a tap on its heading, the book follows with
+    no movement. It waits 80ms so a tap's own turn goes first.
+- `public/companion.html`: `?v=246` on both files.
+
+**Tests.** New `tests/binder-ring-246.test.mjs` (5). Browser: the Build 244 book checks (19) at 320, 390 and 1280
+wide, and pictures at 320, 362 (Luis's screenshot width), 390 and 1280.
+
+**Not done.** A real phone. The tabs are for the eye; the chapter list stays the way to open a chapter.
+
 ### Claude | Build 245: sales page pictures and words catch up; the old email route is removed (December 13)
 
 **What it is.** Luis, on my "not done yet" list from Build 243: "complete this as well". Engine, guide, library and

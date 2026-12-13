@@ -164,6 +164,11 @@ into this list.
 
 ## Log
 
+**December 13, 2026, Claude, Build 246.** My Opening Binder looks like a ring binder on a phone (Luis: "it looks not
+like a binder"): upright, nine chapter tabs, three rings, a stitched cover. If you draw a binder for marketing, match
+it: plum boards, gold rings, cream pages, tabs in three soft colours with the open one gold. Classes are in
+`docs/contracts/opening-binder.md` under "A ring binder at every size".
+
 **December 13, 2026, Claude, Build 245.** The sales page and the legal drafts now say "Opening Binder PDF". For you:
 
 - If you write sales or email copy, the document is the **Opening Binder PDF**. The product is still "your opening
