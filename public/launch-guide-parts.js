@@ -2608,7 +2608,7 @@
       if (days.has(date.getUTCDay())) workingDays++;
       date.setUTCDate(date.getUTCDate() + 1);
     }
-    let sales = 0, costs = 0, visits = 0, missing = false;
+    let sales = 0, costs = 0, visits = 0, missing = false, variableEstimated = false;
     const rows = base.treatments.map(row => {
       const rate = t.obj(t.obj(options.rates)[row.id]);
       const period = ['day','week','month'].includes(rate.period) ? rate.period : 'week';
@@ -2617,14 +2617,28 @@
       const monthly = Math.round(daily * workingDays);
       sales += monthly * row.price;
       if (monthly && row.supplies === null) missing = true;
+      if (monthly && row.suppliesStatus === 'estimate') variableEstimated = true;
       costs += monthly * (row.supplies || 0);
       visits += monthly;
       return { id:row.id, day:t.cents(daily), week:t.cents(daily * days.size), month:monthly };
     });
+    // Insights follow the selected calendar scenario, not the default weekly mix.
+    const fixed = base.fixedMonthly, contribution = missing ? null : sales - costs;
+    const profit = contribution === null || fixed === null ? null : t.cents(contribution - fixed);
+    const breakEvenVisits = fixed === null || missing ? null : fixed === 0 ? 0 :
+      visits > 0 && contribution > 0 ? Math.ceil(fixed / (contribution / visits) - 1e-9) : null;
+    const setup = t.obj(t.obj(guide.money.board).setup);
+    const openingKnown = t.arr(setup.groups).some(g => t.arr(g.lines).some(l => l.amount !== null));
+    const openingTotal = openingKnown ? setup.total : null;
+    const openingMissing = setup.missing || 0;
+    const paybackStatus = missing ? 'visit-cost' : fixed === null || base.fixedMissing ? 'monthly-bills' :
+      openingTotal === null || openingMissing ? 'opening-costs' : openingTotal === 0 ? 'no-investment' :
+      profit === null || profit <= 0 ? 'shortfall' : 'ready';
+    const paybackMonths = paybackStatus === 'ready' ? t.cents(openingTotal / profit) : null;
     return { workingDays, visits, rows, sales:t.cents(sales), supplies:missing ? null : t.cents(costs),
-      fixed:base.fixedMonthly, fixedMissing:base.fixedMissing, estimated:base.fixedEstimated || base.suppliesEstimated,
-      left:missing ? null : t.cents(sales-costs),
-      profit:missing || base.fixedMonthly === null ? null : t.cents(sales-costs-base.fixedMonthly) };
+      fixed, fixedMissing:base.fixedMissing, estimated:base.fixedEstimated || variableEstimated,
+      left:contribution === null ? null : t.cents(contribution), profit,
+      breakEvenVisits, openingTotal, openingMissing, openingEstimated:!!setup.estimated, paybackStatus, paybackMonths };
   }
 
   G.extend({

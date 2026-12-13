@@ -26,6 +26,10 @@ For example, if sharps pickup applies to her opening menu and she chooses it in 
 
 Each multi-question task keeps the founder's answers separately. She can leave a question open, mark it for confirmation, or choose a follow-up date and answer it from Today. The December 7 test release may store these answers privately on her device. Saving an answer leaves task completion under her control.
 
+## Money visual refinement (December 13)
+
+Monthly shows recurring bills in compact illustrated expandable categories. Treatment supplies remain separate per-visit costs. Profits shows revenue, supplies, overhead and the projected result for the selected calendar scenario before the visit controls. Break-even and opening-investment recovery use the same scenario. Incomplete figures stay explicit. Price, time and supply edits use the existing plan; exploring visit rates is temporary until the founder records an expected mix. No new saved fields.
+
 ## Money on first use
 
 A locked opening menu generates a provisional budget. Show the opening and monthly planning subtotals on the locked menu and in Money. Name the comparable item, source, date and missing costs. Keep personal quotes, receipts, explicit zero supplies and review status authoritative. Ember is the colored unlock target on a gray menu. Hide the companion cloud-save invitation during testing.
