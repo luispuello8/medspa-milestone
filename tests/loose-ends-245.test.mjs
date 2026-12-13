@@ -54,7 +54,7 @@ test('the server no longer mails the retired Opening Plan, and no screen asks it
 
 test('the notes say what went and why', () => {
   const b = JSON.parse(read('../release-manifest.json')).builds.find(x => x.build === 245);
-  assert.ok(b && b.engine === G.VERSION, 'the manifest has Build 245 on the engine in the code');
+  assert.ok(b && b.engine === '1.8.52', 'the manifest has Build 245 on the engine it shipped with (1.8.52; Build 247 moved the engine on)');
   const text = read('../docs/contracts/opening-binder.md');
   for (const need of ['Build 245', 'blueprint-email', 'removed']) assert.ok(text.includes(need), 'the notes say: ' + need);
   assert.ok(!text.includes('—'));

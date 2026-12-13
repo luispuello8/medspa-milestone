@@ -18,8 +18,8 @@
     {
       "build": 247,
       "date": "2026-12-13",
-      "by": "ChatGPT",
-      "engine": "1.8.52",
+      "by": "ChatGPT, reviewed and integrated by Claude",
+      "engine": "1.8.53",
       "guide": "2026-12-12.guide.51",
       "library": "2026-12-12.library.20",
       "title": "Monthly and Profits make the financial outcome clear",
@@ -32,9 +32,10 @@
         "Day, week and month, working days, price and supply edits, receipts and the Money candle are preserved. No new saved fields."
       ],
       "known": [
-        "Candidate only: full npm, guide, release checks and real-browser acceptance are required before integration.",
-        "The To open redesign and per-brand skincare opening-order reconciliation are separate work and are not included.",
-        "Visit slider scenarios are temporary. Existing saved expected mix, price, time and supply controls keep their current behavior.",
+        "Not checked on a real phone.",
+        "The To open redesign and one opening order per skincare brand are the next build. They are not in this one.",
+        "Visit sliders are for trying numbers. They are not saved. Price, time and supply edits save as before.",
+        "Recovery is shown only when every opening cost, monthly bill and supply cost has an amount, and the month makes a profit.",
         "Existing library and Field Kit limitations from Build 246 are unchanged."
       ],
       "toTest": [

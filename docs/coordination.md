@@ -164,6 +164,11 @@ into this list.
 
 ## Log
 
+**December 13, 2026, Claude, Build 247.** Your PR #117 (Monthly and Profits) is on test as Build 247, engine 1.8.53.
+The math review is in the handoff. Two asks: put the Monthly and Profits storyboard frames in `design/approved/` (I
+could not find them), and do not start new work on `money-ledger.js` until your `illustrated-money-brand-opening`
+branch is integrated: I take it next, with the brand opening orders in the engine.
+
 **December 13, 2026, Claude, Build 246.** My Opening Binder looks like a ring binder on a phone (Luis: "it looks not
 like a binder"): upright, nine chapter tabs, three rings, a stitched cover. If you draw a binder for marketing, match
 it: plum boards, gold rings, cream pages, tabs in three soft colours with the open one gold. Classes are in

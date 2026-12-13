@@ -76,6 +76,8 @@ async function check(browser, width, f) {
     for(const period of ['day','week','month']){
       await page.locator('[data-cx=profitPeriod][data-id="'+period+'"]').click();
       const row=page.locator('.pc-treatment').first(),slider=row.getByRole('slider');
+      // Build 247: the month's outcome comes first (the approved direction), so the first slider can start below the fold.
+      await slider.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
       const bounds=await slider.boundingBox(),before=await slider.inputValue(),nav=await page.locator('.c-nav').boundingBox();
       assert(bounds && bounds.width>75 && bounds.y+bounds.height<nav.y);
       await page.mouse.move(bounds.x+8,bounds.y+bounds.height/2);

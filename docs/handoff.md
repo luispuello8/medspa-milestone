@@ -4126,6 +4126,23 @@ Lu sent a picture of the phone first screen and said "You should make it more li
 - Tailwind's base makes every `svg` a block: `.try-list .lk svg` is inline-block again.
 - `close()` of the phone sheet scrolls to `#try-done` when she finished the demo.
 
+### Claude | Build 247: PR #117 reviewed and integrated (December 13)
+
+**Review of the engine change** (`engine/parts/profits.js`, `calendarProfits`). Correct as written:
+- Break-even is `ceil(fixed / (contribution / visits))` with the month's own visits and mix, so it agrees with the
+  headline. Unknown supply cost gives null, never a guess; no bills gives 0.
+- Recovery waits, in this order, for supply costs, every monthly bill, every opening cost, then a profit above $0.
+  An unknown cost is never $0. Owned items count $0, as in To open. `paybackMonths` is opening total / that profit.
+- `estimated` now follows only treatments with visits that month (it followed the weekly mix before): a fix.
+**What I changed on top.** Engine version 1.8.53 (its output changed; `tests/engine-parts.test.mjs` pins it).
+"est." on the recovery card's profit line when the month includes estimates. `launch-guide.js?v=247`.
+**Checked.** npm test (1011), guide, release and parts checks; ChatGPT's `tests/browser/money-visual-acceptance.cjs`
+at 320, 375, 390 and 1280 (48 pictures) and the older Money walks; the Build 241 to 246 checks.
+**Mockups.** The twelve December 13 pictures in Luis's Downloads are the To open concepts (brand orders, opening
+categories). The Monthly and Profits storyboard frames named in `design/approved/money-monthly-profits-direction.md`
+are not in the repo or on this computer, so the side-by-side was against the written checklist. Please add the
+frames to `design/approved/`.
+
 ### ChatGPT | Monthly and Profits visual refinement (December 13, Build 247 candidate)
 
 - Branch: `chatgpt/monthly-profits-visual-refinement`, based on Build 246 on test. Founder approved the concept direction. Compact illustrated recurring-cost cards and distinct treatment supplies, a live outcome-first forecast, break-even and recovery from the same calendar scenario. No new saved fields. To open and brand-specific skincare reconciliation are not part of this branch.

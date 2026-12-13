@@ -450,7 +450,7 @@ Today reads `homeJourney` from the candles part. It exposes seven chapters, the 
 
 The four roadmap tile records supply the displayed chapter number and short label for Today and the Vision ceremony.
 
-`G.calendarProfits(guide, {month, workdays, rates, edits})` (1.8.20, Build 111) projects one scenario onto a YYYY-MM calendar. Workdays use UTC weekday indices (Sunday is 0). An offering rate contains an integer count and a day, week or month period. The result includes exact working dates counted, projected whole visits per treatment, average day and week counts, sales, supplies, fixed bills and profit before taxes and owner pay. Missing costs remain explicit. Period selection only changes presentation. The existing Profits sandbox supplies starting counts and unit economics.
+`G.calendarProfits(guide, {month, workdays, rates, edits})` (1.8.20, Build 111) projects one scenario onto a YYYY-MM calendar. Workdays use UTC weekday indices (Sunday is 0). An offering rate contains an integer count and a day, week or month period. The result includes exact working dates counted, projected whole visits per treatment, average day and week counts, sales, supplies, fixed bills and profit before taxes and owner pay. Missing costs remain explicit. Period selection only changes presentation. The existing Profits sandbox supplies starting counts and unit economics. Since 1.8.53 (Build 247) it also gives break-even and recovery from the same visits; see "Build 247" below.
 
 ### 3.11 Follow-ups, replies and suite terms (Build 116)
 
@@ -1026,6 +1026,20 @@ Build 178 uses engine 1.8.49, guide 49 and plan format 15. Nothing new is saved.
 - **Pending** schedules a check-back on the day the Ask and wait sheet calls "In a week" (`connect.sheet.check.weekDays`). It is a follow-up on `step:sup-apply` for that supplier, so Today shows it when it is due, and the step reads Applied · Waiting (the Ask and wait sheet, when it is not asked per suite, now counts every party's follow-up).
 - **Yes** completes "Apply for your first supplier account", read from her answers each time: `completionSource: 'suppliers'`, `answeredBy: 'Account open: Circadia, …'`. Marking every supplier No or Undo opens the step again; her own tick still stands. The Vendors candle counts it like any finished step.
 - **Unknown is not No.** A supplier she has not answered has no pill pressed and is not counted.
+
+## Build 247: break-even and recovery in the calendar forecast
+
+Build 247 uses engine 1.8.53, guide 51, library 20 and plan format 16. Nothing new is saved. ChatGPT wrote it (PR #117); Claude reviewed it.
+
+`G.calendarProfits(guide, options)` gives six more fields, all from the visits of the month it projects, so they agree with its `profit`:
+
+- **`breakEvenVisits`**: visits a month that cover the known monthly bills at this month's mix, rounded up. `0` when the known bills are $0. `null` while a projected treatment has no supply cost, there are no known bills, or the month has no visits or no money left per visit. With bills still to add it covers the known ones only (`fixedMissing` says how many are missing).
+- **`openingTotal`**: the To open total (`guide.money.board.setup.total`; owned items count $0), or `null` when no opening line has an amount. **`openingMissing`**: opening lines with no amount. **`openingEstimated`**: true when the opening total includes an estimate.
+- **`paybackStatus`**: the first thing that stops a recovery estimate, in this order: `visit-cost` (a projected treatment has no supply cost), `monthly-bills` (no known bills, or one is missing), `opening-costs` (no opening amount, or one is missing), `no-investment` (opening total $0), `shortfall` (profit $0 or less), else `ready`.
+- **`paybackMonths`**: `openingTotal / profit`, in months, only when `ready`; otherwise `null`. An unknown cost is never counted as $0.
+- **`estimated`** now follows only the treatments with visits in that month (before, the weekly mix).
+
+The Money screen reads these in `money-ledger.js` (`monthResult`, `paybackCard`). `tests/monthly-profits-refinement.test.mjs` holds each case.
 
 ## Build 240: suggested everyday supplies
 

@@ -100,7 +100,7 @@ test('Ember\'s tour, the page and the notes follow', () => {
     const v = new RegExp(f.replace(/[./]/g, '\\$&') + '\\?v=(\\d+)').exec(page); assert.ok(v && +v[1] >= 241, f + ' is loaded fresh');
   }
   const manifest = JSON.parse(read('../release-manifest.json')), b = manifest.builds.find(x => x.build === 241);
-  assert.ok(b && b.engine === G.VERSION, 'the manifest has Build 241 on the engine in the code');
+  assert.ok(b && b.engine === '1.8.52', 'the manifest has Build 241 on the engine it shipped with (1.8.52; Build 247 moved the engine on)');
   const notes = new URL('../docs/contracts/opening-binder.md', import.meta.url);
   assert.ok(existsSync(notes));
   const text = readFileSync(notes, 'utf8');

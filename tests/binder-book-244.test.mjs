@@ -49,7 +49,7 @@ test('the page loads the changed files fresh, and the notes record Build 244', (
     const v = new RegExp(f.replace(/[./]/g, '\\$&') + '\\?v=(\\d+)').exec(page); assert.ok(v && +v[1] >= 244, f + ' is loaded fresh');
   }
   const b = JSON.parse(read('../release-manifest.json')).builds.find(x => x.build === 244);
-  assert.ok(b && b.engine === G.VERSION, 'the manifest has Build 244 on the engine in the code');
+  assert.ok(b && b.engine === '1.8.52', 'the manifest has Build 244 on the engine it shipped with (1.8.52; Build 247 moved the engine on)');
   const text = read('../docs/contracts/opening-binder.md');
   assert.ok(text.includes('The book on the cover') && text.includes('ui.binderBook'));
   assert.ok(!text.includes('—'));
