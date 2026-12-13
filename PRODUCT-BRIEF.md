@@ -1,5 +1,9 @@
 # Medspa Milestone: product brief
 
+## Illustrated Money and professional opening orders (December 13)
+
+Money is a compact illustrated opening-cost overview with the existing donut, filters, receipts and expandable categories. Discover by product, budget by brand opening order, calculate profit by consumption, track inventory by actual purchase. Each chosen opening skincare brand has one canonical opening-order expense and a view of its selected products. An estimate is not a quote, order, payment or owned inventory. Keep missing costs explicit and prevent overlapping coverage from counting products twice. All amounts and group totals come from the shared engine. The [approved interaction and acceptance](design/approved/illustrated-money-opening-orders.md) is the implementation baseline. Approval is for design and implementation, not deployment.
+
 ## Editable Services and My Menu (December 8)
 
 Founders can add, update, and remove services and menu items whenever they like. Saving an eligible opening treatment updates Money, Today and Service Safety immediately. The client preview stays read-only. The first Vision save still leads into My Menu. This decision supersedes earlier lock and unlock guidance.

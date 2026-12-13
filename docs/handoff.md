@@ -4152,3 +4152,26 @@ frames to `design/approved/`.
 ### ChatGPT | Visual acceptance gate for Money (December 13)
 
 Founder: ensure the GUI looks like the mockups. Expanded the approved design direction with a frame-by-frame visual comparison checklist, phone density targets and required screenshot evidence. Tightened compact phone Profits spacing and overflow handling; updated existing browser assertions for the new Monthly copy and the forecast markup without dropping numeric checks. Added a candidate/test-only screenshot walk at 320, 375, 390 and 1280 px. These browser checks are authored, not executed in this session; screenshots and side-by-side acceptance are still required. No new data fields, no change to the test or app deployment.
+
+### ChatGPT · Illustrated Money and brand opening orders (December 13)
+
+Branch: `chatgpt/illustrated-money-brand-opening` from integrated test Build 246. Founder approved compact illustrated Money, chart and colors and asked to build and hand off to Claude. Six approved overview crops in `public/images/money/`. Money markup/CSS uses one compact category illustration, stable chart colors, existing accordions and cost editor; brand-only records show a styled quote sheet. Shared HTML cache change released for review. [Approved implementation and acceptance](../design/approved/illustrated-money-opening-orders.md). Engine files unchanged: Claude owns stable per-brand expenses, coverage, allowance vs quote, manual add, legacy records, receiving/Binder and tests. No deployment; exact source anchors checked; no local app runtime or CI validation in this chat. Integrate only after complete checks against current test.
+
+### Claude | Build 248: illustrated To open repaired and integrated (December 13)
+
+**What was wrong on the branch.** `public/companion/money-ledger.js` on `chatgpt/illustrated-money-brand-opening`
+(efb533d) held the new header, then your whole edited screen, then a second, older copy of the whole screen. Line 25
+(`chapterArt`) was cut mid-string where the two met, so the file did not parse and Money could not load. I rebuilt
+it from your edited copy (the second copy was the untouched Build 246 screen), finished line 25 as
+`esc(key==='mine'?'+':(GLYPH[key]||'•'))`, and merged it onto Build 247 with a real three-way merge. Please run
+`node --check` on any screen file before pushing.
+**Where the two builds met.** Build 247's Monthly cards (`monthlyThumb`, "Monthly overhead", "Treatment supplies")
+stay: Luis approved them. Your To open cards use `chapterArt`; the folded picture strip (`peek`) is gone. A
+category's sum shows when it has a total or nothing is missing, else "N to add".
+**Picture.** `public/images/money/skincare.webp` showed Circadia's logo on the jar. I painted it off (same size), so
+a founder with another brand never sees Circadia's mark. Our category pictures stay unbranded.
+**Checked.** npm test, guide, release and parts checks; your visual walk at 320, 375, 390 and 1280; the older Money
+walks; a To open walk with Circadia picked (brand sheet) at 320, 390 and 1280. New `tests/money-illustrated-248.test.mjs`.
+**Next (mine).** The engine part of your handoff: one stable opening order per skincare brand, coverage per order, and
+quotes, receipts and tasks kept per brand. A separate planning amount per brand needs a new saved field, so I ask
+Luis first.

@@ -294,3 +294,35 @@ html[data-tab=money] body{background:#faf6f0}.ml-money{max-width:680px;margin:au
   .pc-wallet .pc-heading h2{font-size:18px}
   .pc-wallet .pc-heading i{font-size:12px}
 }
+/* Founder-approved illustrated Money overview, December 13. Presentation only; all figures remain MMGuide's. */
+.ml-money:not(.pc-wallet){background:#faf7f2}
+.ml-money:not(.pc-wallet) .ml-summary{gap:14px;padding:5px 0 12px}
+.ml-money:not(.pc-wallet) .ml-summary h2:not(.pf-figure){margin:3px 0 5px}
+.ml-money:not(.pc-wallet) .ml-summary>div{min-width:0}
+.ml-money:not(.pc-wallet) .ml-donut .ml-track{stroke:#eee4dc}
+.ml-money:not(.pc-wallet) details.ml-group{margin:7px 0 0;border:1px solid #eadfd6;background:#fffdf9;border-radius:14px;overflow:hidden;box-shadow:0 2px 6px #541e3208}
+.ml-money:not(.pc-wallet) .ml-group>summary,.ml-money:not(.pc-wallet) .ml-group[open]>summary{display:flex;align-items:center;gap:9px;min-height:74px;padding:0 8px 0 0;border:0;border-radius:0;background:#fffdf9;position:relative}
+.ml-money:not(.pc-wallet) .ml-group[open]>summary{background:#f6e8ea;border-bottom:1px solid #eadfd6}
+.ml-chapter-art{flex:none;display:block;width:88px;height:74px;align-self:stretch;background:#f1e7df;overflow:hidden}
+.ml-chapter-art img{display:block;width:100%;height:100%;object-fit:cover}
+.ml-chapter-mark{display:grid;place-items:center;color:#9a5667;font:600 27px Georgia,serif}
+.ml-money:not(.pc-wallet) .ml-g-title{flex:1;min-width:0;padding:6px 0}
+.ml-money:not(.pc-wallet) .ml-g-title>strong{font-size:clamp(17px,4.4vw,23px);line-height:1.05;margin:2px 0 0}
+.ml-money:not(.pc-wallet) .ml-g-title>small{font-size:10.5px;line-height:1.25;color:#6f5a5e;margin:3px 0 0}
+.ml-money:not(.pc-wallet) .ml-chap{display:block;width:max-content;max-width:100%;padding:0;background:none;color:#866c63;font-size:9px;line-height:1.2}
+.ml-money:not(.pc-wallet) .ml-g-sum{flex:none;max-width:38%;white-space:normal;font-size:14px;line-height:1.15;text-align:right}
+.ml-money:not(.pc-wallet) .ml-g-sum small{font-size:10px;line-height:1.2;margin-top:4px}
+.ml-money:not(.pc-wallet) .ml-g-sum.is-add{color:#8a4a5c;font-size:12px}
+.ml-money:not(.pc-wallet) .ml-group>summary .ml-chev{width:20px;height:24px;background:none;color:#541e32}
+.ml-money:not(.pc-wallet) .ml-card{border:0;border-radius:0;box-shadow:none;background:#fffdf9}
+.ml-money:not(.pc-wallet) .ml-card .ml-row{grid-template-columns:48px minmax(0,1fr) auto;gap:3px 9px;padding:9px 10px}
+.ml-money:not(.pc-wallet) .ml-card .ml-thumb{width:48px;height:48px;border-radius:10px}
+.ml-money:not(.pc-wallet) .ml-card .ml-edit{min-height:40px}
+.ml-money:not(.pc-wallet) .ml-linked-products{color:#4c6948;margin-top:4px}
+.ml-order-hero{display:flex;gap:12px;align-items:center;background:#f6e8ea;border-radius:14px;padding:10px;margin:0 0 10px}
+.ml-order-hero img{width:112px;height:80px;object-fit:cover;border-radius:10px;flex:none}
+.ml-order-hero p{font-size:24px!important;font-weight:600;color:#541e32!important;margin:3px 0!important}
+.ml-order-hero small{font-size:12px;color:#695d56}
+@media(max-width:374px){.ml-money:not(.pc-wallet) .ml-group>summary{gap:6px;padding-right:5px;min-height:70px}.ml-chapter-art{width:62px;height:70px}.ml-money:not(.pc-wallet) .ml-g-title>strong{font-size:16px}.ml-money:not(.pc-wallet) .ml-g-sum{font-size:12px}.ml-money:not(.pc-wallet) .ml-g-title>small{font-size:10px}}
+@media(min-width:700px){.ml-chapter-art{width:120px;height:78px}.ml-money:not(.pc-wallet) .ml-group>summary{gap:14px}.ml-money:not(.pc-wallet) .ml-card .ml-row{grid-template-columns:56px minmax(0,1fr) auto auto;align-items:center}.ml-money:not(.pc-wallet) .ml-card .ml-thumb{width:56px;height:56px}}
+@media(prefers-reduced-motion:reduce){.ml-money:not(.pc-wallet) .ml-chev{transition:none}}

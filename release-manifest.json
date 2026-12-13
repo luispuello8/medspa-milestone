@@ -16,6 +16,33 @@
   },
   "builds": [
     {
+      "build": 248,
+      "date": "2026-12-13",
+      "by": "ChatGPT, repaired, reviewed and integrated by Claude",
+      "engine": "1.8.53",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "To open shows one picture for each kind of cost",
+      "review": "founder",
+      "whatsNew": [
+        "To open uses compact category cards, each with its own picture: your services, business setup, space and room, booking and opening.",
+        "A skincare brand’s opening line opens a supplier quote sheet with its own picture. It says that choosing products is not an order.",
+        "The skincare picture no longer shows a real brand’s logo on the jar.",
+        "Monthly and Profits are the same as Build 247. No engine change and no new saved fields."
+      ],
+      "known": [
+        "Not checked on a real phone.",
+        "One opening order per skincare brand, kept when she picks that brand’s products, is the next build. Until then a brand’s opening line still goes away once she picks one of its products, as before.",
+        "The six category pictures are small files (112 by 62) and can look soft on sharp phone screens.",
+        "Existing library and Field Kit limitations from Build 246 are unchanged."
+      ],
+      "toTest": [
+        "Open Money, To open, on a phone. Check each category card has its picture, a short title and its amount or what to add, and that cards open and close.",
+        "Pick a skincare brand in Services without picking products, then open its opening line in To open. Check the sheet, the picture and saving a supplier quote.",
+        "Check Monthly and Profits still look and work as in Build 247."
+      ]
+    },
+    {
       "build": 247,
       "date": "2026-12-13",
       "by": "ChatGPT, reviewed and integrated by Claude",

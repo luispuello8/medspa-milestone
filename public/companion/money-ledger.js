@@ -16,7 +16,14 @@
   const whole=n=>n==null?'':n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
   const panes={setup:'To open',monthly:'Monthly',profits:'Profits'};
   const categoryByPane = {setup:'', monthly:''};
-  const colors=['#541e32','#ab6579','#c39a75','#7f9483','#d8b9a3','#9c7f8d','#e2cdb3'];
+  // Approved illustrated Money direction, December 13. The chart still draws only canonical engine totals.
+  const colors=['#9a5667','#d0a0a7','#c9a05f','#64795d','#d8b9a3','#9c7f8d','#e2cdb3'];
+  const GROUP_COLOR={skincare:'#9a5667',equipment:'#d0a0a7',services:'#9a5667',business:'#c9a05f',space:'#64795d',digital:'#9c7f8d',vendors:'#d8b9a3',owned:'#b8c9b9',mine:'#b68b96',other:'#e2cdb3'};
+  const GROUP_ART={skincare:'skincare',equipment:'equipment',business:'business',space:'space',digital:'digital',vendors:'vendors'};
+  function chapterArt(key){
+    const name=GROUP_ART[key], src=name?'/images/money/'+name+'.webp':key==='services'?'/images/candle-01/illustrations/facial.webp':key==='owned'?'/images/items/linens.webp':key==='consumables'?'/images/candle-01/illustrations/supply.webp':'';
+    return src?'<span class="ml-chapter-art" aria-hidden="true"><img src="'+src+'" alt="" decoding="async" width="112" height="62"></span>':'<span class="ml-chapter-art ml-chapter-mark" aria-hidden="true">'+esc(key==='mine'?'+':(GLYPH[key]||'•'))+'</span>';
+  }
   /* Folds (Build 104): what she opened or closed, by section. A section she has not touched starts folded; a part inside
      an open section starts open. Kept on this device only. */
   const FOLDS='mm-money-folds-v2';
@@ -33,9 +40,10 @@
   const picOf=l=>{const it=l.item||{};return PIC_CAT[it.category]||PIC_NEED[l.need]||PIC_ART[it.art]||'';};
   const initials=s=>String(s).split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
   function thumb(l,key,small){
-    const src=picOf(l), it=l.item||{};
+    const it=l.item||{}, brandOrder=l.openingOrder || (l.sourceEntityId?.startsWith('vision:brand:') ? {name:l.label.replace(/ opening line$/i,'')} : null);
+    const src=brandOrder?ILL+'kit.webp':picOf(l);
     if(!src)return '<span class="ml-thumb is-glyph'+(small?' is-small':'')+'" aria-hidden="true">'+esc(GLYPH[key]||'•')+'</span>';
-    return '<span class="ml-thumb'+(small?' is-small':'')+'" aria-hidden="true"><img src="'+src+'" alt="" loading="'+(small?'eager':'lazy')+'" decoding="async">'+(!small&&it.maker?'<span class="ml-mono">'+esc(initials(it.maker))+'</span>':'')+'</span>';
+    return '<span class="ml-thumb'+(small?' is-small':'')+'" aria-hidden="true"><img src="'+src+'" alt="" loading="'+(small?'eager':'lazy')+'" decoding="async">'+(!small&&(brandOrder?.name||it.maker)?'<span class="ml-mono">'+esc(initials(brandOrder?.name||it.maker))+'</span>':'')+'</span>';
   }
   // Reuse existing category illustrations; they are not representations of purchased items.
   const MONTHLY_ART={space:ITEMS+'bed.webp',digital:ITEMS+'workspace-calendar.svg',vendors:ITEMS+'vendor-supplies.svg',services:ILL+'device.webp',other:ITEMS+'workspace-inventory.svg'};
@@ -47,7 +55,7 @@
   }
   // Each section's title and what it holds, by pane. The engine's own label stays the fallback.
   const TITLES={
-    setup:{services:['For your services','What your menu needs before the first client'],business:['Business setup','Filings and permits'],space:['Your treatment room','Furniture and fixtures'],digital:['Booking & Opening','Your systems and marketing'],vendors:['Vendors & Backbar','Accounts and first orders'],owned:['Owned or provided','Counted at $0'],mine:['Added by you','Costs you added'],other:['Other opening costs','']},
+    setup:{skincare:['Professional skincare','Opening orders, backbar & retail'],equipment:['Treatment equipment','Devices, machines & tools'],services:['For your services','Opening products & equipment'],business:['Business setup','Registration, licenses & permits'],space:['Space & Room','Furniture and room essentials'],digital:['Booking & Opening','Systems, booking & marketing'],vendors:['Vendors & Supplies','Accounts and first orders'],owned:['Owned or provided','Counted at $0'],mine:['Added by you','Costs you added'],other:['Other opening costs','']},
     monthly:{services:['For your services','Monthly costs your menu brings'],business:['Business','Insurance and fees'],space:['Space & Room','Rent and your room'],digital:['Booking & Opening','Software and subscriptions'],vendors:['Vendors & Backbar','Accounts and deliveries'],owned:['You already own',''],mine:['Added by you',''],other:['Other monthly bills','']}
   };
   const rings=new Map(), rolls=new Map(), formats=new Map();
@@ -96,7 +104,7 @@
     });
   }
   // Where a cost comes from: its milestone, Services, or her Foundation (what she already owns).
-  const sourceOf=key=>['business','space','digital','vendors'].includes(key)?'tile:'+key:key==='services'?'services':key==='owned'?'foundation':'';
+  const sourceOf=key=>['business','space','digital','vendors'].includes(key)?'tile:'+key:['services','skincare','equipment'].includes(key)?'services':key==='owned'?'foundation':'';
   const sourceLink=(to,text)=>to?'<button type="button" class="ml-src" data-cx="moneySource" data-id="'+esc(to)+'">'+esc(text)+'</button>':esc(text);
   function figure(l,per){
     if(l.status==='owned')return '$0 ✓';
@@ -123,7 +131,9 @@
   function row(l,key,monthly,inTreatment){
     const write=ui.host.canWrite(), per=monthly?'/mo':'', yearly=l.per==='year';
     const canInline=write&&inlineOk(l.id), open=editing.has(l.id);
-    const it=l.item||{}, name=l.sourceEntityId?l.label:it.product||l.label, detail=it.product?[it.maker,it.kind].filter(Boolean).join(' · '):(it.kind&&it.kind!==l.label?it.kind:'');
+    const it=l.item||{}, brandOrder=l.openingOrder || (l.sourceEntityId?.startsWith('vision:brand:') ? {name:l.label.replace(/ opening line$/i,'')} : null);
+    const name=brandOrder?.name||(l.sourceEntityId?l.label:it.product||l.label), detail=brandOrder?'Professional opening order':it.product?[it.maker,it.kind].filter(Boolean).join(' · '):(it.kind&&it.kind!==l.label?it.kind:'');
+    const linked=brandOrder && Array.isArray(brandOrder.products)?'<small class="ml-linked-products">'+esc(brandOrder.products.length+' '+(brandOrder.products.length===1?'product':'products')+' from Services')+'</small>':'';
     const chips=(it.buy==='one-time'?'<span class="ml-chip is-once">One-time purchase</span>':it.buy==='first-order'?'<span class="ml-chip is-once">First order</span>':'')+
       (it.pick?'<span class="ml-chip is-pick">Your pick</span>':'')+(it.promo!=null&&l.status==='estimate'?'<span class="ml-chip">Promo '+esc(whole(it.promo))+' listed</span>':'');
     const own=l.sourceEntityId?'':write&&l.ownable?'<button type="button" class="ml-own" data-cx="ownThis" data-id="'+esc(l.id)+'">I own this</button>':
@@ -131,13 +141,13 @@
     const edit=l.sourceEntityId?button(write?'Edit cost':'View cost','openingCost',l.sourceEntityId):!write||l.status==='owned'?'':canInline?'<button type="button" class="ml-edit" data-cx="editRow" data-id="'+esc(l.id)+'">'+(open?'Close':l.status==='missing'?'Add amount':'Edit')+'</button>':'<button type="button" class="ml-edit" data-cx="ledgerItem" data-id="'+esc(l.id)+'">'+(l.status==='missing'?'Add amount':'Edit')+'</button>';
     const form=canInline&&open?inlineForm(l.id,'cost',(yearly?'Yearly amount for ':monthly?'Monthly amount for ':'Amount for ')+l.label,yearly?'/yr':monthly?'/mo':'',l.status==='mine'?(yearly?l.billed:l.amount):null):'';
     const arrangement=l.id==='cost:waste'?button('View arrangement','safetyItem','comp:waste'):'';
-    return '<div class="ml-row is-'+l.status+'" data-row="'+esc(l.id)+'">'+thumb(l,key)+'<span class="ml-row-text"><strong>'+esc(name)+'</strong>'+(detail?'<em>'+esc(detail)+'</em>':'')+'<small>'+sub(l,inTreatment)+'</small></span><b>'+esc(figure(l,per))+'</b><span class="ml-meta">'+chips+'<span class="ml-acts">'+own+edit+arrangement+'</span></span>'+form+'</div>';
+    return '<div class="ml-row is-'+l.status+'" data-row="'+esc(l.id)+'">'+thumb(l,key)+'<span class="ml-row-text"><strong>'+esc(name)+'</strong>'+(detail?'<em>'+esc(detail)+'</em>':'')+'<small>'+sub(l,inTreatment)+'</small>'+linked+'</span><b>'+esc(figure(l,per))+'</b><span class="ml-meta">'+chips+'<span class="ml-acts">'+own+edit+arrangement+'</span></span>'+form+'</div>';
   }
   function cta(text,actions){return '<section class="ml-cta"><p>'+esc(text)+'</p><div>'+actions+'</div></section>';}
   function ledger(g){
     const shownVisit=g.money.verified.visit;menuSize=((shownVisit.draft||shownVisit).treatments||[]).length;skincare=g.money.planning?.skincare||[];
     const b=g.money.board[pane], monthly=pane==='monthly';
-    const groups=b.groups.map((group,i)=>({...group,color:colors[i%colors.length]}));
+    const groups=b.groups.map((group,i)=>({...group,color:GROUP_COLOR[group.key]||colors[i%colors.length]}));
     const cons=monthly?g.money.board.monthly.consumables:[];
     const any=b.groups.some(x=>x.lines.some(l=>l.amount!==null&&l.status!=='owned'));
     // Lu (December 9): the amount is the point of this page, so it is large; "est." and "/mo" stay small beside it.
@@ -146,7 +156,7 @@
     const lead=monthly?'Recurring bills to keep your practice open. Edit any amount anytime.':'Simple opening estimates · Edit any amount anytime';
     const counts=[b.estimated?b.estimated+' estimated':'',b.mine?b.mine+' yours':'',b.missing?b.missing+' to add':''].filter(Boolean).join(' · ');
     const hero='<div class="ml-summary">'+donut(groups.map(x=>({amount:x.total,color:x.color})),pane)+'<div><span class="ml-eyebrow">'+(monthly?'Monthly overhead':'To open')+'</span><h2>'+head+'</h2><p>'+esc(lead)+'</p>'+(counts?'<p class="ml-counts">'+esc(counts)+'</p>':'')+'</div></div>';
-    const categories = groups.map(group => [group.key, group.chapter?.label || group.label]);
+    const categories = groups.map(group => [group.key, ['skincare','equipment'].includes(group.key)?(TITLES[pane][group.key]?.[0] || group.label):group.chapter?.label || group.label]);
     if (cons.length) categories.push(['consumables', 'Consumables']);
     if (!categories.some(([key]) => key === categoryByPane[pane])) categoryByPane[pane] = '';
     const selected = categoryByPane[pane];
@@ -160,10 +170,10 @@
       const key=pane+'-'+group.key, [title,lead]=TITLES[pane][group.key]||[group.label,''], n=group.lines.length;
       const unit=group.key==='services'&&!monthly?(n===1?'purchase':'purchases'):(n===1?'item':'items');
       const sum=group.key==='owned'?'<span class="ml-g-sum">$0 needed<small>'+n+' '+unit+'</small></span>':
-        (group.total || (monthly && !group.missing && group.lines.some(l=>l.amount!==null)))?'<span class="ml-g-sum">'+esc(whole(group.total)+(group.estimated?' est.':'')+(monthly?'/mo':''))+'<small>'+n+' '+unit+(group.missing?' · '+group.missing+' to add':'')+'</small></span>':
+        (group.total || !group.missing)?'<span class="ml-g-sum">'+esc(whole(group.total)+(group.estimated?' est.':'')+(monthly?'/mo':''))+'<small>'+n+' '+unit+(group.missing?' · '+group.missing+' to add':'')+'</small></span>':
         '<span class="ml-g-sum is-add">'+(group.missing?group.missing+' to add':'')+'<small>'+n+' '+unit+'</small></span>';
       const chap=group.chapter?'<span class="ml-chap is-'+esc(group.key)+'">M'+esc(Number(group.chapter.number))+' · '+esc(group.chapter.label)+'</span>':'';
-      const peek='<span class="ml-peek">'+group.lines.slice(0,3).map(l=>thumb(l,group.key,true)).join('')+(n>3?'<span class="ml-thumb is-small is-more">+'+(n-3)+'</span>':'')+'</span>';
+      // One compact illustration per category; individual purchases keep their thumbnails inside.
       const body=group.parts?group.parts.map(part=>{
         const pk=key+'-'+part.key, rows=part.lines.map(id=>group.lines.find(l=>l.id===id)).filter(Boolean), m=rows.length;
         const what=part.kind==='treatment'?[rows[0]&&rows[0].item&&rows[0].item.kind,m+' '+(m===1?'purchase':'purchases')]:['Shared by your treatments',m+' '+(m===1?'purchase':'purchases')];
@@ -173,7 +183,7 @@
         const source=sourceOf(group.key);
         return '<details class="ml-group ml-monthly-group" data-ledger-group="'+esc(key)+'"'+(isOpen(key,false)?' open':'')+'><summary>'+monthlyThumb(group.key)+'<span class="ml-g-title"><strong>'+esc(title)+'</strong>'+(lead?'<small>'+esc(lead)+'</small>':'')+'</span>'+sum+'<span class="ml-chev" aria-hidden="true"></span></summary><div class="ml-card">'+body+(source?'<div class="ml-monthly-source">'+sourceLink(source,'View source in your plan')+'</div>':'')+'</div></details>';
       }
-      return '<details class="ml-group" data-ledger-group="'+esc(key)+'"'+(isOpen(key,false)?' open':'')+'><summary><span class="ml-g-title">'+chap+'<strong>'+sourceLink(sourceOf(group.key),title)+'</strong>'+(lead?'<small>'+esc(lead)+'</small>':'')+peek+'</span>'+sum+'<span class="ml-chev" aria-hidden="true"></span></summary><div class="ml-card">'+body+'</div></details>';
+      return '<details class="ml-group" data-ledger-group="'+esc(key)+'"'+(isOpen(key,false)?' open':'')+'><summary>'+chapterArt(group.key)+'<span class="ml-g-title">'+chap+'<strong>'+sourceLink(sourceOf(group.key),title)+'</strong>'+(lead?'<small>'+esc(lead)+'</small>':'')+'</span>'+sum+'<span class="ml-chev" aria-hidden="true"></span></summary><div class="ml-card">'+body+'</div></details>';
     }).join('');
     const anyOpen=visibleGroups.some(group=>isOpen(pane+'-'+group.key,false));
     const foldAll=visibleGroups.length>1?'<p class="ml-folds"><button type="button" class="ml-link" data-cx="moneyFolds" data-id="'+(anyOpen?'close':'open')+'">'+(anyOpen?'Close all':'Open all')+'</button></p>':'';
@@ -525,7 +535,8 @@
     const item=inventory?.items.find(i=>i.id===id);
     if(!item)return;
     const figure=item.provided?'Provided by '+item.provided.label:item.owned?'Owned · $0':item.amount===null?'Amount needed':currency(item.amount)+(item.evidence==='estimate'?' est.':'');
-    const amount='<p>'+esc(figure)+'</p>';
+    const brand=id.startsWith('vision:brand:');
+    const amount=brand?'<div class="ml-order-hero"><img src="/images/money/skincare.webp" alt="Illustration of professional skincare"><div><strong>Professional opening order</strong><p>'+esc(figure)+'</p><small>Use your supplier’s actual quote. Product choices are not orders.</small></div></div>':'<p>'+esc(figure)+'</p>';
     if(item.provided || item.paid || !ui.host.canWrite())return ui.sheet(item.name,amount);
     const bed=id==='preset:gear_bed', received=!!item.receivedOn || ['arriving_today','ordered'].includes(item.status);
     const names={mechanical:'Electric bed',hydraulic:'Hydraulic bed'};
@@ -535,7 +546,7 @@
     }
     if(!received)variants.push(['owned','Already owned · $0']);
     const choice=bed?ui.chips('Treatment bed','bed',variants,item.owned?'owned':item.variant || ''):'';
-    const sheet=ui.form(item.name,amount+choice+field('Confirmed price','price',item.confirmedPrice??'','type="number" min="0" step=".01" inputmode="decimal"')+
+    const sheet=ui.form(item.name,amount+choice+field(brand?'Supplier quote ($)':'Confirmed price','price',item.confirmedPrice??'','type="number" min="0" max="1000000" step=".01" inputmode="decimal"')+
       (bed?'<div data-bed-source></div>':item.sourceUrl?ui.link(item.sourceUrl,item.source || 'Estimate source'):''),'Save cost',f=>{
       const patch={confirmedPrice:f.get('price')===''?null:Number(f.get('price'))}, variant=f.get('bed');
       if(bed && variant && variant!==(item.owned?'owned':item.variant)){

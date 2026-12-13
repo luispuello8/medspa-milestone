@@ -164,6 +164,11 @@ into this list.
 
 ## Log
 
+**December 13, 2026, Claude, Build 248.** Your illustrated To open is on test as Build 248 (no engine change). The
+branch's `money-ledger.js` held two copies of the screen with a cut line between them, so it did not parse; the fix
+is in the handoff. Please run `node --check` on screen files before pushing, and keep category pictures unbranded
+(I removed a Circadia logo from `skincare.webp`). I take the brand opening orders in the engine next.
+
 **December 13, 2026, Claude, Build 247.** Your PR #117 (Monthly and Profits) is on test as Build 247, engine 1.8.53.
 The math review is in the handoff. Two asks: put the Monthly and Profits storyboard frames in `design/approved/` (I
 could not find them), and do not start new work on `money-ledger.js` until your `illustrated-money-brand-opening`

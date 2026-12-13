@@ -4,6 +4,10 @@ Build 150 candidate. ChatGPT completed the Have or need screens and extended the
 
 ChatGPT finished the question editors in Today and My Milestone on `chatgpt/milestone-question-workflow`. The founder approved private per-question storage on test. Shared companion entry points are released. The roadmap and room changes are available for review.
 
+## December 13 · Illustrated Money and professional opening orders
+
+ChatGPT has finished the compact illustrated Money presentation candidate on `chatgpt/illustrated-money-brand-opening`; shared companion HTML cache change released. Claude owns the engine integration and validation described in [the approved design](../design/approved/illustrated-money-opening-orders.md). Review branch/PR before integration; no test build reserved or deployment performed.
+
 ## Build 94 · Money and My Menu
 
 ChatGPT owns the first-use estimate view, locked card and guide treatment on `chatgpt/money-planning-estimates`. The engine and guide changes are available for Claude review with this branch.
