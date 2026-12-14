@@ -122,6 +122,15 @@ export async function handleBuy(req, env, ctx, path, t) {
   if (req.method !== 'GET' && req.headers.get('Origin') !== env.PLAN_ORIGIN) return t.json({ error: 'Invalid origin.' }, 403);
   if (!await t.rate(env, 'buy:' + (req.headers.get('CF-Connecting-IP') || 'unknown'), 120)) return t.json({ error: 'Too many attempts. Try again later.' }, 429);
   try {
+    // Public yes/no only. Use completed UTC days so polling cannot reveal the time of a sale.
+    if (path === '/api/buy/recent' && req.method === 'GET') {
+      if (env.BUY_LIVE !== 'on') return t.json({ recent: false });
+      const end = Math.floor(Date.now() / DAY) * DAY;
+      const row = await q(env, `SELECT 1 AS found FROM purchases
+        WHERE livemode=1 AND state='paid' AND ended_at IS NULL
+          AND paid_at>=? AND paid_at<? LIMIT 1`, end - 7 * DAY, end).first();
+      return t.json({ recent: row?.found === 1 });
+    }
     if (path === '/api/buy/me' && req.method === 'GET') {
       const p = await current(env, t, req);
       return p ? t.json(info(p)) : t.json({ error: 'No purchase on this browser.' }, 404);
