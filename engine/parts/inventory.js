@@ -459,11 +459,13 @@
   /* Build 126: the gear on her opening list, for the suite record. `key` is what a suite's `provides` holds for an
      item with no need of its own. */
   function openingPresets(){return preset.map(p=>({id:p.sourceRefId,key:p.sourceRefId.slice(7),name:p.name,need:p.need}));}
-  G.extend({id:'inventory',gives:['openingInventory','openingOrders'],clean,share(slice){
+  /* Engine 1.8.55 (audit E-88): the id of an order she named holds her words (custom:line-<her words>), so the copy
+     that leaves her device carries a number in its place (G.shareable, `ownIds`). */
+  G.extend({id:'inventory',gives:['openingInventory','openingOrders'],ownIds:{prefix:'custom:line-',rest:'[a-z0-9][a-z0-9-]{0,59}'},clean,share(slice){
     const result=clean(slice);
     for(const i of Object.values(result?.records || {})){
       delete i.spot;   // Build 132: where she keeps it is her own wording. It never leaves her device.
-      if(i.id.startsWith('custom:') || i.id.startsWith('vision:my:') || i.id.startsWith('delivery:'))i.name=i.id.startsWith('custom:line-')?'Opening order':'Opening '+(i.group==='gear'?'equipment':'product');
+      if(i.id.startsWith('custom:') || i.id.startsWith('vision:my:') || i.id.startsWith('delivery:'))i.name=i.id.startsWith('custom:line-')?'Your brand opening order':'Opening '+(i.group==='gear'?'equipment':'product');
     }
     return result;
   },read(c,g){

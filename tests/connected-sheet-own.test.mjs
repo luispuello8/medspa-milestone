@@ -314,52 +314,87 @@ test('List the products you will use first: her menu fills the list, and a tap s
 });
 
 test('placing her first order keeps its Order total box once her opening list is started', () => {
-  // Money then shows her products one by one in place of the one line for her order. The step still takes the total.
+  // Build 255 (audit E-82): the total belongs to her brand's opening order, the one line Money shows for it. It never
+  // becomes a second line for her whole skincare. One box per brand order, each bound to its order.
+  const FR = 'vision:brand:brand:face-reality', CR = 'vision:brand:brand:christina';
   let p = started(), g = guide(p);
   assert.equal(item(g, 'step:sup-order').costRefs.some(r => r.id === 'need:skincare'), false, 'the step no longer lists the one line');
   const total = sheet(g, 'step:sup-order').fields.find(f => f.id === 'total');
-  assert.deepEqual([total.type, total.closed, total.value, total.to, total.keep], ['amount', false, null, 'Goes to Money › To open as Professional skincare line.', { with: 'money', cost: 'need:skincare', action: 'paid' }]);
+  assert.deepEqual([total.type, total.closed, total.value, total.to, total.keep], ['amount', false, null, 'Goes to Money › To open as Face Reality opening order.', { with: 'order', order: FR, settled: false }]);
   assert.equal(sheet(g, 'step:sup-order').needs, 'Add the order total to complete this step.');
+  const before = g.money.board.setup.total;
   p = tap(p, 'step:sup-order', { answer: 'yes', fields: { total: 240 } });
   g = guide(p);
-  assert.deepEqual([item(g, 'step:sup-order').state, sheet(g, 'step:sup-order').fields.find(f => f.id === 'total').value, line(g, 'need:skincare').amount], ['done', 240, 240]);
+  assert.deepEqual([shown(g, 'inv:' + FR).amount, line(g, 'need:skincare'), p.buy.skincare, G.tools.cents(g.money.board.setup.total - before)], [240, undefined, undefined, 240], 'counted once, on the brand order');
+  assert.deepEqual(g.openingOrders.map(o => [o.name, o.quote, o.placed]), [['Face Reality', 240, true], ['Christina', null, false]]);
+  // Her menu uses a second brand: its own box is still empty, and the first box stays on Face Reality.
+  const boxes = x => sheet(x, 'step:sup-order').fields.filter(f => f.keep.with === 'order').map(f => [f.id, f.keep.order, f.value]);
+  assert.deepEqual([item(g, 'step:sup-order').state, boxes(g), sheet(g, 'step:sup-order').needs], ['open', [['total', FR, 240], ['total-2', CR, null]], 'Add the order total to complete this step.']);
+  p = tap(p, 'step:sup-order', { fields: { 'total-2': 310 } });
+  g = guide(p);
+  assert.deepEqual([item(g, 'step:sup-order').state, item(g, 'step:sup-order').completionSource, boxes(g), G.tools.cents(g.money.board.setup.total - before)], ['done', 'inventory', [['total', FR, 240], ['total-2', CR, 310]], 550]);
+  // An order that arrived is not put back on order by another Yes.
+  const got = G.updateOpeningInventory(input(p), FR, { whereStatus: 'at_home' });
+  assert.equal(guide(tap(got, 'step:sup-order', { answer: 'yes', fields: { total: 240 } })).openingOrders[0].status, guide(got).openingOrders[0].status);
+  // A quote she already gave in Money is in the box: her Yes alone places that order, and the total does not move.
+  let q = G.updateOpeningInventory(input(started()), FR, { budget: 800, confirmedPrice: 920 }), at = guide(q).money.board.setup.total;
+  assert.equal(sheet(guide(q), 'step:sup-order').fields.find(f => f.id === 'total').value, 920);
+  q = tap(q, 'step:sup-order', { answer: 'yes' });
+  assert.deepEqual([guide(q).money.board.setup.total, guide(q).openingOrders[0].placed, line(guide(q), 'need:skincare')], [at, true, undefined]);
 });
 
 test('Receive and check your first order: empty until she orders, and an arrival completes the step', () => {
+  // Build 255 (audit E-86): what arrives is the products of an order she placed, checked in one at a time.
+  const C = 'vision:' + CLEANSER, M = 'vision:' + MASK;
   let p = started(), g = guide(p), s = sheet(g, 'step:sup-receive');
   assert.deepEqual([view(g, 'step:sup-receive').rows.length, view(g, 'step:sup-receive').empty, s.primary.does, s.needs, s.said.done], [0, 'Nothing is on order yet.', 'close', 'This step is complete when your order has arrived.', 'This step is complete when your order has arrived.']);
   assert.deepEqual(tap(p, 'step:sup-receive', { done: true }), G.normalize(p), 'a tick does not receive an order');
   p = tap(p, 'step:sup-order', { answer: 'yes', fields: { total: 240 } });
   g = guide(p);
-  let r = row(g, 'step:sup-receive', ORDER);
-  assert.deepEqual([view(g, 'step:sup-receive').count, r.name, r.on, r.tap, r.sub, r.tray], ['Your first order · 0 of 1 arrived', 'Professional skincare line', false, true, 'On order', null]);
-  assert.ok(view(g, 'step:sup-list').rows.every(x => x.sub === 'In your order' && x.locked === 'In your order' && x.tap === false && x.on === false), 'her products are in the order: locked, not offered as To order (1.8.41)');
+  let r = row(g, 'step:sup-receive', C);
+  assert.deepEqual([view(g, 'step:sup-receive').count, view(g, 'step:sup-receive').rows.map(x => x.id), r.name, r.on, r.tap, r.sub, r.tray], ['Your first order · 0 of 2 arrived', [C, M], 'Ultra Gentle Gel Cleanser', false, true, 'On order', null]);
+  assert.ok(view(g, 'step:sup-list').rows.filter(x => x.id === C || x.id === M).every(x => x.sub === 'In your order' && x.locked === 'In your order' && x.tap === false && x.on === false), 'her products are in the order: locked, not offered as To order (1.8.41)');
 
-  p = tap(p, 'step:sup-receive', { row: ORDER, on: true });
-  g = guide(p); s = sheet(g, 'step:sup-receive'); r = row(g, 'step:sup-receive', ORDER);
-  assert.deepEqual([p.buy.skincare.status, p.buy.skincare.receivedOn, list(p)[ORDER].receivedOn], ['received', D, D]);
-  assert.deepEqual([item(g, 'step:sup-receive').state, s.complete, s.needs, s.after.line], ['done', true, '', '1 of 1 arrived']);
+  p = tap(p, 'step:sup-receive', { row: C, on: true });
+  g = guide(p); s = sheet(g, 'step:sup-receive'); r = row(g, 'step:sup-receive', C);
+  assert.deepEqual([list(p)[C].whereStatus, list(p)[C].receivedOn, list(p)[M].whereStatus, list(p)[M].receivedOn], ['at_home', D, 'still_need', undefined], 'this product arrived, with its day; the other is still on its way');
+  assert.deepEqual([item(g, 'step:sup-receive').state, s.complete, s.needs, s.after.line], ['done', true, '', '1 of 2 arrived']);
   assert.deepEqual([r.on, r.sub, field(r, 'how').value, field(r, 'note').when, r.tray.said], [true, 'As ordered', 'ok', { field: 'how', is: 'problem' }, 'Checked in. It is in your practice now.']);
-  assert.match(JSON.stringify(g.roadmap.log || g.roadmap.replyLog || g.roadmap), /Received Professional skincare line/, 'her log has the receipt');
+  assert.deepEqual([row(g, 'step:sup-receive', M).on, row(g, 'step:sup-receive', M).sub], [false, 'On order']);
+  assert.match(JSON.stringify(g.roadmap.log || g.roadmap.replyLog || g.roadmap), /Received Ultra Gentle Gel Cleanser/, 'her log has the receipt');
+  assert.equal(shown(g, 'inv:vision:brand:brand:face-reality').amount, 240, 'Money still shows the order once');
 
   // Damaged or short, with what was wrong in her own words.
-  p = tap(p, 'step:sup-receive', { row: ORDER, fields: { how: 'problem' } });
-  p = tap(p, 'step:sup-receive', { row: ORDER, fields: { note: 'Cap cracked, one bottle short' } });
-  g = guide(p); r = row(g, 'step:sup-receive', ORDER);
+  p = tap(p, 'step:sup-receive', { row: C, fields: { how: 'problem' } });
+  p = tap(p, 'step:sup-receive', { row: C, fields: { note: 'Cap cracked, one bottle short' } });
+  g = guide(p); r = row(g, 'step:sup-receive', C);
   assert.deepEqual([r.sub, field(r, 'how').value, field(r, 'note').value], ['Damaged or short', 'problem', 'Cap cracked, one bottle short']);
   assert.match(r.tray.said, /^Noted\. Tell .+ while there is still time to put it right\.$/);
   const key = 'step:sup-receive#' + field(r, 'how').keep.question;
-  assert.deepEqual([g.roadmap.questionAnswers[key].answer, g.roadmap.questionAnswers[key].label], ['Damaged or short: Cap cracked, one bottle short', 'How Professional skincare line arrived']);
+  assert.deepEqual([g.roadmap.questionAnswers[key].answer, g.roadmap.questionAnswers[key].label], ['Damaged or short: Cap cracked, one bottle short', 'How Ultra Gentle Gel Cleanser arrived']);
   assert.doesNotMatch(JSON.stringify(G.shareable(p)), /Cap cracked/, 'what was wrong is her words: on her device only');
   assert.equal(sheet(g, 'step:sup-receive').complete, true, 'it arrived all the same');
-  const fine = tap(p, 'step:sup-receive', { row: ORDER, fields: { how: 'ok' } });
-  assert.deepEqual([row(guide(fine), 'step:sup-receive', ORDER).sub, guide(fine).roadmap.questionAnswers[key]], ['As ordered', undefined]);
+  const fine = tap(p, 'step:sup-receive', { row: C, fields: { how: 'ok' } });
+  assert.deepEqual([row(guide(fine), 'step:sup-receive', C).sub, guide(fine).roadmap.questionAnswers[key]], ['As ordered', undefined]);
 
-  // "Arrived" taken back: on order again, and nothing is left of how it arrived.
+  // "Arrived" taken back: on order again, and nothing is left of how it arrived. The order itself stays placed.
+  p = tap(p, 'step:sup-receive', { row: C, on: false });
+  g = guide(p); r = row(g, 'step:sup-receive', C);
+  assert.deepEqual([list(p)[C].whereStatus, list(p)[C].receivedOn, r.on, r.tray, g.roadmap.questionAnswers[key]], ['ordered', undefined, false, null, undefined]);
+  assert.deepEqual([sheet(g, 'step:sup-receive').complete, g.openingOrders[0].placed, g.openingOrders[0].quote], [false, true, 240]);
+});
+
+test('an order for her whole skincare line placed before brand orders is still received as one delivery', () => {
+  // The older shape (before Build 250) keeps working: one line in Money, one row to check in.
+  let p = started(G.setBuy(sample(), K, 'skincare', { status: 'ordered', paid: 240 }, D)), g = guide(p);
+  assert.ok(g.openingOrders.every(o => o.coveredBy === 'line'));
+  let r = row(g, 'step:sup-receive', ORDER);
+  assert.deepEqual([view(g, 'step:sup-receive').count, r.name, r.on, r.sub], ['Your first order · 0 of 1 arrived', 'Professional skincare line', false, 'On order']);
+  p = tap(p, 'step:sup-receive', { row: ORDER, on: true });
+  g = guide(p);
+  assert.deepEqual([p.buy.skincare.status, p.buy.skincare.receivedOn, item(g, 'step:sup-receive').state, row(g, 'step:sup-receive', ORDER).sub], ['received', D, 'done', 'As ordered']);
   p = tap(p, 'step:sup-receive', { row: ORDER, on: false });
-  g = guide(p); r = row(g, 'step:sup-receive', ORDER);
-  assert.deepEqual([p.buy.skincare.status, p.buy.skincare.paid, list(p)[ORDER].receivedOn, r.on, r.tray, g.roadmap.questionAnswers[key]], ['ordered', 240, undefined, false, null, undefined]);
-  assert.deepEqual([item(g, 'step:sup-receive').state, sheet(g, 'step:sup-receive').complete], ['waiting', false]);
+  assert.deepEqual([p.buy.skincare.status, p.buy.skincare.paid, sheet(guide(p), 'step:sup-receive').complete], ['ordered', 240, false]);
 });
 
 test('the bed has steps of its own: one for a bed she has, one for a bed on order', () => {

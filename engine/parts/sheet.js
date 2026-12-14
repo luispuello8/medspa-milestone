@@ -636,6 +636,12 @@
           value: saved(waitQ).answer || '', keep: { with: 'answer', question: waitQ } } : null;
         const suiteQuestion = id => t.arr(t.obj(t.arr(tg.suites).find(s => s.id === at)).questions).find(q => q.id === id) || null;
         const fields = t.arr(dn.fields).map(f => {
+          if (f.type === 'amount' && orderToQuote(f.cost) !== undefined) {
+            /* Engine 1.8.55: the total a supplier quotes for her first order is that brand order's quote (as on
+               "Place your first order"), never a second line for her whole skincare beside her brand orders. */
+            const o = orderToQuote(f.cost), value = o.quote !== null ? o.quote : o.paidInFull;
+            return { id: f.id, type: 'amount', label: f.label, to: fill(copy.money, { tab: copy.once, label: o.label }), closed: !(staged && f.cost === 'need:' + stage.need), value: value, mine: value !== null, shared: false, small: '', order: { id: o.id, name: o.name }, keep: { with: 'order', order: o.id, settled: o.paidInFull !== null } };
+          }
           if (f.type === 'amount') {
             // The total that completes a purchase step always has a home: the purchase itself (Build 158, as fieldOf).
             const line = base.money.find(m => m.id === f.cost) || (staged && f.cost === 'need:' + stage.need ? orderLine(f.cost) : null);
@@ -761,8 +767,26 @@
        that completes a purchase step: it is shown open, because it is the one thing left to do. */
     /* The purchase a step completes, as a Money line, when Money lists her products one by one instead (1.8.40, 158). */
     const orderLine = cost => { const n = t.arr(t.obj(guide.shop).needs).find(x => 'need:' + x.id === cost && x.state !== 'owned'); return n ? { id: cost, label: n.title || '', cadence: 'once', amount: null, evidence: 'needed', to: fill(copy.money, { tab: copy.once, label: n.title || '' }) } : null; };
+    /* Engine 1.8.55 (audit E-82): her plan keeps one opening order per skincare brand (Build 250), so the total she
+       gives on "Place your first order" belongs to that order, never to a second line for her whole skincare. The
+       sheet has one box per brand order, and each box belongs to its order for good: a total she corrects always
+       lands on the order it names. A quote she already has is in its box, so she is not asked for it twice. A plan
+       whose whole line was ordered before brand orders existed keeps that older order (the brand orders it covers
+       are not listed here). */
+    const brandOrders = t.arr(guide.openingOrders).filter(o => !o.coveredBy);
+    // Her products inside a brand order she placed. An older order for her whole line is one delivery of its own.
+    const inPlacedOrder = new Set(brandOrders.filter(o => o.placed).reduce((all, o) => all.concat(t.arr(o.products).filter(x => !x.owned && !x.separate).map(x => x.id)), []));
+    // The order a supplier's quote belongs to: the order of the supplier she is asking (the first on her menu).
+    const orderToQuote = cost => cost === 'need:skincare' && brandOrders.length ? brandOrders.find(o => o.name === suppliers[0]) || brandOrders[0] : undefined;
     const fieldOf = (i, base, f, real, completes) => {
       if (f.type === 'small') return { id: f.id, type: 'small', text: f.text || '' };
+      if (f.type === 'amount' && completes && f.cost === 'need:skincare' && brandOrders.length) {
+        return brandOrders.map((o, at) => {
+          const value = o.quote !== null ? o.quote : o.paidInFull;
+          return { id: at ? f.id + '-' + (at + 1) : f.id, type: 'amount', label: brandOrders.length > 1 ? o.name + ' · ' + f.label : f.label, to: fill(copy.money, { tab: copy.once, label: o.label }), closed: false, value: value, mine: value !== null, shared: false, small: '',
+            order: { id: o.id, name: o.name, placed: !!o.placed }, keep: { with: 'order', order: o.id, settled: o.paidInFull !== null } };
+        });
+      }
       if (f.type === 'amount') {
         /* The amount that completes a purchase step always has a home: the purchase itself. Once her opening list is
            started, Money shows her products one by one in place of the one line for her order, so the step no longer
@@ -819,8 +843,8 @@
       const listed = Array.isArray(w.fields) ? w.fields
         : (action ? [{ id: 'amount', type: 'amount', label: action === 'paid' ? copy.paidLabel : copy.quoteLabel, cost: cost, action: action }] : [])
           .concat(G.hasMilestoneQuestions(i.id) ? [{ id: 'note', type: 'note', label: copy.confirmNote, subject: copy.noteSubject }] : []);
-      const real = realFor(i.id), fields = listed.map(f => fieldOf(i, base, f, real, !!action && f.type === 'amount' && f.cost === cost)).filter(Boolean);
-      const needs = action && !i.done && fields.some(f => f.type === 'amount' && f.keep.cost === cost) ? w.needs || (action === 'paid' ? copy.needsPaid : copy.needsQuote) : '';
+      const real = realFor(i.id), fields = listed.reduce((all, f) => all.concat(fieldOf(i, base, f, real, !!action && f.type === 'amount' && f.cost === cost)), []).filter(Boolean);
+      const needs = action && !i.done && fields.some(f => f.type === 'amount' && (f.keep.cost === cost || (f.keep.with === 'order' && f.value === null))) ? w.needs || (action === 'paid' ? copy.needsPaid : copy.needsQuote) : '';
       const yes = !!i.done || ticked, first = fields.find(f => filled(f) && f.type !== 'note');
       // What Today shows under the title once it is done: the first thing she answered, never her private note.
       const line = !first ? '' : first.type === 'amount' ? usd(first.value) : first.type === 'pills' ? t.obj(first.options.find(o => o.id === first.value)).label || '' : first.type === 'day' ? t.longDate(first.value) : first.value;
@@ -961,7 +985,8 @@
       const said = t.obj(answersAll[keyOf(i.id, '', q)]).answer || '', problem = said.indexOf(copy.howProblem) === 0, words = problem ? said.slice(copy.howProblem.length).replace(/^: /, '') : '';
       const who = it.group === 'products' && suppliers.length ? suppliers[0] : copy.problemWho;
       const keep = { with: 'answer', question: q, subject: fill(copy.howSubject, { name: it.name }) };
-      return { id: it.id, name: it.name, group: it.group || '', on: arrived, tap: true, locked: '', keep: kept(it),
+      // inOrder: it is on its way inside an opening order she placed, with no order of its own on its row (E-86).
+      return { id: it.id, name: it.name, group: it.group || '', on: arrived, tap: true, locked: '', keep: kept(it), inOrder: !arrived && it.whereStatus === 'still_need',
         sub: arrived ? (problem ? copy.howProblem : copy.howOk) : a.eta ? a.line : copy.onOrder,
         tray: arrived ? {
           fields: !canNote ? [] : [{ id: 'how', type: 'pills', label: copy.howEyebrow, options: [{ id: 'ok', label: copy.howOk }, { id: 'problem', label: copy.howProblem }], value: problem ? 'problem' : 'ok', keep: keep },
@@ -998,7 +1023,8 @@
         // Build 250: an opening order is something she places, not a bottle on her shelf, so the shelf list leaves it out.
         views[''] = view('', '', mode === 'have' ? list.filter(it => !/^delivery:/.test(it.id) && !it.order).map(it => haveRow(it, o))
           : mode === 'order' ? list.filter(it => !!it.receivedOn || (!it.hasItem && !it.provided)).map(orderRow)
-          : list.filter(it => !!it.receivedOn || ON_ORDER.indexOf(it.whereStatus) >= 0).map(it => receiveRow(i, it)));
+          // Engine 1.8.55 (audit E-86): a product in an opening order she placed is on its way, so it is here to check in, one product at a time.
+          : list.filter(it => !it.order && (!!it.receivedOn || ON_ORDER.indexOf(it.whereStatus) >= 0 || (inPlacedOrder.has(it.id) && !it.hasItem))).map(it => receiveRow(i, it)));
       }
       const target = mode === 'tour' ? (suites.find(s => s.picked) || suites[0] || { id: '' }).id : '', cur = views[target];
       /* Receiving completes from the list itself (the core's rule: a purchase step is done when the purchase reached
@@ -1034,7 +1060,7 @@
     const t = G.tools, ch = t.obj(change), sheets = t.obj(t.obj(t.obj(guide).sheet).tasks), sheet = has(sheets, id) ? sheets[id] : null;
     if (!sheet || !sheet.full || !t.isDate(on)) return G.normalize(plan);
     if (sheet.kind === 'choose') return chooseSave(plan, K, sheet, id, ch, on, t);
-    if (sheet.kind === 'confirm') return confirmSave(plan, K, sheet, id, ch, on, t);
+    if (sheet.kind === 'confirm') return confirmSave(plan, K, sheet, id, ch, on, t, BUILT.get(guide));
     if (sheet.kind === 'file') return fileSave(plan, K, sheet, id, ch, on, t);
     if (sheet.kind === 'own') return ownSave(plan, K, guide, sheet, id, ch, on, t);
     if (sheet.kind !== 'wait') return G.normalize(plan);
@@ -1086,6 +1112,7 @@
       if (!has(fields, f.id)) return;
       const v = fields[f.id], k = f.keep;
       if (k.with === 'money') { const n = t.amount(v); if (n !== null) next = G.confirmStepCost(next, K, k.cost, { stepId: id, action: k.action, amount: n, asOf: on }); }
+      else if (k.with === 'order') { const n = t.amount(v), input = BUILT.get(guide); if (n !== null && n !== f.value && input && !k.settled) next = G.updateOpeningInventory(Object.assign({}, input, { progress: next, asOf: on }), k.order, { confirmedPrice: n }); }
       else if (k.with === 'suite') {
         if (f.type === 'amount') { const n = t.amount(v); if (n !== null) next = G.answerSuiteQuestions(next, K, id, target, { rent: { deposit: n } }, on); }
         else if (f.options.some(o => o.id === v)) next = G.answerSuiteQuestions(next, K, id, target, { [k.question]: { choice: v } }, on);
@@ -1153,13 +1180,24 @@
        fields   { <field id>: value }: pills take an option id, a note or an open line her words, an amount a number,
                 a day a date ('' takes the day away)
      The step that checks her records (sheet.auto) takes no change: her records complete it. */
-  function confirmSave(plan, K, sheet, id, ch, on, t) {
+  function confirmSave(plan, K, sheet, id, ch, on, t, input) {
     if (sheet.auto) return G.normalize(plan);
     const fields = t.obj(ch.fields);
     let next = plan;
     if (ch.answer === 'yes' && !sheet.complete && !sheet.ticked) next = G.setStep(next, K, id, true, on);
     else if (ch.answer === 'no' && sheet.ticked && sheet.canUndo) next = G.setStep(next, K, id, false, on);
-    sheet.fields.forEach(f => { if (f.type !== 'small' && has(fields, f.id)) next = saveField(next, K, id, f, fields[f.id], on, t); });
+    sheet.fields.forEach(f => { if (f.type !== 'small' && f.keep.with !== 'order' && has(fields, f.id)) next = saveField(next, K, id, f, fields[f.id], on, t); });
+    /* Engine 1.8.55 (audit E-82): the total of an opening order is that order's quote, and her Yes places the order.
+       Both are written to the order itself (the write Money uses), so Money still shows one line for it: the same
+       total changes nothing, a new one replaces her budget or her earlier quote, and what she paid stays beside it. */
+    const yes = ch.answer === 'yes' || (ch.answer === undefined && sheet.answer === 'yes');
+    sheet.fields.filter(f => f.type === 'amount' && f.keep.with === 'order').forEach(box => {
+      // An order she paid in full keeps the amount she paid: its total is not rewritten from here.
+      if (!input || box.keep.settled) return;
+      const n = has(fields, box.id) ? t.amount(fields[box.id]) : null;
+      const patch = Object.assign({}, n !== null && n !== box.value ? { confirmedPrice: n } : {}, yes && !box.order.placed && (n !== null || box.value !== null) ? { whereStatus: 'ordered' } : {});
+      if (Object.keys(patch).length) next = G.updateOpeningInventory(Object.assign({}, input, { progress: next, asOf: on }), box.keep.order, patch);
+    });
     return next === plan ? G.normalize(plan) : next;
   }
 
@@ -1298,7 +1336,8 @@
       }
     } else if (sheet.list === 'receive') {
       const how = field('how'), words = field('note');
-      if (flip && ch.on) next = write(next, { whereStatus: 'at_home' });
+      // A product that came inside an opening order arrives the way any ordered thing does: the day is kept.
+      if (flip && ch.on) next = write(row.inOrder ? write(next, { whereStatus: 'ordered' }) : next, { whereStatus: 'at_home' });
       else if (flip) {
         // "Arrived" taken back: it is on order again, and what she said about how it arrived goes with it.
         if (need && buyOf(next).status === 'received') next = G.setBuy(next, K, need, { status: 'ordered' }, on);

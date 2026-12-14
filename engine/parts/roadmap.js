@@ -361,8 +361,12 @@
         const records=guide.openingInventory?.records || {}, orderOf=new Map((guide.openingOrders || []).map(o=>[o.id,o]));
         const needed=i=>{const o=orderOf.get(i.id);return !o || !o.products.length || o.budget!==null || o.quote!==null || o.manual || o.products.some(x=>!x.owned && !x.separate && records[x.id]?.whereStatus==='still_need');};
         const products=Object.values(records).filter(i=>i.group==='products' && needed(i));
-        const inventoryDone=(s.id==='step:sup-order' && products.length>0 && products.every(i=>i.whereStatus!=='still_need')) ||
-          (s.id==='step:sup-receive' && products.some(i=>i.receivedOn));
+        // Engine 1.8.55 (audit E-82): a product in an opening order she placed is ordered, whatever its own row says.
+        const inPlaced=new Set((guide.openingOrders || []).filter(o=>o.placed).flatMap(o=>o.products.filter(x=>!x.owned && !x.separate).map(x=>x.id)));
+        const inventoryDone=(s.id==='step:sup-order' && products.length>0 && products.every(i=>i.whereStatus!=='still_need' || inPlaced.has(i.id))) ||
+          (s.id==='step:sup-receive' && products.some(i=>i.receivedOn)) ||
+          // The terms are in once a brand order has the supplier's total (a quote, a payment in full or the order itself).
+          (s.id==='step:sup-terms' && (guide.openingOrders || []).some(o=>!o.coveredBy && (o.quote!==null || o.paidInFull!==null || o.placed)));
         const byMenu = !s.done && !inventoryDone && menuAnswers[s.id] || '';
         /* Build 146: the step that checks her records has nothing of its own to do. It is done when every record
            she has is on file (and not expired) or set aside, and open again the moment one of them is not. Read

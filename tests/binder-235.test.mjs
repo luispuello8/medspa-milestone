@@ -43,7 +43,7 @@ test('nine chapters, always in the same order, each numbered', () => {
 test('the financial plan and the menu are the engine\'s own lines, word for word', () => {
   const g = guide(sync(lockedMenu())), m = binder(g), money = part(m, 'money');
   assert.deepEqual(money.lines.concat(money.more.lines).map(pair), section(g, 'money').lines.map(l => pair({ label: l.label, value: String(l.value) })), 'every Money line, in order, nothing added');
-  assert.deepEqual(money.more.lines.map(l => l.label), section(g, 'inventory').lines.map(l => l.label), 'the folded tail is the item-by-item list');
+  assert.deepEqual(money.more.lines.map(l => l.label), section(g, 'inventory').lines.map(l => l.label).concat(g.openingOrders.filter(o => !o.coveredBy).map(o => o.label)), 'the folded tail is the item-by-item list, then one line per brand opening order (Build 255)');
   assert.equal(money.more.label, 'Cost of each item');
   assert.deepEqual(money.open, section(g, 'money').open);
   assert.deepEqual(part(m, 'menu').lines.map(pair), section(g, 'menu').lines.map(l => pair({ label: l.label, value: String(l.value) })));

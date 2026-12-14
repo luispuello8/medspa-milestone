@@ -1,5 +1,5 @@
 /* Build 253 cohesion trace. Run: node scripts/audit-founder-cohesion.mjs
-   No network or real plan. Intentionally outside npm test while failures remain. */
+   No network or real plan. Since Build 255 every check passes and tests/mvp-p0-255.test.mjs runs this file in npm test. */
 import { readFileSync } from 'node:fs';
 import * as f from '../tests/fixtures/connected-lib.mjs';
 import B from '../public/binder.js';

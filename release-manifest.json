@@ -16,6 +16,36 @@
   },
   "builds": [
     {
+      "build": 255,
+      "date": "2026-12-13",
+      "by": "Claude and ChatGPT",
+      "engine": "1.8.55",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "One order, counted once: the audit fixes",
+      "review": "founder",
+      "whatsNew": [
+        "Place your first order: the order total now goes to that brand's opening order in Money. Before, it made a second line for the whole skincare, so one $920 order was counted twice.",
+        "First order terms: the total a supplier quotes goes to the same brand order, for the same reason.",
+        "A deposit on an order with no total keeps the order marked as needing an amount. Part payments that add up to a budget no longer mark the order paid.",
+        "Receive and check your first order: the products of a placed order are listed and checked in one at a time. Before, the step could finish while every product still read Still needed.",
+        "Binder: monthly costs and break-even now match Money (the same total, marked est. when an estimate is in it). Each brand order has its own line, and a product inside an order says which order it is in.",
+        "Privacy: a skincare line she typed herself leaves her device as a number. Before, her words could be read back from its id in the online copy.",
+        "From ChatGPT (PR 120): equal service cards, clearer Add controls in inventory and supplies, expired records shown as renewal needed, and a 27-check plan trace that now runs with the tests."
+      ],
+      "known": [
+        "Not checked on a real phone.",
+        "A menu with two skincare brands shows two total boxes on Place your first order, one per brand.",
+        "The Binder PDF was not opened page by page in this build.",
+        "The older browser walks that failed on 253 and 254 are not classified yet."
+      ],
+      "toTest": [
+        "Money, To open: give a brand order a budget, then open Place your first order on My Road. Type the order total and tap Yes. Money should show one line for that brand, not two.",
+        "Open Receive and check your first order. Tap Arrived on one product. It should show the day, and the other products stay On order.",
+        "Open the Binder, My Financial Plan. Monthly costs should be the same number as Money, Monthly."
+      ]
+    },
+    {
       "build": 254,
       "date": "2026-12-13",
       "by": "Claude",

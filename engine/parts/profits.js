@@ -126,7 +126,10 @@
         const planned = t.obj(money.expenses)[line.id] || {};
         const paid = t.cents(t.arr(planned.payments).reduce((s, p) => s + p.amount, 0)) || (order.paidInFull || 0);
         if (line.partialPayment && planned.amount !== null && planned.amount > paid) { amount = planned.amount; status = 'mine'; evidence = planned.evidence; }
-        orderRow = { id: order.id, brand: order.brand, name: order.name, budget: order.budget, quote: order.quote, paid: paid, remaining: planned.amount !== null && planned.amount !== undefined ? t.cents(Math.max(0, planned.amount - paid)) : null,
+        /* Engine 1.8.55 (audit E-83a): a deposit on an order with no quote, budget or listed prices is not its price. The
+           row still needs an amount (unknown is never her deposit); what she paid stays beside it. */
+        else if (line.partialPayment && (planned.amount === null || planned.amount === undefined)) { amount = null; billed = null; status = 'missing'; evidence = 'needed'; }
+        orderRow = { id: order.id, brand: order.brand, name: order.name, budget: order.budget, quote: order.quote, paid: paid, remaining: typeof planned.remaining === 'number' ? planned.remaining : null,
           listed: order.listed, manual: order.manual, inVision: order.inVision, status: order.status, receivedOn: order.receivedOn, terms: order.terms,
           products: order.products.map(p => ({ id: p.id, name: p.name, owned: p.owned, separate: p.separate, estPrice: p.estPrice })) };
       }

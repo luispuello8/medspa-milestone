@@ -95,9 +95,12 @@
     /* The engine lists each opening item's cost after the totals, one line per item, in the same order as its
        "Opening essentials" list. Here the totals lead and the item costs fold away under them. */
     const money = part(2, p => {
-      const all = lines('money'), each = arr(obj(by.inventory).lines), tail = all.slice(all.length - each.length);
-      const split = each.length > 0 && tail.length === each.length && tail.every((l, at) => l.label === each[at].label);
-      p.lines = split ? all.slice(0, all.length - each.length) : all;
+      /* Build 255: the engine marks its item-by-item lines (`detail`): each item, then one line per brand opening
+         order. They fold away as written. An engine that does not mark them is read the old way, by the item names. */
+      const all = lines('money'), each = arr(obj(by.inventory).lines), marked = arr(obj(by.money).lines).findIndex(l => l && l.detail);
+      const from = marked > 0 ? marked : all.length - each.length, tail = all.slice(from);
+      const split = marked > 0 || (each.length > 0 && tail.length === each.length && tail.every((l, at) => l.label === each[at].label));
+      p.lines = split ? all.slice(0, from) : all;
       if (split) p.more = { label: 'Cost of each item', lines: tail };
       p.open = open('money'); answered(p);
       /* The names behind the engine's "12 startup costs still need an amount". Names only: no amount is read here. */

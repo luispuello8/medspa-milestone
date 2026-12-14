@@ -117,13 +117,21 @@
     amountsNeeded(setup, 'startup costs');
     if (money.setup.allowances > 0) line(moneyS, 'Your estimates outside verified costs', dollars(money.setup.allowances), money.setup.allowances);
     if (typeof money.capital === 'number') line(moneyS, 'What you can invest', dollars(money.capital), money.capital); else need(moneyS, 'What you can invest');
-    if (priced(monthly)) line(moneyS, 'Monthly costs', atLeast(monthly.total, monthly.unknown) + ' a month', monthly.total);
+    /* Build 255 (E-84a): the monthly figure and break-even are Money's own. Money's Monthly tab counts her amounts and
+       sourced estimates (the board); this page used to count confirmed bills only, so the two disagreed ($1,050 here,
+       $1,076.95 in Money; 8 visits here, 9 there). One basis now: the board's total, "est." when an estimate is in it. */
+    const monthBoard = t.obj(t.obj(money.board).monthly), boardPriced = t.arr(monthBoard.groups).some(g => g.lines.some(l => l.amount !== null && l.status !== 'owned'));
+    const fixedShown = boardPriced ? monthBoard.total : null;
+    // The visit part's own rule (monthly costs / what a visit leaves, rounded up), on the figure Money shows.
+    const visitsFor = (leaves, known, per) => fixedShown === null || !(leaves > 0) ? known : Math.ceil(fixedShown / leaves / (per || 1) - 1e-9);
+    if (boardPriced) line(moneyS, 'Monthly costs', atLeast(monthBoard.total, monthBoard.missing) + (monthBoard.estimated ? ' est.' : '') + ' a month', monthBoard.total);
+    else if (priced(monthly)) line(moneyS, 'Monthly costs', atLeast(monthly.total, monthly.unknown) + ' a month', monthly.total);
     amountsNeeded(monthly, 'monthly costs');
     if (visit.state === 'ready' && visit.mix && visit.mix.breakEvenPerMonth !== null) {
       line(moneyS, 'Modeled visit', dollars(visit.mix.perVisit) + ' a visit, from the visits you expect', visit.mix.perVisit);
-      line(moneyS, 'Break-even', visit.mix.breakEvenPerMonth + ' visits a month (' + visit.mix.breakEvenPerWeek + ' a week)');
+      line(moneyS, 'Break-even', visitsFor(visit.mix.exactLeaves, visit.mix.breakEvenPerMonth) + ' visits a month (' + visitsFor(visit.mix.exactLeaves, visit.mix.breakEvenPerWeek, 52 / 12) + ' a week)');
     } else if (visit.state === 'ready' && visit.range) {
-      const lo = visit.range.high.visitsPerMonth, hi = visit.range.low.visitsPerMonth;
+      const lo = visitsFor(visit.range.high.leaves, visit.range.high.visitsPerMonth), hi = visitsFor(visit.range.low.leaves, visit.range.low.visitsPerMonth);
       line(moneyS, 'Break-even', (lo === hi ? lo : lo + ' to ' + hi) + ' visits a month, depending on which treatments you sell');
     } else need(moneyS, visit.state === 'ready' ? 'What your treatments use per visit, and your monthly costs' : visit.message || 'A finished menu, to work out break-even');
     t.arr(visit.sharpen).filter(x => x.kind === 'mix').forEach(() => need(moneyS, 'The visits you expect in a month'));
@@ -139,13 +147,25 @@
     const inventory=G.selectInventorySummary(guide);
     if(inventory){
       const list={id:'inventory',title:'Opening essentials',lines:[],open:[]};
+      /* Build 255 (E-84b): a bottle inside a brand's opening order has no price of its own, so it says which order
+         it is in, and each brand order has its own line with the amount Money counts. `detail` marks the
+         item-by-item lines for a reader that folds them (the Binder). */
+      const brandOrders=t.arr(guide.openingOrders).filter(o=>!o.coveredBy),inOrder=Object.create(null);
+      brandOrders.forEach(o=>t.arr(o.products).forEach(x=>{if(!x.separate&&!x.owned)inOrder[x.id]=o;}));
+      const boardRows=openingBoard?t.arr(openingBoard.groups).reduce((all,g)=>all.concat(g.lines),[]):[];
+      const detail=(label,value,amount)=>{line(moneyS,label,value,amount);moneyS.lines[moneyS.lines.length-1].detail=true;};
       for(const i of inventory.items){
         const possession=i.provided?'Provided by suite':i.hasItem?'Owned':'';
         const quantity=i.hasItem?(i.onHand===null?'Quantity to confirm':'Qty '+i.onHand):'';
         line(list,i.name,[possession,quantity,i.place,i.expiryYm?'Expires '+i.expiryYm:''].filter(Boolean).join(' · '));
-        const cost=i.provided?'Provided · $0':i.owned?'Owned · $0':i.amount===null?'Amount needed':dollars(i.amount)+(i.evidence==='estimate'?' est.':'');
-        line(moneyS,i.name,cost,i.amount);
+        const cost=i.provided?'Provided · $0':i.owned?'Owned · $0':i.amount===null?(inOrder[i.id]?'In the '+inOrder[i.id].label:'Amount needed'):dollars(i.amount)+(i.evidence==='estimate'?' est.':'');
+        detail(i.name,cost,i.amount);
       }
+      brandOrders.forEach(o=>{
+        const r=boardRows.find(l=>l.sourceEntityId===o.id);
+        if(!r)return;
+        detail(o.label,r.amount===null?'Amount needed':dollars(r.amount)+(r.evidence==='allowance'?' budget':r.status==='estimate'?' est.':''),r.amount);
+      });
       sections.push(list);
     }
     const lit = Object.create(null); t.arr(guide.candles).forEach(x => { lit[x.id] = x.state !== 'unlit'; });
