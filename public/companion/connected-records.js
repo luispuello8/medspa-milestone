@@ -33,7 +33,7 @@
     return '<button type="button" class="cx-expense cx-c00" data-c00="' + (p && p.done ? 'reveal' : 'resume') + '"><span><strong>My Foundation · 00</strong>' +
       (state ? '<small>' + esc(state) + '</small>' : '') + '</span><i>›</i></button>' +
       // Lu (December 9): a way to see the whole onboarding again, every question in order, then the candle.
-      '<button type="button" class="cx-expense cx-c00-walk" data-c00="walk"><span><strong>Walk through onboarding</strong><small>All eight questions, then the candle</small></span><i>›</i></button>';
+      '<button type="button" class="cx-expense cx-c00-walk" data-c00="walk"><span><strong>Walk through onboarding</strong><small>All five questions, then the candle</small></span><i>›</i></button>';
   }
   /* One answer, one tap (Build 175): a list going down with her answer checked. A tap saves it and closes, and My
      Profile shows the new words. No dropdown. Once she has changed an answer the assessment asked, the first row takes

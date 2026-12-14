@@ -16,6 +16,29 @@
   },
   "builds": [
     {
+      "build": 274,
+      "date": "2026-12-14",
+      "by": "ChatGPT",
+      "engine": "1.8.56",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "From Foundation to your opening menu",
+      "review": "founder",
+      "whatsNew": [
+        "Today introduces your first five questions. Finish Foundation to light your candle on My Road.",
+        "In My service vision, swipe left to remove a service or tap it to change its timing. Undo brings it back.",
+        "Hold and drag services or use the arrows to reorder them."
+      ],
+      "known": [
+        "Your display order and the first candle are remembered on this device.",
+        "Your plan uses one primary professional role and state."
+      ],
+      "toTest": [
+        "Open a new plan, review the five answers and watch the first candle light.",
+        "Return to Today. Choose a service, try the swipe and Undo, then finish a treatment and check Money."
+      ]
+    },
+    {
       "build": 273,
       "date": "2026-12-14",
       "by": "Claude",

@@ -58,6 +58,8 @@
     const date=new Date(g.asOf+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
     const mast='<div class="th-mast"><a class="th-brand" href="/" aria-label="Medspa Milestone home"><span class="th-brand-mark" aria-hidden="true"></span></a>'+tabs+'<div class="th-tools">'+(ui.searchButton?ui.searchButton():'')+ui.profileMenu(g)+'</div></div>';
     if(road)return '<header class="th-strip is-road">'+mast+'<h1 class="rd-sr">My Road</h1></header>';
+    if (ui.foundation00 && !ui.foundation00.isLit() && !g.vision.saved && !window.MMDemo)
+      return '<header class="th-strip foundation-welcome">'+mast+'<h1>Welcome'+(name?', '+esc(name):'')+'.</h1><p>Let’s plan your opening together, one step at a time.</p></header>';
     return '<header class="th-strip">'+mast+
       '<h1>'+esc(greeting)+(name?', '+esc(name):'')+'</h1><div class="th-date-line"><time datetime="'+esc(g.asOf)+'">'+esc(date)+'</time><span aria-hidden="true">•</span><button type="button" class="th-launch-date" data-cx="date">'+(g.openingDate?'Launch '+esc(ui.host.fmt(g.openingDate,'short')):'Set launch date')+'</button>'+(behind(g)?'<button type="button" class="th-behind" data-cx="date" aria-label="'+esc('A bit behind your launch date. '+(g.pace.text||''))+'">A bit behind <span aria-hidden="true">›</span></button>':'')+'</div></header>';
   }
@@ -736,9 +738,11 @@
   ui.today = (g,greeting) => {
     const t=tray(g), j=g.homeJourney;
     resumeDay();
+    const foundationLit = ui.foundation00?.isLit() && !ui.host.isSample();
+    const progress = foundationLit ? (j.lit+1)+'/8' : j.lit+'/7';
     const tabs='<div class="th-periods'+(period==='today'?' fl-segments':'')+'" role="group" aria-label="Home">'+
       '<button type="button" data-cx="todayPeriod" data-id="today" aria-pressed="'+(period==='today')+'">Today</button>'+
-      '<button type="button" data-cx="todayPeriod" data-id="journey" aria-pressed="'+(period==='journey')+'" aria-label="My Road, '+j.lit+' of 7 candles lit">My Road <span class="th-lit">'+ICON.flame+j.lit+'/7</span></button></div>';
+      '<button type="button" data-cx="todayPeriod" data-id="journey" aria-pressed="'+(period==='journey')+'" aria-label="My Road, '+progress.replace('/',' of ')+' candles lit">My Road'+(ui.foundation00 && !ui.foundation00.isLit() && !g.vision.saved ? '' : ' <span class="th-lit">'+ICON.flame+progress+'</span>')+'</button></div>';
     // Today: greeting, one card with its Ember note, the week, then My Suite (Build 165). My Road: the candle dial,
     // Today's plan as three slots and every step of the candle she tapped. Tasks she lined up on My Road come before the
     // first-day Start your Vision card (audit, Build 170): her own choice wins. Build 175: on that first day, until Candle 00

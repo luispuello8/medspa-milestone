@@ -144,3 +144,21 @@
   .f00-t-bar{animation:none;transform:none}
   .f00-t-tick,.f00-t-flame{animation:none;opacity:1}
 }
+
+/* Foundation welcome and its moment on the actual Road. */
+.th-strip.foundation-welcome p{color:#70564d;max-width:34ch;margin:6px 0 14px;line-height:1.45;font:400 16px/1.45 var(--sans)}
+.foundation-welcome h1{margin-top:18px}
+dialog.foundation-moment{box-sizing:border-box;width:min(360px,90vw);margin:auto;border:1px solid #fff5de;border-radius:30px;padding:30px 24px;text-align:center;background:radial-gradient(circle at 50% 27%,#ffdea0,#fff9ef 42%);color:#452434;box-shadow:0 24px 60px #210c2330}
+.foundation-moment::backdrop{background:#301824aa}
+.foundation-moment small{font:700 12px var(--sans);letter-spacing:.13em;color:#864f29}
+.foundation-moment h2{font:500 34px/1.04 var(--serif);margin:8px 0}
+.foundation-moment p{font:400 16px/1.45 var(--sans);margin:14px 0 22px}
+.foundation-moment .c-btn{width:100%;background:#552038;color:#fff;border-radius:32px}
+.moment-art{margin:18px auto 12px;filter:drop-shadow(0 6px 9px #a8532740)}
+@media(prefers-reduced-motion:no-preference){
+ body:has(.foundation-moment) .mr-road{animation:road-arrive .42s ease-out both}
+ .foundation-moment,.foundation-moment::backdrop{animation:road-light .38s .44s both}
+ .moment-art{animation:road-light .55s .75s both}
+ @keyframes road-arrive{from{transform:translateX(80%);opacity:.25}}
+ @keyframes road-light{from{opacity:0}to{opacity:1}}
+}
