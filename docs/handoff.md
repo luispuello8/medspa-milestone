@@ -4729,3 +4729,11 @@ The five answer kinds stay (pick, words, money, date, yes or no). Still not appr
 **Checked.** `npm test` all passing, with 7 new in `tests/order-282.test.mjs`. Audit trace 27 of 27. Browser walks at 375 and 1280.
 
 **Still open from the review.** Finding 03 (Money asks for a review after every change of a total) and finding 06 (the medical oversight question comes late for a nurse) are NOT built: the founder asked to see both as a picture first. Findings 04, 07, 09 and the supplier receipt rule are not yet checked.
+
+### ChatGPT | Dec 14 | Build 283 · quick checkout and highlights
+
+- Branch `chatgpt/quick-checkout-283` from test 282 (2cc1ca1). For test review only.
+- The bottom bar follows the hero on /start and uses the existing buy-links wiring. It disappears for the demo sheet, dialogs, inputs and hosts without checkout. No change to Stripe configuration, accounts, access or charge handling.
+- Three dismissible highlights at 30-second opportunities. A recent purchase can replace one highlight once per page. A same-origin, rate-limited GET /api/buy/recent returns only a boolean for a paid live row in the previous seven complete UTC days. No buyer fields, test sales, refunded or disputed rows. Missing data falls back to the product. No customer identity or sample endorsement in the repo.
+- Local reconstructed Build 282 plus patch. All 1,150 Node tests, guide, parts and release checks passed. Chrome tests/browser/start-notice.cjs and start-output.cjs passed 320, 375, 390, 1280. Intercepted the test checkout to check the referral, inspected the live URL with a fixture only. No charge or customer data used.
+- After staging deployment, verify on a phone and in the Instagram browser. Wallet options and live fulfillment remain unverified. No production changes. If CI still lacks the Cloudflare key, run npm run deploy:test on a signed-in checkout of the newest test branch.

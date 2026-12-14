@@ -16,6 +16,27 @@
   },
   "builds": [
     {
+      "build": 283,
+      "date": "2026-12-14",
+      "by": "ChatGPT",
+      "engine": "1.8.59",
+      "guide": "2026-12-14.guide.54",
+      "library": "2026-12-12.library.20",
+      "title": "Quick checkout and bundle highlights",
+      "review": "founder",
+      "whatsNew": [
+        "Scroll past the first $89 button and a slim checkout bar stays in reach on sites with checkout enabled. One tap opens Stripe for payment confirmation.",
+        "Up to three short cards show the demo, sample binder and designs about 30 seconds apart. Closing a card stops the sequence in that tab.",
+        "An anonymous recent purchase can replace the demo card only when a paid live order exists in the previous seven complete UTC days."
+      ],
+      "known": [
+        "The test site uses Stripe test mode and cannot show real purchase activity. No public checkout settings changed. Wallet availability and payment on a real phone are unverified."
+      ],
+      "toTest": [
+        "On /start, scroll past the first buy button and check that Checkout opens Stripe test mode. Return to /start and try a highlight, then dismiss one in a new tab. Check the demo, email form and design previews."
+      ]
+    },
+    {
       "build": 282,
       "date": "2026-12-14",
       "by": "Claude",

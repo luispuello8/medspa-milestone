@@ -102,3 +102,32 @@ test('a refund ends access', async t => {
   assert.equal((await s.api('plan/current', 'GET', undefined, plan)).status, 401, 'signed out');
   assert.equal((await s.api('buy/attach', 'POST', { snapshot: guest() }, buyer)).status, 403);
 });
+
+test('public sale signal returns one boolean for paid live orders in the last seven complete UTC days', async t => {
+  const { api, db, env, hook } = setup(t);
+  const day = 86400000, end = Math.floor(Date.now() / day) * day;
+  async function verify(recent) {
+    const r = await api('buy/recent');
+    assert.equal(r.status, 200);
+    assert.equal(r.headers.get('cache-control'), 'no-store');
+    assert.deepEqual(await r.json(), { recent });
+  }
+  await verify(false);
+  const time = (end - day) / 1000;
+  await hook(paid('cs_test_abc', { created: time }));
+  env.BUY_LIVE = 'on';
+  await verify(false);
+  const sale = paid('cs_live_abc', { created: time, livemode: true, payment_intent: 'pi_live2' });
+  sale.livemode = true;
+  await hook(sale);
+  await verify(true);
+  env.BUY_LIVE = 'off';
+  await verify(false);
+  env.BUY_LIVE = 'on';
+  const set = db.prepare("UPDATE purchases SET state=?,paid_at=? WHERE session_id='cs_live_abc'");
+  for (const state of ['refunded', 'disputed']) { set.run(state, end - day); await verify(false); }
+  for (const ts of [end, end + day, end - 7 * day - 1]) { set.run('paid', ts); await verify(false); }
+  set.run('paid', end - 7 * day);
+  await verify(true);
+  assert.equal((await api('buy/recent', 'POST', {})).status, 404);
+});
