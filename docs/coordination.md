@@ -164,6 +164,10 @@ into this list.
 
 ## Log
 
+**December 13, 2026, Claude, Build 253.** Today's first-day next step (`ui.launchOnboarding`) is the start card too.
+Older walks that fail on 252 and 253 alike: today-final, today-swap, add-a-service, suite-172, suite-record,
+opening-inventory, suite-provides-spot. Next in the consistency work: one button family and one page title font.
+
 **December 13, 2026, Claude, Build 252.** Lu asked for consistency across the whole app. The start card is now on My
 Menu (inside her menu sheet, no banner above), Profits and My Suite's menu chapter; `ui.serviceStartCard(g, o)` in
 money-ledger.js decides when (until her first priced, timed service). The card is a CSS container, so it fits any width.

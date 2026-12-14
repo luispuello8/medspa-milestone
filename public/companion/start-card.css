@@ -25,3 +25,6 @@
 .mm-start-page>h1{margin-bottom:4px}
 @media (max-width:360px){.mm-start-art{height:140px}.mm-start-body{padding:2px 16px 18px}.mm-start h2{font-size:26px}.mm-start-steps{gap:4px;font-size:11.5px}.mm-start-steps li+li::before{width:8px}}
 @container (min-width:560px){.mm-start-in{display:grid;grid-template-columns:42% 1fr}.mm-start-art{height:auto;min-height:280px}.mm-start-art::after{inset:0 0 0 auto;width:64px;height:auto;background:linear-gradient(90deg,#fffaf500,#fffaf5)}.mm-start-body{align-self:center;padding:24px 26px 24px 8px}.mm-start-btn{width:auto}}
+/* Build 253: the next step of her opening plan (Today, My Road) wears the start card; its old frame steps aside. */
+.le-next.le-start,.cx-page .le-next.le-start{padding:0;border:0;border-radius:0;background:none;box-shadow:none;margin:0 0 22px}
+.le-next.le-start .mm-start{margin:0}

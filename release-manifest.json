@@ -16,6 +16,27 @@
   },
   "builds": [
     {
+      "build": 253,
+      "date": "2026-12-13",
+      "by": "Claude",
+      "engine": "1.8.54",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "Today starts with the same card",
+      "review": "founder",
+      "whatsNew": [
+        "On her first day, Today shows the same start card as My Menu, Money and My Suite: a picture, Start your Vision, the three steps and + Start a service, which opens Services.",
+        "No engine change and no new saved fields."
+      ],
+      "known": [
+        "Not checked on a real phone.",
+        "Still different across tabs: button shapes, page title fonts and the My Road step card. These are next, after Lu sees the review."
+      ],
+      "toTest": [
+        "Open Today as a new founder. Check the card and that + Start a service opens Services."
+      ]
+    },
+    {
       "build": 252,
       "date": "2026-12-13",
       "by": "Claude",

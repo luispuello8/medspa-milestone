@@ -52,3 +52,14 @@ test('Build 252 loads fresh and ships on engine 1.8.54', () => {
   assert.ok(b && b.engine === '1.8.54');
   for (const f of ['../public/companion/treatment-menu.js', '../public/companion/suite-binder.js', '../public/companion/start-card.css']) assert.ok(!read(f).includes('\u2014'), f + ' has no em dash');
 });
+
+test('Build 253: the next step of her opening plan (Today) is the same start card, and the tour names its button', () => {
+  const plan = read('../public/companion/connected-milestone.js');
+  assert.ok(plan.includes("return '<div class=\"le-next le-start\">'+ui.host.startCard({id:'le-next-'+next.id,art,eyebrow:'Your opening plan',title:cta,text:why,step:{services:1,menu:2,money:3}[next.id],button:go})+'</div>';"));
+  assert.ok(plan.includes("ui.host.startButton('Start a service','data-cx=\"homeChapter\" data-id=\"services\"')"), 'the same + Start a service, same action as before');
+  const tour = read('../public/companion/ember-tour.js');
+  assert.ok(!tour.includes('Tap Start your Vision.') && !tour.includes('Tap Choose my services.'), 'the tour names the button she sees');
+  assert.match(read('../public/companion/start-card.css'), /\.le-next\.le-start,\.cx-page \.le-next\.le-start\{padding:0;border:0;/);
+  const b = JSON.parse(read('../release-manifest.json')).builds.find(x => x.build === 253);
+  assert.ok(b && b.engine === '1.8.54');
+});

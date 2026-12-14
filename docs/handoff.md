@@ -4241,3 +4241,14 @@ with no price, a finished menu) on My Menu, My Suite and Profits at 320, 390 and
 (every button the same width, 10px from the row edge), and the older menu and Money walks. Three older walks fail on Build
 251 and 252 alike: `add-a-service.cjs` (waits for an "Add Hydrodermabrasion" quick-add button), `suite-172.cjs` and
 `suite-record.cjs` (wait for the My Suite panes the binder replaced).
+
+### Claude | Build 253: Today starts with the same card (December 13)
+
+Part of Lu's "consistency across the whole app". `ui.launchOnboarding` (connected-milestone.js), the next step of her
+opening plan on Today, renders the shared start card with the picture of the tab it opens (Services, My Menu, Money) and
+her step; `.le-next` and the `homeChapter` button stay, so the tour and the walks find it. The tour now says "Tap Start a
+service." **Review of every tab** (new founder and finished menu, 390): the start card is now on Today, My Menu, Profits
+and My Suite. Still different: four button looks (gradient pill, flat pill, rounded rectangle, small chip), page titles
+in two serif fonts (Playfair Display on My Menu and some cards, Cormorant Garamond on Money and Today), and the My Road
+step card. Checked: npm test, my Today walk, candle-00-flow, ghost-taps, first-session, menu-to-first-week. `today-final.cjs` and
+`today-swap.cjs` fail on Build 252 and 253 alike (older Today layout).

@@ -149,6 +149,16 @@
     if(!next || (home && (g.vision.saved || g.completedSteps.some(i=>i.done && i.completionSource!=='foundation' && i.id!=='dec:space-type'))))return '';
     const copy={services:['Start your Vision','Which treatments do you want to offer on opening day?'],menu:['Build My Menu','Your opening treatments are ready to price.'],money:['Review my numbers','See what each treatment leaves after supplies.']};
     const [cta,why]=copy[next.id];
+    /* Build 253 (Lu, December 13: "I need to work on consistency across the whole app"): the next step of her opening plan
+       is the shared start card (host.startCard), on Today and on My Road alike. Each step shows the picture of the tab it
+       opens (Services, My Menu, Money) and her place on Service, Price & time, Profit. The class and the button's
+       homeChapter action stay, so the tour and My Road find it as before. */
+    if(ui.host.startCard){
+      const art={services:'/images/candle-01/scene-skin.webp',menu:'/images/candle-01/treatment-menu.jpg',money:'/images/candle-01/illustrations/facial.webp'}[next.id];
+      const go=next.id==='services'?ui.host.startButton('Start a service','data-cx="homeChapter" data-id="services"'):
+        '<button type="button" class="mm-start-btn" data-cx="homeChapter" data-id="'+esc(next.id)+'">'+esc(cta)+' <span class="mm-start-go" aria-hidden="true">→</span></button>';
+      return '<div class="le-next le-start">'+ui.host.startCard({id:'le-next-'+next.id,art,eyebrow:'Your opening plan',title:cta,text:why,step:{services:1,menu:2,money:3}[next.id],button:go})+'</div>';
+    }
     return '<section class="le-next'+(home?' fl-card fl-hero':'')+'"><small>Your opening plan</small><h2>'+cta+'</h2><p>'+why+'</p>'+button(cta,'homeChapter',next.id,home?'primary fl-primary':'primary')+'</section>';
   };
   function finish(g){
