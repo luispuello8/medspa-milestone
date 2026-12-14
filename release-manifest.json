@@ -16,6 +16,25 @@
   },
   "builds": [
     {
+      "build": 259,
+      "date": "2026-12-13",
+      "by": "ChatGPT and Claude",
+      "engine": "1.8.56",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "The four things you get for $89",
+      "review": "founder",
+      "whatsNew": [
+        "On the sales page, the section is now The Solo Suite Launch Bundle. It lists the four things you get: your opening roadmap, the pricing and break-even calculator, the 9-chapter Opening Binder and 15 opening day designs. A plum band shows $89 with one button."
+      ],
+      "known": [
+        "Test checkout only. The public website and app are unchanged."
+      ],
+      "toTest": [
+        "Visit /start#take-home on your phone. Read the four parts, open the binder, preview a design, then tap Get the whole bundle. It should lead to Stripe test mode."
+      ]
+    },
+    {
       "build": 258,
       "date": "2026-12-13",
       "by": "ChatGPT",

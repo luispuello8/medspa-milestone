@@ -4313,3 +4313,7 @@ Lu picked a skincare line in Services and did not find it in Money, To open ("if
 
 Branch chatgpt/opening-binder-sales-258 from 425edfc. [Claude coordination and launch checks](sales-meta-handoff.md). /start#take-home adds the sample nine-chapter binder, real Field Kit previews and download FAQ. Existing demo, calculator and engine preserved.
 Local reconstructed test checkout: 1,070 Node tests passed, guide/parts/release checks passed, Chrome start-output.cjs passed four widths. Real phone, live checkout, policy page details, #125 and live Meta verification remain open. No change to app or public website.
+
+### ChatGPT and Claude | Build 259 | The Solo Suite Launch Bundle
+
+ChatGPT's PR #127 (`d45b58b`): /start#take-home lists the four parts of the $89 bundle and ends in a plum price band. The binder, the 15 previews and the buy handler are unchanged. Claude integrated it and changed two things in `public/start-output.css`: the price band uses the brand plum (#583146) and the brand title face (Cormorant Garamond) in place of Georgia. No engine, price or payment change. Checks: 1,070 Node tests, release check, `tests/browser/start-output.cjs` at four widths, a walk of the deployed page. Real phone and Instagram's browser are still open. PR #125 stays a draft; see the coordination log.

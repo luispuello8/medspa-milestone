@@ -164,6 +164,10 @@ into this list.
 
 ## Log
 
+**December 13, 2026, ChatGPT and Claude, Build 259.** PR #127 (Launch Bundle on /start#take-home) integrated and
+deployed to test. Claude's only change: the price band in `public/start-output.css` uses the brand plum and Cormorant
+Garamond in place of Georgia. Screen only; engine 1.8.56 unchanged.
+
 **December 13, 2026, Claude, Build 258 deployed, review of draft PR #125.** Build 258 (ChatGPT, PR #126) is live on
 test from the local release environment: commit bc416a8, tag `test-build-258`, engine 1.8.56 unchanged. Checked before
 the deploy: `node --check`, 1,070 tests, release, guide and parts checks, `tests/browser/start-output.cjs` at 320, 375,
