@@ -4428,3 +4428,9 @@ The founder said "Yes launch the app". app.medspamilestone.com moved from Build 
 - Blanks left on purpose: the two retention periods (the founder has not approved numbers yet, and "then delete them" is a promise someone has to keep) and the effective date (the day the pages go live).
 - `tests/policy-pages-268.test.mjs` holds the pages to exactly those blanks, so a page cannot go live by accident with a different one open.
 - The app (Build 267) and the website are unchanged by this build.
+
+## Build 269: retention periods on the policy pages (Claude, 2026-12-14)
+
+- The founder approved both numbers: an account and plan are kept 90 days after access ends, then deleted; free plan requests are kept 12 months.
+- `public/privacy.html` and `public/terms.html` carry them. The only blank left on the three policy pages is the effective date, set on the day they go live. `tests/policy-pages-268.test.mjs` checks this.
+- **Owed work, mine:** nothing deletes anything yet. The pages promise deletion, so a clean-up has to exist before it is first due: `mini_plan_leads` rows older than 12 months, and accounts with their plans 90 days after `purchases.access_until`. The earliest a free plan request can come due is 12 months after the pages go live; the earliest account is 12 months plus 90 days after the first sale. I will propose the design (a scheduled Worker run) before building it, since it deletes saved data.

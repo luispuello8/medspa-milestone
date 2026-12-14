@@ -22,10 +22,16 @@ test('the terms name one governing state, and it is Rhode Island', () => {
   assert.ok(!html.includes('[Governing law state]'));
 });
 
-test('the only blanks left are the ones waiting for the founder: two retention periods and the effective date', () => {
-  assert.deepEqual(blanks(page('privacy')), ['Data retention after access ends', 'Effective date', 'Mini Plan data retention']);
-  assert.deepEqual(blanks(page('terms')), ['Data retention after access ends', 'Effective date']);
+test('the only blank left is the effective date, which is set on the day the pages go live', () => {
+  assert.deepEqual(blanks(page('privacy')), ['Effective date']);
+  assert.deepEqual(blanks(page('terms')), ['Effective date']);
   assert.deepEqual(blanks(page('refund')), ['Effective date']);
+});
+
+test('the founder approved how long we keep data: 90 days after access ends, 12 months for free plan requests', () => {
+  assert.match(page('privacy'), /we keep your account and plan for 90 days, then delete them\./);
+  assert.match(page('terms'), /we keep your account and plan for 90 days, then delete them\./);
+  assert.match(page('privacy'), /Free Starter Opening Plan requests:<\/strong> we keep these for 12 months\./);
 });
 
 test('no em dash on the policy pages', () => {

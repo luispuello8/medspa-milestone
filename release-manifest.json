@@ -16,6 +16,26 @@
   },
   "builds": [
     {
+      "build": 269,
+      "date": "2026-12-14",
+      "by": "Claude",
+      "engine": "1.8.56",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "How long we keep data, on the Privacy and Terms pages",
+      "review": "founder",
+      "whatsNew": [
+        "The Privacy and Terms pages now say how long data is kept: an account and plan for 90 days after access ends, and free plan requests for 12 months."
+      ],
+      "known": [
+        "One blank remains on the three policy pages: the date at the top, set on the day the pages go live.",
+        "Nothing deletes old accounts or old free plan requests by itself yet. That clean-up has to be built before the first access period can end. Test checkout only. The public website is unchanged."
+      ],
+      "toTest": [
+        "Open /privacy on your phone and find the part about how long we keep your data. Check 90 days and 12 months read the way you approved."
+      ]
+    },
+    {
       "build": 268,
       "date": "2026-12-14",
       "by": "Claude",
