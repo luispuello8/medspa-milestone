@@ -1686,6 +1686,7 @@
             send.disabled = false; send.textContent = "Email my free plan";
             token = ""; if (widget !== null && window.turnstile) window.turnstile.reset(widget);
             if (!x.ok) { msg.textContent = (x.j && x.j.error) || "That did not work. Try again."; return; }
+            if (x.j.ok && !x.j.again) window.mmAdLead?.();
             if (window.mmTrack) window.mmTrack("mini-plan-sent", { practice: state.scenario, tips: tips.checked ? "yes" : "no", picks: picks.worries.length + (picks.treatment ? 1 : 0) });
             form.hidden = true; document.getElementById("mini-done").hidden = false;
             document.getElementById("mini-done-lede").textContent = x.j.again ? "It is already on its way. Look for \"Your Starter Opening Plan\"." : "Look for \"Your Starter Opening Plan\". It can take a minute.";
@@ -1725,6 +1726,7 @@
         a.href = STRIPE_LINK;
         a.addEventListener("click", function () {
           var u = new URL(STRIPE_LINK); u.searchParams.set("client_reference_id", buyRef(src)); a.href = u.toString();
+          if (u.origin==="https://buy.stripe.com" && !u.pathname.startsWith("/test_")) window.mmAdCheckout?.();
           if (window.mmTrack) window.mmTrack("checkout-start", { button: a.getAttribute("data-track") || "buy" });
         });
       });
@@ -2097,5 +2099,6 @@
         .catch(function () {});
     })();
   </script>
+<script src="/ad-choice.js?v=1"></script>
 </body>
 </html>

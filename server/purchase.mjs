@@ -142,7 +142,14 @@ export async function handleBuy(req, env, ctx, path, t) {
       if (p.state !== 'paid') return t.json({ error: 'This purchase was refunded, so access has ended.', ended: true }, 403);
       const token = t.rand();
       const done = await q(env, 'UPDATE purchases SET buyer_hash=?, welcome_claimed_at=COALESCE(welcome_claimed_at,?) WHERE session_id=? RETURNING *', await t.hash(token), now, p.session_id).first();
-      return t.json(info(done), 200, { 'Set-Cookie': buyerCookie(token, 30 * 86400) });
+      const response = info(done);
+      // Only a fresh Stripe redirect claim, never an email login, test payment or buyer refresh.
+      if (env.BUY_LIVE === 'on' && done.livemode === 1 && done.state === 'paid' &&
+          done.amount_cents === 8900 && done.currency === 'usd' &&
+          b.session_id === done.session_id && done.session_id.startsWith('cs_live_')) {
+        response.adReceipt = {id: await t.hash('mm-ad-v1:' + done.session_id), cents: done.amount_cents};
+      }
+      return t.json(response, 200, { 'Set-Cookie': buyerCookie(token, 30 * 86400) });
     }
     if (path === '/api/buy/attach' && req.method === 'POST') {
       const p = await current(env, t, req), now = Date.now();

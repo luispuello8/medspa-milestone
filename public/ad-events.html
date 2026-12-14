@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><meta name="referrer" content="no-referrer"><title>Ad measurement</title>
+<script>
+// Runs only inside the isolated frame created after opt-in. No access to forms or sign-in links.
+(() => {
+  const site='https://medspamilestone.com', id='1921425322617435';
+  if(parent===self || window.origin!=='null' || location.origin!==site || location.search || location.hash) return;
+  let started=false;
+  addEventListener('message',e=>{
+    if(e.source!==parent || e.origin!==site) return;
+    const data=e.data;
+    const sale=typeof data?.sale==='string' && /^[a-f0-9]{64}$/.test(data.sale);
+    if(!sale && !['PageView','ViewContent','Lead','InitiateCheckout'].includes(data)) return;
+    if(!started){
+      started=true;
+      !function(f,b,e,v,n,t,s){
+        if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];
+        t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)
+      }(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('set','autoConfig',false,id);
+      fbq('init',id);
+    }
+    if(sale) fbq('track','Purchase',{value:89,currency:'USD'},{eventID:data.sale});
+    else fbq('track',data);
+  });
+  parent.postMessage('mm-ready',site);
+})();
+</script>

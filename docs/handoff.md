@@ -4271,3 +4271,9 @@ money-first-estimate, mvp-acceptance, opening-inventory, opening-money, room-con
 services-way-back, start-page, suite-172, suite-provides-spot, suite-record, suppliers-178, task-fold, task-safety-money,
 today-final, today-records, today-swap, unified-launch, week-desk. Fonts next: `companion.css` still sets
 `--serif: Playfair Display` and `--sans: Inter`; the Floating screens use Cormorant Garamond and Plus Jakarta Sans.
+
+### ChatGPT | Optional Meta measurement | chatgpt/meta-sales-consent
+Base 78bcab8. Public /start and /welcome only. No app, private plan, test host, noscript beacon or server-side Meta transmission.
+Local Chrome tests/browser/ad-measurement.cjs intercepts every request. Signed purchase fixtures cover live vs test, first claim vs refresh.
+Before publication resolve privacy placeholders, check Meta automatic matching/events settings, review consent and enable actual production offers separately.
+Verify delivery and attribution in Meta Test Events after approved release. Opaque sandbox limits cookies and may reduce attribution. No deployment or ad spend.
