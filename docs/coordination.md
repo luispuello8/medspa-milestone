@@ -164,6 +164,7 @@ into this list.
 
 ## Log
 
+- 2026-12-14, Claude: Build 270 on test. The founder approved the real $89 checkout. Live Stripe: the existing payment link now returns to the app welcome page, and a live webhook endpoint posts to the app. The app config carries the buy settings; nothing is promoted. Do not promote before the two founder keys are on the app Worker. Details in docs/handoff.md.
 - 2026-12-14, Claude: Build 269 on test. Retention approved by the founder and on the policy pages (90 days after access ends, 12 months for free plan requests). Only the effective date is blank. The deletion clean-up is owed work, noted in docs/handoff.md.
 - 2026-12-14, Claude: Build 268 on test. Privacy and Terms carry the mailing address and Rhode Island. Retention periods and the effective date are still blank until the founder approves them.
 - 2026-12-14, Claude: **the app is on Build 267** (was Build 50), on the founder's "Yes launch the app". Restore point taken first, migrations 0005 to 0007 applied to the app database (it was empty), old-plan walk passed before and after. Website and Stripe untouched. Details in docs/handoff.md.

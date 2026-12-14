@@ -35,13 +35,13 @@ test('the social preview and structured data match the page', () => {
   assert.match(html, /\$89/);
 });
 
-test('buy buttons open the free start except on the test site, which uses the Stripe test link, and the words follow the copy rules', () => {
+test('buy buttons open the free start except where we sell: the test site with the Stripe test link, the app and the website with the real one', () => {
   const buys = html.match(/<a [^>]*data-buy[^>]*>/g);
   assert.ok(buys.length >= 5);
   for (const a of buys) assert.match(a, /href="\/assessment\?src=start"/);
-  // Build 197: only the test site sells, with a Stripe TEST link. No live payment link may appear until Lu approves.
-  assert.match(html, /var STRIPE_LINKS = \{ "test\.medspamilestone\.com": "https:\/\/buy\.stripe\.com\/test_[A-Za-z0-9]+" \};/);
-  assert.equal((html.match(/buy\.stripe\.com\/(?!test_)/g) || []).length, 0, 'no live Stripe link');
+  // Build 197: the test site sells with a Stripe TEST link. Build 270: the founder approved the real $89 checkout, so the app and the website carry the live link.
+  assert.match(html, /var STRIPE_LINKS = \{ "test\.medspamilestone\.com": "https:\/\/buy\.stripe\.com\/test_[A-Za-z0-9]+", "app\.medspamilestone\.com": LIVE_BUY, "medspamilestone\.com": LIVE_BUY, "www\.medspamilestone\.com": LIVE_BUY \};/);
+  assert.equal((html.match(/buy\.stripe\.com\/(?!test_)/g) || []).length, 1, 'the live Stripe link is written once');
   assert.doesNotMatch(html, /—/, 'no em dash');
   assert.doesNotMatch(html, /openCheckoutModal|Apple Pay ready|PREVIEW STUDIO/i, 'no mock checkout left from the design file');
 });

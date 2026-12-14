@@ -16,6 +16,29 @@
   },
   "builds": [
     {
+      "build": 270,
+      "date": "2026-12-14",
+      "by": "Claude",
+      "engine": "1.8.56",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "The real $89 checkout is wired, ready for the real app",
+      "review": "founder",
+      "whatsNew": [
+        "The settings for the real app now name the real $89 Stripe link. A real payment will open an account there once this build is moved to the real app.",
+        "On the real app and on the website, the buy buttons on the landing page will open the real $89 checkout. The test site keeps its test checkout.",
+        "After a refund, the welcome page now says the purchase was refunded. Before, it could still say \"You're in\"."
+      ],
+      "known": [
+        "Nothing changed on the real app or the website yet. The real app still needs two keys (email sending and the person check) before a purchase can work there.",
+        "One blank remains on the three policy pages: the date at the top, set on the day the pages go live.",
+        "Nothing deletes old accounts or old free plan requests by itself yet. That clean-up has to be built before the first access period can end."
+      ],
+      "toTest": [
+        "Nothing looks different on the test site. Tap a buy button on /start and check the Stripe page still says test mode."
+      ]
+    },
+    {
       "build": 269,
       "date": "2026-12-14",
       "by": "Claude",

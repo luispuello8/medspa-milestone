@@ -115,7 +115,7 @@
   }
   async function run() {
     const mine = await call("me");
-    if (mine.status === 200 && (!sessionId && !hash)) return paid(mine.data);
+    if (mine.status === 200 && (!sessionId && !hash)) return mine.data.state === "paid" ? paid(mine.data) : refused({ended: true});   // Build 270: a refunded purchase no longer reads "You're in"
     if (hash) { const r = await call("claim", {link: hash[1]}); return r.status === 200 ? paid(r.data) : refused(r.data); }
     if (!sessionId) return mine.status === 200 ? paid(mine.data) : refused({});
     for (let i = 0; i < 20; i++) {

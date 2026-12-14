@@ -7,7 +7,7 @@
   // Saved plans by email stay off until the founder adds a Turnstile widget for
   // app.medspamilestone.com (its public site key goes in TURNSTILE_SITE_KEY below) and types
   // the secrets with `wrangler secret put NAME -c wrangler.app.jsonc`:
-  //   RATE_PEPPER, TURNSTILE_SECRET, RESEND_API_KEY, SETUP_REQUEST_EMAIL
+  //   RATE_PEPPER, TURNSTILE_SECRET, RESEND_API_KEY, STRIPE_BUY_WEBHOOK_SECRET, SETUP_REQUEST_EMAIL
   // Until then /api/plan/status reports the service as unavailable and nothing is written
   // to the database. Plans are kept in the visitor's browser, as on the public site today.
   "name": "medspa-milestone-app",
@@ -25,9 +25,17 @@
     "APP_HOME": "/assessment",
     "PLAN_ORIGIN": "https://app.medspamilestone.com",
     "PLAN_FROM_EMAIL": "Medspa Milestone <plans@send.medspamilestone.com>",
-    "TURNSTILE_SITE_KEY": "",
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAGXlQBSwd2ODF-8H",
     "PLAN_EXECUTION_GATE": "off",
     "STRIPE_CHECKOUT_MODE": "off",
-    "PLAN_FOLLOWUP_MODE": "off"
+    "PLAN_FOLLOWUP_MODE": "off",
+    // Build 270: the real $89 checkout. The founder approved it on 2026-12-14. The LIVE payment link returns the buyer to
+    // /welcome here, and the live webhook endpoint posts to /api/buy/webhook. Its signing secret is the Worker secret
+    // STRIPE_BUY_WEBHOOK_SECRET. Purchases stay closed until RESEND_API_KEY and TURNSTILE_SECRET are set as well.
+    "STRIPE_BUY_LINK_ID": "plink_1Ukla7GE6qh52vJpaCtW7KcP",
+    "BUY_AMOUNT_CENTS": "8900",
+    "BUY_ACCESS_DAYS": "365",
+    "BUY_LIVE": "on",
+    "SUPPORT_EMAIL": "support@medspamilestone.com"
   }
 }

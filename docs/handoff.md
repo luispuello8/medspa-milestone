@@ -4434,3 +4434,25 @@ The founder said "Yes launch the app". app.medspamilestone.com moved from Build 
 - The founder approved both numbers: an account and plan are kept 90 days after access ends, then deleted; free plan requests are kept 12 months.
 - `public/privacy.html` and `public/terms.html` carry them. The only blank left on the three policy pages is the effective date, set on the day they go live. `tests/policy-pages-268.test.mjs` checks this.
 - **Owed work, mine:** nothing deletes anything yet. The pages promise deletion, so a clean-up has to exist before it is first due: `mini_plan_leads` rows older than 12 months, and accounts with their plans 90 days after `purchases.access_until`. The earliest a free plan request can come due is 12 months after the pages go live; the earliest account is 12 months plus 90 days after the first sale. I will propose the design (a scheduled Worker run) before building it, since it deletes saved data.
+
+## Build 270: the real $89 checkout (Claude, 2026-12-14)
+
+The founder said yes to the real $89 checkout on 2026-12-14. Sales tax was settled earlier: $89 is the whole price, no Stripe Tax.
+
+**Stripe, live account (changed today):**
+- The live account already had the product, the $89 one-time price and a payment link (`plink_1Ukla7GE6qh52vJpaCtW7KcP`), made on 2026-12-07. It had never been used (no checkout sessions, no coupons, no promotion codes). I reused it instead of making a second one.
+- Changed on that link: after payment it now sends the buyer to `https://app.medspamilestone.com/welcome?session_id={CHECKOUT_SESSION_ID}` (it used to show a Stripe message promising an email that nothing sent); the button text now carries the 14-day money-back guarantee, same as the test link; promotion codes are off (a discounted payment is not $89, so the server would not open an account); payment methods are card and Link only, same as the test link (a slow bank payment would arrive unpaid and never open an account).
+- New live webhook endpoint `we_1Umd7LGE6qh52vJpAv1CmwOv` to `https://app.medspamilestone.com/api/buy/webhook` for `checkout.session.completed`, `charge.refunded`, `charge.dispute.created`. Its signing secret is stored only as the app Worker secret `STRIPE_BUY_WEBHOOK_SECRET`.
+
+**The app Worker (`medspa-milestone-app`):** two secrets set today, `STRIPE_BUY_WEBHOOK_SECRET` and `RATE_PEPPER`. The app still runs Build 267 and purchases there still answer 503, because `RESEND_API_KEY` and `TURNSTILE_SECRET` are missing (the founder adds those) and the buy settings arrive with this build.
+
+**This build (test only):**
+- `wrangler.app.jsonc`: `STRIPE_BUY_LINK_ID`, `BUY_AMOUNT_CENTS` 8900, `BUY_ACCESS_DAYS` 365, `BUY_LIVE` on, `SUPPORT_EMAIL`, and the public `TURNSTILE_SITE_KEY` (the same widget as test; the founder adds the app and website hostnames to it).
+- `public/start.html`: `STRIPE_LINKS` sends `app.medspamilestone.com`, `medspamilestone.com` and `www.medspamilestone.com` to the live link. The test site keeps the test link. Any other host keeps the free start.
+- `tests/live-checkout-270.test.mjs`: with the app's settings a real paid checkout is recorded once; another amount, another link or an unpaid session opens nothing; with the test site's settings a real payment is refused.
+
+**Order that matters:** do not move this build to the app until `wrangler secret list -c wrangler.app.jsonc` shows `RESEND_API_KEY` and `TURNSTILE_SECRET` and the Turnstile widget lists the app hostname. Before that, a buy button on the app address would take a real payment that the app cannot answer. The website must not get the landing page until one real purchase has worked end to end on the app.
+
+**Notes:** a real purchase writes `plan_entitlements.source = 'staging-test'` (the only value the table allows, migration 0002). It is a label only: `PLAN_EXECUTION_GATE` is off, so nothing reads it. The buyer's welcome page, sign-in cookie and plan all live on the app address, so the website only links out to Stripe.
+
+**Practice purchase (local, app settings, signed with a practice secret, no real money):** buy button on the app address opens the live link with the client reference; a $79 event is ignored; the $89 event is recorded once; the welcome page shows the purchase; the finished plan saves to the account and the companion opens; a second browser cannot reuse the welcome page; a refund ends access (the saved plan answers 401). One fix came out of it: `public/welcome.html` showed "You're in" on a later visit after a refund; it now shows "This purchase was refunded." Still unproven until the two founder keys exist: the welcome email (the practice run used a made-up email key, so sending failed as expected) and the person check on the app address.
