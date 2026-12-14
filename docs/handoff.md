@@ -4409,3 +4409,15 @@ The founder sent a picture of the section "You learned how to treat clients. But
 - Four buy buttons went with it (`buy-question-*`). Nine remain. `picks.worries` now stays empty, so the free plan's steps no longer follow a tapped question.
 - `tests/loose-ends-245.test.mjs` no longer expects the Safety picture on the page. `tests/browser/start-page.cjs` now checks the section stays gone; that walk was already failing earlier on an old hero headline check and still does.
 - Page height at 390 px: 10,380. No page errors, no sideways scroll at 390 and 1280 px. No engine, price or payment change.
+
+## 2026-12-14: the app is on Build 267 (Claude)
+
+The founder said "Yes launch the app". app.medspamilestone.com moved from Build 50 to Build 267 (commit 0736628, tag `app-build-267`, Cloudflare version bb66fd79). The `app` branch points at the same commit.
+
+- Restore point first: D1 time travel bookmark `00000002-00000000-00005141-bbf0f813310c6204b9c0b15df5d3288d`, taken 2026-12-14T15:08:23Z, plus a SQL export kept on the founder's computer. The database (`medspa-milestone-plan`) held no rows in any table.
+- Migrations 0005, 0006 and 0007 applied to that database by hand. `release.mjs deploy app` does not apply migrations; it only checks that `practice_members` exists. Apply by hand, after a restore point, before the next promotion that needs one.
+- Dry run before the move: the Worker ran locally under `wrangler.app.jsonc` (no secrets, as on the app), with a plan made on the live Build 50 app as a visitor. After the move the same walk ran against the real address at 390 and 1280 px: the plan is kept, every assessment answer is unchanged, the five tabs open, no page errors, no sideways scroll.
+- Unchanged on the app: no secrets are set, so saved plans by email, sign-in, the free plan email and purchases are off (`/api/plan/status` says unavailable, `/api/buy/*` answers 503). Plans stay in the visitor's browser, as before. Payments are off: no `BUY_LIVE`, no Stripe link.
+- Seen on the app address and left as they are: the cream build strip ("App · Build 267"), the "Preview" pill beside search, `/guides` answers 404 (the app config does not route it to the Worker), and `/start`, `/privacy`, `/terms`, `/refund` are reachable (not indexed; the policy pages still hold blanks). On the app address the $89 buttons lead to `/assessment?src=start`.
+- Decided by the founder the same day: $89 is the whole price, no sales tax added on top. The landing page at `/start` may become the new website. Not done yet: it waits for the policy facts (mailing address, state) and the live checkout, which needs the founder's yes when it is created.
+- medspamilestone.com (`master`) and Stripe were not touched.

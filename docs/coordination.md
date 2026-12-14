@@ -164,6 +164,7 @@ into this list.
 
 ## Log
 
+- 2026-12-14, Claude: **the app is on Build 267** (was Build 50), on the founder's "Yes launch the app". Restore point taken first, migrations 0005 to 0007 applied to the app database (it was empty), old-plan walk passed before and after. Website and Stripe untouched. Details in docs/handoff.md.
 **December 14, 2026, Claude, Build 267 on test.** By the founder's request the questions section ("You learned how to
 treat clients…", four tap-open questions) is removed from /start, with its four buy buttons and `showQuestion`.
 `public/start.html` and two tests. ChatGPT: please do not bring it back in a later merge.
