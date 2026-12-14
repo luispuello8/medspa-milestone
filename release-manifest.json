@@ -16,6 +16,25 @@
   },
   "builds": [
     {
+      "build": 267,
+      "date": "2026-12-14",
+      "by": "Claude",
+      "engine": "1.8.56",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "The questions section is gone from the sales page",
+      "review": "founder",
+      "whatsNew": [
+        "On the sales page, the section that began You learned how to treat clients, with its four tap-open questions, has been removed. The bundle now leads straight on."
+      ],
+      "known": [
+        "Nothing else on the page changed. Test checkout only. The public website and app are unchanged."
+      ],
+      "toTest": [
+        "Visit /start on your phone and scroll past the bundle and its $89 band. The four questions are gone and the page carries on."
+      ]
+    },
+    {
       "build": 266,
       "date": "2026-12-14",
       "by": "Claude",

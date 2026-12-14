@@ -33,7 +33,8 @@ test('the tour ends on the binder, and every retaken picture is asked for fresh'
   assert.ok(page.includes('var BASE = "/images/start/tour/", V = ".webp?v=245";'));
   assert.ok(page.includes('var BASE = "/images/start/plan/", V = ".webp?v=245";'));
   assert.ok(!/\.webp\?v=22[69]/.test(page));
-  for (const src of ['/images/start/app-safety.webp?v=245', '/images/start/app-today.webp?v=245', '/images/start/plan/road.webp?v=245', '/images/start/tour/road.webp?v=245']) assert.ok(page.includes(src), src);
+  // Build 267: the questions section left the page at the founder's request, and its Safety picture with it.
+  for (const src of ['/images/start/app-today.webp?v=245', '/images/start/plan/road.webp?v=245', '/images/start/tour/road.webp?v=245']) assert.ok(page.includes(src), src);
   for (const f of ['tour/suite', 'app-safety', 'app-today', 'plan/road', 'plan/picked', 'plan/today']) {
     const file = new URL('../public/images/start/' + f + '.webp', import.meta.url);
     assert.ok(existsSync(file) && statSync(file).size > 20000, f);

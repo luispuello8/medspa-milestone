@@ -73,35 +73,20 @@ async function check(browser, width) {
   const order = await page.evaluate(() => [...document.querySelectorAll('main > section')].slice(0, 4).map(x => x.id || x.className));
   assert.match(order[0], /resp-hero-pad/, 'the hero with the calculator comes first');
   assert.deepEqual(order.slice(1), ['one-plan', 'try', 'qs']);
-  // Build 214: Lu's header stays on the questions.
-  assert.match(await page.locator('.qs h2').innerText(), /^You learned how to treat clients\.\s+But who taught you how to open your own business\?$/);
+  // Build 267: the founder had the questions section taken out. It stays gone.
+  assert.equal(await page.locator('.qs, .qs-q, .qs-card').count(), 0);
   // Build 214: everything in one plan is the real app's My Road.
   assert.equal(await page.locator('.dz-shot img').getAttribute('src'), '/images/start/app-road.webp');
   assert.equal(await page.locator('.dz-bit .dz-ico').count(), 6);
-  assert.equal(await page.locator('.qs-q').count(), 4);
-  assert.equal(await page.locator('.qs-card:visible').count(), 1, 'one answer open at a time');
   const visibleImages = async () => {
     await page.evaluate(async () => { for (const i of document.images) if (i.offsetParent) { i.scrollIntoView(); await new Promise(r => setTimeout(r, 60)); } });
     await page.waitForFunction(() => [...document.images].filter(i => i.offsetParent).every(i => i.complete), null, {timeout: 8000}).catch(() => {});
     return page.locator('img').evaluateAll(list => list.filter(i => i.offsetParent && (!i.complete || !i.naturalWidth)).map(i => i.getAttribute('src')));
   };
-  for (const id of ['landlord', 'safety', 'order', 'cost']) {
-    await page.locator('#qs-t-' + id).click();
-    assert.equal(await page.locator('#qs-t-' + id).getAttribute('aria-expanded'), 'true');
-    // Build 195, and Build 213 on laptops too: the answer opens right under its question, the real app screen before the button.
-    assert.equal(await page.locator('#qs-p-' + id).evaluate(p => p.previousElementSibling.id), 'qs-t-' + id);
-    const [shot, buy] = await Promise.all([page.locator('#qs-p-' + id + ' .qs-shot img').boundingBox(), page.locator('#qs-p-' + id + ' .qs-buy').boundingBox()]);
-    assert(shot.y < buy.y, 'app screen before the button');
-    assert.equal(await page.locator('.qs-card:visible').count(), 1);
-    assert(await page.locator('#qs-p-' + id).isVisible(), id + ' answer hidden');
-    assert.deepEqual(await visibleImages(), [], 'images that did not load with ' + id + ' open');
-    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, 'sideways scroll with ' + id + ' open');
-  }
+  assert.deepEqual(await visibleImages(), [], 'images that did not load');
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, 'sideways scroll');
   await page.evaluate(() => window.scrollTo(0, 0));
 
-  // Build 213 (Lu: "everything they see is actually what they get"): each answer shows the real app's own screen.
-  assert.deepEqual(await page.locator('.qs-shot img').evaluateAll(l => l.map(i => i.getAttribute('src'))),
-    ['/images/start/app-to-open.webp', '/images/start/app-suite-b.webp', '/images/start/app-safety.webp', '/images/start/app-today.webp']);
   assert.equal(await page.locator('.sim, .bridge').count(), 0, 'no drawn copies of the app');
 
   // Buy buttons: her source rides along to the free start.

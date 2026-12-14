@@ -4400,3 +4400,12 @@ Three direct requests from the founder on the /start bundle.
 3. **"Value" beside the binder and the Field Kit.** The founder asked for a value on each. No value was invented. Each gets a short list of what she gets and one line with a real list price already in the comparison: business plan software for this job costs $180 a year (LivePlan Standard), a design app for this job costs $120 a year (Adobe Express Premium). The test checks that both numbers are rows of the list under "See the five prices". The two one-line descriptions were removed so the text did not grow twice.
 
 Files: `public/start.html`, `public/start-output.css`, `public/start-output.js`, `tests/start-bundle-260.test.mjs`. No engine, price or payment change.
+
+### Claude | Build 267 | The questions section removed from /start
+
+The founder sent a picture of the section "You learned how to treat clients. But who taught you how to open your own business?" (four tap-open questions, each with an app screen and a buy button) and said to remove it.
+
+- Removed from `public/start.html`: the `section.qs` block, `showQuestion` and the line that moved each answer under its question. The `.qs-*` styles stay because `.qs-eyebrow` is used by other sections.
+- Four buy buttons went with it (`buy-question-*`). Nine remain. `picks.worries` now stays empty, so the free plan's steps no longer follow a tapped question.
+- `tests/loose-ends-245.test.mjs` no longer expects the Safety picture on the page. `tests/browser/start-page.cjs` now checks the section stays gone; that walk was already failing earlier on an old hero headline check and still does.
+- Page height at 390 px: 10,380. No page errors, no sideways scroll at 390 and 1280 px. No engine, price or payment change.

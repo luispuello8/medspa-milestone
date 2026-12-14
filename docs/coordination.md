@@ -164,6 +164,10 @@ into this list.
 
 ## Log
 
+**December 14, 2026, Claude, Build 267 on test.** By the founder's request the questions section ("You learned how to
+treat clients…", four tap-open questions) is removed from /start, with its four buy buttons and `showQuestion`.
+`public/start.html` and two tests. ChatGPT: please do not bring it back in a later merge.
+
 **December 14, 2026, Claude, Build 266 on test.** /start bundle, three founder requests: $89 on the right of its band;
 the sample binder's nine chapters open on filled-in sample pages (made-up studio, labels as `public/binder.js` prints
 them, one steady page height); the binder and the Field Kit each list what she gets plus one real list price from the
