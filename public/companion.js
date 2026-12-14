@@ -1,7 +1,7 @@
 /* Medspa Milestone companion (V2). It works on her real saved plan through the guide
    engine (MMGuide): one plan, shared with the assessment, the PDF and the rest of the app.
    With no plan it opens on Emma, a made-up example. See docs/companion-v2.md. */
-(function () {
+(async function () {
   'use strict';
   var G = window.MMGuide, GK = window.MMGuideKnowledge, C = window.MMCompanion, INV = window.MMInventory;
   var PLAN_KEY = 'mm-launch-preview-v2', SAMPLE_KEY = 'mm-companion-sample-v2', UI_KEY = 'mm-companion-ui-v1';
@@ -147,6 +147,25 @@
     try { var s = JSON.parse(localStorage.getItem(SAMPLE_KEY)); if (s && s.answers && s.guide) return begin(s); } catch (e) { volatile = true; }
     return sample();
   }
+  // A session, never a local name or matching profile, selects the practice.
+  var account = null;
+  if (!window.MMDemo && new URLSearchParams(location.search).get('account') === '1') {
+    try {
+      var response = await planApi('GET');
+      if (response.status !== 200 || !response.body.snapshot || response.body.snapshot.onboarding) {
+        location.replace('/account'); return;
+      }
+      account = response.body;
+      PLAN_KEY += ':' + account.planId;
+      UI_KEY += ':' + account.planId;
+      var cached = readPlan();
+      if (!cached || (!cached.pending && cached.revision !== account.revision)) {
+        localStorage.setItem(PLAN_KEY, JSON.stringify(Object.assign({}, account.snapshot,
+          {v:1, phase:'workspace', revision:account.revision})));
+      }
+      window.addEventListener('pageshow', function (event) { if (event.persisted) location.reload(); });
+    } catch (err) { stage.textContent='Your account could not open. Allow site storage, then reload to try again.'; return; }
+  }
   var state = load();
   var guideEntry = /[?&]from=(assessment|guide)(?:&|$)/.test(location.search);
   if (!real && !new URLSearchParams(location.search).has('sample')) { location.replace('/assessment'); return; }
@@ -154,6 +173,7 @@
   if (guideEntry) tab = 'openingGuide';
   var ui = (function () { try { var u = JSON.parse(localStorage.getItem(UI_KEY)); if (u && typeof u === 'object') return { resume: u.resume && typeof u.resume === 'object' ? u.resume : {}, kept: u.kept && typeof u.kept === 'object' ? u.kept : {}, swiped: !!u.swiped, sky: u.sky === 'day' || u.sky === 'dusk' ? u.sky : '' }; } catch (e) { /* first visit */ } return { resume: {}, kept: {}, swiped: false, sky: '' }; })();
   function saveUi() { try { localStorage.setItem(UI_KEY, JSON.stringify(ui)); } catch (e) { /* not essential */ } }
+  if (account && !ui.kept.tour) { ui.kept.tour="off|"; saveUi(); }
   var savedTimer = 0;
   /* Her plan is one saved object shared with the rest of the app. Read the latest copy,
      change only what the companion owns, and write it back. */
@@ -171,7 +191,7 @@
   /* Her first name, when she gives it in the companion (Candle 00, Build 175), is kept where the assessment keeps it:
      at the top of her plan on this device. Only a name she typed here is written. */
   var ownName = '';
-  function named(p) { if (ownName) p.firstName = ownName; return p; }
+  function named(p) { if (account && online.state === 'on') p.pending=true; if (ownName) p.firstName = ownName; return p; }
   function save(quiet) {
     if (outdated()) return;
     if(state.guide?.vision?.savedOn || state.guide?.ext?.inventory)state.guide=G.syncOpeningInventory(engineInput());
@@ -1504,10 +1524,21 @@
   }
   function setOnline(next) { online.state = next; if (tab === 'practice' && !stack.length) refresh(); }
   function connectOnline() {
+    if (account) {
+      Object.assign(online, {role:account.role, planId:account.planId, revision:account.revision, snapshot:account.snapshot});
+      var local = readPlan();
+      if (account.access === 'free-saved') return setOnline('free');
+      if (local.pending && local.revision !== account.revision) return setOnline('differs');
+      setOnline('on');
+      if (local.pending) queueOnline();
+      return;
+    }
     if (!real || !window.fetch) { online.state = 'off'; return; }
     planApi('GET').then(function (r) {
       if (r.status !== 200 || !r.body.snapshot) return buyerSave();
       online.role=r.body.role; online.planId = r.body.planId; online.revision = r.body.revision; online.snapshot = r.body.snapshot;
+      if (r.body.snapshot.onboarding) return setOnline('other');
+      if (r.body.snapshot.work?.guide && !account && r.body.snapshot.accountPlan) return setOnline('other');
       if (!C.sameFounder(r.body.snapshot.answers, state.answers)) return setOnline('other');
       if (r.body.access === 'free-saved') return setOnline('free');
       var theirs = JSON.stringify(G.shareable((r.body.snapshot.work || {}).guide)), mine = JSON.stringify(G.shareable(state.guide));
@@ -1544,17 +1575,34 @@
   }
   function pushOnline(keep) {
     if (online.state !== 'on' || !online.snapshot) return;
+    if (online.sending) return online.sending;
     clearTimeout(online.timer); online.dirty = false;
     var snap = C.mergeOnline(online.snapshot, G.shareable(state.guide));
-    planApi('PUT', { planId: online.planId, revision: online.revision, snapshot: snap }, keep).then(function (r) {
-      if (r.status === 200 && typeof r.body.revision === 'number') { online.revision = r.body.revision; online.snapshot = snap; online.at = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); savedEl.textContent = 'Saved online'; savedEl.classList.add('is-on'); clearTimeout(savedTimer); savedTimer = setTimeout(function () { savedEl.classList.remove('is-on'); }, 1600); if (tab === 'practice' && !stack.length) refresh(); }
-      else if (r.status === 409) planApi('GET').then(function (x) { if (x.status === 200) { online.revision = x.body.revision; online.snapshot = x.body.snapshot; } setOnline('differs'); });
+    return online.sending = planApi('PUT', { planId: online.planId, revision: online.revision, snapshot: snap }, keep).then(function (r) {
+      if (r.status === 200 && typeof r.body.revision === 'number') { online.revision = r.body.revision; online.snapshot = snap;
+        if(account){
+          var local=readPlan();
+          if(local && local.revision <= online.revision){
+            local.revision=online.revision;
+            local.pending=JSON.stringify(G.shareable(local.work.guide))!==JSON.stringify(snap.work.guide);
+            localStorage.setItem(PLAN_KEY,JSON.stringify(local));
+          }
+        }
+         online.at = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); savedEl.textContent = 'Saved online'; savedEl.classList.add('is-on'); clearTimeout(savedTimer); savedTimer = setTimeout(function () { savedEl.classList.remove('is-on'); }, 1600); if (tab === 'practice' && !stack.length) refresh(); }
+      else if (r.status === 409) return planApi('GET').then(function (x) { if (x.status === 200 && x.body.planId === online.planId) { online.revision = x.body.revision; online.snapshot = x.body.snapshot; } setOnline('differs'); });
       else if (r.status === 402) setOnline('free');
       else if (r.status === 401) setOnline('off');
       else online.dirty = true;
-    }).catch(function () { online.dirty = true; });
+     }).catch(function () { online.dirty = true; }).finally(function () {
+      online.sending=null;
+      if (online.dirty && online.state==='on') {
+        clearTimeout(online.timer);
+        online.timer=setTimeout(pushOnline,3000);
+        if(account) savedEl.textContent='Saving…';
+      }
+    });
   }
-  function queueOnline() { if (online.state !== 'on') return; online.dirty = true; clearTimeout(online.timer); online.timer = setTimeout(pushOnline, 2200); }
+  function queueOnline() { if (online.state !== 'on') return; online.dirty = true; clearTimeout(online.timer); online.timer = setTimeout(pushOnline, account ? 350 : 2200); }
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && online.dirty) pushOnline(true); });
   function onlineCard() {
     var s = online.state, body;
@@ -1865,6 +1913,7 @@
      applies an engine call and saves. They never write storage or do money arithmetic themselves.
      See docs/contracts/candle-01.md. */
   var host = {
+    signedIn: !!account,
     G: G, knowledge: GK, logic: C, syncMenuTab: syncMenuTab, reduceMotion: reduce,
     saveFile: saveFile, offerCloudSave: () => real && !online.planId,
     guide: guide, today: today, editProfile: editPlanningProfile,
@@ -2081,7 +2130,8 @@
   window.addEventListener('resize', movePill);
   /* Another tab (the earlier workspace) may change the same plan. Pick it up rather than overwrite it. */
   window.addEventListener('storage', function (e) { if (real && e.key === PLAN_KEY) {
-      if (stack.length) { changedInAnotherTab = true; }
+      if (account && !e.newValue) { location.replace('/account'); return; }
+      if (account || stack.length) { changedInAnotherTab = true; }
       else { changedInAnotherTab = false; state = load(); render(); }
     } });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
@@ -2094,4 +2144,27 @@
   save(true);
   render();
   connectOnline();
+  if (real) {
+    const action = document.querySelector('.c-preview');
+    action.removeAttribute('data-act');
+    action.textContent=account?'Sign out':'Sign in';
+    ACTIONS["account-access"]=()=>action.click();
+    action.onclick=async function(){
+      if (!account) return location.assign('/account');
+      action.disabled=true;
+      try {
+        if(online.sending)await online.sending;
+        if(online.dirty)await pushOnline();
+        if(readPlan()?.pending || online.state==='differs'){
+          toast('Changes are still on this device. Check your online copy before signing out.');
+          show('practice');return;
+        }
+        const res=await fetch('/api/plan/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+        if (!res.ok)throw Error();
+        if(account){localStorage.removeItem(PLAN_KEY);localStorage.removeItem(UI_KEY);}
+        location.replace('/account');
+      } catch { toast('Could not sign out. Please try again.'); }
+      finally { action.disabled=false; }
+    };
+  }
 })();

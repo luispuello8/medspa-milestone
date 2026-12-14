@@ -157,7 +157,7 @@ test('the file a page loads is the parts as they are, and gives the same guide a
 
 test('every page that loads the engine loads its parts right after it, and so does the server', () => {
   const pages = fs.readdirSync(new URL('../public/', import.meta.url)).filter(f => f.endsWith('.html')).filter(f => /src="\/launch-guide\.js/.test(read('public/' + f)));
-  assert.deepEqual(pages.sort(), ['assessment.html', 'build.html', 'companion.html', 'engine-preview.html']);
+  assert.deepEqual(pages.sort(), ['account.html', 'assessment.html', 'build.html', 'companion.html', 'engine-preview.html']);
   for (const f of pages) assert.match(read('public/' + f), /<script src="\/launch-guide\.js[^"]*"><\/script>\s*<script src="\/launch-guide-parts\.js[^"]*"><\/script>/, f);
   assert.match(read('server/plan-worker.mjs'), /import "\.\.\/public\/launch-guide\.js";\r?\nimport "\.\.\/public\/launch-guide-parts\.js";/);
   assert.match(read('scripts/release.mjs'), /parts:check/, 'a deploy checks that the compiled parts are current');
