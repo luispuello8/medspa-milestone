@@ -4456,3 +4456,9 @@ The founder said yes to the real $89 checkout on 2026-12-14. Sales tax was settl
 **Notes:** a real purchase writes `plan_entitlements.source = 'staging-test'` (the only value the table allows, migration 0002). It is a label only: `PLAN_EXECUTION_GATE` is off, so nothing reads it. The buyer's welcome page, sign-in cookie and plan all live on the app address, so the website only links out to Stripe.
 
 **Practice purchase (local, app settings, signed with a practice secret, no real money):** buy button on the app address opens the live link with the client reference; a $79 event is ignored; the $89 event is recorded once; the welcome page shows the purchase; the finished plan saves to the account and the companion opens; a second browser cannot reuse the welcome page; a refund ends access (the saved plan answers 401). One fix came out of it: `public/welcome.html` showed "You're in" on a later visit after a refund; it now shows "This purchase was refunded." Still unproven until the two founder keys exist: the welcome email (the practice run used a made-up email key, so sending failed as expected) and the person check on the app address.
+
+## 2026-12-14: the app is on Build 269 (Claude)
+
+- The founder asked for the Rhode Island address on the real app and allowed the move. `node scripts/release.mjs deploy app --build 269 --accepted` from tag `test-build-269`: confirmed, tagged `app-build-269`, Cloudflare version 0511ad7a.
+- Builds 268 and 269 change only `public/privacy.html` and `public/terms.html` (address, Rhode Island, 90 days, 12 months). No database change. The only blank left on the app's policy pages is the effective date.
+- Build 270 (the real checkout settings) was deliberately left out. The app still has no buy settings, its buy buttons open the free start and `/api/buy/*` answers 503. The two secrets set earlier today are still there.
