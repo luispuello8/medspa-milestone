@@ -31,7 +31,7 @@
  // Build 261: the open binder turns its own pages while it is on screen. Her first tap or key inside it stops that,
  // and Pause / Play is always beside it. With reduced motion it never starts by itself.
  function step(){
-   if(paper.inert||!inView||document.hidden||$('dialog').open)return;
+   if(paper.inert||!inView||document.hidden||root.querySelector('dialog[open]'))return;
    if(detail.hidden)chapter(0,true);else if(current===8){contents();flip()}else chapter(current+1,true);
  }
  function play(on){clearInterval(timer);timer=on?setInterval(step,3800):0;auto.textContent=timer?'Pause':'Play'}
@@ -53,6 +53,23 @@
    }
  },{threshold:.45});io.observe($('.out-case'));
    new IntersectionObserver(es=>{inView=es[es.length-1].isIntersecting},{threshold:.3}).observe($('.out-case'));}
+ // Build 264: a phone in the showcase opens larger, so the real screen can be read. On a phone, dots follow the swipe.
+ const zoom=$('.app-zoom-box'),shots=[...root.querySelectorAll('.app-zoom')],strip=$('.app-strip');
+ if(zoom&&shots.length){
+   const big=zoom.querySelector('img'),zb=zoom.querySelectorAll('button');let zi=0;
+   const look=i=>{zi=(i+shots.length)%shots.length;const im=shots[zi].querySelector('img');big.src=im.currentSrc||im.src;big.alt=im.alt;
+     zoom.querySelector('.zoom-name').textContent=shots[zi].dataset.name;zoom.querySelector('.zoom-nav span').textContent=(zi+1)+' / '+shots.length;
+     if(!zoom.open)zoom.showModal();zoom.scrollTop=0};
+   shots.forEach((a,i)=>a.onclick=e=>{e.preventDefault();look(i)});
+   zb[0].onclick=()=>zoom.close();zb[1].onclick=()=>look(zi-1);zb[2].onclick=()=>look(zi+1);
+   zoom.onclick=e=>{if(e.target===zoom)zoom.close()};
+   zoom.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')look(zi+(e.key==='ArrowLeft'?-1:1))};
+   const dots=document.createElement('div');dots.className='app-dots';dots.setAttribute('aria-hidden','true');dots.innerHTML='<i></i>'.repeat(shots.length);strip.after(dots);
+   const mark=()=>{const mid=strip.scrollLeft+strip.clientWidth/2;let best=0,gap=1e9;
+     shots.forEach((a,i)=>{const li=a.parentNode,d=Math.abs(li.offsetLeft+li.offsetWidth/2-mid);if(d<gap){gap=d;best=i}});
+     [...dots.children].forEach((el,i)=>el.classList.toggle('on',i===best))};
+   strip.addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
+ }
  const kit=window.MMFieldKit,render=window.MMFieldKitRender;
  if(!kit||!render){$('.out-browse').hidden=true;return}
  const data=kit.project({practiceName:'Willow Skin Studio',vision:{offerings:['Signature facial','Express facial','Hydrating facial'].map((label,i)=>({id:'sample'+i,label,minutes:[60,30,75][i],amount:[150,85,175][i],kind:'treatment',status:'ready'}))}},
@@ -72,6 +89,6 @@
  for(const id of ['price-list','gift-certificate','thank-you']){
    const i=kit.defs.findIndex(x=>x.id===id),b=document.createElement('button');
    b.type='button';b.textContent=kit.defs[i].title;b.onclick=()=>preview(i);
-   $('.out-samples').append(b);draw(i,.35).then(c=>b.prepend(c));
+   $('.out-samples').append(b);draw(i,.6).then(c=>b.prepend(c));
  }
 })();

@@ -1,4 +1,5 @@
 // Build 260: the bundle on /start shows the app itself (four real screens), then the two things she keeps.
+// Build 264: a look-only pass. The same parts, sold by what they do for her; each screen opens larger.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -16,15 +17,30 @@ test('the bundle shows four real app screens that exist', () => {
     assert.ok(alt.length > 20, 'each screen is described: ' + file);
   }
   for (const name of ['Service vision board', 'Task manager', 'Menu and prices', 'Money plan'])
-    assert.ok(strip.includes('<b>' + name + '</b>'), name);
+    assert.ok(strip.includes('<small>' + name + '</small>'), name);
+  for (const does of ['Plan your services', 'Know your next step', 'Build your menu', 'Know your numbers'])
+    assert.ok(strip.includes('<b>' + does + '</b>'), does);
+  // Each screen opens larger from the very same picture.
+  const larger = [...strip.matchAll(/<a class="app-zoom" href="([^"]+)"[^>]*><img src="([^"]+)"/g)];
+  assert.equal(larger.length, 4);
+  for (const [, href, src] of larger) assert.equal(href, src);
 });
 
-test('the count on the price band matches what is listed', () => {
-  const app = (section.match(/<li data-rv="shot">/g) || []).length;
-  const list = section.slice(section.indexOf('class="bundle-list"'), section.indexOf('</dl>'));
-  const keep = (list.match(/<dt>/g) || []).length;
-  assert.equal(app + keep, 6);
-  assert.ok(section.includes('All six included'));
+test('the three parts are named, and the price band says the four plain facts', () => {
+  assert.equal((section.match(/<li data-rv="shot">/g) || []).length, 4);
+  const trio = section.slice(section.indexOf('class="out-trio"'), section.indexOf('class="out-app"'));
+  for (const part of ['The app', 'Opening Binder', 'Founder Field Kit']) assert.ok(trio.includes('<b>' + part + '</b>'), part);
+  assert.ok(trio.includes('9 chapters') && trio.includes('15 designs'));
+  const band = section.slice(section.indexOf('class="out-action"'), section.indexOf('<dialog')).replace(/<br> /g, ' ');
+  for (const fact of ['One payment. No subscription.', '12 months of app access.', 'Keep your downloaded files.', '<strong>$89</strong>'])
+    assert.ok(band.includes(fact), fact);
+});
+
+// The binder script (ChatGPT's) finds its pieces by first match inside the section.
+test('nothing before the binder can be mistaken for a binder piece', () => {
+  const before = section.slice(0, section.indexOf('class="out-book"'));
+  assert.equal(/<h3|<h4|<ol|<button|<dialog/.test(before), false);
+  assert.ok(section.indexOf('<dialog aria-label="Sample Founder Field Kit designs"') < section.indexOf('class="app-zoom-box"'));
 });
 
 test('the bundle keeps the binder, the previews and the one buy button, with no em dash', () => {
@@ -42,7 +58,7 @@ test('the comparison rows add up to the total shown, and say where the prices co
   assert.equal(sum, 564);
   assert.ok(total <= sum && sum - total < 25, 'the total shown is at or just under the real sum');
   assert.ok(math.includes('Over $' + total + ' a year'));
-  assert.match(math, /US list prices for one person, read [A-Z][a-z]+ \d+ and \d+, 20\d\d/);
+  assert.match(math, /US list prices for one person for a year, read [A-Z][a-z]+ \d+ and \d+, 20\d\d/);
   for (const name of ['Trello Standard', 'LivePlan Standard', 'Adobe Express Premium', 'Google Workspace Business Starter', 'Notion Plus']) assert.ok(math.includes(name), name);
   assert.equal(/<s>|worth|save \$|value of \$/i.test(math), false, 'no crossed-out or invented value');
 });

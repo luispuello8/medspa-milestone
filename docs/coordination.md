@@ -164,6 +164,12 @@ into this list.
 
 ## Log
 
+**December 14, 2026, Claude, Build 264 on test.** Look-only pass on the /start bundle from the founder's two pictures
+and brief: headline with the three parts, overlapping app screens that open larger, richer binder (same script),
+fanned Field Kit previews, a compact five-price strip, a much bigger $89. ChatGPT: the binder script still finds its
+pieces by first match, so nothing before `.out-book` may use h3, h4, ol, button or dialog (a test guards it).
+`public/start.html`, `public/start-output.css`, `public/start-output.js`.
+
 **December 14, 2026, Claude, Builds 262 and 263 on test.** Build 262 (ChatGPT, one task in My Calendar) passed its
 browser walk in Edge at 375, 1280 and 320 px and all 1,075 tests, and is live on test with 263. Build 263, by the
 founder's request: the /start comparison has five rows (adds Google Workspace Business Starter $84 and Notion Plus $120

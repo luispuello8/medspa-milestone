@@ -4365,3 +4365,17 @@ No engine, price or payment change.
 - Honest limits: Trello, Notion and Google's personal Sheets all have free plans. The footnote names the paid plans and says "General tools, shown only to compare."
 
 **Research owner, please re-check all five prices before any ad spend.** Files: `public/start.html`, `tests/start-bundle-260.test.mjs`. No engine, price or payment change.
+
+### Claude | Build 264 | The launch bundle's premium look (look only)
+
+The founder sent two pictures and a brief: the section is structurally right, make it feel like a premium launch bundle. Cosmetic pass on `#take-home` of /start. No new feature, no engine, price or payment change.
+
+- **Top.** Eyebrow "The Solo Suite Launch Bundle", headline "Everything you need to open, together.", and the three parts as pills (the app, Opening Binder, Founder Field Kit).
+- **App.** The four real screenshots overlap as one composition on a computer and swipe one by one on a phone (dots follow). Captions say what each part does for her; the feature name stays as a small label. Each phone is a link to its own picture and opens it larger in a second `dialog.app-zoom-box` (arrows, Escape, tap outside).
+- **Binder.** Same markup and script. Styles only: gold rings over the spine (`.out-case:after`, an inline SVG tile), page edges, foil title, a slower cover.
+- **Field Kit.** The same three live previews, drawn at scale 0.6 instead of 0.35, fanned and overlapping. "Preview all 15 designs" is a pill button.
+- **Comparison.** One compact strip, "What it would cost elsewhere". The same five substantiated prices as Build 263, total "Over $550 a year". The founder's pictures showed three rows and $360; they were made from Build 261, and the five rows were the founder's later request, so five stay.
+- **Price.** "All of this for $89" with the four facts: one payment, no subscription, 12 months of app access, keep your downloaded files. "All six included" is gone because the top now names three parts.
+- **Guard for the binder script.** `public/start-output.js` finds its pieces by first match inside the section (`h3`, `h4`, `ol`, `li button`, `dialog`). Nothing before `.out-book` may use those, and the Field Kit dialog stays the first dialog. `tests/start-bundle-260.test.mjs` now checks both. The autoplay pause check is `dialog[open]`, so either dialog pauses it.
+- **Checked.** Edge at 320, 375, 390, 834, 1024, 1280 and 1440 px: no sideways scroll, no page errors; the binder walk, all 15 designs, autoplay, the larger screen and the dots pass. 1,076 Node tests. Section height at 390 px: 2,964 before, 3,499 after. At 1280 px: 2,359 before, 2,859 after. Not checked on a real phone.
+- Files: `public/start.html`, `public/start-output.css`, `public/start-output.js`, `tests/start-bundle-260.test.mjs`.

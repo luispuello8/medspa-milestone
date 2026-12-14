@@ -16,6 +16,27 @@
   },
   "builds": [
     {
+      "build": 264,
+      "date": "2026-12-14",
+      "by": "Claude",
+      "engine": "1.8.56",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "The launch bundle gets its premium look",
+      "review": "founder",
+      "whatsNew": [
+        "On the sales page, the bundle opens with one headline and its three parts: the app, the Opening Binder and the Founder Field Kit.",
+        "The four app screens sit together as one picture. Tap any screen to see it larger. On a phone you swipe through them.",
+        "The binder has gold rings and page edges, the Field Kit designs are laid out like stationery, the price list is shorter and the $89 is much bigger."
+      ],
+      "known": [
+        "Look only. The binder, the 15 designs, the buy button and the five real prices work as before. Test checkout only. The public website and app are unchanged."
+      ],
+      "toTest": [
+        "Visit /start on your phone and scroll to the bundle. Swipe the four screens and tap one. Watch the binder open. Tap a Field Kit design. Read the price band."
+      ]
+    },
+    {
       "build": 263,
       "date": "2026-12-14",
       "by": "Claude",
