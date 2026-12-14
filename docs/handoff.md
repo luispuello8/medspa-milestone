@@ -4283,3 +4283,9 @@ today-final, today-records, today-swap, unified-launch, week-desk. Fonts next: `
 - Missing consumable cost remains unknown. Vision changes leave order evidence intact.
 - 1,049 tests passed. Guide and release checks passed. WebKit 375 and 1280 walked swipe, full swipe, removal and Undo.
 - Pointer gestures simulated. Verify on physical Safari before release.
+
+- chatgpt/card-order from chatgpt/card-removal. Shared companion markup released.
+- Hold to move services between Opening with and Considering, reorder picks, cost groups and rows within their list.
+- Saved ID order follows practice sync. No amounts moved between accounting categories.
+- 1,050 tests passed. Guide and release checks passed. WebKit 375 and 1280 pointer simulations covered timing and reload.
+- Verify long press and native scrolling on iPhone. See tests/browser/plan-cards.cjs.

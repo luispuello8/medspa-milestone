@@ -1097,3 +1097,5 @@ Build 227 uses engine 1.8.50, guide 50, library 19 and plan format 15. Nothing n
 
 ### Reversible card removals
 `G.excludeRow(plan, K, id, excluded = true)` stores only stable row IDs in the ledger. Removed rows leave active totals before aggregation. Amounts and receipts remain available. Pass false to restore. Removing a consumable leaves its cost unknown, including in Profits.
+
+`G.setCardOrder(plan, K, key, ids)` stores stable IDs per list in the ledger. Unknown IDs stay out of the view, new entries sort after the saved ones. A service timing move uses the existing service and treatment intent writes.

@@ -131,6 +131,13 @@
     const removed = [...new Set(t.arr(t.obj(raw).removed).filter(validRow))].slice(0,400);
     const out = Object.keys(costs).length ? { costs } : {};
     if (removed.length) out.removed = removed;
+    const orders={};
+    for(const [key,ids] of Object.entries(t.obj(t.obj(raw).orders)).slice(0,50)){
+      if(!/^(?:vision|picks:[a-z-]+|groups:(?:setup|monthly)|rows:[a-z0-9:_-]+)$/.test(key))continue;
+      const safe=[...new Set(t.arr(ids).filter(id=>typeof id==='string' && /^[A-Za-z0-9][A-Za-z0-9:_-]{0,159}$/.test(id)))].slice(0,160);
+      if(safe.length)orders[key]=safe;
+    }
+    if(Object.keys(orders).length)out.orders=orders;
     return Object.keys(out).length ? out : null;
   }
 
@@ -443,6 +450,7 @@
     for (const rows of [setupLines,monthlyLines]) {
       for(let i=rows.length-1;i>=0;i--) if(removed.has(rows[i].id)) archived.push(rows.splice(i,1)[0]);
     }
+    if(c.ext.ledger?.orders)money.cardOrders=c.ext.ledger.orders;
     if (removed.size) money.removedRows = [...removed];
     const setup = totals(setupLines, t);
     setup.groups = ORIGINS.map(from => { const lines = setupLines.filter(l => l.from === from); return Object.assign({ from: from, label: originLabel(from), lines: lines }, totals(lines, t)); }).filter(g => g.lines.length);
@@ -545,6 +553,10 @@
   const entryOf = (ctx, id, order) => { const costs = ctx.slice.costs || (ctx.slice.costs = {}); if (ORDER_LINE_ID.test(String(id)) && !(order && isOrderLine(ctx, id))) return null; return costs[id] || (isCost(ctx, id) || (order && isOrderLine(ctx, id)) ? (costs[id] = {}) : null); };
 
   const commands = {
+    setCardOrder(ctx,key,ids) {
+      if(!Array.isArray(ids) || typeof key!=='string')return;
+      ctx.slice.orders={...ctx.slice.orders,[key]:ids};
+    },
     excludeRow(ctx,id,excluded=true) {
       if(!validRow(id))return;
       const rows=new Set(ctx.tools.arr(ctx.slice.removed));
