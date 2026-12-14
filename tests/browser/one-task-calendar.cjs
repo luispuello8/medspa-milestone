@@ -27,6 +27,7 @@ function founder(f) {
     : {viewport: {width: Number(process.env.WIDTH||390), height: 844}, hasTouch: true, deviceScaleFactor: 2, reducedMotion: 'reduce', acceptDownloads: true});
   const page = await context.newPage();
   const errors = [];
+  page.on('console', m=>{ if(m.type()==='error'&&!m.text().includes('ERR_FAILED'))errors.push(m.text()); });
   page.on('pageerror', e => errors.push(e.message));
   page.setDefaultTimeout(8000);
   if (shots) fs.mkdirSync(shots, {recursive: true});
@@ -139,6 +140,33 @@ function founder(f) {
     await capture('15-calendar-clear');
     console.log('PASS focus, date move, reload, swap, clear, completion');
 
+    // A due task can be the active card with no manual picks on that day.
+    await closeAll();
+    await chapter(page,'business');
+    await click('[data-cx=roadAdd][data-id="task:dec:biz-help"]');
+    await backToToday();await click('.tc-card .pt-link');
+    await page.locator('.pt-form [name=due]').fill('2026-12-17');
+    await closeAll();
+    assert.equal(await due(current),'','cancel leaves the date alone');
+    await click('.tc-card .pt-link');
+    await click('.pt-dates button:nth-child(2)');
+    await click('.pt-form [type=submit]');
+    assert.equal(await due(current),'2026-12-15');
+    await page.clock.setFixedTime(new Date('2026-12-15T15:00:00Z'));
+    await page.reload();await today();
+    assert.equal(await page.locator('.tc-card[data-state=due]').getAttribute('data-ref'),'task:'+current);
+    await click('.tc-card .pt-link');
+    await click('[data-swap]');
+    await click('[data-choice="0"]');
+    assert.equal(await due(current),'2026-12-15');
+    await click('[data-work=calendar]');
+    assert.equal(await find(current).count(),1);
+    await find(current).locator('.pt-link').click();
+    await page.locator('.pt-form [name=due]').fill('2026-12-17');
+    await click('.pt-form [type=submit]');
+    assert.equal(await due(current),'2026-12-17');
+    assert.equal(await find(current).count(),1);
+    console.log('PASS cancel, tomorrow, automatic due card, swap and custom date');
     assert.deepEqual(errors,[]);
   } catch(e){console.log(errors, (await page.locator('body').innerText()).slice(-620));await page.screenshot({path:'failed.png'});throw e}
   finally{await browser.close()}

@@ -1,5 +1,9 @@
 # Medspa Milestone: product brief
 
+## One task at a time (December 14)
+
+A founder picks a step on My Road, sees one focus on Today and can give it a date in My Calendar. Moving the date updates the same task. Replacing the focus leaves its original deadline intact. Removing a date keeps the step in the plan. Finishing the step clears its active event. Today’s pick stays on the device and the due date belongs to the plan. Google Calendar integration is deferred.
+
 ## Illustrated Money and professional opening orders (December 13)
 
 Money is a compact illustrated opening-cost overview with the existing donut, filters, receipts and expandable categories. Discover by product, budget by brand opening order, calculate profit by consumption, track inventory by actual purchase. Each chosen opening skincare brand has one canonical opening-order expense and a view of its selected products. An estimate is not a quote, order, payment or owned inventory. Keep missing costs explicit and prevent overlapping coverage from counting products twice. All amounts and group totals come from the shared engine. The [approved interaction and acceptance](design/approved/illustrated-money-opening-orders.md) is the implementation baseline. Approval is for design and implementation, not deployment.
