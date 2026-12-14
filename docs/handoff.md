@@ -4252,3 +4252,22 @@ and My Suite. Still different: four button looks (gradient pill, flat pill, roun
 in two serif fonts (Playfair Display on My Menu and some cards, Cormorant Garamond on Money and Today), and the My Road
 step card. Checked: npm test, my Today walk, candle-00-flow, ghost-taps, first-session, menu-to-first-week. `today-final.cjs` and
 `today-swap.cjs` fail on Build 252 and 253 alike (older Today layout).
+
+### Claude | Build 254: one button family across the app (December 13)
+
+Part of Lu's "consistency across the whole app" and "buttons not consistent". Before: six button looks (square and rounded
+rectangles, flat and outlined pills, Inter and Plus Jakarta Sans). New `public/styles/buttons.css`, loaded last, with the
+Floating prefix `:is(#app, #layers)`: second buttons (`.cx-button`, `.bn-share`, `.mm-edit-services`) are a cream pill;
+main buttons (`.cx-button.primary`, `.fl-primary`, `.bn-export`, `.mm-finished`, `.cx-review .cx-button`, `.cx-blueprint
+.cx-button`, `.sr-row .cx-button`, `.ml-row.is-missing .ml-edit`) are the start card's plum gradient pill with a gold edge
+and a solid plum under the gradient (walks read `background-color`). The file sets look only (shape, colour, border, type,
+centred label), never width, margin or height, so screen layouts are unchanged; Money row buttons keep 12.5px text.
+DESIGN-SYSTEM.md now names the two looks. Rows, tiles, tabs, filters, chips and text links are not buttons and are untouched.
+Profits spacing: `.ml-money .cx-review .cx-button{margin-top:12px}`, `.ml-money .pf-today{padding:14px 16px}`.
+Test `tests/buttons-254.test.mjs`. Checked: npm test, every `tests/browser/*.cjs` walk on 254 and on a clean 253; the same
+walks fail on both (older screens, left as they were): add-a-service, audit-fixes, build-179, build-182, callback-log,
+candle-00-profile, connected-home, filter-standard, guides, home-stairs, milestone-answers, milestone-foundation,
+money-first-estimate, mvp-acceptance, opening-inventory, opening-money, room-connected, room-guidance, search,
+services-way-back, start-page, suite-172, suite-provides-spot, suite-record, suppliers-178, task-fold, task-safety-money,
+today-final, today-records, today-swap, unified-launch, week-desk. Fonts next: `companion.css` still sets
+`--serif: Playfair Display` and `--sans: Inter`; the Floating screens use Cormorant Garamond and Plus Jakarta Sans.

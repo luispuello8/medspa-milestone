@@ -407,3 +407,6 @@ html[data-tab=money] body{background:#faf6f0}.ml-money{max-width:680px;margin:au
 .ml-money:not(.pc-wallet) .ml-card .ml-acts .ml-edit,.ml-money:not(.pc-wallet) .ml-card .ml-acts .ml-own,.ml-money:not(.pc-wallet) .ml-card .ml-acts .cx-button{display:inline-flex;align-items:center;justify-content:center;min-width:104px;min-height:38px;margin:0;padding:0 14px;border-radius:99px;font-size:12.5px;white-space:nowrap}
 .ml-money:not(.pc-wallet) .ml-card .ml-acts .cx-button{border:1px solid #d9c9bb;background:#fffdf9;color:#541e32;font-weight:600;box-shadow:none}
 @media(min-width:700px){.ml-money:not(.pc-wallet) .ml-card .ml-row{grid-template-columns:56px minmax(0,1fr) auto;align-items:start}}
+/* Build 254: room between the review sentence and its button, and real side padding in the next-step box. */
+.ml-money .cx-review .cx-button{margin-top:12px}
+.ml-money .pf-today{padding:14px 16px}

@@ -164,6 +164,10 @@ into this list.
 
 ## Log
 
+**December 13, 2026, Claude, Build 254.** One button family: `public/styles/buttons.css` (main = plum gradient pill,
+second = cream pill). Look only, no layout. Every browser walk run on 254 and a clean 253: the same set fails on both (see handoff).
+Next: one font pair (Cormorant Garamond, Plus Jakarta Sans) where Playfair Display and Inter remain.
+
 **December 13, 2026, Claude, Build 253.** Today's first-day next step (`ui.launchOnboarding`) is the start card too.
 Older walks that fail on 252 and 253 alike: today-final, today-swap, add-a-service, suite-172, suite-record,
 opening-inventory, suite-provides-spot. Next in the consistency work: one button family and one page title font.

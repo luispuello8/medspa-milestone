@@ -66,7 +66,7 @@ White text on primary sage has calculated contrast 4.74:1. Use dark sage for lin
 
 ## Components and layout
 
-- Use consistent rounded (approximately 10px) controls, legible labels, at least 44px touch areas, and 16px form input text. Prefer thin borders and very subtle shadows.
+- Buttons come in two looks, both pills (Build 254, `public/styles/buttons.css`): the **main button** is plum with the start card's soft gradient and gold edge; the **second button** is cream with a thin border. Rows, tiles, tabs, filters and text links are not buttons and keep their own look. Inputs and cards keep rounded corners (about 10px). Legible labels, at least 44px touch areas, and 16px form input text. Prefer thin borders and very subtle shadows.
 - Keep Bodoni Moda wordmark, Playfair Display editorial headings, and Inter working text and controls. Maintain a clear type hierarchy, with concise headings and readable body text.
 - One prominent next action per view. Secondary navigation, skip, back, download, and optional help remain available without competing with it.
 - Selected answers use a soft sage surface, sage border and a recognizable radio/check state. Keep keyboard focus visible; do not conflate focus, selection, disabled and error states.
