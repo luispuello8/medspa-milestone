@@ -197,6 +197,9 @@ async function issue(env,id,email,targetView="results"){
 }
 /* Helpers the purchase and Mini Plan routes share with the saved-plan API (Build 197). */
 const tools={json,body,rate,hash,rand,cleanSnapshot:raw=>cleanSnapshot(raw),planCookie:(token,maxAge)=>cookie(token,maxAge)};
+/* Build 272: the landing page shows the app on a made-up example in a frame (companion?sample=1&demo=1). That one view is
+   served where the page is, so the frame and the page can talk; her own plan is never read there (demo-mode.js). */
+const isPageDemo=(path,url)=>(path==="/companion"||path==="/companion.html")&&url.searchParams.get("sample")==="1"&&url.searchParams.get("demo")==="1";
 export const PRODUCT_PATHS=["/assessment","/assessment.html","/companion","/companion.html","/try","/try.html"];
 const plan={async fetch(req,env,ctx){
  const url=new URL(req.url),path=url.pathname;
@@ -205,8 +208,8 @@ const plan={async fetch(req,env,ctx){
   return env.ASSETS.fetch(new Request(new URL("/",url),{headers:req.headers}));
  }
  // The marketing site leads to the app and never serves the product itself. A link from an email keeps its #access part: browsers carry it across.
- if(env.APP_ORIGIN&&env.APP_ORIGIN!==url.origin&&req.method==="GET"&&PRODUCT_PATHS.includes(path))return new Response(null,{status:302,headers:{Location:env.APP_ORIGIN+path+url.search,"Cache-Control":"no-store"}});
- if(env.APP_HOME&&(path==="/"||path==="/index.html")&&req.method==="GET")return new Response(null,{status:302,headers:{Location:env.APP_HOME,"Cache-Control":"no-store"}});
+ if(env.APP_ORIGIN&&env.APP_ORIGIN!==url.origin&&req.method==="GET"&&PRODUCT_PATHS.includes(path)&&!isPageDemo(path,url))return new Response(null,{status:302,headers:{Location:env.APP_ORIGIN+path+url.search,"Cache-Control":"no-store"}});
+ if(env.APP_HOME&&(path==="/"||path==="/index.html")&&req.method==="GET")return new Response(null,{status:302,headers:{Location:env.APP_HOME+url.search,"Cache-Control":"no-store"}});
  // The Decision Library (Build 207): server-rendered guides, the feed /start reads and the sitemap.
  if(isGuidePath(path))return handleGuides(req,env,url);
  if(path==="/api/mini-plan"||path==="/api/mini-plan/unsubscribe"){if(!ready(env,url))return json({error:"The Mini Plan is not open yet."},503);return handleMiniPlan(req,env,ctx,path,tools);}

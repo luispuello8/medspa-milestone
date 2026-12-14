@@ -4470,3 +4470,22 @@ The founder said yes to the real $89 checkout on 2026-12-14. Sales tax was settl
 - **Fix:** the wide layout is now a container query on the sheet itself (`.td-content.su-suppliers{container:vendors / inline-size}`, wide at 640px). In today's sheet the row always stacks: picture, name and status, Visit site, then Account open? below. `companion.html` loads both style sheets with `?v=271`.
 - **Checks:** `tests/vendors-sheet-271.test.mjs`; `tests/browser/vendors-sheet-271.cjs` in Edge at 375, 768, 1024 and 1280px (name 180px to 345px wide, Yes saves). The same walk fails on the old code at 1280px with a 1px name.
 - **Also run today, not fixed here:** all 60 walks in `tests/browser` against local files: 30 pass, 31 fail (list in the session notes; most look at screens that were since replaced, such as the week strip and the My Suite panes). A fresh-visitor sweep of the test site at 390, 768 and 1280px found no script errors, broken pictures or sideways scroll.
+
+## Build 272: the landing page is ready to be the website (Claude, 2026-12-14)
+
+The founder, 2026-12-14: "I want my landing page live so we can start posting blogs." Earlier the same day: "the landing page can be the new website."
+
+**What the website does after this build is published there** (`wrangler.jsonc`, Worker `medspa-milestone`, medspamilestone.com and www):
+- The home address answers 302 to `/start` and keeps the query string (`APP_HOME` is `/start`; `/` and `/index.html` reach the Worker). `public/index.html`, the earlier home page, stays in the folder but is no longer reachable there.
+- `/guides`, `/guides/<slug>`, `/guides/feed.json` and `/sitemap.xml` come from the Worker. A guide is public only when it is approved and its time has passed. Today none is: the one guide is in review, so `/guides` answers 404 and the landing page hides its library section and its footer link.
+- The example app inside the landing page (`/companion?sample=1&demo=1`) is served by the website itself, so the frame and the page share one address (`isPageDemo` in `server/plan-worker.mjs`). Every other product address still answers 302 to the app.
+- The website does not sell: `STRIPE_LINKS` in `public/start.html` lists the test site and the app only, so buy buttons on the website open `/assessment`, which leads to the app. Add the two website hosts back after one real purchase has worked on the app.
+- No secrets are set on the website Worker, so saved plans, the free plan form and purchases stay off there. It is bound to the real database and writes nothing.
+- Privacy, Terms and Refund are in effect: no draft banner, dated December 14, 2026.
+- The sitemap lists `/start` (and the guides when live), no longer the bare home address.
+
+**How to publish the website (by hand, the release tool does not name it):** from a clean checkout of the build's commit, with no `public/build.json` present (the label must not show on the website): `npx wrangler deploy` (the default `wrangler.jsonc`), then move `master` to the same commit. Needs the founder's word each time.
+
+**Practice run (local copy of the website Worker, app address = the real app):** at 390 and 1280px the home address with `?src=reel01` lands on `/start?src=reel01`; no script errors, broken pictures or sideways scroll; the example app opens in its frame; a buy button ends on the app's first question; `/privacy` shows the date; `/guides` is 404, `/guides/feed.json` 200 and empty.
+
+**Open, for the founder:** the buttons on the website read "Get Medspa Milestone · $89" and open the free start until the checkout is on. The app shows the "App · Build" strip and the Preview pill to visitors.

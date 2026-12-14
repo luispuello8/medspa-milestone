@@ -9,7 +9,7 @@
   "name": "medspa-milestone",
   "main": "./server/plan-worker.mjs",
   "compatibility_date": "2026-11-01",
-  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/api/*", "/assessment.html", "/assessment", "/companion.html", "/companion", "/try.html", "/try", "/guides", "/guides/*", "/sitemap.xml"] },
+  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/", "/index.html", "/api/*", "/assessment.html", "/assessment", "/companion.html", "/companion", "/try.html", "/try", "/guides", "/guides/*", "/sitemap.xml"] },
   "d1_databases": [
     { "binding": "DB", "database_name": "medspa-milestone-plan", "database_id": "ece810a5-0e8a-420d-9b36-42ffb9de8cb0", "migrations_dir": "server/migrations" }
   ],
@@ -18,6 +18,8 @@
     { "pattern": "www.medspamilestone.com", "custom_domain": true }
   ],
   "vars": {
+    // Build 272: the landing page (/start) is the website. The home address goes there and keeps its ?src=... for tracking.
+    "APP_HOME": "/start",
     "PLAN_ORIGIN": "https://medspamilestone.com",
     "APP_ORIGIN": "https://app.medspamilestone.com",
     "PLAN_FROM_EMAIL": "Medspa Milestone <plans@send.medspamilestone.com>",

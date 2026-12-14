@@ -78,14 +78,16 @@ test('with the test site settings, the same real payment is refused', async t =>
   assert.equal(s.db.prepare('SELECT count(*) n FROM purchases').get().n, 0);
 });
 
-test('the landing page opens the real checkout on the app and the website, and the test checkout on the test site', () => {
+test('the landing page opens the real checkout on the app and the test checkout on the test site; the website does not sell yet', () => {
   const html = read('public/start.html');
   const live = html.match(/var LIVE_BUY = "(https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+)";/);
   assert.ok(live, 'the real link is named once');
   assert.doesNotMatch(live[1], /test_/);
   const map = html.match(/var STRIPE_LINKS = \{([^}]+)\};/)[1];
   assert.match(map, /"test\.medspamilestone\.com": "https:\/\/buy\.stripe\.com\/test_[A-Za-z0-9]+"/);
-  for (const host of ['app.medspamilestone.com', 'medspamilestone.com', 'www.medspamilestone.com']) assert.ok(map.includes('"' + host + '": LIVE_BUY'), host);
+  assert.ok(map.includes('"app.medspamilestone.com": LIVE_BUY'));
+  // Build 272: the website shows the landing page before the checkout is proven, so its buttons open the free start.
+  assert.doesNotMatch(map, /"(www\.)?medspamilestone\.com"/);
 });
 
 test('the welcome page says access ended for a refunded purchase, never "You are in"', () => {

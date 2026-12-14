@@ -40,7 +40,7 @@ test('buy buttons open the free start except where we sell: the test site with t
   assert.ok(buys.length >= 5);
   for (const a of buys) assert.match(a, /href="\/assessment\?src=start"/);
   // Build 197: the test site sells with a Stripe TEST link. Build 270: the founder approved the real $89 checkout, so the app and the website carry the live link.
-  assert.match(html, /var STRIPE_LINKS = \{ "test\.medspamilestone\.com": "https:\/\/buy\.stripe\.com\/test_[A-Za-z0-9]+", "app\.medspamilestone\.com": LIVE_BUY, "medspamilestone\.com": LIVE_BUY, "www\.medspamilestone\.com": LIVE_BUY \};/);
+  assert.match(html, /var STRIPE_LINKS = \{ "test\.medspamilestone\.com": "https:\/\/buy\.stripe\.com\/test_[A-Za-z0-9]+", "app\.medspamilestone\.com": LIVE_BUY \};/);
   assert.equal((html.match(/buy\.stripe\.com\/(?!test_)/g) || []).length, 1, 'the live Stripe link is written once');
   assert.doesNotMatch(html, /—/, 'no em dash');
   assert.doesNotMatch(html, /openCheckoutModal|Apple Pay ready|PREVIEW STUDIO/i, 'no mock checkout left from the design file');

@@ -16,6 +16,32 @@
   },
   "builds": [
     {
+      "build": 272,
+      "date": "2026-12-14",
+      "by": "Claude",
+      "engine": "1.8.56",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "The landing page is ready to be the website",
+      "review": "founder",
+      "whatsNew": [
+        "The website settings now open the landing page at the home address, and keep the ?src= tag from a link so we know where a visitor came from.",
+        "On the website, the example app inside the landing page runs right on the page. A visitor's own app still opens on the app address.",
+        "The Privacy, Terms and Refund pages are in effect: the draft banner is gone and the date reads December 14, 2026.",
+        "The website does not sell yet. Its buy buttons open the free start until one real purchase has worked on the app."
+      ],
+      "known": [
+        "The website itself changes only when this build is published there. The real app is on Build 269.",
+        "No guide is live yet: the first one is still in review. The guides page appears on the website once a guide is approved and its time has passed.",
+        "The free plan form and the founder story show only on the test site for now.",
+        "Nothing deletes old accounts or old free plan requests by itself yet. That clean-up has to be built before the first access period can end."
+      ],
+      "toTest": [
+        "Open /privacy, /terms and /refund: no draft banner, and the date reads December 14, 2026.",
+        "Open /start and tap Try the app. The example opens as before."
+      ]
+    },
+    {
       "build": 271,
       "date": "2026-12-14",
       "by": "Claude",

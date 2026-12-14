@@ -22,10 +22,15 @@ test('the terms name one governing state, and it is Rhode Island', () => {
   assert.ok(!html.includes('[Governing law state]'));
 });
 
-test('the only blank left is the effective date, which is set on the day the pages go live', () => {
-  assert.deepEqual(blanks(page('privacy')), ['Effective date']);
-  assert.deepEqual(blanks(page('terms')), ['Effective date']);
-  assert.deepEqual(blanks(page('refund')), ['Effective date']);
+test('no blanks are left on the policy pages, and they are in effect from the day the landing page went live', () => {
+  assert.deepEqual(blanks(page('privacy')), []);
+  assert.deepEqual(blanks(page('terms')), []);
+  for (const name of ['privacy', 'terms', 'refund']) {
+    assert.deepEqual(blanks(page(name)), [], name);
+    assert.match(page(name), /Last updated: December 14, 2026</, name);
+    assert.doesNotMatch(page(name), /Draft for review|Not yet in effect/, name);
+  }
+  assert.deepEqual(blanks(page('refund')), []);
 });
 
 test('the founder approved how long we keep data: 90 days after access ends, 12 months for free plan requests', () => {
