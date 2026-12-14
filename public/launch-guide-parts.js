@@ -620,6 +620,7 @@
     return out;
   }
 
+  const validRow = id => typeof id === 'string' && /^(?:cost|mine|inv|need|supply:off|pick):[a-zA-Z0-9:_-]{1,160}$/.test(id);
   function clean(raw, t) {
     const costs = {}, input = t.obj(t.obj(raw).costs);
     let mine = 0;
@@ -646,7 +647,10 @@
       // A cost she added keeps its place even before it has a number. A knowledge cost with nothing said about it is not kept.
       if (isMine || Object.keys(out).length) costs[id] = out;
     });
-    return Object.keys(costs).length ? { costs: costs } : null;
+    const removed = [...new Set(t.arr(t.obj(raw).removed).filter(validRow))].slice(0,400);
+    const out = Object.keys(costs).length ? { costs } : {};
+    if (removed.length) out.removed = removed;
+    return Object.keys(out).length ? out : null;
   }
 
   /* What may leave her device: amounts, dates and ids. The label of a cost she added is her own words. */
@@ -953,6 +957,12 @@
         setupLines.push(line);
       }
     }
+    // Exclusion is reversible. Inventory, ownership, quotes and receipt evidence survive.
+    const removed = new Set(t.arr(t.obj(c.ext.ledger).removed)), archived = [];
+    for (const rows of [setupLines,monthlyLines]) {
+      for(let i=rows.length-1;i>=0;i--) if(removed.has(rows[i].id)) archived.push(rows.splice(i,1)[0]);
+    }
+    if (removed.size) money.removedRows = [...removed];
     const setup = totals(setupLines, t);
     setup.groups = ORIGINS.map(from => { const lines = setupLines.filter(l => l.from === from); return Object.assign({ from: from, label: originLabel(from), lines: lines }, totals(lines, t)); }).filter(g => g.lines.length);
     setup.more = more.once;
@@ -982,6 +992,7 @@
     const receiptRows = [];
     // Retain previously paid subscriptions after a service or product is removed.
     for (const id of Object.keys(slice)) {
+      if (removed.has(id) && archived.some(l=>l.id===id)) continue;
       if (!NEED_MONTHLY_ID.test(id) || !slice[id].payments?.length || monthlyLines.some(l=>l.id===id)) continue;
       const needId=id.slice(5,-8), def=knowledgeNeed[needId];
       if (!def) continue;
@@ -1032,10 +1043,14 @@
       const groups=section.groups.map(evidenceGroup);
       return {groups,total:t.cents(groups.reduce((n,g)=>n+g.total,0)),unknown:groups.reduce((n,g)=>n+g.unknown,0)};
     }
+    for (const row of archived) {
+      expenses[row.id]={...row,archived:true};
+      verifiedLine(row);
+    }
     money.verified={setup:evidenceSection(setup),monthly:evidenceSection(monthly),receipts:receiptRows};
 
     const vSetup=money.verified.setup;
-    vSetup.paid=t.cents(receiptRows.filter(r=>expenses[r.expense]?.cadence==='once').reduce((sum,r)=>sum+r.amount,0));
+    vSetup.paid=t.cents(receiptRows.filter(r=>!expenses[r.expense]?.archived && expenses[r.expense]?.cadence==='once').reduce((sum,r)=>sum+r.amount,0));
     vSetup.remaining=t.cents(Math.max(0,vSetup.total-vSetup.paid));
     money.setup = setup; money.monthly = monthly; money.expenses = expenses;
   }
@@ -1049,6 +1064,12 @@
   const entryOf = (ctx, id, order) => { const costs = ctx.slice.costs || (ctx.slice.costs = {}); if (ORDER_LINE_ID.test(String(id)) && !(order && isOrderLine(ctx, id))) return null; return costs[id] || (isCost(ctx, id) || (order && isOrderLine(ctx, id)) ? (costs[id] = {}) : null); };
 
   const commands = {
+    excludeRow(ctx,id,excluded=true) {
+      if(!validRow(id))return;
+      const rows=new Set(ctx.tools.arr(ctx.slice.removed));
+      if(excluded)rows.add(id);else rows.delete(id);
+      ctx.slice.removed=[...rows];
+    },
     /* Her number for a cost: G.setCost(plan, K, id, { amount, kind: 'quote' | 'allowance' }, asOf).
        An empty amount takes her number away, and the line goes back to a sourced estimate or to "needed". */
     setCost(ctx, id, patch, asOf) {
@@ -1330,6 +1351,7 @@
     const perVisitEverywhere = t.amount(sim.variable);
     const ownSupplies = t.obj(slice.supplies);
     const suppliesOf = o => {
+      if(guide.money.removedRows?.includes('supply:'+o.id))return {value:null,from:'removed'};
       if (t.own(ownSupplies, o.id)) return { value: ownSupplies[o.id], from: 'yours' };
       if (o.kind !== 'enhancement' && perVisitEverywhere !== null) return { value: perVisitEverywhere, from: 'earlier-entry' };
       return { value: null, from: '' };
@@ -1430,7 +1452,7 @@
     }
     // Per visit: what a treatment uses up, while she has not said. Today only facial skincare is researched.
     const perVisit = {}, facial = referenceOf(c, t, 'facial');
-    if (visit.state === 'ready' && facial) for (const row of visit.treatments) if (row.serviceId === 'skin' && row.supplies === null) perVisit[row.id] = facial;
+    if (visit.state === 'ready' && facial) for (const row of visit.treatments) if (row.serviceId === 'skin' && row.supplies === null && row.suppliesFrom !== 'removed') perVisit[row.id] = facial;
     return {lines, perVisit};
   }
 
@@ -2584,7 +2606,7 @@
       const known = new Set(lines.map(l => l.id));
       // Kinds of cost her milestones bring, not added yet.
       t.arr(verified.more || t.obj(money[pane]).more).forEach(m => {
-        if (known.has(m.id) || !t.arr(m.tasks).some(tileOfTask)) return;
+        if (money.removedRows?.includes(m.id) || known.has(m.id) || !t.arr(m.tasks).some(tileOfTask)) return;
         const def = kinds.get(m.id) || {};
         lines.push({ id: m.id, label: m.label, from: def.from || 'milestone', cadence: pane === 'setup' ? 'once' : 'monthly', per: def.cadence === 'annual' ? 'year' : 'month', tasks: m.tasks, amount: null, evidence: 'needed', addable: true });
       });
@@ -2608,7 +2630,7 @@
     const out = { setup: board('setup'), monthly: board('monthly') };
     // Consumables per visit, from Services: hers, else a sourced estimate, else unknown.
     const shown = money.verified.visit, v = shown && (shown.draft || shown), perVisit = t.obj(estimates.perVisit);
-    out.monthly.consumables = v && v.state === 'ready' ? v.treatments.map(r => {
+    out.monthly.consumables = v && v.state === 'ready' ? v.treatments.filter(r=>!money.removedRows?.includes('supply:'+r.id)).map(r => {
       const est = r.supplies === null ? perVisit[r.id] : null;
       return { id: r.id, name: r.name, amount: r.supplies !== null ? r.supplies : est ? est.amount : null,
         status: r.supplies !== null ? 'mine' : est ? 'estimate' : 'missing',

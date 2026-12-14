@@ -602,21 +602,20 @@ function replaceWith(newId){
 function removePick(item,where){
  if(!host.canWrite())return;
  const G=host.G,K=host.knowledge,D=host.today(),id=item.id;
- const write=item.kind==='product'?p=>G.collect(p,K,id,null,D):
-  ['shortlisted','preferred'].includes(item.state) && item.need?p=>{
-   const selected=p.prefer?.[item.need]?.systems||[];
-   let next=selected.includes(id)?G.setPreference(p,K,item.need,{systems:selected.filter(x=>x!==id)},D):p;
-   if(next.compare?.[item.need]?.[id])next=G.setCandidate(next,K,item.need,id,null,D);
-   return next;
-  }:null;
- if(!write){if(item.need)host.openNeed(item.need);return}
- const go=()=>{
-  const done=root.MMConnected?.undoable?root.MMConnected.undoable('Removed '+item.name+' from '+where,write):(host.change(write),true);
-  redraw();
-  if(!done || savedPicks(M.vision()).some(p=>p.id===id))host.toast('Review this item in its planner.');
+ const write=p=>{
+  if(item.kind==='product')return G.collect(p,K,id,null,D);
+  const need=item.need,selected=p.prefer?.[need]?.systems||[];
+  let next=selected.includes(id)?G.setPreference(p,K,need,{systems:selected.filter(x=>x!==id)},D):p;
+  if(next.compare?.[need]?.[id])next=G.setCandidate(next,K,need,id,null,D);
+  const buy=next.buy?.[need];
+  if(buy?.product===id){
+   if(buy.paid || buy.quote!=null || ['ordered','received','owned'].includes(buy.status))return G.excludeRow(next,K,'pick:'+id);
+   next=G.setBuy(next,K,need,{status:'open'},D);
+  }
+  return next;
  };
- const warning=dependencyMessage(id);
- if(warning)guarded('Remove '+item.name+'?',warning,'Remove',go);else go();
+ root.MMConnected.undoable('Removed '+item.name+' from '+where,write);
+ redraw();
 }
 function prefAction(cmd,id){
  const v=M.vision(),x=M.find(v,active);if(!x)return;
@@ -656,39 +655,10 @@ function prefAction(cmd,id){
  }
  finish();
 }
-let gesture=null,revealed=null;
-function revealRow(row){
- if(revealed){
-  revealed.classList.remove('is-revealed');
-  const button=revealed.querySelector('.fa-swipe-action');button.tabIndex=-1;button.setAttribute('aria-hidden','true');
- }
- revealed=row;
- if(row){
-  row.classList.add('is-revealed');
-  const button=row.querySelector('.fa-swipe-action');button.tabIndex=0;button.removeAttribute('aria-hidden');
- }
-}
+function revealRow(){root.MMCardActions?.close()}
 layer.addEventListener('keydown',()=>{delete layer.dataset.pointerInput},true);
-layer.addEventListener('pointerdown',ev=>{
- layer.dataset.pointerInput='true';
- const row=ev.target.closest('.fa-swipe');
- if(revealed && revealed!==row)revealRow(null);
- gesture=row && ev.isPrimary && ev.button===0?{row,x:ev.clientX,y:ev.clientY,id:ev.pointerId}:null;
-});
-layer.addEventListener('pointercancel',()=>{gesture=null});
-let swipedRow=null;
-layer.addEventListener('pointerup',ev=>{
- if(!gesture || gesture.id!==ev.pointerId)return;
- const {row,x,y}=gesture;gesture=null;
- const dx=ev.clientX-x;
- if(Math.abs(dx)>36 && Math.abs(dx)>Math.abs(ev.clientY-y)*1.4){
-  swipedRow=row;revealRow(dx<0?row:null);
-  root.setTimeout(()=>{if(swipedRow===row)swipedRow=null},0);
- }
-});
-layer.addEventListener('keydown',ev=>{if(ev.key==='Escape' && revealed){const row=revealed;revealRow(null);row.querySelector('.fa-dismiss').focus();}});
+layer.addEventListener('pointerdown',()=>{layer.dataset.pointerInput='true'});
 layer.addEventListener('click',ev=>{
- if(swipedRow && swipedRow.contains(ev.target)){ev.preventDefault();return}
  if(workspace && ev.target.closest('[data-open-vision]')){
   continueOn();return;
  }
@@ -874,28 +844,9 @@ layer.addEventListener('click',ev=>{
   const service=cmd==='remove-vision-service', v=M.vision();
   const item=service?v.services.find(s=>s.id===id && s.inVision):savedPicks(v).find(p=>p.id===id);
   if(!item)return;
-  const message=service?'This removes the service and its selected treatment choices from your vision. Your saved products and menu offers stay in your plan.':
-    [dependencyMessage(id),item.kind==='system'?'This also removes its shortlist notes and comparison quote.':''].filter(Boolean).join(' ')||'Remove this product from your vision?';
-  guarded('Remove '+item.name+'?',message,'Remove',()=>{
-   if(!host.canWrite())return;
-   if(service)M.intent(id,'remove');
-   else if(item.kind==='product')M.write('collect',id,null);
-   else {
-    const current=savedPicks(M.vision()).find(p=>p.id===id);
-    if(!current || !['shortlisted','preferred'].includes(current.state)){redraw();return}
-    host.change(p=>{
-     const selected=p.prefer?.[item.need]?.systems||[];
-     let next=selected.includes(id)?host.G.setPreference(p,host.knowledge,item.need,{systems:selected.filter(model=>model!==id)},host.today()):p;
-     if(next.compare?.[item.need]?.[id])next=host.G.setCandidate(next,host.knowledge,item.need,id,null,host.today());
-     return next;
-    });
-   }
-   revealRow(null);redraw();
-   const remaining=service?M.vision().services.some(s=>s.id===id && s.inVision):savedPicks(M.vision()).some(p=>p.id===id);
-   host.toast(remaining?'Review this item in its planner.':'Removed from your vision.');
-   page.querySelector('.fa-add-service, [data-vision-preview]')?.focus({preventScroll:true});
-  });
-  return;
+  if(!service){removePick(item,'your vision');return}
+  root.MMConnected.undoable('Removed '+item.name,p=>host.G.setIntent(p,host.knowledge,id,'remove',host.today()));
+  redraw();return;
  }
 
  if(stage==='myMenu' && treatmentMenu.act(cmd,M.vision(),redraw,b))return;

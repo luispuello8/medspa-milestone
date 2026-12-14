@@ -1,0 +1,19 @@
+:is(.ml-card .ml-row,.fa-done-head,.fa-done-row,.fa-cart-lines .fa-swipe){
+  touch-action:pan-y pinch-zoom;position:relative;
+}
+.card-tip{font:600 12px/1.4 var(--sans);color:#84455a;background:#faf0eb;padding:8px 12px;text-align:center;border-radius:10px;margin:6px 0}
+.card-sliding{overflow:hidden;isolation:isolate}
+.card-sliding>:not(.card-reveal,.fa-swipe-action){translate:calc(-1 * var(--shift)) 0}
+.card-sliding>.card-reveal{
+  position:absolute;z-index:4;inset:0 0 0 auto;width:var(--shift);border:0;color:white;
+  background:#b02f41;font:650 14px var(--sans);padding:0;overflow:hidden;border-radius:10px
+}
+.card-remove,.card-removed button{font:600 12px var(--sans);border:0;color:#a13244;background:none;min-height:40px;padding:0 7px;cursor:pointer}
+.card-removed{padding:14px;color:#583146;font:500 14px/1.5 var(--sans)}
+.card-removed button{display:block;text-align:left}
+.card-x{flex:none;margin-left:auto;font:normal 24px/1 var(--sans);min-width:40px}
+.ml-card .ml-acts{flex-wrap:wrap}
+.card-sliding>.card-reveal{display:grid;place-items:center}
+.card-sliding :is(.card-remove,.fa-pick-more){visibility:hidden}
+.card-sliding>.ml-row-text,.card-sliding.fa-done-row>span:nth-child(2){translate:max(-55px,calc(-1 * var(--shift))) 0}
+.card-sliding>.ml-row-text{padding-right:30px}

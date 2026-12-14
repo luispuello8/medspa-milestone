@@ -184,7 +184,7 @@
       const known = new Set(lines.map(l => l.id));
       // Kinds of cost her milestones bring, not added yet.
       t.arr(verified.more || t.obj(money[pane]).more).forEach(m => {
-        if (known.has(m.id) || !t.arr(m.tasks).some(tileOfTask)) return;
+        if (money.removedRows?.includes(m.id) || known.has(m.id) || !t.arr(m.tasks).some(tileOfTask)) return;
         const def = kinds.get(m.id) || {};
         lines.push({ id: m.id, label: m.label, from: def.from || 'milestone', cadence: pane === 'setup' ? 'once' : 'monthly', per: def.cadence === 'annual' ? 'year' : 'month', tasks: m.tasks, amount: null, evidence: 'needed', addable: true });
       });
@@ -208,7 +208,7 @@
     const out = { setup: board('setup'), monthly: board('monthly') };
     // Consumables per visit, from Services: hers, else a sourced estimate, else unknown.
     const shown = money.verified.visit, v = shown && (shown.draft || shown), perVisit = t.obj(estimates.perVisit);
-    out.monthly.consumables = v && v.state === 'ready' ? v.treatments.map(r => {
+    out.monthly.consumables = v && v.state === 'ready' ? v.treatments.filter(r=>!money.removedRows?.includes('supply:'+r.id)).map(r => {
       const est = r.supplies === null ? perVisit[r.id] : null;
       return { id: r.id, name: r.name, amount: r.supplies !== null ? r.supplies : est ? est.amount : null,
         status: r.supplies !== null ? 'mine' : est ? 'estimate' : 'missing',
