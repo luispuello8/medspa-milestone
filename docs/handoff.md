@@ -4296,3 +4296,11 @@ PR #120 is merged with the engine work its audit asked for. Engine 1.8.55, plan 
 - **E-88.** Ids built from her words leave the device as numbers (`ownIds`, in `G.shareable`). Her own device is unchanged.
 
 Older tests that pinned the old behaviour were rewritten, not deleted: connected-sheet, connected-sheet-own, connected-sheet-confirm-file, connected-today, binder-235. Not done here: a real phone, the Binder PDF page by page, and the older browser walks that fail on 253 and 254 alike.
+
+### Claude | Build 256: a pick goes into the bar, on test
+
+Lu, on Services: the "added to your vision" message sat on top of the Personalize my services bar ("it's blocking the experience, it should be added like a cart effect, and something cute: done? click here to continue"). Services is frozen except for her direct requests; this is one.
+
+`tellDock(text, short, origin)` in `public/companion/candle-01.js` replaces `host.toast` at the three places a service, a kind or a brand is added or removed. A small dot travels from the button she tapped to Ember in the bar; the bar's second line says "✓ Facials added" for 1.7 seconds, then "Done? Tap here to continue" (Click on a computer) for 4.2 seconds while Ember hops, then her count again. A removal says "Facials removed" with no dot and no nudge. With reduced motion there is no dot and no hop. Where the bar is not on screen the usual message still shows. The second line is a polite live region. Engine 1.8.55, nothing saved. Test: `tests/added-to-bar-256.test.mjs`.
+
+Also in Build 256, by Lu's request ("too big here, I need this way smaller"): `MMEmber.nudge` (`public/companion/ember-guidance.js`) draws a slim strip, class `ember-note--slim`: Ember at 26px, 13px text, and a 40px × button in place of the word Dismiss (its label is still "Dismiss this tip"). The first-step tip in Services reads "Pick what you’ll open with. Products and prices come next." It measured 48px tall at 390px wide.

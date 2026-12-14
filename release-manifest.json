@@ -16,6 +16,29 @@
   },
   "builds": [
     {
+      "build": 256,
+      "date": "2026-12-13",
+      "by": "Claude",
+      "engine": "1.8.55",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "A pick goes into the bar, and a slimmer tip",
+      "review": "founder",
+      "whatsNew": [
+        "Services: when you add a service, a small dot travels from the + into the Personalize my services bar. The message that covered the bar is gone.",
+        "The bar says what was added, then asks: Done? Tap here to continue. Ember gives a small hop.",
+        "Services: the tip from Ember at the top is a slim strip now, with fewer words and a small × to close it.",
+        "No engine change and no new saved fields."
+      ],
+      "known": [
+        "Not checked on a real phone."
+      ],
+      "toTest": [
+        "Open Services and tap + on a service. Watch the dot go into the bar. The bar should say it was added, then Done? Tap here to continue.",
+        "Open Services as a new founder. The tip under the title should be one small strip, about two lines on a phone."
+      ]
+    },
+    {
       "build": 255,
       "date": "2026-12-13",
       "by": "Claude and ChatGPT",

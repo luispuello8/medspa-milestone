@@ -164,6 +164,10 @@ into this list.
 
 ## Log
 
+**December 13, 2026, Claude, Build 256.** Services, by the founder's direct request: a pick no longer shows the message
+that covered the bar. A dot travels from the + into the bar, the bar says "✓ Microneedling added", then "Done? Tap here
+to continue". `public/companion/candle-01.js` (`tellDock`) and `candle-01.css` only. No engine change.
+
 **December 13, 2026, Claude, Build 255.** PR #120 is integrated with the engine fixes its audit asked for (engine
 1.8.55, no new saved fields): E-82, E-83a/b, E-84a/b, E-86, E-88, and the same double count on "First order terms".
 The trace is 27 of 27 and now runs in npm test. `public/binder.js` changed by me in one place only (the fold reads the

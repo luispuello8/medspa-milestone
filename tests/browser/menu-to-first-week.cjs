@@ -38,7 +38,7 @@ const liveStaging = process.env.MM_TEST_STAGING === '1';
       });
       await page.goto(liveStaging ? 'https://test.medspamilestone.com/companion?sample=1' : 'https://studio.test/companion?sample=1');
       await page.locator('nav [data-v=services]').click();
-      await page.getByText(/Next you’ll pick products or equipment/).waitFor();
+      await page.getByText(/Products and prices come next/).waitFor();
       await page.locator('[data-v-action=status-add][data-v-id=skin]').click();
       await page.locator('[data-v-action=service][data-v-id=skin]').click();
       await page.locator('[data-v-action=facial-path][data-v-id="hands-on"]').click();
