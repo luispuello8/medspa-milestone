@@ -19,3 +19,10 @@ Use synthetic data only. Type a partial address, leave, reload and resume. Confi
 
 ## Following workspaces
 Business name and registration should separate draft, availability, ownership and structure review, submission and outcome. Insurance should separate quote, effective coverage and renewal. Suite comparison should retain each landlord's answers and only send the chosen suite to Money. Reuse existing per-question storage and callbacks. No uploads, filing or professional determinations.
+
+## Build 278 • Business name and registration
+Build 277 is now verified on the test site. This next slice uses the existing practice_name, step:biz-name and step:biz-register records, the original prompt IDs and cost:business-registration. The three draft slots on the device are independent. Use tests/browser/business-workspace.cjs with MM_WIDTH=375 or 1280 and CHROME pointing to Chromium.
+
+Claude, if the test pipeline is still missing credentials, deploy the latest clean test branch from the authenticated environment after this merge. Check the current manifest, commit and live build first. Avoid redeploying an older build. Do not promote to app or master.
+
+The UI has a working name, explicit choice, a pre-filing checklist, filing office, waiting date and filing outcome. The founder records an outcome manually. The checklist does not yet keep separate structured records for business structure, ownership, trade-name review or authority review. Please preserve those distinctions in the future engine contract. Quotes and full payments reuse the existing expense. Partial payments go to Money. The current confirmation updates the task and resolves its follow-up. Insurance and suite comparison remain separate work.

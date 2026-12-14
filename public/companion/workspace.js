@@ -32,7 +32,7 @@
       ['calendar', 'My Calendar', dated ? plural(dated, 'thing', 'things') + ' this week' : 'No dates this week', 'todayWeek']
     ];
   };
-  ui.todayWorkspace = g => (ui.domainResume?.(g) || '') + '<section class="tw-work" aria-label="Your workspace"><p class="tw-label">Your workspace</p><div class="tw-grid">' +
+  ui.todayWorkspace = g => (ui.businessResume?.(g) || '') + (ui.domainResume?.(g) || '') + '<section class="tw-work" aria-label="Your workspace"><p class="tw-label">Your workspace</p><div class="tw-grid">' +
     ui.workspaceCards(g).map(([key, label, say, action]) =>
       '<button type="button" class="tw-card" data-cx="' + action + '" data-id="" data-work="' + key + '" aria-label="' + esc(label.replace('&amp;', 'and') + (say ? ', ' + say : '')) + '">' +
       '<span class="tw-icon">' + picture(key) + '</span><strong>' + label + '</strong>' + (say ? '<small>' + esc(say) + '</small>' : '') + '</button>').join('') + '</div></section>';

@@ -16,3 +16,15 @@
 .dw-resume{display:flex;align-items:center;justify-content:space-between;text-align:left;color:#79374a;margin:12px auto;font-size:13px;cursor:pointer}
 .dw-resume strong{font-size:20px;margin:3px 0}
 .dw aside img{flex:none}.dw .dw-link{text-align:center;justify-content:center}.dw .dw-top span{line-height:1.35}
+.bw-menu{background:linear-gradient(120deg,#fffaf2,#f6e6da);border:1px solid #ebd5c1;border-radius:18px;padding:26px 14px;text-align:center;overflow-wrap:anywhere}
+.bw-menu small{letter-spacing:.2em;color:#895c39;font-size:10px}
+.bw-menu strong{display:block;font:500 30px/1.12 var(--font-display,Georgia);margin:10px 0;color:#561f37}
+.bw-menu span{font-size:13px;color:#806455}
+.bw .bw-row,.bw-dates button{background:#fffdfa;border:1px solid #ebd9cf;border-radius:14px;padding:14px;color:#512138;font-size:14px;cursor:pointer}
+.bw .bw-row{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left}
+.bw-row small{white-space:nowrap}
+.bw-dates{display:flex;gap:8px}
+.bw .dw-box{padding:12px 15px}
+.bw .dw-box strong{font-size:21px;margin-bottom:0}
+.bw input[type=date]{min-height:52px;appearance:none}
+.bw .dw-top span{max-width:60%}

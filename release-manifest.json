@@ -16,6 +16,29 @@
   },
   "builds": [
     {
+      "build": 278,
+      "date": "2026-12-14",
+      "by": "ChatGPT",
+      "engine": "1.8.56",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "My Workspace • Business name and registration",
+      "review": "founder",
+      "whatsNew": [
+        "Preview a working name on your menu and confirm it separately.",
+        "Save a filing office and schedule a follow-up while waiting for registration.",
+        "Record a quote or a full payment in Money. Resume drafts from Today."
+      ],
+      "known": [
+        "Drafts and notes are kept on this device.",
+        "The founder checks availability, files externally and reports the result. No registry search or filing is performed."
+      ],
+      "toTest": [
+        "Open Choose your business name, edit the name and finish later. Resume from Today.",
+        "Record a pending filing with a follow-up. Confirm that a quote creates no receipt and registration stays pending until confirmed."
+      ]
+    },
+    {
       "build": 277,
       "date": "2026-12-14",
       "by": "ChatGPT",

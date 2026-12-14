@@ -78,7 +78,7 @@
     function commit(write,verify){
       if(!h.canWrite())return false;
       h.change(write,true);
-      if(!h.domainPersisted() || !verify(ui.guide())){fail();return false;}
+      if(!h.workspacePersisted() || !verify(ui.guide())){fail();return false;}
       return true;
     }
     function run(action){

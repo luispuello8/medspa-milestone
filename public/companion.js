@@ -1921,19 +1921,21 @@
     revision: () => JSON.stringify([state.guide, today(), real ? readPlan()?.work?.guide : null]),
     canWrite: () => !outdated(),
     // Unsubmitted device-only form values follow the local plan, outside the shared guide.
-    domainDraft: function (value) {
+    domainDraft: function (...args) { return host.workspaceDraft('domainDraft', ...args); },
+    workspaceDraft: function (key, value) {
+      if (!['domainDraft','nameDraft','filingDraft'].includes(key)) return false;
       try {
         var plan = real ? readPlan() : state, work = real ? plan?.work : state;
         if (!work) return null;
-        if (!arguments.length) return work.domainDraft || null;
+        if (arguments.length===1) return work[key] || null;
         if (outdated()) return false;
-        if (value) work.domainDraft = value;
-        else delete work.domainDraft;
+        if (value) work[key] = value;
+        else delete work[key];
         localStorage.setItem(real ? PLAN_KEY : SAMPLE_KEY, JSON.stringify(plan));
         return true;
       } catch (e) { return false; }
     },
-    domainPersisted: function () {
+    workspacePersisted: function () {
       try {
         var stored = real ? readPlan()?.work : JSON.parse(localStorage.getItem(SAMPLE_KEY));
         return !!stored && JSON.stringify(stored.guide) === JSON.stringify(state.guide);
@@ -1968,6 +1970,8 @@
     startOver: function () {
       if (outdated() || !real) return false;
       host.domainDraft(null);
+      host.workspaceDraft('nameDraft',null);
+      host.workspaceDraft('filingDraft',null);
       state.guide = {}; state.sim = {}; state.inventory = []; state.team = [];
       begin(state);
       ui.kept = {}; ui.resume = {}; saveUi();

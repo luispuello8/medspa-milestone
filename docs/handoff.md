@@ -4590,3 +4590,9 @@ Taking companion.html and companion.js for the domain workspace and plan-local d
 
 Build 277 • releasing companion.html and companion.js. Pick and buy now share a guided domain sheet on the existing email paths. A local draft can resume from Today. Explicit confirmation records control. Annual quote uses the existing Money line. Standard task options stay available. No first-payment capture, renewal reminder or independent activation in this slice.
 Verified 1,118 tests, guide and release checks, browser walk tests/browser/domain-workspace.cjs at 375 and 1280 with the tour already skipped. Includes storage failure, reload, unknown amount and quote edits. Physical iPhone testing remains open.
+
+## Business workspace • chatgpt/business-workspace
+Taking companion.html and companion.js for the business name and registration sheets. Reusing the current engine, private drafts and expense IDs. Domain engine follow-up stays with Claude.
+
+Build 278 • releasing companion.html and companion.js. Guided working name, menu preview, confirmation, registration follow-up, filing office, quotes and payments. Existing task options remain accessible. See docs/workspace-handoff.md.
+Verified 1,118 tests plus guide and release checks. Browser walks business-workspace.cjs and domain-workspace.cjs passed at 375 and 1280. Check physical iPhone separately. No external filing or name verification.
