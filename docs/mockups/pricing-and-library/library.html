@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Decision Library mockup · Medspa Milestone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mock.css">
+<style>
+/* First screen: the name, the promise, and a warm picture. */
+.hero{padding:30px 0 8px;background:radial-gradient(80% 80% at 100% 0%,#F6E9DA 0%,rgba(246,233,218,0) 62%),var(--cream)}
+.hero .wrap{display:grid;gap:22px}
+.hero h1{font-size:46px;line-height:1;margin:10px 0 12px}
+.hero .lead{font-family:var(--serif);font-style:italic;font-weight:500;font-size:23px;line-height:1.3;color:var(--muted);max-width:32rem}
+.hero .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;font-size:13px;font-weight:600;color:var(--sage)}
+.hero .facts span{padding:7px 12px;border-radius:99px;background:var(--sage-bg)}
+.hero figure{border-radius:26px;overflow:hidden;aspect-ratio:16/10;box-shadow:0 24px 50px rgba(84,30,50,.14)}
+.hero figure img{width:100%;height:100%;object-fit:cover}
+@media(min-width:900px){.hero{padding:60px 0 20px}.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:64px;align-items:center}.hero h1{font-size:76px}.hero .lead{font-size:28px}.hero figure{aspect-ratio:5/4}}
+
+/* Topics: a row she can swipe on a phone */
+.topics{position:sticky;top:62px;z-index:10;background:rgba(252,251,249,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:26px}
+.topics .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:12px;padding-bottom:12px;scrollbar-width:none}
+.topics a{flex:none;min-height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--paper);font-size:13.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.topics a[aria-current]{background:var(--plum);border-color:var(--plum);color:#fff}
+
+/* The newest guide, large */
+.lead-guide{padding:34px 0 10px}
+.lead-guide .card{display:grid;background:var(--paper);border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 20px 44px rgba(84,30,50,.08)}
+.lead-guide figure{position:relative;aspect-ratio:16/11;background:var(--sand)}
+.lead-guide figure img{width:100%;height:100%;object-fit:cover}
+.lead-guide .new{position:absolute;left:16px;top:16px;padding:7px 12px;border-radius:99px;background:rgba(20,17,18,.78);color:#fff;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.lead-guide .body{padding:24px 22px 26px}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--plum)}
+.lead-guide h2{font-size:34px;line-height:1.06;margin:10px 0 12px}
+.lead-guide .body>p:not(.kicker):not(.meta){color:var(--muted);font-size:16.5px;max-width:30rem}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:18px 0 22px;font-size:13px;font-weight:600;color:var(--soft)}
+.try{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:99px;background:var(--gold-soft);color:var(--gold-ink)}
+.try:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+@media(min-width:900px){.lead-guide{padding:56px 0 20px}.lead-guide .card{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}.lead-guide figure{aspect-ratio:auto;min-height:440px}.lead-guide .body{padding:48px 48px 44px;align-self:center}.lead-guide h2{font-size:50px}}
+
+/* More guides: picture cards */
+.more{padding:36px 0 20px}
+.head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}
+.head h2{font-size:32px;line-height:1.1}
+.grid{display:grid;gap:18px}
+.guide{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:center}
+.guide figure{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;background:var(--sand)}
+.guide figure img{width:100%;height:100%;object-fit:cover}
+.guide h3{font-size:22px;line-height:1.12;margin:6px 0 6px}
+.guide p.line{display:none;font-size:14.5px;color:var(--muted)}
+.guide .meta{margin:0;font-size:12.5px}
+.sample{position:absolute;right:8px;top:8px;padding:3px 7px;border-radius:6px;background:#F5E6C8;color:#2A1D23;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+@media(min-width:900px){.more{padding:64px 0 30px}.head h2{font-size:44px}.grid{grid-template-columns:repeat(3,1fr);gap:34px 28px}.guide{grid-template-columns:1fr;gap:0;align-items:start}.guide figure{aspect-ratio:4/3;border-radius:22px;margin-bottom:16px}.guide h3{font-size:27px}.guide p.line{display:block;margin-bottom:12px}}
+
+/* By topic: eight doors */
+.doors{padding:40px 0 56px}
+.doors ul{display:grid;gap:10px}
+.door{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:16px 18px;background:var(--paper);border:1px solid var(--line);border-radius:18px}
+.door strong{font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.15}
+.door span{grid-column:1;font-size:13.5px;color:var(--muted)}
+.door i{grid-row:1/span 2;grid-column:2;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--plum-soft);color:var(--plum);font-style:normal;font-weight:700}
+@media(min-width:900px){.doors{padding:56px 0 90px}.doors ul{grid-template-columns:repeat(4,1fr);gap:16px}.door{grid-template-columns:1fr;padding:22px;align-content:start;min-height:168px}.door i{grid-row:auto;grid-column:1;margin-top:10px}}
+
+/* The app, between the guides */
+.bridge{padding:0 0 10px}
+.bridge .card{display:grid;gap:18px;align-items:center;border-radius:28px;padding:26px 22px 0;background:linear-gradient(160deg,#6A2A42 0%,#541E32 45%,#35101E 100%);color:#fff;overflow:hidden}
+.bridge .eyebrow{color:#E3C594}
+.bridge h2{font-size:32px;line-height:1.08;color:#fff;margin:8px 0 10px}
+.bridge p{color:#E8D9DE;max-width:28rem;margin-bottom:20px}
+.bridge img{width:230px;margin:0 auto;border-radius:26px 26px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.3)}
+@media(min-width:900px){.bridge .card{grid-template-columns:minmax(0,1fr) 300px;padding:54px 64px 0}.bridge h2{font-size:46px}.bridge>.wrap>.card>div{padding-bottom:54px}.bridge img{width:280px;align-self:end}}
+</style>
+</head>
+<body>
+<p class="mock-note"><b>Mockup</b> · the blog page · only the first guide is real. Cards marked Sample show the layout.</p>
+<header class="top"><div class="wrap">
+  <a href="#"><img src="../../../public/images/medspa-milestone-logo-clear.png" alt="Medspa Milestone"></a>
+  <nav aria-label="Main"><a href="#">How it works</a><a href="#" aria-current="page">Guides</a><a href="#">Pricing</a></nav>
+  <a class="buy" href="#">Get the app · $89</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <p class="eyebrow">Medspa Milestone · Free guides</p>
+    <h1>The Decision Library</h1>
+    <p class="lead">Make the big decisions before they become expensive mistakes.</p>
+    <p class="facts"><span>Sources you can check</span><span>Try it on your own numbers</span><span>Free to read</span></p>
+  </div>
+  <figure><img src="../../../public/images/hero.jpg" alt="A calm treatment room reception"></figure>
+</div></section>
+
+<nav class="topics" aria-label="Topics"><div class="wrap">
+  <a href="#" aria-current="true">All guides</a><a href="#">Suites and leases</a><a href="#">Opening costs</a><a href="#">Professional skincare</a><a href="#">Equipment and devices</a><a href="#">Treatment pricing</a><a href="#">Booking software</a><a href="#">Business and insurance</a><a href="#">Opening milestones</a>
+</div></nav>
+
+<section class="lead-guide"><div class="wrap">
+  <a class="card" href="#">
+    <figure><img src="../../../public/images/items/bed.webp" alt="A treatment bed in a small suite"><span class="new">Newest guide</span></figure>
+    <div class="body">
+      <p class="kicker">Before you sign · Suites and leases</p>
+      <h2>15 Questions to Ask Before Renting an Esthetician Suite</h2>
+      <p>The rent might look affordable. But have you figured out what it will actually cost you to open?</p>
+      <p class="meta"><span>8 min read</span><span class="try">Compare two suites on your numbers</span></p>
+      <span class="btn">Read the guide</span>
+    </div>
+  </a>
+</div></section>
+
+<section class="more"><div class="wrap">
+  <div class="head"><h2>More guides</h2><a class="link" href="#">See all</a></div>
+  <div class="grid">
+    <a class="guide" href="#"><figure><img src="../../../public/images/items/trolley.webp" alt=""><span class="sample">Sample</span></figure><div><p class="kicker">Opening costs</p><h3>What It Really Costs to Open a Solo Suite</h3><p class="line">The big purchases, the small ones, and what can wait.</p><p class="meta"><span>7 min read</span><span class="try">Try it</span></p></div></a>
+    <a class="guide" href="#"><figure><img src="../../../public/images/candle-01/scene-peels.webp" alt=""><span class="sample">Sample</span></figure><div><p class="kicker">Professional skincare</p><h3>How to Choose Your First Backbar Line</h3><p class="line">Minimums, training and what each facial costs you.</p><p class="meta"><span>9 min read</span><span class="try">Try it</span></p></div></a>
+    <a class="guide" href="#"><figure><img src="../../../public/images/candle-01/scene-skin.webp" alt=""><span class="sample">Sample</span></figure><div><p class="kicker">Treatment pricing</p><h3>How to Price Your First Facial Menu</h3><p class="line">What to charge, and what each visit leaves you.</p><p class="meta"><span>6 min read</span><span class="try">Try it</span></p></div></a>
+    <a class="guide" href="#"><figure><img src="../../../public/images/candle-01/scene-devices.webp" alt=""><span class="sample">Sample</span></figure><div><p class="kicker">Equipment and devices</p><h3>Which Machine to Buy First, and Which Can Wait</h3><p class="line">Rooms, machines and the order to buy them in.</p><p class="meta"><span>8 min read</span></p></div></a>
+    <a class="guide" href="#"><figure><img src="../../../public/images/hero-message-scene.webp" alt=""><span class="sample">Sample</span></figure><div><p class="kicker">Booking software</p><h3>Booking Software: What to Ask Before You Pick</h3><p class="line">Booking, payments and client records.</p><p class="meta"><span>5 min read</span></p></div></a>
+    <a class="guide" href="#"><figure><img src="../../../public/images/items/storage.webp" alt=""><span class="sample">Sample</span></figure><div><p class="kicker">Business and insurance</p><h3>The Paperwork Before Opening Day</h3><p class="line">Coverage, licenses and what to have on file.</p><p class="meta"><span>7 min read</span></p></div></a>
+  </div>
+</div></section>
+
+<section class="bridge"><div class="wrap">
+  <div class="card">
+    <div>
+      <p class="eyebrow">From the guides to your own plan</p>
+      <h2>Every decision, in one opening plan.</h2>
+      <p>Your services, your menu, what each visit leaves you and what opening really costs, brought together before you spend.</p>
+      <a class="btn gold" href="#">Build my opening plan · $89</a>
+    </div>
+    <img src="../../../public/images/start/app-today.webp" alt="The Today screen of the app">
+  </div>
+</div></section>
+
+<section class="doors"><div class="wrap">
+  <div class="head"><h2>Browse by decision</h2></div>
+  <ul>
+    <li><a class="door" href="#"><strong>Suites and leases</strong><span>Before you sign: rent, what the room includes, and what it takes to open there.</span><i>→</i></a></li>
+    <li><a class="door" href="#"><strong>Opening costs</strong><span>What it really costs to open, and what you can wait on.</span><i>→</i></a></li>
+    <li><a class="door" href="#"><strong>Professional skincare</strong><span>Backbar lines, minimums, training and what each facial costs you.</span><i>→</i></a></li>
+    <li><a class="door" href="#"><strong>Equipment and devices</strong><span>Machines, rooms and what to buy first.</span><i>→</i></a></li>
+    <li><a class="door" href="#"><strong>Treatment pricing</strong><span>What to charge and what each visit leaves you.</span><i>→</i></a></li>
+    <li><a class="door" href="#"><strong>Booking software</strong><span>Booking, payments and client records.</span><i>→</i></a></li>
+    <li><a class="door" href="#"><strong>Business and insurance</strong><span>Coverage, licenses and the paperwork around opening.</span><i>→</i></a></li>
+    <li><a class="door" href="#"><strong>Opening milestones</strong><span>The order to do things in, one decision at a time.</span><i>→</i></a></li>
+  </ul>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p>Medspa Milestone offers planning guidance, not legal, medical, or tax advice. Always confirm requirements with your state licensing board and qualified professionals.</p>
+  <nav aria-label="Policies"><a href="#">Guides</a><a href="#">Pricing</a><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Refunds</a></nav>
+</div></footer>
+</body>
+</html>

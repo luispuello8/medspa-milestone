@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pricing mockup · Medspa Milestone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mock.css">
+<style>
+/* First screen: the words on the left, the price card on the right. On a phone the card follows the words. */
+.hero{padding:34px 0 40px;background:radial-gradient(90% 70% at 85% 0%,#F6E9DA 0%,rgba(246,233,218,0) 60%),var(--cream)}
+.hero .wrap{display:grid;gap:26px}
+.hero h1{font-size:44px;line-height:1.02;margin:10px 0 14px}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--plum)}
+.hero .lead{font-size:17px;color:var(--muted);max-width:30rem}
+.parts{display:grid;gap:10px;order:3}
+.part{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;padding:10px 14px 10px 10px;background:var(--paper);border:1px solid var(--line);border-radius:18px}
+.part figure{width:64px;height:64px;border-radius:13px;overflow:hidden;background:var(--sand)}
+.part figure img{width:100%;height:100%;object-fit:cover;object-position:top}
+.part strong{display:block;font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.15}
+.part span{font-size:13.5px;color:var(--muted)}
+
+.price{position:relative;border-radius:28px;padding:28px 24px 24px;color:#fff;background:linear-gradient(160deg,#6A2A42 0%,#541E32 45%,#35101E 100%);box-shadow:0 30px 60px rgba(84,30,50,.28);overflow:hidden}
+.price:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 45% at 100% 0%,rgba(198,161,107,.34),rgba(198,161,107,0) 70%);pointer-events:none}
+.price>*{position:relative}
+.price .eyebrow{color:#E3C594}
+.price .num{display:flex;align-items:flex-start;gap:6px;margin:8px 0 2px;font-family:var(--serif);font-weight:600;line-height:.86}
+.price .num sup{font-size:34px;margin-top:10px;color:#E3C594}
+.price .num b{font-size:118px;font-weight:600;letter-spacing:-.03em}
+.price .num span{align-self:flex-end;margin:0 0 14px 6px;font-family:var(--sans);font-size:14px;font-weight:600;color:#E8D9DE}
+.price ul{display:grid;gap:11px;margin:20px 0 24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.16)}
+.price li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:15px;color:#F6EEF0}
+.price li:before{content:"";width:22px;height:22px;border-radius:50%;background:rgba(227,197,148,.2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6.5 11.4l3 3 6-6.6' fill='none' stroke='%23E3C594' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/22px}
+.price .btn{width:100%}
+.price small{display:block;margin-top:13px;text-align:center;font-size:12.5px;color:#D9C3CB}
+.price small a{text-decoration:underline;text-underline-offset:3px}
+@media(min-width:900px){
+  .hero{padding:64px 0 76px}
+  .hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:26px 64px;align-items:center}
+  .hero .wrap>div{align-self:end}
+  .parts{order:0;grid-column:1;grid-row:2;align-self:start}
+  .price{grid-column:2;grid-row:1/span 2}
+  .hero h1{font-size:68px}
+  .hero .lead{font-size:18.5px}
+  .price{padding:38px 38px 32px}
+  .price .num b{font-size:150px}
+}
+
+/* The same jobs with general apps */
+.compare{padding:52px 0;background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.compare h2{font-size:34px;line-height:1.08;margin:8px 0 8px}
+.compare .sub{color:var(--muted);max-width:34rem}
+.bars{display:grid;gap:12px;margin-top:26px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:baseline}
+.bar b{font-weight:600;font-size:15px}
+.bar b small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.bar em{font-style:normal;font-weight:700;font-size:15px;color:var(--muted)}
+.bar i{grid-column:1/-1;height:8px;border-radius:99px;background:#EDE4DA}
+.total{display:grid;gap:14px;margin-top:26px}
+.total div{border-radius:20px;padding:18px 20px}
+.total .them{background:var(--sand)}
+.total .us{background:var(--plum);color:#fff}
+.total span{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.total strong{font-family:var(--serif);font-size:40px;font-weight:600;line-height:1.1}
+.total .us strong{color:#E3C594}
+.fine{margin-top:18px;font-size:12px;line-height:1.55;color:var(--soft);max-width:46rem}
+@media(min-width:900px){
+  .compare{padding:84px 0}
+  .compare .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:72px;align-items:start}
+  .compare h2{font-size:48px}
+  .bars{margin-top:4px}
+  .total{grid-template-columns:1fr 1fr}
+}
+
+/* What is inside: four real screens */
+.inside{padding:52px 0}
+.inside h2{font-size:34px;line-height:1.08;margin:8px 0 22px}
+.screens{display:grid;grid-auto-flow:column;grid-auto-columns:68%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:4px 20px 14px}
+.screen{scroll-snap-align:center;background:linear-gradient(180deg,#F8EFE4,#F3E6D8);border-radius:24px;padding:18px 18px 0;overflow:hidden}
+.screen strong{display:block;font-family:var(--serif);font-size:23px;font-weight:600;line-height:1.1}
+.screen span{display:block;margin:5px 0 14px;font-size:13.5px;color:var(--muted)}
+.screen img{width:100%;height:300px;object-fit:cover;object-position:top;border-radius:22px 22px 0 0;box-shadow:0 -6px 30px rgba(84,30,50,.14)}
+@media(min-width:900px){.inside{padding:84px 0}.inside h2{font-size:48px;margin-bottom:30px}.screens{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);overflow:visible;margin:0;padding:0}.screen img{height:360px}}
+
+/* Questions */
+.faq{padding:8px 0 60px}
+.faq h2{font-size:34px;margin-bottom:14px}
+.faq details{border-top:1px solid var(--line);padding:4px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;font-weight:600;font-size:16.5px;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--plum-soft);color:var(--plum);font-size:20px;font-weight:500}
+.faq details[open] summary:after{content:"–"}
+.faq p{padding:0 48px 18px 0;color:var(--muted);font-size:15.5px}
+@media(min-width:900px){.faq{padding:0 0 96px}.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:72px}.faq h2{font-size:48px}}
+
+/* Two options, for later */
+.later{padding:48px 0 60px;background:#F6F0E9;border-top:1px dashed #C9B8A6}
+.later h2{font-size:30px;margin:8px 0 6px}
+.later .sub{color:var(--muted);max-width:36rem;margin-bottom:22px}
+.plans{display:grid;gap:14px}
+.plan{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:24px}
+.plan.pick{border:2px solid var(--plum);box-shadow:0 20px 40px rgba(84,30,50,.12)}
+.plan .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:99px;background:var(--plum-soft);color:var(--plum)}
+.plan.soon .tag{background:var(--gold-soft);color:var(--gold-ink)}
+.plan h3{font-size:28px;margin:12px 0 2px}
+.plan .p{font-family:var(--serif);font-size:54px;font-weight:600;line-height:1;margin:10px 0 4px}
+.plan .p small{font-family:var(--sans);font-size:13.5px;font-weight:600;color:var(--muted);margin-left:6px}
+.plan.soon .p{color:#B9AAA0}
+.plan ul{display:grid;gap:9px;margin:18px 0 22px;font-size:14.5px;color:var(--muted)}
+.plan li{padding-left:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.4l3 3 7-7.4' fill='none' stroke='%231E4D36' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 0 4px/16px no-repeat}
+.plan.soon li.blank{height:12px;border-radius:99px;background:#EFE7DE;padding:0;margin:4px 0}
+.plan .btn{width:100%}
+@media(min-width:900px){.later{padding:72px 0 84px}.later h2{font-size:40px}.plans{grid-template-columns:1fr 1fr;max-width:52rem}}
+</style>
+</head>
+<body>
+<p class="mock-note"><b>Mockup</b> · the pricing page · every price and line here is already on the landing page</p>
+<header class="top"><div class="wrap">
+  <a href="#"><img src="../../../public/images/medspa-milestone-logo-clear.png" alt="Medspa Milestone"></a>
+  <nav aria-label="Main"><a href="#">How it works</a><a href="#">Guides</a><a href="#" aria-current="page">Pricing</a></nav>
+  <a class="buy" href="#">Get the app · $89</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <p class="eyebrow">Pricing</p>
+    <h1>One payment.<br><em>Your whole opening.</em></h1>
+    <p class="lead">Make the big decisions before they become expensive mistakes. The app, the Opening Binder and the Founder Field Kit, together.</p>
+  </div>
+  <ul class="parts">
+      <li class="part"><figure><img src="../../../public/images/start/app-today.webp" alt=""></figure><div><strong>The app</strong><span>Plan · Price · Open</span></div></li>
+      <li class="part"><figure><img src="../../../public/images/candle-01/treatment-menu.jpg" alt="" style="object-position:center"></figure><div><strong>Opening Binder</strong><span>9 chapters · One PDF</span></div></li>
+      <li class="part"><figure><img src="../../../public/images/vision-candle.webp" alt="" style="object-position:center"></figure><div><strong>Founder Field Kit</strong><span>15 designs · PDF or PNG</span></div></li>
+  </ul>
+  <aside class="price" aria-label="The price">
+    <p class="eyebrow">The Solo Suite Launch Bundle</p>
+    <p class="num"><sup>$</sup><b>89</b><span>once</span></p>
+    <ul>
+      <li>One payment. No subscription.</li>
+      <li>12 months of app access</li>
+      <li>Keep your downloaded files</li>
+      <li>Full refund within 14 days if it is not the right fit</li>
+    </ul>
+    <a class="btn gold" href="#">Get the whole bundle · $89</a>
+    <small>Your access does not renew by itself. <a href="#">Refund policy</a></small>
+  </aside>
+</div></section>
+
+<section class="compare"><div class="wrap">
+  <div>
+    <p class="eyebrow">The same jobs, done apart</p>
+    <h2>Five general apps cost over $550 a year.</h2>
+    <p class="sub">Here they are in one place, built for opening a treatment room.</p>
+  </div>
+  <div>
+    <div class="bars">
+      <div class="bar"><b>Planner app<small>for your tasks</small></b><em>$60 a year</em><i style="width:33%"></i></div>
+      <div class="bar"><b>Spreadsheet app<small>for menu prices and profit</small></b><em>$84 a year</em><i style="width:47%"></i></div>
+      <div class="bar"><b>Business plan software<small>for your money plan and binder</small></b><em>$180 a year</em><i style="width:100%"></i></div>
+      <div class="bar"><b>Design app<small>for price lists and signs</small></b><em>$120 a year</em><i style="width:67%"></i></div>
+      <div class="bar"><b>Notes app<small>for suppliers and safety</small></b><em>$120 a year</em><i style="width:67%"></i></div>
+    </div>
+    <div class="total">
+      <div class="them"><span>Five separate apps</span><strong>Over $550 a year</strong></div>
+      <div class="us"><span>Medspa Milestone</span><strong>$89, once</strong></div>
+    </div>
+    <p class="fine">US list prices for one person for a year, read December 13 and 14, 2026: Trello Standard, Google Workspace Business Starter, LivePlan Standard, Adobe Express Premium and Notion Plus. General tools, shown only to compare.</p>
+  </div>
+</div></section>
+
+<section class="inside"><div class="wrap">
+  <p class="eyebrow">What you get in the app</p>
+  <h2>Four screens that do the heavy lifting.</h2>
+  <div class="screens">
+    <div class="screen"><strong>Plan your services</strong><span>Choose what you will offer and the products each one needs.</span><img src="../../../public/images/start/tour/services.webp" alt="The Services screen"></div>
+    <div class="screen"><strong>Know your next step</strong><span>One small step a day, in order, all the way to opening day.</span><img src="../../../public/images/start/tour/road.webp" alt="The My Road screen"></div>
+    <div class="screen"><strong>Build your menu</strong><span>Set each treatment, its time and its price.</span><img src="../../../public/images/start/tour/menu.webp" alt="The My Menu screen"></div>
+    <div class="screen"><strong>Know your numbers</strong><span>See what it costs to open and how many visits cover your bills.</span><img src="../../../public/images/start/app-to-open.webp" alt="The Money screen"></div>
+  </div>
+</div></section>
+
+<section class="faq"><div class="wrap">
+  <div><p class="eyebrow">Questions</p><h2>Before you buy.</h2></div>
+  <div>
+    <details open><summary>Is this a subscription?</summary><p>No. It is one payment of $89. Your access does not renew by itself, and nothing else is charged.</p></details>
+    <details><summary>What happens after 12 months?</summary><p>Your app access ends. The files you downloaded, like your Opening Binder and your Field Kit designs, stay yours.</p></details>
+    <details><summary>Can I get my money back?</summary><p>Yes. If it is not the right fit, email us within 14 days of your purchase for a full refund.</p></details>
+    <details><summary>Can I try it first?</summary><p>Yes. Tap "Try the app" on the home page to walk through an example practice.</p></details>
+    <details><summary>Is this legal or medical advice?</summary><p>No. Medspa Milestone offers planning guidance. Always confirm requirements with your state licensing board and qualified professionals.</p></details>
+  </div>
+</div></section>
+
+<section class="later"><div class="wrap">
+  <p class="eyebrow">For later · not on the page yet</p>
+  <h2>If we add a second option</h2>
+  <p class="sub">This is how two choices would sit side by side. The second one stays empty until you tell me what is in it and its price.</p>
+  <div class="plans">
+    <div class="plan pick"><span class="tag">Sold today</span><h3>The bundle</h3><p class="p">$89<small>once</small></p>
+      <ul><li>The app for 12 months</li><li>Opening Binder, 9 chapters</li><li>Founder Field Kit, 15 designs</li></ul>
+      <a class="btn" href="#">Get the bundle</a></div>
+    <div class="plan soon"><span class="tag">Your idea</span><h3>Digital setup + app</h3><p class="p">$ ?<small>price to set</small></p>
+      <ul><li>Everything in the bundle</li><li class="blank" style="width:80%"></li><li class="blank" style="width:62%"></li><li class="blank" style="width:70%"></li></ul>
+      <a class="btn ghost" href="#">Not for sale yet</a></div>
+  </div>
+</div></section>
+
+<section class="close"><div class="wrap">
+  <h2>Open with a plan, not a guess.</h2>
+  <p>Your services, your menu, what each visit leaves you and what opening really costs.</p>
+  <a class="btn gold" href="#">Build my opening plan · $89</a>
+  <small>One payment · 12 months of access · No subscription</small>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p>Medspa Milestone offers planning guidance, not legal, medical, or tax advice. Always confirm requirements with your state licensing board and qualified professionals.</p>
+  <nav aria-label="Policies"><a href="#">Guides</a><a href="#">Pricing</a><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Refunds</a></nav>
+</div></footer>
+</body>
+</html>
