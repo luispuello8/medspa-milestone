@@ -16,6 +16,25 @@
   },
   "builds": [
     {
+      "build": 268,
+      "date": "2026-12-14",
+      "by": "Claude",
+      "engine": "1.8.56",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "Mailing address and state on the Privacy and Terms pages",
+      "review": "founder",
+      "whatsNew": [
+        "The Privacy and Terms pages now show the business mailing address the founder chose, and Rhode Island as the governing state."
+      ],
+      "known": [
+        "Three blanks remain on the policy pages: how long an account is kept after access ends, how long free plan requests are kept, and the date at the top (set on the day the pages go live). Test checkout only. The public website is unchanged."
+      ],
+      "toTest": [
+        "Open /privacy and /terms on your phone. Check the address reads the way you want it shown in public, and that the state is right."
+      ]
+    },
+    {
       "build": 267,
       "date": "2026-12-14",
       "by": "Claude",

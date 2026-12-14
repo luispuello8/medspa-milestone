@@ -4421,3 +4421,10 @@ The founder said "Yes launch the app". app.medspamilestone.com moved from Build 
 - Seen on the app address and left as they are: the cream build strip ("App · Build 267"), the "Preview" pill beside search, `/guides` answers 404 (the app config does not route it to the Worker), and `/start`, `/privacy`, `/terms`, `/refund` are reachable (not indexed; the policy pages still hold blanks). On the app address the $89 buttons lead to `/assessment?src=start`.
 - Decided by the founder the same day: $89 is the whole price, no sales tax added on top. The landing page at `/start` may become the new website. Not done yet: it waits for the policy facts (mailing address, state) and the live checkout, which needs the founder's yes when it is created.
 - medspamilestone.com (`master`) and Stripe were not touched.
+
+## Build 268: mailing address and state on the policy pages (Claude, 2026-12-14)
+
+- The founder chose the address ("use this one": the address on the Stripe account) and I told him it shows in public. `public/privacy.html` and `public/terms.html` carry it in two places each. Governing state in the terms: Rhode Island (the founder's state; offered as the default and not objected to).
+- Blanks left on purpose: the two retention periods (the founder has not approved numbers yet, and "then delete them" is a promise someone has to keep) and the effective date (the day the pages go live).
+- `tests/policy-pages-268.test.mjs` holds the pages to exactly those blanks, so a page cannot go live by accident with a different one open.
+- The app (Build 267) and the website are unchanged by this build.
