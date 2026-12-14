@@ -128,13 +128,13 @@
   const roadStep=g=>{const n=g.homeJourney.next;return n&&n.kind==='launch'?n:{step:'',chapter:''};};
   function roadFirst(g,pool){
     const n=roadStep(g), score=c=>c.status==='this-week'?0:c.id===n.step?1:c.chapter===n.chapter?2:3;
-    return pool.map((c,i)=>[c,i]).sort((a,b)=>score(a[0])-score(b[0])||a[1]-b[1]).map(x=>x[0]);
+    return pool.filter(c=>dateOf(g,c)<=g.asOf).map((c,i)=>[c,i]).sort((a,b)=>score(a[0])-score(b[0])||a[1]-b[1]).map(x=>x[0]);
   }
   // Ember's next task: what she put on this week, then her road's Up next and its candle; one she skipped today comes last.
   function autoNext(g,t){
     const used=new Set(t.picks.map(identity)), seen=new Set(), pool=[];
     for(const c of emberOrder(g)){
-      if(c.kind!=='task' || !ready(g,c) || used.has(identity(c)) || seen.has(identity(c)))continue;
+      if(c.kind!=='task' || dateOf(g,c)>g.asOf || !ready(g,c) || used.has(identity(c)) || seen.has(identity(c)))continue;
       seen.add(identity(c)); pool.push(c);
     }
     const aside=t.model.aside, order=roadFirst(g,pool);
@@ -157,7 +157,7 @@
   ui.todaySlot=(g,id)=>{const i=tray(g).picks.findIndex(c=>c.id===id);return i<0?undefined:i};
   ui.todayLabel=(g,slot)=>'On Today · #'+(slot+1);
 
-  const STATUS={timing:'Timing check','expected-today':'Expected today','follow-up':'Follow up',overdue:'Overdue','this-week':'This week',waiting:'Waiting',recommended:'Ember’s pick'};
+  const STATUS={due:'Due today',timing:'Timing check','expected-today':'Expected today','follow-up':'Follow up',overdue:'Overdue','this-week':'This week',waiting:'Waiting',recommended:'Ember’s pick'};
   const statusOf=c=>c.status==='expected-late'?'Expected '+ui.host.fmt(c.date,'short'):STATUS[c.status]||'';
   const titleOf=c=>c.kind==='delivery'?'Check '+c.title+' delivery':c.title;
   const photoOf=c=>['delivery','openingInventory'].includes(c.kind)?'<img class="tc-photo" src="/images/purchasing.jpg" alt="">':thumbnail({tile:c.chapter,subject:c.title,title:c.title}).replace('th-task-photo','tc-photo');
@@ -185,7 +185,7 @@
     const article='<article class="tc-card fl-card fl-hero" data-ref="'+esc(c.ref)+'" data-state="pick">'+
       '<header><span class="tc-status is-pick">Your pick</span>'+(n>1?'<span class="tc-pos">1 of '+n+'</span>':'')+editLink('Edit Today')+'</header>'+
       '<div class="tc-body"><div class="tc-text"><h2>'+esc(titleOf(c))+'</h2><p>'+esc(subOf(c,g))+'</p></div>'+photoOf(c)+'</div>'+
-      '<div class="tc-actions">'+actionsOf(c)+'</div>'+emberNote(g,c)+'</article>';
+      '<div class="tc-actions">'+actionsOf(c)+'</div>'+planLink(g,c,true)+emberNote(g,c)+'</article>';
     const nextUp=next?'<p class="tc-next"><span><b>Next up:</b> '+esc(titleOf(next))+'</span><button type="button" data-cx="todayEdit">View queue</button></p>':'';
     return deckOf(article,'Today’s task')+alsoToday(g)+nextUp;
   }
@@ -202,7 +202,7 @@
     return deckOf('<article class="tc-card fl-card fl-hero" data-ref="'+esc(c.ref)+'" data-state="due">'+
       '<header>'+(status?'<span class="tc-status">'+esc(status)+'</span>':'')+editLink('Edit Today')+'</header>'+
       '<div class="tc-body"><div class="tc-text"><h2>'+esc(titleOf(c))+'</h2><p>'+esc(subOf(c,g))+'</p></div>'+photoOf(c)+'</div>'+
-      '<div class="tc-actions">'+actionsOf(c)+'</div>'+(c.kind==='callback'?'<details class="th-follow-options"><summary>More follow-up options</summary>'+ui.button('Followed up · Check back Monday','callbackNudge',c.key)+'<button type="button" class="wd-button" data-act="week-item" data-v="'+esc(c.id)+'">Open task</button></details>':'')+emberNote(g,c)+'</article>','Today’s task');
+      '<div class="tc-actions">'+actionsOf(c)+'</div>'+planLink(g,c,true)+(c.kind==='callback'?'<details class="th-follow-options"><summary>More follow-up options</summary>'+ui.button('Followed up · Check back Monday','callbackNudge',c.key)+'<button type="button" class="wd-button" data-act="week-item" data-v="'+esc(c.id)+'">Open task</button></details>':'')+emberNote(g,c)+'</article>','Today’s task');
   }
   function previewCard(g,c){
     const line=ui.G.todayEmber(g,c), hint=line?said(line.text,line.date):'';
@@ -230,9 +230,12 @@
       '<div class="tc-body"><div class="tc-text"><h2>'+esc(n.title)+'</h2>'+(n.text?'<p>'+esc(n.text)+'</p>':'')+'</div><img class="tc-photo" src="/images/'+(ROAD_PHOTO[n.chapter]||'hero.jpg')+'" alt=""></div>'+
       '<div class="tc-actions">'+ui.button(n.cta||'Open '+n.label,'homeChapter',n.chapter,'primary fl-primary')+'</div></article>','Up next on your road');
   }
+  const dueTask=g=>g.today.dated.find(c=>c.kind==='task'&&c.date<=g.asOf&&itemOf(g,c)?.state==='open');
+  const nextDue=g=>g.today.queue.find(c=>c.kind!=='task') || dueTask(g);
+  const isFocus=(g,t,c)=>t.picks.some(p=>p.id===c.id)||(!t.picks.length&&nextDue(g)?.kind==='task'&&nextDue(g).id===c.id);
   function todayCard(g,t){
     if(t.picks.length)return pickCard(g,t);
-    const due=g.today.queue.find(c=>c.kind!=='task');
+    const due=nextDue(g);
     if(due)return urgentCard(g,due);
     const up=g.homeJourney.next;
     if(up&&up.kind==='plan'&&up.chapter)return roadCard(g,up);
@@ -271,31 +274,133 @@
   const ROW_ACT={openingInventory:['inventory','Open item'],callback:['reply','Log reply'],delivery:['received','Mark received'],task:['open','Open task']};
   const dayRow=(c,g)=>{
     const a=ROW_ACT[c.kind];
-    return '<li class="td-row" data-ref="'+esc(c.ref)+'">'+photoOf(c)+'<span><strong>'+esc(rowTitle(c))+'</strong><small>'+esc(rowSub(c,g))+'</small></span>'+
+    return '<li class="td-row" data-ref="'+esc(c.ref)+'">'+photoOf(c)+'<span><strong>'+esc(rowTitle(c))+'</strong><small>'+esc(c.status==='focus'?'On Today · No due date':rowSub(c,g))+'</small>'+planLink(g,c,false)+'</span>'+
       (a?'<button type="button" class="cx-button'+(c.kind==='task'?'':' primary')+'" data-day-act="'+a[0]+'" data-key="'+esc(c.key||c.need||c.id)+'" data-target="'+esc(c.target||'')+'">'+a[1]+'</button>':'')+'</li>';
   };
+  /* Planning a day uses the existing due date. Picking a task is a device-only focus,
+     so never silently overwrite a date when she adds, removes or swaps a pick. */
+  const dayIcon=svg('<rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7 3v4m10-4v4M3 10h18M8 15h3"/>');
+  const dateOf=(g,c)=>itemOf(g,c)?.due||'';
+  function planLink(g,c,full){
+    if(!writable()||c.kind!=='task'||itemOf(g,c)?.state!=='open'||!resolve(g,c.ref))return '';
+    const due=dateOf(g,c), label=due?'Due '+shortDay(due):full?'Plan this task':'Set date';
+    return '<button class="pt-link" type="button" data-cx="planDay" data-id="'+esc(c.ref)+'" aria-label="'+esc(label+' · '+c.title)+'">'+dayIcon+esc(label)+'</button>';
+  }
+  // A local pick without a due date appears once, under today. No private notes
+  // or additional plan fields. A real due date always wins over the local pick.
+  ui.focusAgenda=(g,from,to)=>{
+    const agenda=ui.G.todayAgenda(g,from,to), d=agenda.days.find(day=>day.today);
+    if(!d)return agenda;
+    const picks=tray(g).picks.filter(c=>!dateOf(g,c)&&!d.items.some(i=>i.kind==='task'&&i.id===c.id));
+    if(!picks.length)return agenda;
+    d.items=[...picks.map(c=>({...c,status:'focus',date:g.asOf})),...d.items];
+    agenda.flexible=agenda.flexible.filter(i=>!picks.some(c=>c.id===i.id));
+    agenda.count=agenda.days.reduce((n,x)=>n+x.items.length,0)+agenda.flexible.length;
+    return agenda;
+  };
+  ui.actions.planDay=ref=>{
+    const g=ui.guide(), c=resolve(g,ref);
+    if(!writable()||!c||c.kind!=='task'||itemOf(g,c)?.state!=='open')return;
+    const due=dateOf(g,c), active=isFocus(g,tray(g),c), base=due>g.asOf?due:g.asOf;
+    const presets=[['Today',g.asOf],['Tomorrow',ui.G.addDays(g.asOf,1)],['+1 week',ui.G.addDays(base,7)]];
+    const s=ui.sheet('Plan this task','<form class="pt-form">'+
+      '<div class="pt-about">'+photoOf(c)+'<div><small>'+esc(c.chapterLabel)+'</small><strong>'+esc(titleOf(c))+'</strong></div></div>'+
+      '<div class="pt-dates">'+presets.map(([label,date])=>'<button type="button" data-day-pick="'+date+'">'+label+'</button>').join('')+'</div>'+
+      '<label>Due date<input name="due" type="date" min="'+g.asOf+'" value="'+base+'" required></label>'+
+      '<p role="status"></p><button class="cx-button primary wide" type="submit">Save date</button>'+
+      '<div class="pt-foot">'+(active?'<button type="button" data-swap>Replace on Today</button>':'')+
+      (due?'<button type="button" data-clear>'+(active?'Clear date &amp; focus':'Remove date')+'</button>':active?'<button type="button" data-clear>Take off Today</button>':'')+'</div></form>','compact');
+    const form=s.querySelector('.pt-form'), input=form.elements.due, hint=form.querySelector('p'), submit=form.querySelector('[type=submit]');
+    const update=()=>{
+      const day=input.value;
+      form.querySelectorAll('[data-day-pick]').forEach(b=>b.setAttribute('aria-pressed',String(day===b.dataset.dayPick)));
+      hint.textContent=day&&ui.G.isDate(day)&&day>=g.asOf?
+        (day>g.asOf&&active?'Leaves Today and moves to ':'In My Calendar on ')+shortDay(day)+'.':'Choose today or a later date.';
+      submit.textContent=due&&due!==day?'Move task':'Save date';
+    };
+    input.oninput=update;update();
+    form.querySelectorAll('[data-day-pick]').forEach(b=>b.onclick=()=>{input.value=b.dataset.dayPick;update();});
+    function apply(day){
+      const now=ui.guide(), card=resolve(now,ref);
+      if(s._leaving||!writable()||!card||itemOf(now,card)?.state!=='open'||dateOf(now,card)!==due||now.asOf!==g.asOf){
+        hint.textContent='Your plan changed. Reopen this task to see its date.';return;
+      }
+      if(day&&(!ui.G.isDate(day)||day<now.asOf))return;
+      const before=tray(now).picks, keep=before.filter(p=>p.id!==card.id);
+      if(day!==due){
+        const fresh=ui.host.change(p=>ui.G.dateStep(p,ui.K,c.id,day));
+        if(dateOf(fresh,c)!==day){hint.textContent='Date could not be saved. Try again.';return;}
+      }
+      if(!day||day>now.asOf)savePicks(ui.guide(),keep.map(p=>p.ref));
+      else if(!active&&before.length<TRAY&&ready(ui.guide(),card))savePicks(ui.guide(),[card.ref,...keep.map(p=>p.ref)]);
+      s._leaving=true;
+      ui.host.closeThen(s,()=>{
+        settle();
+        ui.host.toast?.(day?'My Calendar · '+shortDay(day):'Still on My Road'+(itemOf(ui.guide(),card)?.week?' · Week kept':''));
+      });
+    }
+    form.onsubmit=e=>{e.preventDefault();apply(input.value);};
+    const clear=form.querySelector('[data-clear]');
+    if(clear)clear.onclick=()=>apply('');
+    const swap=form.querySelector('[data-swap]');
+    if(swap)swap.onclick=()=>ui.host.closeThen(s,()=>replaceFocus(ref));
+  };
+  function replaceFocus(ref){
+    const g=ui.guide(), c=resolve(g,ref), t=tray(g);
+    if(!c||!writable()||!isFocus(g,t,c))return;
+    const seen=new Set(t.picks.map(identity));seen.add(identity(c));
+    const list=roadFirst(g,emberOrder(g).filter(x=>{
+      if(x.kind!=='task'||!ready(g,x)||seen.has(identity(x))||dateOf(g,x)>g.asOf)return false;
+      seen.add(identity(x));return true;
+    })).slice(0,3);
+    const s=ui.sheet('Replace on Today','<div class="pt-swap"><p>Choose one task to focus on. Your current task stays on My Road.'+(dateOf(g,c)?' Its due date stays in My Calendar.':'')+'</p>'+
+      (list.length?'<div class="tc-options">'+list.map((x,i)=>'<button type="button" class="tc-option" data-choice="'+i+'">'+photoOf(x)+'<span><strong>'+esc(titleOf(x))+'</strong><small>'+esc(subOf(x,g))+'</small></span><span aria-hidden="true">›</span></button>').join('')+'</div>':'<p>No other tasks are ready yet.</p>')+
+      '<button type="button" class="cx-button wide" data-act="close">Keep my task</button></div>','compact');
+    s.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{
+      const now=ui.guide(), current=tray(now), picks=current.picks, i=picks.findIndex(x=>x.id===c.id), x=resolve(now,list[Number(b.dataset.choice)].ref);
+      if(s._leaving||!writable()||!isFocus(now,current,c)||!x||!ready(now,x)||dateOf(now,x)>now.asOf||picks.some(p=>p.id===x.id))return;
+      s._leaving=true;
+      savePicks(now,i<0?[x.ref]:picks.map((p,j)=>j===i?x.ref:p.ref));
+      ui.host.closeThen(s,()=>{settle();ui.host.toast?.('Today updated');});
+    });
+  }
+
   function dayBody(g,view){
-    const week=view.mode==='week', agenda=ui.G.todayAgenda(g,week?g.desk.weekOf:view.date,week?g.desk.weekEnd:view.date);
+    const week=view.mode==='week', from=week?(view.from||g.desk.weekOf):view.date, agenda=ui.focusAgenda(g,from,week?ui.G.addDays(from,6):from);
     const list=items=>'<ul class="td-list">'+items.map(c=>dayRow(c,g)).join('')+'</ul>';
     if(!week){
       const items=agenda.days.length?agenda.days[0].items:[];
       return items.length?list(items):'<p class="td-empty">No dates for this day. <button type="button" class="td-link" data-day-act="week">View week</button></p>';
     }
-    const days=agenda.days.map(d=>'<section><h3>'+esc(shortDay(d.date))+(d.today?' · Today':'')+'</h3>'+(d.items.length?list(d.items):'<p class="td-empty">No dates</p>')+'</section>').join('');
-    const picks=g.recommended.filter(i=>!i.week && !i.due && !i.done && !i.waitsOn.length);
+    const days=agenda.days.filter(d=>d.items.length).map(d=>'<section><h3>'+esc(shortDay(d.date))+(d.today?' · Today':'')+'</h3>'+list(d.items)+'</section>').join('');
+    const visible=new Set(agenda.days.flatMap(day=>day.items.filter(c=>c.kind==='task').map(c=>c.id)));
+    const picks=ui.host.canWrite()?g.recommended.filter(i=>!visible.has(i.id)&&!i.week&&!i.due&&!i.done&&!i.waitsOn.length):[];
     const flexible='<section><h3>Flexible this week</h3>'+(agenda.flexible.length?list(agenda.flexible):'<p>No flexible tasks this week.</p>')+
       (picks.length?'<details><summary>Add a task to this week</summary>'+picks.map(i=>'<p>'+esc(i.title)+' <button type="button" class="cx-button" data-day-act="pin" data-key="'+esc(i.id)+'">+ This week</button></p>').join('')+'</details>':'')+'</section>';
     // Build 243: an empty week is one calm line and the way to add to it, not seven days that each say "No dates".
     const quiet=!agenda.days.some(d=>d.items.length) && !agenda.flexible.length;
     const add=picks.length?'<section class="td-quiet-add"><details><summary>Add a task to this week</summary>'+picks.map(i=>'<p>'+esc(i.title)+' <button type="button" class="cx-button" data-day-act="pin" data-key="'+esc(i.id)+'">+ This week</button></p>').join('')+'</details></section>':'';
-    return (quiet?'<p class="td-empty td-quiet">No dates this week yet.</p>'+add:days+flexible)+
+    return (from!==g.desk.weekOf?(days||'<p class="td-empty">No tasks scheduled for this week.</p>'):(quiet?'<p class="td-empty td-quiet">No dates this week yet.</p>'+add:days+flexible))+
       '<div class="td-foot"><button type="button" class="td-link" data-act="week-plan">Plan my week</button><button type="button" class="td-link" data-act="week-calendar">All dates</button></div>';
   }
   function openDay(view){
     const g=ui.guide(), week=view.mode==='week';
-    const sub=week?short(g.desk.weekOf)+' – '+short(g.desk.weekEnd):view.date===g.asOf?'Today':'';
-    const sheet=ui.sheet(week?'My Calendar':longDay(view.date),(sub?'<p class="tc-sub">'+esc(sub)+'</p>':'')+'<div class="td-body" data-day-sheet="'+(week?'week':esc(view.date))+'">'+dayBody(g,view)+'</div>');
+    const sub=week?'':view.date===g.asOf?'Today':'';
+    const weeks=week?'<div class="pt-weeks"><button type="button" data-shift="-7" aria-label="Previous week">‹</button><strong aria-live="polite"></strong><button type="button" data-shift="7" aria-label="Next week">›</button></div>':'';
+    const sheet=ui.sheet(week?'My Calendar':longDay(view.date),weeks+(sub?'<p class="tc-sub">'+esc(sub)+'</p>':'')+'<div class="td-body" data-day-sheet="'+(week?'week':esc(view.date))+'">'+dayBody(g,view)+'</div>');
     sheet._render=()=>{sheet.querySelector('[data-day-sheet]').innerHTML=dayBody(ui.guide(),view);};
+    if(week){
+      const display=()=>{
+        const from=view.from||g.desk.weekOf;
+        sheet.querySelector('.pt-weeks strong').textContent=short(from)+' – '+short(ui.G.addDays(from,6));
+        sheet.querySelector('[data-shift="-7"]').disabled=from<=g.desk.weekOf;
+      };
+      display();
+      sheet.querySelectorAll('[data-shift]').forEach(b=>b.onclick=()=>{
+        view.from=ui.G.addDays(view.from||g.desk.weekOf,Number(b.dataset.shift));
+        display();sheet._render();
+      });
+    }
     sheet.addEventListener('click',event=>{
       const b=event.target.closest('[data-day-act]');if(!b||sheet._leaving)return;
       const act=b.dataset.dayAct, key=b.dataset.key, target=b.dataset.target;
@@ -365,18 +470,19 @@
     pulse=-1;
     const drawer=open?'<ol class="mr-reorder">'+t.picks.map((c,i)=>'<li><span>'+esc((i===0?'Now: ':'Slot '+(i+1)+': ')+titleOf(c))+'</span>'+
       (i>0?'<button type="button" class="mr-up" data-cx="roadUp" data-id="'+i+'" aria-label="'+esc('Do first: '+titleOf(c))+'">Now</button>':'')+'</li>').join('')+'</ol>':'';
-    return '<section class="mr-tray" aria-labelledby="mr-tray-title"><header><h2 id="mr-tray-title" tabindex="-1">Today’s plan <small>'+n+'/3</small></h2><span class="mr-tray-tools">'+
+    return '<section class="mr-tray'+(n<=1?' pt-single':'')+'" aria-labelledby="mr-tray-title"><header><h2 id="mr-tray-title" tabindex="-1">Today’s plan <small>'+n+'/3</small></h2><span class="mr-tray-tools">'+
       (n>=2&&write?'<button type="button" class="mr-reorder-toggle" data-cx="roadReorder" aria-expanded="'+open+'">Reorder <span aria-hidden="true">⇅</span></button>':'')+
-      '<button type="button" class="mr-back" data-cx="todayBack">Go to Today <span aria-hidden="true">→</span></button></span></header><ol class="mr-chips">'+chips+'</ol>'+drawer+'</section>';
+      '<button type="button" class="mr-back" data-cx="todayBack">Go to Today <span aria-hidden="true">→</span></button></span></header><ol class="mr-chips">'+chips+'</ol>'+(n===0?'<p class="pt-note">Pick one task below to start your day.</p>':'')+drawer+'</section>';
   }
   /* One step: its title, Up next on the one Ember starts with, the engine's short line (a decision, about 15 min,
      what it waits for), and + Today, its slot, or Waiting. */
   function roadTask(g,t,c,r,part,upNext){
     const write=ui.host.canWrite(), ref='task:'+r.id, at=t.picks.findIndex(p=>p.id===r.id);
     const open=part==='waiting'?c.open.find(o=>o.id===r.id):null, meta=g.sheet.tasks[r.id]?.meta;
+    const due=ui.G.milestoneItem(g,r.id)?.due;
     const hint=part==='waiting'?(open?said(open.text,open.date):'Waiting to hear back')
       :part==='later'?(r.after?'After: '+r.after:'After an earlier step')
-      :meta||(r.minutes?'About '+r.minutes+' min':'');
+      :due?'Due '+shortDay(due):meta||(r.minutes?'About '+r.minutes+' min':'');
     const card=part==='ready'?resolve(g,ref):null, can=!!card&&card.kind==='task'&&ready(g,card);
     const badge=part==='waiting'?'<span class="mr-chip is-waiting">Waiting</span>'
       :at>=0?(write?'<button type="button" class="mr-chip is-on" data-cx="roadUnpick" data-id="'+esc(ref)+'" aria-label="'+esc('On Today, slot '+(at+1)+'. Take off Today: '+r.title)+'">Slot '+(at+1)+' ✓</button>':'<span class="mr-chip is-on">Slot '+(at+1)+' ✓</span>')
@@ -641,6 +747,6 @@
     const road=period==='journey';
     if(!road)ui.homeStairs.seen?.(g);
     return '<div class="th-home" data-view="'+period+'">'+statusStrip(g,greeting,tabs,road)+
-      (road?'<div class="tj-journey mr-road" data-launch-journey>'+myRoad(g,t)+'</div>':((!t.picks.length&&firstDay(g))||todayCard(g,t))+(ui.todayWorkspace?ui.todayWorkspace(g):''))+installTip(g)+'</div>';
+      (road?'<div class="tj-journey mr-road" data-launch-journey>'+myRoad(g,t)+'</div>':((!t.picks.length&&!dueTask(g)&&firstDay(g))||todayCard(g,t))+(ui.todayWorkspace?ui.todayWorkspace(g):''))+installTip(g)+'</div>';
   };
 })(window.MMConnected);

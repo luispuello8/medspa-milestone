@@ -4336,3 +4336,19 @@ Three direct requests from the founder on /start.
 3. **The dark "dozen different places" section is shorter**: a smaller phone, less padding, the six pieces three across on a computer, four pieces on a phone. 390 px: 1689 px tall before, 1395 after. 1440 px: 1861 before, 1475 after. Styles only, in `public/start.html`.
 
 No engine, price or payment change.
+
+### ChatGPT | Dec 14 | One task in My Calendar · review only
+
+- Branch `chatgpt/one-task-calendar-review`, isolated proposal from test 261 (79ae6df). Claude retains the shared screens. No integration branch, engine, manifest or deployment changes.
+- Today has one focus card. Add to Today shows an undated pick locally. Plan this task uses the existing dateStep and calendar event. A future date takes the task out of the current picks. Replace on Today preserves its due date. Existing task-specific answers determine completion.
+- Chrome local fixtures passed at 320 and 390 px in tests/browser/one-task-calendar.cjs (SHOTS saves 15 PNGs). The 1,075 Node checks and 26 MVP acceptance checks passed. No Google connection, external writes or new plan fields.
+- Review the held Today / Workspace changes before merging. Existing multi-pick queues remain available. Only a saved due date belongs to the shared plan. Phone and multi-device validation still open.
+- No changes to real app, website, or social accounts.
+
+### ChatGPT | Dec 14 | Build 262 · plan one task
+
+- Founder approved the in-app flow from PR #128. This supersedes the review-only entry above. Based on Build 261. No production or website release.
+- My Road → Add to Today → Plan this task → My Calendar. Change dates, browse weeks, bring a step back, swap the focus or remove its date. Replacing the focus preserves the original deadline. A task due after a day change can be scheduled or swapped directly on its Today card.
+- Today picks remain device-local. Existing dated steps use dateStep, with no engine or schema changes. Completion through the original step clears its active event. No Google connection, background sync or new reminder service.
+- Local Chrome at 375 and 1280 px passed tests/browser/one-task-calendar.cjs, including cancel, reload, tomorrow, automatic due focus, swap and custom date. All 1,075 tests, 26 MVP acceptance checks, guide, parts and release checks passed. SHOTS captures 15 PNGs.
+- For staging, verify build.json and walk the flow on a physical phone. Multi-device behavior remains unverified. If CI lacks Cloudflare credentials, run npm run deploy:test from an authenticated checkout of current test after checking the build number. No shared file holds.

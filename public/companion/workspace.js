@@ -23,7 +23,7 @@
     const names = ui.supplierNames ? ui.supplierNames(g) : [];
     const open = names.filter(name => ui.supplierAccount(g, ui.supplierTarget(name)) === 'yes').length;
     const need = Math.max(0, s.items.total - s.items.have), stock = Math.max(0, s.supplies.total - s.supplies.have);
-    const dated = ui.G.todayAgenda(g, g.desk.weekOf, g.desk.weekEnd).days.reduce((n, d) => n + d.items.length, 0);
+    const dated = (ui.focusAgenda || ui.G.todayAgenda)(g, g.desk.weekOf, g.desk.weekEnd).days.reduce((n, d) => n + d.items.length, 0);
     return [
       ['inventory', 'Inventory', s.items.total ? (need ? need + ' still needed' : 'All in hand ✓') : '', 'todayInventory'],
       // The same words as the top of the Supplies sheet (Build 240): a count of her checklist, never a demand.

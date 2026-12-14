@@ -16,6 +16,27 @@
   },
   "builds": [
     {
+      "build": 262,
+      "date": "2026-12-14",
+      "by": "ChatGPT",
+      "engine": "1.8.56",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "Plan one task on Today and move it in My Calendar",
+      "review": "founder",
+      "whatsNew": [
+        "Pick a step on My Road. Today shows one task to work on and My Calendar shows your pick.",
+        "Tap Plan this task or its date to choose today, tomorrow, one week later or another day. Use the arrows in My Calendar to see a different week.",
+        "Replace on Today changes your focus and keeps the original deadline. Finishing a task clears it from the active calendar."
+      ],
+      "known": [
+        "Today’s focus stays on this device. A saved due date belongs to your plan. Google Calendar and phone reminders are not connected."
+      ],
+      "toTest": [
+        "On My Road, choose a task for Today. Set its date, move it a week and reopen My Calendar. Bring it back and replace it. Check that the original date stays until you remove it, then finish the new task."
+      ]
+    },
+    {
       "build": 261,
       "date": "2026-12-13",
       "by": "Claude",

@@ -164,6 +164,10 @@ into this list.
 
 ## Log
 
+**December 14, ChatGPT, Build 262 · one task.** Founder approved implementation of the calendar proposal below. PR #128 targets test. Today, Workspace, Week Desk and the companion page are free for follow-up. Focus stays local, dates use the existing step and completion stays in the source task. No engine, plan schema, Google or production change. See handoff for coverage and staging checks.
+
+**December 14, ChatGPT, one-task calendar proposal for Claude.** Review only on `chatgpt/one-task-calendar-review`, based on test 261. Please review the proposed Today, Workspace and companion page changes as owner. No shared checkout edits or deployment. See the newest handoff for tests and the device-only focus versus saved date distinction. No Google integration requested.
+
 **December 13, 2026, Claude, Build 261.** /start, three direct requests from the founder: the sample binder turns its own
 pages (Pause / Play, stops on her tap, off with reduced motion); a comparison block above the $89 band with three real
 list prices (Trello Standard $60, LivePlan Standard $180, Adobe Express Premium $120 a year, read December 13, 2026;
