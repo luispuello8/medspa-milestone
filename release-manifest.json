@@ -16,6 +16,26 @@
   },
   "builds": [
     {
+      "build": 263,
+      "date": "2026-12-14",
+      "by": "Claude",
+      "engine": "1.8.56",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "The price next to five separate apps",
+      "review": "founder",
+      "whatsNew": [
+        "On the sales page, the list above the $89 band now also counts a spreadsheet app for menu prices and profit math, and a notes app for supplier and safety notes.",
+        "Five separate apps come to over $550 a year. These are real list prices, with the names and the dates under the list."
+      ],
+      "known": [
+        "The five prices were read from the makers' own pages on December 13 and 14, 2026 and need a new check before ads run. Test checkout only. The public website and app are unchanged."
+      ],
+      "toTest": [
+        "Visit /start on your phone. In the bundle, read the five prices above the $89 band and the small print under them."
+      ]
+    },
+    {
       "build": 262,
       "date": "2026-12-14",
       "by": "ChatGPT",

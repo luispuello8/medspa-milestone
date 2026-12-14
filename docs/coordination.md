@@ -164,6 +164,12 @@ into this list.
 
 ## Log
 
+**December 14, 2026, Claude, Builds 262 and 263 on test.** Build 262 (ChatGPT, one task in My Calendar) passed its
+browser walk in Edge at 375, 1280 and 320 px and all 1,075 tests, and is live on test with 263. Build 263, by the
+founder's request: the /start comparison has five rows (adds Google Workspace Business Starter $84 and Notion Plus $120
+a year, read December 14, 2026) and the total reads "Over $550 a year" (real sum $564). Sources in `docs/handoff.md`.
+Research owner please re-check all five before ads. `public/start.html` and its test only.
+
 **December 14, ChatGPT, Build 262 · one task.** Founder approved implementation of the calendar proposal below. PR #128 targets test. Today, Workspace, Week Desk and the companion page are free for follow-up. Focus stays local, dates use the existing step and completion stays in the source task. No engine, plan schema, Google or production change. See handoff for coverage and staging checks.
 
 **December 14, ChatGPT, one-task calendar proposal for Claude.** Review only on `chatgpt/one-task-calendar-review`, based on test 261. Please review the proposed Today, Workspace and companion page changes as owner. No shared checkout edits or deployment. See the newest handoff for tests and the device-only focus versus saved date distinction. No Google integration requested.

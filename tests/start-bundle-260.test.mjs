@@ -33,14 +33,17 @@ test('the bundle keeps the binder, the previews and the one buy button, with no 
   assert.equal(section.includes('\u2014'), false);
 });
 
-// Build 261: what three separate apps cost. Real list prices only; the sum is shown as written.
+// Builds 261 and 263: what separate apps cost. Real list prices only. The total is never rounded up.
 test('the comparison rows add up to the total shown, and say where the prices come from', () => {
   const math = section.slice(section.indexOf('class="out-math"'), section.indexOf('class="out-action"'));
-  const rows = [...math.matchAll(/<dd>(?:About )?\$(\d+) a year<\/dd>/g)].map(m => Number(m[1]));
-  assert.equal(rows.length, 4);
-  assert.equal(rows[0] + rows[1] + rows[2], rows[3]);
-  assert.match(math, /US list prices for one person on [A-Z][a-z]+ \d+, 20\d\d/);
-  for (const name of ['Trello Standard', 'LivePlan Standard', 'Adobe Express Premium']) assert.ok(math.includes(name), name);
+  const rows = [...math.matchAll(/<dd>(?:Over )?\$(\d+) a year<\/dd>/g)].map(m => Number(m[1]));
+  assert.equal(rows.length, 6);
+  const total = rows.pop(), sum = rows.reduce((a, b) => a + b, 0);
+  assert.equal(sum, 564);
+  assert.ok(total <= sum && sum - total < 25, 'the total shown is at or just under the real sum');
+  assert.ok(math.includes('Over $' + total + ' a year'));
+  assert.match(math, /US list prices for one person, read [A-Z][a-z]+ \d+ and \d+, 20\d\d/);
+  for (const name of ['Trello Standard', 'LivePlan Standard', 'Adobe Express Premium', 'Google Workspace Business Starter', 'Notion Plus']) assert.ok(math.includes(name), name);
   assert.equal(/<s>|worth|save \$|value of \$/i.test(math), false, 'no crossed-out or invented value');
 });
 

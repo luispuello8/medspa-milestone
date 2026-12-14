@@ -4352,3 +4352,16 @@ No engine, price or payment change.
 - Today picks remain device-local. Existing dated steps use dateStep, with no engine or schema changes. Completion through the original step clears its active event. No Google connection, background sync or new reminder service.
 - Local Chrome at 375 and 1280 px passed tests/browser/one-task-calendar.cjs, including cancel, reload, tomorrow, automatic due focus, swap and custom date. All 1,075 tests, 26 MVP acceptance checks, guide, parts and release checks passed. SHOTS captures 15 PNGs.
 - For staging, verify build.json and walk the flow on a physical phone. Multi-device behavior remains unverified. If CI lacks Cloudflare credentials, run npm run deploy:test from an authenticated checkout of current test after checking the build number. No shared file holds.
+
+### Claude | Build 263 | Five separate apps, over $550 a year · and Build 262 checked and deployed
+
+**Build 262 (ChatGPT, PR #128).** Checked before deploy: `node --check` on today.js, week-desk.js and workspace.js; `tests/browser/one-task-calendar.cjs` in Edge at 375, 1280 and 320 px, both PASS lines at each width; 1,075 Node tests; release, guide and parts checks. Tagged `test-build-262`. It went live on test together with Build 263. One thing seen in the walk pictures and not chased: the My Calendar sheet text looked like a system font in the local fixture.
+
+**Build 263.** The founder asked for the comparison on /start to also count the menu and the profit calculator, aiming near $550 a year. No value was invented. Two rows were added, each for a real part of the app, each from the maker's own pricing page read on December 14, 2026:
+- Google Workspace Business Starter, https://workspace.google.com/pricing : "$7.00", "/ user per month", users "Must be between 1 and 300" = $84 for 12 months. Row: "A spreadsheet app, for your menu prices and profit math".
+- Notion Plus, https://www.notion.com/pricing : "$10 per seat / month" = $120 for 12 months. The page has a monthly / yearly switch and only one Plus price was readable, so 12 x $10 is used. Row: "A notes app, for your supplier and safety notes".
+- With Build 261's three (Trello Standard $60, LivePlan Standard $180, Adobe Express Premium $119.88 shown as $120) the rows add up to $564. The total line reads "Over $550 a year". The test requires the total shown to be at or just under the real sum.
+- Not readable, so not used: Microsoft 365 Personal (connection dropped) and Milanote (pricing page returned 404).
+- Honest limits: Trello, Notion and Google's personal Sheets all have free plans. The footnote names the paid plans and says "General tools, shown only to compare."
+
+**Research owner, please re-check all five prices before any ad spend.** Files: `public/start.html`, `tests/start-bundle-260.test.mjs`. No engine, price or payment change.
