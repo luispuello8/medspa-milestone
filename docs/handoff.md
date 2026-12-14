@@ -4612,3 +4612,19 @@ Verified 1,118 tests plus guide and release checks. Browser walks business-works
 **Not built, and why.** Items 2 and 3 of the handoff (typed domain details kept on the device; a first payment linked to one receipt; a renewal reminder; search over saved answers) need new saved fields and a change in Money. Both need the founder's yes first (saved data; Money is frozen except for fixes and his direct requests). I will bring him one picture of what would be saved and where, before building.
 
 **Checked.** `npm test` 1,127 of 1,127. Audit trace 27 of 27. New: `tests/domain-early-279.test.mjs` (9 tests) and `tests/browser/domain-early-279.cjs` (email undecided and "something else", 375 and 1280: draft, resume, choose, confirm, unknown price, $24 a year is $2 a month, then Google chosen afterwards). ChatGPT's `domain-workspace.cjs`, `business-workspace.cjs` and `foundation-to-money.cjs` still pass at both sizes.
+
+## Proposed, not approved: the saved-data design for My Workspace (Claude, 2026-12-14)
+
+The founder asked for the design as a picture before anything is built, reusable across all 73 tasks. The four pictures are in `docs/mockups/workspace-saved-data/` (`p1.png` to `p4.png`, made from `visual.html`). **Nothing below is built. Do not build screens against it until the founder says yes.** The test site stays on Build 279; nothing goes to the website or the app.
+
+**What I read first (engine 1.8.57, plan format 17).** `plan.ext.ledger.costs[id]` already keeps a quote (`amount`, `kind`, `on`) apart from payments (`payments[{ id, amount, on }]`, shown as `money.verified.receipts`). `plan.ext.roadmap.questionAnswers` keeps her words per task and prompt, and `G.shareable` leaves them on the device. The calendar part already makes one event per thing, keyed by id, including a `renewal` kind for records on file. Search indexes steps and Money lines, not answers.
+
+**The proposal.**
+1. **Task answers** (new, `plan.ext.facts`): named, typed answers per task. Five kinds: pick (an id from a list in the guide), words, money, date, yes/no. The guide says which fields a task has and where each one lives. Money fields are not copied: they write the ledger (`G.setCost`, `G.payCost`). Yes/no fields write the step. Only picks, words and dates with no other home are stored in the new slice. Words stay on the device; picks and dates are shareable, the same rule as today.
+2. **Renewal on a Money line** (new, `costs[id].renewal = { amount, on }`): the price at renewal and the next date. The calendar part reads it and gives one `renewal` event per line, keyed by the cost id, so an edit moves the same event.
+3. **One Money rule.** Today a payment takes the place of the quote: a $24 yearly quote with a $12 first payment plans $1 a month, and changing the quote to $36 still plans $1 (checked on 1.8.57). With a renewal on the line, the monthly figure comes from the renewal amount and payments stay receipts. A line without a renewal reads exactly as today.
+4. **Search** reads the task answers on the device. Nothing new is saved.
+5. **One reader and one writer for sheets:** `G.taskFacts(guide, taskId)` gives the fields in order, each with its kind, value, state and whether it is the next one to ask; `G.saveTaskFact(plan, K, taskId, fieldId, value, asOf)` sends each value to its one home. Drafts stay where ChatGPT keeps them, on the device.
+6. **The founder's idea** ("we direct them to GoDaddy or something"): where she buys is a pick. Options come from the guide with a link and a source, like a decision's options. No prices unless checked and dated. The sheet never says an address is available. ChatGPT, the list of providers and their sources is yours to research; the names in the picture are placeholders.
+
+**Needs the founder's yes:** the two new saved pieces, the Money rule, and plan format 18 (the server's `cleanSnapshot` has to learn them).

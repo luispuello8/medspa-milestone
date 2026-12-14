@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>My Workspace: saved once, shown everywhere</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#541E32;--plum2:#583146;--cream:#FCF8F3;--paper:#fff;--gold:#C6A16B;--rose:#9A5667;--sage:#1E4D36;--ink:#141112;--muted:#5F585B;--line:#E8E3DE}
+*{box-sizing:border-box}body{margin:0;background:#F3ECE4;font-family:"Plus Jakarta Sans",sans-serif;color:var(--ink)}
+.page{width:1200px;margin:0 auto;padding:44px 48px 48px;background:var(--cream)}
+.page + .page{margin-top:28px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--rose)}
+h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:54px;line-height:1.02;margin:8px 0 8px}h1 em{color:var(--plum)}
+.sub{font-size:18px;color:var(--muted);margin:0 0 26px}
+.n{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--plum);color:#fff;font-weight:700;font-size:14px;margin-right:10px;vertical-align:4px}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:3px 9px;margin-left:8px;vertical-align:2px}
+.new{background:var(--gold);color:#2A1620}.has{background:#E4EFE8;color:var(--sage)}
+/* flow */
+.flow{display:grid;grid-template-columns:330px 44px 1fr 44px 1fr;row-gap:12px;align-items:stretch}
+.head{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-bottom:2px}
+.cell{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:13px 16px;display:flex;flex-direction:column;justify-content:center}
+.cell small{font-size:12px;color:var(--muted);font-weight:500}.cell b{font-size:17px;font-weight:600}
+.ask{border-left:5px solid var(--plum)}
+.home.n1{background:#FBF3E4;border-color:#E3CDA4}.home.o{background:#F2F7F3;border-color:#CFE0D5}
+.arrow{display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:26px;font-weight:700}
+.where{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-start}
+.chip{display:inline-block;border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:600;background:#F4E9EC;color:var(--plum)}
+.chip i{font-style:normal;font-weight:500;color:var(--muted)}
+/* cards */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px 22px 20px}
+.card h3{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:600;line-height:1.05;margin:8px 0 8px}
+.card p{margin:0;font-size:15px;line-height:1.5;color:var(--muted)}
+.card .ex{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--cream);font-size:13.5px;color:var(--ink);font-weight:500}
+.rule{margin-top:18px;background:var(--plum);color:#fff;border-radius:22px;padding:24px 26px;display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:22px;align-items:center}
+.rule h3{font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:600;line-height:1.05;margin:6px 0 8px}
+.rule p{margin:0;font-size:15px;line-height:1.5;color:#EBDCE1}
+.rule .box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:16px 18px}
+.rule .box b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#E3C594;margin-bottom:6px}
+.rule .big{font-family:"Cormorant Garamond",serif;font-size:40px;font-weight:600;line-height:1}
+.rule .box span{display:block;font-size:13.5px;color:#EBDCE1;margin-top:6px}
+.same{margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.same div{border:1px dashed #CDBFB2;border-radius:16px;padding:14px 16px;font-size:14.5px;line-height:1.45;color:var(--muted)}.same b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:3px}
+/* blocks */
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}
+.b{display:inline-block;border-radius:10px;padding:7px 12px;font-size:13.5px;font-weight:600}
+.pick{background:#F4E9EC;color:var(--plum)}.words{background:#EFEAE3;color:#4A4340}.money{background:#E4EFE8;color:var(--sage)}.date{background:#FBF0DA;color:#7A5A1E}.yes{background:#E8ECF6;color:#2F3F73}
+.legend .b{font-size:14.5px;padding:9px 14px}.legend .b i{font-style:normal;font-weight:500;opacity:.8}
+.task{display:grid;grid-template-columns:210px 1fr;gap:14px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin-bottom:10px}
+.task h4{margin:0;font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;line-height:1.05}.task h4 small{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);margin-bottom:3px}
+.task .fs{display:flex;flex-wrap:wrap;gap:8px}
+.fine{font-size:13.5px;color:var(--muted);margin:12px 0 0}
+/* idea */
+.idea{display:grid;grid-template-columns:330px 1fr;gap:34px;align-items:center}
+.phone{background:#1b1416;border-radius:38px;padding:10px;box-shadow:0 26px 50px rgba(84,30,50,.22)}
+.screen{background:#FAF6F1;border-radius:30px;padding:22px 18px 20px}
+.screen .k{font-size:10.5px;font-weight:700;letter-spacing:.14em;color:#A86A2B;text-transform:uppercase}
+.screen h5{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:600;line-height:1.02;color:#4A1C2D;margin:6px 0 6px}
+.screen p{font-size:13px;line-height:1.45;color:var(--muted);margin:0 0 12px}
+.opt{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;font-weight:600;font-size:15px}
+.opt span{font-size:12.5px;font-weight:600;color:var(--plum)}.opt.on{border:2px solid var(--plum)}
+.btn{display:block;text-align:center;background:var(--plum);color:#fff;border-radius:999px;padding:13px;font-weight:700;font-size:14.5px;margin-top:12px}
+.ember{background:#F8ECE0;border-radius:14px;padding:10px 12px;font-size:12.5px;color:#5A4A45;line-height:1.4;margin-top:10px}
+.pts{display:grid;gap:12px}.pt{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 18px;font-size:16px;line-height:1.45}.pt b{color:var(--plum)}
+.askbox{margin-top:22px;border:2px solid var(--gold);border-radius:20px;padding:18px 22px;background:#FFFDF8;font-size:17px;line-height:1.5}.askbox b{color:var(--plum)}
+</style></head><body>
+
+<section class="page" id="p1">
+  <div class="eyebrow">My Workspace · saved-data design · nothing is built yet</div>
+  <h1>Every answer saved once, <em>shown everywhere.</em></h1>
+  <p class="sub">The domain task as the example. She answers on the left. Each answer has one home. Every screen reads that home.</p>
+  <div class="flow">
+    <div class="head">She answers</div><div></div><div class="head">Saved once in</div><div></div><div class="head">Shows up in</div>
+
+    <div class="cell ask"><small>Web address</small><b>willowstudio.com</b></div><div class="arrow">→</div>
+    <div class="cell home n1"><b>Task answers <span class="tag new">New</span></b><small>Her words. They stay on her device.</small></div><div class="arrow">→</div>
+    <div class="cell where"><span class="chip">The task</span><span class="chip">Search</span><span class="chip">Binder</span></div>
+
+    <div class="cell ask"><small>Where she bought it</small><b>GoDaddy</b></div><div class="arrow">→</div>
+    <div class="cell home n1"><b>Task answers <span class="tag new">New</span></b><small>A pick from our list. Saved to her account.</small></div><div class="arrow">→</div>
+    <div class="cell where"><span class="chip">The task</span><span class="chip">Search <i>"godaddy"</i></span><span class="chip">Binder</span></div>
+
+    <div class="cell ask"><small>I control this domain</small><b>Yes</b></div><div class="arrow">→</div>
+    <div class="cell home o"><b>Task done <span class="tag has">Already there</span></b><small>The same check mark My Road uses.</small></div><div class="arrow">→</div>
+    <div class="cell where"><span class="chip">My Road</span><span class="chip">Today</span></div>
+
+    <div class="cell ask"><small>First payment</small><b>$12 on Dec 14, 2026</b></div><div class="arrow">→</div>
+    <div class="cell home o"><b>Money receipt <span class="tag has">Already there</span></b><small>One receipt. It never changes later.</small></div><div class="arrow">→</div>
+    <div class="cell where"><span class="chip">Money <i>· $12 paid</i></span><span class="chip">Receipts</span></div>
+
+    <div class="cell ask"><small>Renewal price</small><b>$24 a year</b></div><div class="arrow">→</div>
+    <div class="cell home n1"><b>Renewal on the Money line <span class="tag new">New</span></b><small>The price she will pay each year.</small></div><div class="arrow">→</div>
+    <div class="cell where"><span class="chip">Money <i>· $2 a month</i></span><span class="chip">Profits</span><span class="chip">Binder</span></div>
+
+    <div class="cell ask"><small>Next renewal</small><b>Dec 14, 2027</b></div><div class="arrow">→</div>
+    <div class="cell home n1"><b>Renewal on the Money line <span class="tag new">New</span></b><small>The date, next to the price.</small></div><div class="arrow">→</div>
+    <div class="cell where"><span class="chip">Calendar <i>· one reminder</i></span><span class="chip">Today</span></div>
+  </div>
+  <p class="fine">While she is still typing, the half-finished form is a draft on her device only. That is how ChatGPT's sheets already work.</p>
+</section>
+
+<section class="page" id="p2">
+  <div class="eyebrow">What I would add</div>
+  <h1>Two new things to save. <em>One Money rule.</em></h1><!-- checked on engine 1.8.57: a $24 yearly quote plus a $12 payment plans $1 a month today -->
+  <p class="sub">Everything else is already in the engine: quotes, receipts, task done, the calendar and search.</p>
+  <div class="three">
+    <div class="card"><span class="n">1</span><span class="tag new" style="margin-left:0">New</span>
+      <h3>Task answers</h3><p>A small set of named answers for each task. Not one long note. Each answer has a kind: a pick, words, a date or yes/no.</p>
+      <div class="ex">Domain: web address · where she bought it</div></div>
+    <div class="card"><span class="n">2</span><span class="tag new" style="margin-left:0">New</span>
+      <h3>Renewal</h3><p>On a bill that comes back, two more facts: the price at renewal and the next date. The reminder is made from that date. Change the date and the same reminder moves.</p>
+      <div class="ex">Domain · insurance · licenses · software</div></div>
+    <div class="card"><span class="n">3</span><span class="tag has" style="margin-left:0">Nothing new saved</span>
+      <h3>Search finds answers</h3><p>Search learns to read the task answers. It runs on her device, so her words never leave it. Nothing new is saved for this.</p>
+      <div class="ex">Type "godaddy" and the domain task comes up</div></div>
+  </div>
+  <div class="rule">
+    <div><div class="eyebrow" style="color:#E3C594">The one Money rule that changes</div><h3>A first payment is a receipt. The renewal price is the plan.</h3><p>Only for a bill where she gave a renewal price. Every plan saved today keeps its numbers.</p></div>
+    <div class="box"><b>Today</b><div class="big">$1 a month</div><span>She paid $12 for year one. It renews at $24. Money plans on the $12, so the bill looks smaller than it will be.</span></div>
+    <div class="box"><b>With the rule</b><div class="big">$2 a month</div><span>Money plans on $24 a year. The $12 receipt stays exactly as she entered it.</span></div>
+  </div>
+  <div class="same">
+    <div><b>Her privacy rule stays</b>Her own words stay on her device. Amounts, dates and picks save to her account.</div>
+    <div><b>Old plans open the same</b>The new pieces are optional. A plan without them reads exactly as it does now.</div>
+    <div><b>Unknown is never zero</b>A price she has not given says "Unknown". It is never counted as $0.</div>
+  </div>
+</section>
+
+<section class="page" id="p3">
+  <div class="eyebrow">Built once, used by all 73 tasks</div>
+  <h1>Five kinds of answer. <em>Every task is made of them.</em></h1>
+  <div class="legend"><span class="b pick">Pick <i>from a list</i></span><span class="b words">Words <i>stay on her device</i></span><span class="b money">Money <i>quote or payment</i></span><span class="b date">Date <i>can set a reminder</i></span><span class="b yes">Yes / No <i>marks it done</i></span></div>
+  <div class="task"><h4><small>Live on test</small>Domain</h4><div class="fs"><span class="b pick">Where she bought it</span><span class="b words">Web address</span><span class="b money">First payment</span><span class="b money">Renewal price</span><span class="b date">Renews on</span><span class="b yes">I control it</span></div></div>
+  <div class="task"><h4><small>ChatGPT builds next</small>Insurance</h4><div class="fs"><span class="b pick">Insurer</span><span class="b words">Policy number</span><span class="b money">Quote</span><span class="b money">Payment</span><span class="b date">Starts on</span><span class="b date">Renews on</span><span class="b yes">Proof on file</span></div></div>
+  <div class="task"><h4><small>Built, on test</small>Business registration</h4><div class="fs"><span class="b pick">Business type</span><span class="b words">Filing office</span><span class="b money">Filing fee</span><span class="b date">Filed on</span><span class="b date">Follow up on</span><span class="b yes">Approved</span></div></div>
+  <div class="task"><h4><small>After insurance</small>Suite rental</h4><div class="fs"><span class="b pick">Chosen suite</span><span class="b words">Each landlord's answers</span><span class="b money">Rent</span><span class="b money">Deposit</span><span class="b date">Lease starts</span><span class="b date">Lease ends</span><span class="b yes">Lease signed</span></div></div>
+  <div class="task"><h4><small>Later</small>Vendor account</h4><div class="fs"><span class="b pick">Vendor</span><span class="b words">Your rep</span><span class="b money">Opening order</span><span class="b date">Applied on</span><span class="b yes">Account open</span></div></div>
+  <p class="fine">These lists show the idea. ChatGPT designs each sheet and its questions. The engine gives the five kinds, saves each answer in its one home, and tells the sheet which answer comes next.</p>
+</section>
+
+<section class="page" id="p4">
+  <div class="eyebrow">Your idea · "we direct them to GoDaddy or something"</div>
+  <h1>Send her to the store. <em>Remember where she went.</em></h1>
+  <div class="idea">
+    <div class="phone"><div class="screen">
+      <div class="k">Digital setup</div><h5>Where will you buy it?</h5><p>Pick one. We open their site. Come back when you are done.</p>
+      <div class="opt on">GoDaddy<span>Open site ↗</span></div><div class="opt">Namecheap<span>Open site ↗</span></div><div class="opt">Squarespace<span>Open site ↗</span></div><div class="opt">Somewhere else</div>
+      <div class="ember">Search for willowstudio.com there. Only the provider can tell you if it is free.</div>
+      <div class="btn">I bought it →</div>
+    </div></div>
+    <div class="pts">
+      <div class="pt"><b>It is a Pick.</b> The same kind of answer as every other list. Her pick is remembered, so search, the Binder and the renewal reminder can all say "GoDaddy".</div>
+      <div class="pt"><b>We link to the provider's own site.</b> We never say an address is free, and we never buy for her.</div>
+      <div class="pt"><b>No prices unless we checked them.</b> A price on our screen needs a source and the day we read it. Until then the sheet shows names and links only.</div>
+      <div class="pt"><b>ChatGPT picks the list.</b> Which providers, with a source for each. The names here are placeholders for the picture.</div>
+    </div>
+  </div>
+  <div class="askbox"><b>What your yes covers:</b> saving task answers, saving a renewal price and date on a Money line, and the one Money rule on picture 2. All on the test site only. The plan format moves from 17 to 18.</div>
+</section>
+</body></html>

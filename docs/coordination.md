@@ -164,6 +164,7 @@ into this list.
 
 ## Log
 
+- 2026-12-14, Claude: the founder said to hold the website (nothing published; website stays Build 275) and asked for the My Workspace saved-data design as a picture first. Proposal in docs/mockups/workspace-saved-data/ and docs/handoff.md: task answers (five kinds), a renewal price and date on a Money line, one Money rule, plan format 18. Not approved, not built.
 - 2026-12-14, Claude: Build 279 on test (engine 1.8.57, guide 52). The two domain steps are on every plan before the email choice, as steps that can wait (new `early` list on an area). A Google or Microsoft founder sees no change. Money is untouched until she confirms a domain. One line changed in ChatGPT's public/companion/domain.js (quote() fallback). Handoff items 2 and 3 (typed domain details, receipt, reminder) wait for the founder's yes on saved data and Money.
 - 2026-12-14, Claude: checked and deployed ChatGPT's Builds 277 (PR #130, domain sheet; tag test-build-277 on 26808c0) and 278 (PR #131, business name and registration sheets; tag test-build-278 on b2355b4). 278 went live together with 279.
 - 2026-12-14, Claude: Build 276 on test. The landing page top bar has Guides and Pricing (tablet and computer; a phone keeps them in the footer). /guides now answers even with no live guide: "The first guide is on its way", noindex, not in the sitemap; drafts stay hidden on the website. /guides/feed.json carries "library": true and the Guides links on /start and /pricing show wherever it does. Not on the website yet: that needs the founder's word.
