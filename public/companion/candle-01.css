@@ -1582,3 +1582,20 @@ button.fd-filter-icon {flex:none;margin-left:auto;padding:0;cursor:pointer;borde
 .ember-note.ember-note--slim {gap:8px;margin:8px 0 10px;padding:4px 4px 4px 10px;border-radius:12px;font-size:13px;line-height:1.35;}
 .ember-note--slim img {width:26px;height:26px;}
 .ember-note--slim .ember-note-x {flex:none;width:40px;min-height:40px;padding:0;border-radius:50%;background:none;color:#7a5a66;font-size:20px;font-weight:500;line-height:1;}
+
+/* Service list: a real action behind the face, no synthetic taps during the tour. */
+.fa-world-done .fa-service-pick .fa-swipe-face{background:#fffdf9;padding:6px;gap:4px}
+.fa-world-done button.fa-done-head{background:transparent;border:0;flex:1;min-width:0;text-align:left;padding:6px;gap:10px;cursor:pointer;touch-action:pan-y;-webkit-touch-callout:none}
+.fa-world-done .fa-done-head .fa-timing{margin:0;padding:0;letter-spacing:.06em}
+.fa-world-done .fa-done-head b{margin-left:auto;color:#713747}
+.fa-world-done .fa-done-head>.mmv-picture{width:46px;height:46px}
+.fa-world-done .fa-swipe-action{background:#a73342;color:white;cursor:pointer}
+.vision-order{display:grid;align-self:center}
+.vision-order button{border:0;background:none;color:#552337;font:600 19px var(--sans);width:40px;height:40px}
+.vision-order button:disabled{opacity:.22}
+.vision-help{font:500 13px/1.5 var(--sans);color:#785849;margin:0 0 10px}
+.fa-service-pick.is-moving,.fa-world.vision-drop{outline:2px solid #c78b42;outline-offset:2px}
+body:has(.et.is-on[data-et-step=swipe]) .preview-swipe .fa-swipe-action{visibility:visible;pointer-events:none}
+body:has(.et.is-on[data-et-step=swipe]) .preview-swipe .fa-swipe-face{animation:vision-hint 2.4s ease-in-out both}
+@keyframes vision-hint{0%,100%{transform:none}25%,75%{transform:translateX(-72px)}}
+@media(prefers-reduced-motion:reduce){body:has(.et.is-on[data-et-step=swipe]) .preview-swipe .fa-swipe-face{animation:none;transform:translateX(-72px)}}

@@ -4517,3 +4517,11 @@ The founder, 2026-12-14: "Supplies and inventory should be all in the same space
 **Open, for the founder:** what goes in the free spot.
 
 **Also looked at on 2026-12-14, no code change:** the founder saw "Microneedling device" in Money without having added microneedling. Cause: the plan's first questionnaire answers list microneedling, and a service from the questionnaire counts as "Opening with" until she takes it off (engine rule E-37, December 1). Services shows it as an empty second service ("1 of 2 services complete"). Taking it off in Services (Add or edit services, the green tick) clears it from Money: confirmed in a browser. Whether equipment for a questionnaire service should wait until she adds a first pick to it is a Money rule, so it is the founder's decision and nothing was changed.
+
+## MM 00 through Money · chatgpt/mm00-services
+Taking companion.html and the brief for the founder's first-run flow on test 273.
+Base d424c01, Build 274. Releasing companion.html and PRODUCT-BRIEF.md.
+Today introduces Foundation and My Road. Five questions, review and a Road celebration lead into the existing Services, Menu and Money path.
+Added one-time service hints, swipe, timing, removal with Undo and device-local drag or arrow ordering.
+Verified 1,098 tests, guide and release checks, Chromium 375 and 1280 through Money plus removal, timing, order persistence and drag on the narrow layout.
+Open: physical iPhone review. Existing primary role, state, budget and date fields retained. Later milestones remain out of scope.

@@ -1,9 +1,6 @@
 /* Candle 00, My Foundation (Build 175, founder decision December 9, 2026). Contract: docs/contracts/candle-00.md.
-   Eight short questions before the seven candles: her name, her practice's name, her role, where she opens, her
-   space, how she wants to start, what she can put into opening (with what matters most) and her opening date. Then a
-   summary with Ember's one line, and the first time on this device a small ceremony: Candle 00 lights and travels
-   into My Road. After that it lives in My Profile, and editing it never replays the ceremony.
-
+   Five opening questions. Keep the original scene IDs for profile edits,
+   practice name shortcuts and existing device answers.
    WHAT IT READS   every answer comes from the engine (host.guide()): g.foundation, g.profile, g.practiceName,
                    g.money.capital, g.openingDate, the dec:space-type decision and g.direction.lead. Answers she gave
                    in the assessment are carried forward: Continue skips a question that already has an answer.
@@ -22,7 +19,7 @@
    Nothing here does money arithmetic or decides what fits: Ember's line is the engine's (g.direction.lead.text). */
 (function (ui) {
   'use strict';
-  const KEY = 'foundation:00', TOTAL = 8;
+  const KEY = 'foundation:00', ORDER = [2, 3, 4, 7, 6], TOTAL = ORDER.length;
   const SCENES = [
     { id: 'name', label: 'Your name' },
     { id: 'practice', label: 'Practice name' },
@@ -41,7 +38,7 @@
     try { const v = JSON.parse(host().recall(KEY) || '{}'); return v && typeof v === 'object' ? v : {}; } catch { return {}; }
   }
   function keepRecord(r) {
-    const passed = [...new Set((Array.isArray(r.passed) ? r.passed : []).filter(n => Number.isInteger(n) && n >= 1 && n <= TOTAL))].sort();
+    const passed = [...new Set((Array.isArray(r.passed) ? r.passed : []).filter(n => Number.isInteger(n) && n >= 1 && n <= SCENES.length))].sort();
     const out = {}; if (passed.length) out.passed = passed; if (r.litOn && ui.G.isDate(r.litOn)) out.litOn = r.litOn;
     if (r.met === true) out.met = true;
     host().keep(KEY, Object.keys(out).length ? JSON.stringify(out) : null);
@@ -78,15 +75,15 @@
       location: !!f.region,
       model: f.stage === 'operating' || !!(dec && dec.status !== 'open') || passed.has(5),
       strategy: !!f.strategy,
-      budget: (capital !== null || passed.has(7)) && !!f.priority,
+      budget: (capital !== null || passed.has(7)),
       date: !!f.date || passed.has(8)
     };
-    f.count = SCENES.filter(s => f.done[s.id]).length;
+    f.count = ORDER.filter(i => f.done[SCENES[i].id]).length;
     return f;
   }
   /* Candle 00 is lit on this device once she completed it here. The example founder reads as set. */
   const isLit = () => host().isSample() || !!record().litOn;
-  const nextOpen = (f, after = -1) => { for (let i = after + 1; i < TOTAL; i++) if (!f.done[SCENES[i].id]) return i; return -1; };
+  const nextOpen = (f, after = -1) => ORDER.slice(ORDER.indexOf(after)+1).find(i => !f.done[SCENES[i].id]) ?? -1;
   const firstOpen = f => nextOpen(f, -1);
 
   /* ---------- words ---------- */
@@ -143,9 +140,11 @@
       '<span class="f00-tile-text"><strong>' + esc(title) + '</strong>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span><span class="f00-check" aria-hidden="true">' + (on ? TICK : '') + '</span></button>';
   }
   function chips(f) {
-    return '<nav class="f00-chips" aria-label="Your eight questions">' + SCENES.map((s, i) => {
+    if (flow.only || !ORDER.includes(flow.at)) return '';
+    return '<nav class="f00-chips" aria-label="Your five questions">' + ORDER.map((i, step) => {
+      const s = SCENES[i];
       const done = f.done[s.id], on = flow && flow.at === i;
-      return '<button type="button" class="f00-chip' + (done ? ' is-done' : '') + (on ? ' is-on' : '') + '" data-f00-jump="' + i + '" aria-label="Question ' + (i + 1) + ', ' + esc(s.label) + (done ? ', answered' : '') + '"' + (on ? ' aria-current="step"' : '') + '>' + (done && !on ? TICK : '0' + (i + 1)) + '</button>';
+      return '<button type="button" class="f00-chip' + (done ? ' is-done' : '') + (on ? ' is-on' : '') + '" data-f00-jump="' + i + '" aria-label="Question ' + (step + 1) + ', ' + esc(s.label) + (done ? ', answered' : '') + '"' + (on ? ' aria-current="step"' : '') + '>' + (done && !on ? TICK : '0' + (step + 1)) + '</button>';
     }).join('') + '</nav>';
   }
   function scene(g, f, i) {
@@ -194,14 +193,14 @@
       const preset = f.capital !== null && AMOUNTS.includes(f.capital), custom = f.capital !== null && !preset;
       const open = flow.custom || custom;
       const notSure = f.capital === null && f.passed.has(7) && !flow.custom;
-      const priorities = field(g, 'priority').choices || [];
-      return was + '<h2>What can you put into opening?</h2><p class="f00-lead">After the cash you keep aside. Every treatment is checked against it.</p>' +
+      const priorities = isLit() ? field(g, 'priority').choices || [] : [];
+      return was + '<h2>How much are you comfortable investing?</h2><p class="f00-lead">After the cash you keep aside. Every treatment is checked against it.</p>' +
         '<div class="f00-amounts" role="group" aria-label="What you can put into opening">' + AMOUNTS.map(n => '<button type="button" class="f00-amount' + (f.capital === n ? ' is-on' : '') + '" data-f00-amount="' + n + '" aria-pressed="' + (f.capital === n) + '">' + money(n) + '</button>').join('') +
         '<button type="button" class="f00-amount' + (open ? ' is-on' : '') + '" data-f00-amount="custom" aria-pressed="' + !!open + '">Custom amount</button>' +
         '<button type="button" class="f00-amount' + (notSure ? ' is-on' : '') + '" data-f00-amount="unsure" aria-pressed="' + notSure + '">Not sure yet</button></div>' +
         (open ? '<label class="f00-field is-money"><span>Your amount</span><b aria-hidden="true">$</b><input name="f00-capital" type="text" inputmode="numeric" maxlength="11" value="' + (custom ? esc(Number(f.capital).toLocaleString('en-US')) : '') + '" placeholder="12,500"></label>' : '') +
         (notSure ? '<p class="f00-note">Not sure is fine. Nothing is counted as $0, and Money asks again when you are ready.</p>' : '') +
-        '<h3>What matters most?</h3><div class="f00-tiles is-compact">' + priorities.map(c => choiceTile('data-f00-priority', c[0], f.priority === c[0], c[1], '')).join('') + '</div>';
+        (priorities.length ? '<h3>What matters most?</h3><div class="f00-tiles is-compact">' + priorities.map(c => choiceTile('data-f00-priority', c[0], f.priority === c[0], c[1], '')).join('') + '</div>' : '');
     }
     const today = asOf(), presets = [['d30', 'In 30 days', ui.G.addDays(today, 30)], ['d60', 'In 60 days', ui.G.addDays(today, 60)], ['d90', 'In 90 days', ui.G.addDays(today, 90)], ['m6', 'In 6 months', addMonths(today, 6)]];
     const match = presets.find(p => p[2] === f.date), picked = f.date && !match;
@@ -219,8 +218,8 @@
   function footer(f, i) {
     const ready = f.done[SCENES[i].id] || (i === 0 && flow.typed) || (i === 1 && flow.typed);
     // Opened for one question from another screen (My Menu's practice name): Save, then back to that screen.
-    const back = !flow.only && (i > 0 || flow.from === 'reveal');
-    const label = flow.only ? 'Save' : flow.from === 'reveal' ? 'Back to my summary' : 'Continue';
+    const back = !flow.only && (flow.trail.length > 0 || ORDER.indexOf(i) > 0 || flow.from === 'reveal');
+    const label = flow.only ? 'Save' : flow.from === 'reveal' ? 'Back to my summary' : i === 6 ? 'Review my answers' : 'Continue';
     return '<footer class="f00-foot">' + (back ? '<button type="button" class="f00-back" data-f00-back>Back</button>' : '') +
       '<button type="button" class="c-btn f00-go" data-f00-next' + (ready ? '' : ' disabled') + '>' + label + '</button></footer>';
   }
@@ -248,10 +247,11 @@
     flow.at = -1; flow.from = '';
     host().setSegs(flow.layer, 0, 0); flow.layer.classList.remove('is-ceremony');
     flow.layer.querySelector('.c-flow-tag').innerHTML = TAG;
-    const rows = summary(g, f).map(([n, label, value]) => '<li><button type="button" class="f00-row' + (value ? '' : ' is-open') + '" data-f00-edit="' + n + '"><span><small>' + esc(label) + '</small><strong>' + esc(value || 'Add') + '</strong></span><span class="f00-row-edit" aria-hidden="true">' + (value ? 'Edit' : '›') + '</span></button></li>').join('');
+    const allRows = summary(g, f);
+    const rows = (lit && !flow.walk ? allRows : ORDER.map(i => allRows[i])).map(([n, label, value]) => '<li><button type="button" class="f00-row' + (value ? '' : ' is-open') + '" data-f00-edit="' + n + '"><span><small>' + esc(label) + '</small><strong>' + esc(value || 'Add') + '</strong></span><span class="f00-row-edit" aria-hidden="true">' + (value ? 'Edit' : '›') + '</span></button></li>').join('');
     const left = TOTAL - f.count, all = left === 0;
     const line = g.direction && g.direction.lead ? g.direction.lead.text : '';
-    const cta = all ? (lit && !flow.walk ? 'Done' : 'Complete my foundation') : 'Answer ' + left + ' more';
+    const cta = all ? (lit && !flow.walk ? 'Done' : 'Finish Foundation') : 'Answer ' + left + ' more';
     flow.page = host().swap(flow.body, '<div class="f00-page is-reveal" data-f00-scene="reveal"><div class="f00-body">' +
       '<p class="f00-kicker">' + FLAME(lit, 20) + ' Candle 00 · ' + (lit ? 'Lit' : f.count + ' of ' + TOTAL) + '</p>' +
       '<h2>Here is the practice you are building' + (f.name ? ', ' + esc(f.name) : '') + '.</h2>' +
@@ -286,14 +286,14 @@
     if (flow.only) { host().close(); return; }
     if (flow.from === 'reveal') return reveal(true);
     // A walk-through shows every question in order, answered or not.
-    const k = flow.walk ? (flow.at + 1 < TOTAL ? flow.at + 1 : -1) : nextOpen(f, flow.at);
+    const k = flow.walk || flow.guided ? (ORDER[ORDER.indexOf(flow.at)+1] ?? -1) : nextOpen(f, flow.at);
     if (k < 0) return reveal(false);
     flow.trail.push(flow.at); go(k, false);
   }
   function previous() {
     commitTyped();
     if (flow.from === 'reveal') return reveal(true);
-    const k = flow.trail.length ? flow.trail.pop() : Math.max(0, flow.at - 1);
+    const k = flow.trail.length ? flow.trail.pop() : ORDER[Math.max(0, ORDER.indexOf(flow.at)-1)];
     go(k, true);
   }
 
@@ -304,25 +304,31 @@
     // A walk-through plays the ceremony again on purpose; otherwise it plays once.
     if (isLit() && !flow.walk) { host().close(); return; }
     if (!isLit()) keepRecord({ ...record(), litOn: asOf() });
-    const C = window.MMCandleCeremony, layer = flow.layer;
-    layer.classList.add('is-ceremony'); host().setSegs(layer, 0, 0); layer.querySelector('.c-flow-tag').textContent = '';
-    const page = host().swap(flow.body, C.render(host(), {
-      kicker: 'Candle 00 · My Foundation', heading: 'Your foundation is set.',
-      description: f.practice || (f.name ? f.name + '’s practice' : 'Your practice'),
-      note: 'Now, let’s build your vision.',
-      actions: '<button type="button" class="c-btn" data-f00-road>See it on My Road</button>'
-    }), false);
-    page.classList.add('mmc-ceremony-page');
-    flow.page = page; flow.at = -2;
-    flow.dispose = C.mount(page, layer, host());
-    host().buzz && host().buzz([20, 60, 30]);
-  }
-  function toRoad() {
-    const flame = flow.page && (flow.page.querySelector('.mmc-flame path') || flow.page.querySelector('.mmc-art'));
-    const r = flame ? flame.getBoundingClientRect() : null;
-    const from = r && r.width ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null;
+    // Put the actual Road behind the celebration. No duplicate progress model.
     const layer = flow.layer;
-    host().closeThen(layer, () => ui.openRoad('', () => fly(from)));
+    host().closeThen(layer, () => ui.openRoad('services', () => {
+      const road = document.querySelector('.mr-road');
+      if (!road) return;
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const dialog = document.createElement('dialog');
+      dialog.className = 'foundation-moment';
+      dialog.setAttribute('aria-labelledby','foundation-lit');
+      dialog.innerHTML = '<small>00 · FOUNDATION</small><div class="moment-art">'+FLAME(true,100)+'</div>'+
+        '<h2 id="foundation-lit">Your first candle is lit'+(f.name?', '+esc(f.name):'')+'.</h2>'+
+        '<p>You’ve set your starting point. Next, choose the services you want to offer.</p>'+
+        '<button type="button" class="c-btn">See my progress →</button>';
+      document.body.append(dialog);
+      dialog.addEventListener('close', () => {
+        dialog.remove();
+        const done = document.querySelector('.hs-done:has(.f00-badge)');
+        if (done) done.open = true;
+        if (!reduced) fly({x:innerWidth/2, y:innerHeight/2});
+        document.querySelector('[data-cx=todayPeriod][data-id=today]')?.focus({preventScroll:true});
+      }, {once:true});
+      dialog.querySelector('button').onclick = () => dialog.close();
+      dialog.showModal();
+      host().buzz?.([20,60,30]);
+    }));
   }
   /* The lit candle travels from the ceremony to the 00 badge on My Road, by their real places on the screen. */
   function fly(from) {
@@ -377,11 +383,10 @@
     if ('f00Exit' in d) { commitTyped(); host().close(); return; }
     // What she typed is saved before any other tap is handled (a phone may not blur the box first).
     if (!('f00Next' in d || 'f00Back' in d || 'f00Jump' in d || 'f00Road' in d || 'f00Complete' in d)) commitTyped();
-    if ('f00Road' in d) { toRoad(); return; }
     if ('f00Complete' in d) { complete(); return; }
     if ('f00Next' in d) { next(); return; }
     if ('f00Back' in d) { previous(); return; }
-    if ('f00Jump' in d) { commitTyped(); flow.only = false; const k = Number(d.f00Jump); if (k !== flow.at) { if (flow.at >= 0) flow.trail.push(flow.at); go(k, k < flow.at, flow.from); } return; }
+    if ('f00Jump' in d) { commitTyped(); flow.only = false; const k = Number(d.f00Jump); if (k !== flow.at) { if (flow.at >= 0) flow.trail.push(flow.at); go(k, ORDER.indexOf(k) < ORDER.indexOf(flow.at), flow.from); } return; }
     if ('f00Edit' in d) { flow.trail = []; go(Number(d.f00Edit), false, 'reveal'); return; }
     if ('f00States' in d) { statesSheet(); return; }
     if ('f00Practice' in d) {
@@ -434,7 +439,7 @@
     }
     if (n === 'f00-capital') {
       const b = flow.page.querySelector('[data-f00-next]'), f = facts(host().guide());
-      if (b) b.disabled = !((e.target.value.replace(/[^0-9]/g, '') !== '' || f.capital !== null || f.passed.has(7)) && !!f.priority);
+      if (b) b.disabled = !((e.target.value.replace(/[^0-9]/g, '') !== '' || f.capital !== null || f.passed.has(7)));
     }
   }
   function onChange(e) {
@@ -505,7 +510,7 @@
     const top = layer.querySelector('.c-flow-top');
     top.querySelector('.c-x')?.remove();
     top.insertAdjacentHTML('beforeend', '<button type="button" class="f00-exit" data-f00-exit>Save &amp; exit</button>');
-    flow = { layer, body: layer.querySelector('.c-flow-body'), at: 0, from: '', trail: [], walk: where === 'walk', only: typeof where === 'number', fresh: new Set(SCENES.map((s, i) => f.done[s.id] ? i : -1).filter(i => i >= 0)) };
+    flow = { layer, body: layer.querySelector('.c-flow-body'), at: 0, from: '', trail: [], walk: where === 'walk', guided: !isLit() && !record().met, only: typeof where === 'number', fresh: new Set(SCENES.map((s, i) => f.done[s.id] ? i : -1).filter(i => i >= 0)) };
     layer.addEventListener('click', onClick);
     layer.addEventListener('input', onInput);
     layer.addEventListener('change', onChange);
@@ -513,11 +518,11 @@
     const mine = flow;
     new MutationObserver((_, o) => { if (!layer.isConnected || layer.classList.contains('is-closing')) { o.disconnect(); if (flow === mine) { mine.dispose && mine.dispose(); flow = null; } } }).observe(layers(), { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
     // A number opens that question; 'resume' the first one still open; nothing at all, the summary once Candle 00 is
-    // lit. With all eight answered every way in lands on the summary.
-    // 'walk' starts at the first question and shows all eight in order, then the summary and the ceremony.
+    // lit. With all five answered every way in lands on the summary.
+    // 'walk' starts at the first question and shows all five in order, then the summary and the ceremony.
     // Ember's loading screen comes first on a walk-through, and the first time she opens Candle 00 on this device.
-    if (where === 'walk') return intro(() => go(0, false));
-    const k = typeof where === 'number' ? where : firstOpen(f);
+    if (where === 'walk') return intro(() => go(ORDER[0], false));
+    const k = typeof where === 'number' ? where : flow.guided ? ORDER[0] : firstOpen(f);
     const start = () => { if (where === 'reveal' || k < 0 || (where === undefined && isLit())) reveal(false); else go(k, false); };
     if (!isLit() && !record().met && where !== 'reveal' && typeof where !== 'number') { keepRecord({ ...record(), met: true }); return intro(start); }
     start();
@@ -534,18 +539,20 @@
     if (!host()) return '';
     const p = progress(g);
     if (p.done || (g.today && g.today.queue || []).some(c => c.kind !== 'task')) return '';
-    const f = facts(g), k = firstOpen(f), all = p.answered === TOTAL;
-    const title = all ? 'Review my foundation' : p.answered ? 'Continue my foundation' : 'Build my foundation';
-    const sub = all ? 'All eight answered. Look it over and light Candle 00.' : p.answered ? 'Next: ' + SCENES[k].label.toLowerCase() + '.' : 'Eight short questions. Your answers shape every step that follows.';
-    const meter = '<span class="f00-meter" aria-hidden="true">' + SCENES.map(s => '<i' + (f.done[s.id] ? ' class="is-done"' : '') + '></i>').join('') + '</span>';
+    const fresh = !record().met;
+    const f = facts(g), k = firstOpen(f), all = !fresh && p.answered === TOTAL;
+    const started = !fresh && p.answered > 0;
+    const title = all ? 'Review my foundation' : started ? 'Continue my foundation' : 'Build my foundation';
+    const sub = all ? 'Check your answers before lighting your first candle.' : started ? 'Next: ' + SCENES[k].label.toLowerCase() + '.' : 'Answer five questions to shape your opening plan.';
+    const meter = '<span class="f00-meter" aria-hidden="true">' + ORDER.map(i => '<i' + (!fresh && f.done[SCENES[i].id] ? ' class="is-done"' : '') + '></i>').join('') + '</span>';
     return '<section class="tc-deck" aria-label="Your foundation"><article class="tc-card fl-card fl-hero f00-card" data-state="foundation">' +
-      '<header><span class="tc-status is-f00">' + FLAME(false, 14) + ' Candle 00 · My Foundation</span><span class="tc-pos">' + p.answered + ' of ' + TOTAL + '</span></header>' +
+      '<header><span class="tc-status is-f00">' + FLAME(false, 14) + ' Up next · 00 Foundation</span><span class="tc-pos">' + (fresh ? 0 : p.answered) + ' of ' + TOTAL + '</span></header>' +
       '<div class="tc-body"><div class="tc-text"><h2>' + esc(title) + '</h2><p>' + esc(sub) + '</p></div><img class="tc-photo" src="/images/vision-candle.webp" alt=""></div>' + meter +
-      '<div class="tc-actions"><button type="button" class="cx-button primary fl-primary" data-cx="foundation00" data-id="">' + esc(title) + '</button></div></article></section>';
+      '<div class="tc-actions"><button type="button" class="cx-button primary fl-primary" data-cx="foundation00" data-id="">' + esc(started ? title : 'Let’s get started') + ' →</button></div></article></section>';
   };
   /* A small line at the top of My Road's dial: Candle 00 before the seven. */
   /* Build 180 (Lu, December 9: "lets just focus the card just being the candle"): Candle 00 is the first of the big
-     candles on My Road's card, drawn like the seven: its flame, its name and a thin bar. How many of the eight she has
+     candles on My Road's card, drawn like the seven: its flame, its name and a thin bar. How many of the five she has
      answered is in its spoken label, not on the card. o.current: it is the candle she is on. o.finish: its moment of
      lighting is playing (home-stairs.js ui.homeStairs.finish: a class, a style and the check), so the ceremony's
      flight lands on it, a check draws and it folds into Completed. */

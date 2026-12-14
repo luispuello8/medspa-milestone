@@ -56,8 +56,14 @@
       const penNote=deviceDecision?'<p class="fa-world-empty">'+c.e(deviceDecision)+'</p>':'';
       const choices=s.treatments.filter(t=>t.selected).map(t=>t.name);
       const intent={open:'Opening with',considering:'Considering',later:'For later'}[s.intent];
-      if(finished)return '<section class="fa-world fa-world-done" data-world="'+c.e(s.id)+'"><div class="fa-done-head">'+c.pic(s)+'<span><button type="button" class="fa-timing" data-v-action="status" data-v-id="'+c.e(s.id)+'" aria-label="'+c.e((intent||'In my vision')+' '+s.name+'. Change to now or later')+'"><small'+(s.intent==='later'?' class="fa-later"':'')+'>'+c.e(intent||'In my vision')+' <b aria-hidden="true">›</b></small></button><strong>'+c.e(s.name)+'</strong>'+(choices.length?'<em>'+c.e(choices.join(' · '))+'</em>':'')+'</span></div>'+
-        penNote+(items.length||makers.length?'<ul class="fa-world-items">'+items.map(p=>pickRow(p,s.id)).join('')+makers.map(makerRow).join('')+'</ul>':'')+'<button type="button" class="fa-world-add" data-v-action="adjust-service" data-v-id="'+c.e(s.id)+'"><span aria-hidden="true">+</span> Add to '+c.e(s.name.toLowerCase())+'</button></section>';
+      if(finished){
+        const id=c.e(s.id),name=c.e(s.name),index=world.findIndex(w=>w.service===s);
+        const orderButton=(direction,label,disabled)=>'<button type="button" data-v-action="order-'+direction+'" data-v-id="'+id+'" aria-label="Move '+name+' '+direction+'"'+(disabled?' disabled':'')+'>'+label+'</button>';
+        const order=world.length>1?'<div class="vision-order">'+orderButton('up','↑',index===0)+orderButton('down','↓',index===world.length-1)+'</div>':'';
+        const head='<button type="button" class="fa-done-head" data-v-action="status" data-v-id="'+id+'" aria-label="Manage '+name+', '+c.e(intent||'In my vision')+'">'+c.pic(s)+'<span><small class="fa-timing">'+c.e(intent||'In my vision')+'</small><strong>'+name+'</strong>'+(choices.length?'<em>'+c.e(choices.join(' · '))+'</em>':'')+'</span><b aria-hidden="true">•••</b></button>';
+        return '<section class="fa-world fa-world-done" data-world="'+id+'"><div class="fa-swipe fa-service-pick"><button type="button" class="fa-swipe-action" tabindex="-1" aria-hidden="true" data-v-action="quick-remove" data-v-id="'+id+'">Remove</button><div class="fa-swipe-face">'+head+order+'</div></div>'+
+          penNote+(items.length||makers.length?'<ul class="fa-world-items">'+items.map(p=>pickRow(p,s.id)).join('')+makers.map(makerRow).join('')+'</ul>':'')+'<button type="button" class="fa-world-add" data-v-action="adjust-service" data-v-id="'+id+'"><span aria-hidden="true">+</span> Add to '+c.e(s.name.toLowerCase())+'</button></section>';
+      }
       const body='<button type="button" class="fa-service-summary" data-v-action="status" data-v-id="'+c.e(s.id)+'" aria-label="'+c.e(s.name+': '+(intent||'')+'. Change')+'">'+c.pic(s)+'<span><strong>'+c.e(s.name)+'</strong><small>'+(s.intent==='later'?'<b class="fa-later">For later</b> ':'')+c.e([s.intent==='later'?'':intent,...choices].filter(Boolean).join(' · '))+'</small></span><span class="fa-cart-edit">Change</span></button>';
       return '<section class="fa-world" data-world="'+c.e(s.id)+'"><div class="fa-swipe fa-service-pick">'+swipeContent(c,s.id,s.name,body,'remove-vision-service')+'</div>'+
         penNote+(items.length||makers.length?'<ul class="fa-world-items">'+items.map(p=>pickRow(p,s.id)).join('')+makers.map(makerRow).join('')+'</ul>':penNote?'':'<p class="fa-world-empty">'+c.e(s.needs?'What it takes: '+s.needs:'Nothing chosen for '+s.name.toLowerCase()+' yet.')+'</p>')+
@@ -78,7 +84,7 @@
     const handoff='<div class="mm-vision-dock"><button type="button" class="mm-vision-back" data-v-action="define" aria-label="Back to service selection" title="Back to service selection"><span aria-hidden="true">‹</span></button>'+
       '<button type="button" class="mm-finished" data-v-action="'+(vision.saved?'review-menu':'finish-service-vision')+'">Finished<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>';
     if(finished)return '<div class="mmv-content fa-menu fa-cart fa-finished mm-review">'+header+
-      '<div class="fa-cart-layout"><section class="fa-cart-lines" aria-label="Saved service list">'+blocks+extra+notes+
+      '<div class="fa-cart-layout"><section class="fa-cart-lines" aria-label="Saved service list">'+(world.length?'<p class="vision-help">Tap a service to edit · Swipe left to remove</p>':'')+blocks+extra+notes+
       (usesIllustration?'<small class="fa-pick-caption">Pictures show the type of product, not the product itself.</small>':'')+'</section><button type="button" class="mm-edit-services" data-v-action="define">+ Add or edit services</button></div>'+handoff+'</div>';
     return '<div class="mmv-content fa-menu fa-cart mm-review">'+header+
       '<div class="fa-cart-layout"><section class="fa-cart-lines" aria-label="Your vision">'+

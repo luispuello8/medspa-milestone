@@ -1,5 +1,9 @@
 # Medspa Milestone: product brief
 
+## First visit through Money (December 14)
+
+Today introduces the current task, then My Road. Foundation asks about primary role, state, space, opening goal and budget. Keep prefilled answers editable. The first candle lights on My Road. Next comes Services, with a safe swipe preview, timing choices, removal with Undo and local display order. Carry the chosen treatment through My Menu to Money. Preserve earlier plans and all spending records.
+
 ## One task at a time (December 14)
 
 A founder picks a step on My Road, sees one focus on Today and can give it a date in My Calendar. Moving the date updates the same task. Replacing the focus leaves its original deadline intact. Removing a date keeps the step in the plan. Finishing the step clears its active event. Today’s pick stays on the device and the due date belongs to the plan. Google Calendar integration is deferred.

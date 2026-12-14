@@ -89,25 +89,22 @@
      when: anything else the step needs. once: a greeting shown one time. dot: the act's dot to light, when not its own. */
   const STEPS=[
     // 1. Foundation
-    {id:'f1', act:'foundation', at:'today', once:true, el:()=>seenOne('[data-cx=todayPeriod][data-id=journey]'),
-      title:()=>'Hi'+named()+'. I’m Ember.', text:'I help you make the big decisions before they become expensive mistakes. Tap My Road to start.'},
-    {id:'f4', act:'foundation', at:'today', el:()=>$('[data-cx=foundation00]'),
-      title:'Let’s finish your first step.', text:'Tap Continue my foundation.'},
-    {id:'f2', act:'foundation', at:'road', read:true, el:()=>$('.hs-dial'),
-      title:'This is your road.', text:'Each candle is one part of opening your business. You do them one at a time.'},
+    {id:'f1', act:'foundation', at:'today', read:true, go:'Show me My Road', el:()=>$('.f00-card'),
+      title:'Today shows your next task.', text:'I’m Ember. Come back here each time you visit. I’ll guide you through one step at a time.'},
+    {id:'f2', act:'foundation', at:'today', read:true, go:'Got it', el:()=>seenOne('[data-cx=todayPeriod][data-id=journey]'),
+      title:'My Road shows your progress.', text:'Each candle marks a milestone. Finish Foundation to light your first one.'},
     {id:'f3', act:'foundation', at:'road', el:()=>$('.hs-stairs [data-candle=foundation]'),
-      title:'Start here.', text:'Answer 8 quick questions about you. It takes about 2 minutes. Tap Foundation.'},
-    // 2. Vision: from My Road to Services
-    {id:'s1', act:'services', at:'road', read:true, el:()=>$('.hs-dial'),
-      title:'You did it! One candle is lit.', text:'Next, you pick the services you want to offer. Then you give them prices.'},
-    {id:'s2', act:'services', at:'road', read:true, el:()=>$('.mr-chapter[data-chapter=services] .mr-plan'),
-      title:'I pick your next step.', text:'The step marked Up next is the one to do first.'},
-    {id:'s3', act:'services', at:'road', el:()=>$('[data-cx=homeChapter][data-id=services]'),
-      title:'Let’s start.', text:'Tap Start a service.'},
+      title:'Start here.', text:'Tap Foundation to answer five questions about your plans.'},
+    {id:'s1', act:'services', at:'road', once:true, el:()=>seenOne('[data-cx=todayPeriod][data-id=today]'),
+      title:'Your foundation is in place.', text:'Tap Today for your next task. You can come back to My Road anytime.'},
     {id:'x0', act:'services', at:'today', demo:true, el:()=>seenOne('[data-cx=homeChapter][data-id=services]'),
       title:'Hi, I’m Ember. Let’s build one treatment.', text:'Pick a facial, choose a product, put it on your menu, then see what you keep. Tap Start a service.'},
-    {id:'s0', act:'services', at:'today', full:true, el:()=>seenOne('[data-cx=todayPeriod][data-id=journey]'),
-      title:'Your next step is ready.', text:'Tap My Road.'},
+    {id:'s0', act:'services', at:'today', full:true, read:true, go:'Got it', el:()=>$('.le-start') || $('[data-cx=homeChapter][data-id=services]'),
+      title:'Start with one service.', text:'Pick a treatment you’d like to offer on opening day. You can always change your mind.'},
+    {id:'swipe', act:'services', at:'services', full:true, read:true, go:'Show me how to move it', el:()=>$('.fa-service-pick'),
+      title:'Swipe left to see Remove.', text:'This is a preview. Your service is still here. Tap Remove or swipe all the way to take it off your list.'},
+    {id:'move', act:'services', at:'services', full:true, read:true, go:'Got it', el:()=>$('.fa-service-pick'),
+      title:'Want to keep the idea?', text:()=>all('.fa-service-pick').length>1 ? 'Tap the card and choose For later. Hold and drag to reorder, or use the arrows.' : 'Tap the card and choose For later. You can also tap Remove service there.'},
     {id:'s4', act:'services', at:'services', el:serviceCard, tap:()=>serviceCard()?.querySelector('[data-v-action=service]'),
       title:()=>{ const n=serviceCard()?.querySelector('[data-v-action=service]')?.textContent.trim(); return n ? n+' is on your list.' : 'Your services.'; },
       text:'Tap it to pick the products you’d use.'},
@@ -233,7 +230,7 @@
 
   // Busy: a layer, a ceremony, a flow, a candle's moment, a flight.
   const busy=()=>document.documentElement.classList.contains('has-layer') ||
-    !!document.querySelector('.f00-flow, .f00-flyer, [data-mmc-ceremony], .hs-stairs .is-finishing, .c-layer.is-open');
+    !!document.querySelector('.foundation-moment, .f00-flow, .f00-flyer, [data-mmc-ceremony], .hs-stairs .is-finishing, .c-layer.is-open');
 
   // ---------- the drawing ----------
   /* Build 220. Lu, December 11: "laggy upon clicking and doesn't go to the next page smoothly", "sometimes I'll click
@@ -326,6 +323,9 @@
     if (!root || !live || root.contains(event.target) || busy()) return;
     const s=pick();
     if (!s) return;
+    // Keep the preview read-only. Leave real controls and Undo available during the finish hint.
+    if (s.id==='swipe') { event.preventDefault(); event.stopImmediatePropagation(); return; }
+    if (s.id==='s10' && !demo() && event.target.closest('.fa-world-done,.c-toast')) return;
     const list=listOf(s.el());
     if (list.some(x=>x.contains(event.target))) {
       // One control in the ring is the step: a tap anywhere else in the ring goes to it (Lu: the check mark on the
@@ -394,7 +394,7 @@
       root.querySelector('#et-title').textContent=title;
       root.querySelector('#et-text').textContent=text;
       const go=root.querySelector('.et-go');
-      go.textContent=s.read ? 'Next' : s.go || '';
+      go.textContent=s.go || (s.read ? 'Next' : '');
       go.hidden=!s.read && !s.go;
       root.querySelector('.et-card img').src=s===END ? '/images/ember/celebration.svg' : '/images/ember/thoughtful.webp';
       const at=ACTS.indexOf(s.act==='end' ? 'suite' : s.dot || s.act);
@@ -417,6 +417,8 @@
       }
       lastEl=listOf(el)[0];
     }
+    if(s.id==='swipe' && fresh) el.classList.add('preview-swipe');
+    if(s.id==='move') el.classList.remove('preview-swipe');
     waitId=''; root.dataset.etStep=s.id; root.classList.remove('is-waiting');   // not data-step: Money's steppers listen for that one
     clearTimeout(leaving);
     if (!live) { root.hidden=false; drawn=''; place(el); void root.offsetWidth; }   // drawn in place first, then it fades in

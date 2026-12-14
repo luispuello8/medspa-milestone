@@ -116,11 +116,30 @@ function chosen(id){
  const t=v.services.flatMap(x=>x.treatments||[]).find(x=>x.id===id);
  return t?{name:t.name,on:!!t.selected,intent:t.intent,treatment:t}:null;
 }
+// Restore mixed child timings too. An order or recorded payment is never deleted here.
+function changeService(id,value){
+ if(!host.canWrite())return;
+ const before=chosen(id);
+ if(!before?.on)return;
+ const kids=(before.service?.treatments||[]).filter(t=>t.selected).map(t=>[t.id,t.intent]);
+ if(value==='remove'){M.intent(id,value);redraw()}else setStatus(id,value);
+ const revision=host.revision();
+ const label=statusChoices.find(o=>o.id===value)?.label;
+ host.toast(value==='remove'?before.name+' removed from your vision.':before.name+' moved to '+label+'.','Undo',()=>{
+  if(!host.canWrite())return;
+  if(host.revision()!==revision){host.toast('Your plan changed. Review your services.');return}
+  M.intent(id,before.intent);
+  for(const [kid,intent] of kids)M.intent(kid,intent);
+  redraw();
+ });
+}
 function askStatus(id){
  if(!host.canWrite())return;
  const x=chosen(id);if(!x)return;
  const now=x.on?x.intent:'remove',find=cmd=>page.querySelector('[data-v-action="'+cmd+'"][data-v-id="'+root.CSS.escape(id)+'"]');
- choose('When would you offer '+x.name.toLowerCase()+'?',statusChoices,now,value=>{
+ const options=x.service?statusChoices.map(o=>o.id==='remove'?{...o,label:'Remove service',detail:'Saved purchases stay in your plan'}:o):statusChoices;
+ choose('When would you offer '+x.name.toLowerCase()+'?',options,now,value=>{
+  if(value!==now && x.service && x.on)return changeService(id,value);
   if(value!==now)setStatus(id,value,()=>(find('status')||find('status-add'))?.focus({preventScroll:true}));
  });
 }
@@ -153,7 +172,9 @@ function openTreatment(id){
 }
 /* Her vision as her world: each service in it with what she saved for it, and anything saved for a service no longer in it. */
 function visionWorld(v){
- const inVision=v.services.filter(s=>s.inVision),ids=new Set(inVision.map(s=>s.id));
+ const order=(host.recall('vision:order')||'').split(',');
+ const rank=s=>order.includes(s.id)?order.indexOf(s.id):order.length;
+ const inVision=v.services.filter(s=>s.inVision).sort((a,b)=>rank(a)-rank(b)),ids=new Set(inVision.map(s=>s.id));
  const withKind=sid=>{const kinds=new Map(host.discover({service:sid}).items.map(i=>[i.id,i.productKind||'']));return (v.collection.byService[sid]?.items||[]).map(i=>({...i,productKind:kinds.get(i.id)||''}))};
  const penGroup=v.preferences.find(g=>g.key==='micro-device');
  const penModels=new Map((penGroup?.brands||[]).flatMap(b=>b.systems.map(o=>[o.id,o])));
@@ -689,7 +710,24 @@ function prefAction(cmd,id){
  }
  finish();
 }
-let gesture=null,revealed=null;
+// Presentation order only, saved with the other device preferences.
+function moveService(id,target){
+ const ids=[...page.querySelectorAll('.fa-world-done[data-world]')].map(el=>el.dataset.world);
+ const from=ids.indexOf(id);
+ if(!host.canWrite()||from<0||target<0||target>=ids.length||target===from)return;
+ ids.splice(from,1);ids.splice(target,0,id);
+ host.keep('vision:order',ids.join(','));
+ redraw();
+ page.querySelector('[data-world="'+root.CSS.escape(id)+'"] .fa-done-head')?.focus();
+}
+let gesture=null,revealed=null,hold;
+layer.addEventListener('dragstart',ev=>{if(ev.target.closest('.fa-done-head'))ev.preventDefault()});
+function cancelGesture(){
+ clearTimeout(hold);
+ if(gesture?.drag)page.querySelector('.vision-drop')?.classList.remove('vision-drop');
+ gesture?.row.classList.remove('is-moving');
+ gesture=null;
+}
 function revealRow(row){
  if(revealed){
   revealed.classList.remove('is-revealed');
@@ -704,22 +742,51 @@ function revealRow(row){
 layer.addEventListener('keydown',()=>{delete layer.dataset.pointerInput},true);
 layer.addEventListener('pointerdown',ev=>{
  layer.dataset.pointerInput='true';
+ cancelGesture();
  const row=ev.target.closest('.fa-swipe');
+ // The first demonstration is illustrative, including on touchscreens.
+ if(row?.matches('.fa-service-pick') && document.querySelector('.et.is-on[data-et-step=swipe]'))return;
  if(revealed && revealed!==row)revealRow(null);
  gesture=row && ev.isPrimary && ev.button===0?{row,x:ev.clientX,y:ev.clientY,id:ev.pointerId}:null;
+ if(gesture && ev.target.closest('.fa-done-head') && page.querySelectorAll('.fa-world-done').length>1){
+  hold=root.setTimeout(()=>{
+   if(!gesture || !row.isConnected)return;
+   gesture.drag=true;row.classList.add('is-moving');host.buzz?.(18);
+   row.setPointerCapture(ev.pointerId);
+  },450);
+ }
 });
-layer.addEventListener('pointercancel',()=>{gesture=null});
+layer.addEventListener('pointermove',ev=>{
+ if(!gesture||ev.pointerId!==gesture.id)return;
+ if(!gesture.drag && Math.hypot(ev.clientX-gesture.x,ev.clientY-gesture.y)>9)clearTimeout(hold);
+ if(gesture.drag){
+  const target=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('.fa-world-done');
+  page.querySelector('.vision-drop')?.classList.remove('vision-drop');
+  target?.classList.add('vision-drop');
+ }
+});
+layer.addEventListener('touchmove',ev=>{if(gesture?.drag && ev.cancelable)ev.preventDefault()},{passive:false});
+layer.addEventListener('pointercancel',cancelGesture);
 let swipedRow=null;
 layer.addEventListener('pointerup',ev=>{
  if(!gesture || gesture.id!==ev.pointerId)return;
- const {row,x,y}=gesture;gesture=null;
+ const {row,x,y,drag}=gesture;cancelGesture();
+ if(drag){
+  const target=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('.fa-world-done');
+  page.querySelector('.vision-drop')?.classList.remove('vision-drop');
+  if(target)moveService(row.closest('[data-world]').dataset.world,[...page.querySelectorAll('.fa-world-done')].indexOf(target));
+  return;
+ }
  const dx=ev.clientX-x;
  if(Math.abs(dx)>36 && Math.abs(dx)>Math.abs(ev.clientY-y)*1.4){
-  swipedRow=row;revealRow(dx<0?row:null);
+  swipedRow=row;
+  if(row.closest('.fa-world-done') && dx < -row.offsetWidth*.64){
+   revealRow(null);changeService(row.closest('[data-world]').dataset.world,'remove');
+  }else revealRow(dx<0?row:null);
   root.setTimeout(()=>{if(swipedRow===row)swipedRow=null},0);
  }
 });
-layer.addEventListener('keydown',ev=>{if(ev.key==='Escape' && revealed){const row=revealed;revealRow(null);row.querySelector('.fa-dismiss').focus();}});
+layer.addEventListener('keydown',ev=>{if(ev.key==='Escape' && revealed){const row=revealed;revealRow(null);row.querySelector('.fa-dismiss,.fa-done-head')?.focus();}});
 layer.addEventListener('click',ev=>{
  if(swipedRow && swipedRow.contains(ev.target)){ev.preventDefault();return}
  if(workspace && ev.target.closest('[data-open-vision]')){
@@ -828,6 +895,11 @@ layer.addEventListener('click',ev=>{
  if(root.history?.state?.brandReturn)root.history.replaceState({layer:root.history.state.layer},'');
  if(!b||b.disabled||!page?.contains(b)||busy)return;
  const cmd=b.dataset.vAction,id=b.dataset.vId||'';
+ if(cmd==='order-up'||cmd==='order-down'){
+  const from=[...page.querySelectorAll('.fa-world-done')].indexOf(b.closest('.fa-world-done'));
+  moveService(id,from+(cmd==='order-up'?-1:1));return;
+ }
+ if(cmd==='quick-remove' && b.closest('.fa-world-done')){revealRow(null);changeService(id,'remove');return}
  if(stage==='offerings' && cmd==='review')reviewSection='pricing';
  /* Build 236: a pill in the row is her skin focus. A type she had picked stays only if that focus has it. */
  if(stage==='facialDiscovery' && cmd==='facial-focus'){
