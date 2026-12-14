@@ -7,7 +7,7 @@
      G.search(guide, { query, limit })            pure. { query, results[], hints[] }
        a result  { id, kind, chapter, badge, path[2], title, preview, image, scope, inPlan,
                    action: { kind, label, id, tab, pane }, quick: { kind, label, id, on } | null }
-       kind      service, treatment, menu, money, step, safety, place
+       kind      service, treatment, menu, money, step, answer, safety, place
        chapter   services (M1), menu (M2), money (M3), business, space, digital, vendors (M4 to M7, from the
                  roadmap's chapter numbers), safety
        action    what the row opens: open-service, view-cost, open-step, check-rules, open-menu, open-tab
@@ -18,6 +18,9 @@
    not found; the founder, December 4: "hidden if not needed")
      the six services and their treatments, her menu, every line of To open and Monthly (with the kinds she has not
      priced yet), every roadmap step, every Service Safety item, and a few places (To open, Profits, ...).
+     1.8.58: what she told a task (`answer`): every answered field the facts part gives, and every answer a task
+     sheet saved. The row's title is the question, its preview her answer, and it opens that task. Her own words are
+     only in the plan on her device, so only her device finds them.
      A need carries the names of the brands, systems and vendors the library lists for it, so "skinpen" finds the
      microneedling device and "glossgenius" the booking step.
 
@@ -41,7 +44,7 @@
   const STOP = new Set(['a', 'an', 'the', 'my', 'for', 'of', 'and', 'to', 'in', 'i', 'do', 'need', 'how', 'is', 'what', 'with', 'on']);
   const OWN_GROUPS = new Set(['devices', 'skincare', 'supplies']);
   const ALIAS_WEIGHT = 0.7, DIRECT_BONUS = 0.8;
-  const KIND_ORDER = { service: 0, money: 1, step: 2, safety: 3, treatment: 4, menu: 5, place: 6 };
+  const KIND_ORDER = { service: 0, money: 1, step: 2, answer: 2, safety: 3, treatment: 4, menu: 5, place: 6 };
   const KNOW = new WeakMap();          // a built guide -> { k, answers }, so G.search needs only the guide
   const INDEX = new WeakMap();         // a built guide -> its entries, built once
 
@@ -222,6 +225,28 @@
         quick: live ? { kind: 'this-week', label: i.week ? act.onWeek : act.thisWeek, id: i.id, on: !!i.week } : null,
         text: { title: i.title, words: d ? t.arr(d.options).map(o => o.label).join(' ') + ' ' + (d.need ? needWords.get(d.need) || '' : '') : '', body: [i.how, i.why, i.tileLabel].join(' ') } });
     });
+    // What she told a task (1.8.58). One row per answer; it opens the task it belongs to.
+    const taskOf = new Map(t.arr(t.obj(guide.roadmap).items).concat(t.arr(t.obj(guide.roadmap).records)).map(i => [i.id, i]));
+    const told = new Set();
+    const answer = (taskId, key, label, text) => {
+      const i = taskOf.get(taskId); if (!i || !label || !text || told.has(taskId + '/' + key)) return;
+      told.add(taskId + '/' + key);
+      const tileId = i.tile || 'business', tile = chapter(tileId);
+      push({ id: 'answer:' + taskId + ':' + key, kind: 'answer', chapter: tileId, path: [tile.label || i.tileLabel || '', i.title], title: label,
+        preview: text, image: art[tileId] || '', scope: '', inPlan: true,
+        action: { kind: 'open-step', label: act.openStep, id: taskId, tab: 'milestone', tile: tileId }, quick: null,
+        text: { title: label + ' ' + text, words: text, body: i.title } });
+    };
+    Object.values(t.obj(t.obj(guide.taskFacts).tasks)).forEach(v => {
+      t.arr(v.fields).filter(f => f.state === 'answered').forEach(f => answer(v.task, f.id, f.label, f.text));
+      t.arr(t.obj(v.records).items).forEach(r => t.arr(r.fields).filter(f => f.state === 'answered').forEach(f => answer(v.task, r.id + '.' + f.id, f.label, f.text)));
+    });
+    const fieldAnswers = new Set();
+    Object.values(t.obj(t.obj(guide.taskFacts).tasks)).forEach(v => t.arr(v.fields).forEach(f => { if (f.home === 'answer' && f.state === 'answered') fieldAnswers.add(v.task + '|' + f.text); }));
+    Object.keys(t.obj(t.obj(guide.roadmap).questionAnswers)).forEach(key => {
+      const a = guide.roadmap.questionAnswers[key], taskId = key.split('#')[0].split('@')[0];
+      if (a && a.state === 'answered' && a.answer && !fieldAnswers.has(taskId + '|' + a.answer)) answer(taskId, 'q.' + key.slice(taskId.length), a.label, a.answer);
+    });
     // Service Safety
     const safety = t.obj(guide.safety), creds = t.obj(safety.credentials), seen = new Set();
     const safetyItem = (item, where, image) => {
@@ -328,7 +353,7 @@
 
   G.extend({
     id: 'search',
-    needs: ['roadmap', 'profits', 'safety', 'desk'],
+    needs: ['roadmap', 'facts', 'profits', 'safety', 'desk'],
     gives: ['search'],
     validate: validate,
     read: read,

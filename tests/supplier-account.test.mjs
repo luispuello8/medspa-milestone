@@ -34,7 +34,7 @@ test('Yes, Pending and No are answers to the first supplier account step, one pe
   // It all survives a reload, and the plan format does not move.
   const back = reload(p);
   assert.deepEqual(answers(back), answers(p));
-  assert.equal(G.FORMAT, 17);
+  assert.equal(G.FORMAT, 18);
   // Like every task answer, it stays on her device: the shareable plan has only the follow-up's date.
   const shared = G.shareable(p).ext.roadmap;
   assert.equal(shared.questionAnswers, undefined);

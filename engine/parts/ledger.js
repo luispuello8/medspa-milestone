@@ -61,8 +61,23 @@
 
    WHAT IT SAVES (plan.ext.ledger), all optional
      costs: { '<cost or mine id>': { amount, kind: 'quote'|'allowance', on, payments: [{ id, amount, on }],
-              settled, na, activeOn, label, cadence, ring },
+              settled, na, activeOn, label, cadence, ring,
+              renewals: [{ id, amount, on }] },
               'need:<id>:monthly': { amount, kind, on, activeOn } }
+
+   RENEWALS (1.8.58, Build 281, plan format 18; the founder approved it for the test site on December 14, 2026)
+     A recurring cost may keep what renews under it: `renewals: [{ id, amount, on }]`. `id` names the bill (the task
+     that recorded it, or 'main'), `amount` is what one renewal costs and `on` is the next date; either may be unknown.
+     One line can hold several (two insurance policies are one Insurance line).
+     THE MONEY RULE: on a line billed by the year, the renewal amounts are what she plans for. Their sum is the line's
+     yearly figure, and what she paid so far stays a receipt (`money.verified.receipts`). Before this a first payment
+     took the place of the yearly price: $12 paid toward a $24 domain planned $1 a month. A line with no renewal
+     amount reads exactly as before. A renewal with a date is one event in her calendar (the calendar part), keyed
+     by the line and the renewal's id, so changing the date moves that one event.
+       line.renewals     [{ id, amount (null when unknown), on ('' when unknown) }], soonest first
+       line.renewalDue   the next renewal with a date, or null
+     G.setRenewal(plan, K, costId, { amount, on }, id)   saves or changes one. Leave a field out to keep it; give
+       '' or null to forget it. A renewal with neither is removed. Sending the same id again never adds a second.
 
    To extend: a new kind of cost is one record in guide.json `costs`. A new ring or a new origin is one line in
    guide.json `connect.ledger`. Neither needs a change in this file. */
@@ -83,7 +98,7 @@
   const PAYMENT_ID = /^[a-z0-9][a-z0-9:_-]{0,60}$/;
   const CADENCES = ['once', 'monthly', 'annual'];
   const ORIGINS = ['milestone', 'services', 'foundation', 'you'];
-  const MAX_MINE = 40, MAX_PAYMENTS = 12;
+  const MAX_MINE = 40, MAX_PAYMENTS = 12, MAX_RENEWALS = 6;
   const OVERLAPS = ['twoTools', 'alreadyHave', 'coveredCost'];
 
   /* ---------- her slice ---------- */
@@ -97,6 +112,20 @@
       const kept = { id: p.id, amount: value };
       if (t.isDate(p.on)) kept.on = p.on;
       out.push(kept);
+    });
+    return out;
+  }
+
+  /* What renews under a recurring cost: an id, and an amount, a date or both. */
+  function cleanRenewals(list, t) {
+    const out = [], seen = Object.create(null);
+    t.arr(list).slice(0, MAX_RENEWALS).forEach(raw => {
+      const r = t.obj(raw), value = t.amount(r.amount), kept = {};
+      if (typeof r.id !== 'string' || !PAYMENT_ID.test(r.id) || seen[r.id]) return;
+      if (value !== null && value > 0) kept.amount = value;
+      if (t.isDate(r.on)) kept.on = r.on;
+      if (!Object.keys(kept).length) return;
+      seen[r.id] = true; out.push(Object.assign({ id: r.id }, kept));
     });
     return out;
   }
@@ -118,6 +147,9 @@
       if (payments.length) { out.payments = payments; if (e.settled === true) out.settled = true; }
       if (e.na === true && !payments.length && !isNeed) { delete out.amount; delete out.kind; delete out.on; out.na = true; }
       if (t.isDate(e.activeOn)) out.activeOn = e.activeOn;
+      // 1.8.58: what renews under a recurring cost. A cost set aside, or a monthly line from her list, keeps none.
+      const renewals = isNeed || out.na ? [] : cleanRenewals(e.renewals, t);
+      if (renewals.length) out.renewals = renewals;
       if (isMine) {
         const label = t.words(e.label, 60);
         if (label) out.label = label;
@@ -229,6 +261,19 @@
     if (c.kind === 'estimate') return Object.assign(line, { amount: c.value, evidence: 'allowance', state: 'planned', remaining: c.value, checkedOn: (n.buy && n.buy.estimatedOn) || '' });
     if (c.kind === 'expired') return Object.assign(line, { note: 'quote-expired' });
     return Object.assign(line, { note: n.plan ? 'not-researched' : n.state === 'open' ? 'not-chosen' : 'needs-a-price' });
+  }
+
+  /* 1.8.58: what renews under a line, soonest first, and the Money rule for a line billed by the year (see RENEWALS
+     at the top). `line.amount` is still the yearly figure here; the caller turns it into a month. */
+  function withRenewals(line, entry, yearly, t, asOf) {
+    const list = t.arr(t.obj(entry).renewals).map(r => ({ id: r.id, amount: typeof r.amount === 'number' ? r.amount : null, on: r.on || '' }))
+      .sort((a, b) => (a.on || '9999') < (b.on || '9999') ? -1 : (a.on || '9999') > (b.on || '9999') ? 1 : a.id < b.id ? -1 : 1);
+    line.renewals = list;
+    line.renewalDue = list.find(r => r.on && (!t.isDate(asOf) || r.on >= asOf)) || list.find(r => r.on) || null;
+    const priced = list.filter(r => r.amount !== null);
+    if (!yearly || !priced.length || line.evidence === 'skipped') return line;
+    const sum = t.cents(priced.reduce((n, r) => n + r.amount, 0));
+    return Object.assign(line, { amount: sum, evidence: 'quote', state: 'planned', remaining: sum, note: 'renewal-price', byRenewal: true });
   }
 
   function totals(lines, t) {
@@ -348,7 +393,9 @@
       if (!fallback && def.estimate) fallback = { amount: def.estimate.amount, evidence: 'listed', source: def.estimate.source, sourceUrl: def.estimate.url, checkedOn: def.estimate.checkedOn };
       if (!entry && !fallback && def.core !== true) { more[once ? 'once' : 'monthly'].push({ id: def.id, label: def.title, cadence: def.cadence, ring: def.ring || '', tasks: t.arr(def.tasks).slice(), coveredBy: coveredBy(def) }); return; }
       const base = { id: def.id, need: '', cost: def.id, label: def.title, from: def.from || 'milestone', cadence: once ? 'once' : 'monthly', tasks: t.arr(def.tasks).slice(), services: [], refundable: def.refundable === true, job: def.job || '' };
-      const line = entryLine(base, entry, fallback, t, asOf), perMonth = line.perMonth === true;
+      const line = entryLine(base, entry, fallback, t, asOf);
+      if (!once) withRenewals(line, entry, def.cadence === 'annual', t, asOf);
+      const perMonth = line.perMonth === true && !line.byRenewal;
       delete line.perMonth;
       /* Her own quote, payment or "not for me" wins over the suite's number, and is kept. When the two differ, the row
          says so (`conflict`) instead of choosing quietly. */
@@ -372,6 +419,7 @@
       const e = slice[id], once = e.cadence === 'once';
       const line = entryLine({ id: id, need: '', cost: '', label: e.label || 'Your own cost', from: 'you', cadence: once ? 'once' : 'monthly', tasks: [], services: [], refundable: false, job: '' }, e, null, t, asOf);
       if (once) { setupLines.push(line); return; }
+      withRenewals(line, e, e.cadence === 'annual', t, asOf);
       line.ring = t.arr(cfg.rings).some(r => r.id === e.ring) ? e.ring : cfg.otherRing; line.per = e.cadence === 'annual' ? 'year' : 'month'; line.billed = line.amount;
       if (e.cadence === 'annual' && line.amount !== null) line.amount = t.cents(line.amount / 12);
       line.active = !!e.activeOn; line.activeOn = e.activeOn || '';
@@ -487,7 +535,8 @@
       if (!rows.length && original.evidence === 'paid' && line.cadence === 'once' && line.paid > 0)
         rows.push({id:line.id, amount:line.paid, on:buy.orderedOn || buy.receivedOn || '', ref:buy.ref || ''});
       rows.forEach(r => receiptRows.push(Object.assign({expense:line.id,label:line.label},r)));
-      if (rows.length) {
+      // 1.8.58: a line planned from its renewal amounts keeps that figure; what she paid is in the receipts above.
+      if (rows.length && !original.byRenewal) {
         const recent = rows.slice().sort((a,b)=>a.on.localeCompare(b.on)).pop();
         const billed = line.cadence === 'once' ? t.cents(rows.reduce((sum,r)=>sum+r.amount,0)) : recent.amount;
         line.amount = line.per === 'year' ? t.cents(billed/12) : billed;
@@ -576,6 +625,24 @@
     startCost(ctx, id, on) {
       const e = entryOf(ctx, id); if (!e) return;
       if (ctx.tools.isDate(on)) e.activeOn = on; else delete e.activeOn;
+    },
+    /* What renews under a recurring cost: G.setRenewal(plan, K, id, { amount, on }, renewalId). `renewalId` names the
+       bill ('main' when left out), so saving it again changes that one and never adds a second. A field left out is
+       kept; '' or null forgets it; a renewal left with neither is removed. A cost paid once has no renewal. */
+    setRenewal(ctx, id, patch, renewalId) {
+      const t = ctx.tools, p = t.obj(patch), key = renewalId === undefined || renewalId === '' ? 'main' : renewalId;
+      if (typeof key !== 'string' || !PAYMENT_ID.test(key) || NEED_MONTHLY_ID.test(String(id)) || ORDER_LINE_ID.test(String(id))) return;
+      const def = t.arr(ctx.knowledge.costs).find(c => c.id === id), mine = MINE_ID.test(String(id)) ? t.obj(ctx.slice.costs)[id] : null;
+      if (!(def ? def.cadence !== 'once' : mine && mine.cadence !== 'once')) return;
+      if (t.own(p, 'amount') && p.amount !== '' && p.amount !== null && !(t.amount(p.amount) > 0)) return;
+      if (t.own(p, 'on') && p.on !== '' && p.on !== null && !t.isDate(p.on)) return;
+      const e = entryOf(ctx, id); if (!e || e.na) return;
+      const list = t.arr(e.renewals).slice(), at = list.findIndex(r => r.id === key), next = Object.assign({ id: key }, at >= 0 ? list[at] : {});
+      if (t.own(p, 'amount')) { if (p.amount === '' || p.amount === null) delete next.amount; else next.amount = t.amount(p.amount); }
+      if (t.own(p, 'on')) { if (p.on === '' || p.on === null) delete next.on; else next.on = p.on; }
+      const keep = Object.keys(next).length > 1;
+      if (at >= 0) { if (keep) list[at] = next; else list.splice(at, 1); } else if (keep && list.length < MAX_RENEWALS) list.push(next); else return;
+      if (list.length) e.renewals = list; else { delete e.renewals; if (!Object.keys(e).length && !MINE_ID.test(String(id))) delete ctx.slice.costs[id]; }
     },
     /* A cost of her own: G.addCost(plan, K, { label, cadence, ring, amount, kind }, asOf). It takes the next free number. */
     addCost(ctx, input, asOf) {

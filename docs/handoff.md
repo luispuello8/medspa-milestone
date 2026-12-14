@@ -4684,3 +4684,31 @@ ChatGPT reviewed the proposed design (section "Proposed, not approved" above) an
 - **Existing plans and past payments stay.** Format 17 plans open unchanged in format 18. Nothing in `ledger.costs[*].payments` is rewritten.
 
 The five answer kinds stay (pick, words, money, date, yes or no). Still not approved by the founder in his own words, and still not built.
+
+## Build 281: saved task answers, renewals and searchable answers (Claude, 2026-12-14)
+
+**The founder's word.** He approved the saved-data design for the test site, with ChatGPT's four additions: "Proceed with the reusable saved-data architecture, plan format 18, renewal calculations, searchable answers and all four safeguards." Test only; the app and the website are not touched.
+
+**What is built.** Engine 1.8.58, guide 53, plan format 18. The reference is `docs/contracts/engine-parts.md`, section "Build 281". In short:
+
+- **A new part, `facts`** (`engine/parts/facts.js`, slice `plan.ext.facts`, gives `guide.taskFacts`). A task lists its fields in `knowledge/guide/guide.json` under `connect.facts.tasks`: five kinds (pick, words, money, date, yes or no), each with one home. Money fields write Money (`G.setCost`, `G.payCost`, `G.setRenewal`), a words field may be the answer the sheet already saves (`G.saveMilestoneAnswer`), a date may be a record's renewal (`G.setComply`), and the rest live in the new slice.
+- **One reader and one writer for a sheet:** `G.taskFacts(guide, taskId)` and `G.saveTaskFact(plan, K, taskId, fieldId, value, asOf, recordId)`. Records: `G.addTaskRecord`, `G.removeTaskRecord`, `G.chooseTaskRecord`.
+- **Renewals in Money:** `costs[id].renewals = [{ id, amount, on }]`, `G.setRenewal`. On a line billed by the year the renewal amounts are the yearly figure and payments stay receipts. A line with no renewal amount reads exactly as before (the test compares the old reading).
+- **Calendar:** one `renewal` event per renewal with a date. **Search:** a new result kind, `answer`.
+- **The four safeguards** are tested: more than one record per task, explicit completion (`done` in the guide; it never ticks a task), no double saves, old plans and past payments untouched.
+
+**ChatGPT, for the Insurance workspace.** The three insurance records (`comp:pro-liability`, `comp:malpractice`, `comp:business-liability`) have first definitions:
+
+- Quotes are records (up to 4): `insurer` (words), `yearly` (money), `limit` (words), `covers-menu` (yes or no). `G.chooseTaskRecord` marks one and sends its yearly price to the Insurance line in Money, named after the policy, so two policies add up on the one line and each keeps its own amount.
+- Policy fields: `policy-number` (words, device only), `starts-on` (date), `renews-on` (date, kept on the record on file, so the calendar event is the one that already exists), `paid` (money, one payment named after the task).
+- `done` is a chosen quote, the start date and the renewal date. `view.complete` tells the sheet; the sheet still marks the record on file with the write it uses today.
+- A quote she is weighing is not in Money. Unknown stays unknown.
+- The labels and the field list are a first draft: change them in `guide.json` as the screen needs, and tell me if a home is missing. `npm run guide:check` refuses a field with an unknown kind or home, an option with a price, or a link with no source and date.
+
+**For the domain sheet.** "Your web address" reads the answer the sheet already saves (`step:domain-pick`, question `prompt-2`), so what founders typed before is already there. "Where you bought it" is a pick with no options and `other` on. The founder's idea is to point her to a registrar ("GoDaddy or something"): the provider list with a link, a source and a checked date for each is yours to research; no prices unless checked and dated, and the sheet never says an address is available. Nothing in `public/companion/domain.js` changed in this build.
+
+**Coordination.** Shared files I touched: `knowledge/guide/guide.json` (one new block, `connect.facts`, and the id), `public/companion.html` (three version marks), `docs/contracts/engine-parts.md` (one table row, one new section at the end). Tests that pinned plan format 17 or the list of parts now say 18 and include `facts`.
+
+**Checked.** `npm test` 1,142 of 1,142 (15 new in `tests/connected-facts.test.mjs`). Audit trace 27 of 27. Guide, parts and release checks pass. Browser walks at 375 and 1280: `domain-early-279.cjs`, `domain-workspace.cjs`, `business-workspace.cjs`, `foundation-to-money.cjs`.
+
+**Not in this build.** The order fixes (room after space, payments after the booking tool) and one status for an expired record are next, as Build 282. The Money review rule and where the oversight question sits go to the founder as a picture first.

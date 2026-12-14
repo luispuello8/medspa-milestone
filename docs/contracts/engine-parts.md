@@ -67,6 +67,7 @@ A scoped fee or bill published through a cost definition's native `estimate` use
 
 **The device rule and what a line is (1.8.15, Build 103, the founder, December 4).** A machine she picked in Services is a wish and is counted nowhere. Once a finished treatment on her menu (status `ready`) uses it, it is on her opening list at its listed price, an estimate with its source and day: the catalog machine the treatment names in its uses, else, for a treatment whose kind needs a machine (Hydrodermabrasion needs `hydro`), the one machine she picked for that need or treatment. Two picks and none named is still a choice to make, and nothing is counted. A quote, an order or "I own this" takes over at once. The need says so with `viaMenu: true`, `menuOffering` (the treatment) and `menuProduct` (`{ id, record, price }`), present only then; `product` stays her planner choice. Every board line carries `item` `{ product, maker, kind, art, category, pick, promo, buy }`: the product she chose or the machine her menu uses (`pick` is `chosen`, `menu` or empty), its maker, the kind of purchase (the need's title), the picture kind (the need's `art` and the record's `category`, for the app's own type pictures, never a maker's photo), a listed promotional price below the counted one (`promo`), and `buy`: `one-time`, `first-order` (skincare and supplies) or empty (a fee or filing, a monthly bill, or something owned). A machine one treatment brings is `neededFor` that treatment only. Each group carries `chapter` `{ number, label }` (`01` Services, then the milestone chapters `04` to `07`) or null, and To open's `services` group carries `parts[]` `{ key, label, kind, total, estimated, lines[] }`: one per treatment that brings a machine of its own (`kind: 'treatment'`, key the offering id), then one per service for what its treatments share (`kind: 'service'`, key `service:<id>`), each added up by the engine.
 | `roadmap` | `engine/parts/roadmap.js` | `roadmap`, `tiles`, `recommended`, `completedSteps`, `feasibility` | `plan.ext.roadmap` | ledger |
+| `facts` | `engine/parts/facts.js` | `taskFacts` | `plan.ext.facts`: what she told a task, as named answers (Build 281) | ledger, roadmap |
 | `profits` | `engine/parts/profits.js` | `money.board` | nothing | ledger, visit, roadmap |
 | `desk` | `engine/parts/desk.js` | `desk`, `pace` | nothing | roadmap |
 | `safety` | `engine/parts/safety.js` | `safety` | `plan.ext.safety` | roadmap |
@@ -1118,3 +1119,63 @@ Build 227 uses engine 1.8.50, guide 50, library 19 and plan format 15. Nothing n
 - **`quick` on a treatment.** A treatment in the guide may say `quick: false`. `vision.services[].treatments[].quick` is then false, and her menu's Quick add row leaves that name out unless she already chose it. The treatment stays in the library with its needs, prices and add-on ideas. Today `trt:led` (an add-on) and `trt:microdermabrasion` (exploration only) say it. A value that is not true or false fails `G.validateKnowledge`.
 - **Names.** `trt:acne` is "Acne facial", `trt:hydro` is "Hydro facial", `trt:dermaplaning` is "Dermaplane facial". `trt:anti-aging` ("Anti-aging facial") is new: we have not researched what it needs, so it carries no needs and no prices, and its picture is the Facials scene until one of our own is reviewed.
 - **The Services candle** (section 3.7): lit only while her saved vision is still complete. On December 11 the founder removed every product from a lit vision and My Road still said Completed: "all these cards need to be attached to real outcomes".
+
+## Build 281: saved task answers, renewals and searchable answers
+
+Build 281 uses engine 1.8.58, guide 53 and plan format 18. The founder approved the saved data for the test site on December 14, 2026. A plan is level 18 only once she has saved a task answer in the new slice or a renewal; every older plan keeps its level and reads as it did.
+
+**Why.** Each workspace sheet had begun to keep its own answers in its own way. From here a task's answers are named in the guide and saved through one door, so Insurance, Suite rental, Vendors and the rest of the 73 tasks save, read, finish and search the same way.
+
+### The `facts` part: `guide.taskFacts`
+
+A task (a step, a decision or a record on file) may list **fields** in `knowledge/guide/guide.json` under `connect.facts.tasks`. A field has an id, a label, one of five kinds (`pick`, `words`, `money`, `date`, `yesno`) and **one home**. An answer is never copied to a second place.
+
+| Home in the guide | Where the answer is kept | Written with |
+| --- | --- | --- |
+| none | `plan.ext.facts` | the part's own write |
+| `{ "answer": "<question id>" }` | the answer the task's sheet already saves (`roadmap.questionAnswers`) | `G.saveMilestoneAnswer` |
+| `{ "cost": "cost:<id>", "as": "quote" }` | her number on that Money line | `G.setCost` |
+| `{ "cost": "cost:<id>", "as": "payment" }` | one payment toward it, named after the task | `G.payCost` |
+| `{ "cost": "cost:<id>", "as": "renewal" }` / `"renewalOn"` | what renews under the line, named after the task | `G.setRenewal` |
+| `{ "comply": "comp:<id>", "as": "renews" }` | the renewal date of that record on file | `G.setComply` |
+| `{ "step": true }` | the step itself: yes marks it done | `G.setStep` |
+
+**Reading.** `guide.taskFacts` is `{ tasks: { '<task id>': view }, list[], answered }`, with only the tasks in her plan. `G.taskFacts(guide, taskId)` gives one view, or null:
+
+- `fields[]`: `{ id, kind, label, hint, value, text, state, home, options[], other, next }`. `value` is the answer as saved (null when open). `text` is the answer in words a screen or search can show: the option's label, `$24`, the day as saved, `Yes` or `No`. `state` is `answered` or `open`. `home` is `facts`, `answer`, `money`, `record` or `step`. `next` is true on the first open field.
+- `options[]` (a pick): `{ id, label, link, source, checkedOn }` from the guide. An option with a link says where it was read and on which day. An option never carries a price, and the validator refuses one that does. `other: true` lets her name something that is not on the list, in her own words.
+- `records`: null, or `{ label, max, canAdd, chosen, needsChoice, items[{ id, chosen, fields[], answered }] }` when the task keeps the same few fields more than once (two quotes, two suites).
+- `done[]`, `missing[]`, `complete`: the guide says which fields finish the task (`done`, with `choice` when a record has to be chosen). `complete` is true when none is missing. **It never ticks the task.** Finishing stays her tap, through the write the sheet already uses.
+
+**Writing.** Each returns a new plan. A value that does not fit its kind, an unknown task or an unknown field changes nothing.
+
+- `G.saveTaskFact(plan, K, taskId, fieldId, value, asOf, recordId)` sends one answer to its home. `''` or `null` forgets it. A pick that allows `other` takes `{ option: 'other', words: '...' }`. With `recordId` it saves a field of that record and makes the record when it is not there yet.
+- `G.addTaskRecord(plan, K, taskId, recordId)`, `G.removeTaskRecord(plan, K, taskId, recordId)`, `G.chooseTaskRecord(plan, K, taskId, recordId, asOf)`. When the guide names a cost for the choice (`records.choose`), the chosen record's amount goes to Money: as her quote, or as what renews under the line.
+- The part's own writes are `G.setFact(plan, K, taskId, fieldId, value, recordId)`, `G.addFactRecord(plan, K, taskId, recordId)`, `G.removeFactRecord(plan, K, taskId, recordId)` and `G.chooseFactRecord(plan, K, taskId, recordId)`. A screen uses the four above; these keep only what has its home in the slice.
+
+**The four safeguards.**
+
+1. **More than one record per task.** `records` in the guide, up to `max` (8 at most). Each has an id she or the screen gives (`r1`, `suite-a`).
+2. **Explicit completion.** `done` in the guide. Nothing is inferred from a payment or a note.
+3. **No double saves.** A field has one home, so saving it twice is one answer. A record id that is already there adds nothing. A payment is named after its task, so a second tap, a retry or a correction is the same payment.
+4. **Old plans and past payments stay.** Nothing is migrated or rewritten. A payment made before this build keeps its id and its place in `money.verified.receipts`.
+
+**What leaves her device.** `words` (her own words, and what she typed for "other") never do. Option ids, numbers, days and yes or no may. An answer whose home is somewhere else follows that home's rule: a milestone answer stays on her device, a Money amount is shareable.
+
+**The first definitions** are the two web address tasks (`step:domain-pick`, `step:domain-buy`) and the three insurance records (`comp:pro-liability`, `comp:malpractice`, `comp:business-liability`). "Where you bought it" is a pick with no options yet and `other` on: the list of registrars and their sources is ChatGPT's to research. The labels are plain first drafts and are ChatGPT's to refine with each workspace.
+
+### Renewals in Money (the `ledger` part)
+
+A recurring cost may keep what renews under it: `plan.ext.ledger.costs[id].renewals = [{ id, amount, on }]`. `id` names the bill (the task that recorded it, or `main`), so one line can hold several: two insurance policies are one Insurance line.
+
+- `G.setRenewal(plan, K, costId, { amount, on }, renewalId)` saves or changes one. A field left out is kept, `''` or `null` forgets it, and a renewal left with neither is removed. A cost paid once, a monthly line from her list and an opening order have no renewal.
+- A Money line carries `renewals[]` (`{ id, amount, on }`, soonest first, `amount` null and `on` '' when unknown) and `renewalDue` (the next one with a date, or null).
+- **The Money rule.** On a line billed by the year, the renewal amounts are what she plans for: their sum is the yearly figure (`billed`), `amount` is that divided by twelve, `evidence` is `quote` and `note` is `renewal-price`. What she paid so far stays a receipt in `money.verified.receipts`. Before this build a first payment took the place of the yearly price: $12 paid toward a $24 domain planned $1 a month, and changing the quote changed nothing. A line with no renewal amount reads exactly as before, on `money.monthly`, `money.verified` and `money.board`.
+
+### One event per renewal (the `calendar` part)
+
+A renewal with a date is one `renewal` event. Its `uid` is made from the Money line and the renewal's id, so a new date moves the same event. `ref` is the Money line (`cost:domain`). A line she set aside has none. Records on file keep the renewal events they had.
+
+### Search finds her answers (the `search` part)
+
+`G.search` gives a new kind of result, `answer`: one row per answered field and per answer a task sheet saved. `title` is the question, `preview` her answer, and `action` is `open-step` for the task it belongs to. Her own words are only in the plan on her device, so only her device finds them. Nothing new is saved for search.

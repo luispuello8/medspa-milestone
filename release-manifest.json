@@ -16,6 +16,30 @@
   },
   "builds": [
     {
+      "build": 281,
+      "date": "2026-12-14",
+      "by": "Claude",
+      "engine": "1.8.58",
+      "guide": "2026-12-14.guide.53",
+      "library": "2026-12-12.library.20",
+      "title": "The app can remember what you tell each task",
+      "review": "founder",
+      "whatsNew": [
+        "The engine can now keep named answers for a task: a pick, your own words, an amount, a date, or yes or no. The screens that use it come next, starting with Insurance.",
+        "A yearly bill can keep its renewal price and date. Money then plans from the renewal price, and what you paid stays a receipt.",
+        "A renewal date is one event in your calendar. Search can find an answer you saved."
+      ],
+      "known": [
+        "Nothing looks different on the screens yet. This build is the part underneath.",
+        "The list of places to buy a web address is not in yet. You can type the name yourself.",
+        "This build is on the test site only."
+      ],
+      "toTest": [
+        "Open the app. Today, My Road, Money and the domain sheet work as before.",
+        "In Money, a yearly cost you already paid still shows the same number as before."
+      ]
+    },
+    {
       "build": 280,
       "date": "2026-12-14",
       "by": "Claude",

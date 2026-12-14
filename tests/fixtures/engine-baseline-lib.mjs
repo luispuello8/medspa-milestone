@@ -43,7 +43,9 @@ export const NEW_BRANCHES_1_8_0 = ['parts', 'roadmap', 'tiles', 'recommended', '
   // Added by 1.8.52 (Build 240): the suggested everyday supplies and her ticks, given by the supplies part.
   'supplyList',
   // Added by 1.8.54 (Build 250): her opening orders, one per skincare brand, given by the inventory part.
-  'openingOrders'];
+  'openingOrders',
+  // Added by 1.8.58 (Build 281): what she told a task, as named answers, given by the facts part.
+  'taskFacts'];
 
 export function withoutNew(value, drop = NEW_IN_1_7_5, branches = NEW_BRANCHES_1_8_0, path = '') {
   if (Array.isArray(value)) return value.map(v => withoutNew(v, drop, branches, path + '[]'));

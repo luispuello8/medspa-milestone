@@ -188,7 +188,7 @@ test('plan format 17 only once she gives a budget, adds an order or pays toward 
   assert.equal(edit(p, SKIN_SCRIPT, { manual: true }).v, 17);
   assert.equal(pay(p, FR, 10).v, 17);
   assert.equal(edit(p, FR, { confirmedPrice: 950 }).v, p.v, "the supplier's quote was already kept before Build 250");
-  assert.equal(G.newer({ ...pay(p, FR, 10), v: 18 }), true);
+  assert.equal(G.newer({ ...pay(p, FR, 10), v: G.FORMAT + 1 }), true, 'a plan from a later format is newer (format 18 came with Build 281)');
 });
 
 test('an order placed for her whole skincare line before Build 250 still counts her products once', () => {

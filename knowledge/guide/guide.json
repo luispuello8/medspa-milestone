@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-12-14.guide.52",
+  "id": "2026-12-14.guide.53",
   "reviewBy": "2027-05-29",
   "moneyExamples": {
     "facial": {
@@ -4769,6 +4769,299 @@
         {
           "id": "roadmap",
           "title": "Tech and launch roadmap"
+        }
+      ]
+    },
+    "facts": {
+      "tasks": [
+        {
+          "task": "step:domain-pick",
+          "fields": [
+            {
+              "id": "address",
+              "kind": "words",
+              "label": "Your web address",
+              "home": {
+                "answer": "prompt-2"
+              }
+            }
+          ],
+          "done": [
+            "address"
+          ]
+        },
+        {
+          "task": "step:domain-buy",
+          "fields": [
+            {
+              "id": "registrar",
+              "kind": "pick",
+              "label": "Where you bought it",
+              "options": [],
+              "other": true
+            },
+            {
+              "id": "own-login",
+              "kind": "yesno",
+              "label": "Bought in your own name, with your own login"
+            },
+            {
+              "id": "yearly-price",
+              "kind": "money",
+              "label": "Yearly price",
+              "home": {
+                "cost": "cost:domain",
+                "as": "quote"
+              }
+            },
+            {
+              "id": "first-payment",
+              "kind": "money",
+              "label": "What you paid today",
+              "home": {
+                "cost": "cost:domain",
+                "as": "payment"
+              }
+            },
+            {
+              "id": "renewal-price",
+              "kind": "money",
+              "label": "Price when it renews",
+              "hint": "The first year is often cheaper. Use the renewal price on your receipt.",
+              "home": {
+                "cost": "cost:domain",
+                "as": "renewal"
+              }
+            },
+            {
+              "id": "renews-on",
+              "kind": "date",
+              "label": "Renews on",
+              "home": {
+                "cost": "cost:domain",
+                "as": "renewalOn"
+              }
+            },
+            {
+              "id": "auto-renew",
+              "kind": "yesno",
+              "label": "Auto-renew is on"
+            }
+          ],
+          "done": [
+            "own-login",
+            "renews-on"
+          ]
+        },
+        {
+          "task": "comp:pro-liability",
+          "fields": [
+            {
+              "id": "policy-number",
+              "kind": "words",
+              "label": "Policy number"
+            },
+            {
+              "id": "starts-on",
+              "kind": "date",
+              "label": "Coverage starts"
+            },
+            {
+              "id": "renews-on",
+              "kind": "date",
+              "label": "Renews on",
+              "home": {
+                "comply": "comp:pro-liability",
+                "as": "renews"
+              }
+            },
+            {
+              "id": "paid",
+              "kind": "money",
+              "label": "What you paid",
+              "home": {
+                "cost": "cost:insurance",
+                "as": "payment"
+              }
+            }
+          ],
+          "records": {
+            "label": "Quote",
+            "max": 4,
+            "fields": [
+              {
+                "id": "insurer",
+                "kind": "words",
+                "label": "Insurance company"
+              },
+              {
+                "id": "yearly",
+                "kind": "money",
+                "label": "Yearly price"
+              },
+              {
+                "id": "limit",
+                "kind": "words",
+                "label": "Coverage limit",
+                "hint": "The limit written on the quote."
+              },
+              {
+                "id": "covers-menu",
+                "kind": "yesno",
+                "label": "They said it covers every service you plan to offer"
+              }
+            ],
+            "choose": {
+              "cost": "cost:insurance",
+              "as": "renewal",
+              "amount": "yearly"
+            }
+          },
+          "done": [
+            "choice",
+            "starts-on",
+            "renews-on"
+          ]
+        },
+        {
+          "task": "comp:malpractice",
+          "fields": [
+            {
+              "id": "policy-number",
+              "kind": "words",
+              "label": "Policy number"
+            },
+            {
+              "id": "starts-on",
+              "kind": "date",
+              "label": "Coverage starts"
+            },
+            {
+              "id": "renews-on",
+              "kind": "date",
+              "label": "Renews on",
+              "home": {
+                "comply": "comp:malpractice",
+                "as": "renews"
+              }
+            },
+            {
+              "id": "paid",
+              "kind": "money",
+              "label": "What you paid",
+              "home": {
+                "cost": "cost:insurance",
+                "as": "payment"
+              }
+            }
+          ],
+          "records": {
+            "label": "Quote",
+            "max": 4,
+            "fields": [
+              {
+                "id": "insurer",
+                "kind": "words",
+                "label": "Insurance company"
+              },
+              {
+                "id": "yearly",
+                "kind": "money",
+                "label": "Yearly price"
+              },
+              {
+                "id": "limit",
+                "kind": "words",
+                "label": "Coverage limit",
+                "hint": "The limit written on the quote."
+              },
+              {
+                "id": "covers-menu",
+                "kind": "yesno",
+                "label": "They said it covers every service you plan to offer"
+              }
+            ],
+            "choose": {
+              "cost": "cost:insurance",
+              "as": "renewal",
+              "amount": "yearly"
+            }
+          },
+          "done": [
+            "choice",
+            "starts-on",
+            "renews-on"
+          ]
+        },
+        {
+          "task": "comp:business-liability",
+          "fields": [
+            {
+              "id": "policy-number",
+              "kind": "words",
+              "label": "Policy number"
+            },
+            {
+              "id": "starts-on",
+              "kind": "date",
+              "label": "Coverage starts"
+            },
+            {
+              "id": "renews-on",
+              "kind": "date",
+              "label": "Renews on",
+              "home": {
+                "comply": "comp:business-liability",
+                "as": "renews"
+              }
+            },
+            {
+              "id": "paid",
+              "kind": "money",
+              "label": "What you paid",
+              "home": {
+                "cost": "cost:insurance",
+                "as": "payment"
+              }
+            }
+          ],
+          "records": {
+            "label": "Quote",
+            "max": 4,
+            "fields": [
+              {
+                "id": "insurer",
+                "kind": "words",
+                "label": "Insurance company"
+              },
+              {
+                "id": "yearly",
+                "kind": "money",
+                "label": "Yearly price"
+              },
+              {
+                "id": "limit",
+                "kind": "words",
+                "label": "Coverage limit",
+                "hint": "The limit written on the quote."
+              },
+              {
+                "id": "covers-menu",
+                "kind": "yesno",
+                "label": "They said it covers every service you plan to offer"
+              }
+            ],
+            "choose": {
+              "cost": "cost:insurance",
+              "as": "renewal",
+              "amount": "yearly"
+            }
+          },
+          "done": [
+            "choice",
+            "starts-on",
+            "renews-on"
+          ]
         }
       ]
     },

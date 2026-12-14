@@ -12,7 +12,9 @@
        'week'      a step she put on a week of her desk without a day: it spans that week, Monday to Sunday, titled
                    "This week: ...". She committed to a week, so the event does not pretend she chose a day
        'wait'      the day someone told her a wait would end ("Check on: ..."), from the days SHE entered
-       'renewal'   something on file that renews
+       'renewal'   something on file that renews, and (1.8.58) what renews under a Money line: a domain, a policy.
+                   One event per renewal, named by the line and the renewal, so a new date moves the same event;
+                   `ref` is the Money line ('cost:domain')
        'opening'   her opening day
        'delivery'  the day a purchase she ordered is expected (its `eta`), until she marks it received; `ref` is the need
        'callback'  a follow-up she set: the day she will chase an answer, one event per task and party; `key` is that follow-up's key, `ref` the task
@@ -54,6 +56,10 @@
       if (i.wait && i.wait.expectedBy) add(i.id + '-wait', i.id, 'wait', i.wait.expectedBy, 'Check on: ' + i.title, i.wait.label);
     });
     t.arr(guide.comply).forEach(row => { if (row.status === 'onfile' && row.renews) add(row.id + '-renewal', row.id, 'renewal', row.renews, 'Renew: ' + row.title, ''); });
+    // 1.8.58: what renews under a Money line (the ledger part keeps it). A line she set aside has none.
+    Object.values(t.obj(t.obj(guide.money).expenses)).forEach(line => t.arr(line.renewals).forEach(r => {
+      if (t.isDate(r.on) && line.evidence !== 'skipped') add(line.id + (r.id === 'main' ? '' : '.' + r.id) + '-renewal', line.id, 'renewal', r.on, /renew/i.test(line.label) ? line.label : 'Renew: ' + line.label, '');
+    }));
     // A purchase she ordered, on the day it is expected. Today's cards come and go; this date stays until it arrives.
     t.arr(t.obj(guide.shop).needs).filter(n => n.buy && n.buy.status === 'ordered' && t.isDate(n.buy.eta)).forEach(n => {
       const rec = n.product && n.product.record;
@@ -86,7 +92,7 @@
     return out.join('\r\n') + '\r\n';
   }
 
-  G.extend({ id: 'calendar', needs: ['roadmap'], gives: ['calendar'], read: read,
+  G.extend({ id: 'calendar', needs: ['ledger', 'roadmap'], gives: ['calendar'], read: read,
     clean(raw,t){const confirmed={};for(const [id,value] of Object.entries(t.obj(t.obj(raw).confirmed)).slice(0,200)) {
       if(/^(step|dec|req):[a-z0-9-]+$/.test(id) && typeof value==='string' && value.length===21 && value.split('/').every(t.isDate)) confirmed[id]=value;
     }return Object.keys(confirmed).length?{confirmed}:null;},
