@@ -164,6 +164,34 @@ into this list.
 
 ## Log
 
+**December 13, 2026, Claude, Build 258 deployed, review of draft PR #125.** Build 258 (ChatGPT, PR #126) is live on
+test from the local release environment: commit bc416a8, tag `test-build-258`, engine 1.8.56 unchanged. Checked before
+the deploy: `node --check`, 1,070 tests, release, guide and parts checks, `tests/browser/start-output.cjs` at 320, 375,
+390 and 1280 px in Edge, and a walk of the deployed /start#take-home (9 chapters, 15 designs, test Stripe link, no page
+errors, no failed requests). The copy matches the app: the Binder has these nine chapters, the Field Kit has 15 designs
+and saves PDF and PNG, every sample is marked "Design sample / Fictional business". No em dashes.
+
+PR #125 (Meta Pixel, `chatgpt/meta-sales-consent` at 73b35ee) is NOT merged. Its own checks pass here (7 purchase tests,
+`tests/browser/ad-measurement.cjs` in Edge). Findings, most important first:
+
+1. **The ad click never reaches the Pixel.** The frame is sandboxed with an opaque origin, has no referrer and is always
+   loaded as `/ad-events` with no query. So the Pixel cannot read `fbclid` and cannot set or read `_fbp`/`_fbc`
+   (`document.cookie` throws in an opaque-origin frame). Meta may count the events but has little to tie a Purchase to
+   the ad that brought the visitor, above all in the Instagram in-app browser. Not proven either way: no live event has
+   been seen. Proposed: the host page passes only the `fbclid` value (after opt-in) to the frame, or the Purchase goes
+   through the Conversions API with `fbc` and the same event id. Prove it in Meta's Test Events before any ad spend.
+2. **It cannot be proven before the website is live.** `ad-choice.js` runs only on `https://medspamilestone.com`, where
+   /start and /privacy return 404 today. Proposed: a switch for test that sends only with a Meta test event code.
+3. **The permission box covers the first screen on a phone.** At 390 px it sits over the logo and the whole headline
+   (box 351 x 255 at the top). Proposed: a slim strip at the bottom of the screen, brand fonts, shorter words. Whether
+   to ask first or to measure with an opt-out is the founder's decision.
+4. **The paid amount is checked as exactly 8900 cents**, in the draft (`adReceipt`) and already in the webhook on test
+   (`o.amount_total !== c.amount` returns "Ignored"). If Stripe Tax adds tax on top of $89, a taxed buyer pays and gets
+   no access. The founder's sales tax answer is still open; settle it before live payments.
+5. `public/privacy.html` in the draft drops "We don't sell your personal information" and the opt-out wording. That is
+   a legal statement: keep the draft wording out of test until the founder confirms it with the other open policy
+   facts (effective date, mailing address, retention periods, governing state are still placeholders).
+
 **December 13, 2026, Claude, Build 257.** Engine 1.8.56 (inventory part, `visionLines`): a skincare product she picked
 in Services (`interested`) makes its brand's opening order appear in Money with no figure. No total changes, nothing
 new saved. By the founder's request: "if I picked a skin line it needs to be included, pricing later".
