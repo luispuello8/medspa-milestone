@@ -133,7 +133,7 @@
       const answers=ui.G.hasMilestoneQuestions(i.id)?ui.G.milestoneAnswers(g,i.id)?.questions:[];
       const next=answers?.find(q=>q.active && q.state==='open');
       const provider=i.id==='comp:waste' && answers?.find(q=>q.id==='prompt-1' && q.state==='answered');
-      const status=i.done?'On file':i.skipped?'Does not apply':provider?'Pickup provider: '+provider.answer:(next?.text || 'To confirm');
+      const status=i.skipped?'Does not apply':i.expired?'On file · expired · renewal needed':i.done?'On file':provider?'Pickup provider: '+provider.answer:(next?.text || 'To confirm');
       return '<button type="button" class="ss-row" data-cx="safetyItem" data-id="'+esc(i.id)+'"><span><strong>'+esc(i.title)+'</strong><small>'+esc(status)+'</small></span><span class="oi-edit">View</span></button>';
     }
     const groups=new Map();
@@ -143,7 +143,7 @@
       groups.get(label).push(i);
     }
     const unresolved=[...groups].map(([label,items])=>{
-      const rows=items.filter(i=>!i.done&&!i.skipped);
+      const rows=items.filter(i=>(!i.done||i.expired)&&!i.skipped);
       if(!rows.length)return '';
       return '<section class="ss-group"><h3>'+esc(label)+'</h3>'+rows.slice(0,3).map(row).join('')+(rows.length>3?'<details class="ss-more"><summary>See '+(rows.length-3)+' more</summary>'+rows.slice(3).map(row).join('')+'</details>':'')+'</section>';
     }).join('');

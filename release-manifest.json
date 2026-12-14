@@ -16,6 +16,101 @@
   },
   "builds": [
     {
+      "build": 258,
+      "date": "2026-12-13",
+      "by": "ChatGPT",
+      "engine": "1.8.56",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "See what you take away for $89",
+      "review": "founder",
+      "whatsNew": [
+        "On the sales page, open a sample binder and explore nine chapters. Preview all 15 Field Kit designs, including the price list, gift certificate and thank-you card."
+      ],
+      "known": [
+        "Examples use fictional details. Test checkout only. The public website and app are unchanged."
+      ],
+      "toTest": [
+        "Visit /start#take-home on your phone. Open My Financial Plan and return to Contents. Preview the price list, browse the designs and close the preview. Check that the $89 button leads to Stripe test mode."
+      ]
+    },
+    {
+      "build": 257,
+      "date": "2026-12-13",
+      "by": "Claude",
+      "engine": "1.8.56",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "A skincare line you pick shows in Money",
+      "review": "founder",
+      "whatsNew": [
+        "When you pick a product from a skincare line in Services, that brand's opening order now shows in Money, To open, under Professional skincare. It has no price yet. You add it when you know it.",
+        "Before, the line only showed after you used the product in a treatment on My Menu.",
+        "Your total does not change. The count of amounts to add goes up by one for each line.",
+        "No new saved fields."
+      ],
+      "known": [
+        "Not checked on a real phone.",
+        "A product you only picked is not listed inside the order yet. It joins the order when you use it in a treatment on My Menu."
+      ],
+      "toTest": [
+        "Services: add Facials, tap a skincare line and tap + on one product. Open Money, To open. Professional skincare should show that brand's opening order with Add amount."
+      ]
+    },
+    {
+      "build": 256,
+      "date": "2026-12-13",
+      "by": "Claude",
+      "engine": "1.8.55",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "A pick goes into the bar, and a slimmer tip",
+      "review": "founder",
+      "whatsNew": [
+        "Services: when you add a service, a small dot travels from the + into the Personalize my services bar. The message that covered the bar is gone.",
+        "The bar says what was added, then asks: Done? Tap here to continue. Ember gives a small hop.",
+        "Services: the tip from Ember at the top is a slim strip now, with fewer words and a small × to close it.",
+        "No engine change and no new saved fields."
+      ],
+      "known": [
+        "Not checked on a real phone."
+      ],
+      "toTest": [
+        "Open Services and tap + on a service. Watch the dot go into the bar. The bar should say it was added, then Done? Tap here to continue.",
+        "Open Services as a new founder. The tip under the title should be one small strip, about two lines on a phone."
+      ]
+    },
+    {
+      "build": 255,
+      "date": "2026-12-13",
+      "by": "Claude and ChatGPT",
+      "engine": "1.8.55",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "One order, counted once: the audit fixes",
+      "review": "founder",
+      "whatsNew": [
+        "Place your first order: the order total now goes to that brand's opening order in Money. Before, it made a second line for the whole skincare, so one $920 order was counted twice.",
+        "First order terms: the total a supplier quotes goes to the same brand order, for the same reason.",
+        "A deposit on an order with no total keeps the order marked as needing an amount. Part payments that add up to a budget no longer mark the order paid.",
+        "Receive and check your first order: the products of a placed order are listed and checked in one at a time. Before, the step could finish while every product still read Still needed.",
+        "Binder: monthly costs and break-even now match Money (the same total, marked est. when an estimate is in it). Each brand order has its own line, and a product inside an order says which order it is in.",
+        "Privacy: a skincare line she typed herself leaves her device as a number. Before, her words could be read back from its id in the online copy.",
+        "From ChatGPT (PR 120): equal service cards, clearer Add controls in inventory and supplies, expired records shown as renewal needed, and a 27-check plan trace that now runs with the tests."
+      ],
+      "known": [
+        "Not checked on a real phone.",
+        "A menu with two skincare brands shows two total boxes on Place your first order, one per brand.",
+        "The Binder PDF was not opened page by page in this build.",
+        "The older browser walks that failed on 253 and 254 are not classified yet."
+      ],
+      "toTest": [
+        "Money, To open: give a brand order a budget, then open Place your first order on My Road. Type the order total and tap Yes. Money should show one line for that brand, not two.",
+        "Open Receive and check your first order. Tap Arrived on one product. It should show the day, and the other products stay On order.",
+        "Open the Binder, My Financial Plan. Monthly costs should be the same number as Money, Monthly."
+      ]
+    },
+    {
       "build": 254,
       "date": "2026-12-13",
       "by": "Claude",

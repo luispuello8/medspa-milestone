@@ -82,8 +82,8 @@
     /* One line a record, in the words Safety uses for the same record. Listed once each by the engine; `seen` guards a repeat. */
     const recordLines = list => {
       const seen = Object.create(null), mine = arr(list).filter(r => r && r.id && !seen[r.id] && (seen[r.id] = true));
-      return mine.map(r => ({ id: r.id, done: !!r.done && !r.skipped, skipped: !!r.skipped, label: r.title,
-        value: r.skipped ? 'Does not apply' : r.done ? 'On file' + (r.renews ? ' · renews ' + date(r.renews) : '') + (r.expired ? ' · expired' : r.dueSoon ? ' · renews soon' : '') : 'To confirm' }));
+      return mine.map(r => ({ id: r.id, done: !!r.done && !r.skipped && !r.expired, skipped: !!r.skipped, expired: !!r.expired && !r.skipped, label: r.title,
+        value: r.skipped ? 'Does not apply' : r.expired ? 'On file · expired'+(r.renews ? ' '+date(r.renews) : '')+' · renewal needed' : r.done ? 'On file' + (r.renews ? ' · renews ' + date(r.renews) : '') + (r.dueSoon ? ' · renews soon' : '') : 'To confirm' }));
     };
     const toConfirm = list => list.filter(l => !l.done && !l.skipped).length;
 
@@ -95,9 +95,12 @@
     /* The engine lists each opening item's cost after the totals, one line per item, in the same order as its
        "Opening essentials" list. Here the totals lead and the item costs fold away under them. */
     const money = part(2, p => {
-      const all = lines('money'), each = arr(obj(by.inventory).lines), tail = all.slice(all.length - each.length);
-      const split = each.length > 0 && tail.length === each.length && tail.every((l, at) => l.label === each[at].label);
-      p.lines = split ? all.slice(0, all.length - each.length) : all;
+      /* Build 255: the engine marks its item-by-item lines (`detail`): each item, then one line per brand opening
+         order. They fold away as written. An engine that does not mark them is read the old way, by the item names. */
+      const all = lines('money'), each = arr(obj(by.inventory).lines), marked = arr(obj(by.money).lines).findIndex(l => l && l.detail);
+      const from = marked > 0 ? marked : all.length - each.length, tail = all.slice(from);
+      const split = marked > 0 || (each.length > 0 && tail.length === each.length && tail.every((l, at) => l.label === each[at].label));
+      p.lines = split ? all.slice(0, from) : all;
       if (split) p.more = { label: 'Cost of each item', lines: tail };
       p.open = open('money'); answered(p);
       /* The names behind the engine's "12 startup costs still need an amount". Names only: no amount is read here. */
@@ -133,9 +136,16 @@
     const records = part(5, p => {
       p.lines = recordLines(obj(c.general).items);
       const todo = toConfirm(p.lines), counted = p.lines.filter(l => !l.skipped).length, onFile = p.lines.filter(l => l.done).length;
+      const expired=p.lines.filter(l=>l.expired).length, other=todo-expired;
       if (!p.lines.length) p.open.push('Your practice records');
-      else if (todo) p.open.push(plural(todo, 'record', 'records') + ' to confirm');
-      if (p.lines.length) { p.state = todo ? onFile + ' of ' + counted + ' on file' : 'All on file ✓'; p.ok = !todo; }
+      else {
+        if(expired)p.open.push(plural(expired,'record','records')+' need renewal');
+        if(other)p.open.push(plural(other,'record','records')+' to confirm');
+      }
+      if (p.lines.length) {
+        p.state = expired ? expired+' renewal'+(expired===1?'':'s')+' needed'+(other?' · '+other+' to confirm':'') : todo ? onFile + ' of ' + counted + ' on file' : 'All on file ✓';
+        p.ok = !todo;
+      }
     });
     const stock = part(6, p => {
       places(p, products);

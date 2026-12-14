@@ -720,6 +720,7 @@
       } catch (e) {}
     })(document.documentElement);
   </script>
+<link rel="stylesheet" href="/start-output.css?v=1">
 </head>
 <body>
 
@@ -1029,6 +1030,50 @@
       <!-- =====================================================================
            THE QUESTIONS (Build 191). Build 213: after the app; each answer shows the real app. Build 214: Lu's header kept.
            ===================================================================== -->
+      <section id="take-home" aria-labelledby="out-title">
+  <div class="out-wrap">
+    <div class="out-intro">
+      <p class="out-label">Included for $89</p>
+      <h2 id="out-title">What you walk <em>away with.</em></h2>
+      <p>Set your prices once. See how many visits it takes to cover your bills, then turn your menu into a price list you can hand to clients.</p>
+      <p><strong>Your Opening Binder</strong> updates as you plan. Keep your menu, budget, supplier details and opening checklist together in one nine-chapter PDF.</p>
+    </div>
+    <div class="out-book">
+      <div class="out-case">
+        <div class="out-paper" id="out-pages">
+          <p class="out-label">My Opening Binder</p>
+          <h3>Contents</h3>
+          <ol></ol>
+          <div class="out-detail" hidden>
+            <button type="button" class="out-return">‹ &nbsp; Contents</button>
+            <h4></h4><p></p><div class="out-example"></div>
+            <button type="button" class="out-next">Next chapter →</button>
+          </div>
+        </div>
+        <button class="out-cover" type="button" aria-controls="out-pages" aria-expanded="false">
+          <svg viewBox="0 0 70 48" width="68" height="46" aria-hidden="true"><path d="M3 43h15V33h14V23h14V13h16" fill="none" stroke="currentColor" stroke-width="2.5"/><path fill="currentColor" d="M55 10Q48 8 55 0Q55 3 58 5Q61 10 55 10"/></svg>
+          <span>My Opening<br>Binder</span><small>Medspa Milestone</small><b>Open sample &nbsp; →</b>
+        </button>
+      </div>
+      <button type="button" class="out-reset">See the cover</button>
+    </div>
+    <div class="out-kit">
+      <h3>15 designs for opening day</h3>
+      <p>Your Founder Field Kit includes menus, signs, cards and social posts. Personalize them and save as PDF or PNG.</p>
+      <div class="out-samples"></div>
+      <button type="button" class="out-browse">Preview all 15 designs →</button>
+    </div>
+    <div class="out-action">
+      <a href="/assessment?src=start" data-buy data-track="buy-binder">Build my opening plan · $89</a>
+      <p>One payment · 12 months of access · No subscription</p>
+    </div>
+  </div>
+  <dialog aria-label="Sample Founder Field Kit designs">
+    <div class="out-head"><span class="out-label">Sample Field Kit</span><button type="button" aria-label="Close preview">✕</button></div>
+    <div class="out-art"></div>
+    <div class="out-controls"><button type="button" aria-label="Previous design">←</button><span aria-live="polite"></span><button type="button" aria-label="Next design">→</button></div>
+  </dialog>
+</section>
       <section class="qs" aria-labelledby="qs-title">
         <div class="qs-eyebrow" data-rv="soft">The part nobody taught you</div>
         <h2 id="qs-title" class="font-serif-ed" data-rv="words">You learned how to treat clients. <span class="h2-plum">But who taught you how to open your own business?</span></h2>
@@ -1242,6 +1287,7 @@
     };
 
     const FAQ_ITEMS = [
+      {q: "What can I keep after 12 months?", a: "Export your Opening Binder as a PDF and save the Field Kit designs you want before your access ends. You can keep the files you download."},
       {
         q: "Do I need my menu decided first?",
         a: "No. The app helps you choose your services, set your prices, and see what each visit leaves you before you spend money."
@@ -2100,5 +2146,9 @@
     })();
   </script>
 <script src="/ad-choice.js?v=1"></script>
+<script defer src="/launch-pdf.js?v=1"></script>
+<script defer src="/field-kit/linen-layouts.js?v=239"></script>
+<script defer src="/field-kit/linen-render.js?v=239"></script>
+<script defer src="/start-output.js?v=1"></script>
 </body>
 </html>

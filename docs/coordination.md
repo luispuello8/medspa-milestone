@@ -164,6 +164,19 @@ into this list.
 
 ## Log
 
+**December 13, 2026, Claude, Build 257.** Engine 1.8.56 (inventory part, `visionLines`): a skincare product she picked
+in Services (`interested`) makes its brand's opening order appear in Money with no figure. No total changes, nothing
+new saved. By the founder's request: "if I picked a skin line it needs to be included, pricing later".
+
+**December 13, 2026, Claude, Build 256.** Services, by the founder's direct request: a pick no longer shows the message
+that covered the bar. A dot travels from the + into the bar, the bar says "✓ Microneedling added", then "Done? Tap here
+to continue". `public/companion/candle-01.js` (`tellDock`) and `candle-01.css` only. No engine change.
+
+**December 13, 2026, Claude, Build 255.** PR #120 is integrated with the engine fixes its audit asked for (engine
+1.8.55, no new saved fields): E-82, E-83a/b, E-84a/b, E-86, E-88, and the same double count on "First order terms".
+The trace is 27 of 27 and now runs in npm test. `public/binder.js` changed by me in one place only (the fold reads the
+engine's `detail` mark). Next from the audit: phone check, Binder PDF page by page, classify the older browser walks.
+
 **December 13, 2026, Claude, Build 254.** One button family: `public/styles/buttons.css` (main = plum gradient pill,
 second = cream pill). Look only, no layout. Every browser walk run on 254 and a clean 253: the same set fails on both (see handoff).
 Next: one font pair (Cormorant Garamond, Plus Jakarta Sans) where Playfair Display and Inter remain.

@@ -203,8 +203,11 @@ test('a purchase step is complete when the amount is in, and says so until then'
   let p = sample(), g = guide(p), s = sheet(g, 'step:sup-order');
   assert.equal(s.ask, 'Have you placed the order?');
   assert.deepEqual([s.plan.who.name, s.plan.who.from, s.plan.chipsLabel, s.plan.chips.map(c => c.short)], ['Face Reality', 'My Menu', 'Before you order', ['Order terms']]);
-  assert.deepEqual(s.fields.map(f => [f.id, f.type, f.closed]), [['total', 'amount', false], ['arrive', 'pills', undefined], ['number', 'note', true]]);
-  assert.deepEqual(field(s, 'total').keep, { with: 'money', cost: 'need:skincare', action: 'paid' });
+  // Build 255: her menu uses two brands, so there is one total box per brand order. Each box belongs to its order for good.
+  assert.deepEqual(s.fields.map(f => [f.id, f.type, f.closed]), [['total', 'amount', false], ['total-2', 'amount', false], ['arrive', 'pills', undefined], ['number', 'note', true]]);
+  assert.deepEqual(s.fields.slice(0, 2).map(f => [f.label, f.order.name, f.to]), [['Face Reality · Order total', 'Face Reality', 'Goes to Money › To open as Face Reality opening order.'], ['Christina · Order total', 'Christina', 'Goes to Money › To open as Christina opening order.']]);
+  // Build 255 (audit E-82): the total belongs to her brand's opening order, never to a second line for her whole skincare.
+  assert.deepEqual([field(s, 'total').keep, field(s, 'total').to], [{ with: 'order', order: 'vision:brand:brand:face-reality', settled: false }, 'Goes to Money › To open as Face Reality opening order.']);
   assert.deepEqual([s.needs, s.said.done], ['Add the order total to complete this step.', 'Add the order total to complete this step.']);
 
   p = tap(p, 'step:sup-order', { answer: 'yes' }); g = guide(p); s = sheet(g, 'step:sup-order');
@@ -214,11 +217,19 @@ test('a purchase step is complete when the amount is in, and says so until then'
   assert.deepEqual([sheet(guide(back), 'step:sup-order').answer, sheet(guide(back), 'step:sup-order').ticked], ['', false], 'Not yet takes the tick back');
 
   p = tap(p, 'step:sup-order', { fields: { total: 240, arrive: 'next', number: 'Order 48213' } }); g = guide(p); s = sheet(g, 'step:sup-order');
-  assert.deepEqual(p.buy.skincare, { status: 'ordered', paid: 240, orderedOn: D });
-  assert.deepEqual([item(g, 'step:sup-order').done, item(g, 'step:sup-order').completionSource], [true, 'purchase']);
+  const placed = g.openingOrders.find(o => o.id === 'vision:brand:brand:face-reality');
+  assert.deepEqual([p.buy.skincare, placed.quote, placed.placed, g.money.expenses['need:skincare'] && g.money.expenses['need:skincare'].amount], [undefined, 240, true, undefined], 'one order, on the brand, and no line for her whole skincare');
+  const orderRows = x => x.money.board.setup.groups.flatMap(y => y.lines).filter(l => l.openingOrder || /skincare/i.test(l.label)).map(l => [l.label, l.amount]);
+  assert.deepEqual(orderRows(g), [['Face Reality opening order', 240], ['Christina opening order', null]], 'Money counts it once');
+  // The second brand's order is still to place, so the step stays open. A corrected total lands on the order its box names.
+  assert.deepEqual([item(g, 'step:sup-order').done, s.needs, field(s, 'total').value, field(s, 'total').order.placed, field(s, 'total-2').value], [false, 'Add the order total to complete this step.', 240, true, null]);
+  assert.deepEqual(orderRows(guide(tap(p, 'step:sup-order', { fields: { total: 245 } }))), [['Face Reality opening order', 245], ['Christina opening order', null]]);
+  p = tap(p, 'step:sup-order', { fields: { 'total-2': 310 } }); g = guide(p); s = sheet(g, 'step:sup-order');
+  assert.deepEqual(orderRows(g), [['Face Reality opening order', 240], ['Christina opening order', 310]]);
+  assert.deepEqual([item(g, 'step:sup-order').done, item(g, 'step:sup-order').completionSource], [true, 'inventory']);
   assert.deepEqual([s.complete, s.canUndo, s.needs, s.after.line], [true, false, '', '$240']);
   assert.equal(s.said.done, 'Step complete. Receive and check your first order is open now.');
-  assert.deepEqual([field(s, 'total').value, field(s, 'arrive').value, field(s, 'number').value], [240, 'next', 'Order 48213']);
+  assert.deepEqual([field(s, 'total').value, field(s, 'total-2').value, field(s, 'arrive').value, field(s, 'number').value], [240, 310, 'next', 'Order 48213'], 'both totals stay in view');
   assert.equal(item(guide(tap(p, 'step:sup-order', { answer: 'no' })), 'step:sup-order').done, true, 'an order that is placed is not undone by a tap');
   assert.deepEqual(tap(p, 'step:sup-order', { fields: { total: 'a lot' } }), G.normalize(p), 'an amount that is not a number changes nothing');
 });

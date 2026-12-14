@@ -137,7 +137,11 @@
   }
   /* Build 250: the skincare lines of her opening vision, one per brand: a skincare brand she picked for a service she
      opens with, or the brand of a product she plans to use or owns for one (a product of hers named with her own brand
-     words joins a line of that name). Each line lists those products, so the order and its products are one purchase. */
+     words joins a line of that name). Each line lists those products, so the order and its products are one purchase.
+     Engine 1.8.56 (the founder, December 13, 2026: "if I picked a skin line it needs to be included, then we will
+     worry about pricing later"): a product she picked in Services and has not put on her menu yet (`interested`)
+     makes its brand's line appear too, so Money shows the order with no figure. That product is not listed in the
+     order and adds no price: only a product she plans to use, owns or committed to is counted. */
   function visionLines(g,K){
     const lines=new Map(), skincare=new Set((K?.brands || []).filter(b=>b.kind==='skincare').map(b=>b.id));
     const add=(id,name,service)=>{if(!lines.has(id))lines.set(id,{id,name,service,products:[]});return lines.get(id);};
@@ -145,11 +149,14 @@
       const picks=service.treatments?.some(t=>t.intent==='open')?service.treatments.filter(t=>t.intent==='open').map(t=>t.picks):[service.picks];
       for(const pick of picks)if(pick && !pick.later && service.group==='skincare')for(const b of pick.brands || [])add('vision:brand:'+b.id,b.name,service.id);
       for(const item of g.vision.collection.byService[service.id]?.items || []){
-        if(item.kind!=='product' || item.outOfView || item.unavailable || !['planned','owned','committed'].includes(item.state))continue;
+        const counted=['planned','owned','committed'].includes(item.state);
+        if(item.kind!=='product' || item.outOfView || item.unavailable || !(counted || item.state==='interested'))continue;
         const own=!item.brand && item.custom && service.group==='skincare' && lineSlug(item.brandName);
         const id=item.brand && skincare.has(item.brand)?'vision:brand:'+item.brand:own?'custom:line-'+own:'';
         if(!id)continue;
-        const line=add(id,item.brandName,service.id), known=item.price, listed=known && known.per==='once' && !known.reference && !item.priceStale && !item.custom && typeof known.amount==='number';
+        const line=add(id,item.brandName,service.id);
+        if(!counted)continue;
+        const known=item.price, listed=known && known.per==='once' && !known.reference && !item.priceStale && !item.custom && typeof known.amount==='number';
         if(!line.products.some(p=>p.id==='vision:'+item.id))line.products.push({id:'vision:'+item.id,name:item.name,state:item.state,estPrice:listed?known.amount:null,
           source:typeof item.source==='string' && /^https:\/\//.test(item.source)?item.source:'',checkedOn:G.isDate(item.checkedOn)?item.checkedOn:''});
       }
@@ -459,11 +466,13 @@
   /* Build 126: the gear on her opening list, for the suite record. `key` is what a suite's `provides` holds for an
      item with no need of its own. */
   function openingPresets(){return preset.map(p=>({id:p.sourceRefId,key:p.sourceRefId.slice(7),name:p.name,need:p.need}));}
-  G.extend({id:'inventory',gives:['openingInventory','openingOrders'],clean,share(slice){
+  /* Engine 1.8.55 (audit E-88): the id of an order she named holds her words (custom:line-<her words>), so the copy
+     that leaves her device carries a number in its place (G.shareable, `ownIds`). */
+  G.extend({id:'inventory',gives:['openingInventory','openingOrders'],ownIds:{prefix:'custom:line-',rest:'[a-z0-9][a-z0-9-]{0,59}'},clean,share(slice){
     const result=clean(slice);
     for(const i of Object.values(result?.records || {})){
       delete i.spot;   // Build 132: where she keeps it is her own wording. It never leaves her device.
-      if(i.id.startsWith('custom:') || i.id.startsWith('vision:my:') || i.id.startsWith('delivery:'))i.name=i.id.startsWith('custom:line-')?'Opening order':'Opening '+(i.group==='gear'?'equipment':'product');
+      if(i.id.startsWith('custom:') || i.id.startsWith('vision:my:') || i.id.startsWith('delivery:'))i.name=i.id.startsWith('custom:line-')?'Your brand opening order':'Opening '+(i.group==='gear'?'equipment':'product');
     }
     return result;
   },read(c,g){

@@ -1548,3 +1548,37 @@ button.fd-filter-icon {flex:none;margin-left:auto;padding:0;cursor:pointer;borde
 .fd-content .fd-type-options > .fd-filter-icon {position:sticky;right:0;z-index:1;box-shadow:-14px 0 10px -2px var(--fd-page,#faf7f2);}
 .fd-filters > .fd-focus-on {grid-column:1 / -1;}
 [data-pointer-input] .fd-content .fd-filter-icon:focus {outline:none;}
+
+
+/* MVP cohesion: the service tile and Ember's advice are separate layout tracks.
+   Every service uses the same wrapper. Subgrid shares the card row's height without
+   allowing an advice note to shrink the card next to it. Keep the mobile list natural. */
+.mmv-opening-choices>.mmv-dir{min-width:0}
+.mmv-opening-choices>.mmv-dir>.mmv-status-card{flex:0 0 auto;width:100%}
+@media(min-width:900px){
+  .mmv-grid.mmv-service-grid.mmv-opening-choices{grid-auto-rows:auto;align-items:start}
+  .mmv-opening-choices>.mmv-dir>.mmv-status-card{min-height:208px}
+  .mmv-opening-choices>.mmv-dir>.mmv-status-card>.mmv-status-detail{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;width:100%}
+  .mmv-opening-choices>.mmv-dir>.mmv-status-card .mmv-scene{flex:0 0 auto;width:calc(100% + 32px);height:100px}
+  .mmv-opening-choices>.mmv-dir>.mmv-status-card .mmv-status-detail strong{min-height:2.3em}
+  .mmv-opening-choices>.mmv-dir>.mmv-status-card[data-intent=remove] .mmv-status-detail{padding-bottom:44px}
+  @supports(grid-template-rows:subgrid){
+    .mmv-grid.mmv-service-grid.mmv-opening-choices{align-items:stretch}
+    .mmv-opening-choices>.mmv-dir{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}
+    .mmv-opening-choices>.mmv-dir>.mmv-status-card{grid-row:1;align-self:stretch}
+    .mmv-opening-choices>.mmv-dir>.mmv-dir-line{grid-row:2;align-self:start}
+  }
+}
+
+/* Build 256: a pick travels into the bar (the founder: "like a cart effect"). The dot is drawn over the page and never takes a tap. */
+.mmv-fly {position:fixed;left:0;top:0;z-index:90;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fffaf3;border:1px solid #c9a05f;color:#6b3550;font:650 18px/1 var(--sans);box-shadow:0 6px 16px #55352d3d;pointer-events:none;will-change:transform;}
+.mmv-vision-pill.is-added {animation:mmv-added .7s ease-out;}
+@keyframes mmv-added {0% {outline:0 solid #c9a05f00;outline-offset:0;} 30% {outline:3px solid #c9a05fcc;outline-offset:2px;} 100% {outline:3px solid #c9a05f00;outline-offset:7px;}}
+@media (prefers-reduced-motion:reduce) {.mmv-vision-pill.is-added {animation:none;}}
+.mmv-vision-pill.is-nudge img {animation:mmv-hop .9s ease-in-out 2;}
+@keyframes mmv-hop {0%,100% {transform:translateY(0) rotate(0);} 30% {transform:translateY(-5px) rotate(-6deg);} 60% {transform:translateY(0) rotate(4deg);}}
+@media (prefers-reduced-motion:reduce) {.mmv-vision-pill.is-nudge img {animation:none;}}
+/* Build 256: Ember's tip is a slim strip (the founder: "too big here, I need this way smaller"). */
+.ember-note.ember-note--slim {gap:8px;margin:8px 0 10px;padding:4px 4px 4px 10px;border-radius:12px;font-size:13px;line-height:1.35;}
+.ember-note--slim img {width:26px;height:26px;}
+.ember-note--slim .ember-note-x {flex:none;width:40px;min-height:40px;padding:0;border-radius:50%;background:none;color:#7a5a66;font-size:20px;font-weight:500;line-height:1;}

@@ -275,7 +275,9 @@ test('the first order: the step completes when the order total is in, never by a
   assert.deepEqual([v.stand, v.complete, v.canUndo], ['done', true, false]);
   assert.deepEqual(v.done.fields.map(f => f.value), ['has', 'yes', 420, 'Free shipping over $250']);
   assert.equal(v.said.done, 'Step complete. Place a small first order is open now.');
-  assert.deepEqual(sheet(g, 'step:sup-terms').money.map(m => [m.id, m.amount]), [['need:skincare', 420]]);
+  // Build 255: the supplier's total is her brand order's quote, so Money shows one line for it and none for her whole skincare.
+  assert.deepEqual([item(g, 'step:sup-terms').completionSource, g.openingOrders.find(o => o.name === 'Face Reality').quote, g.money.expenses['need:skincare'] && g.money.expenses['need:skincare'].amount], ['inventory', 420, undefined]);
+  assert.deepEqual(g.money.board.setup.groups.flatMap(x => x.lines).filter(l => l.openingOrder || /skincare/i.test(l.label)).map(l => [l.label, l.amount]).slice(0, 1), [['Face Reality opening order', 420]]);
   assert.deepEqual(G.milestoneAnswers(g, 'step:sup-terms').questions.slice(0, 2).map(q => [q.id, q.answer]), [['prompt-1', 'Has one'], ['prompt-2', 'Accepted, in writing']], 'the two questions the task kept are answered by her taps');
 
   // She takes the tap back without touching the total: the step stays complete, as the purchase says.

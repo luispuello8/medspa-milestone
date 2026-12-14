@@ -343,7 +343,7 @@ test('every figure in the Blueprint is the figure Money shows: it works out noth
   assert.equal(line(g, 'money', 'Paid so far').amount, m.setup.paid); assert.equal(m.setup.paid, 1100);
   assert.equal(line(g, 'money', 'Still to fund').amount, m.setup.remaining);
   assert.equal(line(g, 'money', 'What you can invest').amount, 5000);
-  assert.equal(line(g, 'money', 'Monthly costs').amount, m.monthly.total);
+  assert.equal(line(g, 'money', 'Monthly costs').amount, m.board.monthly.total);   // Money's Monthly tab: her amounts and sourced estimates (Build 255)
   // Lines she has not priced make the total "at least", and are named or counted, never filled in.
   assert.equal(m.setup.unknown > 0, true);
   assert.match(line(g, 'money', 'Startup budget').value, /^At least \$1,600$/);

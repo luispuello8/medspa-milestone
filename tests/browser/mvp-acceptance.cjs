@@ -7,8 +7,8 @@
 //  3. Choose Suite B. The bed is Provided by Suite B, the towels stay Already own, confirmed costs are in Money
 //     exactly once. Log the landlord's reply: the callback closes and the dated answer is in My Decision Log and
 //     its PDF.
-//  4. Receive a delivery. The quantity persists after a reload; the item under its treatment; My suppliers and
-//     Service Safety open from Today's My Suite card (Build 165: My Milestone retired into My Road; tab 5 is My Suite).
+//  4. Receive a delivery. The quantity persists after a reload; the item under its treatment; Vendors open from Today.
+//     Service Safety opens in the My Suite Binder.
 //  5. Layout, PDF download, clearance above the five tabs, and Money, Profits Day / Week / Month with its sliders.
 //
 // Unlike the other walks this one does not stop at the first failure: every check is reported PASS or FAIL, because
@@ -20,7 +20,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const pw = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
-const {chapter, suite} = require('./lib/road.cjs');
+const {chapter} = require('./lib/road.cjs');
 const assets = path.resolve(__dirname, '../../public');
 const live = process.env.MM_TEST_STAGING === '1';
 const engine = process.env.ENGINE === 'webkit' ? 'webkit' : 'chromium';
@@ -227,8 +227,8 @@ function founder(f) {
       return 'Suite B is Chosen for opening';
     });
     await check(3, 'The bed shows Provided by Suite B; the towels stay Already own', async () => {
-      await suite(page, 'inventory');
-      const inv = page.locator('#stage [data-suite-inventory]');
+      await today(); await page.locator('[data-work=inventory]').click();
+      const inv = page.locator('[data-inventory]');
       assert.match(await text(inv.locator('[data-id="preset:gear_linens"]')),/Linens.*I own this.*At home/i);
       assert.match(await text(inv.locator('[data-id="preset:gear_bed"]')),/Treatment bed.*Suite provides.*In Suite B/i);
       await shot('3-inventory');
@@ -296,10 +296,10 @@ function founder(f) {
     });
 
     // ---------------------------------------------------------------- 4. Receive a delivery
-    await check(4, 'Receive the delivery from Opening essentials', async () => {
-      await closeAll(); await suite(page, 'inventory');
-      const inv = page.locator('#stage [data-suite-inventory]');
-      const item = inv.locator('[data-id="delivery:skincare"]');
+    await check(4, 'Receive the delivery from Supplies', async () => {
+      await closeAll(); await today(); await page.locator('[data-work=supplies]').click();
+      const inv = page.locator('[data-inventory]');
+      const item = inv.locator('.oi-row[data-id="delivery:skincare"]');
       await item.waitFor({state:'attached'});
       await item.click();
       await sheet().locator('label:has([name=have][value=yes])').click();await sheet().locator('label:has([value=in_suite])').click();
@@ -312,8 +312,8 @@ function founder(f) {
       return 'Received three units into Suite B';
     });
     await check(4, 'The quantity persists after a reload and is not double-counted', async () => {
-      await page.reload();await suite(page, 'inventory');
-      const inv=page.locator('#stage [data-suite-inventory]'), item=inv.locator('[data-id="delivery:skincare"]');
+      await page.reload();await today(); await page.locator('[data-work=supplies]').click();
+      const inv=page.locator('[data-inventory]'), item=inv.locator('.oi-row[data-id="delivery:skincare"]');
       await item.waitFor({state:'attached'});
       assert.equal(await item.count(),1);
       assert.match(await text(item),/In Suite B/i);
@@ -329,22 +329,20 @@ function founder(f) {
     });
     await check(4, 'My suppliers opens from Today', async () => {
       await closeAll(); await today();
-      await page.locator('[data-cx=suiteOpen]').click();
-      await suite(page, 'suppliers');
-      const pane = page.locator('#stage [data-suite-pane=suppliers]'), all = await text(pane);
+      await page.locator('[data-work=vendors]').click();
+      const pane = page.locator('.su-suppliers'), all = await text(pane);
       assert.match(all, /Circadia/i);
       assert.ok(await pane.locator('a[href^="https://"]').count(), 'a direct link to the supplier');
       await shot('4-suppliers');
-      return 'Today, My Suite, Suppliers: Circadia with a link to the supplier' + (/\d\d · Vendors/i.test(all) ? ' and its milestone tag' : '');
+      return 'Today, Vendors: Circadia with a link to the supplier' + (/\d\d · Vendors/i.test(all) ? ' and its milestone tag' : '');
     });
-    await check(4, 'Service Safety opens from Today', async () => {
-      await today();
-      await page.locator('[data-cx=suiteOpen]').click();
-      await suite(page, 'safety');
-      const all = await text(page.locator('#stage [data-suite-pane=safety]'));
+    await check(4, 'Service Safety opens from My Suite', async () => {
+      await closeAll(); await nav('suite');
+      await page.locator('[data-binder-part=safety] > summary').click();
+      const all = await text(page.locator('[data-binder-part=safety][open]'));
       assert.match(all, /safety/i);
       await shot('4-safety');
-      return 'Today, My Suite, Safety: ' + all.slice(0, 80);
+      return 'My Suite, Safety: ' + all.slice(0, 80);
     });
 
     // ---------------------------------------------------------------- 5. Layout, the tab bar, Profits

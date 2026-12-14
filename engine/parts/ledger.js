@@ -190,7 +190,10 @@
 
   /* One line from her own entry for a cost (a knowledge kind or one she added). `fallback` is what stands in when
      she has said nothing: a sourced estimate, a number from another part of her plan, or nothing. */
-  function entryLine(base, entry, fallback, t, asOf) {
+  /* Engine 1.8.55 (audit E-83b): `invoiceOnly` is for an opening order. Her budget and the listed prices of her picks
+     are plans, not the supplier's bill, so part payments that add up to one of them do not make the order paid: it stays
+     part paid, with what is left unknown, until she has a quote or says a payment was the whole order. */
+  function entryLine(base, entry, fallback, t, asOf, invoiceOnly) {
     const e = entry || {}, payments = t.arr(e.payments), paid = t.cents(payments.reduce((sum, p) => sum + p.amount, 0));
     const line = Object.assign({ amount: null, evidence: 'needed', state: 'needed', paid: 0, remaining: null, source: '', sourceUrl: '', checkedOn: '', stale: false, payments: payments.map(p => ({ id: p.id, amount: p.amount, on: p.on || '' })), note: '' }, base);
     if (e.na) return Object.assign(line, { amount: 0, evidence: 'skipped', state: 'credited', remaining: 0, note: 'not-for-her' });
@@ -201,6 +204,7 @@
       // Part paid: what she has paid so far, and what is still outstanding when the whole amount is known.
       line.paid = paid;
       if (line.amount === null) Object.assign(line, { state: 'part-paid', remaining: null, note: 'whole-amount-needed' });
+      else if (invoiceOnly && paid >= line.amount && line.evidence !== 'quote') Object.assign(line, { state: 'part-paid', remaining: null, note: 'whole-amount-needed' });
       else Object.assign(line, { state: paid >= line.amount ? 'paid' : 'part-paid', remaining: t.cents(Math.max(0, line.amount - paid)) });
       if (line.state === 'paid') line.evidence = 'paid';
     } else if (line.amount !== null) { line.state = 'planned'; line.remaining = line.amount; }
@@ -429,7 +433,7 @@
         const figure=o.paidInFull!==null?null:o.quote!==null?{amount:o.quote,kind:'quote'}:o.budget!==null?{amount:o.budget,kind:'allowance'}:null;
         const listed=o.listed?{amount:o.listed.amount,evidence:'listed',source:o.listed.source,sourceUrl:o.listed.sourceUrl,checkedOn:o.listed.checkedOn}:null;
         const line=o.paidInFull!==null && !t.arr(entry.payments).length?Object.assign(entryLine(base,{},null,t,asOf),{amount:o.paidInFull,evidence:'paid',state:'paid',paid:o.paidInFull,remaining:0})
-          :entryLine(base,Object.assign({},figure||{},{payments:entry.payments,settled:entry.settled}),listed,t,asOf);
+          :entryLine(base,Object.assign({},figure||{},{payments:entry.payments,settled:entry.settled}),listed,t,asOf,true);
         if(!figure && !listed && line.amount===null && !line.paid)line.note='needs-a-price';
         setupLines.push(line);
       }

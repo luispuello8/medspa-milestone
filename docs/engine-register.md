@@ -1,5 +1,13 @@
 # Engine register
 
+## December 13 · Cohesion follow-up after Build 254
+
+The [single MVP backlog](audits/mvp-cohesion-253.md) now incorporates the prior Build 243 task audit and the 32 browser failures named in the Build 254 handoff. Candidate screen fixes for MVP-A01, MVP-A02 and directed service add; existing data and engine unchanged. Recheck renewal counts/reminders and all seven remaining trace assertions at integration.
+
+## December 13 · Build 253 full MVP cohesion handoff
+
+[Master backlog and validation](audits/mvp-cohesion-253.md). Supersedes the fragmented Build 251 audit list for coordination (retain historical PR #119). Engine/register IDs E-82–E-89 are described there with precise reproductions. E-82, E-83, E-84, E-86 and E-88 remain open; E-85 and E-87 screen portions pass the candidate trace, E-89 draft-warning read passes a targeted check. UI-254 service alignment is candidate code with browser validation outstanding. Extended trace: 20 pass, 7 fail; 206 isolated existing regression callbacks and 18 service/role smoke builds passed. Not a live full-suite pass.
+
 ## December 13 · Brand opening-order financial connection
 
 **Integration gap, source-inspected on Build 246:** `engine/parts/inventory.js` openingSources emits a brand-only row only when no selected product of that brand exists; `engine/parts/ledger.js` and inventory summary have a generic `delivery:skincare` coverage guard. Result: fragmented brand opening budget and potential cross-brand suppression. Claude to reproduce and reconcile by brand/explicit coverage, preserve quotes/receipts, update board, inventory, binder and per-party tasks. See [approved acceptance cases](../design/approved/illustrated-money-opening-orders.md). Not runtime-verified or resolved.

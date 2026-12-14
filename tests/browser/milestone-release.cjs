@@ -89,7 +89,8 @@ const R=require('./lib/road.cjs');
     await input.scrollIntoViewIfNeeded();
     const box=await input.boundingBox(),under=await sheet.locator('.ts-foot').boundingBox();assert(box.y>=0 && box.y+box.height<=under.y+1,JSON.stringify({box,under}));
     await input.fill('245');await input.press('Tab');
-    await page.waitForFunction(()=>MMCompanionHost.guide().shop.needs.some(n=>n.buy?.quote===245));
+    // Build 255: the supplier's total is her brand order's quote (an older whole-line order still keeps it on the need).
+    await page.waitForFunction(()=>{const g=MMCompanionHost.guide();return (g.openingOrders||[]).some(o=>o.quote===245)||g.shop.needs.some(n=>n.buy?.quote===245)});
     await page.reload();
     for(const height of [812,667]){
       await page.setViewportSize({width:375,height});

@@ -4,11 +4,12 @@
   function nudge(host, id, text) {
     if (host.recall("ember:" + id)) return "";
     return (
-      '<aside class="ember-note"><img src="/images/ember/default.svg" alt=""><p>' +
+      // Build 256 (the founder: "too big here, I need this way smaller"): a slim tip, small Ember, a quiet × to dismiss.
+      '<aside class="ember-note ember-note--slim"><img src="/images/ember/default.svg" alt=""><p>' +
       host.esc(text) +
-      '</p><button type="button" class="mmv-text" data-v-action="dismiss-tip" data-v-id="' +
+      '</p><button type="button" class="mmv-text ember-note-x" data-v-action="dismiss-tip" data-v-id="' +
       host.esc(id) +
-      '" aria-label="Dismiss this tip">Dismiss</button></aside>'
+      '" aria-label="Dismiss this tip">×</button></aside>'
     );
   }
   function shortfall(facts, money) {

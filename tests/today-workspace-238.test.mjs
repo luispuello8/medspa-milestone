@@ -37,7 +37,7 @@ test('Inventory and Supplies are one set of records, split by the engine\'s own 
   assert.equal(supplies.length + lasting.length, s.items.length, 'every record is in exactly one of the two');
   // the screens use that one split, and every Inventory list is scoped to what lasts
   assert.match(inventory, /if\(scope\)s=\{\.\.\.s,groups:s\.groups\.filter\(group=>\(group\.group==='products'\)===supplies\)\};/);
-  assert.match(inventory, /body\.innerHTML=content\(summary\(\),filter,view,'durable'\);/);
+  assert.match(inventory, /s=summary\(\);[^]*?body\.innerHTML=content\(s,filter,view,'durable'\);/);
   // Build 241: My Suite is the Binder; Inventory is Today's sheet only, so the tab draws no second list.
   assert.ok(!suite.includes('ui.inventoryContent('), 'My Suite no longer draws an Inventory part');
   // Since Build 240 the Supplies sheet draws its own checklist; its Treatment rows are still the products group.

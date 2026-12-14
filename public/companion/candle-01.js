@@ -169,6 +169,38 @@ function makerPicks(v,s){return s.id==='skin'||!facial?[]:facial.serviceItems(v,
 let visionReturn=null;
 let adjustingService='',flash='';
 let previouslyReady = null;
+/* Build 256 (the founder, December 13, 2026: "it should be added like a cart effect, which is Personalize my services,
+   so it knows it went here and says added"). A pick in Services no longer covers the bar with a message. A small dot
+   travels from the + she tapped into the bar, and the bar's second line says what happened for a moment, then goes
+   back to her count. Where there is no bar on screen, the message is the usual one at the top. Nothing is saved here.
+   After an add, when the bar leads forward, it then asks "Done? Tap here to continue" and Ember gives a small hop
+   (the founder, the same day: "done? click here to continue, something cute"). */
+let dockNote = '', dockTimer = 0;
+function tellDock(text, short, origin){
+ const button=workspace?.querySelector('[data-open-vision].mmv-vision-pill'),status=button?.querySelector('[data-ember-detail]');
+ if(!button || !status || !button.getClientRects().length){host.toast(text);return}
+ const say=()=>{
+  if(!workspace?.contains(button))return;
+  dockNote=short;clearTimeout(dockTimer);
+  status.setAttribute('aria-live','polite');status.textContent=short;
+  button.classList.remove('is-added');void button.offsetWidth;button.classList.add('is-added');
+  const rest=()=>{dockNote='';button.classList.remove('is-added','is-nudge');if(workspace?.contains(button))updateVisionCount(M.vision())};
+  const nudge=()=>{
+   if(!workspace?.contains(button) || !origin || button.dataset.direction!=='forward'){rest();return}
+   dockNote='Done? '+(root.matchMedia?.('(hover: hover) and (pointer: fine)').matches?'Click':'Tap')+' here to continue';status.textContent=dockNote;button.classList.remove('is-added');button.classList.add('is-nudge');
+   dockTimer=setTimeout(rest,4200);
+  };
+  button.classList.remove('is-nudge');
+  dockTimer=setTimeout(nudge,1700);
+ };
+ const still=root.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+ if(!origin || still || typeof document.body.animate!=='function'){say();return}
+ const to=(button.querySelector('img')||button).getBoundingClientRect(),dot=document.createElement('span');
+ dot.className='mmv-fly';dot.setAttribute('aria-hidden','true');dot.textContent='+';document.body.appendChild(dot);
+ const x0=origin.left+origin.width/2-14,y0=origin.top+origin.height/2-14,x1=to.left+to.width/2-14,y1=to.top+to.height/2-14;
+ const fly=dot.animate([{transform:'translate('+x0+'px,'+y0+'px) scale(1)',opacity:1},{transform:'translate('+((x0+x1)/2)+'px,'+(Math.min(y0,y1)-26)+'px) scale(1.08)',opacity:1,offset:.5},{transform:'translate('+x1+'px,'+y1+'px) scale(.4)',opacity:.25}],{duration:540,easing:'cubic-bezier(.3,.1,.3,1)'});
+ fly.onfinish=fly.oncancel=()=>{dot.remove();say()};
+}
 /* Guide her to a real control on the current shelf. Only the engine decides what counts. */
 function currentPickHint(progress){
  if(progress.ready)return null;
@@ -242,7 +274,8 @@ function updateVisionCount(v){
  button.querySelector('[data-ember-label]').textContent=label;
  const status=button.querySelector('[data-ember-detail]');
  const reviewHint=label==='Build my vision' && host.canWrite() && !root.MMEmber.learned(host,'build')?' · Review your picks':'';
- if(status.textContent!==detail+reviewHint)status.textContent=detail+reviewHint;
+ const shown=dockNote||detail+reviewHint;   // Build 256: what she just added stays in view for a moment
+ if(status.textContent!==shown)status.textContent=shown;
  button.classList.toggle('is-ready',progress.ready);
  if(progress.ready && previouslyReady===false)button.classList.add('mm-ember-bloom');
  if(!progress.ready)button.classList.remove('mm-ember-bloom');
@@ -965,8 +998,9 @@ layer.addEventListener('click',ev=>{
  if(stage==='discover' && cmd==='kind-add'){
   if(!host.canWrite())return;
   const t=chosen(id);if(!t?.treatment)return;
+  const from=t.on?null:b.getBoundingClientRect(),what=t.name.replace(/ services$/i,'');
   if(t.on)M.intent(id,'remove');else ensureInVision(active,id);
-  redraw();host.toast(t.name.replace(/ services$/i,'')+(t.on?' removed from your vision.':' added to your vision.'));
+  redraw();tellDock(what+(t.on?' removed from your vision.':' added to your vision.'),t.on?what+' removed':'✓ '+what+' added',from);
   page.querySelector('[data-v-action="kind-add"][data-v-id="'+root.CSS.escape(id)+'"]')?.focus({preventScroll:true});return;
  }
  if(stage==='discover' && (cmd==='brand-add'||cmd==='brand-detail')){
@@ -976,8 +1010,9 @@ layer.addEventListener('click',ev=>{
   const adding=!maker.on;
   if(adding)ensureInVision(active,maker.part);
   const v=M.vision(),x=M.find(v,maker.part);if(!x)return;
+  const from=adding?b.getBoundingClientRect():null;
   M.updatePref(x.id,{brands:M.toggle(M.preference(v,x).brands,id)});redraw();
-  host.toast(maker.name+(adding?' added to your vision.':' removed from your vision.'));
+  tellDock(maker.name+(adding?' added to your vision.':' removed from your vision.'),adding?'✓ '+maker.name+' added':maker.name+' removed',from);
   page.querySelector('[data-v-action="brand-add"][data-v-id="'+root.CSS.escape(id)+'"]')?.focus({preventScroll:true});return;
  }
  if(['facialDiscovery','discover'].includes(stage) && cmd==='own-detail'){
@@ -1155,7 +1190,8 @@ layer.addEventListener('click',ev=>{
  if(cmd==='status-add'){
   if(!host.canWrite())return;
   const name=chosen(id)?.name||'Service';
-  M.intent(id,'open');redraw();host.toast(name+' added to your vision.');
+  const from=b.getBoundingClientRect();
+  M.intent(id,'open');redraw();tellDock(name+' added to your vision.','✓ '+name+' added',from);
   page.querySelector('[data-v-action="status"][data-v-id="'+root.CSS.escape(id)+'"]')?.focus({preventScroll:true});return;
  }
  if(cmd==='status'){

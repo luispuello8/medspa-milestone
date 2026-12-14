@@ -4272,8 +4272,52 @@ services-way-back, start-page, suite-172, suite-provides-spot, suite-record, sup
 today-final, today-records, today-swap, unified-launch, week-desk. Fonts next: `companion.css` still sets
 `--serif: Playfair Display` and `--sans: Inter`; the Floating screens use Cormorant Garamond and Plus Jakarta Sans.
 
+
+### ChatGPT | MVP cohesion audit and screen candidate after Build 253
+
+Branch `chatgpt/mvp-cohesion-audit-253`. Keep the Build 252/253 start-card and Money alignment changes. Services card/advice row separation; empty guidance reads verified exclusions; draft warnings match projection; Money-only vendors use the same Vendors/Binder reader. All screen changes are provisional until Claude's browser integration review. [One master backlog](audits/mvp-cohesion-253.md), extended trace script and focused regressions. 206 existing isolated test callbacks, 18 role/family smoke builds, 8 targeted checks and 4 new candidate regression callbacks passed; extended trace 20/27 pass, 7 discrepancy failures. No full npm/browser or PDF evidence from this session. Critical purchasing, partial payment, Binder basis, receiving and custom-ID privacy issues still require engine review. Shared companion HTML changes are released for coordination; no test or production deployment. Reconcile next build's cache versions.
+
+### ChatGPT | Cohesion follow-up after Build 254
+
+PR #120 remains the one candidate. Preserve Claude's integrated button family and later cache/version stamps at merge. Reconciled the prior Build 243 task audit into the master list, including SDS/protocol/documentation review and the 32 older browser walks reported failing on both 253 and 254. Candidate screen fixes: scoped manual inventory/supply Add controls and visible new rows, expired-record renewal state in Binder/PDF/Safety and My Suite, directed Profits Add action uses an opening family. No saved format or engine change. Browser testing, actual screenshot comparison, complete npm and engine reconciliation remain release gates. Shared companion HTML cache edits released; next build not reserved.
+
+### ChatGPT | PR #120 integrated with Build 254 on its own branch
+
+[One backlog and retest order](audits/mvp-cohesion-253.md). Local npm 1053/1053, Chrome acceptance 26/26 after correcting routes, card heights equal at four widths. Founder trace 20/27. Claude to review E-88, E-82, E-83a/b, E-86 and E-84a/b. No deployment. Preserve the 254 button family. Asset versions provisional.
+
+### Claude | Build 255: the audit fixes, on test
+
+PR #120 is merged with the engine work its audit asked for. Engine 1.8.55, plan format 17, nothing new saved. Every one of the seven reported defects reproduced on the real engine before the fix; the trace (`node scripts/audit-founder-cohesion.mjs`) is now 27 of 27 and runs inside npm test (`tests/mvp-p0-255.test.mjs`).
+
+- **E-82, duplicate order.** The total on "Place your first order" is written to the brand's opening order (its quote), and Yes places that order. No `need:skincare` line is made. Two brands means two boxes on the sheet, one per order, each bound to its order (a real browser walk showed that one moving box put a corrected total on the wrong brand). Found while fixing: "First order terms" had the same double count when a brand had a budget, so its total goes to the brand order too.
+- **E-83a, E-83b.** A deposit on an order with no figure keeps the row missing. Part payments that reach a budget do not read paid without a quote or a whole-order payment.
+- **E-86.** Products of a placed order are received one at a time, and the day is kept. An older whole-line order is still one delivery (tested).
+- **E-84a, E-84b.** The Blueprint's monthly figure and break-even use Money's board. One line per brand order sits in "Cost of each item", and a covered product says which order it is in. `public/binder.js` reads the engine's `detail` mark to fold those lines (one small change in ChatGPT's file).
+- **E-88.** Ids built from her words leave the device as numbers (`ownIds`, in `G.shareable`). Her own device is unchanged.
+
+Older tests that pinned the old behaviour were rewritten, not deleted: connected-sheet, connected-sheet-own, connected-sheet-confirm-file, connected-today, binder-235. Not done here: a real phone, the Binder PDF page by page, and the older browser walks that fail on 253 and 254 alike.
+
+### Claude | Build 256: a pick goes into the bar, on test
+
+Lu, on Services: the "added to your vision" message sat on top of the Personalize my services bar ("it's blocking the experience, it should be added like a cart effect, and something cute: done? click here to continue"). Services is frozen except for her direct requests; this is one.
+
+`tellDock(text, short, origin)` in `public/companion/candle-01.js` replaces `host.toast` at the three places a service, a kind or a brand is added or removed. A small dot travels from the button she tapped to Ember in the bar; the bar's second line says "✓ Facials added" for 1.7 seconds, then "Done? Tap here to continue" (Click on a computer) for 4.2 seconds while Ember hops, then her count again. A removal says "Facials removed" with no dot and no nudge. With reduced motion there is no dot and no hop. Where the bar is not on screen the usual message still shows. The second line is a polite live region. Engine 1.8.55, nothing saved. Test: `tests/added-to-bar-256.test.mjs`.
+
+Also in Build 256, by Lu's request ("too big here, I need this way smaller"): `MMEmber.nudge` (`public/companion/ember-guidance.js`) draws a slim strip, class `ember-note--slim`: Ember at 26px, 13px text, and a 40px × button in place of the word Dismiss (its label is still "Dismiss this tip"). The first-step tip in Services reads "Pick what you’ll open with. Products and prices come next." It measured 48px tall at 390px wide.
+
+### Claude | Build 257: a line she picked shows in Money, on test
+
+Lu picked a skincare line in Services and did not find it in Money, To open ("if I picked a skin line it needs to be included, then we will worry about pricing later, but it is not here"). Reproduced in a real browser: Facials and Microneedling added, one Face Reality product picked, Money showed no skincare at all. Cause: a product picked in Services is `interested`, and `visionLines` (inventory part) made a brand line only from `planned`, `owned` or `committed` products. Engine 1.8.56: an `interested` product of a service she opens with makes the line appear; it is not listed in the order and adds no price. Money then shows the Professional skincare card with "<Brand> opening order" and no figure. The total is the same; "to add" goes up by one. Test: `tests/line-in-money-257.test.mjs`. Money is frozen except for fixes and her direct requests; this is one.
+
+### ChatGPT | Build 258 | What you walk away with
+
+Branch chatgpt/opening-binder-sales-258 from 425edfc. [Claude coordination and launch checks](sales-meta-handoff.md). /start#take-home adds the sample nine-chapter binder, real Field Kit previews and download FAQ. Existing demo, calculator and engine preserved.
+Local reconstructed test checkout: 1,070 Node tests passed, guide/parts/release checks passed, Chrome start-output.cjs passed four widths. Real phone, live checkout, policy page details, #125 and live Meta verification remain open. No change to app or public website.
+
 ### ChatGPT | Optional Meta measurement | chatgpt/meta-sales-consent
 Base 78bcab8. Public /start and /welcome only. No app, private plan, test host, noscript beacon or server-side Meta transmission.
 Local Chrome tests/browser/ad-measurement.cjs intercepts every request. Signed purchase fixtures cover live vs test, first claim vs refresh.
 Before publication resolve privacy placeholders, check Meta automatic matching/events settings, review consent and enable actual production offers separately.
 Verify delivery and attribution in Meta Test Events after approved release. Opaque sandbox limits cookies and may reduce attribution. No deployment or ad spend.
+
+PR #125 reconciled with Build 258 on the draft branch only. Preserve the binder, consent controls and the shared data-buy checkout handler. See [Claude coordination](sales-meta-handoff.md).
