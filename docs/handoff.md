@@ -4525,3 +4525,34 @@ Today introduces Foundation and My Road. Five questions, review and a Road celeb
 Added one-time service hints, swipe, timing, removal with Undo and device-local drag or arrow ordering.
 Verified 1,098 tests, guide and release checks, Chromium 375 and 1280 through Money plus removal, timing, order persistence and drag on the narrow layout.
 Open: physical iPhone review. Existing primary role, state, budget and date fields retained. Later milestones remain out of scope.
+
+## Build 275: the pricing page and the Decision Library page (Claude, 2026-12-14)
+
+The founder asked for a pricing page and a blog page that look right, approved both as pictures (`docs/mockups/pricing-and-library/`, real screenshots of two mockup pages), and this build makes them real on the test site.
+
+**The pricing page** is one file, `public/pricing.html`, served at `/pricing` like the policy pages. It says nothing new: every price and claim is already on `/start` or in the refund policy, and `tests/pricing-library-275.test.mjs` holds the two pages to the same lines (the bundle's three parts, the five comparison prices and their note word for word, 12 months, 14 days).
+- One option only. The founder mentioned a second one, "digital setup + app". What it includes and its price are not decided, so it is not on the page. The mockup shows where it would sit.
+- The three parts use the same drawn icons as the bundle section on `/start`.
+- The four screens are real app screenshots already used on `/start`.
+
+**One list of buy links.** `public/buy-links.js` now holds the hosts that sell (test site: Stripe test link; app: the real link; the website: not yet) and wires every `[data-buy]` button. `/start` and `/pricing` both load it, so adding the website later is one line in one file. `/start` still passes its own reference text (practice, visits, device). A page with nothing picked sends `src__na_na_device`; the server's `parseRef` keeps the source and the device and leaves the rest empty (no server change). If the file does not load, the buttons keep opening the free start.
+
+**The Decision Library page** is `indexPage` in `server/guides-page.mjs` with its styles in `public/guides.css` (the block "Library page (Build 275)"). From top to bottom: first screen with a picture, topic chips (once two topics have a guide), the newest guide large, up to six more as picture cards, the app in a plum band, then every topic.
+- Only real guides are drawn. There are no sample cards.
+- A guide with no card picture borrows its topic's picture. That is a new `"art"` field on each topic in `content/guides/topics.json` (a file under `public/`). ChatGPT can change a topic's picture there; a guide's own `cardImage` always wins.
+- Every topic is listed. One with guides lists them and carries the `#topic-<id>` anchor the guide's breadcrumb points to. One without says "Guide on the way" and is not a link.
+- The line on a guide's card comes from its `demo` (`DEMO_LINES` in `guides-page.mjs`). A new demo needs one line there.
+- In a preview every link keeps `?preview=1`, so a draft opens from the index and comes back to it. Before this build the preview index linked to addresses that answered 404.
+- The header (`top()`) has How it works, Guides and Pricing on a wide screen; on a phone they are in the footer. The header button reads "Get the app · $89" and still opens `/start`.
+
+**Also:** `/pricing` is in the sitemap and in `ROUTES` of `scripts/guides.mjs` (so a guide may link to it). The browser-tab titles of Privacy, Terms and Refunds no longer say "(draft)"; the pages themselves have been in effect since Build 272.
+
+**What did not change:** no engine, plan or saved-data change. No Stripe change. `/start` looks the same; only where it reads its buy links from. The website and the app are untouched (website = Build 272, app = Build 269).
+
+**Checks:** `tests/pricing-library-275.test.mjs` (12 tests); browser walk `tests/browser/pricing-library-275.cjs`, which starts its own small server and passes at 375, 768 and 1280px (no sideways scroll, one h1, every picture loads, tap targets 40px or more, price before parts on a phone, questions open, the swipe row, the guide opens from the card and comes back, and on the test site's address both pages open the Stripe test checkout with the right reference). `tests/browser/guides.cjs` passed against a local preview and refreshed `content/guides/qa.json`. `tests/browser/start-page.cjs` still stops at its old headline check, before and after this build; it is one of the older walks not yet sorted.
+
+**Open, for the founder:** read Blog 001 on test and approve it, so the library can show on the website; what "digital setup + app" includes and costs; a word to publish this build to the website.
+
+**Open, for ChatGPT:** the Massachusetts sink sentence in Blog 001 is still not matched to its source. Topic pictures are placeholders from pictures we already had; a card picture per guide would be better.
+
+**About the number, and ChatGPT's Build 274:** this build was made as 274. While it was being made, ChatGPT merged its own Build 274 (the first-run flow from Foundation through Money, pull request 129) into `test`, so this one went on top as 275. Before publishing both together, Build 274 was checked as agreed: `node --check` on its six changed scripts and two new walks; all 1,110 tests; its walks `tests/browser/foundation-to-money.cjs` and `tests/browser/service-gestures.cjs` pass at 375 and 1280px; `mvp-acceptance.cjs` passes 26 of 26 and `one-box-273.cjs` passes on the combined build. Its two walks call `chromium.launch()` with no browser named, so on a computer with only Edge they need a channel (a one-line preload was used here; reading `PW_CHANNEL` as the other walks do would fix it). Not checked: a real phone.

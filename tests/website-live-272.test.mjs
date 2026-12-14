@@ -34,7 +34,7 @@ test('the example app inside the landing page is served by the website itself', 
 test('the website does not sell or save plans yet', () => {
   for (const k of ['STRIPE_BUY_LINK_ID', 'BUY_LIVE', 'BUY_AMOUNT_CENTS']) assert.equal(web.vars[k], undefined, k);
   assert.equal(web.vars.TURNSTILE_SITE_KEY, '');
-  const map = read('public/start.html').match(/var STRIPE_LINKS = \{([^}]+)\};/)[1];
+  const map = read('public/buy-links.js').match(/var STRIPE_LINKS = \{([^}]+)\};/)[1];
   assert.doesNotMatch(map, /"(www\.)?medspamilestone\.com"/, 'buy buttons on the website open the free start');
 });
 

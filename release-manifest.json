@@ -16,6 +16,35 @@
   },
   "builds": [
     {
+      "build": 275,
+      "date": "2026-12-14",
+      "by": "Claude",
+      "engine": "1.8.56",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "The pricing page and the new Decision Library page",
+      "review": "founder",
+      "whatsNew": [
+        "A pricing page at /pricing: one price, $89 once, what is in the bundle, the five general apps it replaces, four app screens and five questions.",
+        "The Decision Library page (/guides) has its approved design: a first screen with a picture, the newest guide large, the app in a plum band, and every topic the library covers.",
+        "The header on the guides has How it works, Guides and Pricing. Pricing is in every footer and in the sitemap.",
+        "The policy pages no longer say \"(draft)\" in the browser tab."
+      ],
+      "known": [
+        "The pricing page shows one option. The \"digital setup + app\" option is not on it: what it includes and its price are not decided.",
+        "The Decision Library still shows nothing to the public until the first guide is approved. On test, open /guides?preview=1 to see it.",
+        "Topics with no guide yet say \"Guide on the way\". They are not links.",
+        "Buy buttons on the pricing page work like the landing page: the test checkout on the test site, the free start on the website.",
+        "This build is on the test site only. The website is still Build 272."
+      ],
+      "toTest": [
+        "Open /pricing on your phone. The price card comes right after the headline. Swipe the four app screens. Tap a question to open it.",
+        "Tap \"Get the whole bundle\". On the test site it opens the Stripe test checkout.",
+        "Open /guides?preview=1. Tap the large guide card: the guide opens. Tap \"Decision Library\" at the top of the guide: you are back.",
+        "On a computer, use the links at the top: How it works, Guides, Pricing."
+      ]
+    },
+    {
       "build": 274,
       "date": "2026-12-14",
       "by": "ChatGPT",

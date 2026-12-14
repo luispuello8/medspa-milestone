@@ -1,10 +1,15 @@
 /* The Decision Library pages (Build 207): one template for every guide, the library index, the editorial
    status page (test only), the sitemap and the feed /start reads. Same look as /start: cream page, plum
    buttons, Cormorant Garamond headings, Plus Jakarta Sans text. The CSS is public/guides.css; the small
-   script for demos, printing and tracking is public/guides.js. */
+   script for demos, printing and tracking is public/guides.js.
+
+   Build 275: the library index follows the approved design (docs/mockups/pricing-and-library): a first screen
+   with a picture, the newest guide large, picture cards for the rest, the app in a plum band, then every topic.
+   Only real guides are drawn. A guide with no card picture borrows its topic's picture (content/guides/topics.json,
+   "art"). In a preview every link keeps ?preview=1, so a draft can be opened from the index. */
 import { SITE, esc, picture } from './guides-core.mjs';
 
-const V = '207';
+const V = '275';
 const UMAMI = '0af066f7-8ec1-4a0a-946f-abbe90c6469d';
 const ORG = { '@type': 'Organization', '@id': SITE + '/#org', name: 'Medspa Milestone', url: SITE + '/', logo: SITE + '/images/medspa-milestone-logo.png' };
 const FALLBACK_SOCIAL = { url: SITE + '/images/social/start-1200x630.png', w: 1200, h: 630, alt: 'Medspa Milestone: before you sign a lease, make a real plan.' };
@@ -12,6 +17,8 @@ const FALLBACK_SOCIAL = { url: SITE + '/images/social/start-1200x630.png', w: 12
 export const fmtDay = iso => new Date(iso).toLocaleDateString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', year: 'numeric' });
 const fmtWhen = iso => new Date(iso).toLocaleString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET';
 const startHref = (src, place) => '/start?src=' + encodeURIComponent(src) + (place ? '&amp;at=' + place : '');
+/* What the demo inside a guide lets her do, said on its card. */
+const DEMO_LINES = { 'suite-compare': 'Compare two suites on your numbers', 'suite-tour': 'Try the suite tour questions' };
 
 function head({ title, description, canonical, robots, og, jsonld, type = 'website', extra = '' }) {
   return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
@@ -28,11 +35,12 @@ function head({ title, description, canonical, robots, og, jsonld, type = 'websi
     '<link rel="stylesheet" href="/guides.css?v=' + V + '">\n</head>\n';
 }
 
-function top(src) {
-  return '<a class="g-skip" href="#main">Skip to the guide</a>\n<header class="g-top"><div class="g-top-in">' +
-    '<a class="g-logo" href="/guides" aria-label="Medspa Milestone Decision Library"><img src="/images/medspa-milestone-logo-clear.png" width="230" height="166" alt="Medspa Milestone"></a>' +
-    '<a class="g-top-lib" href="/guides">Decision Library</a>' +
-    '<a class="g-buy" href="' + startHref(src, 'header') + '" data-guide-cta="header">Build my plan · $89</a></div></header>\n';
+/* q is "?preview=1" in a preview and "" otherwise; current is "guides" on the library index. */
+function top(src, q = '', current = '') {
+  return '<a class="g-skip" href="#main">Skip to the guide' + (current === 'guides' ? 's' : '') + '</a>\n<header class="g-top"><div class="g-top-in">' +
+    '<a class="g-logo" href="/guides' + q + '" aria-label="Medspa Milestone Decision Library"><img src="/images/medspa-milestone-logo-clear.png" width="230" height="166" alt="Medspa Milestone"></a>' +
+    '<nav class="g-nav" aria-label="Main"><a href="' + startHref(src, 'nav') + '" data-guide-cta="nav">How it works</a><a href="/guides' + q + '"' + (current === 'guides' ? ' aria-current="page"' : '') + '>Guides</a><a href="/pricing" data-guide-cta="pricing">Pricing</a></nav>' +
+    '<a class="g-buy" href="' + startHref(src, 'header') + '" data-guide-cta="header">Get the app · $89</a></div></header>\n';
 }
 
 function finalCta(src, line) {
@@ -43,9 +51,9 @@ function finalCta(src, line) {
     '<p class="g-final-fine">One payment · 12 months of access · No subscription</p></div></section>\n';
 }
 
-function foot() {
+function foot(q = '') {
   return '<footer class="g-foot"><div class="g-foot-in"><p>Medspa Milestone offers planning guidance, not legal, medical, or tax advice. Always confirm requirements with your state licensing board and qualified professionals.</p>' +
-    '<div class="g-foot-links"><a href="mailto:support@medspamilestone.com">support@medspamilestone.com</a><nav aria-label="Policies"><a href="/guides">Guides</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refund">Refunds</a></nav></div></div></footer>\n' +
+    '<div class="g-foot-links"><a href="mailto:support@medspamilestone.com">support@medspamilestone.com</a><nav aria-label="Policies"><a href="/guides' + q + '">Guides</a><a href="/pricing">Pricing</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refund">Refunds</a></nav></div></div></footer>\n' +
     '<script src="/guides.js?v=' + V + '" defer></script>\n<script src="/mm-analytics.js?v=3" data-site="' + UMAMI + '" defer></script>\n';
 }
 
@@ -58,6 +66,7 @@ function socialOf(a, data) {
 
 /* ---------- one guide ---------- */
 export function articlePage(a, data, { preview = false, related = [], now = Date.now() } = {}) {
+  const q = preview ? '?preview=1' : '';
   const canonical = SITE + '/guides/' + a.slug, topic = data.topics[a.category] || { name: a.category }, author = data.authors[a.author] || { name: a.author };
   const social = socialOf(a, data), hero = a.heroImage && data.media[a.heroImage];
   const published = a.publishAt, modified = a.updated || a.publishAt.slice(0, 10);
@@ -77,9 +86,9 @@ export function articlePage(a, data, { preview = false, related = [], now = Date
   let h = head({ title: a.seoTitle + ' | Medspa Milestone', description: a.description, canonical, robots, og: { title: a.socialTitle || a.headline, description: a.socialDescription || a.description, image: social }, jsonld, type: 'article', extra });
   h += '<body class="g">\n';
   if (preview) h += '<div class="g-preview" role="note"><b>Preview</b> · ' + esc(a.status) + (a.approval ? ' · approved by ' + esc(a.approval.by) : ' · not approved') + ' · ' + (a.status === 'approved' && Date.parse(a.publishAt) <= now ? 'live' : 'publishes ' + esc(fmtWhen(a.publishAt))) + ' · <a href="/guides/editorial">Editorial status</a></div>\n';
-  h += top(a.cta.src);
+  h += top(a.cta.src, q);
   h += '<main id="main"><article class="g-article" data-guide="' + esc(a.slug) + '" data-src="' + esc(a.cta.src) + '">\n';
-  h += '<header class="g-hero"><nav class="g-crumbs" aria-label="Breadcrumb"><ol><li><a href="/guides">Decision Library</a></li><li><a href="/guides#topic-' + esc(a.category) + '">' + esc(topic.name) + '</a></li></ol></nav>';
+  h += '<header class="g-hero"><nav class="g-crumbs" aria-label="Breadcrumb"><ol><li><a href="/guides' + q + '">Decision Library</a></li><li><a href="/guides' + q + '#topic-' + esc(a.category) + '">' + esc(topic.name) + '</a></li></ol></nav>';
   h += '<p class="g-kicker">' + esc(['Decision guide ' + String(a.number || '').padStart(3, '0'), a.kicker].filter(x => x && !/ 000$/.test(x)).join(' · ')) + '</p>';
   h += '<h1>' + esc(a.headline) + '</h1><p class="g-dek">' + esc(a.dek) + '</p>';
   h += '<div class="g-by">' + (author.photo ? '<img src="/' + esc(author.photo) + '" width="44" height="44" alt="" decoding="async">' : '') + '<div><p class="g-by-name">' + esc(author.name) + '</p><p class="g-by-meta">' + esc(author.role) + ' · <time datetime="' + esc(published) + '">' + esc(fmtDay(published)) + '</time>' + (a.updated ? ' · Updated <time datetime="' + esc(a.updated) + '">' + esc(fmtDay(a.updated + 'T12:00:00-05:00')) + '</time>' : '') + ' · ' + a.minutes + ' min read</p></div></div>';
@@ -88,8 +97,8 @@ export function articlePage(a, data, { preview = false, related = [], now = Date
   h += '<div class="g-layout"><nav class="g-toc" aria-label="In this guide"><details open><summary>In this guide</summary><ol>' + a.toc.map(t => '<li><a href="#' + t.id + '">' + esc(t.text) + '</a></li>').join('') + '</ol></details></nav>';
   h += '<div class="g-body">\n' + a.html + '\n</div></div>\n';
   h += sourcesBlock(a);
-  if (related.length) h += '<section class="g-related" aria-labelledby="g-rel-title"><h2 id="g-rel-title">Your next decision</h2><div class="g-cards">' + related.map(r => card(r, data, 'related')).join('') + '</div></section>\n';
-  h += '</article>\n' + finalCta(a.cta.src, a.cta.line) + '</main>\n' + foot() + '</body>\n</html>\n';
+  if (related.length) h += '<section class="g-related" aria-labelledby="g-rel-title"><h2 id="g-rel-title">Your next decision</h2><div class="g-cards">' + related.map(r => card(r, data, 'related', q)).join('') + '</div></section>\n';
+  h += '</article>\n' + finalCta(a.cta.src, a.cta.line) + '</main>\n' + foot(q) + '</body>\n</html>\n';
   return h;
 }
 
@@ -102,30 +111,77 @@ function sourcesBlock(a) {
     '<p class="g-method">Medspa Milestone does not accept payment to rank products, brands or rental spaces.</p></section>\n';
 }
 
-function card(a, data, place) {
+function card(a, data, place, q = '') {
   const topic = data.topics[a.category] || { name: '' }, img = a.cardImage && data.media[a.cardImage];
-  return '<a class="g-card" href="/guides/' + esc(a.slug) + '" data-rel-guide="' + esc(a.slug) + '" data-place="' + place + '">' +
+  return '<a class="g-card" href="/guides/' + esc(a.slug) + q + '" data-rel-guide="' + esc(a.slug) + '" data-place="' + place + '">' +
     (img ? '<span class="g-card-img">' + picture(img, '', false) + '</span>' : '') +
     '<span class="g-card-k">' + esc(place === 'library' ? (a.kicker || topic.name) : topic.name + (a.kicker ? ' · ' + a.kicker : '')) + '</span><span class="g-card-t">' + esc(a.headline) + '</span><span class="g-card-d">' + esc(a.dek) + '</span><span class="g-card-m">' + a.minutes + ' min read</span></a>';
 }
 
 /* ---------- the library ---------- */
+/* A guide's picture on the library page: its own card picture, else its topic's picture, else a plain panel. */
+function art(a, data, eager = false) {
+  const img = a.cardImage && data.media[a.cardImage], topic = data.topics[a.category] || {};
+  if (img) return picture(img, '', eager);
+  return topic.art ? '<img src="/' + esc(topic.art) + '" width="512" height="512" alt=""' + (eager ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async">' : '';
+}
+const NUMBER_WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
+
 export function indexPage(list, data, { preview = false } = {}) {
+  const q = preview ? '?preview=1' : '';
   const canonical = SITE + '/guides', desc = 'Free, sourced guides for estheticians and nurse practitioners opening their own practice: suites, equipment, skincare lines, pricing and opening costs.';
   const jsonld = { '@context': 'https://schema.org', '@graph': [ORG,
     { '@type': 'CollectionPage', '@id': canonical + '#page', url: canonical, name: 'The Decision Library | Medspa Milestone', description: desc, isPartOf: { '@type': 'WebSite', '@id': SITE + '/#site', name: 'Medspa Milestone', url: SITE + '/' },
       mainEntity: { '@type': 'ItemList', itemListElement: list.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + '/guides/' + a.slug, name: a.headline })) } },
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Decision Library', item: canonical }] }] };
-  let h = head({ title: 'The Decision Library | Medspa Milestone', description: desc, canonical, robots: preview ? 'noindex, nofollow' : 'index, follow, max-image-preview:large', og: { title: 'The Decision Library', description: desc, image: FALLBACK_SOCIAL }, jsonld });
-  h += '<body class="g g-index">\n' + (preview ? '<div class="g-preview" role="note"><b>Preview</b> · drafts are shown · <a href="/guides/editorial">Editorial status</a></div>\n' : '') + top('guide-library');
-  h += '<main id="main"><header class="g-lib-hero"><p class="g-kicker">Medspa Milestone</p><h1>The Decision Library</h1><p class="g-dek">Make the big decisions before they become expensive mistakes. Free guides for estheticians and NPs opening their own practice, each with a way to try it on your own numbers.</p></header>';
-  const topics = Object.entries(data.topics).filter(([id]) => list.some(a => a.category === id));
-  if (topics.length > 1) h += '<nav class="g-topics" aria-label="Topics">' + topics.map(([id, t]) => '<a href="#topic-' + id + '">' + esc(t.name) + '</a>').join('') + '</nav>';
-  for (const [id, t] of topics) {
-    const these = list.filter(a => a.category === id);
-    h += '<section class="g-hub" id="topic-' + id + '" aria-labelledby="h-' + id + '"><div class="g-hub-head"><h2 id="h-' + id + '">' + esc(t.name) + '</h2><p>' + esc(t.line || '') + '</p></div><div class="g-cards">' + these.map(a => card(a, data, 'library')).join('') + '</div></section>';
+  const topicOf = a => data.topics[a.category] || { name: '' };
+  const href = a => '/guides/' + esc(a.slug) + q;
+  const meta = (a, short) => '<p class="g-meta"><span>' + a.minutes + ' min read</span>' + (a.demo && DEMO_LINES[a.demo] ? '<span class="g-try">' + (short ? 'Try it' : esc(DEMO_LINES[a.demo])) + '</span>' : '') + '</p>';
+  let h = head({ title: 'The Decision Library | Medspa Milestone', description: desc, canonical, robots: preview ? 'noindex, nofollow' : 'index, follow, max-image-preview:large', og: { title: 'The Decision Library', description: desc, image: FALLBACK_SOCIAL }, jsonld,
+    extra: '<link rel="preload" as="image" href="/images/hero.jpg">\n' });
+  h += '<body class="g g-index">\n' + (preview ? '<div class="g-preview" role="note"><b>Preview</b> · drafts are shown · <a href="/guides/editorial">Editorial status</a></div>\n' : '') + top('guide-library', q, 'guides');
+  h += '<main id="main">\n';
+
+  // First screen: the name, the promise and a warm picture.
+  h += '<header class="g-lib-hero"><div class="g-wrap"><div><p class="g-eyebrow">Medspa Milestone · Free guides</p><h1>The Decision Library</h1>' +
+    '<p class="g-lib-lead">Make the big decisions before they become expensive mistakes.</p>' +
+    '<p class="g-lib-facts"><span>Sources you can check</span><span>Try it on your own numbers</span><span>Free to read</span></p></div>' +
+    '<figure><img src="/images/hero.jpg" width="591" height="420" alt="A calm reception desk with the Medspa Milestone sign, and a treatment bed behind it." fetchpriority="high" decoding="async"></figure></div></header>\n';
+
+  // Topics that have a guide: a row she can swipe on a phone. Shown once there are two.
+  const filled = Object.entries(data.topics).filter(([id]) => list.some(a => a.category === id));
+  if (filled.length > 1) h += '<nav class="g-topics" aria-label="Topics"><div class="g-wrap"><a href="#main" aria-current="true">All guides</a>' + filled.map(([id, t]) => '<a href="#topic-' + id + '">' + esc(t.name) + '</a>').join('') + '</div></nav>\n';
+
+  // The newest guide, large.
+  const [first, ...rest] = list;
+  if (first) {
+    const pic = art(first, data, true);
+    h += '<section class="g-lead" aria-label="The newest guide"><div class="g-wrap"><a class="g-lead-card" href="' + href(first) + '" data-rel-guide="' + esc(first.slug) + '" data-place="library-lead">' +
+      '<span class="g-lead-art' + (pic ? '' : ' is-plain') + '">' + pic + '<span class="g-new">Newest guide</span></span>' +
+      '<div class="g-lead-body"><p class="g-kick">' + esc([first.kicker, topicOf(first).name].filter(Boolean).join(' · ')) + '</p><h2>' + esc(first.headline) + '</h2><p class="g-lead-dek">' + esc(first.dek) + '</p>' + meta(first, false) + '<span class="g-btn">Read the guide</span></div></a></div></section>\n';
   }
-  h += finalCta('guide-library', 'Every decision, in one opening plan.') + '</main>\n' + foot() + '</body>\n</html>\n';
+
+  // The next guides: picture cards, three across on a wide screen, thumbnail rows on a phone.
+  if (rest.length) h += '<section class="g-more" aria-labelledby="g-more-title"><div class="g-wrap"><h2 id="g-more-title">More guides</h2><div class="g-grid">' + rest.slice(0, 6).map(a => {
+    const pic = art(a, data);
+    return '<a class="g-guide" href="' + href(a) + '" data-rel-guide="' + esc(a.slug) + '" data-place="library"><span class="g-guide-art' + (pic ? '' : ' is-plain') + '">' + pic + '</span><div class="g-guide-body"><p class="g-kick">' + esc(topicOf(a).name) + '</p><h3>' + esc(a.headline) + '</h3><p class="g-line">' + esc(a.dek) + '</p>' + meta(a, true) + '</div></a>';
+  }).join('') + '</div></div></section>\n';
+
+  // The app, between the guides.
+  h += '<section class="g-bridge" aria-labelledby="g-bridge-title"><div class="g-wrap"><div class="g-bridge-card"><div class="g-bridge-words"><p class="g-eyebrow">From the guides to your own plan</p><h2 id="g-bridge-title">Every decision, in one opening plan.</h2>' +
+    '<p>Your services, your menu, what each visit leaves you and what opening really costs, brought together before you spend.</p>' +
+    '<a class="g-btn gold" href="' + startHref('guide-library', 'final') + '" data-guide-cta="final">Build my opening plan · $89</a><p class="g-bridge-fine">One payment · 12 months of access · No subscription</p></div>' +
+    '<span class="g-bridge-shot"><img src="/images/start/app-today.webp?v=245" width="600" height="1298" alt="The Today screen of the app: where would you like to start, three small steps, each with Start." loading="lazy" decoding="async"></span></div></div></section>\n';
+
+  // Every topic the library covers. A topic with guides lists them; the others say a guide is on the way.
+  const all = Object.entries(data.topics), order = [...all.filter(([id]) => list.some(a => a.category === id)), ...all.filter(([id]) => !list.some(a => a.category === id))];
+  h += '<section class="g-doors" aria-labelledby="g-doors-title"><div class="g-wrap"><div class="g-doors-head"><h2 id="g-doors-title">' + (NUMBER_WORDS[all.length] || all.length) + ' decisions before you open</h2><p>One guide at a time. Each one is checked against its sources before it goes up.</p></div><ul>' + order.map(([id, t]) => {
+    const these = list.filter(a => a.category === id);
+    return '<li class="g-door' + (these.length ? '' : ' is-empty') + '" id="topic-' + id + '"><h3>' + esc(t.name) + '</h3><p>' + esc(t.line || '') + '</p>' +
+      (these.length ? '<ul>' + these.map(a => '<li><a href="' + href(a) + '" data-rel-guide="' + esc(a.slug) + '" data-place="library-topic">' + esc(a.headline) + '<span>' + a.minutes + ' min read</span></a></li>').join('') + '</ul>' : '<p class="g-door-soon">Guide on the way</p>') + '</li>';
+  }).join('') + '</ul></div></section>\n';
+
+  h += '</main>\n' + foot(q) + '</body>\n</html>\n';
   return h;
 }
 
@@ -174,7 +230,7 @@ export function sitemap(list, data) {
   const url = (loc, lastmod, imgs = []) => '<url><loc>' + esc(loc) + '</loc>' + (lastmod ? '<lastmod>' + lastmod + '</lastmod>' : '') + imgs.map(i => '<image:image><image:loc>' + esc(i) + '</image:loc></image:image>').join('') + '</url>';
   const newest = list.map(a => (a.updated || a.publishAt.slice(0, 10))).sort().pop();
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
-    [url(SITE + '/start'), ...(list.length ? [url(SITE + '/guides', newest)] : []),
+    [url(SITE + '/start'), url(SITE + '/pricing'), ...(list.length ? [url(SITE + '/guides', newest)] : []),
       ...list.map(a => url(SITE + '/guides/' + a.slug, a.updated || a.publishAt.slice(0, 10), [a.heroImage, ...a.figures].filter(Boolean).map(id => data.media[id]).filter(Boolean).map(m => SITE + '/' + ((m.variants || []).slice(-1)[0]?.file || m.file))))].join('\n') + '\n</urlset>\n';
 }
 

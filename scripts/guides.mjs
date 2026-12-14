@@ -21,7 +21,7 @@ const at = (...p) => path.join(ROOT, ...p);
 const readJson = (f, d) => existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : d;
 const OUT = at('server', 'guides-data.mjs');
 const WIDTHS = [480, 640, 800, 1200, 1600, 1920];
-const ROUTES = ['/', '/start', '/guides', '/privacy', '/terms', '/refund', '/assessment'];
+const ROUTES = ['/', '/start', '/pricing', '/guides', '/privacy', '/terms', '/refund', '/assessment'];
 
 export function build({ today = new Date().toISOString().slice(0, 10), now = Date.now() } = {}) {
   const dir = at('content', 'guides');

@@ -79,7 +79,7 @@ test('with the test site settings, the same real payment is refused', async t =>
 });
 
 test('the landing page opens the real checkout on the app and the test checkout on the test site; the website does not sell yet', () => {
-  const html = read('public/start.html');
+  const html = read('public/buy-links.js'); // Build 275: the one list of selling hosts, read by /start and /pricing
   const live = html.match(/var LIVE_BUY = "(https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+)";/);
   assert.ok(live, 'the real link is named once');
   assert.doesNotMatch(live[1], /test_/);

@@ -15,14 +15,18 @@ p{margin:0}
 .g-label{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--plum);margin:0 0 6px}
 
 /* Header, as on /start */
-.g-top{background:var(--cream);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+.g-top{background:rgba(252,251,249,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
 .g-top-in{max-width:72rem;margin:0 auto;height:60px;padding:0 16px;display:flex;align-items:center;gap:12px}
 .g-logo img{height:42px;width:auto}
-.g-top-lib{margin-left:auto;font-size:13px;font-weight:600;color:var(--muted);text-decoration:none;padding:8px 2px;display:none}
-.g-top-lib:hover{color:var(--plum)}
-.g-buy{margin-left:auto;background:var(--plum);color:#fff;text-decoration:none;font-size:12.5px;font-weight:600;line-height:1;padding:11px 15px;border-radius:999px;white-space:nowrap;transition:background-color .16s ease,transform .14s ease,box-shadow .16s ease}
+/* Build 275: How it works, Guides and Pricing, on a wide screen. On a phone they are in the footer. */
+.g-nav{margin-left:auto;display:none;gap:26px;font-size:14px;font-weight:600;line-height:1.3;color:var(--muted)}
+.g-nav a{text-decoration:none;padding:8px 0}
+.g-nav a:hover{color:var(--plum)}
+.g-nav a[aria-current]{color:var(--plum);box-shadow:0 2px 0 var(--gold)}
+.g-buy{margin-left:auto;display:inline-flex;align-items:center;min-height:40px;background:var(--plum);color:#fff;text-decoration:none;font-size:12.5px;font-weight:700;line-height:1;padding:0 15px;border-radius:999px;white-space:nowrap;transition:background-color .16s ease,transform .14s ease,box-shadow .16s ease}
 .g-buy:hover{background:var(--plum-hover);transform:translateY(-1px);box-shadow:0 12px 26px rgba(84,30,50,.24)}
-@media (min-width:640px){.g-top-in{padding:0 32px;height:64px}.g-logo img{height:46px}.g-top-lib{display:block}.g-buy{margin-left:18px}}
+@media (min-width:640px){.g-top-in{padding:0 32px;height:64px}.g-logo img{height:46px}}
+@media (min-width:760px){.g-nav{display:flex}.g-buy{margin-left:8px}}
 .g-preview{background:#F5E6C8;color:#2A1D23;font-size:13px;line-height:1.4;padding:9px 16px;text-align:center}
 .g-preview a{color:var(--plum);font-weight:600}
 
@@ -213,19 +217,102 @@ p{margin:0}
 .g-card-m{margin-top:auto;padding-top:6px;font-size:12.5px;font-weight:600;color:var(--gold-ink)}
 @media (min-width:760px){.g-cards{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}}
 
-/* Library page */
-.g-lib-hero{max-width:72rem;margin:0 auto;padding:34px 20px 10px}
-.g-lib-hero h1{font-size:46px;line-height:1.04;margin:10px 0 12px}
-.g-lib-hero .g-dek{max-width:40rem}
-.g-topics{max-width:72rem;margin:0 auto;padding:10px 20px 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
-.g-topics a{flex:none;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:13px;font-weight:600;text-decoration:none;color:var(--ink)}
+/* Library page (Build 275), the approved design: docs/mockups/pricing-and-library. */
+.g-index{font-size:16px;line-height:1.6}
+.g-index h1,.g-index h2,.g-index h3{letter-spacing:-.01em}
+.g-wrap{max-width:72rem;margin:0 auto;padding:0 20px}
+.g-eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-ink)}
+.g-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;background:var(--plum);color:#fff;font-weight:700;font-size:15.5px;text-decoration:none;box-shadow:0 14px 30px rgba(84,30,50,.22);transition:transform .14s ease,background-color .16s ease,filter .16s ease}
+.g-btn.gold{background:linear-gradient(180deg,#E3C594,#C6A16B);color:#2A1620;box-shadow:0 14px 30px rgba(0,0,0,.28)}
+.g-btn.gold:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.g-kick{font-size:11px;font-weight:700;letter-spacing:.14em;line-height:1.4;text-transform:uppercase;color:var(--plum)}
+.g-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:13px;font-weight:600;color:var(--muted)}
+.g-try{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:99px;background:var(--gold-soft);color:var(--gold-ink)}
+.g-try:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+
+/* First screen: the name, the promise, and a warm picture. */
+.g-lib-hero{padding:30px 0 8px;background:radial-gradient(80% 80% at 100% 0%,#F6E9DA 0%,rgba(246,233,218,0) 62%),var(--cream)}
+.g-lib-hero .g-wrap{display:grid;gap:22px}
+.g-lib-hero h1{font-size:46px;line-height:1;margin:10px 0 12px}
+.g-lib-lead{font-family:var(--serif);font-style:italic;font-weight:500;font-size:23px;line-height:1.3;color:var(--muted);max-width:32rem}
+.g-lib-facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;font-size:13px;font-weight:600;color:var(--sage)}
+.g-lib-facts span{padding:7px 12px;border-radius:99px;background:var(--sage-bg)}
+.g-lib-hero figure{margin:0;border-radius:26px;overflow:hidden;aspect-ratio:16/10;background:#F3EBE1;box-shadow:0 24px 50px rgba(84,30,50,.14)}
+.g-lib-hero figure img{width:100%;height:100%;object-fit:cover}
+@media (min-width:900px){.g-lib-hero{padding:60px 0 20px}.g-lib-hero .g-wrap{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:64px;align-items:center}.g-lib-hero h1{font-size:76px}.g-lib-lead{font-size:28px}.g-lib-hero figure{aspect-ratio:5/4}}
+
+/* Topics: a row she can swipe on a phone */
+.g-topics{position:sticky;top:60px;z-index:10;background:rgba(252,251,249,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:26px}
+.g-topics .g-wrap{display:flex;gap:8px;overflow-x:auto;padding-top:12px;padding-bottom:12px;scrollbar-width:none}
+.g-topics .g-wrap::-webkit-scrollbar{display:none}
+.g-topics a{flex:none;min-height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--paper);font-size:13.5px;font-weight:600;color:var(--muted);white-space:nowrap;text-decoration:none}
 .g-topics a:hover{border-color:var(--plum);color:var(--plum)}
-.g-hub{max-width:72rem;margin:0 auto;padding:26px 20px 10px;scroll-margin-top:70px}
-.g-hub-head{margin-bottom:14px}
-.g-hub h2{font-size:32px;line-height:1.1}
-.g-hub-head p{font-size:15px;color:var(--muted);margin-top:4px}
-.g-index .g-cards{margin-bottom:20px}
-@media (min-width:760px){.g-lib-hero{padding:56px 32px 14px}.g-lib-hero h1{font-size:64px}.g-topics,.g-hub{padding-left:32px;padding-right:32px}}
+.g-topics a[aria-current]{background:var(--plum);border-color:var(--plum);color:#fff}
+@media (min-width:640px){.g-topics{top:64px}}
+
+/* The newest guide, large */
+.g-lead{padding:34px 0 10px}
+.g-lead-card{display:grid;background:var(--paper);border:1px solid var(--line);border-radius:28px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 20px 44px rgba(84,30,50,.08);transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+.g-lead-card:hover{border-color:#D9C6CC;transform:translateY(-2px);box-shadow:0 26px 54px rgba(84,30,50,.13)}
+.g-lead-card:hover .g-btn{background:var(--plum-hover)}
+.g-lead-art{position:relative;display:block;aspect-ratio:16/11;background:#F3EBE1;overflow:hidden}
+.g-lead-art img{width:100%;height:100%;object-fit:cover}
+.g-lead-art.is-plain{background:linear-gradient(150deg,#F6E9DA,#EFE0D0)}
+.g-new{position:absolute;left:16px;top:16px;padding:7px 12px;border-radius:99px;background:rgba(20,17,18,.78);color:#fff;font-size:11px;font-weight:700;letter-spacing:.12em;line-height:1.3;text-transform:uppercase}
+.g-lead-body{padding:24px 22px 26px}
+.g-lead-body h2{font-size:34px;line-height:1.06;margin:10px 0 12px}
+.g-lead-dek{color:var(--muted);font-size:16.5px;max-width:30rem}
+.g-lead-body .g-meta{margin:18px 0 22px}
+@media (min-width:900px){.g-lead{padding:56px 0 20px}.g-lead-card{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}.g-lead-art{aspect-ratio:auto;min-height:440px}.g-lead-art img{position:absolute;inset:0}.g-lead-body{padding:48px 48px 44px;align-self:center}.g-lead-body h2{font-size:50px}}
+
+/* More guides: picture cards */
+.g-more{padding:36px 0 20px}
+.g-more h2{font-size:32px;line-height:1.1;margin-bottom:18px}
+.g-grid{display:grid;gap:18px}
+.g-guide{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:center;text-decoration:none;color:var(--ink)}
+.g-guide-art{display:block;aspect-ratio:1;border-radius:18px;overflow:hidden;background:#F3EBE1}
+.g-guide-art img{width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+.g-guide:hover .g-guide-art img{transform:scale(1.03)}
+.g-guide-art.is-plain{background:linear-gradient(150deg,#F6E9DA,#EFE0D0)}
+.g-guide h3{font-size:22px;line-height:1.12;margin:6px 0 6px}
+.g-guide:hover h3{color:var(--plum)}
+.g-line{display:none;font-size:14.5px;color:var(--muted)}
+.g-guide .g-meta{font-size:12.5px}
+@media (min-width:900px){.g-more{padding:64px 0 30px}.g-more h2{font-size:44px}.g-grid{grid-template-columns:repeat(3,1fr);gap:34px 28px}.g-guide{grid-template-columns:1fr;gap:0;align-items:start}.g-guide-art{aspect-ratio:4/3;border-radius:22px;margin-bottom:16px}.g-guide h3{font-size:27px}.g-line{display:block;margin-bottom:12px}}
+
+/* The app, between the guides */
+.g-bridge{padding:30px 0 10px}
+.g-bridge-card{display:grid;gap:18px;align-items:center;border-radius:28px;padding:26px 22px 0;background:linear-gradient(160deg,#6A2A42 0%,#541E32 45%,#35101E 100%);color:#fff;overflow:hidden}
+.g-bridge .g-eyebrow{color:#E3C594}
+.g-bridge h2{font-size:32px;line-height:1.08;color:#fff;margin:8px 0 10px}
+.g-bridge-words>p:not(.g-eyebrow):not(.g-bridge-fine){color:#E8D9DE;max-width:28rem;margin-bottom:20px}
+.g-bridge-fine{margin-top:12px;font-size:12.5px;color:#E3C594}
+/* The top of the Today screen: the greeting and the three steps. */
+.g-bridge-shot{display:block;width:230px;margin:0 auto;aspect-ratio:600/818;overflow:hidden;border-radius:26px 26px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.3)}
+.g-bridge-shot img{width:100%;height:auto}
+@media (min-width:900px){.g-bridge{padding:44px 0 10px}.g-bridge-card{grid-template-columns:minmax(0,1fr) 300px;padding:54px 64px 0}.g-bridge h2{font-size:46px}.g-bridge-words{padding-bottom:54px}.g-bridge-shot{width:280px;align-self:end}}
+
+/* Every topic the library covers */
+.g-doors{padding:44px 0 56px}
+.g-doors-head{margin-bottom:18px}
+.g-doors-head h2{font-size:32px;line-height:1.1}
+.g-doors-head p{margin-top:6px;font-size:15px;color:var(--muted)}
+.g-doors .g-wrap>ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.g-door{padding:16px 18px;background:var(--paper);border:1px solid var(--line);border-radius:18px;scroll-margin-top:130px}
+.g-door h3{font-size:22px;line-height:1.15}
+.g-door>p{margin-top:4px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.g-door ul{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--line)}
+.g-door li a{display:block;padding:12px 0 2px;font-size:14.5px;font-weight:600;line-height:1.35;color:var(--plum);text-decoration:none}
+.g-door li a:hover{text-decoration:underline;text-underline-offset:3px}
+.g-door li a span{display:block;margin-top:2px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.g-door.is-empty{background:none;border-style:dashed;border-color:#DDD3CA}
+.g-door.is-empty h3{color:var(--muted)}
+.g-door .g-door-soon{margin-top:10px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink)}
+/* On a phone a topic with no guide yet is one short row: its name, and that a guide is on the way. */
+@media (max-width:639px){.g-door.is-empty{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px}.g-door.is-empty h3{font-size:19px}.g-door.is-empty>p:not(.g-door-soon){display:none}.g-door.is-empty .g-door-soon{margin:0;flex:none;font-size:10px}}
+@media (min-width:640px){.g-doors .g-wrap>ul{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:760px){.g-wrap{padding:0 32px}}
+@media (min-width:900px){.g-doors{padding:64px 0 90px}.g-doors-head h2{font-size:44px}.g-doors .g-wrap>ul{grid-template-columns:repeat(4,1fr);gap:16px}.g-door{padding:22px}}
 
 /* Final call to action, as on /start */
 .g-final{background:var(--ink);color:var(--cream);border-top:1px solid #292326}
@@ -240,7 +327,7 @@ p{margin:0}
 
 /* Footer, as on /start */
 .g-foot{border-top:1px solid var(--line);background:var(--cream);padding:28px 20px}
-.g-foot-in{max-width:72rem;margin:0 auto;display:flex;flex-direction:column;gap:14px;align-items:center;font-size:12px;line-height:1.6;color:var(--muted);text-align:center}
+.g-foot-in{max-width:68rem;margin:0 auto;display:flex;flex-direction:column;gap:14px;align-items:center;font-size:12px;line-height:1.6;color:var(--muted);text-align:center}
 .g-foot-links{display:flex;flex-direction:column;align-items:center;gap:4px}
 .g-foot-links>a{font-weight:600;color:var(--plum);text-decoration:none}
 .g-foot nav{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center}
