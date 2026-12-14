@@ -109,7 +109,7 @@ export function cleanSnapshot(raw,{lenient=false}={}){
  // Guide progress: choices, dates and statuses only. Her free text stays in her browser.
  if(w.guide!==undefined){if(!isObj(w.guide))throw Error("Invalid guide progress");out.guide=globalThis.MMGuide.shareable(w.guide);}
  const firstName=typeof raw.firstName==='string'?raw.firstName.trim().replace(/[\u0000-\u001f\u007f]/g,'').slice(0,60):'';
- return {answers:o,work:out,...(firstName?{firstName}:{})};
+ return {answers:o,work:out,...(raw.accountPlan===true?{accountPlan:true}:{}),...(raw.onboarding===true?{onboarding:true}:{}),...(firstName?{firstName}:{})};
 }
 const json=(value,status=200,headers={})=>Response.json(value,{status,headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer",...headers}});
 const rand=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,"0")).join("");
@@ -186,9 +186,11 @@ export function reportEmailPayload({from,to,link,report}){
 }
 async function issue(env,id,email,targetView="results"){
  const saved=await query(env,'SELECT snapshot,verified_at FROM practice_plans WHERE id=?',id).first();if(!saved)throw Error('Plan not found');
- const report=createPlanReport(JSON.parse(saved.snapshot),{asOf:new Date().toISOString().slice(0,10),origin:env.PLAN_ORIGIN,unverified:!saved.verified_at});
- const token=rand(),digest=await hash(token),link=env.PLAN_ORIGIN+"/assessment.html#access="+token;
- const payload=reportEmailPayload({from:env.PLAN_FROM_EMAIL,to:email,link,report});
+ const account=targetView==="account";
+ const report=account?null:createPlanReport(JSON.parse(saved.snapshot),{asOf:new Date().toISOString().slice(0,10),origin:env.PLAN_ORIGIN,unverified:!saved.verified_at});
+ const token=rand(),digest=await hash(token),link=env.PLAN_ORIGIN+(account?"/account":"/assessment.html")+"#access="+token;
+ const payload=account?{from:env.PLAN_FROM_EMAIL,to:[email],subject:"Open your Medspa Milestone account",
+  text:"Use this private link once within 30 minutes to open your plan.\n\n"+link+"\n\nIf you did not request this email, ignore it."}:reportEmailPayload({from:env.PLAN_FROM_EMAIL,to:email,link,report});
  await query(env,"INSERT INTO plan_links(token_hash,plan_id,expires_at,target_view) VALUES(?,?,?,?)",digest,id,Date.now()+30*60000,targetView==="guide"?"guide":"results").run();
  try{
   const response=await fetch("https://api.resend.com/emails",{method:"POST",headers:{Authorization:"Bearer "+env.RESEND_API_KEY,"Content-Type":"application/json","Idempotency-Key":digest},body:JSON.stringify(payload)});
@@ -197,7 +199,7 @@ async function issue(env,id,email,targetView="results"){
 }
 /* Helpers the purchase and Mini Plan routes share with the saved-plan API (Build 197). */
 const tools={json,body,rate,hash,rand,cleanSnapshot:raw=>cleanSnapshot(raw),planCookie:(token,maxAge)=>cookie(token,maxAge)};
-export const PRODUCT_PATHS=["/assessment","/assessment.html","/companion","/companion.html","/try","/try.html"];
+export const PRODUCT_PATHS=["/account","/account.html","/assessment","/assessment.html","/companion","/companion.html","/try","/try.html"];
 const plan={async fetch(req,env,ctx){
  const url=new URL(req.url),path=url.pathname;
  // The test home stays on the assessment. This entry exercises the real landing page on the same test origin.
@@ -237,11 +239,31 @@ const plan={async fetch(req,env,ctx){
  }
  if(path==="/api/plan/follow-up"&&req.method==="POST"){const p=await session(req,env);if(!p)return json({error:"Open your verified plan first."},401);if(p.role!=="owner")return json({error:"Practice owner access required."},403);const b=await body(req);if(typeof b.enabled!=="boolean")return json({error:"Choose whether to receive optional emails."},400);return json(await setPreference(env,p.id,b.enabled));}
  if(path==="/api/plan/test-checkout"&&req.method==="POST"){const p=await session(req,env);if(!p)return json({error:"Open your verified plan first."},401);if(p.role!=="owner")return json({error:"Practice owner access required."},403);if(!checkoutConfig(env))return json({error:"Test checkout is disabled."},503);if(await access(env,p.id)!=="free-saved")return json({error:"This plan already has access."},409);return json(await startTestCheckout(env,p));}
- if(req.method==="POST"&&(path==="/api/plan/request"||path==="/api/plan/reopen")){
+ if(req.method==="POST"&&(path==="/api/plan/account"||path==="/api/plan/request"||path==="/api/plan/reopen")){
  const b=await body(req),email=emailOf(b.email);if(!email)return json({error:"Enter a valid email."},400);
  if(!await rate(env,"ip:"+(req.headers.get("CF-Connecting-IP")||"unknown"),10)||!await rate(env,"email:"+email,4))return json({error:"Too many attempts. Try again later."},429);
  if(!await challenge(req,env,b.challenge))return json({error:"Please complete the verification and try again."},400);
- if(path.endsWith("/request")){const snapshot=JSON.stringify(cleanSnapshot(b.snapshot)),id=crypto.randomUUID(),now=Date.now();await query(env,"INSERT INTO practice_plans(id,email,snapshot,created_at,updated_at) VALUES(?,?,?,?,?)",id,email,snapshot,now,now).run();try{await issue(env,id,email,"guide");}catch(e){await query(env,"DELETE FROM practice_plans WHERE id=? AND verified_at IS NULL",id).run();throw e;}}
+ if(path.endsWith("/account")){
+  if(!["signup","signin"].includes(b.mode))return json({error:"Choose an account action."},400);
+  // Never accept plan content from an unverified visitor. Repeated requests share
+  // the same empty workspace. Prefer an existing verified plan over a pending one.
+  const send=async()=>{
+   if(b.mode==="signup"){
+    const empty=cleanSnapshot({accountPlan:true,onboarding:true,answers:{blocker:"unsure",stage:"planning",role:"unsure",region:"undecided",
+     services:["unsure"],foundation:"new",location:"looking",owned:[],suppliers:"new",digital:[],team:"unsure",email:"unsure",budget:"unsure"}});
+    const now=Date.now();
+    await query(env,`INSERT INTO practice_plans(id,email,snapshot,created_at,updated_at)
+     SELECT ?,?,?,?,? WHERE NOT EXISTS(SELECT 1 FROM practice_plans WHERE email=? AND
+     (verified_at IS NOT NULL OR json_extract(snapshot,'$.onboarding')=1))`,crypto.randomUUID(),email,JSON.stringify(empty),now,now,email).run();
+   }
+   const existing=await query(env,`SELECT id FROM practice_plans WHERE email=? AND
+    (verified_at IS NOT NULL OR json_extract(snapshot,'$.onboarding')=1)
+    ORDER BY verified_at IS NOT NULL DESC,updated_at DESC LIMIT 1`,email).first();
+   if(existing)await issue(env,existing.id,email,"account");
+  };
+  const work=send().catch(()=>console.error("Account link delivery failed"));
+  if(ctx?.waitUntil)ctx.waitUntil(work);else await work;
+ }else if(path.endsWith("/request")){const snapshot=JSON.stringify(cleanSnapshot(b.snapshot)),id=crypto.randomUUID(),now=Date.now();await query(env,"INSERT INTO practice_plans(id,email,snapshot,created_at,updated_at) VALUES(?,?,?,?,?)",id,email,snapshot,now,now).run();try{await issue(env,id,email,"guide");}catch(e){await query(env,"DELETE FROM practice_plans WHERE id=? AND verified_at IS NULL",id).run();throw e;}}
  else{
   // Answer reopen requests the same way whether or not an account exists; the email is prepared in the background.
   const p=await query(env,"SELECT id FROM practice_plans WHERE email=? AND verified_at IS NOT NULL ORDER BY updated_at DESC LIMIT 1",email).first();

@@ -17,6 +17,7 @@
       '<button data-cx="tab" data-id="practice">My Practice</button>'+
       // Build 185 (Lu: "so I can always go through the walkthrough"): always here on her own plan, even mid-tour (it starts again).
       (own && ui.tour ? '<button data-cx="tourReplay">Ember’s tour</button>' : '')+
+      (own ? '<button data-act="account-access">'+(ui.host.signedIn?'Sign out':'Sign in')+'</button>' : '')+
       (own ? '<button data-cx="startOver" class="th-start-over">Start over</button>' : '')+'</div></details>';
   };
   ui.actions.tourReplay=()=>{ ui.tour?.replay(); ui.host.toast('Ember’s tour is on. Follow the gold ring.'); };

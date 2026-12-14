@@ -132,8 +132,9 @@ test('the companion works on her real plan and changes only its own parts of it'
   const js = readFileSync(new URL('../public/companion.js', import.meta.url), 'utf8');
   const html = readFileSync(new URL('../public/companion.html', import.meta.url), 'utf8');
   assert.ok(/var p = readPlan\(\); if \(p\) \{ p\.work\.guide = state\.guide; p\.work\.sim = state\.sim; p\.work\.inventory = state\.inventory; p\.work\.team = state\.team; localStorage\.setItem\(PLAN_KEY/.test(js), 'reads the latest plan, changes guide, costs, inventory and team, writes it back');
-  assert.equal((js.match(/setItem\(PLAN_KEY/g) || []).length, 1, 'one place writes the plan');
-  assert.ok(!/p\.answers\s*=[^=]|p\.phase\s*=[^=]|removeItem\(PLAN_KEY/.test(js), 'never rewrites her answers or clears her plan');
+  assert.equal((js.match(/setItem\(PLAN_KEY/g) || []).length, 3, 'guest save, account hydration and revision acknowledgement');
+  assert.ok(!/p\.answers\s*=[^=]|p\.phase\s*=[^=]/.test(js), 'never rewrites her assessment answers');
+  assert.ok(js.includes("PLAN_KEY += ':' + account.planId") && js.includes("if(account){localStorage.removeItem(PLAN_KEY)"), 'only sign out clears the scoped account cache');
   assert.ok(html.includes('noindex'));
   // menu.cleared is an engine field (she took every service off her menu), not a word she reads.
   assert.ok(!/\bcompliant\b|\bapproved\b|\bcertified\b|\bcleared\b/i.test(js.replace(/menu\.cleared/g, '')), 'no approval wording');

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Your account · Medspa Milestone</title>
+<link rel="stylesheet" href="/account.css?v=1">
+<script src="/launch-guide-knowledge.js?v=227"></script>
+<script src="/launch-guide.js?v=250"></script>
+<script src="/launch-guide-parts.js?v=250"></script>
+<script src="/account.js?v=1" defer></script>
+</head>
+<body>
+<main>
+<img class="logo" src="/images/medspa-milestone-header.png" alt="Medspa Milestone">
+<section id="entry" hidden>
+<img class="cover" src="/images/candle-01/treatment-menu.jpg" alt="">
+<div class="panel">
+<h1>Your opening plan</h1>
+<p>Keep your services, prices and opening costs together on every device.</p>
+<div class="switch">
+<button type="button" aria-pressed="true" data-mode="signup">Create account</button>
+<button type="button" aria-pressed="false" data-mode="signin">Sign in</button>
+</div>
+<form id="link">
+<label for="email">Email address</label>
+<input type="email" id="email" required maxlength="254" autocomplete="email" placeholder="you@example.com">
+<div id="verify"></div>
+<button class="primary" disabled>Email me a sign-up link</button>
+</form>
+<p class="fine">Use your private link within 30 minutes. No password needed.</p>
+</div>
+</section>
+<section id="setup" hidden class="panel">
+<small>Your first step</small>
+<h1>My service vision</h1>
+<p>Choose what you’ll open with and what you’re still considering. You can change this in Services.</p>
+<form id="vision">
+<label for="role">My role</label>
+<select id="role" required><option value="">Choose your role</option><option value="esthetician">Esthetician</option><option value="np">Nurse practitioner</option><option value="rn">Registered nurse</option><option value="pa">Physician assistant</option><option value="md">Physician</option><option value="other">Other</option></select>
+<div id="families"></div>
+<button class="primary">Save and open Today</button>
+</form>
+</section>
+<p id="notice" role="status">Opening your plan…</p>
+<a href="/assessment" id="guest" hidden>Continue with the assessment</a>
+<button id="leave" hidden>Sign out</button>
+</main>
+</body></html>

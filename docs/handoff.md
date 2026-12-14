@@ -4271,3 +4271,9 @@ money-first-estimate, mvp-acceptance, opening-inventory, opening-money, room-con
 services-way-back, start-page, suite-172, suite-provides-spot, suite-record, suppliers-178, task-fold, task-safety-money,
 today-final, today-records, today-swap, unified-launch, week-desk. Fonts next: `companion.css` still sets
 `--serif: Playfair Display` and `--sans: Inter`; the Floating screens use Cormorant Garamond and Plus Jakarta Sans.
+
+- chatgpt/account-entry from test 78bcab8, shared companion files taken and released in this PR.
+- Passwordless accounts, practice-scoped cache, first vision and return to Today. No migration.
+- Worker tests use two identities and local SQLite. Email and verification simulated.
+- WebKit 375 and 1280 walked sign-up, selection, logout and fresh-session return. Guide and release checks passed.
+- Review live email delivery and the home route on test before promotion. No deployment.
