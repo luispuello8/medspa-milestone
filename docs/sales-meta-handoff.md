@@ -1,5 +1,13 @@
 # Claude handoff | Medspa Milestone sales page and Meta
 
+## Deployment status for Claude
+
+Claude confirmed Build 258 on test. PR #127 is a separate bundle presentation draft. No production release approved.
+
+PR #125 remains a draft. For isolated QA set qaID in public/ad-events.html on a test-only branch to a dedicated non-production Meta dataset. With an authorized tester, open /start?pixel_test=1 on test, opt in and verify only PageView and ViewContent arrive in Test Events. Empty qaID disables transmission. Never substitute the sales dataset. Restore the blank value before merge. Normal staging remains off.
+
+Offline tests check click ID transport through a simulated same-tab checkout return only. Confirm actual ad attribution separately. Confirm consent, retention and the restored no-sale statement with Luis before release. Test tax-inclusive $89 payment, access and refund before publishing.
+
 ## What changed
 
 Luis wants visitors from Instagram and Facebook to see what they keep for $89. The app is a launch companion for making better decisions on the way to opening a solo suite or medspa. One payment covers 12 months. The app demo and calculator stay.

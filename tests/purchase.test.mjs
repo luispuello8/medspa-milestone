@@ -102,3 +102,24 @@ test('a refund ends access', async t => {
   assert.equal((await s.api('plan/current', 'GET', undefined, plan)).status, 401, 'signed out');
   assert.equal((await s.api('buy/attach', 'POST', { snapshot: guest() }, buyer)).status, 403);
 });
+
+test('only a verified live first claim returns an opaque ad receipt', async t => {
+  const s=setup(t);
+  s.env.BUY_LIVE='on';
+  for (const live of [false,true]) {
+    const id=live?'cs_live_example123':'cs_test_example123';
+    const event=paid(id,{livemode:live,payment_intent:live?'pi_live1':'pi_test1'});
+    event.livemode=live;
+    assert.equal((await s.hook(event)).status,200);
+    const claim=await s.api('buy/claim','POST',{session_id:id});
+    assert.equal(claim.status,200);
+    const data=await claim.json();
+    if(live){
+      assert.match(data.adReceipt.id,/^[a-f0-9]{64}$/);
+      assert.equal(data.adReceipt.cents,8900);
+    } else assert.equal(data.adReceipt,undefined);
+    const again=await s.api('buy/claim','POST',{session_id:id},cookieOf(claim));
+    assert.equal(again.status,200);
+    assert.equal((await again.json()).adReceipt,undefined);
+  }
+});

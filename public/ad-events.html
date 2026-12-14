@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><meta name="referrer" content="no-referrer"><title>Ad measurement</title>
+<script>
+// Runs only inside the isolated frame created after opt-in. No access to forms or sign-in links.
+(() => {
+  const site=location.origin, prod='1921425322617435';
+  const qa=site==='https://test.medspamilestone.com' && location.search==='?pixel_test=1';
+  const qaID=''; // Set only in the QA build to a dedicated non-production dataset ID.
+  const id=qa?qaID:prod;
+  if(parent===self || window.origin!=='null' || location.hash) return;
+  if(qa){
+    if(!/^\d{10,20}$/.test(id)||id===prod) return;
+  }else if(site!=='https://medspamilestone.com'||(location.search&&!/^\?fbclid=(?!cs_|sk_|pk_)[A-Za-z0-9_-]{10,500}$/i.test(location.search))) return;
+  let started=false;
+  addEventListener('message',e=>{
+    if(e.source!==parent || e.origin!==site) return;
+    const data=e.data;
+    if(qa && !['PageView','ViewContent'].includes(data)) return;
+    const sale=typeof data?.sale==='string' && /^[a-f0-9]{64}$/.test(data.sale);
+    if(!sale && !['PageView','ViewContent','Lead','InitiateCheckout'].includes(data)) return;
+    if(!started){
+      started=true;
+      !function(f,b,e,v,n,t,s){
+        if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];
+        t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)
+      }(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('set','autoConfig',false,id);
+      fbq('init',id);
+    }
+    if(sale) fbq('track','Purchase',{value:89,currency:'USD'},{eventID:data.sale});
+    else fbq('track',data);
+  });
+  parent.postMessage('mm-ready',site);
+})();
+</script>

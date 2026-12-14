@@ -4313,3 +4313,11 @@ Lu picked a skincare line in Services and did not find it in Money, To open ("if
 
 Branch chatgpt/opening-binder-sales-258 from 425edfc. [Claude coordination and launch checks](sales-meta-handoff.md). /start#take-home adds the sample nine-chapter binder, real Field Kit previews and download FAQ. Existing demo, calculator and engine preserved.
 Local reconstructed test checkout: 1,070 Node tests passed, guide/parts/release checks passed, Chrome start-output.cjs passed four widths. Real phone, live checkout, policy page details, #125 and live Meta verification remain open. No change to app or public website.
+
+### ChatGPT | Optional Meta measurement | chatgpt/meta-sales-consent
+Base 78bcab8. Public /start and /welcome only. No app, private plan, test host, noscript beacon or server-side Meta transmission.
+Local Chrome tests/browser/ad-measurement.cjs intercepts every request. Signed purchase fixtures cover live vs test, first claim vs refresh.
+Before publication resolve privacy placeholders, check Meta automatic matching/events settings, review consent and enable actual production offers separately.
+Verify delivery and attribution in Meta Test Events after approved release. Opaque sandbox limits cookies and may reduce attribution. No deployment or ad spend.
+
+PR #125 reconciled with Build 258 on the draft branch only. Preserve the binder, consent controls and the shared data-buy checkout handler. See [Claude coordination](sales-meta-handoff.md).
