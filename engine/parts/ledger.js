@@ -396,6 +396,7 @@
       // picked, or one her menu uses, is never a placeholder: it keeps its row until the inventory holds it (Build 158).
       for(let i=setupLines.length-1;i>=0;i--){
         const l=setupLines[i], n=knowledgeNeed[l.need];
+        if(n?.group==='skincare' && guide.openingInventory.keepSkincare && !guide.vision.saved && !guide.openingOrders?.length && !represented.has(l.need))continue;
         const placeholder=n && ['room','skincare'].includes(n.group) && !['paid','quote','ordered'].includes(l.evidence);
         if(represented.has(l.need) || placeholder)setupLines.splice(i,1);
       }

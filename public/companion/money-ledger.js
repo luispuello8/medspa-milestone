@@ -36,6 +36,8 @@
   const initials=s=>String(s).split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
   function thumb(l,key,small){
     const it=l.item||{}, brandOrder=l.openingOrder || (l.sourceEntityId?.startsWith('vision:brand:') ? {name:l.label.replace(/ opening line$/i,'')} : null);
+    const photo=l.sourceEntityId && ui.roomPicture(l.sourceEntityId);
+    if(photo)return '<span class="ml-thumb" aria-hidden="true">'+photo+'</span>';
     const src=brandOrder?ILL+'kit.webp':picOf(l);
     if(!src)return '<span class="ml-thumb is-glyph'+(small?' is-small':'')+'" aria-hidden="true">'+esc(GLYPH[key]||'•')+'</span>';
     return '<span class="ml-thumb'+(small?' is-small':'')+'" aria-hidden="true"><img src="'+src+'" alt="" loading="'+(small?'eager':'lazy')+'" decoding="async">'+(!small&&(brandOrder?.name||it.maker)?'<span class="ml-mono">'+esc(initials(brandOrder?.name||it.maker))+'</span>':'')+'</span>';
@@ -178,7 +180,7 @@
     const counts=[b.estimated?b.estimated+' estimated':'',b.mine?b.mine+' yours':'',b.missing?b.missing+' to add':''].filter(Boolean).join(' · ');
     const hero='<div class="ml-summary">'+donut(groups.map(x=>({amount:x.total,color:x.color})),pane)+'<div><span class="ml-eyebrow">'+(monthly?'Monthly overhead':'To open')+'</span><h2>'+head+'</h2><p>'+esc(lead)+'</p>'+(counts?'<p class="ml-counts">'+esc(counts)+'</p>':'')+'</div></div>';
     const categories = groups.map(group => [group.key, {skincare:'Skincare',equipment:'Equipment'}[group.key] || group.chapter?.label || group.label]);
-    if (cons.length) categories.push(['consumables', 'Consumables']);
+    if (monthly) categories.push(['consumables', 'Consumables']);
     if (!categories.some(([key]) => key === categoryByPane[pane])) categoryByPane[pane] = '';
     const selected = categoryByPane[pane];
     /* How many rows each choice shows, for the list behind the filter button (the filter standard, Build 164). */
@@ -208,7 +210,8 @@
     }).join('');
     const anyOpen=visibleGroups.some(group=>isOpen(pane+'-'+group.key,false));
     const foldAll=visibleGroups.length>1?'<p class="ml-folds"><button type="button" class="ml-link" data-cx="moneyFolds" data-id="'+(anyOpen?'close':'open')+'">'+(anyOpen?'Close all':'Open all')+'</button></p>':'';
-    const consumables=cons.length && (!selected || selected==='consumables')?'<details class="ml-group ml-monthly-group ml-variable-group" data-ledger-group="monthly-consumables"'+(isOpen('monthly-consumables',false)?' open':'')+'><summary>'+categoryThumb('consumables')+'<span class="ml-g-title"><strong>Treatment supplies</strong><small>Per visit, separate from monthly bills</small></span><span class="ml-g-sum">Per visit</span><span class="ml-chev" aria-hidden="true"></span></summary><div class="ml-card">'+cons.map(c=>{
+    const room=ui.roomLink();
+    const consumables=monthly && (!selected || selected==='consumables')?'<details class="ml-group ml-monthly-group ml-variable-group" data-ledger-group="monthly-consumables"'+(isOpen('monthly-consumables',false)?' open':'')+'><summary>'+categoryThumb('consumables')+'<span class="ml-g-title"><strong>Treatment supplies</strong><small>Per visit, separate from monthly bills</small></span><span class="ml-g-sum">Per visit</span><span class="ml-chev" aria-hidden="true"></span></summary><div class="ml-card">'+room+cons.map(c=>{
       const write=ui.host.canWrite(), open=editing.has('supply:'+c.id);
       const l={status:c.status,amount:c.amount,source:c.source,note:'',neededFor:[],remaining:null};
       const edit=write?'<button type="button" class="ml-edit" data-cx="editRow" data-id="supply:'+esc(c.id)+'">'+(open?'Close':c.status==='missing'?'Add amount':'Edit')+'</button>':'';
@@ -228,7 +231,7 @@
     }).filter(Boolean);
     const restore=removed.length&&write?'<details class="card-removed"><summary>Removed from this list ('+removed.length+')</summary><p>Existing records and receipts stay in your plan.</p>'+removed.map(([id,name])=>'<button type="button" data-restore-row="'+esc(id)+'">Restore '+esc(name)+'</button>').join('')+'</details>':'';
     settle();
-    return '<section>'+hero+filters+foldAll+list+(consumables?'<p class="ml-variable-label">Costs that depend on your visits</p>'+consumables:'')+restore+budget+end+'</section>';
+    return '<section>'+hero+filters+(monthly?'':room)+foldAll+list+(consumables?'<p class="ml-variable-label">Costs that depend on your visits</p>'+consumables:'')+restore+budget+end+'</section>';
   }
   // Profits: prices and times save to My Menu as she leaves the field (Build 179); the sliders are for trying numbers.
   const calendar = {view:'week', month:'', workdays:[1,2,3,4,5], rates:{}, monthlyRates:{}};

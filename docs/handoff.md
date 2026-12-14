@@ -4289,3 +4289,9 @@ today-final, today-records, today-swap, unified-launch, week-desk. Fonts next: `
 - Saved ID order follows practice sync. No amounts moved between accounting categories.
 - 1,050 tests passed. Guide and release checks passed. WebKit 375 and 1280 pointer simulations covered timing and reload.
 - Verify long press and native scrolling on iPhone. See tests/browser/plan-cards.cjs.
+
+- chatgpt/treatment-room from chatgpt/card-order. Shared companion markup released.
+- Money → To open or Monthly → Treatment supplies now opens 21 room essentials across four groups.
+- Purchases use existing opening cost and inventory IDs. Check dated sources when refreshing estimates.
+- 1,052 tests passed. Guide, parts and release checks passed. WebKit 375 and 1280 covered adding and reopening.
+- Inspect the illustrative photos and test the sheet on iPhone before promotion. No deployment.
