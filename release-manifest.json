@@ -16,6 +16,27 @@
   },
   "builds": [
     {
+      "build": 265,
+      "date": "2026-12-14",
+      "by": "Claude",
+      "engine": "1.8.56",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "The bundle: wider, tighter, the products on soft panels",
+      "review": "founder",
+      "whatsNew": [
+        "On the sales page, the bundle is wider on a computer and shorter on a phone.",
+        "The app screens, the binder and the Field Kit designs each sit large on a soft champagne panel, with less text beside them.",
+        "The price comparison is now one line: the same jobs with five general apps cost over $550 a year. Tap See the five prices to open the list."
+      ],
+      "known": [
+        "Look only. The binder, the 15 designs, the larger screens and the buy button work as before. The five prices are unchanged and still need a new check before ads. Test checkout only."
+      ],
+      "toTest": [
+        "Visit /start on your phone and scroll to the bundle. Swipe the screens, watch the binder, look at the designs, tap See the five prices, then read the $89 band."
+      ]
+    },
+    {
       "build": 264,
       "date": "2026-12-14",
       "by": "Claude",

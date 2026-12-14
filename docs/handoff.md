@@ -4379,3 +4379,14 @@ The founder sent two pictures and a brief: the section is structurally right, ma
 - **Guard for the binder script.** `public/start-output.js` finds its pieces by first match inside the section (`h3`, `h4`, `ol`, `li button`, `dialog`). Nothing before `.out-book` may use those, and the Field Kit dialog stays the first dialog. `tests/start-bundle-260.test.mjs` now checks both. The autoplay pause check is `dialog[open]`, so either dialog pauses it.
 - **Checked.** Edge at 320, 375, 390, 834, 1024, 1280 and 1440 px: no sideways scroll, no page errors; the binder walk, all 15 designs, autoplay, the larger screen and the dots pass. 1,076 Node tests. Section height at 390 px: 2,964 before, 3,499 after. At 1280 px: 2,359 before, 2,859 after. Not checked on a real phone.
 - Files: `public/start.html`, `public/start-output.css`, `public/start-output.js`, `tests/start-bundle-260.test.mjs`.
+
+### Claude | Build 265 | The bundle: wider, tighter, products on soft stages (look only)
+
+From the founder's third picture and the note "What I would tell Claude", plus section references looked up on Mobbin (Dollar Shave Club's kit page, Seed, Graza: each product large on its own tinted panel, little text, the price as one closing line).
+
+- Content width 1,180 px on a computer (was 1,080). Less space between the parts. Section height at 390 px: 3,499 before, 3,185 after. At 1280 px: 2,859 before, 2,891 after (wider and larger visuals, same height).
+- The app strip, the binder and the Field Kit previews each sit on a cream-to-champagne panel. The visuals take the wide column (1.25 to 0.75), the copy the narrow one.
+- The comparison is one line, "The same jobs with five general apps cost over $550 a year.", with a `<details>` under it ("See the five prices") holding the same five rows, the total and the sources. No price changed. The test checks that the line and the rows say the same total.
+- Not built: the lifestyle photographs in the founder's picture (a spa counter, a desk, a flat lay). They need generated images, and a photograph of a printed binder could read as a shipped physical product while the binder is a PDF. Asked the founder.
+- Checked in Edge at 320, 375, 390, 834, 1024, 1280 and 1440 px: no sideways scroll, no page errors, binder walk, 15 designs, autoplay, larger screens, dots, the five rows open. 1,076 Node tests.
+- Files: `public/start.html`, `public/start-output.css`, `tests/start-bundle-260.test.mjs`.

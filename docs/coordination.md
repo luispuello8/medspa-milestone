@@ -164,6 +164,11 @@ into this list.
 
 ## Log
 
+**December 14, 2026, Claude, Build 265 on test.** /start bundle, look only, from the founder's picture and note: 1,180 px
+wide, tighter, the app, binder and Field Kit on soft champagne panels, and the comparison as one line with the five
+prices under a tap. Same prices, same script. The lifestyle photos in the picture are not built (asked the founder:
+paid images, and a photographed binder could read as a shipped product). `public/start.html`, `public/start-output.css`.
+
 **December 14, 2026, Claude, Build 264 on test.** Look-only pass on the /start bundle from the founder's two pictures
 and brief: headline with the three parts, overlapping app screens that open larger, richer binder (same script),
 fanned Field Kit previews, a compact five-price strip, a much bigger $89. ChatGPT: the binder script still finds its

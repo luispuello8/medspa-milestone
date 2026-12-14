@@ -58,6 +58,9 @@ test('the comparison rows add up to the total shown, and say where the prices co
   assert.equal(sum, 564);
   assert.ok(total <= sum && sum - total < 25, 'the total shown is at or just under the real sum');
   assert.ok(math.includes('Over $' + total + ' a year'));
+  // Build 265: the comparison shows as one line, and the line says the same total as the rows under it.
+  assert.ok(math.includes('cost <b>over $' + total + ' a year</b>'));
+  assert.ok(math.indexOf('<details>') < math.indexOf('<dl>') && math.indexOf('class="out-fine"') < math.indexOf('</details>'));
   assert.match(math, /US list prices for one person for a year, read [A-Z][a-z]+ \d+ and \d+, 20\d\d/);
   for (const name of ['Trello Standard', 'LivePlan Standard', 'Adobe Express Premium', 'Google Workspace Business Starter', 'Notion Plus']) assert.ok(math.includes(name), name);
   assert.equal(/<s>|worth|save \$|value of \$/i.test(math), false, 'no crossed-out or invented value');

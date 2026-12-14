@@ -119,19 +119,6 @@
 #take-home .out-browse{margin-top:22px;padding:0 24px;min-height:48px;border:1px solid #583146;border-radius:999px;text-decoration:none;transition:background .25s,color .25s}
 #take-home .out-browse:hover{background:#583146;color:#fff8ef}
 
-/* What the same jobs cost with general tools. Real list prices only: see docs/handoff.md. */
-#take-home .out-math{display:grid;grid-template-columns:auto 1fr;border-radius:22px;overflow:hidden;background:#fffdf8d9;box-shadow:0 26px 40px -32px #58314680,inset 0 0 0 1px #efe2d6}
-#take-home .out-math>.out-label{display:flex;align-items:center;max-width:176px;padding:20px 26px;background:linear-gradient(135deg,#f4e2da,#fbf0e8);font:500 25px/1.08 "Cormorant Garamond",Georgia,serif;letter-spacing:0;text-transform:none;color:var(--ink)}
-#take-home .out-math dl{margin:0;display:grid;grid-template-columns:repeat(5,1fr) 1.3fr}
-#take-home .out-math dl div{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px 8px;border-left:1px solid #efe5db}
-#take-home .out-math dt{font-size:13.5px;font-weight:600;line-height:1.3}
-#take-home .out-math dt svg.oi{display:block;margin:0 auto 7px;color:#8a4a5d}
-#take-home .out-math dt small{display:block;font-size:12px;font-weight:400;color:#7a5a66}
-#take-home .out-math dd{margin:6px 0 0;white-space:nowrap;font:600 21px/1.1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums}
-#take-home .out-math .out-sum{background:linear-gradient(120deg,#f7e8d0,#f2dac8)}
-#take-home .out-math .out-sum dt{font-weight:700}
-#take-home .out-math .out-sum dd{font:italic 600 30px/1.05 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums}
-#take-home .out-fine{grid-column:1/-1;margin:0;padding:9px 26px 11px;border-top:1px solid #efe5db;font-size:11px;line-height:1.5;text-align:center;color:#7a5a66}
 
 /* The price. */
 #take-home .out-action{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"price facts" "price cta";align-items:center;gap:20px 46px;padding:34px 46px;border-radius:26px;text-align:left;color:#fff8ef;background:radial-gradient(110% 150% at 0 0,#754560,transparent 58%),linear-gradient(135deg,#5d3349,#48253a);box-shadow:0 44px 60px -36px #452337cc}
@@ -169,10 +156,6 @@
 #take-home .out-trio p{padding:9px 18px 9px 10px;column-gap:10px}
 #take-home .out-trio b{font-size:20px}
 #take-home .out-trio small{letter-spacing:.08em}
-#take-home .out-math{display:block}
-#take-home .out-math>.out-label{max-width:none;padding:16px 22px 12px;background:none}
-#take-home .out-math dl{grid-template-columns:repeat(3,1fr)}
-#take-home .out-math dl div{border-top:1px solid #efe5db}
 #take-home .out-action{gap:18px 30px;padding:30px}
 #take-home .bundle-price{padding-right:30px}
 #take-home .out-facts li{padding:2px 14px;font-size:14px}
@@ -210,18 +193,6 @@
 #take-home .out-samples canvas{max-height:200px}
 #take-home .out-samples button{font-size:9px;letter-spacing:.08em}
 #take-home .out-browse{margin-top:14px}
-#take-home .out-math{display:block}
-#take-home .out-math>.out-label{max-width:none;padding:16px 18px 10px;background:none;font-size:24px}
-#take-home .out-math dl{display:block}
-#take-home .out-math dl div{flex-direction:row;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:9px 18px;border-left:0;border-top:1px solid #efe5db}
-#take-home .out-math dt{display:grid;grid-template-columns:20px 1fr;column-gap:11px;align-items:center;font-size:14px}
-#take-home .out-math dt svg.oi{grid-row:1/3;display:block;margin:0;width:20px;height:20px}
-#take-home .out-math dt small{grid-column:2}
-#take-home .out-math .out-sum dt{display:block}
-#take-home .out-math dd{margin:0;font-size:19px}
-#take-home .out-math .out-sum{padding:14px 18px}
-#take-home .out-math .out-sum dd{font-size:25px}
-#take-home .out-fine{padding:9px 18px 12px;text-align:left}
 #take-home .out-action{display:flex;flex-direction:column;align-items:center;gap:18px;padding:30px 18px 22px;text-align:center}
 #take-home .bundle-price{padding:0 0 6px;border-right:0}
 #take-home .bundle-price strong{font-size:128px}
@@ -235,7 +206,52 @@
 #take-home .out-eyebrow{letter-spacing:.14em}
 #take-home h2{font-size:38px}
 #take-home .out-trio b{font-size:16px}
-#take-home .out-math .out-sum dd{font-size:22px}
 #take-home .bundle-price strong{font-size:112px}
 #take-home .out-action a{gap:8px;font-size:15px;white-space:nowrap}
+}
+
+/* Build 265: wider and tighter. Each product sits large on its own soft stage, and the comparison is one line. */
+#take-home{background:radial-gradient(90% 30% at 50% 0,#fffaf4,transparent 70%),linear-gradient(180deg,#f9f2ea 45%,#f3e5d4)}
+#take-home .out-app{padding-bottom:36px}
+#take-home .app-dots,#take-home .app-hint{position:relative}
+#take-home .out-app:before{left:0;right:0;top:78px;bottom:0;height:auto;border-radius:34px;background:linear-gradient(180deg,#f1dfd0,#f8ede2 55%,#fcf6ee);box-shadow:inset 0 1px 0 #ffffff8c,0 30px 50px -40px #58314659}
+#take-home .out-book{padding:46px 24px 22px;border-radius:34px;background:linear-gradient(155deg,#f5e6d8,#e9d1bf);box-shadow:inset 0 1px 0 #ffffff80,0 30px 50px -40px #58314659}
+#take-home .out-case{width:min(100%,470px)}
+#take-home .out-samples{padding:54px 7% 40px;border-radius:34px;background:linear-gradient(155deg,#ecd7c5,#dcc0aa);box-shadow:inset 0 1px 0 #ffffff80,0 30px 50px -40px #58314659}
+#take-home .out-samples canvas{max-height:320px;box-shadow:0 1px 0 #cbb7a4,0 2px 0 #fbf6ee,0 3px 0 #cbb7a4,0 30px 36px -20px #452335a6,0 4px 10px -2px #45233547}
+#take-home .out-samples button{color:#5b3a4a}
+#take-home .out-name,#take-home .out-kit h3{font-size:clamp(34px,3.3vw,46px)}
+/* The same jobs with general tools, as one line. The five real list prices open under it: see docs/handoff.md. */
+#take-home .out-math{text-align:center;margin-bottom:-14px}
+#take-home .out-line{font:500 clamp(22px,2.3vw,29px)/1.25 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums}
+#take-home .out-line b{font-style:italic;font-weight:600;color:#8a4a5d;white-space:nowrap}
+#take-home .out-math summary{display:inline-block;min-height:44px;line-height:44px;font-size:13px;font-weight:600;color:#7a5a66;text-decoration:underline;text-underline-offset:4px;cursor:pointer;list-style:none}
+#take-home .out-math summary::-webkit-details-marker{display:none}
+#take-home .out-math dl{margin:4px auto 0;max-width:520px;text-align:left;border-radius:18px;overflow:hidden;background:#fffdf8d9;box-shadow:inset 0 0 0 1px #efe2d6}
+#take-home .out-math dl div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 18px;border-top:1px solid #efe5db}
+#take-home .out-math dl div:first-child{border-top:0}
+#take-home .out-math dt{display:grid;grid-template-columns:20px 1fr;column-gap:11px;align-items:center;font-size:14px;font-weight:600;line-height:1.3}
+#take-home .out-math dt svg.oi{grid-row:1/3;width:20px;height:20px;color:#8a4a5d}
+#take-home .out-math dt small{grid-column:2;font-size:12px;font-weight:400;color:#7a5a66}
+#take-home .out-math dd{margin:0;white-space:nowrap;font:600 19px/1.1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums}
+#take-home .out-math .out-sum{background:linear-gradient(120deg,#f7e8d0,#f2dac8);padding:13px 18px}
+#take-home .out-math .out-sum dt{display:block;font-weight:700}
+#take-home .out-math .out-sum dd{font:italic 600 24px/1.05 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums}
+#take-home .out-fine{max-width:520px;margin:10px auto 14px;font-size:11px;line-height:1.5;text-align:left;color:#7a5a66}
+@media(min-width:801px){
+#take-home .out-wrap{max-width:1180px;grid-template-columns:1.25fr .75fr;gap:clamp(36px,4.2vw,58px) 5%}
+#take-home .app-strip{max-width:1040px}
+#take-home .out-kit{grid-template-columns:.75fr 1.25fr;column-gap:5%}
+#take-home .out-kit .out-samples{padding-right:7%}
+}
+@media(max-width:800px){
+#take-home .out-wrap{gap:34px}
+#take-home .out-app{padding-bottom:22px}
+#take-home .out-app:before{left:-20px;right:-20px;top:70px;border-radius:0}
+#take-home .out-book{padding:26px 12px 8px;border-radius:26px}
+#take-home .out-samples{margin-top:18px;padding:44px 5% 28px;border-radius:26px}
+#take-home .out-samples button{flex-basis:52%}
+#take-home .out-samples button:nth-child(1){flex-basis:40%}
+#take-home .out-samples canvas{max-height:250px}
+#take-home .out-keep{margin-bottom:-14px}
 }
