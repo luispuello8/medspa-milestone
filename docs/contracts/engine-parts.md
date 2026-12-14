@@ -1027,6 +1027,12 @@ Build 178 uses engine 1.8.49, guide 49 and plan format 15. Nothing new is saved.
 - **Yes** completes "Apply for your first supplier account", read from her answers each time: `completionSource: 'suppliers'`, `answeredBy: 'Account open: Circadia, …'`. Marking every supplier No or Undo opens the step again; her own tick still stands. The Vendors candle counts it like any finished step.
 - **Unknown is not No.** A supplier she has not answered has no pill pressed and is not counted.
 
+## Build 257: a line she picked shows in Money
+
+Build 257 uses engine 1.8.56, guide 51, library 20 and plan format 17. Nothing new is saved. Claude wrote it, by the founder's request (December 13, 2026).
+
+A skincare product she picked in Services for a service she opens with, and has not put on her menu yet (state `interested`), now makes its brand's line appear in `openingOrders`, so Money, To open shows that brand's opening order with no figure. Before, the line appeared only once a product was `planned`, `owned` or `committed`, so a line she had just picked was missing from Money. The picked product is not in the order's `products` and adds no listed price: only planned, owned or committed products are counted, as before. Totals do not change; the count of amounts to add goes up by one for each such line.
+
 ## Build 255: the audit fixes (one order, counted once)
 
 Build 255 uses engine 1.8.55, guide 51, library 20 and plan format 17. Nothing new is saved. Claude wrote the engine side after ChatGPT's audit (PR #120, `docs/audits/mvp-cohesion-253.md`); `scripts/audit-founder-cohesion.mjs` is the trace, and `tests/mvp-p0-255.test.mjs` runs it.

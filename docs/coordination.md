@@ -164,6 +164,10 @@ into this list.
 
 ## Log
 
+**December 13, 2026, Claude, Build 257.** Engine 1.8.56 (inventory part, `visionLines`): a skincare product she picked
+in Services (`interested`) makes its brand's opening order appear in Money with no figure. No total changes, nothing
+new saved. By the founder's request: "if I picked a skin line it needs to be included, pricing later".
+
 **December 13, 2026, Claude, Build 256.** Services, by the founder's direct request: a pick no longer shows the message
 that covered the bar. A dot travels from the + into the bar, the bar says "✓ Microneedling added", then "Done? Tap here
 to continue". `public/companion/candle-01.js` (`tellDock`) and `candle-01.css` only. No engine change.

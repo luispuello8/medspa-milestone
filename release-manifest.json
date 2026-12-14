@@ -16,6 +16,29 @@
   },
   "builds": [
     {
+      "build": 257,
+      "date": "2026-12-13",
+      "by": "Claude",
+      "engine": "1.8.56",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "A skincare line you pick shows in Money",
+      "review": "founder",
+      "whatsNew": [
+        "When you pick a product from a skincare line in Services, that brand's opening order now shows in Money, To open, under Professional skincare. It has no price yet. You add it when you know it.",
+        "Before, the line only showed after you used the product in a treatment on My Menu.",
+        "Your total does not change. The count of amounts to add goes up by one for each line.",
+        "No new saved fields."
+      ],
+      "known": [
+        "Not checked on a real phone.",
+        "A product you only picked is not listed inside the order yet. It joins the order when you use it in a treatment on My Menu."
+      ],
+      "toTest": [
+        "Services: add Facials, tap a skincare line and tap + on one product. Open Money, To open. Professional skincare should show that brand's opening order with Add amount."
+      ]
+    },
+    {
       "build": 256,
       "date": "2026-12-13",
       "by": "Claude",
