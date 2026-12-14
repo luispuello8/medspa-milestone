@@ -4712,3 +4712,20 @@ The five answer kinds stay (pick, words, money, date, yes or no). Still not appr
 **Checked.** `npm test` 1,142 of 1,142 (15 new in `tests/connected-facts.test.mjs`). Audit trace 27 of 27. Guide, parts and release checks pass. Browser walks at 375 and 1280: `domain-early-279.cjs`, `domain-workspace.cjs`, `business-workspace.cjs`, `foundation-to-money.cjs`.
 
 **Not in this build.** The order fixes (room after space, payments after the booking tool) and one status for an expired record are next, as Build 282. The Money review rule and where the oversight question sits go to the founder as a picture first.
+
+## Build 282: task order and one reading of an expired record (Claude, 2026-12-14)
+
+**The founder's word.** "Also proceed with the room ordering, booking dependencies and expired insurance fixes." Test only. These are findings 01, 08 and 10 of the product review, each confirmed on the engine before the fix and replayed after it.
+
+**What changed.** Engine 1.8.59, guide 54. Plan format stays 18: nothing new is saved. The reference is `docs/contracts/engine-parts.md`, section "Build 282".
+
+- **Room after space (finding 01).** A choice can now say `after`, like a step. `dec:room-buy` follows `step:space-included`; `step:room-measure` follows `step:space-tour`. In the replay the space choice is now ahead of every room purchase: space type, what the room needs, the visit, measure, what the rent includes, furnish, order. "Mark what you already own" stays free: it needs no room and it lowers her budget.
+- **Payments after the booking tool (finding 10).** `step:booking-pay` follows `step:bank` and `step:booking-start`. Its sheet's "Before you connect" chips now show both: Bank account, Trial or demo.
+- **An expired record (finding 08).** On file with a renewal date that has passed: the roadmap item is open again (`expired: true`), leads Today, and its line reads `connect.roadmap.copy.expired`. The summary, Service Safety and the sheet already read it this way; now all four agree. A new date closes it.
+- It is still **never a lock**: any task or choice can be done early (tested).
+
+**ChatGPT, for the screens.** A roadmap item has one new field, `expired`. No screen has to change: the row is simply open, with its line of text. If a road row wants its own "Renew" mark, read `item.expired`. The line of copy is a first draft in `guide.json` (`connect.roadmap.copy.expired`).
+
+**Checked.** `npm test` all passing, with 7 new in `tests/order-282.test.mjs`. Audit trace 27 of 27. Browser walks at 375 and 1280.
+
+**Still open from the review.** Finding 03 (Money asks for a review after every change of a total) and finding 06 (the medical oversight question comes late for a nurse) are NOT built: the founder asked to see both as a picture first. Findings 04, 07, 09 and the supplier receipt rule are not yet checked.

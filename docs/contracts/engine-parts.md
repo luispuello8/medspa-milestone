@@ -1179,3 +1179,34 @@ A renewal with a date is one `renewal` event. Its `uid` is made from the Money l
 ### Search finds her answers (the `search` part)
 
 `G.search` gives a new kind of result, `answer`: one row per answered field and per answer a task sheet saved. `title` is the question, `preview` her answer, and `action` is `open-step` for the task it belongs to. Her own words are only in the plan on her device, so only her device finds them. Nothing new is saved for search.
+
+## Build 282: the order of a few tasks, and one reading of an expired record
+
+Build 282 uses engine 1.8.59, guide 54 and plan format 18. Nothing new is saved: the same plan is read a new way. The `roadmap` part does all of it.
+
+### A choice may name what usually comes first
+
+A step could already say `after: [ids]`. A choice (`decisions[]`) can now say it too, with the same meaning and the same check (`npm run guide:check` refuses an id that does not exist, and an order that goes round in a circle). It fills `waitsOn[]` and `headsUp` on the choice. It is a heads up, **never a lock**: `G.choose` still takes the choice at any time. Today offers a task only when nothing it usually follows is open, so the choice shows once those are done.
+
+Three lines of the guide use it in this build:
+
+| Task | Now usually comes after | Why |
+| --- | --- | --- |
+| `dec:room-buy` (How will you furnish the room?) | `step:space-included` | What the rent includes decides what she buys |
+| `step:room-measure` | `step:space-tour` | She measures a room she has seen |
+| `step:booking-pay` | `step:bank` and `step:booking-start` | Payments are connected inside the booking tool |
+
+### An expired record is open again
+
+A record on file (`plan.comply[id].status === 'onfile'`) whose renewal date has passed was already read as needing attention by `guide.comply[].expired`, `guide.complySummary`, Service Safety and the sheet. On My Road it still read as done. Now its roadmap item reads:
+
+| Field | Value |
+| --- | --- |
+| `done`, `state` | `false`, `'open'` |
+| `expired` | `true` (a new field on every roadmap item; `false` for everything else) |
+| `how`, `whyFirst` | `connect.roadmap.copy.expired` |
+| `wait.state` | `'over'`: the wait of her first application is not asked again |
+| `waitsOn` | `[]`: what came before it happened long ago |
+| `rank` | First. It leads `guide.recommended`, so Today offers it first |
+
+A new renewal date (`G.setComply(plan, K, id, 'onfile', date)`, the write the sheet already uses) closes it again. A record with no date stays on file. The step that checks her records (`recordsStep`) already opened again for an expired record; that has not changed.

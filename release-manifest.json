@@ -16,6 +16,31 @@
   },
   "builds": [
     {
+      "build": 282,
+      "date": "2026-12-14",
+      "by": "Claude",
+      "engine": "1.8.59",
+      "guide": "2026-12-14.guide.54",
+      "library": "2026-12-12.library.20",
+      "title": "Tasks come in a better order",
+      "review": "founder",
+      "whatsNew": [
+        "The app asks about your space first, then about the room. You measure a room after you visit one, and you pick how to furnish it after you know what the rent includes.",
+        "Connect payments now comes after you start your booking tool.",
+        "When a record passes its renewal date, it opens again on My Road and shows first on Today. Add the new date and it closes."
+      ],
+      "known": [
+        "You can still do any task early. The order is a guide, not a lock.",
+        "Money can still ask you to review your numbers more than once. That fix waits for the founder to see a picture first.",
+        "This build is on the test site only."
+      ],
+      "toTest": [
+        "Start a new plan and follow Today. The space questions come before the room questions.",
+        "Choose a booking tool. Start a trial comes before Connect payments.",
+        "Put an insurance record on file with a renewal date in the past. It shows as open, and first on Today."
+      ]
+    },
+    {
       "build": 281,
       "date": "2026-12-14",
       "by": "Claude",

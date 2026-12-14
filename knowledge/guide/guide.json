@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-12-14.guide.53",
+  "id": "2026-12-14.guide.54",
   "reviewBy": "2027-05-29",
   "moneyExamples": {
     "facial": {
@@ -784,6 +784,9 @@
       "title": "How will you furnish the room?",
       "why": "Buying in two rounds protects your budget.",
       "dueDays": 7,
+      "after": [
+        "step:space-included"
+      ],
       "options": [
         {
           "id": "essentials",
@@ -1532,7 +1535,8 @@
       },
       "why": "Without it you cannot take a card on opening day.",
       "after": [
-        "step:bank"
+        "step:bank",
+        "step:booking-start"
       ],
       "wait": {
         "kind": "approval",
@@ -1749,6 +1753,9 @@
       "minutes": 15,
       "how": "Width, length, and where the door and sink are.",
       "offsetDays": 2,
+      "after": [
+        "step:space-tour"
+      ],
       "assist": {
         "records": [
           "note"
@@ -4442,7 +4449,8 @@
         "tightMany": "{count} of your steps depend on other people's timing, and {started} started. Delays here are normal and outside your control. Most founders move their date once these are under way.",
         "past": "Your opening date has passed. Pick a new one when you are ready, or plan without a date for now.",
         "told": "From what you were told, the earliest this can be done is {date}.",
-        "afterOpening": "This date is after your opening day."
+        "afterOpening": "This date is after your opening day.",
+        "expired": "The renewal date on this record has passed. Open it and add the new date when you renew."
       },
       "recordsStep": "step:open-comply"
     },

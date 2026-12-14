@@ -270,7 +270,7 @@ test('Connect payments is asked and waited for, like the other eight', () => {
   assert.equal(g.sheet.kinds[0].count, 9);
   assert.deepEqual([s.kind, s.full, s.waits], ['wait', true, true]);
   assert.deepEqual(s.stand.map(x => x.label), ['Not started', 'Applied · Waiting', 'Connected']);
-  assert.deepEqual([s.plan.eyebrow, s.plan.chips.map(c => c.short), s.plan.text], ['Before you connect', ['Bank account'], 'Link your business bank account.']);
+  assert.deepEqual([s.plan.eyebrow, s.plan.chips.map(c => c.short), s.plan.text], ['Before you connect', ['Bank account', 'Trial or demo'], 'Link your business bank account.']);
   assert.equal(view(g, 'step:booking-pay').waiting.counts, 'The milestone counts this step when payments are connected.');
   p = tap(p, 'step:booking-pay', { stand: 'wait', date: '2026-12-10' }); g = guide(p);
   assert.deepEqual([item(g, 'step:booking-pay').state, view(g, 'step:booking-pay').stand, view(g, 'step:booking-pay').check.choice], ['waiting', 'wait', 'week']);

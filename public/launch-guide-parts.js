@@ -1767,7 +1767,7 @@
   const ITEM_ID = /^(step|dec|comp):[a-z0-9][a-z0-9-]{0,40}$/;
   const WAIT_KINDS = ['approval', 'shipping', 'inspection'];
   const MAX_WEEKS = 26, MAX_PER_WEEK = 12, MAX_TOLD_DAYS = 730;
-  const COPY = ['waitTag', 'whyWait', 'whyBefore', 'headsUp', 'waitingOn', 'planning', 'reachable', 'tightOne', 'tightMany', 'past', 'told', 'afterOpening'];
+  const COPY = ['waitTag', 'whyWait', 'whyBefore', 'headsUp', 'waitingOn', 'planning', 'reachable', 'tightOne', 'tightMany', 'past', 'told', 'afterOpening', 'expired'];
   const NUMBER_WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
 
   /* Follow-ups. One follow-up is one open question to one party: a task, and (when there is more than one party to
@@ -1918,7 +1918,11 @@
     };
     t.arr(k.steps).forEach(s => { record(s, s.id, true); if (typeof s.why !== 'string') errors.push(s.id + ': a step needs a `why`'); });
     t.arr(k.compliance).forEach(c => { if (c.tile !== undefined || c.after !== undefined || c.wait !== undefined) record(c, c.id, c.tile !== undefined); });
-    t.arr(k.decisions).forEach(d => { if (tileIds.indexOf(t.obj(cfg.areaTile)[own.area[d.id]]) < 0) errors.push(d.id + ': its area has no tile'); });
+    t.arr(k.decisions).forEach(d => {
+      if (tileIds.indexOf(t.obj(cfg.areaTile)[own.area[d.id]]) < 0) errors.push(d.id + ': its area has no tile');
+      // 1.8.59: a choice may name what usually comes first (`after`), like a step.
+      if (d.after !== undefined) { after[d.id] = t.arr(d.after); t.arr(d.after).forEach(id => { if (!known[id] || id === d.id) errors.push(d.id + ': `after` names an unknown item'); }); }
+    });
     // "Usually comes after" must not go round in a circle, or the order could never be drawn.
     const state = Object.create(null);
     const visit = id => { if (state[id] === 2) return false; if (state[id] === 1) return true; state[id] = 1; const loop = t.arr(after[id]).some(visit); state[id] = 2; return loop; };
@@ -1970,7 +1974,7 @@
     const add = (def, base, destination = items) => {
       const areaId = base.areaId || own.area[def.id] || '', tile = def.tile || t.obj(cfg.areaTile)[areaId] || '';
       const item = Object.assign({ id: def.id, kind: 'step', title: '', how: '', minutes: null, areaId: areaId, tile: tile, tileLabel: tileLabel[tile] || '', group: def.group || t.obj(cfg.areaGroup)[areaId] || '', phase: def.phase || '',
-        required: true, state: 'open', done: false, completionSource: '', completedOn: '', why: def.why || '', whyFirst: '', waitsOn: [], headsUp: '', wait: null, quick: false,
+        required: true, state: 'open', done: false, expired: false, completionSource: '', completedOn: '', why: def.why || '', whyFirst: '', waitsOn: [], headsUp: '', wait: null, quick: false,
         week: '', deskOrder: 0, carried: false, due: '', afterOpening: false, overdue: false, suggestedDue: '', rank: 0, costRefs: [], link: '', linkLabel: '', decisionId: '', who: '',
         // Where it usually falls among the others: days from the start of its track.
         usual: 14, place: own.order[def.id] === undefined ? 990000 : own.order[def.id] }, base);
@@ -1984,7 +1988,7 @@
         const need = def.assist && def.assist.need;
         if (!startedOn && def.wait.kind === 'shipping' && need && progress.buy[need] && progress.buy[need].orderedOn) startedOn = progress.buy[need].orderedOn;
         const toldDays = saved.toldDays || null;
-        item.wait = { kind: def.wait.kind, party: def.wait.party, note: def.wait.note, tag: copy.waitTag, state: item.done ? 'over' : startedOn ? 'waiting' : 'not-started', startedOn: startedOn, toldDays: toldDays,
+        item.wait = { kind: def.wait.kind, party: def.wait.party, note: def.wait.note, tag: copy.waitTag, state: item.done || item.expired ? 'over' : startedOn ? 'waiting' : 'not-started', startedOn: startedOn, toldDays: toldDays,
           expectedBy: startedOn && toldDays ? t.addDays(startedOn, toldDays) : '', label: fill(copy.waitingOn, { party: lower(def.wait.party) }) };
         if (item.state === 'open' && item.wait.state === 'waiting') item.state = 'waiting';
       }
@@ -2063,15 +2067,19 @@
           due: t.obj(progress.steps[s.id]).due || '', link: s.link, linkLabel: s.linkLabel, decisionId: s.decisionId, who: s.who, usual: typeof def.offsetDays === 'number' ? def.offsetDays : 14 });
       });
     });
-    /* Requirements that are also work (insurance, a business license, waste pickup): the same record Service Safety shows. */
+    /* Requirements that are also work (insurance, a business license, waste pickup): the same record Service Safety shows.
+       1.8.59: a record on file whose renewal date has passed is open again here, exactly as Service Safety and the
+       records summary already read it. `expired` marks it; the wait of its first application is over. */
+    const lapsed = row => row.status === 'onfile' && !!row.expired;
     t.arr(guide.comply).forEach(row => {
       const def = compDef[row.id]; if (!def) return;
-      add(def, { kind: 'paperwork', tileLabel:tileLabel[def.tile] || 'Practice records', title: row.title, how: row.note, why: def.why || row.note, areaId: '', done: row.status === 'onfile', state: row.status === 'na' ? 'skipped' : 'open', completionSource: row.status === 'onfile' ? 'record' : '', due: datesSaved[row.id] || '', link: row.link, linkLabel: row.linkLabel }, def.tile ? items : records);
+      add(def, { kind: 'paperwork', tileLabel:tileLabel[def.tile] || 'Practice records', title: row.title, how: lapsed(row) ? copy.expired : row.note, why: def.why || row.note, areaId: '', done: row.status === 'onfile' && !row.expired, expired: lapsed(row), state: row.status === 'na' ? 'skipped' : 'open', completionSource: row.status === 'onfile' && !row.expired ? 'record' : '', due: datesSaved[row.id] || '', link: row.link, linkLabel: row.linkLabel }, def.tile ? items : records);
     });
 
     /* What usually comes first, and what each open item is waiting on. */
     const live = i => i.state === 'open' || i.state === 'waiting';
-    const afterOf = i => t.arr((stepDef[i.id] || compDef[i.id] || {}).after).map(id => byId[id]).filter(Boolean);
+    // A lapsed record waits on nothing: what came before it happened long ago.
+    const afterOf = i => i.expired ? [] : t.arr((stepDef[i.id] || compDef[i.id] || decDef[i.id] || {}).after).map(id => byId[id]).filter(Boolean);
     items.forEach(i => {
       if (!live(i)) return;
       i.waitsOn = afterOf(i).filter(live).map(p => ({ id: p.id, title: p.title, state: p.state }));
@@ -2094,8 +2102,9 @@
       .sort((a, b) => a.before.length - b.before.length || usual(a.item, b.item))
       .forEach(x => x.before.sort(usual).concat([x.item]).forEach(i => { if (!leads[i.id]) { leads[i.id] = x.item; first.push(i); } }));
     const bucket = i => i.phase ? 3 : !i.required ? 2 : 1;
-    const rest = open.filter(i => !leads[i.id]).sort((a, b) => bucket(a) - bucket(b) || (a.areaId === blockerArea ? 0 : 1) - (b.areaId === blockerArea ? 0 : 1) || usual(a, b));
-    const sorted = first.concat(rest);
+    const renewFirst = open.filter(i => i.expired);
+    const rest = open.filter(i => !leads[i.id] && !i.expired).sort((a, b) => bucket(a) - bucket(b) || (a.areaId === blockerArea ? 0 : 1) - (b.areaId === blockerArea ? 0 : 1) || usual(a, b));
+    const sorted = renewFirst.concat(first.filter(i => !i.expired), rest);
     // Nothing comes before something it usually follows, however many finished steps lie between the two.
     const ranked = [], placed = Object.create(null), left = sorted.slice(), ahead = Object.create(null);
     sorted.forEach(i => { ahead[i.id] = before(i); });
@@ -2122,7 +2131,7 @@
     ranked.forEach((i, at) => {
       i.rank = at + 1;
       const target = leads[i.id];
-      i.whyFirst = target === i ? fill(copy.whyWait, { party: i.wait.party }) : target ? fill(copy.whyBefore, { title: target.title }) : i.why;
+      i.whyFirst = i.expired ? copy.expired : target === i ? fill(copy.whyWait, { party: i.wait.party }) : target ? fill(copy.whyBefore, { title: target.title }) : i.why;
       i.quick = i.minutes !== null && i.minutes <= cfg.quickMinutes && !i.wait && !i.waitsOn.length;
     });
 
