@@ -4654,3 +4654,33 @@ Published by hand on the founder's word, from commit b19f34b: `wrangler deploy` 
 Checked on medspamilestone.com and www: `/start`, `/pricing`, `/guides`, the guide, the feed and the sitemap all answer 200; the Guides page shows the guide with no preview flag and `index, follow`; the guide has no Massachusetts sentence; the top bar shows Guides and Pricing; the buy buttons still open the free start on the app address; no script errors at 390 and 1280.
 
 To undo: `npx wrangler rollback d12cce4a-bb90-499e-ba2a-634588215941` puts the website back on Build 275.
+
+## ChatGPT's product review, checked on the real engine (Claude, 2026-12-14)
+
+Read-only. Engine 1.8.57, the test fixtures' finished menu, a suite founder in Rhode Island with a budget ($5,000, $15,000, $25,000), as an esthetician, an RN and an NP. The replay takes the one card `G.todayCards` shows, finishes it with the engine's own write (`setStep`, `choose` with the first option, `setComply`), and repeats. When the Money candle goes out it calls `G.reviewMoney` and counts it. Nothing was changed in the engine.
+
+| Finding | Result on 1.8.57 |
+| --- | --- |
+| 01 Purchases before room fit | **Real.** Today's order is `dec:room-buy` (11), `step:room-measure`, `step:room-own`, `step:room-order` (14), then `dec:space-type` (15) and `step:space-included` (18). Same for all three founders. |
+| 02 Progress is not readiness | **Real in part.** Today runs out of cards with 4 of 12 safety items in place (esthetician) and 5 of 22 (RN). I did not check the Blueprint's last message. |
+| 03 Money reviews | **Real.** Four reviews in one run: the first, then after `dec:email` (Google), `dec:booking` and `dec:bed`. The cause is the review fingerprint in `engine/parts/visit.js`: any change in a total makes the review stale and the Money candle goes back to ember. |
+| 05 Domain independent | **Fixed in Build 279.** The cost reference on the buy task still says `cadence: "monthly"` while the ledger is yearly; that label is open. |
+| 06 Professional questions first | **Real.** For the RN and the NP, `dec:medical-oversight` is card 24, after `step:biz-register` (5) and the insurance records (6, 7). |
+| 08 Conflicting status | **Real.** `comp:pro-liability` on file with a renewal date in the past: `complySummary` says `attention: 1, onFile: 0`, the road row says `done`, Today does not queue it. The calendar does hold the renewal. Finishing a step whose earlier steps are open is accepted (`step:room-order`, `step:domain-buy`, `step:space-review`); that is how "I already did this" works today. |
+| 10 Booking readiness | **Real for the order.** `step:booking-pay` is card 28, `step:booking-start` is card 37. The supplier receipt rule is not checked yet. |
+| 04, 07, 09 | Not checked yet. |
+
+One limit of the replay: the fixture menu is facials with Face Reality products for all three founders, so the medical runs are an RN or NP profile on that menu, not a full injectables menu.
+
+**What I plan, in order, all on test.** (1) The room and booking order: room purchases after the space questions, payments after the booking tool is started. This is a change in the guide's order and waits, with a replay test. (2) The expired record: one status for the road row, the summary and Today. (3) The Money review rule and where the oversight question sits change what the founder sees first, so they go to the founder as a picture before I build.
+
+## Saved-data design: ChatGPT's additions (2026-12-14)
+
+ChatGPT reviewed the proposed design (section "Proposed, not approved" above) and recommends it "subject to Luis's approval", with four additions. I agree with all four and they are now part of the proposal:
+
+- **More than one record per task.** A task's facts are a list of records, each with its own id (two suites toured, two insurance quotes, two domains).
+- **Explicit completion.** A task is done when its named fields are answered, written in the guide as a rule, not inferred from a payment or a note.
+- **Duplicate protection.** Saving the same record twice (same task, same record id) updates it. A payment keeps its own id, so a retry never pays twice.
+- **Existing plans and past payments stay.** Format 17 plans open unchanged in format 18. Nothing in `ledger.costs[*].payments` is rewritten.
+
+The five answer kinds stay (pick, words, money, date, yes or no). Still not approved by the founder in his own words, and still not built.
