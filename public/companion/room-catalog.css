@@ -1,0 +1,23 @@
+.room-link{background:#fffdf9;border:1px solid #e4cdb9;color:#583146;padding:10px 12px 10px 10px;border-radius:17px;display:flex;align-items:center;gap:12px;text-align:left;width:100%;margin:12px 0;cursor:pointer}
+.room-link span:not(.room-photo){flex:1;font:600 18px/1.15 var(--serif)}
+.room-link small,.room-browser small{display:block;margin:4px 0 0;color:#735d61;font:500 12px/1.3 var(--sans)}
+.room-link b{font:28px/1 var(--serif)}
+.ml-card>.room-link{margin:10px;width:calc(100% - 20px)}
+.room-photo{width:58px;height:58px;object-fit:cover;border-radius:12px;display:block;background-color:#f5ebe0;flex:none}
+.room-set{background-image:url('/images/items/room-examples.webp');background-size:300% 300%}
+.ml-thumb .room-photo{width:100%;height:100%;object-fit:cover}
+.room-browser{color:#583146}
+.room-browser p{font:400 14px/1.5 var(--sans);margin:6px 0 14px;color:#6b535d}
+.room-groups{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.room-groups button,.room-list button{font:600 13px/1.2 var(--sans);border:1px solid #decbbf;border-radius:24px;min-height:42px;background:#fffdf9;color:#583146;padding:7px;cursor:pointer}
+.room-groups button[aria-pressed=true],.room-list button:not(:disabled){background:linear-gradient(#71445a,#532940);color:#fffdf9;border-color:#c9a05f}
+.room-list{display:grid;gap:9px;margin:12px 0}
+.room-list article{background:#fffdf9;border-radius:17px;border:1px solid #eadcd0;display:flex;align-items:center;padding:10px;gap:11px}
+.room-list article>div{flex:1;min-width:0}
+.room-list article h3{margin:0;font:600 18px/1.1 var(--serif);overflow-wrap:anywhere;color:#583146}
+.room-list strong,.room-result{font:650 13px/1.3 var(--sans);margin-top:5px;display:block}
+.room-result:not(:empty){padding:10px 4px 0;color:#486240}
+.room-list button{min-width:72px}
+.room-list button:disabled{background:#e8eee2;color:#426043;border-color:transparent;opacity:1;cursor:default}
+.room-browser p.room-note{font-size:12px}
+@media(max-width:389px){.room-list article{padding:8px;gap:8px}.room-photo{width:51px;height:51px}.room-list article h3{font-size:17px}.room-list button{min-width:62px;padding:5px;font-size:12px}}

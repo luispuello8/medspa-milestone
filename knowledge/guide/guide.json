@@ -2,6 +2,202 @@
   "schemaVersion": "guide-1",
   "id": "2026-12-12.guide.51",
   "reviewBy": "2027-05-29",
+  "treatmentRoom": [
+    {
+      "id": "preset:gear_bed",
+      "group": "Furniture",
+      "name": "Treatment bed or chair",
+      "photo": "bed",
+      "unit": "Manual bed",
+      "record": "MMV-027"
+    },
+    {
+      "id": "preset:gear_chair",
+      "group": "Furniture",
+      "name": "Provider stool",
+      "photo": "stool",
+      "unit": "One stool",
+      "record": "MMV-067"
+    },
+    {
+      "id": "preset:gear_trolley",
+      "group": "Furniture",
+      "name": "Trolley or cart",
+      "photo": "trolley",
+      "unit": "One cart",
+      "record": "MMV-070"
+    },
+    {
+      "id": "preset:gear_light",
+      "group": "Furniture",
+      "name": "Magnifying lamp",
+      "photo": "task-light",
+      "unit": "5× lamp",
+      "record": "MMV-064"
+    },
+    {
+      "id": "preset:gear_sheet",
+      "group": "Linens",
+      "name": "Fitted sheets",
+      "photo": 0,
+      "unit": "One fitted sheet",
+      "amount": 17.99,
+      "sourceUrl": "https://www.massagewarehouse.com/products/erl-premium-microfiber-fitted-sheet/",
+      "checkedOn": "2026-12-13"
+    },
+    {
+      "id": "preset:gear_blanket",
+      "group": "Linens",
+      "name": "Blankets",
+      "photo": 1,
+      "unit": "One fleece blanket",
+      "amount": 22.97,
+      "sourceUrl": "https://www.massagewarehouse.com/products/polar-fleece-blanket-1/",
+      "checkedOn": "2026-12-13"
+    },
+    {
+      "id": "preset:gear_linens",
+      "group": "Linens",
+      "name": "Towels",
+      "photo": 2,
+      "unit": "10 towels · Linens and covers",
+      "record": "MMV-075"
+    },
+    {
+      "id": "preset:gear_headband",
+      "group": "Linens",
+      "name": "Headbands",
+      "photo": "disposable-headbands",
+      "unit": "4 disposable bands",
+      "amount": 3.99,
+      "sourceUrl": "https://www.spaandequipment.com/products/graham-spa-essentials-53300-disposable-headbands-white",
+      "checkedOn": "2026-12-13"
+    },
+    {
+      "id": "preset:gear_robe",
+      "group": "Linens",
+      "name": "Robes",
+      "photo": 3,
+      "unit": "One waffle robe",
+      "amount": 55.97,
+      "sourceUrl": "https://www.massagewarehouse.com/shop-by-department/esthetic-supplies/apparel/robes/",
+      "checkedOn": "2026-12-13"
+    },
+    {
+      "id": "preset:gear_ceiling",
+      "group": "Lighting & Room",
+      "name": "Overhead LED lighting",
+      "photo": 4,
+      "unit": "One ceiling fixture",
+      "amount": 36.99,
+      "sourceUrl": "https://www.homedepot.com/p/317358057",
+      "checkedOn": "2026-12-13"
+    },
+    {
+      "id": "preset:gear_warmer",
+      "group": "Lighting & Room",
+      "name": "Towel warmer",
+      "photo": "towel-warmer",
+      "unit": "12-towel cabinet",
+      "record": "MMV-105"
+    },
+    {
+      "id": "preset:gear_sterilizer",
+      "group": "Lighting & Room",
+      "name": "Sterilizer",
+      "photo": 5,
+      "unit": "Tabletop steam unit",
+      "amount": 3485,
+      "sourceUrl": "https://statimusa.com/product/new-tuttnauer-valueklave-1730m-manual-autoclave-1-yr-warranty/",
+      "checkedOn": "2026-12-13"
+    },
+    {
+      "id": "preset:gear_sharps",
+      "group": "Lighting & Room",
+      "name": "Sharps container",
+      "photo": "sharps-container",
+      "unit": "1 gal with mailback",
+      "record": "MMV-096"
+    },
+    {
+      "id": "preset:gear_biohazard",
+      "group": "Lighting & Room",
+      "name": "Biohazard container",
+      "photo": 8,
+      "unit": "6 gal step bin",
+      "amount": 96,
+      "sourceUrl": "https://www.uline.com/BL_1248/Biohazard-Waste-Cans",
+      "checkedOn": "2026-12-13"
+    },
+    {
+      "id": "preset:gear_trash",
+      "group": "Lighting & Room",
+      "name": "Trash bin",
+      "photo": "waste-bin",
+      "unit": "1 gal covered bin",
+      "record": "MMV-107"
+    },
+    {
+      "id": "preset:gear_gloves",
+      "group": "Supplies",
+      "name": "Gloves",
+      "photo": "examination-gloves",
+      "unit": "100 nitrile gloves",
+      "amount": 12.99,
+      "sourceUrl": "https://www.gloves.com/collections/disposable-manufacturing-gloves",
+      "checkedOn": "2026-12-13"
+    },
+    {
+      "id": "preset:gear_rounds",
+      "group": "Supplies",
+      "name": "Cotton rounds",
+      "photo": "cotton-rounds",
+      "unit": "80 rounds",
+      "amount": 2.99,
+      "sourceUrl": "https://spaelegance.com/collections/intrinsics",
+      "checkedOn": "2026-12-13"
+    },
+    {
+      "id": "preset:gear_gauze",
+      "group": "Supplies",
+      "name": "Gauze",
+      "photo": "gauze-pads",
+      "unit": "200 pads · 4 × 4 in",
+      "amount": 16.6,
+      "sourceUrl": "https://spaelegance.com/collections/intrinsics",
+      "checkedOn": "2026-12-13"
+    },
+    {
+      "id": "preset:gear_spatulas",
+      "group": "Supplies",
+      "name": "Spatulas",
+      "photo": 6,
+      "unit": "100 wooden sticks",
+      "amount": 2.99,
+      "sourceUrl": "https://www.spaandequipment.com/collections/brushes-scrubbers-applicators",
+      "checkedOn": "2026-12-13"
+    },
+    {
+      "id": "preset:gear_bowls",
+      "group": "Supplies",
+      "name": "Mixing bowls",
+      "photo": 7,
+      "unit": "Set of 3",
+      "amount": 7.99,
+      "sourceUrl": "https://www.spaandequipment.com/skinact-set-of-3-tint-bowl.html",
+      "checkedOn": "2026-12-13"
+    },
+    {
+      "id": "preset:gear_brushes",
+      "group": "Supplies",
+      "name": "Applicator brushes",
+      "photo": "applicator-brushes",
+      "unit": "One fan brush",
+      "amount": 3.99,
+      "sourceUrl": "https://www.spaandequipment.com/collections/brushes-scrubbers-applicators",
+      "checkedOn": "2026-12-13"
+    }
+  ],
   "moneyExamples": {
     "facial": {
       "amount": 10,

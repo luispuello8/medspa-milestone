@@ -1099,3 +1099,6 @@ Build 227 uses engine 1.8.50, guide 50, library 19 and plan format 15. Nothing n
 `G.excludeRow(plan, K, id, excluded = true)` stores only stable row IDs in the ledger. Removed rows leave active totals before aggregation. Amounts and receipts remain available. Pass false to restore. Removing a consumable leaves its cost unknown, including in Profits.
 
 `G.setCardOrder(plan, K, key, ids)` stores stable IDs per list in the ledger. Unknown IDs stay out of the view, new entries sort after the saved ones. A service timing move uses the existing service and treatment intent writes.
+
+### Room discovery
+`G.roomCatalog(guide,K)` returns photo references, unit, estimate, status and whether each row already counts. `G.addRoomItem(input,id)` reuses an existing preset or adds a single opening inventory record. Estimates expire on the same schedule as other room equipment. These are optional opening purchases, never recurring bills or automatic per-visit costs.

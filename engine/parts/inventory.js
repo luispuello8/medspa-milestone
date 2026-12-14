@@ -103,13 +103,14 @@
     }
     for(const id of Array.isArray(raw.dismissed_preset_ids)?raw.dismissed_preset_ids:[])if(preset.some(p=>p.sourceRefId===id))dismissed.add(id);
     const out={initialized:true,records,dismissed_preset_ids:[...dismissed].sort()};
+    if(raw.keepSkincare===true)out.keepSkincare=true;
     if(G.isDate(raw.rehearsalDate))out.rehearsalDate=raw.rehearsalDate;
     return out;
   }
   function reconcileInventory(state){
     const base=clean({...state,initialized:true}), records={}, active=new Set(), keep=state.keepIds instanceof Set?state.keepIds:new Set();
     // Build 153: a content creation row is on her list only while she keeps a record of it.
-    const sources=[...preset,...contentRows.filter(r=>base.records[r.sourceRefId]),...(state.vision?.openingProducts || []),...(state.vision?.openingDevices || [])];
+    const sources=[...preset,...(state.room||[]),...contentRows.filter(r=>base.records[r.sourceRefId]),...(state.vision?.openingProducts || []),...(state.vision?.openingDevices || [])];
     for(const input of sources){
       const seed=cleanItem(input);if(!seed || active.has(seed.id) || base.dismissed_preset_ids.includes(seed.id))continue;
       if(input.group==='content')seed.group='content';
@@ -199,7 +200,9 @@
       const purchased=g.shop.needs.find(n=>n.id===device.need)?.buy?.product;
       if(purchased && device.sourceRefId.startsWith('vision:') && device.sourceRefId!=='vision:'+purchased)device.need='';
     }
-    const state=reconcileInventory({...raw,vision:sources,keepIds:paid instanceof Set?paid:new Set()});
+    const room=(K.treatmentRoom||[]).filter(r=>raw.records?.[r.id] && !preset.some(p=>p.sourceRefId===r.id))
+      .map(r=>({sourceRefId:r.id,name:r.name,group:'gear'}));
+    const state=reconcileInventory({...raw,room,vision:sources,keepIds:paid instanceof Set?paid:new Set()});
     for(const item of Object.values(state.records)){
       const need=item.need && g.shop.needs.find(n=>n.id===item.need);
       if(!need)continue;
@@ -225,6 +228,12 @@
     const bedEstimate=type=>libraryEstimate(catalog,g.asOf,r=>r.id===bedType[type]);
     for(const item of Object.values(state.records)){
       const row=preset.find(p=>p.sourceRefId===item.id) || contentRow(item.id);
+      const roomItem=K.treatmentRoom?.find(r=>r.id===item.id);
+      if(!row && roomItem){
+        for(const key of ['source','sourceUrl','checkedOn','estNote'])delete item[key];
+        Object.assign(item,roomEstimate(roomItem,K,g.asOf)||{estPrice:null});
+        continue;
+      }
       if(!row)continue;
       const est=item.id==='preset:gear_bed'?(item.variant?bedEstimate(item.variant):null):row.need?null:libraryEstimate(catalog,g.asOf,r=>r.category===row.kind);
       for(const key of ['source','sourceUrl','checkedOn','estNote'])delete item[key];
@@ -458,6 +467,42 @@
   function previewInventorySummary(g,K){return selectInventorySummary(g.openingInventory?g:{...g,openingInventory:materialize(g,{},K)});}
   /* Build 126: the gear on her opening list, for the suite record. `key` is what a suite's `provides` holds for an
      item with no need of its own. */
+  function roomEstimate(row,K,asOf){
+    if(row.record)return libraryEstimate(K.catalog.records,asOf,r=>r.id===row.record);
+    if(!G.isDate(row.checkedOn)||G.tools.daysBetween(row.checkedOn,asOf)>G.tools.freshDays||
+       amount(row.amount)===null||!/^https:\/\//.test(row.sourceUrl))return null;
+    return {estPrice:row.amount,source:'Room estimate',sourceUrl:row.sourceUrl,checkedOn:row.checkedOn};
+  }
+  function roomCatalog(g,K){
+    const lines=g.money.board.setup.groups.flatMap(group=>group.lines);
+    return (K.treatmentRoom||[]).map(r=>{
+      const presetRow=preset.find(p=>p.sourceRefId===r.id);
+      const line=lines.find(l=>l.sourceEntityId===r.id || (presetRow?.need && l.need===presetRow.need));
+      const est=roomEstimate(r,K,g.asOf);
+      return {...r,added:!!line,amount:line?line.amount:est?.estPrice??null,
+        basis:line?.status||'estimate',sourceUrl:est?.sourceUrl||'',status:line?.ownedFrom||''};
+    });
+  }
+  // Reuse the existing preset or bring back its excluded line without overwriting a quote.
+  function addRoomItem(input,id){
+    const K=input.knowledge, row=K.treatmentRoom?.find(r=>r.id===id);
+    if(!row || G.newer(input.progress))return input.progress;
+    const g=G.build(input);
+    if(roomCatalog(g,K).find(r=>r.id===id)?.added)return input.progress;
+    let p=input.progress;
+    if(!g.openingInventory){
+      // On a blank plan, adding one thing must not opt into the whole preset list.
+      const visible=g.money.board.setup.groups.flatMap(group=>group.lines);
+      const omitted=preset.filter(r=>!r.need||!visible.some(l=>l.need===r.need)).map(r=>r.sourceRefId);
+      p=G.syncInventoryRecords(p,K,{initialized:true,keepSkincare:true,records:{},dismissed_preset_ids:omitted});
+    }
+    const presetRow=preset.find(p=>p.sourceRefId===id);
+    const inv=p.ext.inventory;
+    p=G.syncInventoryRecords(p,K,{...inv,dismissed_preset_ids:inv.dismissed_preset_ids.filter(x=>x!==id),
+      records:{...inv.records,[id]:inv.records[id]||{sourceRefId:id,name:row.name,group:'gear',whereStatus:'still_need'}}});
+    if(presetRow?.need)p=G.excludeRow(p,K,'need:'+presetRow.need,false);
+    return G.excludeRow(p,K,'inv:'+id,false);
+  }
   function openingPresets(){return preset.map(p=>({id:p.sourceRefId,key:p.sourceRefId.slice(7),name:p.name,need:p.need}));}
   G.extend({id:'inventory',gives:['openingInventory','openingOrders'],clean,share(slice){
     const result=clean(slice);
@@ -505,5 +550,5 @@
       if(delivery && !old.receivedOn){next.receivedOn=on;next.owned=false;}
       ctx.slice.records[id]=next;
     }
-  },functions:{openingPresets,reconcileInventory,selectInventorySummary,previewInventorySummary,syncOpeningInventory,updateOpeningInventory}});
+  },functions:{roomCatalog,addRoomItem,openingPresets,reconcileInventory,selectInventorySummary,previewInventorySummary,syncOpeningInventory,updateOpeningInventory}});
 });

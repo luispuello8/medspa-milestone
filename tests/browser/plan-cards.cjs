@@ -84,7 +84,27 @@ async function order(b){
 (async()=>{
  const b=await pw[process.env.ENGINE||'webkit'].launch();
  try{
-  for(width of [375,1280]){await removal(b);await order(b);}
+  for(width of [375,1280]){await removal(b);await order(b);await room(b);}
   assert.deepEqual(errors,[]);
  }finally{await b.close();}
 })();
+
+async function room(b){
+ const p=await sample(b,'app');
+ await p.click('nav [data-v=money]');await p.click('[data-cx=moneyPane][data-id=monthly]');
+ await p.click('[data-ledger-group=monthly-consumables] > summary');
+ await p.locator('[data-ledger-group=monthly-consumables]').evaluate(e=>window.scrollBy(0,e.getBoundingClientRect().top-200));await snap(p,'4-entry');
+ await p.click('.room-link');await p.waitForSelector('.room-list');await snap(p,'4-furniture');
+ const get=()=>p.evaluate(()=>MMCompanionHost.guide().money.board.setup.total);
+ let prev=await get();
+ for(let i of [1,2,3]){
+   await p.click('[data-room-group="'+i+'"]');await snap(p,'4-'+i);
+   assert.ok(await p.locator('.room-list img').evaluateAll(nodes=>nodes.every(n=>n.naturalWidth>0)));
+ }
+ await p.click('[data-room-add="preset:gear_gloves"]');await snap(p,'4-after');
+ assert.equal(await get(),Math.round((prev+12.99)*100)/100);
+ await p.click('.cx-close');await p.reload();await p.click('nav [data-v=money]');await p.click('.room-link');
+ await p.click('[data-room-group="3"]');assert.equal(await p.locator('[data-room-add="preset:gear_gloves"]').isDisabled(),true);
+ await p.click('.cx-close');await p.click('[data-ledger-group=setup-space] > summary');
+ await p.waitForSelector('[data-row="inv:preset:gear_gloves"]');await p.close();
+}
