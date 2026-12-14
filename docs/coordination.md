@@ -164,6 +164,12 @@ into this list.
 
 ## Log
 
+**December 13, 2026, Claude, Build 261.** /start, three direct requests from the founder: the sample binder turns its own
+pages (Pause / Play, stops on her tap, off with reduced motion); a comparison block above the $89 band with three real
+list prices (Trello Standard $60, LivePlan Standard $180, Adobe Express Premium $120 a year, read December 13, 2026;
+sources in `docs/handoff.md`; research owner please re-check before ads); the dark "dozen places" section is shorter.
+`public/start.html`, `public/start-output.css`, `public/start-output.js`. No invented values: please keep it that way.
+
 **December 13, 2026, Claude, Build 260.** /start#take-home, by the founder's direct request: the bundle shows the app
 itself first (four real screens: service vision board, task manager, menu and prices, money plan), then "Yours to keep"
 (binder, 15 designs). Price band says "All six included". `public/start.html` and `public/start-output.css` only.

@@ -16,6 +16,27 @@
   },
   "builds": [
     {
+      "build": 261,
+      "date": "2026-12-13",
+      "by": "Claude",
+      "engine": "1.8.56",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "The binder plays by itself, and the price next to three separate apps",
+      "review": "founder",
+      "whatsNew": [
+        "On the sales page, the sample binder now turns its own pages. Tap inside it or tap Pause to stop.",
+        "Above the $89 band, a short list shows what three separate apps cost for a year: about $360. These are real list prices, with the names and the date under the list.",
+        "The dark section, Your dream is in a dozen different places, is shorter."
+      ],
+      "known": [
+        "The three prices were read from the makers' own pages on December 13, 2026 and need a new check before ads run. Test checkout only. The public website and app are unchanged."
+      ],
+      "toTest": [
+        "Visit /start on your phone. In the bundle, watch the binder turn pages, tap Pause, then Play. Read the three prices above the $89 band. Scroll up to the dark section and see that it is shorter."
+      ]
+    },
+    {
       "build": 260,
       "date": "2026-12-13",
       "by": "Claude",

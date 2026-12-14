@@ -4321,3 +4321,18 @@ ChatGPT's PR #127 (`d45b58b`): /start#take-home lists the four parts of the $89 
 ### Claude | Build 260 | The app itself is in the bundle
 
 By the founder's direct request ("include task manager, vision service board, so it is not just the binder, the app is what they walk away with"). /start#take-home now opens with four real app screens (pictures the page already had under `public/images/start/`): Service vision board, Task manager, Menu and prices, Money plan. On a phone they swipe sideways; on a computer they sit four across and come in with the page's own reveal (`data-rv="shot"`). Under them "Yours to keep": the binder and the 15 designs, as before. The price band reads "All six included". Files: `public/start.html`, `public/start-output.css`. `public/start-output.js` is untouched, so the new blocks use no h3, h4, ol or `li button` ahead of the binder (its script finds those by first match). Test: `tests/start-bundle-260.test.mjs`. No engine, price or payment change.
+
+### Claude | Build 261 | The binder plays by itself, three separate apps, a shorter dark section
+
+Three direct requests from the founder on /start.
+
+1. **The binder plays by itself.** `public/start-output.js`: once the binder opens (by scroll or by a mouse or touch tap on the cover) it turns a page every 3.8 seconds, Contents then chapters 1 to 9, and loops. It waits while the binder is off screen, the tab is hidden or the design preview is open. Her first tap or key inside the pages stops it. A Pause / Play button sits beside "Close sample binder". With reduced motion it never starts by itself. Autoplay does not move focus (`chapter(i, quiet)`).
+2. **"Or piece it together yourself".** The founder asked for values beside the parts so the price reads as a deal. No value was invented. The block lists what three general apps cost one person for a year, read from each maker's own pricing page on December 13, 2026:
+   - Trello Standard, https://trello.com/pricing : "$5 USD per user/month if billed annually" = $60 a year.
+   - LivePlan Standard, https://www.liveplan.com/pricing : "$15 /mo, paid annually" = $180 a year.
+   - Adobe Express Premium, https://www.adobe.com/express/pricing : "US$9.99/mo", billed monthly, 12 months = $119.88, shown as $120.
+   - Total shown: "About $360 a year". No crossed-out price, no "worth" or "value" figure. Canva's page refused the read, so Canva is not used.
+   **Research owner, please re-check these three prices before any ad spend and whenever one changes; the date in the footnote changes with them.** `tests/start-bundle-260.test.mjs` checks that the rows add up to the total and that the sources and date are printed.
+3. **The dark "dozen different places" section is shorter**: a smaller phone, less padding, the six pieces three across on a computer, four pieces on a phone. 390 px: 1689 px tall before, 1395 after. 1440 px: 1861 before, 1475 after. Styles only, in `public/start.html`.
+
+No engine, price or payment change.

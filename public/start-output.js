@@ -12,35 +12,47 @@
  ["Turn your menu into a client price list. Add your details to cards, signs and invitations.","Preview the sample designs in the Field Kit gallery."],
  ["Review completed tasks, open decisions and replies you’re waiting for.","Next step: confirm what’s included in the lease before ordering equipment."]
  ];
- const cover=$('.out-cover'),paper=$('.out-paper'),reset=$('.out-reset'),list=$('ol'),detail=$('.out-detail');
- let current=0;
+ const cover=$('.out-cover'),paper=$('.out-paper'),reset=$('.out-reset'),auto=$('.out-auto'),list=$('ol'),detail=$('.out-detail');
+ let current=0,timer=0,inView=!('IntersectionObserver' in window);
+ const still=matchMedia('(prefers-reduced-motion: reduce)');
  const flip=()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)paper.animate([{transform:'perspective(800px) rotateY(-16deg)',opacity:.5},{transform:'none',opacity:1}],{duration:320})};
  function contents(){detail.hidden=true;list.hidden=false;$('h3').hidden=false}
  function openBook(open){
    cover.setAttribute('aria-expanded',String(open));paper.inert=!open;cover.inert=open;
    reset.textContent=open?'Close sample binder':'Open sample binder';contents();
+   auto.hidden=!open;if(!open)play(false);
  }
- function chapter(i){
+ function chapter(i,quiet){
    current=i;list.hidden=true;$('h3').hidden=true;detail.hidden=false;
    $('h4').textContent=titles[i];$('.out-detail p').textContent=notes[i][0];$('.out-example').textContent=notes[i][1];
    $('.out-next').textContent=i===8?'Back to contents':'Next chapter →';
-   flip();$('.out-return').focus({preventScroll:true});
+   flip();if(!quiet)$('.out-return').focus({preventScroll:true});
  }
+ // Build 261: the open binder turns its own pages while it is on screen. Her first tap or key inside it stops that,
+ // and Pause / Play is always beside it. With reduced motion it never starts by itself.
+ function step(){
+   if(paper.inert||!inView||document.hidden||$('dialog').open)return;
+   if(detail.hidden)chapter(0,true);else if(current===8){contents();flip()}else chapter(current+1,true);
+ }
+ function play(on){clearInterval(timer);timer=on?setInterval(step,3800):0;auto.textContent=timer?'Pause':'Play'}
+ auto.onclick=()=>play(!timer);
+ paper.addEventListener('pointerdown',()=>play(false));paper.addEventListener('keydown',()=>play(false));
  titles.forEach((title,i)=>{
    const li=document.createElement('li'),b=document.createElement('button');
    b.type='button';b.innerHTML='<span>0'+(i+1)+'</span>';b.append(title);
    b.onclick=()=>chapter(i);li.append(b);list.append(li);
  });
  openBook(false);
- cover.onclick=()=>{openBook(true);$('li button').focus({preventScroll:true})};
+ cover.onclick=e=>{openBook(true);$('li button').focus({preventScroll:true});if(e.detail&&!still.matches)play(true)};
  reset.onclick=()=>{openBook(paper.inert);(paper.inert?cover:$('li button')).focus({preventScroll:true})};
  $('.out-return').onclick=()=>{contents();flip();list.children[current].firstChild.focus({preventScroll:true})};
  $('.out-next').onclick=()=>current===8?$('.out-return').click():chapter(current+1);
  if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>{
    if(entries.some(e=>e.isIntersecting)){
-     io.disconnect();setTimeout(()=>{if(!$('.out-book').matches(':focus-within')&&paper.inert) openBook(true)},1050);
+     io.disconnect();setTimeout(()=>{if(!$('.out-book').matches(':focus-within')&&paper.inert){openBook(true);if(!still.matches)play(true)}},1050);
    }
- },{threshold:.45});io.observe($('.out-case'));}
+ },{threshold:.45});io.observe($('.out-case'));
+   new IntersectionObserver(es=>{inView=es[es.length-1].isIntersecting},{threshold:.3}).observe($('.out-case'));}
  const kit=window.MMFieldKit,render=window.MMFieldKitRender;
  if(!kit||!render){$('.out-browse').hidden=true;return}
  const data=kit.project({practiceName:'Willow Skin Studio',vision:{offerings:['Signature facial','Express facial','Hydrating facial'].map((label,i)=>({id:'sample'+i,label,minutes:[60,30,75][i],amount:[150,85,175][i],kind:'treatment',status:'ready'}))}},

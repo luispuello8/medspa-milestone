@@ -525,6 +525,15 @@
       .dz-arrow .v{display:none}.dz-arrow .h{display:block}
       .dz-big{font-size:40px;margin-top:52px;max-width:24em}
     }
+    /* Build 261: the same section, shorter (Lu: "keep this just make it shorter"). A smaller phone, less air, two fewer
+       pieces on a phone, and on a computer the six pieces sit three across. */
+    .dz .dz-in{padding-top:40px;padding-bottom:44px}
+    .dz .dz-shot{width:min(220px,100%)}
+    .dz .dz-big{margin-top:24px}
+    .dz .dz-sub{margin-bottom:16px}
+    @media (max-width:599px){.dz-scatter .dz-bit:nth-child(2),.dz-scatter .dz-bit:nth-child(6){display:none}}
+    @media (min-width:900px){.dz .dz-in{padding-top:56px;padding-bottom:60px}.dz .dz-in h2{margin-bottom:28px}.dz .dz-shot{width:230px}.dz .dz-big{margin-top:30px}}
+    @media (min-width:1024px){.dz .dz-stage{max-width:56rem}.dz .dz-scatter{grid-template-columns:repeat(3,1fr)}}
     .keep{max-width:40rem;margin:0 auto 44px;padding:0 20px}
     .keep-card{background:#F5F0EA;border:1px solid #E5DCD2;border-radius:24px;padding:24px 22px}
     .keep-card h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:32px;line-height:1.1;color:#141112;margin:8px 0 10px}
@@ -720,7 +729,7 @@
       } catch (e) {}
     })(document.documentElement);
   </script>
-<link rel="stylesheet" href="/start-output.css?v=260">
+<link rel="stylesheet" href="/start-output.css?v=261">
 </head>
 <body>
 
@@ -1070,12 +1079,22 @@
           <span>My Opening<br>Binder</span><small>Medspa Milestone</small><b>Open sample &nbsp; →</b>
         </button>
       </div>
-      <button type="button" class="out-reset">See the cover</button>
+      <button type="button" class="out-reset">See the cover</button><button type="button" class="out-auto" hidden>Play</button>
     </div>
     <div class="out-kit">
       <h3>Inside your Founder Field Kit</h3>
       <div class="out-samples"></div>
       <button type="button" class="out-browse">Preview all 15 designs →</button>
+    </div>
+    <div class="out-math">
+      <p class="out-label out-part">Or piece it together yourself</p>
+      <dl>
+        <div><dt>A planner app <small>for your tasks</small></dt><dd>$60 a year</dd></div>
+        <div><dt>Business plan software <small>for your money plan and binder</small></dt><dd>$180 a year</dd></div>
+        <div><dt>A design app <small>for your price list, cards and signs</small></dt><dd>$120 a year</dd></div>
+        <div class="out-sum"><dt>Three separate apps <small>none made for opening a treatment room</small></dt><dd>About $360 a year</dd></div>
+      </dl>
+      <p class="out-fine">US list prices for one person on December 13, 2026: Trello Standard and LivePlan Standard, paid yearly, and Adobe Express Premium for 12 months. General tools, shown only to compare.</p>
     </div>
     <div class="out-action">
       <div class="bundle-price"><strong>$89</strong><span>All six included<br>One payment · No subscription</span></div>
@@ -2161,6 +2180,6 @@
 <script defer src="/launch-pdf.js?v=1"></script>
 <script defer src="/field-kit/linen-layouts.js?v=239"></script>
 <script defer src="/field-kit/linen-render.js?v=239"></script>
-<script defer src="/start-output.js?v=1"></script>
+<script defer src="/start-output.js?v=261"></script>
 </body>
 </html>
