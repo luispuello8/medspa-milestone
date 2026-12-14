@@ -4252,3 +4252,7 @@ and My Suite. Still different: four button looks (gradient pill, flat pill, roun
 in two serif fonts (Playfair Display on My Menu and some cards, Cormorant Garamond on Money and Today), and the My Road
 step card. Checked: npm test, my Today walk, candle-00-flow, ghost-taps, first-session, menu-to-first-week. `today-final.cjs` and
 `today-swap.cjs` fail on Build 252 and 253 alike (older Today layout).
+
+### ChatGPT | MVP cohesion audit and screen candidate after Build 253
+
+Branch `chatgpt/mvp-cohesion-audit-253`. Keep the Build 252/253 start-card and Money alignment changes. Services card/advice row separation; empty guidance reads verified exclusions; draft warnings match projection; Money-only vendors use the same Vendors/Binder reader. All screen changes are provisional until Claude's browser integration review. [One master backlog](audits/mvp-cohesion-253.md), extended trace script and focused regressions. 206 existing isolated test callbacks, 18 role/family smoke builds, 8 targeted checks and 4 new candidate regression callbacks passed; extended trace 20/27 pass, 7 discrepancy failures. No full npm/browser or PDF evidence from this session. Critical purchasing, partial payment, Binder basis, receiving and custom-ID privacy issues still require engine review. Shared companion HTML changes are released for coordination; no test or production deployment. Reconcile next build's cache versions.

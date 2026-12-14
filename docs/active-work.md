@@ -75,3 +75,7 @@ ChatGPT completed the founder's per-service progress, profile correction, add-on
 ## Monthly and Profits refinement (December 13)
 
 ChatGPT's feature branch `chatgpt/monthly-profits-visual-refinement` implements the approved direction. Shared companion HTML is released for coordination; engine read-only changes are submitted for Claude review. Full local suite and browser acceptance remain the integration gate. No saved schema or production changes.
+
+## December 13 · MVP cohesion audit
+
+ChatGPT: screen candidate and [one prioritized handoff](audits/mvp-cohesion-253.md) on `chatgpt/mvp-cohesion-audit-253`. Shared companion HTML cache edits released for Claude review. Claude owns engine and data reconciliation for the remaining findings. No release number reserved; use the next integrated build only after full checks. No production changes.
