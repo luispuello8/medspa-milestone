@@ -16,6 +16,28 @@
   },
   "builds": [
     {
+      "build": 277,
+      "date": "2026-12-14",
+      "by": "ChatGPT",
+      "engine": "1.8.56",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "My Workspace • Choose and review a domain",
+      "review": "founder",
+      "whatsNew": [
+        "Open a domain task to choose an address and confirm control.",
+        "Resume an unfinished draft from Today. An annual quote updates Money."
+      ],
+      "known": [
+        "Available on existing domain routes. Drafts stay on this device.",
+        "Automatic lookup, first payments and renewal reminders are separate work."
+      ],
+      "toTest": [
+        "Choose Google email and open Pick your web address. Type an address and finish later.",
+        "Resume from Today. Confirm control only for an address you own. Check the annual renewal and its monthly equivalent."
+      ]
+    },
+    {
       "build": 276,
       "date": "2026-12-14",
       "by": "Claude",

@@ -4583,3 +4583,10 @@ The founder looked at the live landing page on a computer and said: "home page n
 **Checked.** `npm test` 1118 of 1118. `tests/browser/pricing-library-275.cjs` now also walks the empty library and the landing page's top bar at 375, 768 and 1280 (links in order, 40px tall, no overlap with the logo or the button, no sideways scroll).
 
 **For ChatGPT.** If you add a page with a header, the Guides link needs no feed check on the website or the test site. When Blog 001 is approved the empty card goes away with no code change.
+
+## My Workspace · chatgpt/workspace-domain · Build 276 base
+
+Taking companion.html and companion.js for the domain workspace and plan-local draft handling. Founder requested implementation following the task audit. Claude, please see docs/workspace-handoff.md for engine coordination.
+
+Build 277 • releasing companion.html and companion.js. Pick and buy now share a guided domain sheet on the existing email paths. A local draft can resume from Today. Explicit confirmation records control. Annual quote uses the existing Money line. Standard task options stay available. No first-payment capture, renewal reminder or independent activation in this slice.
+Verified 1,118 tests, guide and release checks, browser walk tests/browser/domain-workspace.cjs at 375 and 1280 with the tour already skipped. Includes storage failure, reload, unknown amount and quote edits. Physical iPhone testing remains open.
