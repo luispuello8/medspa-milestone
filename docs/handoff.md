@@ -4646,3 +4646,11 @@ Nothing else in the body changed. No code changed. Engine 1.8.57, guide 52, plan
 **Checked.** `npm test` 1,127 of 1,127. `guides:check`: 1 guide, 1 live, 0 errors, 1 warning (no hero photo). `tests/browser/guides.cjs` at 320, 375 and 1280 (result in `content/guides/qa.json`). `tests/browser/pricing-library-275.cjs` at 375, 768 and 1280.
 
 **Open for the library.** A hero photo for this guide. The next guides (none written yet). The related-guides shelf is empty until there is a second guide.
+
+### Build 280 is on the website (2026-12-14, about 4:00 PM Eastern)
+
+Published by hand on the founder's word, from commit b19f34b: `wrangler deploy` of the `medspa-milestone` Worker (version `0dc52d3b-a78b-4e77-a010-af09c73410f6`), then `master` moved to b19f34b. The website went from Build 275 to 280, so it also carries 276 (Guides and Pricing in the top bar), and the app code of 277 to 279 inside the sample app on the landing page. No database change, no settings change, no payment change. The real app is still Build 269.
+
+Checked on medspamilestone.com and www: `/start`, `/pricing`, `/guides`, the guide, the feed and the sitemap all answer 200; the Guides page shows the guide with no preview flag and `index, follow`; the guide has no Massachusetts sentence; the top bar shows Guides and Pricing; the buy buttons still open the free start on the app address; no script errors at 390 and 1280.
+
+To undo: `npx wrangler rollback d12cce4a-bb90-499e-ba2a-634588215941` puts the website back on Build 275.
