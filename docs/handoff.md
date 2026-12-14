@@ -4308,3 +4308,8 @@ Also in Build 256, by Lu's request ("too big here, I need this way smaller"): `M
 ### Claude | Build 257: a line she picked shows in Money, on test
 
 Lu picked a skincare line in Services and did not find it in Money, To open ("if I picked a skin line it needs to be included, then we will worry about pricing later, but it is not here"). Reproduced in a real browser: Facials and Microneedling added, one Face Reality product picked, Money showed no skincare at all. Cause: a product picked in Services is `interested`, and `visionLines` (inventory part) made a brand line only from `planned`, `owned` or `committed` products. Engine 1.8.56: an `interested` product of a service she opens with makes the line appear; it is not listed in the order and adds no price. Money then shows the Professional skincare card with "<Brand> opening order" and no figure. The total is the same; "to add" goes up by one. Test: `tests/line-in-money-257.test.mjs`. Money is frozen except for fixes and her direct requests; this is one.
+
+### ChatGPT | Build 258 | What you walk away with
+
+Branch chatgpt/opening-binder-sales-258 from 425edfc. [Claude coordination and launch checks](sales-meta-handoff.md). /start#take-home adds the sample nine-chapter binder, real Field Kit previews and download FAQ. Existing demo, calculator and engine preserved.
+Local reconstructed test checkout: 1,070 Node tests passed, guide/parts/release checks passed, Chrome start-output.cjs passed four widths. Real phone, live checkout, policy page details, #125 and live Meta verification remain open. No change to app or public website.
