@@ -16,6 +16,25 @@
   },
   "builds": [
     {
+      "build": 258,
+      "date": "2026-12-13",
+      "by": "ChatGPT",
+      "engine": "1.8.56",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "See what you take away for $89",
+      "review": "founder",
+      "whatsNew": [
+        "On the sales page, open a sample binder and explore nine chapters. Preview all 15 Field Kit designs, including the price list, gift certificate and thank-you card."
+      ],
+      "known": [
+        "Examples use fictional details. Test checkout only. The public website and app are unchanged."
+      ],
+      "toTest": [
+        "Visit /start#take-home on your phone. Open My Financial Plan and return to Contents. Preview the price list, browse the designs and close the preview. Check that the $89 button leads to Stripe test mode."
+      ]
+    },
+    {
       "build": 257,
       "date": "2026-12-13",
       "by": "Claude",

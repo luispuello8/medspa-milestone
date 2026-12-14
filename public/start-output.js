@@ -1,0 +1,65 @@
+(() => {
+ const root=document.querySelector('#take-home'), $=s=>root.querySelector(s);
+ const titles=["My Business","My Service Menu","My Financial Plan","My Space","Service Safety","Licenses & Insurance","Products & Suppliers","Field Kit","My Opening Roadmap"];
+ const notes=[
+ ["Bring your practice details, location and opening services together.","Willow Skin Studio · Solo suite · Facials"],
+ ["See your treatments, prices and appointment lengths together.","Signature facial · 60 min · $150"],
+ ["See what you need to open and how many visits could cover your monthly bills.","$150 less $30 in supplies leaves $120 per visit. At $1,200 in monthly bills, that’s 10 visits to cover them."],
+ ["Separate what you own from what the suite provides and what you still need.","Treatment bed supplied by the suite. Bring your own linens."],
+ ["Review the checks that apply to your services. Confirm local requirements with your board.","Check which product safety sheets you still need to collect."],
+ ["See which records you’ve saved and which renewals need attention.","License on file. Insurance confirmation pending."],
+ ["Keep track of your product choices and vendor accounts.","Your opening skincare order includes the cleanser and mask for your facial."],
+ ["Turn your menu into a client price list. Add your details to cards, signs and invitations.","Preview the sample designs in the Field Kit gallery."],
+ ["Review completed tasks, open decisions and replies you’re waiting for.","Next step: confirm what’s included in the lease before ordering equipment."]
+ ];
+ const cover=$('.out-cover'),paper=$('.out-paper'),reset=$('.out-reset'),list=$('ol'),detail=$('.out-detail');
+ let current=0;
+ const flip=()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)paper.animate([{transform:'perspective(800px) rotateY(-16deg)',opacity:.5},{transform:'none',opacity:1}],{duration:320})};
+ function contents(){detail.hidden=true;list.hidden=false;$('h3').hidden=false}
+ function openBook(open){
+   cover.setAttribute('aria-expanded',String(open));paper.inert=!open;cover.inert=open;
+   reset.textContent=open?'Close sample binder':'Open sample binder';contents();
+ }
+ function chapter(i){
+   current=i;list.hidden=true;$('h3').hidden=true;detail.hidden=false;
+   $('h4').textContent=titles[i];$('.out-detail p').textContent=notes[i][0];$('.out-example').textContent=notes[i][1];
+   $('.out-next').textContent=i===8?'Back to contents':'Next chapter →';
+   flip();$('.out-return').focus({preventScroll:true});
+ }
+ titles.forEach((title,i)=>{
+   const li=document.createElement('li'),b=document.createElement('button');
+   b.type='button';b.innerHTML='<span>0'+(i+1)+'</span>';b.append(title);
+   b.onclick=()=>chapter(i);li.append(b);list.append(li);
+ });
+ openBook(false);
+ cover.onclick=()=>{openBook(true);$('li button').focus({preventScroll:true})};
+ reset.onclick=()=>{openBook(paper.inert);(paper.inert?cover:$('li button')).focus({preventScroll:true})};
+ $('.out-return').onclick=()=>{contents();flip();list.children[current].firstChild.focus({preventScroll:true})};
+ $('.out-next').onclick=()=>current===8?$('.out-return').click():chapter(current+1);
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>{
+   if(entries.some(e=>e.isIntersecting)){
+     io.disconnect();setTimeout(()=>{if(!$('.out-book').matches(':focus-within')&&paper.inert) openBook(true)},1050);
+   }
+ },{threshold:.45});io.observe($('.out-case'));}
+ const kit=window.MMFieldKit,render=window.MMFieldKitRender;
+ if(!kit||!render){$('.out-browse').hidden=true;return}
+ const data=kit.project({practiceName:'Willow Skin Studio',vision:{offerings:['Signature facial','Express facial','Hydrating facial'].map((label,i)=>({id:'sample'+i,label,minutes:[60,30,75][i],amount:[150,85,175][i],kind:'treatment',status:'ready'}))}},
+ {hours:[{day:'Tuesday to Friday',hours:'10 am to 6 pm'},{day:'Saturday',hours:'9 am to 3 pm'}],giftValue:'$100',giftReference:'SAMPLE',giftTerms:'For illustration only',contact:'hello@example.com',notice:'24 hours',bookingContact:'hello@example.com',latePolicy:'Contact us to reschedule.',exceptionPolicy:'Please call if plans change.',bookingUrl:'https://example.com/book',instagramUrl:'https://example.com/social',instagramHandle:'@willowexample',reviewUrl:'https://example.com/review',eventDate:'May 8',eventTime:'10 am',eventLocation:'Willow Skin Studio',rsvp:'hello@example.com',providerName:'Maya',providerIntro:'I specialize in customized facials.'});
+ async function draw(i,scale){const spec=kit.build(kit.defs[i].id,data,{demo:true});const [c]=await render.draw(spec,{scale});c.setAttribute('aria-label',spec.title);return c}
+ const dialog=$('dialog'),buttons=dialog.querySelectorAll('button');let index=0,seq=0;
+ async function preview(i){
+   const token=++seq;index=(i+kit.defs.length)%kit.defs.length;
+   $('.out-controls span').textContent=kit.defs[index].title+' · '+(index+1)+' / '+kit.defs.length;
+   if(!dialog.open) dialog.showModal();
+   $('.out-art').textContent='Preparing sample…';
+   const c=await draw(index,1);if(token===seq)$('.out-art').replaceChildren(c);
+ }
+ buttons[0].onclick=()=>dialog.close();buttons[1].onclick=()=>preview(index-1);buttons[2].onclick=()=>preview(index+1);
+ dialog.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')preview(index+(e.key==='ArrowLeft'?-1:1))};
+ $('.out-browse').onclick=()=>preview(0);
+ for(const id of ['price-list','gift-certificate','thank-you']){
+   const i=kit.defs.findIndex(x=>x.id===id),b=document.createElement('button');
+   b.type='button';b.textContent=kit.defs[i].title;b.onclick=()=>preview(i);
+   $('.out-samples').append(b);draw(i,.35).then(c=>b.prepend(c));
+ }
+})();
