@@ -4462,3 +4462,11 @@ The founder said yes to the real $89 checkout on 2026-12-14. Sales tax was settl
 - The founder asked for the Rhode Island address on the real app and allowed the move. `node scripts/release.mjs deploy app --build 269 --accepted` from tag `test-build-269`: confirmed, tagged `app-build-269`, Cloudflare version 0511ad7a.
 - Builds 268 and 269 change only `public/privacy.html` and `public/terms.html` (address, Rhode Island, 90 days, 12 months). No database change. The only blank left on the app's policy pages is the effective date.
 - Build 270 (the real checkout settings) was deliberately left out. The app still has no buy settings, its buy buttons open the free start and `/api/buy/*` answers 503. The two secrets set earlier today are still there.
+
+## Build 271: My Vendors on a wide screen (Claude, 2026-12-14)
+
+- **The founder's report:** a picture of My Vendors on a computer with the vendor's name one letter per line.
+- **Cause:** the vendor row switched to its four-column layout when the window was 720px or wider (`@media` in `public/companion/road-suite.css` and `public/companion/workspace.css`). The sheet it lives in is about 430px inside at any window size, so the name column was left with 1px.
+- **Fix:** the wide layout is now a container query on the sheet itself (`.td-content.su-suppliers{container:vendors / inline-size}`, wide at 640px). In today's sheet the row always stacks: picture, name and status, Visit site, then Account open? below. `companion.html` loads both style sheets with `?v=271`.
+- **Checks:** `tests/vendors-sheet-271.test.mjs`; `tests/browser/vendors-sheet-271.cjs` in Edge at 375, 768, 1024 and 1280px (name 180px to 345px wide, Yes saves). The same walk fails on the old code at 1280px with a 1px name.
+- **Also run today, not fixed here:** all 60 walks in `tests/browser` against local files: 30 pass, 31 fail (list in the session notes; most look at screens that were since replaced, such as the week strip and the My Suite panes). A fresh-visitor sweep of the test site at 390, 768 and 1280px found no script errors, broken pictures or sideways scroll.

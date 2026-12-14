@@ -144,7 +144,8 @@ html:has(.th-home[data-view=journey]) .c-nav button,html[data-tab=suite] .c-nav 
 .su-account button[data-state=no][aria-pressed=true]{background:#efe7ec;border-color:#a98b9a;color:#541e32}
 .su-account button:disabled{opacity:.55;cursor:default}
 .su-row .su-check{grid-column:1/-1;margin-top:-4px;font:500 12px/1.35 var(--font-ui);color:#7c5311}
-@media(min-width:720px){
+/* Build 271: wide layout only when the sheet itself is wide (it was the window, which squeezed the name to one letter). */
+@container vendors (min-width:640px){
   .td-stock-row.su-row{grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px 18px}
   .su-row .su-account{grid-column:2;grid-row:1;justify-content:flex-end}
   .su-row .su-acts{grid-column:3;grid-row:1}

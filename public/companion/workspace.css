@@ -54,7 +54,9 @@
 .su-row[data-status=none] .su-status{color:#6e5d64}
 .td-content h4.su-kind{margin:18px 0 0;font:700 11.5px/1.2 var(--font-ui,system-ui);letter-spacing:.12em;text-transform:uppercase;color:#8a7067}
 .td-content .su-head+h4.su-kind,.td-content h4.su-kind:first-child{margin-top:6px}
-@media(min-width:720px){
+/* Build 271: the row follows the width of the My Vendors sheet, not the window. */
+.td-content.su-suppliers{container:vendors / inline-size}
+@container vendors (min-width:640px){
   .td-stock-row.su-row{grid-template-columns:44px minmax(0,1fr) auto auto}
   .su-row .su-account{grid-column:3;grid-row:1}
   .su-row .su-acts{grid-column:4;grid-row:1}

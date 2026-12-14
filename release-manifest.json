@@ -16,6 +16,27 @@
   },
   "builds": [
     {
+      "build": 271,
+      "date": "2026-12-14",
+      "by": "Claude",
+      "engine": "1.8.56",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "My Vendors reads properly on a wide screen",
+      "review": "founder",
+      "whatsNew": [
+        "On a computer or tablet, My Vendors no longer squeezes a vendor's name into one letter per line. Each vendor shows its name, its status, the Visit site button and Account open? No, Pending, Yes."
+      ],
+      "known": [
+        "The real app is on Build 269. The real $89 checkout (Build 270) waits for two keys and the founder's word.",
+        "One blank remains on the three policy pages: the date at the top, set on the day the pages go live.",
+        "Nothing deletes old accounts or old free plan requests by itself yet. That clean-up has to be built before the first access period can end."
+      ],
+      "toTest": [
+        "On your computer, open Today, then Vendors. Each vendor name reads on one line. Tap Yes on one and check it turns green."
+      ]
+    },
+    {
       "build": 270,
       "date": "2026-12-14",
       "by": "Claude",

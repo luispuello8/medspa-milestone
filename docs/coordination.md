@@ -164,6 +164,7 @@ into this list.
 
 ## Log
 
+- 2026-12-14, Claude: Build 271 on test. My Vendors row follows the width of its sheet (container query), so the name no longer collapses on wide screens. Founder bug reports are being worked one build at a time; see docs/handoff.md.
 - 2026-12-14, Claude: the app is on Build 269 (policy pages with the Rhode Island address and the retention periods). Build 270 is on test only and must wait for the two founder keys.
 - 2026-12-14, Claude: Build 270 on test. The founder approved the real $89 checkout. Live Stripe: the existing payment link now returns to the app welcome page, and a live webhook endpoint posts to the app. The app config carries the buy settings; nothing is promoted. Do not promote before the two founder keys are on the app Worker. Details in docs/handoff.md.
 - 2026-12-14, Claude: Build 269 on test. Retention approved by the founder and on the policy pages (90 days after access ends, 12 months for free plan requests). Only the effective date is blank. The deletion clean-up is owed work, noted in docs/handoff.md.
