@@ -24,6 +24,7 @@
   }
   /* Her saved vision (Candle 01 lit). Build 154: nothing is locked. She adjusts a service, edits a pick or adds a
      service whenever she wants, and My Menu, Money and Today follow what she chose. */
+  const dismiss=(c,cmd,id,label)=>'<button type="button" class="card-remove card-x" data-v-action="'+cmd+'" data-v-id="'+c.e(id)+'" aria-label="Remove '+c.e(label)+'">×</button>';
   function menu(vision,c,world,other=[],state={}){
     const services=vision.services.filter(s=>s.inVision);
     const count=world.reduce((n,w)=>n+w.items.length+(w.makers||[]).length,0)+other.length;
@@ -41,14 +42,14 @@
       /* Build 159 (the founder): one ⋯ on each thing in her saved vision opens a short sheet: replace it with another of
          its type, say she already owns it, or take it out with Undo. */
       const more=serviceId?'<button type="button" class="fa-pick-more" data-v-action="pick-menu" data-v-id="'+c.e(p.id)+'" data-service="'+c.e(serviceId)+'" aria-haspopup="dialog" aria-label="'+c.e('Options for '+name)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></button>':'';
-      if(finished)return '<li class="fa-done-row'+(state.flash===p.id?' is-replaced':'')+'" data-done-id="'+c.e(p.id)+'" title="'+c.e(name)+'">'+body+more+'</li>';
-      const manage=p.kind==='system' && !['shortlisted','preferred'].includes(p.state);
+      if(finished)return '<li class="fa-done-row'+(state.flash===p.id?' is-replaced':'')+'" data-done-id="'+c.e(p.id)+'" title="'+c.e(name)+'">'+body+(more||dismiss(c,'remove-vision-pick',p.id,name))+'</li>';
+      const manage=false;
       return '<li class="fa-swipe" data-pick-id="'+c.e(p.id)+'" title="'+c.e(name)+'">'+swipeContent(c,p.id,name,body,manage?'manage-device':'remove-vision-pick',manage)+'</li>';
     }
     /* A maker she chose to work with: a pick like a product, one tap to take out. */
     function makerRow(b){
       const body='<span class="fa-pick-thumb" aria-hidden="true">'+c.pic(b,b.art||'supply',b.name)+'</span><span><small class="fa-pick-type"><b>Supplier</b>'+(b.partName?' · '+c.e(b.partName):'')+'</small><strong>'+c.e(b.name)+'</strong></span>';
-      if(finished)return '<li class="fa-done-row" title="'+c.e(b.name)+'">'+body+'</li>';
+      if(finished)return '<li class="fa-done-row" title="'+c.e(b.name)+'">'+body+dismiss(c,'remove-vision-maker',b.part+'|'+b.id,b.name)+'</li>';
       return '<li class="fa-swipe" title="'+c.e(b.name)+'">'+swipeContent(c,b.part+'|'+b.id,b.name,body,'remove-vision-maker')+'</li>';
     }
     /* Build 158: her menu items are no longer repeated here under "From My Menu"; My Menu shows them (the founder). */
@@ -56,7 +57,7 @@
       const penNote=deviceDecision?'<p class="fa-world-empty">'+c.e(deviceDecision)+'</p>':'';
       const choices=s.treatments.filter(t=>t.selected).map(t=>t.name);
       const intent={open:'Opening with',considering:'Considering',later:'For later'}[s.intent];
-      if(finished)return '<section class="fa-world fa-world-done" data-world="'+c.e(s.id)+'"><div class="fa-done-head">'+c.pic(s)+'<span><button type="button" class="fa-timing" data-v-action="status" data-v-id="'+c.e(s.id)+'" aria-label="'+c.e((intent||'In my vision')+' '+s.name+'. Change to now or later')+'"><small'+(s.intent==='later'?' class="fa-later"':'')+'>'+c.e(intent||'In my vision')+' <b aria-hidden="true">›</b></small></button><strong>'+c.e(s.name)+'</strong>'+(choices.length?'<em>'+c.e(choices.join(' · '))+'</em>':'')+'</span></div>'+
+      if(finished)return '<section class="fa-world fa-world-done" data-world="'+c.e(s.id)+'"><div class="fa-done-head">'+c.pic(s)+'<span><button type="button" class="fa-timing" data-v-action="status" data-v-id="'+c.e(s.id)+'" aria-label="'+c.e((intent||'In my vision')+' '+s.name+'. Change to now or later')+'"><small'+(s.intent==='later'?' class="fa-later"':'')+'>'+c.e(intent||'In my vision')+' <b aria-hidden="true">›</b></small></button><strong>'+c.e(s.name)+'</strong>'+(choices.length?'<em>'+c.e(choices.join(' · '))+'</em>':'')+'</span>'+dismiss(c,'remove-vision-service',s.id,s.name)+'</div>'+
         penNote+(items.length||makers.length?'<ul class="fa-world-items">'+items.map(p=>pickRow(p,s.id)).join('')+makers.map(makerRow).join('')+'</ul>':'')+'<button type="button" class="fa-world-add" data-v-action="adjust-service" data-v-id="'+c.e(s.id)+'"><span aria-hidden="true">+</span> Add to '+c.e(s.name.toLowerCase())+'</button></section>';
       const body='<button type="button" class="fa-service-summary" data-v-action="status" data-v-id="'+c.e(s.id)+'" aria-label="'+c.e(s.name+': '+(intent||'')+'. Change')+'">'+c.pic(s)+'<span><strong>'+c.e(s.name)+'</strong><small>'+(s.intent==='later'?'<b class="fa-later">For later</b> ':'')+c.e([s.intent==='later'?'':intent,...choices].filter(Boolean).join(' · '))+'</small></span><span class="fa-cart-edit">Change</span></button>';
       return '<section class="fa-world" data-world="'+c.e(s.id)+'"><div class="fa-swipe fa-service-pick">'+swipeContent(c,s.id,s.name,body,'remove-vision-service')+'</div>'+

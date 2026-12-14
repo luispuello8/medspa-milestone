@@ -4277,3 +4277,9 @@ today-final, today-records, today-swap, unified-launch, week-desk. Fonts next: `
 - Worker tests use two identities and local SQLite. Email and verification simulated.
 - WebKit 375 and 1280 walked sign-up, selection, logout and fresh-session return. Guide and release checks passed.
 - Review live email delivery and the home route on test before promotion. No deployment.
+
+- chatgpt/card-removal from chatgpt/account-entry. Shared companion markup released for review.
+- Swipe, visible removal, hints, Undo, archive and restore. A paid item retains its receipt.
+- Missing consumable cost remains unknown. Vision changes leave order evidence intact.
+- 1,049 tests passed. Guide and release checks passed. WebKit 375 and 1280 walked swipe, full swipe, removal and Undo.
+- Pointer gestures simulated. Verify on physical Safari before release.

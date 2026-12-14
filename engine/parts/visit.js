@@ -137,6 +137,7 @@
     const perVisitEverywhere = t.amount(sim.variable);
     const ownSupplies = t.obj(slice.supplies);
     const suppliesOf = o => {
+      if(guide.money.removedRows?.includes('supply:'+o.id))return {value:null,from:'removed'};
       if (t.own(ownSupplies, o.id)) return { value: ownSupplies[o.id], from: 'yours' };
       if (o.kind !== 'enhancement' && perVisitEverywhere !== null) return { value: perVisitEverywhere, from: 'earlier-entry' };
       return { value: null, from: '' };
@@ -237,7 +238,7 @@
     }
     // Per visit: what a treatment uses up, while she has not said. Today only facial skincare is researched.
     const perVisit = {}, facial = referenceOf(c, t, 'facial');
-    if (visit.state === 'ready' && facial) for (const row of visit.treatments) if (row.serviceId === 'skin' && row.supplies === null) perVisit[row.id] = facial;
+    if (visit.state === 'ready' && facial) for (const row of visit.treatments) if (row.serviceId === 'skin' && row.supplies === null && row.suppliesFrom !== 'removed') perVisit[row.id] = facial;
     return {lines, perVisit};
   }
 

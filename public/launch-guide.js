@@ -1739,6 +1739,7 @@
           if (at(sid).items.some(function (x) { return x.id === id; })) return;
           var pr = priceAt(r, asOf);
           var sb = brandOfSystem(k, id);
+          if (arr(obj(obj(progress.ext).ledger).removed).indexOf('pick:'+id)>=0) return;
           at(sid).items.push({ id: id, kind: 'system', shelf: 'technology', name: r.vendor + ' ' + r.product, brand: sb ? sb.id : '', brandName: sb ? sb.name : r.vendor, image: imageFor(k, id), category: 'system', purpose: r.capability || '', need: n.id, price: pr, priceStale: !!pr.stale, source: r.source, checkedOn: r.checkedOn, approaches: ['device-assisted'], state: states[id], on: '', legacy: false, custom: false, unavailable: false, covered: '', outOfView: outOfView(sid, ['device-assisted']), fit: need ? null : null });
         });
       });

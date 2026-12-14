@@ -113,7 +113,7 @@
     if(l.note&&l.status!=='owned'&&!(l.item&&l.item.buy))parts.push(esc(l.note));
     if(l.status==='owned'&&l.ownedFrom==='suite')parts.push('<button type="button" class="ml-src" data-cx="suite" data-id="'+esc(l.fromSpace)+'">'+esc(l.note)+'</button>');
     else if(l.status==='owned')parts.push(l.ownedFrom==='services'?sourceLink('services','Owned in Services'):l.ownedFrom==='you'?'Marked by you':sourceLink('foundation','From your Foundation'));
-    else if(l.status==='estimate')parts.push('Auto-estimated'+(l.source&&l.source.url?' · '+ui.link(l.source.url,l.source.label || 'Source').replace('<a ','<a title="'+esc([l.source.label,l.source.checkedOn].filter(Boolean).join(' · '))+'" '):''));
+    else if(l.status==='estimate')parts.push('Estimate'+(l.source?.url?' · '+ui.link(l.source.url,'View source'):''));
     else if(l.status==='mine')parts.push(l.evidence==='paid'?'Paid':l.evidence==='quote'?'Your quote':'Your figure');
     else parts.push('No figure yet');
     if(!inTreatment&&l.neededFor&&l.neededFor.length&&l.neededFor.length<menuSize)parts.push(sourceLink('services','Needed for '+l.neededFor.join(', ')));
@@ -134,6 +134,18 @@
   function inlineForm(id,kind,label,unit,value){
     return '<form class="ml-inline" data-id="'+esc(id)+'" data-kind="'+kind+'"><label><span aria-hidden="true">$</span><input type="number" name="value" min="0" max="'+(kind==='supply'?'100000':'1000000')+'" step=".01" inputmode="decimal" required value="'+(value==null?'':esc(value))+'" aria-label="'+esc(label)+'">'+(unit?'<span aria-hidden="true">'+unit+'</span>':'')+'</label><button>Save</button></form>';
   }
+  function removeButton(id,label){
+    return ui.host.canWrite()?'<button type="button" class="card-remove" data-remove-row="'+esc(id)+'" aria-label="Remove '+esc(label)+'">Remove</button>':'';
+  }
+  document.addEventListener('click',event=>{
+    const btn=event.target.closest('[data-remove-row],[data-restore-row]');
+    if(!btn || !ui.host.canWrite())return;
+    const remove=btn.hasAttribute('data-remove-row'),id=btn.dataset.removeRow||btn.dataset.restoreRow;
+    const label=btn.closest('.ml-row')?.querySelector('strong')?.textContent||'Item';
+    if(id.startsWith('supply:'))delete sandbox.edits[id.slice(7)];
+    ui.undoable(remove?label+' removed':'Restored to Money',p=>ui.G.excludeRow(p,ui.host.knowledge,id,remove));
+    ui.host.refresh();
+  });
   function row(l,key,monthly,inTreatment){
     const write=ui.host.canWrite(), per=monthly?'/mo':'', yearly=l.per==='year';
     const canInline=write&&inlineOk(l.id), open=editing.has(l.id);
@@ -149,7 +161,7 @@
     const edit=l.sourceEntityId?button(order?(write?'Edit order':'View order'):write?'Edit cost':'View cost','openingCost',l.sourceEntityId):!write||l.status==='owned'?'':canInline?'<button type="button" class="ml-edit" data-cx="editRow" data-id="'+esc(l.id)+'">'+(open?'Close':l.status==='missing'?'Add amount':'Edit')+'</button>':'<button type="button" class="ml-edit" data-cx="ledgerItem" data-id="'+esc(l.id)+'">'+(l.status==='missing'?'Add amount':'Edit')+'</button>';
     const form=canInline&&open?inlineForm(l.id,'cost',(yearly?'Yearly amount for ':monthly?'Monthly amount for ':'Amount for ')+l.label,yearly?'/yr':monthly?'/mo':'',l.status==='mine'?(yearly?l.billed:l.amount):null):'';
     const arrangement=l.id==='cost:waste'?button('View arrangement','safetyItem','comp:waste'):'';
-    return '<div class="ml-row is-'+l.status+'" data-row="'+esc(l.id)+'">'+thumb(l,key)+'<span class="ml-row-text"><strong>'+esc(name)+'</strong>'+(detail?'<em>'+esc(detail)+'</em>':'')+'<small>'+(order?orderSub(order,l):sub(l,inTreatment))+'</small>'+linked+'</span><b>'+esc(figure(l,per))+'</b><span class="ml-meta">'+chips+'<span class="ml-acts">'+own+edit+arrangement+'</span></span>'+form+'</div>';
+    return '<div class="ml-row is-'+l.status+'" data-row="'+esc(l.id)+'">'+thumb(l,key)+'<span class="ml-row-text"><strong>'+esc(name)+'</strong>'+(detail?'<em>'+esc(detail)+'</em>':'')+'<small>'+(order?orderSub(order,l):sub(l,inTreatment))+'</small>'+linked+'</span><b>'+esc(figure(l,per))+'</b><span class="ml-meta">'+chips+'<span class="ml-acts">'+removeButton(l.id,name)+own+edit+arrangement+'</span></span>'+form+'</div>';
   }
   function cta(text,actions){return '<section class="ml-cta"><p>'+esc(text)+'</p><div>'+actions+'</div></section>';}
   function ledger(g){
@@ -199,7 +211,7 @@
       const write=ui.host.canWrite(), open=editing.has('supply:'+c.id);
       const l={status:c.status,amount:c.amount,source:c.source,note:'',neededFor:[],remaining:null};
       const edit=write?'<button type="button" class="ml-edit" data-cx="editRow" data-id="supply:'+esc(c.id)+'">'+(open?'Close':c.status==='missing'?'Add amount':'Edit')+'</button>':'';
-      return '<div class="ml-row is-'+c.status+'" data-row="'+esc(c.id)+'"><span class="ml-thumb" aria-hidden="true"><img src="'+ILL+'supply.webp" alt="" loading="lazy" decoding="async"></span><span class="ml-row-text"><strong>'+esc(c.name)+' consumables</strong><small>'+sub(l)+'</small></span><b>'+esc(figure(l,'/visit'))+'</b><span class="ml-meta"><span class="ml-acts">'+edit+'</span></span>'+(write&&open?inlineForm(c.id,'supply','Consumables per visit for '+c.name,'/visit',c.status==='mine'?c.amount:null):'')+'</div>';
+      return '<div class="ml-row is-'+c.status+'" data-row="'+esc(c.id)+'"><span class="ml-thumb" aria-hidden="true"><img src="'+ILL+'supply.webp" alt="" loading="lazy" decoding="async"></span><span class="ml-row-text"><strong>'+esc(c.name)+' consumables</strong><small>'+sub(l)+'</small></span><b>'+esc(figure(l,'/visit'))+'</b><span class="ml-meta"><span class="ml-acts">'+removeButton('supply:'+c.id,c.name+' consumables')+edit+'</span></span>'+(write&&open?inlineForm(c.id,'supply','Consumables per visit for '+c.name,'/visit',c.status==='mine'?c.amount:null):'')+'</div>';
     }).join('')+'</div></details>':'';
     const write=ui.host.canWrite(), r=g.money.review;
     // Her review lights the Money candle: offered in the bottom card whenever her numbers can be reviewed.
@@ -208,8 +220,14 @@
       ? cta('See how many patients cover these bills',(write?button('+ Add a bill','newLedgerCost','monthly'):'')+review+'<button class="cx-button primary" data-cx="moneyNext" data-id="profits">Open Profits →</button>')
       : cta('Add your own opening cost or continue',(write?button('+ Add a cost','newLedgerCost','setup')+(b.groups.some(x=>x.key==='skincare')?'':button('+ Add a skincare line','addSkincareLine','')):'')+review+'<button class="cx-button primary" data-cx="moneyNext" data-id="monthly">Next: Monthly →</button>');
     const budget=monthly?'':'<button class="ml-secondary" data-act="plan-capital">Opening budget · '+(g.money.capital===null?'Add amount':esc(currency(g.money.capital)))+'</button>';
+    const removed=(g.money.removedRows||[]).map(id=>{
+      const line=g.money.expenses[id], supply=id.startsWith('supply:') && (shownVisit.draft||shownVisit).treatments?.find(t=>'supply:'+t.id===id);
+      if(supply && monthly)return [id,supply.name+' consumables'];
+      return line && (line.cadence!=='once')===monthly?[id,line.label] : null;
+    }).filter(Boolean);
+    const restore=removed.length&&write?'<details class="card-removed"><summary>Removed from this list ('+removed.length+')</summary><p>Existing records and receipts stay in your plan.</p>'+removed.map(([id,name])=>'<button type="button" data-restore-row="'+esc(id)+'">Restore '+esc(name)+'</button>').join('')+'</details>':'';
     settle();
-    return '<section>'+hero+filters+foldAll+list+(consumables?'<p class="ml-variable-label">Costs that depend on your visits</p>'+consumables:'')+budget+end+'</section>';
+    return '<section>'+hero+filters+foldAll+list+(consumables?'<p class="ml-variable-label">Costs that depend on your visits</p>'+consumables:'')+restore+budget+end+'</section>';
   }
   // Profits: prices and times save to My Menu as she leaves the field (Build 179); the sliders are for trying numbers.
   const calendar = {view:'week', month:'', workdays:[1,2,3,4,5], rates:{}, monthlyRates:{}};
