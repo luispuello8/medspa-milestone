@@ -345,10 +345,16 @@
     .pv-total{margin-top:5px;font-size:30px;line-height:.95;font-weight:600;color:#141112}
     .pv-total small{margin-left:7px;font-family:"Plus Jakarta Sans",sans-serif;font-size:12px;line-height:1.2;font-weight:600;letter-spacing:0;color:#5F585B}
     @media (min-width:1024px){
-      .top-nav{display:flex;gap:26px;margin-left:auto;margin-right:18px;font-size:13px;font-weight:500}
-      .top-nav a{color:#141112}.top-nav a:hover{color:#541E32}
       .pts-top{display:grid;margin-top:24px;padding-top:18px;border-top:1px solid #E8E3DE}
       .pts-under{display:none}
+    }
+    /* Build 276 (Lu: "home page needs to have blog and pricing"): Guides and Pricing in the top bar on a tablet and a
+       computer. On a phone the bar keeps its centered logo, and both links sit in the footer. */
+    @media (min-width:640px){
+      .top-nav{display:flex;align-items:center;gap:26px;margin-left:auto;margin-right:10px;font-size:14px;font-weight:600;line-height:1.3}
+      .top-nav a{display:inline-flex;align-items:center;min-height:40px;color:#5F585B;text-decoration:none}
+      .top-nav a:hover{color:#541E32}
+      .top-nav a[hidden]{display:none}
     }
     @media (max-width:639px){
       .top-bar{height:60px !important;justify-content:center}
@@ -742,6 +748,7 @@
     <header class="fs-head bg-[#FCFBF9] border-b border-[#E8E3DE]">
       <div class="top-bar max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-3">
         <img src="/images/medspa-milestone-logo-clear.png" width="230" height="166" alt="Medspa Milestone" class="top-logo" style="display:block;height:46px;width:auto" />
+        <nav class="top-nav" aria-label="Main"><a href="/guides" data-guides-link data-track="nav-guides">Guides</a><a href="/pricing" data-track="nav-pricing">Pricing</a></nav>
         <a href="/assessment?src=start" data-buy data-track="buy-header" id="top-buy" class="fs-top-buy">Get Medspa Milestone · $89</a>
       </div>
     </header>
@@ -1264,7 +1271,7 @@
             support@medspamilestone.com
           </a>
           <nav class="legal-links" aria-label="Policies">
-            <a href="/guides" id="lib-foot" hidden>Guides</a><a href="/pricing">Pricing</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refund">Refunds</a>
+            <a href="/guides" id="lib-foot" data-guides-link>Guides</a><a href="/pricing">Pricing</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refund">Refunds</a>
           </nav>
         </div>
       </div>
@@ -2122,12 +2129,15 @@
   <script>
     /* Build 207: show up to three live guides from the Decision Library. Text only, links only to /guides/. */
     (function () {
-      var box = document.getElementById("library"), list = document.getElementById("lib-cards"), foot = document.getElementById("lib-foot");
+      var box = document.getElementById("library"), list = document.getElementById("lib-cards");
       if (!box || !list || !window.fetch) return;
       var preview = new URLSearchParams(location.search).get("preview") === "1" ? "?preview=1" : "";
       fetch("/guides/feed.json" + preview, { headers: { Accept: "application/json" } })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (j) {
+          /* Build 276: the Guides links show wherever the library answers (the website and the test site). A host
+             without it, like the app's own address, takes them away. */
+          if (!j || !j.library) document.querySelectorAll("[data-guides-link]").forEach(function (a) { a.hidden = true; });
           var guides = (j && j.guides || []).filter(function (g) { return /^\/guides\/[a-z0-9-]+$/.test(g.url); }).slice(0, 3);
           if (!guides.length) return;
           guides.forEach(function (g) {
@@ -2135,7 +2145,7 @@
             [["lib-k", [g.topic, g.kicker].filter(Boolean).join(" · ")], ["lib-t", g.headline], ["lib-m", g.minutes + " min read"]].forEach(function (p) { var s = document.createElement("span"); s.className = p[0]; s.textContent = p[1]; a.appendChild(s); });
             list.appendChild(a);
           });
-          box.hidden = false; if (foot) foot.hidden = false;
+          box.hidden = false;
         })
         .catch(function () {});
     })();

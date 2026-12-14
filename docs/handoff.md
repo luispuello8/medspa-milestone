@@ -4565,3 +4565,21 @@ The founder asked for a pricing page and a blog page that look right, approved b
 - **The Decision Library page is published but not visible.** `/guides` answers 404 and the Guides links stay hidden until a guide is approved and its time has passed. Blog 001 is still "review", not approved. When the founder approves it: record the approval in the guide, `npm run guides:compile`, a build on test, then a website publish.
 - **Also on the website now:** ChatGPT's Build 274 screens, but only inside the example app frame, which starts on its own tour. The app itself (app.medspamilestone.com) is still Build 269.
 - **Still not on the website:** selling (buy buttons open the free start).
+
+## Build 276: Guides and Pricing at the top of the landing page (Claude, 2026-12-14)
+
+The founder looked at the live landing page on a computer and said: "home page needs to have blog and pricing". The top bar had only the logo and the buy button.
+
+**The top bar.** `public/start.html` has a `<nav class="top-nav">` between the logo and the button: Guides (`/guides`) and Pricing (`/pricing`). It shows from 640px up. The label is "Guides", the same word the guides header and the pricing page use for the blog.
+- On a phone nothing changed. The bar there is the centered logo with its two gold lines, and the button only appears after the first screen. Both links are in the footer, which every phone visitor reaches. Putting them in the phone bar is a look change to show the founder first.
+
+**The library always answers.** A Guides link in the top bar cannot open "not found", and no guide is approved yet. So `/guides` is now a page even with no guide (`server/guides.mjs`): the same first screen, a card that says "The first guide is on its way." with a "Try the app" button to `/start#try`, the plum app band, and the eight topics, each "Guide on the way". The card is the `if (!first)` block in `indexPage`; its styles are `.g-soon` in `public/guides.css`.
+- While it has no guide the page says `noindex, follow` and stays out of the sitemap. Both change by themselves the minute a guide is live.
+- Nothing about drafts changed. A guide in review is still 404 on the website, with or without `?preview=1`, and is not named on the empty page (`tests/home-links-276.test.mjs`).
+- On the test site `/guides` shows the same empty page; `/guides?preview=1` still shows the draft.
+
+**Which hosts show the Guides links.** `/guides/feed.json` now starts with `"library": true`. `/start` and `/pricing` show their Guides links by default and take them away only when the feed does not say that. This matters on the app's own address, which serves `/start` and `/pricing` but does not route `/guides` to the Worker.
+
+**Checked.** `npm test` 1118 of 1118. `tests/browser/pricing-library-275.cjs` now also walks the empty library and the landing page's top bar at 375, 768 and 1280 (links in order, 40px tall, no overlap with the logo or the button, no sideways scroll).
+
+**For ChatGPT.** If you add a page with a header, the Guides link needs no feed check on the website or the test site. When Blog 001 is approved the empty card goes away with no code change.

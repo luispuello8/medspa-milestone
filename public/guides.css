@@ -265,6 +265,12 @@ p{margin:0}
 .g-lead-body .g-meta{margin:18px 0 22px}
 @media (min-width:900px){.g-lead{padding:56px 0 20px}.g-lead-card{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}.g-lead-art{aspect-ratio:auto;min-height:440px}.g-lead-art img{position:absolute;inset:0}.g-lead-body{padding:48px 48px 44px;align-self:center}.g-lead-body h2{font-size:50px}}
 
+/* Build 276: the library before its first guide */
+.g-soon{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:30px 22px 32px;text-align:center;box-shadow:0 20px 44px rgba(84,30,50,.08)}
+.g-soon h2{font-size:34px;line-height:1.06;margin:10px 0 12px}
+.g-soon p:not(.g-kick){max-width:30rem;margin:0 auto 22px;font-size:16px;line-height:1.55;color:var(--muted)}
+@media (min-width:900px){.g-soon{padding:52px 48px 54px}.g-soon h2{font-size:46px}}
+
 /* More guides: picture cards */
 .g-more{padding:36px 0 20px}
 .g-more h2{font-size:32px;line-height:1.1;margin-bottom:18px}

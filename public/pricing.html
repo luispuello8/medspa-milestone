@@ -173,7 +173,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em}
 <a class="skip" href="#main">Skip to the price</a>
 <header class="top"><div class="wrap">
   <a href="/start" aria-label="Medspa Milestone home"><img src="/images/medspa-milestone-logo-clear.png" width="230" height="166" alt="Medspa Milestone"></a>
-  <nav aria-label="Main"><a href="/start" data-track="pricing-nav-how">How it works</a><a href="/guides" data-guides-link data-track="pricing-nav-guides" hidden>Guides</a><a href="/pricing" aria-current="page">Pricing</a></nav>
+  <nav aria-label="Main"><a href="/start" data-track="pricing-nav-how">How it works</a><a href="/guides" data-guides-link data-track="pricing-nav-guides">Guides</a><a href="/pricing" aria-current="page">Pricing</a></nav>
   <a class="buy" href="/assessment?src=pricing" data-buy data-track="buy-pricing-header">Get the app · $89</a>
 </div></header>
 
@@ -259,7 +259,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em}
   <p>Medspa Milestone offers planning guidance, not legal, medical, or tax advice. Always confirm requirements with your state licensing board and qualified professionals.</p>
   <div class="links">
     <a href="mailto:support@medspamilestone.com">support@medspamilestone.com</a>
-    <nav aria-label="Policies"><a href="/guides" data-guides-link hidden>Guides</a><a href="/pricing" aria-current="page">Pricing</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refund">Refunds</a></nav>
+    <nav aria-label="Policies"><a href="/guides" data-guides-link>Guides</a><a href="/pricing" aria-current="page">Pricing</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refund">Refunds</a></nav>
   </div>
 </div></footer>
 
@@ -276,8 +276,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em}
     fetch("/guides/feed.json", { headers: { Accept: "application/json" } })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) {
-        if (!j || !j.guides || !j.guides.length) return;
-        document.querySelectorAll("[data-guides-link]").forEach(function (a) { a.hidden = false; });
+        if (j && j.library) return;
+        document.querySelectorAll("[data-guides-link]").forEach(function (a) { a.hidden = true; });
       })
       .catch(function () {});
   })();

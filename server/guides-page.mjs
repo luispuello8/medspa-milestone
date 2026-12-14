@@ -9,7 +9,7 @@
    "art"). In a preview every link keeps ?preview=1, so a draft can be opened from the index. */
 import { SITE, esc, picture } from './guides-core.mjs';
 
-const V = '275';
+const V = '276';
 const UMAMI = '0af066f7-8ec1-4a0a-946f-abbe90c6469d';
 const ORG = { '@type': 'Organization', '@id': SITE + '/#org', name: 'Medspa Milestone', url: SITE + '/', logo: SITE + '/images/medspa-milestone-logo.png' };
 const FALLBACK_SOCIAL = { url: SITE + '/images/social/start-1200x630.png', w: 1200, h: 630, alt: 'Medspa Milestone: before you sign a lease, make a real plan.' };
@@ -137,7 +137,7 @@ export function indexPage(list, data, { preview = false } = {}) {
   const topicOf = a => data.topics[a.category] || { name: '' };
   const href = a => '/guides/' + esc(a.slug) + q;
   const meta = (a, short) => '<p class="g-meta"><span>' + a.minutes + ' min read</span>' + (a.demo && DEMO_LINES[a.demo] ? '<span class="g-try">' + (short ? 'Try it' : esc(DEMO_LINES[a.demo])) + '</span>' : '') + '</p>';
-  let h = head({ title: 'The Decision Library | Medspa Milestone', description: desc, canonical, robots: preview ? 'noindex, nofollow' : 'index, follow, max-image-preview:large', og: { title: 'The Decision Library', description: desc, image: FALLBACK_SOCIAL }, jsonld,
+  let h = head({ title: 'The Decision Library | Medspa Milestone', description: desc, canonical, robots: preview ? 'noindex, nofollow' : list.length ? 'index, follow, max-image-preview:large' : 'noindex, follow', og: { title: 'The Decision Library', description: desc, image: FALLBACK_SOCIAL }, jsonld,
     extra: '<link rel="preload" as="image" href="/images/hero.jpg">\n' });
   h += '<body class="g g-index">\n' + (preview ? '<div class="g-preview" role="note"><b>Preview</b> · drafts are shown · <a href="/guides/editorial">Editorial status</a></div>\n' : '') + top('guide-library', q, 'guides');
   h += '<main id="main">\n';
@@ -160,6 +160,11 @@ export function indexPage(list, data, { preview = false } = {}) {
       '<span class="g-lead-art' + (pic ? '' : ' is-plain') + '">' + pic + '<span class="g-new">Newest guide</span></span>' +
       '<div class="g-lead-body"><p class="g-kick">' + esc([first.kicker, topicOf(first).name].filter(Boolean).join(' · ')) + '</p><h2>' + esc(first.headline) + '</h2><p class="g-lead-dek">' + esc(first.dek) + '</p>' + meta(first, false) + '<span class="g-btn">Read the guide</span></div></a></div></section>\n';
   }
+
+  // Build 276: no guide yet. Say so plainly and offer the app's sample numbers.
+  if (!first) h += '<section class="g-lead" aria-labelledby="g-soon-title"><div class="g-wrap"><div class="g-soon"><p class="g-kick">Coming soon</p><h2 id="g-soon-title">The first guide is on its way.</h2>' +
+    '<p>Each guide is checked against its sources before it goes up. Until then, see the app work on sample numbers.</p>' +
+    '<a class="g-btn" href="/start?src=guide-library&amp;at=soon#try" data-guide-cta="soon">Try the app</a></div></div></section>\n';
 
   // The next guides: picture cards, three across on a wide screen, thumbnail rows on a phone.
   if (rest.length) h += '<section class="g-more" aria-labelledby="g-more-title"><div class="g-wrap"><h2 id="g-more-title">More guides</h2><div class="g-grid">' + rest.slice(0, 6).map(a => {

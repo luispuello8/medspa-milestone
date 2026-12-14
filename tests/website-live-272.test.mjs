@@ -45,6 +45,9 @@ test('the sitemap names the landing page, and the library appears only once a gu
   const { GUIDES } = await import('../server/guides-data.mjs');
   const { isLive } = await import('../server/guides-core.mjs');
   const live = GUIDES.articles.filter(a => isLive(a));
-  assert.equal((await get('/guides')).status, live.length ? 200 : 404);
-  assert.equal((await get('/guides?preview=1')).status, live.length ? 200 : 404, 'drafts never show on the website');
+  // Build 276: the library always answers. Before a guide is live it says so and is left out of the sitemap.
+  assert.equal((await get('/guides')).status, 200);
+  if (!live.length) assert.doesNotMatch(xml, /<loc>https:\/\/medspamilestone\.com\/guides<\/loc>/);
+  const asked = await (await get('/guides?preview=1')).text();
+  for (const a of GUIDES.articles.filter(a => !isLive(a))) assert.ok(!asked.includes(a.slug), 'drafts never show on the website: ' + a.slug);
 });

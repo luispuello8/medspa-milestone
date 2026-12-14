@@ -2,7 +2,8 @@
    /guides/editorial (test only) and /sitemap.xml from server/guides-data.mjs, which `npm run guides:compile`
    writes from content/guides. A guide is public only when its status is "approved", the founder's approval is
    recorded and its publishAt time has passed, so a guide approved for Monday 9:00 PM ET goes live at 9:00 PM
-   with no deploy that evening. ?preview=1 shows drafts, on test only, never on the website. */
+   with no deploy that evening. ?preview=1 shows drafts, on test only, never on the website.
+   /guides/feed.json says library: true, which tells /start and /pricing that this host has the library. */
 import { GUIDES } from './guides-data.mjs';
 import { SITE, isLive } from './guides-core.mjs';
 import { articlePage, indexPage, editorialPage, sitemap, feed } from './guides-page.mjs';
@@ -26,9 +27,11 @@ export async function handleGuides(req, env, url, data = GUIDES, now = Date.now(
   const preview = !production && url.searchParams.get('preview') === '1';
   const shown = data.articles.filter(a => preview || isLive(a, now)).sort((x, y) => y.publishAt.localeCompare(x.publishAt));
   if (path === '/sitemap.xml') return new Response(sitemap(data.articles.filter(a => isLive(a, now)).sort((x, y) => y.publishAt.localeCompare(x.publishAt)), data), { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': LIVE_CACHE } });
-  if (path === '/guides/feed.json') return new Response(JSON.stringify(feed(shown.slice(0, 6), data, preview)), { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': preview ? NO_STORE : LIVE_CACHE } });
+  if (path === '/guides/feed.json') return new Response(JSON.stringify({ library: true, ...feed(shown.slice(0, 6), data, preview) }), { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': preview ? NO_STORE : LIVE_CACHE } });
   if (path === '/guides/') return Response.redirect(new URL('/guides' + url.search, url).href, 301);
-  if (path === '/guides') return shown.length ? html(indexPage(shown, data, { preview }), preview ? NO_STORE : LIVE_CACHE) : notFound(req, env);
+  // Build 276: the library is a page even before the first guide is live, so a Guides link never lands on "not found".
+  // With no guide it says the first one is on its way, asks search engines to wait (noindex) and stays out of the sitemap.
+  if (path === '/guides') return html(indexPage(shown, data, { preview }), preview ? NO_STORE : LIVE_CACHE);
   if (path === '/guides/editorial') return production ? notFound(req, env) : html(editorialPage(data, now), NO_STORE);
   const m = path.match(/^\/guides\/([a-z0-9-]+)\/?$/);
   if (!m) return notFound(req, env);

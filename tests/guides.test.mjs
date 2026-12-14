@@ -90,7 +90,12 @@ test('a guide in review is hidden on the website and previewable on test only', 
   const slug = '/guides/esthetician-suite-rental-questions';
   assert.equal((await get(PROD, slug, data)).status, 404);
   assert.equal((await get(PROD, slug + '?preview=1', data)).status, 404, 'no preview on the website');
-  assert.equal((await get(PROD, '/guides', data)).status, 404, 'an empty library is not a page');
+  const empty = await get(PROD, '/guides', data);
+  assert.equal(empty.status, 200, 'Build 276: an empty library still answers, so a Guides link never lands on "not found"');
+  const emptyHtml = await empty.text();
+  assert.match(emptyHtml, /The first guide is on its way\./);
+  assert.match(emptyHtml, /<meta name="robots" content="noindex, follow">/);
+  assert.ok(!emptyHtml.includes('esthetician-suite-rental-questions'), 'a guide in review is not named on the website');
   assert.equal((await get(PROD, '/guides/editorial', data)).status, 404);
   const prev = await get(TEST, slug + '?preview=1', data);
   assert.equal(prev.status, 200);
@@ -100,6 +105,7 @@ test('a guide in review is hidden on the website and previewable on test only', 
   assert.equal((await get(TEST, '/guides/editorial', data)).status, 200);
   const feed = await (await get(PROD, '/guides/feed.json', data)).json();
   assert.deepEqual(feed.guides, []);
+  assert.equal(feed.library, true, 'the feed says this host has the library');
 });
 
 test('an approved guide goes live at its publish time with full search tags', async () => {
@@ -172,7 +178,7 @@ test('the compiled library has no error that blocks an approved guide', () => {
 test('/start shows live guides only, as text, linking only into /guides', () => {
   const start = readFileSync(new URL('../public/start.html', import.meta.url), 'utf8');
   assert.match(start, /<section id="library" class="lib" hidden/);
-  assert.match(start, /<a href="\/guides" id="lib-foot" hidden>Guides<\/a>/);
+  assert.match(start, /<a href="\/guides" id="lib-foot" data-guides-link>Guides<\/a>/);
   assert.match(start, /\/\^\\\/guides\\\/\[a-z0-9-\]\+\$\/\.test\(g\.url\)/);
   assert.ok(!/innerHTML/.test(start.slice(start.indexOf('Build 207: show up to three'))), 'cards are built with textContent');
 });

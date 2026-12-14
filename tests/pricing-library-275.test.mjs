@@ -65,7 +65,7 @@ test('/start wires its buttons through the shared file and still works if that f
   assert.ok(start.indexOf('<script src="/buy-links.js?v=275"></script>') < start.indexOf('function buyRef(src)'), 'the shared file loads first');
   assert.match(start, /if \(window\.MMBuy\) \{ window\.MMBuy\.wire\(src, buyRef\); return; \}/);
   assert.match(start, /document\.querySelectorAll\("\[data-buy\]"\)\.forEach\(function \(a\) \{ a\.href = "\/assessment\?src=" \+ encodeURIComponent\(src\); \}\);/);
-  assert.match(start, /<a href="\/guides" id="lib-foot" hidden>Guides<\/a><a href="\/pricing">Pricing<\/a>/);
+  assert.match(start, /<a href="\/guides" id="lib-foot" data-guides-link>Guides<\/a><a href="\/pricing">Pricing<\/a>/);
 });
 
 test('the pricing page has the tags a search engine needs and one heading', () => {
@@ -128,7 +128,8 @@ test('the pricing page links only to pages that exist, and its pictures are real
     assert.ok(there('public' + i.match(/src="([^"?]+)/)[1]), i);
   }
   // The Guides links wait for a live guide, as on /start.
-  assert.equal((pricing.match(/<a href="\/guides" data-guides-link[^>]* hidden>Guides<\/a>/g) || []).length, 2);
+  assert.equal((pricing.match(/<a href="\/guides" data-guides-link[^>]*>Guides<\/a>/g) || []).length, 2);
+  assert.ok(!/data-guides-link[^>]* hidden/.test(pricing), 'Build 276: the Guides links show; the page takes them away only where the library does not answer');
   assert.match(pricing, /fetch\("\/guides\/feed\.json"/);
 });
 

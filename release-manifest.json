@@ -16,6 +16,32 @@
   },
   "builds": [
     {
+      "build": 276,
+      "date": "2026-12-14",
+      "by": "Claude",
+      "engine": "1.8.56",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "Guides and Pricing at the top of the landing page",
+      "review": "founder",
+      "whatsNew": [
+        "The landing page has two links at the top, next to the button: Guides and Pricing. They show on a tablet and a computer.",
+        "The Guides link always opens a page now. Until the first guide is approved, it says \"The first guide is on its way\" and shows the eight topics.",
+        "The Guides links on the pricing page and in the footers show too."
+      ],
+      "known": [
+        "On a phone the top bar keeps its centered logo. Guides and Pricing are at the bottom of the page there.",
+        "No guide is live yet. The first one still waits for the founder's approval, so the Guides page has no guide to read.",
+        "Search engines are asked to skip the Guides page until it has a guide.",
+        "This build is on the test site only. The website is still Build 275."
+      ],
+      "toTest": [
+        "On a computer, open /start. Look at the top right: Guides, Pricing, then the button. Click each one.",
+        "On the Guides page, tap \"Try the app\". It takes you to the sample on the landing page.",
+        "On your phone, open /start and scroll to the very bottom. Tap Guides, then Pricing."
+      ]
+    },
+    {
       "build": 275,
       "date": "2026-12-14",
       "by": "Claude",

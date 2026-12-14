@@ -78,9 +78,9 @@ const facts = page => page.evaluate(async () => {
       if (width < 900) assert.ok(price.y > words.y && price.y < parts.y, width + ': words, then the price, then the parts');
       else assert.ok(price.x > words.x + words.width / 2 && Math.abs(price.y - words.y) < 200, width + ': the price sits beside the words');
       assert.equal((await page.locator('.price .num b').textContent()).trim(), '89');
-      // The header links show on a wide screen only; Guides stays hidden until a guide is live.
+      // The header links show on a wide screen only. Build 276: Guides shows too, since the library always answers.
       assert.equal(await page.locator('.top nav').isVisible(), width >= 760);
-      assert.equal(await page.locator('.top nav [data-guides-link]').isHidden(), true, 'no live guide yet');
+      assert.equal(await page.locator('.top nav [data-guides-link]').isVisible(), width >= 760);
       // Questions open and close.
       const second = page.locator('.faq details').nth(1);
       assert.equal(await second.getAttribute('open'), null);
@@ -116,11 +116,27 @@ const facts = page => page.evaluate(async () => {
       assert.match(await page.locator('h1').textContent(), /15 Questions/);
       await page.locator('.g-crumbs a').first().click();
       await page.waitForURL(/\/guides\?preview=1$/);
-      // Without the preview nothing is live yet, so the library is not found, as on the website today.
-      const closed = await page.request.get(origin + '/guides');
-      assert.equal(closed.status(), 404);
+      // Build 276: without the preview nothing is live yet, so the library says the first guide is on its way.
+      await page.goto(origin + '/guides', { waitUntil: 'networkidle' });
+      assert.equal((await page.locator('.g-soon h2').textContent()).trim(), 'The first guide is on its way.');
+      assert.equal(await page.locator('.g-lead-card').count(), 0, 'no draft is shown');
+      assert.equal(await page.locator('.g-door.is-empty').count(), await page.locator('.g-door').count());
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, width + ': no sideways scroll on the empty library');
+      await Promise.all([page.waitForURL(/\/start\?src=guide-library&at=soon#try$/), page.locator('.g-soon .g-btn').click()]);
 
-      assert.deepEqual(errors.filter(e => !/^404 \/guides$/.test(e)), [], width + ': page errors');
+      // The landing page: Guides and Pricing in the top bar from tablet size up; on a phone they sit in the footer.
+      const nav = page.locator('.top-nav');
+      assert.equal(await nav.isVisible(), width >= 640, width + ': top bar links');
+      if (width >= 640) {
+        assert.deepEqual(await nav.locator('a').evaluateAll(as => as.map(a => [a.textContent, a.getAttribute('href')])), [['Guides', '/guides'], ['Pricing', '/pricing']]);
+        for (const box of await nav.locator('a').evaluateAll(as => as.map(a => a.getBoundingClientRect().height))) assert.ok(box >= 40, 'a top bar link is at least 40px tall');
+        const bar = await page.evaluate(() => { const r = s => document.querySelector(s).getBoundingClientRect(); return { nav: r('.top-nav'), buy: r('#top-buy'), logo: r('.top-logo') }; });
+        assert.ok(bar.logo.right < bar.nav.left && bar.nav.right < bar.buy.left, width + ': logo, links, button, with no overlap');
+      }
+      assert.equal(await page.locator('#lib-foot').isVisible(), true, 'Guides in the footer');
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, width + ': no sideways scroll on the landing page');
+
+      assert.deepEqual(errors, [], width + ': page errors');
       await page.close();
       console.log('PASS', width);
     }
