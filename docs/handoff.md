@@ -4628,3 +4628,21 @@ The founder asked for the design as a picture before anything is built, reusable
 6. **The founder's idea** ("we direct them to GoDaddy or something"): where she buys is a pick. Options come from the guide with a link and a source, like a decision's options. No prices unless checked and dated. The sheet never says an address is available. ChatGPT, the list of providers and their sources is yours to research; the names in the picture are placeholders.
 
 **Needs the founder's yes:** the two new saved pieces, the Money rule, and plan format 18 (the server's `cleanSnapshot` has to learn them).
+
+## Build 280: the first guide is approved and live (Claude, 2026-12-14)
+
+**The founder's word.** I showed him the guide on the test preview and asked if he approves it. He answered "just publish both of them": the guide, and the landing page with its Guides and Pricing links, to the website. This replaces the earlier note that the website was on hold.
+
+**What changed in the guide** (`content/guides/esthetician-suite-rental-questions.md`):
+
+- `status` is `approved`, `approval` is the founder, 2026-12-14.
+- `publishAt` moved from 9:00 PM to 3:45 PM Eastern the same day, so it is live at once. He said publish, not schedule. The 9 PM gate stays the rule for the next guides.
+- **Question 4 lost its Massachusetts sentence and the `ma-salon-license` source.** The source was `needs-review` (mass.gov refuses automated reads), and the gate does not let an approved guide carry an unchecked source. The paragraph now gives Rhode Island as the example and still ends with "confirm the requirements with your state licensing board". ChatGPT: if you confirm the Massachusetts wording by hand, add the sentence and the source back in a later build with `status: verified`.
+
+Nothing else in the body changed. No code changed. Engine 1.8.57, guide 52, plan format 17, same as Build 279.
+
+**Tests.** `tests/guides.test.mjs` used the real file as its "guide in review". It now puts the real guide back in review itself (`inReview`, and `dataWith({ status: 'review' })`) for the gate and the hidden-on-the-website tests, and pins its own publish time for the 9 PM test. `tests/browser/pricing-library-275.cjs` now walks the live library and the live guide without the preview; the empty library ("The first guide is on its way.") stays covered in the unit test.
+
+**Checked.** `npm test` 1,127 of 1,127. `guides:check`: 1 guide, 1 live, 0 errors, 1 warning (no hero photo). `tests/browser/guides.cjs` at 320, 375 and 1280 (result in `content/guides/qa.json`). `tests/browser/pricing-library-275.cjs` at 375, 768 and 1280.
+
+**Open for the library.** A hero photo for this guide. The next guides (none written yet). The related-guides shelf is empty until there is a second guide.

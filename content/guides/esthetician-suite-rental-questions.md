@@ -3,7 +3,7 @@
   "id": "MSM-001",
   "number": 1,
   "slug": "esthetician-suite-rental-questions",
-  "status": "review",
+  "status": "approved",
   "owner": "ChatGPT",
   "headline": "15 Questions to Ask Before Renting an Esthetician Suite",
   "seoTitle": "15 Questions to Ask Before Renting an Esthetician Suite",
@@ -26,10 +26,10 @@
   },
   "author": "luis-puello",
   "reviewer": null,
-  "publishAt": "2026-12-14T21:00:00-05:00",
+  "publishAt": "2026-12-14T15:45:00-05:00",
   "updated": null,
   "sourcesChecked": "2026-12-10",
-  "approval": null,
+  "approval": { "by": "Luis Puello", "date": "2026-12-14" },
   "heroImage": null,
   "socialImage": null,
   "cardImage": null,
@@ -38,17 +38,6 @@
   "related": [],
   "previousSlugs": [],
   "sources": [
-    {
-      "id": "ma-salon-license",
-      "url": "https://www.mass.gov/how-to/apply-for-an-aesthetics-cosmetology-or-manicuring-salon-license",
-      "title": "Apply for an aesthetics, cosmetology or manicuring salon license",
-      "publisher": "Commonwealth of Massachusetts",
-      "type": "government",
-      "claim": "Massachusetts salon applications ask applicants to mark sinks on the floor plan, and salon licenses are tied to a location.",
-      "verified": "2026-11-29",
-      "status": "needs-review",
-      "note": "The page is in our knowledge base (checked 2026-11-29), but mass.gov refuses automated reads, so the floor plan and sink wording has not been matched to the page. ChatGPT: confirm it by hand or soften the sentence."
-    },
     {
       "id": "ri-salon-rules",
       "url": "https://rules.sos.ri.gov/Regulations/Part/216-40-05-4",
@@ -127,7 +116,7 @@ Don't assume everything you saw during the tour comes with the room. Ask for a w
 
 A beautiful room doesn't mean it's ready for your business. Check for hot and cold water, a place to wash your hands and any plumbing your services need.
 
-Requirements vary by state and by the treatments you offer. Massachusetts asks salon applicants to identify sinks on their floor plans[^ma-salon-license]. Rhode Island's rules require every salon to have hot and cold running water and storage that keeps clean linens apart from used ones[^ri-salon-rules].
+Requirements vary by state and by the treatments you offer. Rhode Island's rules, for example, require every salon to have hot and cold running water and storage that keeps clean linens apart from used ones[^ri-salon-rules].
 
 Before paying a deposit, confirm the requirements with your state licensing board.
 

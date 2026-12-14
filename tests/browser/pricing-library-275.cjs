@@ -116,13 +116,20 @@ const facts = page => page.evaluate(async () => {
       assert.match(await page.locator('h1').textContent(), /15 Questions/);
       await page.locator('.g-crumbs a').first().click();
       await page.waitForURL(/\/guides\?preview=1$/);
-      // Build 276: without the preview nothing is live yet, so the library says the first guide is on its way.
+      // Build 280: the first guide is approved and live, so the library shows it without the preview.
+      // (The empty library, "The first guide is on its way.", stays covered in tests/guides.test.mjs.)
       await page.goto(origin + '/guides', { waitUntil: 'networkidle' });
-      assert.equal((await page.locator('.g-soon h2').textContent()).trim(), 'The first guide is on its way.');
-      assert.equal(await page.locator('.g-lead-card').count(), 0, 'no draft is shown');
-      assert.equal(await page.locator('.g-door.is-empty').count(), await page.locator('.g-door').count());
-      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, width + ': no sideways scroll on the empty library');
-      await Promise.all([page.waitForURL(/\/start\?src=guide-library&at=soon#try$/), page.locator('.g-soon .g-btn').click()]);
+      assert.equal(await page.locator('.g-soon').count(), 0, 'the library is no longer empty');
+      assert.equal(await page.locator('.g-preview').count(), 0, 'no preview flag on the live library');
+      assert.equal(await page.locator('meta[name=robots]').getAttribute('content'), 'index, follow, max-image-preview:large');
+      assert.match(await page.locator('.g-lead-card h2').textContent(), /Esthetician Suite/);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, width + ': no sideways scroll on the live library');
+      await Promise.all([page.waitForURL(/\/guides\/esthetician-suite-rental-questions$/), page.locator('.g-lead-card').click()]);
+      assert.match(await page.locator('h1').textContent(), /15 Questions/);
+      assert.equal(await page.locator('.g-preview').count(), 0);
+      assert.ok(!/Massachusetts/.test(await page.locator('body').innerText()), 'the unchecked state sentence is out');
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, width + ': no sideways scroll on the live guide');
+      await page.goto(origin + '/start', { waitUntil: 'networkidle' });
 
       // The landing page: Guides and Pricing in the top bar from tablet size up; on a phone they sit in the footer.
       const nav = page.locator('.top-nav');

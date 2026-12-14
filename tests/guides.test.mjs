@@ -16,6 +16,8 @@ const lib = (articles, extra = {}) => {
   const rendered = Object.fromEntries(articles.map(a => [a.slug, renderBody(a, { media, demos })]));
   return { articles, topics: { 'your-space': { name: 'Suites and leases' } }, authors: { 'luis-puello': { name: 'Luis Puello' } }, media, rendered, today: '2026-12-10', fileOk: () => true, localOk: () => true, ...extra };
 };
+// Build 280: the real guide is approved and live. These put it back in review, with one source unchecked, to test the gate.
+const inReview = a => ({ ...a, status: 'review', approval: null, sources: a.sources.map((s, i) => i ? s : { ...s, status: 'needs-review' }) });
 const approve = a => ({ ...a, status: 'approved', approval: { by: 'Luis Puello', date: '2026-12-12' }, sources: a.sources.map(s => ({ ...s, status: 'verified' })) });
 
 test('Blog 001 parses and renders with its sections, citations and demos', () => {
@@ -25,7 +27,8 @@ test('Blog 001 parses and renders with its sections, citations and demos', () =>
   assert.deepEqual(r.problems, []);
   assert.deepEqual(r.toc.map(t => t.id), ['why-i-care-about-this', 'the-15-questions', 'the-cheaper-suite-might-actually-cost-you-more', 'compare-your-own-suites', 'your-suite-tour-checklist', 'okay-you-ve-found-your-suite-now-what']);
   assert.equal((r.html.match(/class="g-q"/g) || []).length, 15, 'fifteen numbered questions');
-  assert.deepEqual(r.cites, ['ma-salon-license', 'ri-salon-rules']);
+  assert.deepEqual(r.cites, ['ri-salon-rules'], 'Build 280: the unchecked Massachusetts sentence is out');
+  assert.ok(!/Massachusetts/.test(r.html));
   assert.deepEqual(r.demos, ['suite-compare', 'suite-tour']);
   assert.ok(r.words > 1500);
   assert.ok(!/—/.test(r.html), 'no em dash');
@@ -33,10 +36,10 @@ test('Blog 001 parses and renders with its sections, citations and demos', () =>
 });
 
 test('the gate: a draft may be unfinished, an approved guide may not', () => {
-  const a = blog();
+  const a = inReview(blog());
   const draft = checkArticle(a, lib([a]));
   assert.equal(draft.errors.length, 0, JSON.stringify(draft.errors));
-  assert.ok(draft.warnings.some(w => /needs-review/.test(w.msg)), 'the unchecked Massachusetts claim is flagged');
+  assert.ok(draft.warnings.some(w => /needs-review/.test(w.msg)), 'an unchecked source is flagged');
   const early = { ...a, status: 'approved' };
   const e1 = checkArticle(early, lib([early])).errors.map(x => x.area);
   assert.ok(e1.includes('approval'), 'approval is required');
@@ -86,7 +89,7 @@ const dataWith = article => {
 };
 
 test('a guide in review is hidden on the website and previewable on test only', async () => {
-  const { data } = build();
+  const data = dataWith({ slug: 'esthetician-suite-rental-questions', status: 'review', approval: null });
   const slug = '/guides/esthetician-suite-rental-questions';
   assert.equal((await get(PROD, slug, data)).status, 404);
   assert.equal((await get(PROD, slug + '?preview=1', data)).status, 404, 'no preview on the website');
@@ -109,7 +112,7 @@ test('a guide in review is hidden on the website and previewable on test only', 
 });
 
 test('an approved guide goes live at its publish time with full search tags', async () => {
-  const data = dataWith({ slug: 'esthetician-suite-rental-questions', status: 'approved', approval: { by: 'Luis Puello', date: '2026-12-12' } });
+  const data = dataWith({ slug: 'esthetician-suite-rental-questions', status: 'approved', approval: { by: 'Luis Puello', date: '2026-12-12' }, publishAt: '2026-12-14T21:00:00-05:00' });
   const at = Date.parse('2026-12-14T21:00:00-05:00'), slug = '/guides/esthetician-suite-rental-questions';
   assert.equal((await get(PROD, slug, data, at - 60000)).status, 404, 'one minute before 9:00 PM ET');
   const res = await get(PROD, slug + '?src=ig&utm_source=x', data, at);

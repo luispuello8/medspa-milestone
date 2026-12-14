@@ -16,6 +16,30 @@
   },
   "builds": [
     {
+      "build": 280,
+      "date": "2026-12-14",
+      "by": "Claude",
+      "engine": "1.8.57",
+      "guide": "2026-12-14.guide.52",
+      "library": "2026-12-12.library.20",
+      "title": "The first guide is live",
+      "review": "founder",
+      "whatsNew": [
+        "The first guide, \"15 Questions to Ask Before Renting an Esthetician Suite\", is approved and live. The Guides page shows it without a preview link.",
+        "One sentence about Massachusetts is out of the guide. We could not check it against the state page, so it does not go up.",
+        "The app itself is the same as Build 279."
+      ],
+      "known": [
+        "The guide has no photo at the top yet. It uses the title header.",
+        "There is one guide. The other shelves on the Guides page say \"Coming soon\"."
+      ],
+      "toTest": [
+        "Open /guides. The suite guide is the big card at the top. Tap it.",
+        "Read question 4. It names Rhode Island only, then says to confirm with your state board.",
+        "On the landing page, tap Guides and Pricing in the top bar (on a phone they are at the bottom)."
+      ]
+    },
+    {
       "build": 279,
       "date": "2026-12-14",
       "by": "Claude",
