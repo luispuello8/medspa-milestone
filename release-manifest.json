@@ -16,6 +16,27 @@
   },
   "builds": [
     {
+      "build": 266,
+      "date": "2026-12-14",
+      "by": "Claude",
+      "engine": "1.8.56",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "The sample binder is filled in, and $89 sits on the right",
+      "review": "founder",
+      "whatsNew": [
+        "On the sales page, every chapter of the sample binder now opens on a filled-in sample page for one made-up studio.",
+        "Beside the binder and the Field Kit, a short list says what you get, and one line says what a general tool costs for that same job.",
+        "In the price band, the $89 is on the right side on a computer."
+      ],
+      "known": [
+        "The sample pages are examples for a made-up studio. The two prices beside the binder and the Field Kit are the same real list prices as in See the five prices. Test checkout only."
+      ],
+      "toTest": [
+        "Visit /start on your phone and scroll to the bundle. Watch the binder turn its pages or tap a chapter. Read the lists beside the binder and the Field Kit."
+      ]
+    },
+    {
       "build": 265,
       "date": "2026-12-14",
       "by": "Claude",

@@ -4390,3 +4390,13 @@ From the founder's third picture and the note "What I would tell Claude", plus s
 - Not built: the lifestyle photographs in the founder's picture (a spa counter, a desk, a flat lay). They need generated images, and a photograph of a printed binder could read as a shipped physical product while the binder is a PDF. Asked the founder.
 - Checked in Edge at 320, 375, 390, 834, 1024, 1280 and 1440 px: no sideways scroll, no page errors, binder walk, 15 designs, autoplay, larger screens, dots, the five rows open. 1,076 Node tests.
 - Files: `public/start.html`, `public/start-output.css`, `tests/start-bundle-260.test.mjs`.
+
+### Claude | Build 266 | Filled-in sample binder pages, what you get beside each product, $89 on the right
+
+Three direct requests from the founder on the /start bundle.
+
+1. **$89 on the right** of its band on a computer (facts and button on the left). A phone keeps the stacked order.
+2. **Sample binder pages.** `public/start-output.js`: each of the nine chapters now shows a status chip and three to five label and value rows for one made-up studio (Willow Skin Studio), under the existing "EXAMPLE" label. Labels and status words follow what `public/binder.js` prints ("In suite (2)", "Ready ✓", "2 of 3 on file", "1 of 2 accounts open"). The numbers match the section's older example ($150 facial, $30 supplies, $1,200 bills, 10 visits) and the Field Kit sample menu. No brand names, no opening-cost total, no safety rule invented. Autoplay turns a page every 4.5 seconds (was 3.8). The page keeps one height at every width (measured at 320, 360, 375, 390, 414, 834 and 1280 px), so flipping never moves the layout.
+3. **"Value" beside the binder and the Field Kit.** The founder asked for a value on each. No value was invented. Each gets a short list of what she gets and one line with a real list price already in the comparison: business plan software for this job costs $180 a year (LivePlan Standard), a design app for this job costs $120 a year (Adobe Express Premium). The test checks that both numbers are rows of the list under "See the five prices". The two one-line descriptions were removed so the text did not grow twice.
+
+Files: `public/start.html`, `public/start-output.css`, `public/start-output.js`, `tests/start-bundle-260.test.mjs`. No engine, price or payment change.

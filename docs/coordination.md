@@ -164,6 +164,12 @@ into this list.
 
 ## Log
 
+**December 14, 2026, Claude, Build 266 on test.** /start bundle, three founder requests: $89 on the right of its band;
+the sample binder's nine chapters open on filled-in sample pages (made-up studio, labels as `public/binder.js` prints
+them, one steady page height); the binder and the Field Kit each list what she gets plus one real list price from the
+existing comparison ($180 and $120 a year). No invented values. `public/start.html`, `public/start-output.css`,
+`public/start-output.js`.
+
 **December 14, 2026, Claude, Build 265 on test.** /start bundle, look only, from the founder's picture and note: 1,180 px
 wide, tighter, the app, binder and Field Kit on soft champagne panels, and the comparison as one line with the five
 prices under a tap. Same prices, same script. The lifestyle photos in the picture are not built (asked the founder:

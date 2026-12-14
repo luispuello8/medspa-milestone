@@ -255,3 +255,42 @@
 #take-home .out-samples canvas{max-height:250px}
 #take-home .out-keep{margin-bottom:-14px}
 }
+
+/* Build 266: the price sits on the right of its band; the sample binder pages are filled in; the binder and the
+   Field Kit each list what she gets and what that one job costs with a general tool (same list prices as below). */
+#take-home .out-example{position:relative;margin:16px 0 8px;padding:14px 16px 8px}
+#take-home .out-example dl{margin:4px 0 0;display:grid;grid-template-columns:auto 1fr}
+#take-home .out-example dt,#take-home .out-example dd{margin:0;padding:7px 0;border-top:1px solid #eadccd;font-size:13px;line-height:1.35}
+#take-home .out-example dd{padding-left:14px}
+#take-home .out-example dt{color:#7a5a66}
+#take-home .out-example dd{font-weight:600;text-align:right}
+#take-home .out-state{position:absolute;right:12px;top:12px;padding:2px 10px;border-radius:999px;background:#e1e8dc;color:#395234;font-size:11px;font-weight:700}
+#take-home .out-ticks{list-style:none;margin:6px 0 0;padding:0;max-width:410px;text-align:left}
+#take-home .out-ticks li{position:relative;border:0;padding:5px 0 5px 30px;font-size:15px;line-height:1.45}
+#take-home .out-ticks li:before{content:"\2713";position:absolute;left:0;top:6px;width:20px;height:20px;border-radius:50%;background:#e1e8dc;color:#395234;font-size:12px;line-height:20px;text-align:center}
+#take-home .out-worth,#take-home .out-kit .out-worth{margin:18px 0 0;max-width:410px;padding:12px 16px;border-radius:14px;background:linear-gradient(120deg,#f7e8d0,#f4dfcd);font-size:14px;line-height:1.45;text-align:left}
+#take-home .out-worth b{font:italic 600 19px/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;white-space:nowrap}
+@media(min-width:801px){
+#take-home .out-action{grid-template-columns:1fr auto;grid-template-areas:"facts price" "cta price";background:radial-gradient(110% 150% at 100% 0,#754560,transparent 58%),linear-gradient(225deg,#5d3349,#48253a)}
+#take-home .bundle-price{padding:0 0 0 46px;border-right:0;border-left:1px solid #f2d6a94d}
+#take-home .out-kit{grid-template-rows:1fr auto auto auto auto auto auto 1fr}
+#take-home .out-kit .out-ticks{grid-area:5/1}
+#take-home .out-kit .out-worth{grid-area:6/1}
+#take-home .out-kit .out-browse{grid-area:7/1}
+}
+@media(min-width:801px) and (max-width:1040px){
+#take-home .bundle-price{padding-left:30px}
+}
+@media(max-width:800px){
+#take-home .out-ticks,#take-home .out-worth,#take-home .out-kit .out-worth{margin-left:auto;margin-right:auto}
+#take-home .out-ticks{width:fit-content}
+}
+@media(max-width:800px){
+#take-home .out-paper{min-height:568px}
+}
+@media(max-width:360px){
+#take-home .out-example dl{display:block}
+#take-home .out-example dt{padding:6px 0 0;font-size:11px}
+#take-home .out-example dd{padding:0 0 6px;border-top:0;text-align:left}
+#take-home .out-paper{min-height:630px}
+}

@@ -61,6 +61,10 @@ test('the comparison rows add up to the total shown, and say where the prices co
   // Build 265: the comparison shows as one line, and the line says the same total as the rows under it.
   assert.ok(math.includes('cost <b>over $' + total + ' a year</b>'));
   assert.ok(math.indexOf('<details>') < math.indexOf('<dl>') && math.indexOf('class="out-fine"') < math.indexOf('</details>'));
+  // Build 266: the two prices shown beside the binder and the Field Kit are rows of this same list.
+  const beside = [...section.matchAll(/class="out-worth">[^<]+<b>\$(\d+) a year<\/b>/g)].map(m => Number(m[1]));
+  assert.deepEqual(beside, [180, 120]);
+  for (const price of beside) assert.ok(math.includes('<dd>$' + price + ' a year</dd>'));
   assert.match(math, /US list prices for one person for a year, read [A-Z][a-z]+ \d+ and \d+, 20\d\d/);
   for (const name of ['Trello Standard', 'LivePlan Standard', 'Adobe Express Premium', 'Google Workspace Business Starter', 'Notion Plus']) assert.ok(math.includes(name), name);
   assert.equal(/<s>|worth|save \$|value of \$/i.test(math), false, 'no crossed-out or invented value');

@@ -1,17 +1,24 @@
 (() => {
  const root=document.querySelector('#take-home'), $=s=>root.querySelector(s);
  const titles=["My Business","My Service Menu","My Financial Plan","My Space","Service Safety","Licenses & Insurance","Products & Suppliers","Field Kit","My Opening Roadmap"];
+ // Build 266: each chapter opens on a filled-in sample page for one made-up studio, so flipping through shows what
+ // she gets. The labels and the status words are the ones the real binder prints (public/binder.js). Sample only.
  const notes=[
- ["Bring your practice details, location and opening services together.","Willow Skin Studio · Solo suite · Facials"],
- ["See your treatments, prices and appointment lengths together.","Signature facial · 60 min · $150"],
- ["See what you need to open and how many visits could cover your monthly bills.","$150 less $30 in supplies leaves $120 per visit. At $1,200 in monthly bills, that’s 10 visits to cover them."],
- ["Separate what you own from what the suite provides and what you still need.","Treatment bed supplied by the suite. Bring your own linens."],
- ["Review the checks that apply to your services. Confirm local requirements with your board.","Check which product safety sheets you still need to collect."],
- ["See which records you’ve saved and which renewals need attention.","License on file. Insurance confirmation pending."],
- ["Keep track of your product choices and vendor accounts.","Your opening skincare order includes the cleanser and mask for your facial."],
- ["Turn your menu into a client price list. Add your details to cards, signs and invitations.","Preview the sample designs in the Field Kit gallery."],
- ["Review completed tasks, open decisions and replies you’re waiting for.","Next step: confirm what’s included in the lease before ordering equipment."]
+ ["Bring your practice details, location and opening services together.","Ready ✓",[["Practice","Willow Skin Studio"],["Space","Solo suite"],["Opening with","Facials"],["Opening day","May 8"]]],
+ ["See your treatments, prices and appointment lengths together.","Ready ✓",[["Signature facial","60 min · $150"],["Express facial","30 min · $85"],["Hydrating facial","75 min · $175"]]],
+ ["See what you need to open and how many visits could cover your monthly bills.","2 to add",[["One Signature facial","$150"],["Supplies per visit","$30"],["Left per visit","$120"],["Monthly bills","$1,200"],["Visits to cover bills","10 a month"]]],
+ ["Separate what you own from what the suite provides and what you still need.","1 still needed",[["In suite (2)","Treatment bed, Sink"],["At home (2)","Linens, Trolley"],["Ordered (1)","Magnifying lamp"],["Still needed (1)","Towel warmer"]]],
+ ["Review the checks that apply to your services. Confirm local requirements with your board.","1 to confirm",[["Product safety sheets","2 of 3"],["Daily checks","Boxes to tick"]]],
+ ["See which records you’ve saved and which renewals need attention.","2 of 3 on file",[["Professional license","Renews Mar 2028"],["Business license","On file"],["Liability insurance","To confirm"]]],
+ ["Keep track of your product choices and vendor accounts.","1 of 2 accounts open",[["In suite (2)","Cleanser, Mask"],["Everyday supplies","9 of 14 in hand"],["Skincare vendor","Account open"],["Linen vendor","Pending"]]],
+ ["Turn your menu into a client price list. Add your details to cards, signs and invitations.","15 designs",[["Price list","From your menu"],["Gift certificate","Your value"],["Business hours","Your hours"],["12 more","Cards and signs"]]],
+ ["Review completed tasks, open decisions and replies you’re waiting for.","3 of 7 done",[["Done","Space type chosen"],["Done","Suite toured"],["Waiting on","Lease reply"],["Next step","Confirm the lease"]]]
  ];
+ function page(box,n){
+   const state=document.createElement('b'),dl=document.createElement('dl');state.className='out-state';state.textContent=n[1];
+   n[2].forEach(([k,v])=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;dl.append(dt,dd)});
+   box.replaceChildren(state,dl);
+ }
  const cover=$('.out-cover'),paper=$('.out-paper'),reset=$('.out-reset'),auto=$('.out-auto'),list=$('ol'),detail=$('.out-detail');
  let current=0,timer=0,inView=!('IntersectionObserver' in window);
  const still=matchMedia('(prefers-reduced-motion: reduce)');
@@ -24,7 +31,7 @@
  }
  function chapter(i,quiet){
    current=i;list.hidden=true;$('h3').hidden=true;detail.hidden=false;
-   $('h4').textContent=titles[i];$('.out-detail p').textContent=notes[i][0];$('.out-example').textContent=notes[i][1];
+   $('h4').textContent=titles[i];$('.out-detail p').textContent=notes[i][0];page($('.out-example'),notes[i]);
    $('.out-next').textContent=i===8?'Back to contents':'Next chapter →';
    flip();if(!quiet)$('.out-return').focus({preventScroll:true});
  }
@@ -34,7 +41,7 @@
    if(paper.inert||!inView||document.hidden||root.querySelector('dialog[open]'))return;
    if(detail.hidden)chapter(0,true);else if(current===8){contents();flip()}else chapter(current+1,true);
  }
- function play(on){clearInterval(timer);timer=on?setInterval(step,3800):0;auto.textContent=timer?'Pause':'Play'}
+ function play(on){clearInterval(timer);timer=on?setInterval(step,4500):0;auto.textContent=timer?'Pause':'Play'}
  auto.onclick=()=>play(!timer);
  paper.addEventListener('pointerdown',()=>play(false));paper.addEventListener('keydown',()=>play(false));
  titles.forEach((title,i)=>{
