@@ -23,7 +23,7 @@ test('Profits with nothing to count shows the same card: Start a service, or Set
   const screen = read('../public/companion/money-ledger.js');
   assert.ok(screen.includes("if(pf.state==='none')return startCard(g);"));
   for (const piece of ['ui.host.startCard({', "ui.host.startButton('Start a service','data-cx=\"startService\"')", "'Start your first service'", "'Finish your first service'",
-    'data-cx="fixInMenu"', 'Set price and time', 'ui.actions.startService=', "ui.host.showTab('services')", '.mm-menu-receipt .mm-lux', '[data-v-action="menu-add-service"]'])
+    'data-cx="fixInMenu"', 'Set price and time', 'ui.actions.startService=', "ui.host.showTab('services')", '.tm-menu [data-v-action="menu-add-service"]'])
     assert.ok(screen.includes(piece), 'Profits has ' + piece);
   assert.ok(!screen.includes('Your menu is where prices start'), 'the plain box is gone');
 });

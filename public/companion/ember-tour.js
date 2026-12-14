@@ -132,7 +132,7 @@
       title:'This is your vision.', text:'It’s the services you want to offer. Tap Finished. You can change it any time.'},
     // 3. Menu
     {id:'m1', act:'menu', at:'myMenu', el:()=>$('[data-v-action=menu-add-service]'),
-      title:'Now give it a price.', text:'Tap Price my first treatment.'},
+      title:'Now give it a price.', text:'Tap Start a service.'},
     /* Her menu, once it is lit (Build 184, Lu: "i dont see explainers in money or today or menu"). The vision
        ceremony takes her straight into pricing, so My Menu itself is explained here, after her first treatment.
        These belong to the Money act (the Menu candle is lit) but keep the Menu dot. */

@@ -4223,3 +4223,21 @@ Services. **Profits** with `state: 'none'`: no treatment yet, + Start a service 
 time, Set price and time opens it (`fixInMenu`). **Checked:** npm test, `tests/start-card-251.test.mjs`, a browser walk
 at 320, 390 and 1280 for three founders (no services, services but no menu, a treatment with no price): each card, its
 picture, no sideways scroll, the button in view, and where each tap lands.
+
+### Claude | Build 252: one start card everywhere, and Money buttons in one line (December 13)
+
+Lu, on My Menu's "Your vision is saved. Now price it." banner: "it should be consistent where its on the menu with nice
+cover picture consistent across the app not at the top"; on My Suite: "it should have that same feel like create your
+service"; on Money's Monthly rows: "buttons not consistent on the layout its all over the place"; and "I need to work on
+consistency across the whole app". **My Menu** (treatment-menu.js): before her first treatment the shared start card
+(`host.startCard`) takes the Add a service row's place inside her menu sheet; its button is `menu-add-service` on her
+first family, so the sheet and the tour step are unchanged. The banner and the "Save a treatment..." note are gone while
+the card shows; the no-services state uses the card too. **My Suite** (suite-binder.js): the menu chapter shows the card
+from `ui.serviceStartCard` (money-ledger.js, the Profits rule) in place of its open list and link. **The card**: a CSS
+container (`container-type:inline-size`), side by side from 560px of its own width, with its own fonts. **Money rows**
+(money-ledger.css, end): one three-column grid at every width, the button under the amount on one edge, every row button
+104 by 38. **Checked:** npm test, `tests/consistency-252.test.mjs`, my walk of four founders (none, services, a treatment
+with no price, a finished menu) on My Menu, My Suite and Profits at 320, 390 and 1280, row measurements at 390 and 840
+(every button the same width, 10px from the row edge), and the older menu and Money walks. Three older walks fail on Build
+251 and 252 alike: `add-a-service.cjs` (waits for an "Add Hydrodermabrasion" quick-add button), `suite-172.cjs` and
+`suite-record.cjs` (wait for the My Suite panes the binder replaced).

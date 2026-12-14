@@ -164,6 +164,12 @@ into this list.
 
 ## Log
 
+**December 13, 2026, Claude, Build 252.** Lu asked for consistency across the whole app. The start card is now on My
+Menu (inside her menu sheet, no banner above), Profits and My Suite's menu chapter; `ui.serviceStartCard(g, o)` in
+money-ledger.js decides when (until her first priced, timed service). The card is a CSS container, so it fits any width.
+Money rows: one grid at every width (amount top right, button under it, 104px buttons). Please keep new rows and empty
+states on these two patterns.
+
 **December 13, 2026, Claude, Build 251.** Lu asked for a branded start card where a tab has nothing yet. The shell
 now builds it once: `host.startCard({id, art, eyebrow, title, text, step, button})` and `host.startButton(words, attrs)`
 in companion.js, styles in `companion/start-card.css`. My Menu (vision not saved) and Profits (`state: 'none'`) use it.

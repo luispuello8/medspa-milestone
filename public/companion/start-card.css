@@ -1,7 +1,9 @@
 /* Build 251 (Lu, December 13): the start card, shown by a tab before it has anything to show (My Menu, Profits).
    Built once by the shell (host.startCard in companion.js). One picture, a title, one sentence, the three steps from a
-   service to her profit, and one filled button with a gold plus. Phone first; side by side from 700px. */
-.mm-start{margin:18px 0 8px;max-width:760px;border:1px solid #e7d8c3;border-radius:22px;background:#fffaf5;box-shadow:0 14px 30px -18px #541e3247;overflow:hidden}
+   service to her profit, and one filled button with a gold plus. Phone first. Build 252: the card reads its own width
+   (a container), so it sits side by side once it has 560px, in a tab, on her menu or inside a binder chapter alike. */
+.mm-start{margin:18px 0 8px;max-width:760px;font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;text-align:left;border:1px solid #e7d8c3;border-radius:22px;background:#fffaf5;box-shadow:0 14px 30px -18px #541e3247;overflow:hidden;container-type:inline-size}
+.tm-first .mm-start{margin:14px 0 20px}.bn-in .mm-start{margin:6px 0 10px;box-shadow:0 10px 22px -18px #541e3247}
 .mm-start-art{position:relative;height:168px;background:#efe4d6}
 .mm-start-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
 .mm-start-art::after{content:"";position:absolute;inset:auto 0 0;height:56px;background:linear-gradient(180deg,#fffaf500,#fffaf5)}
@@ -22,4 +24,4 @@
 .mm-start-btn:focus-visible{outline:2px solid #c9a05f;outline-offset:3px}
 .mm-start-page>h1{margin-bottom:4px}
 @media (max-width:360px){.mm-start-art{height:140px}.mm-start-body{padding:2px 16px 18px}.mm-start h2{font-size:26px}.mm-start-steps{gap:4px;font-size:11.5px}.mm-start-steps li+li::before{width:8px}}
-@media (min-width:700px){.mm-start{display:grid;grid-template-columns:42% 1fr}.mm-start-art{height:auto;min-height:280px}.mm-start-art::after{inset:0 0 0 auto;width:64px;height:auto;background:linear-gradient(90deg,#fffaf500,#fffaf5)}.mm-start-body{align-self:center;padding:24px 26px 24px 8px}.mm-start-btn{width:auto}}
+@container (min-width:560px){.mm-start-in{display:grid;grid-template-columns:42% 1fr}.mm-start-art{height:auto;min-height:280px}.mm-start-art::after{inset:0 0 0 auto;width:64px;height:auto;background:linear-gradient(90deg,#fffaf500,#fffaf5)}.mm-start-body{align-self:center;padding:24px 26px 24px 8px}.mm-start-btn{width:auto}}

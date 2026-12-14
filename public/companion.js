@@ -29,9 +29,9 @@
       var n = i + 1, state = n < now ? 'done' : n === now ? 'now' : 'next';
       return '<li class="is-' + state + '"' + (state === 'now' ? ' aria-current="step"' : '') + '><span aria-hidden="true">' + (state === 'done' ? '\u2713' : n) + '</span>' + esc(label) + '</li>';
     }).join('');
-    return '<section class="mm-start" aria-labelledby="' + esc(o.id) + '"><div class="mm-start-art"><img src="' + esc(o.art) + '" alt="" decoding="async"></div>' +
+    return '<section class="mm-start" aria-labelledby="' + esc(o.id) + '"><div class="mm-start-in"><div class="mm-start-art"><img src="' + esc(o.art) + '" alt="" decoding="async"></div>' +
       '<div class="mm-start-body"><span class="mm-start-eyebrow">' + esc(o.eyebrow) + '</span><h2 id="' + esc(o.id) + '">' + esc(o.title) + '</h2><p>' + esc(o.text) + '</p>' +
-      '<ol class="mm-start-steps" aria-label="Three steps to your profit">' + steps + '</ol>' + (o.button || '') + '</div></section>';
+      '<ol class="mm-start-steps" aria-label="Three steps to your profit">' + steps + '</ol>' + (o.button || '') + '</div></div></section>';
   }
   // The start card's + button: a gold plus, then the words.
   function startButton(words, attrs) { return '<button type="button" class="mm-start-btn" ' + attrs + '><span class="mm-start-plus" aria-hidden="true">+</span> ' + esc(words) + '</button>'; }

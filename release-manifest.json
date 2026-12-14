@@ -16,6 +16,32 @@
   },
   "builds": [
     {
+      "build": 252,
+      "date": "2026-12-13",
+      "by": "Claude",
+      "engine": "1.8.54",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "One start card everywhere, and Money buttons in one line",
+      "review": "founder",
+      "whatsNew": [
+        "My Menu: the banner at the top is gone. Until her first treatment, the start card sits on her menu, under her practice name, where the treatment will go. + Start a service opens Add a service.",
+        "My Suite: the My Service Menu chapter shows the same card until her first service has a price and a time.",
+        "The card looks the same on every tab: the same fonts, picture style, three steps and button, side by side when it has room.",
+        "Money, To open and Monthly: every row has the amount top right and its button right under it, on the same edge, all the same size, on phones and computers.",
+        "No engine change and no new saved fields."
+      ],
+      "known": [
+        "Not checked on a real phone.",
+        "The app-wide consistency review (headers, buttons, cards on every tab) is next."
+      ],
+      "toTest": [
+        "Choose a service in Services, then open My Menu. Check the card sits on your menu and + Start a service opens Add a service.",
+        "Open My Suite, My Service Menu. Check the same card.",
+        "Open Money, Monthly, on a computer. Check every Edit and Add amount button lines up on the right."
+      ]
+    },
+    {
       "build": 251,
       "date": "2026-12-13",
       "by": "Claude",

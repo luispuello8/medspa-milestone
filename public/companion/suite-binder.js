@@ -56,7 +56,14 @@
     // Build 237: the Linen collection (menu, cards, announcements) lives in her Field Kit. public/companion/field-kit.js
     return (p.lines.length?rows(p.lines):'')+more+(p.id==='kit'&&ui.fieldKitGallery?ui.fieldKitGallery(g):'')+scripts;
   }
+  /* Build 252 (Lu, December 13: "my suite should be connected ... it should have that same feel like create your service").
+     Until her first service has a price and a time, the menu chapter holds the shared start card (money-ledger.js,
+     ui.serviceStartCard) in place of its open list and link: the same card My Menu and Profits show. */
+  const menuStart=g=>ui.serviceStartCard?ui.serviceStartCard(g,{id:'bn-menu-start',art:'/images/candle-01/treatment-menu.jpg',eyebrow:'Your menu starts here',then:'Then it fills this page of your binder.'}):'';
   function part(p,g){
+    const start=p.id==='menu'?menuStart(g):'';
+    if(start)return '<details class="bn-part" data-binder-part="'+p.id+'"><summary><b>'+p.no+'</b><span>'+esc(p.title)+'<em>'+esc(p.about)+'</em></span>'+
+      (p.state?'<small'+(p.ok?' class="bn-ok"':'')+'>'+esc(p.state)+'</small>':'<small></small>')+'</summary><div class="bn-in">'+inside(p,g)+start+'</div></details>';
     // Safety says what is open in its own card, and each record says it in its own row, so the chapter does not say it twice.
     const open=p.open.length&&p.id!=='safety'&&p.id!=='records'?'<p class="bn-open-label">Still open</p><ul class="bn-open">'+p.open.map(o=>'<li>'+esc(o)+'</li>').join('')+'</ul>':'';
     const go=(GO[p.id]||[]).map(([action,id,words])=>'<button type="button" class="bn-go" data-cx="'+action+'" data-id="'+id+'">'+words+' <span aria-hidden="true">›</span></button>').join('');

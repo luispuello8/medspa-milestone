@@ -221,8 +221,13 @@
       const treatments=of('treatment'),sets=of('bundle','package'),addons=of('enhancement');
       const services=options(vision);
       const head='<div class="tm-head"><div><h1>My Menu</h1><p>Your services, your prices, your name on top. This is what your clients will choose from.</p></div><img src="/images/ember/default.svg" alt="" width="84" height="90"></div>';
-      if(!services.length)return '<div class="mmv-content tm-menu tm-studio">'+head+
-        '<div class="tm-start"><h2>Your menu starts with your vision.</h2><p>Choose the services you would love to offer. They appear here, ready for a price and a time.</p><button type="button" class="tm-add-main" data-act="vision">Choose my services</button></div></div>';
+      /* Build 252 (Lu, December 13: "it should be consistent where its on the menu with nice cover picture consistent across
+         the app not at the top"). Before her first treatment, My Menu shows the shared start card (host.startCard, the
+         same card as Profits and My Suite) on her menu, where her treatment will go. */
+      const MENU_ART='/images/candle-01/treatment-menu.jpg';
+      if(!services.length)return '<div class="mmv-content tm-menu tm-studio">'+head+(host.startCard?host.startCard({id:'tm-start-title',art:MENU_ART,eyebrow:'Your menu starts here',step:1,
+        title:'Start with your services',text:'Pick the services you would love to offer. Each one comes here, ready for a price and a time.',button:host.startButton('Start a service','data-act="vision"')}):
+        '<div class="tm-start"><h2>Your menu starts with your vision.</h2><p>Choose the services you would love to offer. They appear here, ready for a price and a time.</p><button type="button" class="tm-add-main" data-act="vision">Choose my services</button></div>')+'</div>';
       const add=(action,id,text,label)=>'<button type="button" class="tm-cat-add" data-v-action="'+action+'" data-v-id="'+e(id)+'" aria-label="'+e(label)+'"><span aria-hidden="true">+</span> '+text+'</button>';
       const section=(title,body,count)=>{
         const toggle=count>1?'<button type="button" class="tm-reorder" data-v-action="menu-reorder" aria-label="Reorder '+e(title)+'" aria-pressed="false">Reorder</button>':'';
@@ -241,6 +246,10 @@
       const selectedFamily=populated.find(s=>s.name===menuCategory);
       const quickAdd='<div data-menu-add="'+e(firstFamily.id)+'"'+(menuCategory && !selectedFamily?' hidden':'')+'>'+
         add('menu-add-service',(selectedFamily || firstFamily).id,'Add a service','Add a service')+'</div>';
+      // Build 252: no treatment yet, so the start card takes the Add a service row's place (its button opens the same sheet).
+      const startHere=!treatments.length && host.startCard?'<div class="tm-first">'+host.startCard({id:'tm-start-title',art:MENU_ART,eyebrow:'Your menu starts here',step:1,
+        title:'Start your first service',text:'Pick a treatment and give it a price and a time. It will show here on your menu.',
+        button:host.canWrite()?host.startButton('Start a service','data-v-action="menu-add-service" data-v-id="'+e(firstFamily.id)+'"'):''})+'</div>':'';
       // Build 176 (Lu, December 9): her add-ons first, with their pictures, then one "Add an add-on" row like "Add a service".
       // The add-on ideas live in that sheet only.
       const extras=section('Add-ons',addons.map(o=>card(o,vision,true)).join('')+add('menu-add-extra','','Add an add-on','Add an add-on'),addons.length);
@@ -257,16 +266,17 @@
           :!ready(first)?'Finish '+name+' so it counts in your numbers.':'Add '+missing+' to '+name+' so it counts in your numbers.';
         hint='<button type="button" class="tm-lock-hint'+(counts?' is-note':'')+'" id="tm-lock-hint" data-v-action="'+act+'" data-v-id="'+e(first.id)+'"><span>'+e(text)+'</span><b>'+(act!=='menu-set-price'?'Open':first.amount==null?'Set price':'Set time')+' ›</b></button>';
       }
-      else if(!counts)hint='<p class="tm-lock-hint" id="tm-lock-hint">Save a treatment with a price and visit time to see your numbers.</p>';
+      else if(!counts && !startHere)hint='<p class="tm-lock-hint" id="tm-lock-hint">Save a treatment with a price and visit time to see your numbers.</p>';
       // ChatGPT's Build 154: her client menu, read-only, one tap away once her menu counts.
       const seal=counts?'<div class="tm-seal">'+host.candle(true,'is-mini')+'<strong>Candle 02 · Menu ready</strong><small>Synced to Money</small><button type="button" class="mmv-text tm-preview" data-v-action="menu-preview">Preview client menu</button></div>':'';
-      return '<div class="mmv-content tm-menu tm-studio tm-bound vf-editing"><div class="vf-binding"><div class="tm-sheet">'+plate(host.canWrite())+filters+cats+quickAdd+extras+savedSets+seal+'</div></div>'+(counts?paybackSlip():'')+(hint?'<div class="mm-vision-dock vf-build-dock has-hint">'+hint+'</div>':'')+'</div>';
+      return '<div class="mmv-content tm-menu tm-studio tm-bound vf-editing"><div class="vf-binding"><div class="tm-sheet">'+plate(host.canWrite())+filters+cats+(startHere || quickAdd)+extras+savedSets+seal+'</div></div>'+(counts?paybackSlip():'')+(hint?'<div class="mm-vision-dock vf-build-dock has-hint">'+hint+'</div>':'')+'</div>';
     }
     function render(raw){
       const vision=menuVision(raw);
       const view=studio(vision);
       // Build 158: once she has a treatment the card only repeated her vision above her menu, so it goes.
-      if(!vision.saved || vision.offerings.some(o=>o.kind==='treatment'))return view;
+      // Build 252: with the start card on her menu, the banner above it ("Your vision is saved. Now price it.") is gone.
+      if(!vision.saved || vision.offerings.some(o=>o.kind==='treatment') || host.startCard)return view;
       const firstTreatment=!vision.offerings.some(o=>o.kind==='treatment');
       const choices=options(vision);
       const start=firstTreatment && choices.length && host.canWrite()
