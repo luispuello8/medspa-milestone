@@ -1029,6 +1029,13 @@ Build 178 uses engine 1.8.49, guide 49 and plan format 15. Nothing new is saved.
 
 ## Build 257: a line she picked shows in Money
 
+Build 279 uses engine 1.8.57, guide 52, library 20 and plan format 17. Nothing new is saved. Claude wrote it after the workspace audit (December 14, 2026): the two domain steps existed only after a Google or Microsoft email choice.
+
+- **Early steps.** An area in the guide may carry `early`: a list of step ids she may start before the decision that normally brings them. Digital lists `step:domain-pick` and `step:domain-buy`. The core places an early step after the area's own items, so a step a decision already placed keeps that place, its dates and its `decisionId`. Placed early, the step has `canWait: true`, no `decisionId`, and a date counted from today (never late unless she set her own date). On the road it is `required: false`: it holds no area, tile or candle back, and it is not on her calendar.
+- **When her choice arrives.** Choosing Google or Microsoft turns the same two steps into required steps of that decision, with what she already did (done, answers, dates, the quote) kept. Choosing "something else" leaves them as early steps. A founder who had already chosen Google or Microsoft gets a guide that is identical to the one before this build (`tests/domain-early-279.test.mjs`).
+- **Money.** A step that can wait brings its cost to `money.board` once she has done it (`brings` in the profits part). Before that the kind of cost stays in `money.monthly.more`, so nothing new is counted as missing and no forecast changes for a task she has not touched. A quote she enters shows at once, as any cost does. She sets a domain she will never buy aside with `G.skipCost`.
+- **The domain sheet** (`public/companion/domain.js`, ChatGPT's) reads the yearly cadence from `money.monthly.more` while there is no line yet, and shows the price as unknown.
+
 Build 257 uses engine 1.8.56, guide 51, library 20 and plan format 17. Nothing new is saved. Claude wrote it, by the founder's request (December 13, 2026).
 
 A skincare product she picked in Services for a service she opens with, and has not put on her menu yet (state `interested`), now makes its brand's line appear in `openingOrders`, so Money, To open shows that brand's opening order with no figure. Before, the line appeared only once a product was `planned`, `owned` or `committed`, so a line she had just picked was missing from Money. The picked product is not in the order's `products` and adds no listed price: only planned, owned or committed products are counted, as before. Totals do not change; the count of amounts to add goes up by one for each such line.

@@ -57,7 +57,12 @@ test('a choice reports the steps it added, the first one, and nothing invented',
   const before = build(s);
   s.guide = G.choose(s.guide, K, 'dec:email', 'google', TODAY);
   const after = build(s), x = C.diff(before, after);
-  assert.ok(x.added.length >= 4);
+  // Build 279: the two domain steps are on her plan before this choice, so the choice adds the rest and makes those two count.
+  assert.ok(x.added.length >= 2 && x.added.some(step => step.id === 'step:google-create'));
+  for (const id of ['step:domain-pick', 'step:domain-buy']) {
+    const find = g => g.areas.flatMap(a => a.steps).find(step => step.id === id);
+    assert.equal(find(before).canWait, true); assert.equal(find(after).canWait, false);
+  }
   assert.equal(x.minutes, x.added.reduce((n, step) => n + step.minutes, 0));
   assert.equal(x.first.id, x.added[0].id);
   assert.ok(x.added.every(step => !step.done));

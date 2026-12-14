@@ -16,6 +16,31 @@
   },
   "builds": [
     {
+      "build": 279,
+      "date": "2026-12-14",
+      "by": "Claude",
+      "engine": "1.8.57",
+      "guide": "2026-12-14.guide.52",
+      "library": "2026-12-12.library.20",
+      "title": "Pick your web address before you choose your email",
+      "review": "founder",
+      "whatsNew": [
+        "The two domain tasks, \"Pick your web address\" and \"Buy the domain\", are on every plan now. Before, they only showed after you chose Google or Microsoft email.",
+        "Until you choose your email, the two tasks can wait. They do not hold a milestone back and they are never late.",
+        "Money does not change until you confirm a domain. Then the yearly cost shows, and it says the amount is unknown until you give a price."
+      ],
+      "known": [
+        "If you chose Google or Microsoft before this build, nothing changes for you.",
+        "The domain sheet still saves one yearly price. A first payment, a receipt and a renewal reminder are not built yet.",
+        "This build is on the test site only."
+      ],
+      "toTest": [
+        "Open a plan where you have not chosen your email. Search for \"Pick your web address\" and open it.",
+        "Type an address, tap \"Finish later\", close the app and open it again. Tap \"Resume domain setup\" on Today.",
+        "Go through to the end and enter $24 a year. Open Money: the monthly cost shows $2."
+      ]
+    },
+    {
       "build": 278,
       "date": "2026-12-14",
       "by": "ChatGPT",

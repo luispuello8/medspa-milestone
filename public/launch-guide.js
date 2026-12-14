@@ -13,7 +13,8 @@
 })(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = '1.8.56'; // 1.8.56 (Build 257): a product she picked in Services and has not put on her menu yet makes its skincare brand's opening order appear in Money, with no figure (inventory part; the founder, December 13, 2026). Nothing new is saved.
+  var VERSION = '1.8.57'; // 1.8.57 (Build 279): an area may list steps she can start early (`early`), before the decision that normally brings them. Until that decision brings them they can wait: they hold nothing back and are never late. Digital lists the two domain steps, so picking a web address no longer waits for the email choice (workspace audit, December 14, 2026). Nothing new is saved.
+  // 1.8.56 (Build 257): a product she picked in Services and has not put on her menu yet makes its skincare brand's opening order appear in Money, with no figure (inventory part; the founder, December 13, 2026). Nothing new is saved.
   // 1.8.55 (Build 255, audit E-88): an id made from her own words (a part's `ownIds`: an opening order for a brand she named, custom:line-<her words>) leaves her device as a number; G.shareable numbers them in the copy, her saved plan is unchanged. Was 1.8.54: 1.8.54 (Build 250): one opening order per skincare brand (guide.openingOrders, from the inventory part). Every skincare line of her opening vision has one: a skincare brand she picked, the brand of a product she plans to use, or a brand she names herself; she can add one in Money. An order keeps her opening budget (`budget`) and whether she added it (`manual`) on its opening-list record, beside the supplier's quote it already kept; payments toward it are kept by the ledger under its Money line (inv:<record id>). Money counts each order once (the quote, else her budget, else the listed prices of its products when every one has a checkable price, else unknown) and a product in an order has no row of its own unless she owns it or bought it apart. A budget marks nothing ordered, received or owned. A quote, a budget, a payment or an order she added outlives a change in her vision. Money's To open splits Services into Professional skincare and Treatment equipment. Plan format 17. // 1.8.53 (Build 247, ChatGPT's PR #117, reviewed by Claude): calendarProfits also gives breakEvenVisits, openingTotal, openingMissing, openingEstimated, paybackStatus and paybackMonths from the same calendar visits as its profit, and "estimated" now follows only the treatments counted that month. Nothing is saved.
   // 1.8.52 (Build 240): the supplies part (engine/parts/supplies.js): everyday supplies as a checklist of suggestions, with her ticks and the ones she took off kept as ids (plan format 16; the founder approved the saved list for the test site on December 12, 2026). No price, no quantity, no line in Money.
   // 1.8.51 (Build 233): a product passes on `summary` (one plain line of ours for its card, when the library has one) and `usageRole` (backbar when the library does not say), and a product in her collection carries its `focus` too. Nothing is saved and no number changes.
@@ -459,6 +460,8 @@
       cond(a.litWhen, a.id);
       arr(a.later).forEach(function (t) { text(t, a.id + ' later', 50); });
       arr(a.items).forEach(function (ref) { if (!steps[ref] && !decisions[ref]) errors.push(a.id + ': missing ' + ref); });
+      if (a.early !== undefined && !Array.isArray(a.early)) errors.push(a.id + ': early must be a list');
+      arr(a.early).forEach(function (ref) { if (!steps[ref]) errors.push(a.id + ': early step missing ' + ref); });
     });
     arr(k.areas).forEach(function (a) { arr(a.after).forEach(function (x) { if (!areas[x] || x === a.id) errors.push(a.id + ': invalid after ' + x); }); });
     var visiting = Object.create(null), visited = Object.create(null);
@@ -1171,8 +1174,10 @@
       var lit = !!a.litWhen && evaluate(a.litWhen, facts);
       var base = progress.opened[a.id] || start, seen = Object.create(null);
       var area = { id: a.id, name: a.name, headline: a.headline, after: arr(a.after).slice(), later: arr(a.later).slice(), lit: lit, litNote: lit ? a.litNote || '' : '', target: cap(addDays(start, Math.round(a.at * span))), decisions: [], steps: [], blocker: a.blocker || '' };
-      function step(s, stepBase, decisionId) {
+      function step(s, stepBase, decisionId, early) {
         if (seen[s.id] || !evaluate(s.appliesWhen, facts)) return;
+        // An early step (1.8.57) can wait until its decision brings it: it holds nothing back and is never late.
+        var canWait = !!s.canWait || !!early;
         seen[s.id] = true;
         var saved = progress.steps[s.id] || {}, pre = !!s.doneWhen && evaluate(s.doneWhen, facts);
         var as = s.assist ? obj(s.assist) : null, b = as && as.need ? progress.buy[as.need] || null : null, bs = b ? b.status : '';
@@ -1189,7 +1194,7 @@
         var done = reached === null ? (saved.done === true || ((pre || lit) && saved.done !== false)) : reached;
         var due = cap(saved.due || addDays(stepBase, s.offsetDays));
         var official = s.stateLink ? stateLink(s.stateLink) : null;
-        area.steps.push({ id: s.id, areaId: a.id, decisionId: decisionId || '', title: s.title, how: s.how, minutes: s.minutes, link: official ? official.url : s.link || '', linkLabel: official ? official.label : s.linkLabel || '', canWait: !!s.canWait, who: saved.who || '', goto: s.goto || '', gotoLabel: s.gotoLabel || '', logo: !!s.logo, due: due, done: done, fromAssessment: reached === null && done && saved.done !== true, overdue: !done && due < asOf, moved: !!saved.due, note: saved.note || '', doneOn: saved.date || '',
+        area.steps.push({ id: s.id, areaId: a.id, decisionId: decisionId || '', title: s.title, how: s.how, minutes: s.minutes, link: official ? official.url : s.link || '', linkLabel: official ? official.label : s.linkLabel || '', canWait: canWait, who: saved.who || '', goto: s.goto || '', gotoLabel: s.gotoLabel || '', logo: !!s.logo, due: due, done: done, fromAssessment: reached === null && done && saved.done !== true, overdue: !done && due < asOf, moved: !!saved.due, note: saved.note || '', doneOn: saved.date || '',
           assist: as ? { to: as.to || '', message: as.message ? fill(as.message, as.need) : '', asks: arr(as.asks).slice(), stage: as.stage || '', need: as.need || '', view: as.view || '', records: arr(as.records).slice(), sources: as.sources === true, noteLabel: as.noteLabel || '' } : null });
       }
       arr(a.items).forEach(function (ref) {
@@ -1217,6 +1222,8 @@
         if (chosen) (chosenOption ? arr(chosenOption.steps) : arr(d.otherSteps)).forEach(function (sid) { if (stepIndex[sid]) step(stepIndex[sid], chosen.date || asOf, d.id); });
         arr(d.options).forEach(function (o) { if (o !== chosenOption && arr(o.steps).length && usedByMenu(o)) arr(o.steps).forEach(function (sid) { if (stepIndex[sid]) step(stepIndex[sid], asOf, d.id); }); });
       });
+      // Steps she may start before their decision. One a decision already placed above keeps that place and its dates.
+      arr(a.early).forEach(function (ref) { if (stepIndex[ref]) step(stepIndex[ref], asOf, '', true); });
       area.steps.sort(function (x, y) { return x.due < y.due ? -1 : x.due > y.due ? 1 : 0; });
       var openDecisions = area.decisions.filter(function (d) { return d.status === 'open'; }).length;
       // Steps that can wait never hold an area back.

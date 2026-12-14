@@ -4,7 +4,10 @@
   const pick='step:domain-pick', buy='step:domain-buy', cost='cost:domain';
   const {esc}=ui;
   const valid=s=>typeof s==='string' && s.length<=253 && /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i.test(s);
-  const quote=g=>g.money.board.monthly.groups.flatMap(group=>group.lines).find(line=>line.id===cost);
+  // Build 279 (Claude, engine 1.8.57): before she confirms a domain, Money has no line for it. The kind of cost in
+  // Money's own list says it is yearly, so the sheet opens with the price unknown and Money stays untouched.
+  const quote=g=>g.money.board.monthly.groups.flatMap(group=>group.lines).find(line=>line.id===cost) ||
+    (g.money.monthly?.more?.some(kind=>kind.id===cost && kind.cadence==='annual') ? {id:cost,per:'year',billed:null,amount:null} : undefined);
   const address=g=>ui.G.milestoneAnswers(g,pick)?.questions.find(q=>q.id==='prompt-2');
   const currency=n=>n==null?'Unknown':n.toLocaleString('en-US',{style:'currency',currency:'USD'});
   ui.domainAvailable=(id,g)=>[pick,buy].includes(id) && !!g.sheet?.tasks[pick] && !!g.sheet.tasks[buy] &&

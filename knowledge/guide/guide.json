@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-12-12.guide.51",
+  "id": "2026-12-14.guide.52",
   "reviewBy": "2027-05-29",
   "moneyExamples": {
     "facial": {
@@ -94,6 +94,10 @@
         "dec:email",
         "dec:booking",
         "step:web-page"
+      ],
+      "early": [
+        "step:domain-pick",
+        "step:domain-buy"
       ],
       "later": [
         "A full website",

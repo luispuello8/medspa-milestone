@@ -37,7 +37,7 @@ test('a service she is only considering brings no order', () => {
 test('Build 257 ships engine 1.8.56 and loads it fresh', () => {
   const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
   const b = JSON.parse(read('release-manifest.json')).builds.find(x => x.build === 257), page = read('public/companion.html');
-  assert.ok(b && b.engine === '1.8.56' && G.VERSION === '1.8.56');
+  assert.ok(b && b.engine === '1.8.56', 'Build 257 shipped 1.8.56; later builds move the engine on');
   for (const src of ['/launch-guide.js?v=', '/launch-guide-parts.js?v=']) assert.ok(Number(page.split(src)[1].split('"')[0]) >= 257, src);
   assert.doesNotMatch(JSON.stringify(b), /—/);
 });

@@ -73,6 +73,11 @@
     // A compliance item that is not a roadmap step (Service Safety, such as supervision) belongs to Business.
     const compliance = new Set(t.arr(c.k.compliance).map(x => x.id));
     const tileOfTask = task => tileOf[task] || (compliance.has(task) ? 'business' : '');
+    /* Engine 1.8.57: a step that can wait (one she may start early, before its decision) brings its cost to Money once
+       she has done it. Until then the kind of cost stays in the list she can add from, so no bill is counted as
+       missing, and no forecast changes, for a task she has not touched. */
+    const roadItem = new Map(t.arr(t.obj(guide.roadmap).items).map(i => [i.id, i]));
+    const brings = task => { const i = roadItem.get(task); return !!tileOfTask(task) && !(i && i.required === false && !i.done); };
 
     function groupOf(line) {
       if (line.from === 'you') return 'mine';
@@ -187,7 +192,7 @@
       const known = new Set(lines.map(l => l.id));
       // Kinds of cost her milestones bring, not added yet.
       t.arr(verified.more || t.obj(money[pane]).more).forEach(m => {
-        if (known.has(m.id) || !t.arr(m.tasks).some(tileOfTask)) return;
+        if (known.has(m.id) || !t.arr(m.tasks).some(brings)) return;
         const def = kinds.get(m.id) || {};
         lines.push({ id: m.id, label: m.label, from: def.from || 'milestone', cadence: pane === 'setup' ? 'once' : 'monthly', per: def.cadence === 'annual' ? 'year' : 'month', tasks: m.tasks, amount: null, evidence: 'needed', addable: true });
       });

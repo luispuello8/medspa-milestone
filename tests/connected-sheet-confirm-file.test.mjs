@@ -9,7 +9,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { G, K, D, A, clone, guide, begin, vision, CLEANSER, MASK } from './fixtures/connected-lib.mjs';
 
-const CONFIRM = ['step:adviser-call', 'step:biz-name', 'step:ein', 'step:bank', 'step:web-page', 'step:brand-apply', 'step:brand-signature', 'step:fr-cert', 'step:sup-order', 'step:room-measure', 'step:open-comply', 'step:open-soft', 'step:open-announce'];
+// Build 279: the two domain steps are on every plan now, before the email choice (engine 1.8.57).
+const CONFIRM = ['step:adviser-call', 'step:biz-name', 'step:ein', 'step:bank', 'step:domain-pick', 'step:domain-buy', 'step:web-page', 'step:brand-apply', 'step:brand-signature', 'step:fr-cert', 'step:sup-order', 'step:room-measure', 'step:open-comply', 'step:open-soft', 'step:open-announce'];
 const RECORDS = ['comp:license', 'comp:pro-liability', 'comp:business-liability', 'comp:business-license', 'comp:establishment'];
 const INSURERS = ['ins:cmf', 'ins:ascp', 'ins:next', 'ins:ppib'];
 const PRO = 'comp:pro-liability', LICENSE = 'comp:license';
