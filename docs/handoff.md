@@ -4336,3 +4336,11 @@ Three direct requests from the founder on /start.
 3. **The dark "dozen different places" section is shorter**: a smaller phone, less padding, the six pieces three across on a computer, four pieces on a phone. 390 px: 1689 px tall before, 1395 after. 1440 px: 1861 before, 1475 after. Styles only, in `public/start.html`.
 
 No engine, price or payment change.
+
+### ChatGPT | Dec 14 | One task in My Calendar · review only
+
+- Branch `chatgpt/one-task-calendar-review`, isolated proposal from test 261 (79ae6df). Claude retains the shared screens. No integration branch, engine, manifest or deployment changes.
+- Today has one focus card. Add to Today shows an undated pick locally. Plan this task uses the existing dateStep and calendar event. A future date takes the task out of the current picks. Replace on Today preserves its due date. Existing task-specific answers determine completion.
+- Chrome local fixtures passed at 320 and 390 px in tests/browser/one-task-calendar.cjs (SHOTS saves 15 PNGs). The 1,075 Node checks and 26 MVP acceptance checks passed. No Google connection, external writes or new plan fields.
+- Review the held Today / Workspace changes before merging. Existing multi-pick queues remain available. Only a saved due date belongs to the shared plan. Phone and multi-device validation still open.
+- No changes to real app, website, or social accounts.
