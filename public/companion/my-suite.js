@@ -34,13 +34,13 @@
     const lasting=stock.filter(i=>i.group!=='products'), used=stock.filter(i=>i.group==='products'&&!i.optional);
     const have=lasting.filter(i=>i.hasItem).length, need=lasting.filter(i=>!i.hasItem&&!i.optional).length;
     const lead=ui.safetyLead?ui.safetyLead(g):{kind:'none',left:0};
-    return {safety:{done:items.filter(i=>i.done).length,total:items.length,text:safetyText(lead),lead:lead.kind,left:lead.left},items:{have,total:have+need},supplies:supplies(used,opened),suppliers:ui.supplierNames?ui.supplierNames(g).length:0};
+    return {safety:{done:items.filter(i=>i.done&&!i.expired).length,total:items.length,text:safetyText(lead),lead:lead.kind,left:lead.left},items:{have,total:have+need},supplies:supplies(used,opened),suppliers:ui.supplierNames?ui.supplierNames(g).length:0};
   };
   /* Build 179: her suite is set up when every item she still needed is in hand, every safety record is on file (or
      set aside) with no question open, and every vendor account is open. */
   ui.suiteDone=g=>{
     const s=ui.suiteCounts(g), names=ui.supplierNames?ui.supplierNames(g):[];
-    return s.items.total>0 && s.items.have===s.items.total && s.safety.lead!=='questions' && records(g).every(i=>i.done||i.skipped) &&
+    return s.items.total>0 && s.items.have===s.items.total && s.safety.lead!=='questions' && records(g).every(i=>i.skipped||(i.done&&!i.expired)) &&
       names.every(name=>ui.supplierAccount(g,ui.supplierTarget(name))==='yes');
   };
 

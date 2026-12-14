@@ -381,10 +381,17 @@
   // + Start a service: My Menu's own Add a service sheet, on the first service she chose that has no treatment yet.
   ui.actions.startService=()=>{
     const vision=ui.guide().vision;
-    if(!vision?.saved||!vision.services?.some(s=>s.inVision&&s.intent==='open'))return ui.host.showTab('services');
+    const opening=vision?.services?.find(s=>s.inVision&&s.intent==='open');
+    if(!vision?.saved||!opening)return ui.host.showTab('services');
     ui.host.showTab('myMenu',()=>setTimeout(()=>{
       const button=document.querySelector('.tm-menu [data-v-action="menu-add-service"]');   // Build 252: the start card's button on her menu
-      if(button){button.scrollIntoView({block:'center'});button.click();}
+      if(button){
+        // The menu may list a deferred family first; a Profits action is specifically for opening services.
+        const before=button.dataset.vId;
+        button.dataset.vId=opening.id;
+        try{button.scrollIntoView({block:'center'});button.click();}
+        finally{if(before===undefined)delete button.dataset.vId;else button.dataset.vId=before;}
+      }
     },60));
   };
   // Opens My Menu, then presses that treatment's own Set price (or its card) once the menu is drawn.

@@ -76,8 +76,8 @@
     const rows='<div data-category-filter class="oi-views" role="group" aria-label="Show">'+views+'</div><div data-category-filter data-filter-into="Show" data-filter-title="What you have" class="oi-filters" role="group" aria-label="Filter inventory">'+filters+'</div>';
     return '<p class="oi-lead">What you have and where it is.</p>'+rows+
       (groups.some(group=>group.items.length)||(!one&&groups.length)?'':'<p class="oi-none">No items match this filter.</p>')+groups.map(group=>'<section class="oi-group">'+(one?'':'<header><h3>'+groupName(group.group)+'</h3></header>')+
-        group.items.map(line).join('')+(group.group==='products'?button('Add my own product','openingCustom')+(!group.items.length && filter==='all'?button('Open Services','openingServices'):''):'')+'</section>').join('')+
-      (!one && !groups.some(group=>group.group==='products')?(scope==='durable'?button('Add my own item','openingCustom','gear'):button('Add my own product','openingCustom')):'');
+        group.items.map(line).join('')+(group.group==='products'&&!group.items.length&&filter==='all'&&ui.host.canWrite()?button('Open Services','openingServices'):'')+'</section>').join('')+
+      (ui.host.canWrite()?(scope==='durable'||view==='gear'||view==='content'?button('+ Add my own item','openingCustom','gear'):button('+ Add my own product','openingCustom')):'');
 
   }
   ui.inventoryContent=content;   // My Suite draws the same list in the page (Build 165)
@@ -118,21 +118,27 @@
       :one?'<p class="oi-none">Nothing on this list right now.</p>':'').join('');
     return '<p class="oi-lead">Check what you have for opening. Set aside anything you do not need.</p>'+
       '<div class="es-progress"><strong>'+count.have+' of '+count.total+' in hand</strong><small>Opening checklist, not a safety approval.</small></div>'+pills+blocks+
-      (write && (!one || view==='treatment')?button('Add my own supply','openingCustom'):'')+set;
+      (write?button('Add my own supply','openingCustom'):'')+set;
   }
   ui.actions.todayInventory=()=>{
     ui.host.openInventory();
     const sheet=ui.sheet('Inventory','<div data-inventory class="td-content oi-content"></div>', true);
     sheet.dataset.homeList='';
-    let filter='all', view='all';
+    let filter='all', view='all', known=null;
     sheet.addEventListener('click',e=>{
       const b=e.target.closest('[data-oi-filter]'), v=e.target.closest('[data-oi-view]');
       if(b){filter=b.dataset.oiFilter;sheet._render();sheet.querySelector('[data-oi-filter="'+filter+'"]').focus({preventScroll:true});}
       if(v){view=v.dataset.oiView;sheet._render();sheet.querySelector('[data-oi-view="'+view+'"]').focus({preventScroll:true});}
     });
     sheet._render=()=>{
-      const body=sheet.querySelector('.oi-content');
-      body.innerHTML=content(summary(),filter,view,'durable');
+      const body=sheet.querySelector('.oi-content'), s=summary();
+      const ids=(s?.items||[]).filter(i=>i.group!=='products').map(i=>i.id);
+      const added=known&&ids.find(id=>!known.includes(id));
+      known=ids;
+      // Keep a new custom item visible even when she was viewing only a different group or ownership state.
+      if(added&&added.startsWith('custom:')){view='all';filter='all';}
+      body.innerHTML=content(s,filter,view,'durable');
+      if(added&&added.startsWith('custom:'))body.querySelector('.oi-row[data-id="'+CSS.escape(added)+'"]')?.scrollIntoView({block:'center'});
       // The chip row scrolls sideways: keep the lit chip in full view after the list is drawn again.
       const row=body.querySelector('.oi-views'), lit=row?.querySelector('[aria-pressed=true]');
       if(row && lit && lit.offsetLeft+lit.offsetWidth>row.clientWidth)row.scrollLeft=lit.offsetLeft+lit.offsetWidth-row.clientWidth+20;
@@ -152,6 +158,7 @@
       const body=sheet.querySelector('.oi-content'), s=summary(), open=!!body.querySelector('.es-aside')?.open;
       const ids=(s?.items||[]).filter(i=>i.group==='products').map(i=>i.id), added=known && ids.find(id=>!known.includes(id));
       known=ids;
+      if(added&&added.startsWith('custom:')&&view!=='all')view='treatment';
       body.innerHTML=suppliesContent(s,view,open);
       // A supply she just added shows where it lives, under Treatment.
       if(added)body.querySelector('[data-supply="'+CSS.escape(added)+'"]')?.scrollIntoView({block:'center'});
