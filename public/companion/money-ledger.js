@@ -221,7 +221,9 @@
     return new Date(calendar.month+'-01T12:00:00Z').toLocaleDateString('en-US',{month:'long',...(year?{year:'numeric'}:{}),timeZone:'UTC'});
   }
   const why={unpriced:'Not counted yet: add a price and visit time',draft:'Not counted yet: finish it in My Menu','missing-product':'Not counted yet: a product it uses is missing'};
-  const waitingOffers=g=>(g.money.visit?.excluded||[]).filter(x=>why[x.reason]);
+  // Profits reads the verified draft while a menu is being edited. Warnings must use that same projection.
+  const excludedOffers=g=>{const v=g.money?.verified?.visit||g.money?.visit||{};return (v.draft||v).excluded||[];};
+  const waitingOffers=g=>excludedOffers(g).filter(x=>why[x.reason]);
   function forecastLine(label,value,kind=''){
     return '<div class="pc-forecast-line '+kind+'"><span>'+esc(label)+'</span><b>'+esc(value)+'</b></div>';
   }
@@ -349,12 +351,28 @@
      then her profit) and one button. No service yet: + Start a service opens My Menu's own Add a service sheet (or
      Services, when she has not chosen her services). A service without a price or time: Set price and time opens it. */
   function serviceCard(g,o={}){
-    const first=(g.vision?.offerings||[]).find(o=>o.kind==='treatment'), then=o.then||'Then you will see what you keep each month.';
-    const button=first?'<button type="button" class="mm-start-btn" data-cx="fixInMenu" data-id="'+esc(first.id)+'">Set price and time <span class="mm-start-go" aria-hidden="true">→</span></button>':
-      ui.host.startButton('Start a service','data-cx="startService"');
-    return ui.host.startCard({id:o.id||'pf-start-title',art:o.art||ILL+'facial.webp',eyebrow:o.eyebrow||'Your profit starts here',step:first?2:1,button,
-      title:first?'Finish your first service':'Start your first service',
-      text:(first?'Give '+(first.name||'your service')+' a price and a time. ':'Add a service with a price and a time. ')+then});
+    const offers=g.vision?.offerings||[], exclusions=excludedOffers(g), then=o.then||'Then you will see what you keep each month.';
+    const issue=exclusions.find(x=>x.kind==='treatment'&&why[x.reason]);
+    const first=issue&&offers.find(x=>x.id===issue.id);
+    const open=(g.vision?.services||[]).some(s=>s.inVision&&s.intent==='open');
+    const deferred=exclusions.some(x=>x.kind==='treatment'&&['later','considering','not-in-vision'].includes(x.reason));
+    const missingPrice=first?.amount==null, missingTime=!(first?.minutes>0);
+    const fields=missingPrice&&missingTime?'price and time':missingPrice?'price':'visit time';
+    let title='Start your first service',text='Add a service with a price and a time. '+then,step=1;
+    let button=ui.host.startButton('Start a service','data-cx="startService"');
+    if(first){
+      title='Finish your first service';step=2;
+      const name=first.name||first.label||'your service';
+      const label=issue.reason==='unpriced'?'Set '+fields:issue.reason==='missing-product'?'Review linked products':'Finish service';
+      text=issue.reason==='unpriced'?'Give '+name+' a '+fields+'. '+then:issue.reason==='missing-product'?'Review the products linked to '+name+' before counting its profit. '+then:'Finish '+name+' in My Menu. '+then;
+      button='<button type="button" class="mm-start-btn" data-cx="fixInMenu" data-id="'+esc(first.id)+'">'+esc(label)+' <span class="mm-start-go" aria-hidden="true">→</span></button>';
+    }else if(g.vision?.saved&&!open){
+      title='Choose an opening service';text=deferred?'Your saved services are not part of your opening plan. Choose one to open with. '+then:'Choose a service to open with. '+then;
+      button=ui.host.startButton('Choose opening services','data-act="tab" data-v="services"');
+    }else if(deferred){
+      title='Add an opening treatment';text='Your saved treatments are outside your opening plan. Add a treatment for an opening service. '+then;
+    }
+    return ui.host.startCard({id:o.id||'pf-start-title',art:o.art||ILL+'facial.webp',eyebrow:o.eyebrow||'Your profit starts here',step,button,title,text});
   }
   function startCard(g){return '<div class="pf-start">'+serviceCard(g)+'</div>';}
   /* Build 252 (Lu: "my suite ... should have that same feel like create your service"): the same card for any tab, shown
@@ -362,7 +380,8 @@
   ui.serviceStartCard=(g,o)=>ui.G.profits(g,{}).state==='none'?serviceCard(g,o):'';
   // + Start a service: My Menu's own Add a service sheet, on the first service she chose that has no treatment yet.
   ui.actions.startService=()=>{
-    if(!ui.guide().vision?.saved)return ui.host.showTab('services');
+    const vision=ui.guide().vision;
+    if(!vision?.saved||!vision.services?.some(s=>s.inVision&&s.intent==='open'))return ui.host.showTab('services');
     ui.host.showTab('myMenu',()=>setTimeout(()=>{
       const button=document.querySelector('.tm-menu [data-v-action="menu-add-service"]');   // Build 252: the start card's button on her menu
       if(button){button.scrollIntoView({block:'center'});button.click();}

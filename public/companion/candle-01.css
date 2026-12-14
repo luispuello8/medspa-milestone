@@ -1548,3 +1548,24 @@ button.fd-filter-icon {flex:none;margin-left:auto;padding:0;cursor:pointer;borde
 .fd-content .fd-type-options > .fd-filter-icon {position:sticky;right:0;z-index:1;box-shadow:-14px 0 10px -2px var(--fd-page,#faf7f2);}
 .fd-filters > .fd-focus-on {grid-column:1 / -1;}
 [data-pointer-input] .fd-content .fd-filter-icon:focus {outline:none;}
+
+
+/* MVP cohesion: the service tile and Ember's advice are separate layout tracks.
+   Every service uses the same wrapper. Subgrid shares the card row's height without
+   allowing an advice note to shrink the card next to it. Keep the mobile list natural. */
+.mmv-opening-choices>.mmv-dir{min-width:0}
+.mmv-opening-choices>.mmv-dir>.mmv-status-card{flex:0 0 auto;width:100%}
+@media(min-width:900px){
+  .mmv-grid.mmv-service-grid.mmv-opening-choices{grid-auto-rows:auto;align-items:start}
+  .mmv-opening-choices>.mmv-dir>.mmv-status-card{min-height:208px}
+  .mmv-opening-choices>.mmv-dir>.mmv-status-card>.mmv-status-detail{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;width:100%}
+  .mmv-opening-choices>.mmv-dir>.mmv-status-card .mmv-scene{flex:0 0 auto;width:calc(100% + 32px);height:100px}
+  .mmv-opening-choices>.mmv-dir>.mmv-status-card .mmv-status-detail strong{min-height:2.3em}
+  .mmv-opening-choices>.mmv-dir>.mmv-status-card[data-intent=remove] .mmv-status-detail{padding-bottom:44px}
+  @supports(grid-template-rows:subgrid){
+    .mmv-grid.mmv-service-grid.mmv-opening-choices{align-items:stretch}
+    .mmv-opening-choices>.mmv-dir{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}
+    .mmv-opening-choices>.mmv-dir>.mmv-status-card{grid-row:1;align-self:stretch}
+    .mmv-opening-choices>.mmv-dir>.mmv-dir-line{grid-row:2;align-self:start}
+  }
+}

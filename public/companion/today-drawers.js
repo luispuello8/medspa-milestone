@@ -22,6 +22,14 @@
     for(const n of g.shop.needs)if(n.product?.record?.vendor)names.add(n.product.record.vendor.split(' / ')[0]);
     const task=g.roadmap.items.find(i=>i.id==='step:sup-apply');
     for(const t of task?.targets||[])names.add(t.label);
+    // A skincare line added directly in Money is also a vendor, even before any product is selected.
+    const known=new Set([...names].map(name=>String(name).trim().toLowerCase()));
+    for(const order of g.openingOrders||[]){
+      if(!order.name)continue;
+      const brand=ui.K.brands.find(b=>b.id===order.brand),name=brand?.name||order.name;
+      const key=String(name).trim().toLowerCase();
+      if(key&&!known.has(key)){names.add(name);known.add(key);}
+    }
     return [...names];
   };
   /* Build 178 (the founder, December 9: "we need to have an option yes no pending"). Per supplier: Account open?

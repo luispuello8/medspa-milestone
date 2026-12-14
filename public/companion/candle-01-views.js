@@ -87,7 +87,7 @@ function define(v,selectionWorkspace){
    ${scene(s)}<strong>${e(s.name)}</strong>
   </button>
   ${s.inVision?statusPill(s.id,s.name,s.intent)+(v.saved?editService(s.id,s.name):'')+includedService(s.id,s.name):`<button type="button" class="mmv-status-add" data-v-action="status-add" data-v-id="${e(s.id)}" aria-label="Add ${e(s.name)} to my vision"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>`}
- </article>`;return lines.has(s.id)?'<div class="mmv-dir">'+card+dirLine(lines.get(s.id))+'</div>':card}).join('');
+ </article>`;return '<div class="mmv-dir">'+card+(lines.has(s.id)?dirLine(lines.get(s.id)):'')+'</div>'}).join('');
  return title('Imagine · 1 of 3','What would you love to offer?',v.services.some(s=>s.fromAssessment&&s.inVision)?'Your assessment choices are included.':'Select the services you envision.')+(selectionWorkspace && !v.saved?root.MMEmber.nudge(host,'vision-first-step','Choose what you’ll open with. Next you’ll pick products or equipment, then price a visit in My Menu.'):'')+'<p class="mj-count">'+v.services.length+' services · '+v.services.filter(s=>s.inVision).length+' selected</p>'+`<div class="mmv-grid mmv-service-grid mmv-opening-choices">${cards}</div>`+
   (selectionWorkspace?'<button type="button" class="mmv-text mmv-sample-link" data-v-action="kits">Not sure where to start? See sample menus</button>':foot('Personalize my services','personalize','welcome',!v.canSave));
 }
