@@ -4489,3 +4489,11 @@ The founder, 2026-12-14: "I want my landing page live so we can start posting bl
 **Practice run (local copy of the website Worker, app address = the real app):** at 390 and 1280px the home address with `?src=reel01` lands on `/start?src=reel01`; no script errors, broken pictures or sideways scroll; the example app opens in its frame; a buy button ends on the app's first question; `/privacy` shows the date; `/guides` is 404, `/guides/feed.json` 200 and empty.
 
 **Open, for the founder:** the buttons on the website read "Get Medspa Milestone · $89" and open the free start until the checkout is on. The app shows the "App · Build" strip and the Preview pill to visitors.
+
+## 2026-12-14: the website is on Build 272 (Claude)
+
+- The founder asked for the landing page live and allowed the publish. From the build's commit (`4e4be3d`, tag `test-build-272`), with no `public/build.json`: `npx wrangler deploy` (default `wrangler.jsonc`). Cloudflare version 7fde158e. `master` was moved to the same commit.
+- **To put the earlier website back:** `npx wrangler rollback ac219989-59d4-4487-a6c3-c168797db87f` (the static site of 2026-12-03, commit `46c1d5a`).
+- Publishing took about a minute to settle: during that time some addresses answered from the old site and some from the new. Check again after a minute before judging a publish.
+- **Checked on the real site at 390 and 1280px:** the home address (and www) answers 302 to `/start` and keeps `?src=`; no script errors, broken pictures or sideways scroll; the example app opens in its frame; a buy button ends on the app's first question; Privacy, Terms and Refund show December 14, 2026; `/sitemap.xml` lists `/start`; `/guides` is 404 and `/guides/feed.json` is empty until a guide is approved; no build label file and no noindex header on the website.
+- **Not on the website yet:** selling (buy buttons open the free start), the free plan form, the founder story draft, saved plans by email. The app is on Build 269 and shows its build strip and Preview pill.

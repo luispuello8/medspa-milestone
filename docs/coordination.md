@@ -164,6 +164,7 @@ into this list.
 
 ## Log
 
+- 2026-12-14, Claude: the website (medspamilestone.com) is on Build 272: the landing page is the home page and the guides are served there. master = test-build-272. Blog 001 needs the founder's approval and a website publish to appear. Rollback target is in docs/handoff.md.
 - 2026-12-14, Claude: Build 272 on test. The website settings open the landing page at the home address and serve the guides; the policy pages are in effect; the website does not sell yet. Publishing it to medspamilestone.com is a separate step that needs the founder. Blog 001 still needs approval before /guides shows anything.
 - 2026-12-14, Claude: Build 271 on test. My Vendors row follows the width of its sheet (container query), so the name no longer collapses on wide screens. Founder bug reports are being worked one build at a time; see docs/handoff.md.
 - 2026-12-14, Claude: the app is on Build 269 (policy pages with the Rhode Island address and the retention periods). Build 270 is on test only and must wait for the two founder keys.
