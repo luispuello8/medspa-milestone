@@ -1920,6 +1920,25 @@
     relief: () => G.relief(engineInput()),
     revision: () => JSON.stringify([state.guide, today(), real ? readPlan()?.work?.guide : null]),
     canWrite: () => !outdated(),
+    // Unsubmitted device-only form values follow the local plan, outside the shared guide.
+    domainDraft: function (value) {
+      try {
+        var plan = real ? readPlan() : state, work = real ? plan?.work : state;
+        if (!work) return null;
+        if (!arguments.length) return work.domainDraft || null;
+        if (outdated()) return false;
+        if (value) work.domainDraft = value;
+        else delete work.domainDraft;
+        localStorage.setItem(real ? PLAN_KEY : SAMPLE_KEY, JSON.stringify(plan));
+        return true;
+      } catch (e) { return false; }
+    },
+    domainPersisted: function () {
+      try {
+        var stored = real ? readPlan()?.work : JSON.parse(localStorage.getItem(SAMPLE_KEY));
+        return !!stored && JSON.stringify(stored.guide) === JSON.stringify(state.guide);
+      } catch (e) { return false; }
+    },
     openProduct: (need,product) => productSheet(product,need,true), isSample: function () { return !real; }, firstName: function () { return state.firstName || ''; }, answers: function () { return copy(currentAnswers()); },
     /* Her first name (Candle 00, Build 175). It is saved where the assessment keeps it, at the top of her plan on this
        device; the companion's online copy is her progress only (G.shareable), so this sends nothing anywhere. */
@@ -1948,6 +1967,7 @@
        Her own plan only: the example plan has nothing to start over. */
     startOver: function () {
       if (outdated() || !real) return false;
+      host.domainDraft(null);
       state.guide = {}; state.sim = {}; state.inventory = []; state.team = [];
       begin(state);
       ui.kept = {}; ui.resume = {}; saveUi();

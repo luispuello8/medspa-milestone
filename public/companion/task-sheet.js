@@ -133,7 +133,8 @@
   }
 
   ui.supportsTaskSheet = s => s && s.full && ['wait', 'choose', 'confirm', 'file', 'own'].includes(s.kind);
-  ui.openTaskSheet = (id, initialTarget) => {
+  ui.openTaskSheet = (id, initialTarget, standard=false) => {
+    if (!standard && ui.domainAvailable(id,ui.guide()) && ui.host.canWrite()) return ui.openDomain(id);
     const read = () => ui.guide().sheet.tasks[id];
     const layer = ui.sheet(read().title, '<div class="ts-body"></div>');
     layer.classList.add('task-contract-sheet');
