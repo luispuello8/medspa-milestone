@@ -4253,6 +4253,26 @@ in two serif fonts (Playfair Display on My Menu and some cards, Cormorant Garamo
 step card. Checked: npm test, my Today walk, candle-00-flow, ghost-taps, first-session, menu-to-first-week. `today-final.cjs` and
 `today-swap.cjs` fail on Build 252 and 253 alike (older Today layout).
 
+### Claude | Build 254: one button family across the app (December 13)
+
+Part of Lu's "consistency across the whole app" and "buttons not consistent". Before: six button looks (square and rounded
+rectangles, flat and outlined pills, Inter and Plus Jakarta Sans). New `public/styles/buttons.css`, loaded last, with the
+Floating prefix `:is(#app, #layers)`: second buttons (`.cx-button`, `.bn-share`, `.mm-edit-services`) are a cream pill;
+main buttons (`.cx-button.primary`, `.fl-primary`, `.bn-export`, `.mm-finished`, `.cx-review .cx-button`, `.cx-blueprint
+.cx-button`, `.sr-row .cx-button`, `.ml-row.is-missing .ml-edit`) are the start card's plum gradient pill with a gold edge
+and a solid plum under the gradient (walks read `background-color`). The file sets look only (shape, colour, border, type,
+centred label), never width, margin or height, so screen layouts are unchanged; Money row buttons keep 12.5px text.
+DESIGN-SYSTEM.md now names the two looks. Rows, tiles, tabs, filters, chips and text links are not buttons and are untouched.
+Profits spacing: `.ml-money .cx-review .cx-button{margin-top:12px}`, `.ml-money .pf-today{padding:14px 16px}`.
+Test `tests/buttons-254.test.mjs`. Checked: npm test, every `tests/browser/*.cjs` walk on 254 and on a clean 253; the same
+walks fail on both (older screens, left as they were): add-a-service, audit-fixes, build-179, build-182, callback-log,
+candle-00-profile, connected-home, filter-standard, guides, home-stairs, milestone-answers, milestone-foundation,
+money-first-estimate, mvp-acceptance, opening-inventory, opening-money, room-connected, room-guidance, search,
+services-way-back, start-page, suite-172, suite-provides-spot, suite-record, suppliers-178, task-fold, task-safety-money,
+today-final, today-records, today-swap, unified-launch, week-desk. Fonts next: `companion.css` still sets
+`--serif: Playfair Display` and `--sans: Inter`; the Floating screens use Cormorant Garamond and Plus Jakarta Sans.
+
+
 ### ChatGPT | MVP cohesion audit and screen candidate after Build 253
 
 Branch `chatgpt/mvp-cohesion-audit-253`. Keep the Build 252/253 start-card and Money alignment changes. Services card/advice row separation; empty guidance reads verified exclusions; draft warnings match projection; Money-only vendors use the same Vendors/Binder reader. All screen changes are provisional until Claude's browser integration review. [One master backlog](audits/mvp-cohesion-253.md), extended trace script and focused regressions. 206 existing isolated test callbacks, 18 role/family smoke builds, 8 targeted checks and 4 new candidate regression callbacks passed; extended trace 20/27 pass, 7 discrepancy failures. No full npm/browser or PDF evidence from this session. Critical purchasing, partial payment, Binder basis, receiving and custom-ID privacy issues still require engine review. Shared companion HTML changes are released for coordination; no test or production deployment. Reconcile next build's cache versions.
@@ -4260,3 +4280,7 @@ Branch `chatgpt/mvp-cohesion-audit-253`. Keep the Build 252/253 start-card and M
 ### ChatGPT | Cohesion follow-up after Build 254
 
 PR #120 remains the one candidate. Preserve Claude's integrated button family and later cache/version stamps at merge. Reconciled the prior Build 243 task audit into the master list, including SDS/protocol/documentation review and the 32 older browser walks reported failing on both 253 and 254. Candidate screen fixes: scoped manual inventory/supply Add controls and visible new rows, expired-record renewal state in Binder/PDF/Safety and My Suite, directed Profits Add action uses an opening family. No saved format or engine change. Browser testing, actual screenshot comparison, complete npm and engine reconciliation remain release gates. Shared companion HTML cache edits released; next build not reserved.
+
+### ChatGPT | PR #120 integrated with Build 254 on its own branch
+
+[One backlog and retest order](audits/mvp-cohesion-253.md). Local npm 1053/1053, Chrome acceptance 26/26 after correcting routes, card heights equal at four widths. Founder trace 20/27. Claude to review E-88, E-82, E-83a/b, E-86 and E-84a/b. No deployment. Preserve the 254 button family. Asset versions provisional.

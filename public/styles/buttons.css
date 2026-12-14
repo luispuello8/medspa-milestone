@@ -1,0 +1,23 @@
+/* Build 254: one button family for the whole app.
+   Main button   = plum pill with the soft gradient and gold edge of the start card's button.
+   Second button = cream pill with a thin border.
+   Screens keep their own classes and their own width, height, margins and layout; this file only gives them one look
+   (shape, colour, border, typeface and size). It loads last. The :is(#app, #layers) prefix is the Floating system's way
+   to sit above screen styles (see styles/floating.css), so one rule here covers every tab and every sheet.
+   Not buttons in this sense, and left alone: rows, tiles, tabs, filters, chips, text links and the start card's own button. */
+:is(#app, #layers) :is(.cx-button, .bn-share, .mm-edit-services) {
+  border: 1px solid #d9c9bb; border-radius: var(--radius-pill, 999px); background: #fffdf9; color: var(--plum-primary, #541e32);
+  font-family: var(--font-ui, "Plus Jakarta Sans", sans-serif); font-size: 14px; font-weight: 600; letter-spacing: .01em; box-shadow: none;
+  text-align: center; justify-content: center;
+}
+:is(#app, #layers) :is(.cx-button.primary, .fl-primary, .bn-export, .mm-finished, .cx-review .cx-button, .cx-blueprint .cx-button, .sr-row .cx-button, .ml-row.is-missing .ml-edit) {
+  border: 1px solid #4c1c2f; border-radius: var(--radius-pill, 999px); background: linear-gradient(180deg, #673c52, #4c1c2f) #541e32; color: #fdf8f1;
+  font-family: var(--font-ui, "Plus Jakarta Sans", sans-serif); font-size: 14px; font-weight: 600;
+  box-shadow: inset 0 0 0 1px #c9a05f66, 0 8px 18px -10px #541e3299;
+}
+:is(#app, #layers) :is(.cx-button, .fl-primary, .bn-export, .bn-share, .mm-edit-services, .mm-finished):focus-visible { outline: 2px solid #c9a05f; outline-offset: 3px; }
+:is(#app, #layers) :is(.cx-button.primary, .cx-button, .fl-primary)[disabled] { opacity: .45; cursor: default; box-shadow: none; }
+/* Today's main card keeps its bigger lift, with the same gold edge. */
+#stage .th-home[data-view=today] .tc-actions .fl-primary { box-shadow: inset 0 0 0 1px #c9a05f66, var(--shadow-hero-cta); }
+/* The small buttons inside a Money row stay row-sized (Build 252 lined them up). */
+:is(#app, #layers) .ml-card .ml-acts :is(.cx-button, .ml-edit) { font-size: 12.5px; }

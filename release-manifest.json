@@ -16,6 +16,30 @@
   },
   "builds": [
     {
+      "build": 254,
+      "date": "2026-12-13",
+      "by": "Claude",
+      "engine": "1.8.54",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "One button family across the app",
+      "review": "founder",
+      "whatsNew": [
+        "Every button in the app now has one of two looks: the main button is a plum pill with the start card's soft gradient and gold edge, and the second button is a cream pill with a thin border. Before, there were six looks across the tabs.",
+        "Profits: room between the review sentence and its button, and real side padding in the next-step box.",
+        "No engine change and no new saved fields."
+      ],
+      "known": [
+        "Not checked on a real phone.",
+        "Still different across tabs: a few titles in Playfair Display and some text in Inter (My Menu, Services), and the My Road step card. Fonts are next.",
+        "Profits shows Open My Road twice (the next-step row and the box under it). Money is frozen, so it is noted, not changed."
+      ],
+      "toTest": [
+        "Open Today, Money (all three tabs) and My Suite on a phone. Every button should be a plum pill or a cream pill.",
+        "In Money, open a row with no figure. Add amount is a plum pill, Edit is a cream pill, both the same width."
+      ]
+    },
+    {
       "build": 253,
       "date": "2026-12-13",
       "by": "Claude",

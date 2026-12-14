@@ -2,7 +2,26 @@
 
 **Decision:** hold launch acceptance until the confirmed financial, purchasing, receiving and privacy defects are resolved. Preserve the approved app, its five tabs and current scope. No new product features, no production deployment and no new saved fields without founder approval.
 
-## What was actually checked
+## Build 254 integration review | PR #120
+
+**Hold launch.** The master table below has 38 entries, including verification work. Seven discrepancies reproduce, six P0 and one P1. The test branch at 78bcab8 supplies the integrated buttons and Money CSS. This candidate uses provisional 255 asset stamps only. No release reserved or deployed.
+
+**Claude's first pass**
+
+1. E-88. Remove the reversible brand slug from every shared reference. Verify that a returning plan can still resolve its private order and that the shared copy contains neither the name nor the slug.
+2. E-82 and E-83a/b. Reuse the existing order across My Road and Money. Keep the full price unknown after a deposit and require settlement evidence. Rerun with a legacy order, a second brand and a reload.
+3. E-86. Distinguish a parcel arriving from individual products received. Check partial quantities and location before closing the task.
+4. E-84a/b. Read the same monthly basis and order coverage in Money, the Binder and its PDF. Rerun the trace and compare the rendered export.
+
+**Local evidence** from a reconstructed working copy using Build 235 plus the changed sources, fixtures and required assets through 254 and this PR. No live deployment or real founder data.
+
+- npm test passed 1,053/1,053. Guide, parts and release checks passed against the 254 manifest. The Inventory test now checks the single summary snapshot used by the durable list.
+- Chrome at 375 x 812 passed 26/26 in tests/browser/mvp-acceptance.cjs after updating obsolete routes. The original run passed 19/26. Today opens Inventory, Supplies and Vendors. My Suite opens the Safety chapter. Quantity persisted through reload and the Decision Log PDF contained the reply. That PDF check does not verify the full Binder export.
+- tests/browser/services-card-heights.cjs measured six 108 px cards at 320, 375 and 390, and six 219 px cards at 1280. No horizontal overflow. This covers the sample Services screen.
+- node scripts/audit-founder-cohesion.mjs passed 20/27. The seven failures below remain open. The generic delivery walkthrough passes while brand-specific product reconciliation fails.
+- Remaining verification includes the other 31 historically failing browser walks, physical iPhone, full Binder export and deployed build identity. Repeat on a clean checkout before release.
+
+## Earlier Build 253 evidence
 
 - Integrated test branch at audit start: Build 253, engine 1.8.54, plan format 17, guide 51, library 20. Builds 252–253 already introduced the shared start card across Today, My Menu, Money and My Suite, aligned the Money row buttons and made the start-card layout container-aware. Preserve those changes.
 - On the published engine source, generated parts, actual knowledge and existing fixtures, 206 existing test cases from connected-roadmap, connected-today, connected-sheet-own/choose/confirm-file, connected-brand, connected-search, connected-visit, connected-ledger and monthly-profits-refinement passed in an isolated JavaScript runner. This is not the full Node npm suite or a live browser test. The runner substitutes test/assert and imports; it executes the real test callbacks and engine.
@@ -42,7 +61,7 @@ Priority **P0** = launch blocker; **P1** = MVP functional or comprehension requi
 | E-85 / P1 | Vendors / supplier accounts | Money-only Skin Script/custom brand must appear in Vendors, Binder, task targets and follow-ups with one identity. Screen read fixed; engine target and saved identity tests remain. | Both; candidate screen pass, integration pending |
 | E-87 / P1 | Shared empty states | Already-priced later treatment must not be asked for a price; price-only/time-only/draft/missing-product prompts lead to exact repair. | ChatGPT; candidate pass, browser pending |
 | E-89 / P1 | Profits draft | Mixed priced/unpriced draft warning must match what is counted and withhold unsupported payback. | ChatGPT; candidate reader pass, browser pending |
-| UI-254 / P1 | Services layout | All six cards have common dimensions, image treatment and aligned add buttons; Ember advice outside the card track. No extra vertical whitespace, no text clipping. | ChatGPT; candidate committed, actual browser pending |
+| UI-254 / P1 | Services layout | All six cards have common dimensions, image treatment and aligned add buttons; Ember advice outside the card track. No extra vertical whitespace, no text clipping. | ChatGPT; Chrome heights and overflow verified, device review pending |
 | V-01 / V | Assessment and Foundation | Fresh, partially filled, skip/back, edit role/region/budget/opening date; preserve answers and show accurate downstream role, safety and financial changes. No reset, no false approval. | Both; browser/role-policy verification |
 | V-02 / V | Services discovery | Each six-family path; opening/considering/later, niche filters, brands, search, add own product, product replacement/cancel, equipment and linked picks. Preserve intent and shared product IDs, do not silently drop paid commitments. | Both; existing regression plus live journey |
 | V-03 / V | My Menu | Add first service from Today/Profits/Binder and correct opening family even when other families are later; unpriced/time-only, add-ons, shared products, series/package, edit/remove/undo, read-only client preview. No empty or duplicate Add a service row; existing menu choices retained. | Both; browser pending |
