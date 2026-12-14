@@ -2,12 +2,19 @@
 <script>
 // Runs only inside the isolated frame created after opt-in. No access to forms or sign-in links.
 (() => {
-  const site='https://medspamilestone.com', id='1921425322617435';
-  if(parent===self || window.origin!=='null' || location.origin!==site || location.search || location.hash) return;
+  const site=location.origin, prod='1921425322617435';
+  const qa=site==='https://test.medspamilestone.com' && location.search==='?pixel_test=1';
+  const qaID=''; // Set only in the QA build to a dedicated non-production dataset ID.
+  const id=qa?qaID:prod;
+  if(parent===self || window.origin!=='null' || location.hash) return;
+  if(qa){
+    if(!/^\d{10,20}$/.test(id)||id===prod) return;
+  }else if(site!=='https://medspamilestone.com'||(location.search&&!/^\?fbclid=(?!cs_|sk_|pk_)[A-Za-z0-9_-]{10,500}$/i.test(location.search))) return;
   let started=false;
   addEventListener('message',e=>{
     if(e.source!==parent || e.origin!==site) return;
     const data=e.data;
+    if(qa && !['PageView','ViewContent'].includes(data)) return;
     const sale=typeof data?.sale==='string' && /^[a-f0-9]{64}$/.test(data.sale);
     if(!sale && !['PageView','ViewContent','Lead','InitiateCheckout'].includes(data)) return;
     if(!started){

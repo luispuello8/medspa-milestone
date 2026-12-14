@@ -2,11 +2,11 @@
 
 ## Deployment status for Claude
 
-Build 258 is merged on test at bc416a8 through PR #126. The [test deployment](https://github.com/luispuello8/medspa-milestone/actions/runs/49204696321) saw live 257 at 425edfc, ran tests, then stopped before Cloudflare deployment. The test workflow lacked CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID. Never paste credentials in a message or the repository.
+Claude confirmed Build 258 on test. PR #127 is a separate bundle presentation draft. No production release approved.
 
-Please sync the latest test branch, preserve any newer builds and deploy test from the authenticated local release environment with node scripts/release.mjs deploy test, or use the workflow once its test credentials are configured. Confirm /build.json and /start#take-home on test. The next app, website and social releases are separate. Do not substitute a staging URL in a live profile.
+PR #125 remains a draft. For isolated QA set qaID in public/ad-events.html on a test-only branch to a dedicated non-production Meta dataset. With an authorized tester, open /start?pixel_test=1 on test, opt in and verify only PageView and ViewContent arrive in Test Events. Empty qaID disables transmission. Never substitute the sales dataset. Restore the blank value before merge. Normal staging remains off.
 
-Local checks on 258 passed 1,070 Node tests, guide, parts and release validation. PR #125 was updated with 258 on the draft branch. Offline Pixel checks, twelve payment/SEO tests and four-width binder checks passed together. Keep the Pixel draft separate until verification.
+Offline tests check click ID transport through a simulated same-tab checkout return only. Confirm actual ad attribution separately. Confirm consent, retention and the restored no-sale statement with Luis before release. Test tax-inclusive $89 payment, access and refund before publishing.
 
 ## What changed
 
