@@ -167,8 +167,9 @@
   function ledger(g){
     const shownVisit=g.money.verified.visit;menuSize=((shownVisit.draft||shownVisit).treatments||[]).length;skincare=g.money.planning?.skincare||[];
     const b=g.money.board[pane], monthly=pane==='monthly';
-    const groups=b.groups.map((group,i)=>({...group,color:GROUP_COLOR[group.key]||colors[i%colors.length]}));
-    const cons=monthly?g.money.board.monthly.consumables:[];
+    const orders=g.money.cardOrders||{},sorted=window.MMCardActions.sorted;
+    const groups=sorted(b.groups,orders['groups:'+pane],g=>g.key).map((group,i)=>({...group,color:GROUP_COLOR[group.key]||colors[i%colors.length]}));
+    const cons=monthly?sorted(g.money.board.monthly.consumables,orders['rows:monthly-consumables']):[];
     const any=b.groups.some(x=>x.lines.some(l=>l.amount!==null&&l.status!=='owned'));
     // Lu (December 9): the amount is the point of this page, so it is large; "est." and "/mo" stay small beside it.
     const tail=(b.estimated?'est.':'')+(monthly?'/mo':'');
@@ -194,11 +195,11 @@
         '<span class="ml-g-sum is-add">'+(group.missing?group.missing+' to add':'')+'<small>'+n+' '+unit+'</small></span>';
       const chap=group.chapter?'<span class="ml-chap is-'+esc(group.key)+'">M'+esc(Number(group.chapter.number))+' · '+esc(group.chapter.label)+'</span>':'';
       // One compact illustration per category; individual purchases keep their thumbnails inside.
-      const body=group.parts?group.parts.map(part=>{
-        const pk=key+'-'+part.key, rows=part.lines.map(id=>group.lines.find(l=>l.id===id)).filter(Boolean), m=rows.length;
+      const body=group.parts?sorted(group.parts,orders['rows:'+key],p=>p.key).map(part=>{
+        const pk=key+'-'+part.key, rows=sorted(part.lines.map(id=>group.lines.find(l=>l.id===id)).filter(Boolean),orders['rows:'+pk]), m=rows.length;
         const what=part.kind==='treatment'?[rows[0]&&rows[0].item&&rows[0].item.kind,m+' '+(m===1?'purchase':'purchases')]:['Shared by your treatments',m+' '+(m===1?'purchase':'purchases')];
         return '<details class="ml-part" data-ledger-group="'+esc(pk)+'"'+(isOpen(pk,true)?' open':'')+'><summary><span class="ml-p-name"><strong>'+esc(part.label)+'</strong><small>'+esc(what.filter(Boolean).join(' · '))+'</small></span><b>'+(part.total?esc(whole(part.total)+(part.estimated?' est.':'')):'')+'</b><span class="ml-chev" aria-hidden="true"></span></summary>'+rows.map(l=>row(l,group.key,monthly,part.kind==='treatment')).join('')+'</details>';
-      }).join(''):group.lines.map(l=>row(l,group.key,monthly)).join('')+(group.key==='skincare'&&!monthly&&ui.host.canWrite()?'<button type="button" class="ml-add-line" data-cx="addSkincareLine">+ Add a skincare line</button>':'');
+      }).join(''):sorted(group.lines,orders['rows:'+key]).map(l=>row(l,group.key,monthly)).join('')+(group.key==='skincare'&&!monthly&&ui.host.canWrite()?'<button type="button" class="ml-add-line" data-cx="addSkincareLine">+ Add a skincare line</button>':'');
       if(monthly){
         const source=sourceOf(group.key);
         return '<details class="ml-group ml-monthly-group" data-ledger-group="'+esc(key)+'"'+(isOpen(key,false)?' open':'')+'><summary>'+categoryThumb(group.key)+'<span class="ml-g-title"><strong>'+esc(title)+'</strong>'+(lead?'<small>'+esc(lead)+'</small>':'')+'</span>'+sum+'<span class="ml-chev" aria-hidden="true"></span></summary><div class="ml-card">'+body+(source?'<div class="ml-monthly-source">'+sourceLink(source,'View source in your plan')+'</div>':'')+'</div></details>';

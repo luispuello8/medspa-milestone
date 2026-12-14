@@ -153,15 +153,16 @@ function openTreatment(id){
 }
 /* Her vision as her world: each service in it with what she saved for it, and anything saved for a service no longer in it. */
 function visionWorld(v){
- const inVision=v.services.filter(s=>s.inVision),ids=new Set(inVision.map(s=>s.id));
- const withKind=sid=>{const kinds=new Map(host.discover({service:sid}).items.map(i=>[i.id,i.productKind||'']));return (v.collection.byService[sid]?.items||[]).map(i=>({...i,productKind:kinds.get(i.id)||''}))};
+ const order=host.guide().money.cardOrders||{};
+ const inVision=root.MMCardActions.sorted(v.services.filter(s=>s.inVision),order.vision),ids=new Set(inVision.map(s=>s.id));
+ const withKind=sid=>{const kinds=new Map(host.discover({service:sid}).items.map(i=>[i.id,i.productKind||'']));return root.MMCardActions.sorted(v.collection.byService[sid]?.items||[],order['picks:'+sid]).map(i=>({...i,productKind:kinds.get(i.id)||''}))};
  const penGroup=v.preferences.find(g=>g.key==='micro-device');
  const penModels=new Map((penGroup?.brands||[]).flatMap(b=>b.systems.map(o=>[o.id,o])));
  return [inVision.map(s=>{
   const items=withKind(s.id);
   if(s.id==='micro')for(const item of items)if(penModels.has(item.id))item.supplyNotes=penModels.get(item.id).supplies;
   const deviceDecision=s.id==='micro'?(penGroup?.owned?'Using your existing pen':v.deferredPen?'Device choice deferred':''):'';
-  return {service:s,items,makers:makerPicks(v,s),deviceDecision};
+  return {service:s,items,order:order['picks:'+s.id],makers:makerPicks(v,s),deviceDecision};
  }),Object.keys(v.collection.byService).filter(sid=>!ids.has(sid)).flatMap(withKind)];
 }
 /* The makers she chose for a service: a pick like any other, shown in her vision and counted (Build 51). */

@@ -17,3 +17,15 @@
 .card-sliding :is(.card-remove,.fa-pick-more){visibility:hidden}
 .card-sliding>.ml-row-text,.card-sliding.fa-done-row>span:nth-child(2){translate:max(-55px,calc(-1 * var(--shift))) 0}
 .card-sliding>.ml-row-text{padding-right:30px}
+.ml-group summary,.ml-card .ml-row,.fa-cart-lines :is(.fa-done-row,.fa-done-head,.fa-swipe){
+  -webkit-touch-callout:none;-webkit-user-select:none;user-select:none
+}
+.drag-ghost,.drag-targets{position:fixed;z-index:2147483600;background:#583146;color:#fffaf3;box-shadow:0 8px 28px #43223835;font:600 14px/1.4 var(--sans);border-radius:17px}
+.drag-ghost{top:0;left:0;max-width:min(265px,90vw);pointer-events:none;will-change:transform;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:14px 20px}
+.drag-targets{top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(94vw,460px);display:flex;gap:6px;padding:6px}
+.drag-targets span{flex:1;text-align:center;padding:14px 2px;border:1px dashed #eadad0;border-radius:13px}
+.drag-origin{opacity:.46}
+.drag-before{box-shadow:0 -4px #9a5667!important}
+.drag-after{box-shadow:0 4px #9a5667!important}
+.drag-over{background:#f2dfc0!important;color:#583146!important;outline:3px solid #c9a05f}
+.card-sliding>.ml-meta{translate:max(-55px,calc(-1 * var(--shift))) 0;padding-right:30px}
