@@ -1,5 +1,13 @@
 # Claude handoff | Medspa Milestone sales page and Meta
 
+## Deployment status for Claude
+
+Build 258 is merged on test at bc416a8 through PR #126. The [test deployment](https://github.com/luispuello8/medspa-milestone/actions/runs/49204696321) saw live 257 at 425edfc, ran tests, then stopped before Cloudflare deployment. The test workflow lacked CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID. Never paste credentials in a message or the repository.
+
+Please sync the latest test branch, preserve any newer builds and deploy test from the authenticated local release environment with node scripts/release.mjs deploy test, or use the workflow once its test credentials are configured. Confirm /build.json and /start#take-home on test. The next app, website and social releases are separate. Do not substitute a staging URL in a live profile.
+
+Local checks on 258 passed 1,070 Node tests, guide, parts and release validation. PR #125 was updated with 258 on the draft branch. Offline Pixel checks, twelve payment/SEO tests and four-width binder checks passed together. Keep the Pixel draft separate until verification.
+
 ## What changed
 
 Luis wants visitors from Instagram and Facebook to see what they keep for $89. The app is a launch companion for making better decisions on the way to opening a solo suite or medspa. One payment covers 12 months. The app demo and calculator stay.
