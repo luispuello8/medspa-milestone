@@ -120,23 +120,45 @@
       '<div class="es-progress"><strong>'+count.have+' of '+count.total+' in hand</strong><small>Opening checklist, not a safety approval.</small></div>'+pills+blocks+
       (write?button('Add my own supply','openingCustom'):'')+set;
   }
-  ui.actions.todayInventory=()=>{
+  /* Build 273 (the founder, December 14: "Supplies and inventory should be all in the same space"): one sheet with two
+     sides, in place of the two sheets of Build 238. Inventory is what lasts and Supplies is the products her treatments
+     use, each drawn exactly as before (content and suppliesContent, above). The switch on top moves between them and
+     each side keeps its own view while the sheet is open. Every way in (Today's card, the Binder's links, My Suite)
+     opens this one sheet on its own side. Nothing is saved here that was not saved before.
+     On the Supplies side a tick is the Edit sheet's "I own this" in one tap, with the same write; a product that was
+     ordered, paid, received or comes with her suite opens its Edit sheet instead, so a purchase is never undone by a tap. */
+  const SIDES=[['inventory','Inventory'],['supplies','Supplies']];
+  function openStock(side){
     ui.host.openInventory();
-    const sheet=ui.sheet('Inventory','<div data-inventory class="td-content oi-content"></div>', true);
+    const sheet=ui.sheet('Inventory & Supplies','<div class="oi-sides" role="group" aria-label="Show">'+SIDES.map(([key,label])=>'<button type="button" data-oi-side="'+key+'">'+label+'</button>').join('')+'</div><div data-inventory class="td-content oi-content"></div>', true);
     sheet.dataset.homeList='';
-    let filter='all', view='all', known=null;
+    const seen={inventory:{filter:'all',view:'all',known:null},supplies:{view:'all',known:null}};
     sheet.addEventListener('click',e=>{
-      const b=e.target.closest('[data-oi-filter]'), v=e.target.closest('[data-oi-view]');
-      if(b){filter=b.dataset.oiFilter;sheet._render();sheet.querySelector('[data-oi-filter="'+filter+'"]').focus({preventScroll:true});}
-      if(v){view=v.dataset.oiView;sheet._render();sheet.querySelector('[data-oi-view="'+view+'"]').focus({preventScroll:true});}
+      const to=e.target.closest('[data-oi-side]'), b=e.target.closest('[data-oi-filter]'), v=e.target.closest('[data-oi-view]'), sv=e.target.closest('[data-supply-view]');
+      if(to&&to.dataset.oiSide!==side){side=to.dataset.oiSide;sheet._render();sheet.querySelector('[data-oi-side="'+side+'"]').focus({preventScroll:true});}
+      if(b){seen.inventory.filter=b.dataset.oiFilter;sheet._render();sheet.querySelector('[data-oi-filter="'+seen.inventory.filter+'"]').focus({preventScroll:true});}
+      if(v){seen.inventory.view=v.dataset.oiView;sheet._render();sheet.querySelector('[data-oi-view="'+seen.inventory.view+'"]').focus({preventScroll:true});}
+      if(sv){seen.supplies.view=sv.dataset.supplyView;sheet._render();sheet.querySelector('[data-supply-view="'+seen.supplies.view+'"]')?.focus({preventScroll:true});}
     });
     sheet._render=()=>{
-      const body=sheet.querySelector('.oi-content'), s=summary();
-      const ids=(s?.items||[]).filter(i=>i.group!=='products').map(i=>i.id);
-      const added=known&&ids.find(id=>!known.includes(id));
-      known=ids;
+      const body=sheet.querySelector('.oi-content'), mine=seen[side], supplies=side==='supplies', open=!!body.querySelector('.es-aside')?.open;
+      for(const b of sheet.querySelectorAll('[data-oi-side]'))b.setAttribute('aria-pressed',String(b.dataset.oiSide===side));
+      body.toggleAttribute('data-supplies',supplies);
+      const s=summary();
+      const ids=(s?.items||[]).filter(i=>(i.group==='products')===supplies).map(i=>i.id);
+      const added=mine.known&&ids.find(id=>!mine.known.includes(id));
+      mine.known=ids;
+      if(supplies){
+        if(added&&added.startsWith('custom:')&&mine.view!=='all')mine.view='treatment';
+        const view=mine.view;
+        body.innerHTML=suppliesContent(s,view,open);
+        // A supply she just added shows where it lives, under Treatment.
+        if(added)body.querySelector('[data-supply="'+CSS.escape(added)+'"]')?.scrollIntoView({block:'center'});
+        return;
+      }
       // Keep a new custom item visible even when she was viewing only a different group or ownership state.
-      if(added&&added.startsWith('custom:')){view='all';filter='all';}
+      if(added&&added.startsWith('custom:')){mine.view='all';mine.filter='all';}
+      const filter=mine.filter, view=mine.view;
       body.innerHTML=content(s,filter,view,'durable');
       if(added&&added.startsWith('custom:'))body.querySelector('.oi-row[data-id="'+CSS.escape(added)+'"]')?.scrollIntoView({block:'center'});
       // The chip row scrolls sideways: keep the lit chip in full view after the list is drawn again.
@@ -144,27 +166,9 @@
       if(row && lit && lit.offsetLeft+lit.offsetWidth>row.clientWidth)row.scrollLeft=lit.offsetLeft+lit.offsetWidth-row.clientWidth+20;
     };
     sheet._render();
-  };
-  /* Supplies (Build 238): the products group as a checklist. A tick is the Edit sheet's "I own this" in one tap, with the
-     same write; a product that was ordered, paid, received or comes with her suite opens its Edit sheet instead, so a
-     purchase is never undone by a tap. */
-  ui.actions.todaySupplies=()=>{
-    ui.host.openInventory();
-    const sheet=ui.sheet('Supplies','<div data-inventory data-supplies class="td-content oi-content"></div>', true);
-    sheet.dataset.homeList='';
-    let view='all', known=null;
-    sheet.addEventListener('click',e=>{const b=e.target.closest('[data-supply-view]');if(b){view=b.dataset.supplyView;sheet._render();sheet.querySelector('[data-supply-view="'+view+'"]')?.focus({preventScroll:true});}});
-    sheet._render=()=>{
-      const body=sheet.querySelector('.oi-content'), s=summary(), open=!!body.querySelector('.es-aside')?.open;
-      const ids=(s?.items||[]).filter(i=>i.group==='products').map(i=>i.id), added=known && ids.find(id=>!known.includes(id));
-      known=ids;
-      if(added&&added.startsWith('custom:')&&view!=='all')view='treatment';
-      body.innerHTML=suppliesContent(s,view,open);
-      // A supply she just added shows where it lives, under Treatment.
-      if(added)body.querySelector('[data-supply="'+CSS.escape(added)+'"]')?.scrollIntoView({block:'center'});
-    };
-    sheet._render();
-  };
+  }
+  ui.actions.todayInventory=()=>openStock('inventory');
+  ui.actions.todaySupplies=()=>openStock('supplies');
   /* The three taps on a suggestion. Each is one engine write; every open list is drawn again, Today's card follows,
      and the tap keeps its place for a keyboard. */
   function supplyWrite(fn){

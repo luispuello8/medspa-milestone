@@ -180,7 +180,8 @@ test('Today\'s cards use ChatGPT\'s pictures and its lines for an empty place', 
   }
   assert.match(work, /const picture = key => '<img src="\/images\/items\/workspace-' \+ key \+ '\.svg" alt="" width="44" height="44" decoding="async">';/);
   assert.ok(!work.includes('<svg'), 'the old line icons are gone');
-  assert.match(css, /\.tw-grid\{[^}]*grid-auto-rows:1fr/, 'the four cards share one height');
+  // Build 273: the shared Inventory & Supplies card runs the full width; the two cards under it share their row's height.
+  assert.match(css, /\.tw-grid\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\);gap:10px\}/, 'cards in one row share one height');
   assert.match(css, /\.tw-icon img\{display:block;width:100%;height:100%\}/);
   // ChatGPT's copy mapping, row by row. One word differs on purpose: the app says "vendors" since Build 238.
   const map = JSON.parse(read('../design/research/workspace-copy-mapping-238.json'));

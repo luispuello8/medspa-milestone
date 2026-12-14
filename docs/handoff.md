@@ -4497,3 +4497,23 @@ The founder, 2026-12-14: "I want my landing page live so we can start posting bl
 - Publishing took about a minute to settle: during that time some addresses answered from the old site and some from the new. Check again after a minute before judging a publish.
 - **Checked on the real site at 390 and 1280px:** the home address (and www) answers 302 to `/start` and keeps `?src=`; no script errors, broken pictures or sideways scroll; the example app opens in its frame; a buy button ends on the app's first question; Privacy, Terms and Refund show December 14, 2026; `/sitemap.xml` lists `/start`; `/guides` is 404 and `/guides/feed.json` is empty until a guide is approved; no build label file and no noindex header on the website.
 - **Not on the website yet:** selling (buy buttons open the free start), the free plan form, the founder story draft, saved plans by email. The app is on Build 269 and shows its build strip and Preview pill.
+
+## Build 273: Inventory and Supplies in one place (Claude, 2026-12-14)
+
+The founder, 2026-12-14: "Supplies and inventory should be all in the same space so we can have one box left."
+
+**What changed**
+- Today's workspace has three cards (`public/companion/workspace.js`): Inventory & Supplies, Vendors, My Calendar. The first runs the full width with its picture beside its words; the other two sit side by side. Its line counts both lists together ("N of M in hand", "All in hand ✓"), from `ui.suiteCounts` as before.
+- One sheet, `openStock(side)` in `public/companion/inventory.js`, in place of the two sheets of Build 238. A switch on top (`.oi-sides`, two buttons with `data-oi-side`) moves between the sides. Inventory is drawn by `content(s,filter,view,'durable')` and Supplies by `suppliesContent(s,view,open)`, the same functions as before. Each side keeps its own view while the sheet is open. The body still carries `data-supplies` on the Supplies side.
+- `ui.actions.todayInventory` and `ui.actions.todaySupplies` both remain and open the one sheet on their own side, so the Binder's "Open Inventory" and "Open Supplies", My Suite and the room staging link need no change.
+- Ember's tour says "Three places you will use often: your inventory and supplies, your vendors and your calendar."
+
+**What did not change:** no engine change, no new saved field, no change to the records, the ticks, Set aside, or the Edit sheet. The picture `workspace-supplies.svg` stays in the folder, unused for now.
+
+**To change it:** a card is one entry in `ui.workspaceCards`. A fourth card goes back to two by two by itself (the first card's full width is one rule: `.tw-card[data-work=inventory]{grid-column:1/-1;...}` in `workspace.css`).
+
+**Checks:** `tests/inventory-supplies-273.test.mjs`; browser walk `tests/browser/one-box-273.cjs` at 375, 768 and 1280px (three cards, one sheet, the switch, a tick that stays and moves the card's count, each side's view kept, the older Supplies link, nothing past the screen, no page errors). `tests/browser/mvp-acceptance.cjs` now reaches Supplies through the shared card and the switch.
+
+**Open, for the founder:** what goes in the free spot.
+
+**Also looked at on 2026-12-14, no code change:** the founder saw "Microneedling device" in Money without having added microneedling. Cause: the plan's first questionnaire answers list microneedling, and a service from the questionnaire counts as "Opening with" until she takes it off (engine rule E-37, December 1). Services shows it as an empty second service ("1 of 2 services complete"). Taking it off in Services (Add or edit services, the green tick) clears it from Money: confirmed in a browser. Whether equipment for a questionnaire service should wait until she adds a first pick to it is a Money rule, so it is the founder's decision and nothing was changed.

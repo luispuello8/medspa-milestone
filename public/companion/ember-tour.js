@@ -186,7 +186,7 @@
       title:'This is Today.',
       text:()=>'You see it first every time you open the app. It shows what to do next.'+(/Edit Today/.test($('.tc-deck [data-cx=todayEdit]')?.textContent || '') ? ' Tap Edit Today to change it.' : '')},
     {id:'d2', act:'road', at:'today', read:true, el:()=>$('.tw-work'),
-      title:'This is your workspace.', text:'Four places you will use often: what you have, your supplies, your vendors and your calendar.'},
+      title:'This is your workspace.', text:'Three places you will use often: your inventory and supplies, your vendors and your calendar.'},
     // 6. My Suite
     {id:'t1', act:'suite', at:'suite', read:true, el:()=>$('.bn-side'),
       title:'This is My Suite.', text:'Your Opening Binder is here. It fills in as you plan.'},

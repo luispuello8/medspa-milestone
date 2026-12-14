@@ -17,5 +17,5 @@ test('the vendor row goes wide only when the My Vendors sheet is wide', () => {
 test('the page loads the corrected style sheets', () => {
   const page = read('public/companion.html');
   assert.match(page, /road-suite\.css\?v=271/);
-  assert.match(page, /workspace\.css\?v=271/);
+  assert.ok(Number(/workspace\.css\?v=(\d+)/.exec(page)[1]) >= 271);
 });

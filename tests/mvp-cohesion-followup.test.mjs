@@ -32,7 +32,7 @@ test('manual inventory addition remains visible under each durable filter and di
   }
   write=false;
   assert.doesNotMatch(ui.inventoryContent(summary,'all','gear','durable'),/data-cx="openingCustom"/);
-  assert.match(read('public/companion/inventory.js'),/if\(added&&added\.startsWith\('custom:'\)\)\{view='all';filter='all';\}/);
+  assert.match(read('public/companion/inventory.js'),/if\(added&&added\.startsWith\('custom:'\)\)\{mine\.view='all';mine\.filter='all';\}/);
 });
 test('directed service action uses an opening family and restores the original menu button',()=>{
   const vision={saved:true,services:[{id:'micro',intent:'later',inVision:true},{id:'skin',intent:'open',inVision:true}]};

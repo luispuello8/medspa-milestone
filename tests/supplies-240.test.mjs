@@ -169,7 +169,9 @@ test('the screen: one checklist, four views, ChatGPT\'s words, engine writes onl
   assert.match(suite, /,supplies:supplies\(used,opened\),/);
   assert.match(inventory, /count=ui\.suiteCounts\(g\)\.supplies;/);
   assert.match(inventory, /'<div class="es-progress"><strong>'\+count\.have\+' of '\+count\.total\+' in hand<\/strong>/);
-  assert.match(work, /\(stock \? s\.supplies\.have \+ ' of ' \+ s\.supplies\.total \+ ' in hand' : 'All stocked ✓'\) : 'Choose your products'/);
+  // Build 273: Today's card counts Inventory and Supplies together, in the same words.
+  assert.match(work, /const have = s\.items\.have \+ s\.supplies\.have, total = s\.items\.total \+ s\.supplies\.total;/);
+  assert.match(work, /total \? \(have < total \? have \+ ' of ' \+ total \+ ' in hand' : 'All in hand ✓'\) : 'Choose your products'/);
   // Plain words, tap sizes.
   for (const text of [css, work, theirView]) assert.ok(!text.includes('—'), 'no em dash');
   const mine = inventory.slice(inventory.indexOf('/* Supplies (Build 240)'), inventory.indexOf('ui.actions.todayInventory='));

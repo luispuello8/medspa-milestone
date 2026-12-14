@@ -164,6 +164,7 @@ into this list.
 
 ## Log
 
+- 2026-12-14, Claude: Build 273 on test. Today has three workspace cards: Inventory and Supplies share one card and one sheet with a switch on top (the founder asked for one space). Both older actions still work and open that sheet on their side. No engine or saved-data change. One workspace spot is free; the founder decides what goes there.
 - 2026-12-14, Claude: the website (medspamilestone.com) is on Build 272: the landing page is the home page and the guides are served there. master = test-build-272. Blog 001 needs the founder's approval and a website publish to appear. Rollback target is in docs/handoff.md.
 - 2026-12-14, Claude: Build 272 on test. The website settings open the landing page at the home address and serve the guides; the policy pages are in effect; the website does not sell yet. Publishing it to medspamilestone.com is a separate step that needs the founder. Blog 001 still needs approval before /guides shows anything.
 - 2026-12-14, Claude: Build 271 on test. My Vendors row follows the width of its sheet (container query), so the name no longer collapses on wide screens. Founder bug reports are being worked one build at a time; see docs/handoff.md.

@@ -297,7 +297,7 @@ function founder(f) {
 
     // ---------------------------------------------------------------- 4. Receive a delivery
     await check(4, 'Receive the delivery from Supplies', async () => {
-      await closeAll(); await today(); await page.locator('[data-work=supplies]').click();
+      await closeAll(); await today(); await page.locator('[data-work=inventory]').click(); await page.locator('.c-layer.is-open [data-oi-side=supplies]').click();
       const inv = page.locator('[data-inventory]');
       const item = inv.locator('.oi-row[data-id="delivery:skincare"]');
       await item.waitFor({state:'attached'});
@@ -312,7 +312,7 @@ function founder(f) {
       return 'Received three units into Suite B';
     });
     await check(4, 'The quantity persists after a reload and is not double-counted', async () => {
-      await page.reload();await today(); await page.locator('[data-work=supplies]').click();
+      await page.reload();await today(); await page.locator('[data-work=inventory]').click(); await page.locator('.c-layer.is-open [data-oi-side=supplies]').click();
       const inv=page.locator('[data-inventory]'), item=inv.locator('.oi-row[data-id="delivery:skincare"]');
       await item.waitFor({state:'attached'});
       assert.equal(await item.count(),1);

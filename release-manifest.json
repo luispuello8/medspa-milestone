@@ -16,6 +16,29 @@
   },
   "builds": [
     {
+      "build": 273,
+      "date": "2026-12-14",
+      "by": "Claude",
+      "engine": "1.8.56",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "Inventory and Supplies in one place",
+      "review": "founder",
+      "whatsNew": [
+        "Today has three workspace cards. Inventory and Supplies share the first one, with one count for both.",
+        "The card opens one sheet. A switch on top moves between Inventory and Supplies. Each side looks and works as before.",
+        "Older links to Inventory or Supplies open the same sheet on the right side."
+      ],
+      "known": [
+        "One spot in the workspace is free now. Nothing is in it yet.",
+        "Nothing saved changed. The lists, ticks and records are the same ones as before."
+      ],
+      "toTest": [
+        "On Today, tap Inventory & Supplies. Tap Supplies, tick one thing, close the sheet. The count on the card goes up by one.",
+        "Tap the switch back and forth. Each side keeps the view you chose."
+      ]
+    },
+    {
       "build": 272,
       "date": "2026-12-14",
       "by": "Claude",

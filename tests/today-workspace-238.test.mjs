@@ -18,7 +18,8 @@ test('Today: the workspace takes the place of the week strip and the My Suite ca
   assert.match(today, /ui\.sheet\(week\?'My Calendar':longDay\(view\.date\)/, 'the week sheet is My Calendar');
   assert.match(today, /const short=d=>ui\.host\.fmt\(d,'short'\);/, 'the week sheet still has its date words');
   const order = [...work.matchAll(/\['(inventory|supplies|vendors|calendar)', '([^']+)', [^\n]*'(today[A-Za-z]+)'\]/g)].map(m => m[1] + ':' + m[2] + ':' + m[3]);
-  assert.deepEqual(order, ['inventory:Inventory:todayInventory', 'supplies:Supplies:todaySupplies', 'vendors:Vendors:todaySuppliers', 'calendar:My Calendar:todayWeek']);
+  // Build 273 (the founder, December 14): Inventory and Supplies share one card and one sheet.
+  assert.deepEqual(order, ['inventory:Inventory &amp; Supplies:todayInventory', 'vendors:Vendors:todaySuppliers', 'calendar:My Calendar:todayWeek']);
   for (const action of ['todayInventory', 'todaySupplies']) assert.ok(inventory.includes('ui.actions.' + action + '='), action);
   assert.ok(drawers.includes('ui.actions.todaySuppliers=') && today.includes('ui.actions.todayWeek='));
   assert.ok(!/localStorage|sessionStorage|indexedDB|fetch\(|XMLHttpRequest|host\.change|editInventory|host\.keep/.test(work), 'the workspace cards save nothing');
