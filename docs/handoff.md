@@ -4223,3 +4223,7 @@ Services. **Profits** with `state: 'none'`: no treatment yet, + Start a service 
 time, Set price and time opens it (`fixInMenu`). **Checked:** npm test, `tests/start-card-251.test.mjs`, a browser walk
 at 320, 390 and 1280 for three founders (no services, services but no menu, a treatment with no price): each card, its
 picture, no sideways scroll, the button in view, and where each tap lands.
+
+### ChatGPT | Build 251 independent founder trace (audit only)
+
+Founder requested a continuous Services → My Menu → Money → purchasing → Inventory → Binder trace and flagged inconsistent card size. Actual MMGuide, knowledge, Binder and UI decision source were exercised in an isolated runtime: 18 pass, 8 discrepancy assertions fail. [Audit](audits/founder-trace-251.md), [register](engine-register.md), repeatable `node scripts/audit-founder-trace-251.mjs`. Critical duplicate order and partial-payment issues; Binder basis/coverage, manual vendors, receiving and deferred empty-state routing also need correction. Card width differs by page wrapper; actual screenshot comparison and integrated browser walk still required. Audit branch only, no app files or deployment changed.

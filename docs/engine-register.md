@@ -1,5 +1,19 @@
 # Engine register
 
+## December 13 · Build 251 founder trace (independent runtime audit)
+
+[Complete audit and repeatable trace](audits/founder-trace-251.md). 18 positive assertions pass; 8 discrepancy assertions fail across E-82–E-87. No actual integrated browser run, no production changes. Keep existing scope; resolve the connected flow before MVP acceptance.
+
+| Id | Severity | Reproduced or source-inspected finding | Owner | State |
+| --- | --- | --- | --- | --- |
+| E-82 | Critical | Existing My Road first-order action writes generic `need:skincare` over the brand-order workflow: $2,663.98 becomes $3,583.98, duplicating $920 and suppressing unrelated Christina. | Claude | Open, reproduced |
+| E-83 | Critical | Partial payment with unknown total decreases missing count; payment equal to a planning budget marks paid without explicit settlement. | Claude | Open, reproduced |
+| E-84 | Wrong customer outcome | Binder uses a different overhead basis without labeling it ($1,050 vs $1,076.95) and covered bottles say Amount needed while their brand order is absent. | Claude | Open, reproduced |
+| E-85 | Integration gap | Manual Skin Script line in Money missing from My Vendors and Binder. | Claude | Open, reproduced |
+| E-86 | Wrong customer outcome | Generic receipt completes receiving while linked products still need receipt and brand order not placed. Individual deliveries need remaining items visible. | Claude | Open, reproduced |
+| E-87 | Wrong customer outcome | Deferred already-priced service in empty Profits prompts Set price and time. | ChatGPT / Claude | Open, reproduced |
+| UI-251 | Visual integration gap | Shared start card sits in differently constrained page wrappers; matching width and visual hierarchy not yet verified on actual screens. | ChatGPT | Open, source-inspected |
+
 ## December 13 · Brand opening-order financial connection
 
 **Integration gap, source-inspected on Build 246:** `engine/parts/inventory.js` openingSources emits a brand-only row only when no selected product of that brand exists; `engine/parts/ledger.js` and inventory summary have a generic `delivery:skincare` coverage guard. Result: fragmented brand opening budget and potential cross-brand suppression. Claude to reproduce and reconcile by brand/explicit coverage, preserve quotes/receipts, update board, inventory, binder and per-party tasks. See [approved acceptance cases](../design/approved/illustrated-money-opening-orders.md). Not runtime-verified or resolved.
