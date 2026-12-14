@@ -16,6 +16,25 @@
   },
   "builds": [
     {
+      "build": 260,
+      "date": "2026-12-13",
+      "by": "Claude",
+      "engine": "1.8.56",
+      "guide": "2026-12-12.guide.51",
+      "library": "2026-12-12.library.20",
+      "title": "The app itself is in the bundle",
+      "review": "founder",
+      "whatsNew": [
+        "On the sales page, the bundle now shows the app first: four real screens for the service vision board, the task manager, menu and prices, and the money plan. Under them, Yours to keep: the Opening Binder and the 15 designs. The price band says All six included."
+      ],
+      "known": [
+        "Test checkout only. The public website and app are unchanged."
+      ],
+      "toTest": [
+        "Visit /start#take-home on your phone. Swipe the four app screens sideways. Open the binder and preview a design. Tap Get the whole bundle; it should lead to Stripe test mode."
+      ]
+    },
+    {
       "build": 259,
       "date": "2026-12-13",
       "by": "ChatGPT and Claude",

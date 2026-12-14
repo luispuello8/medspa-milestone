@@ -62,5 +62,19 @@
 #take-home .bundle-price span::first-line{font:600 30px/1.3 "Cormorant Garamond",Georgia,serif}
 #take-home .out-action a{background:#f7e2bf;color:#462339;border-radius:12px}
 #take-home .out-action p{margin:0}
-@media(min-width:801px){#take-home .out-book{grid-row:1/3}}
+@media(min-width:801px){#take-home .out-wrap{grid-template-rows:auto auto auto 1fr auto}#take-home .out-book{grid-row:3/5}#take-home .out-samples canvas{height:150px}}
 @media(max-width:800px){#take-home .out-action{display:flex;flex-direction:column;gap:12px;padding:20px 14px}#take-home .bundle-price{flex-direction:column;text-align:center;gap:4px}#take-home .out-label{font-size:10px;letter-spacing:.1em}#take-home .out-action a{padding:14px 6px}}
+/* Build 260: the app itself is in the bundle. Four real screens, then the two things she keeps. */
+#take-home .out-intro,#take-home .out-app{grid-column:1/-1}
+#take-home .out-pitch{max-width:560px;font-size:17px}
+#take-home .out-part{display:flex;align-items:center;gap:14px;color:#915665}
+#take-home .out-part:after{content:"";flex:1;height:1px;background:#d9c7b7}
+#take-home .app-strip{list-style:none;margin:20px 0 14px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+#take-home .app-strip li{border:0;min-width:0}
+#take-home .app-strip img{display:block;width:100%;height:auto;border-radius:26px;border:6px solid #141112;background:#141112;box-shadow:0 22px 40px -18px #45233799}
+#take-home .app-strip b{display:block;margin-top:16px;font:600 25px/1.1 "Cormorant Garamond",Georgia,serif}
+#take-home .app-strip p{margin-top:6px;font-size:14px;line-height:1.5}
+#take-home .out-keep{align-self:start}
+#take-home .out-keep .bundle-list{margin-top:18px}
+#take-home .out-kit{align-self:start}
+@media(max-width:800px){#take-home .app-strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:18px -20px 4px;padding:0 20px 18px;scroll-padding:0 20px}#take-home .app-strip::-webkit-scrollbar{display:none}#take-home .app-strip li{flex:0 0 64%;max-width:260px;scroll-snap-align:start}#take-home .out-pitch{font-size:16px}}

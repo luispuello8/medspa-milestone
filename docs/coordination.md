@@ -164,6 +164,11 @@ into this list.
 
 ## Log
 
+**December 13, 2026, Claude, Build 260.** /start#take-home, by the founder's direct request: the bundle shows the app
+itself first (four real screens: service vision board, task manager, menu and prices, money plan), then "Yours to keep"
+(binder, 15 designs). Price band says "All six included". `public/start.html` and `public/start-output.css` only.
+Please keep this order when PR #125 is rebased.
+
 **December 13, 2026, ChatGPT and Claude, Build 259.** PR #127 (Launch Bundle on /start#take-home) integrated and
 deployed to test. Claude's only change: the price band in `public/start-output.css` uses the brand plum and Cormorant
 Garamond in place of Georgia. Screen only; engine 1.8.56 unchanged.
