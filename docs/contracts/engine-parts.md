@@ -1245,3 +1245,29 @@ The `visit` part gives the record; the `profits` part finishes `over` and `stale
 ### Known limit
 
 Nothing remembers how far over her budget she was when she reviewed, so while she stays over, a later change asks once more. Remembering that amount would be one new saved number (plan format 19) and is the founder's decision.
+
+## Build 285: the medical oversight question first
+
+Build 285 uses engine 1.8.61, guide 56 and plan format 18. Nothing new is saved. The founder's decision, December 14, 2026: prioritize oversight for the providers and treatments it applies to; recalculate when her role or services change; leave other founders' journeys as they are; let her keep working on other tasks while she waits for an answer.
+
+### Three lines of the guide
+
+`dec:medical-oversight` ("Who confirmed your medical oversight plan?") is on a plan only when her opening treatments include microneedling, injectables or a device (its own `appliesWhen`, unchanged). These now usually come after it:
+
+| Task | `after` now |
+| --- | --- |
+| `step:biz-register` | `dec:medical-oversight`, `dec:biz-help`, `step:biz-name` |
+| `comp:malpractice` | `dec:medical-oversight`, `step:biz-register` |
+| `comp:pro-liability` | `dec:medical-oversight`, `step:biz-register` |
+
+An `after` that names an item she does not have is ignored, so a founder with facials only has exactly the order she had (tested against the guide without the three lines). For a nurse with injectables the question moves from 25th of 41 to 3rd. The order is worked out from her answers and her menu on every build of the guide, so adding or removing a treatment moves it at once.
+
+It is a heads up, **never a lock**: she can register or insure first, and the row says "Usually done after ...".
+
+### The question can wait for an answer
+
+`dec:medical-oversight` is in the roadmap part's `FOLLOW_UP` list, so `item.canFollowUp` is true and `G.scheduleCallback(plan, K, 'dec:medical-oversight', date, subject)` is accepted. With a follow-up date the item is `waiting`: Today moves on to the next task that waits on nothing, and brings the question back the day the follow-up is due. The three tasks above keep their "usually after" line until she answers.
+
+### Wording
+
+The question and its two answers are unchanged. The app does not decide who may oversee what: the task points her to her state board, her insurer and her adviser.

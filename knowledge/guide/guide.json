@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-12-14.guide.55",
+  "id": "2026-12-14.guide.56",
   "reviewBy": "2027-05-29",
   "moneyExamples": {
     "facial": {
@@ -1155,6 +1155,7 @@
       },
       "why": "Your tax ID and your bank account both ask for the registered business.",
       "after": [
+        "dec:medical-oversight",
         "dec:biz-help",
         "step:biz-name"
       ],
@@ -2284,6 +2285,7 @@
       },
       "tile": "business",
       "after": [
+        "dec:medical-oversight",
         "step:biz-register"
       ],
       "wait": {
@@ -2309,6 +2311,7 @@
       },
       "tile": "business",
       "after": [
+        "dec:medical-oversight",
         "step:biz-register"
       ],
       "wait": {

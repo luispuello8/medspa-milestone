@@ -16,6 +16,31 @@
   },
   "builds": [
     {
+      "build": 285,
+      "date": "2026-12-14",
+      "by": "Claude",
+      "engine": "1.8.61",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Medical oversight is asked first",
+      "review": "founder",
+      "whatsNew": [
+        "If you plan injectables, microneedling or a device, the medical oversight question now comes first in Business and Insurance.",
+        "Register the business and your insurance come after it. You can still do any task early.",
+        "Waiting for an answer? Set a follow-up date and Today moves on to your next task.",
+        "If you offer facials only, nothing changes."
+      ],
+      "known": [
+        "The app does not decide who can oversee your services. It points you to your state board, your insurer and your adviser.",
+        "This build is on the test site only."
+      ],
+      "toTest": [
+        "Start a plan as a nurse with injectables. On My Road, the oversight question is the first task in Business and Insurance.",
+        "Start a plan as an esthetician with facials. There is no oversight question, and the order is the same as before.",
+        "Add microneedling to a facials plan. The oversight question appears."
+      ]
+    },
+    {
       "build": 284,
       "date": "2026-12-14",
       "by": "Claude",

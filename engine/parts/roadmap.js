@@ -93,7 +93,9 @@
   const TARGET = /^[A-Za-z0-9:_-]{1,40}$/;
   // ChatGPT (Sprint 2 branch): every paperwork record and these steps can wait on someone's answer too.
   const FOLLOW_UP = ['step:space-included', 'step:space-landlord', 'step:space-review', 'step:space-zoning', 'step:sup-terms', 'step:room-device',
-    'step:adviser-call', 'step:biz-register', 'step:sup-apply', 'step:fr-cert', 'step:open-test'];
+    'step:adviser-call', 'step:biz-register', 'step:sup-apply', 'step:fr-cert', 'step:open-test',
+    // Build 285: she may be waiting on a board, an insurer or an adviser for this answer. A follow-up date moves Today on.
+    'dec:medical-oversight'];
   const MAX_CALLBACKS = 200, MAX_REPLIES = 250;
   /* Build 178: her account with each supplier (My Suite › Suppliers) is the answer to one question of the first supplier
      account step, per supplier: 'step:sup-apply#account@brand:circadia'. See G.setSupplierAccount. */

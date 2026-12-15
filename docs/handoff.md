@@ -4761,3 +4761,19 @@ The five answer kinds stay (pick, words, money, date, yes or no). Still not appr
 **Open, the founder's decision.** While she stays over her budget, each later change asks once more, because nothing remembers how far over she was at her review. Remembering it is one saved number (plan format 19).
 
 **Next.** Build 285: the medical oversight question first for founders it applies to (finding 06). Then the six older browser walks that fail.
+
+## Build 285: the medical oversight question first (Claude, 2026-12-14)
+
+**The founder's word.** "Prioritize oversight for applicable providers and treatments. Recalculate recommendations when her role or services change. Keep other founders' journeys unaffected. Allow her to continue working on other tasks while awaiting answers." Finding 06 of the product review. Test only.
+
+**What changed.** Engine 1.8.61, guide 56. Plan format stays 18: nothing new is saved. Reference: `docs/contracts/engine-parts.md`, section "Build 285".
+
+- Guide: `step:biz-register`, `comp:malpractice` and `comp:pro-liability` each gain `dec:medical-oversight` in `after`. Nothing else in the guide moved, and the question's words are the same.
+- Engine: `dec:medical-oversight` joins `FOLLOW_UP` in the roadmap part, so the question can take a follow-up date. While it waits, Today offers other work.
+- Replay: nurse with injectables, the question goes from 25th of 41 to 3rd. Esthetician with facials: the same order as before, item for item.
+
+**ChatGPT, for the screens.** No screen file changed. My Road already prints "After: Who confirmed your medical oversight plan?" on the three rows, and the week desk already shows "Set follow-up" for an item with `canFollowUp`. If the choice sheet for this question should offer the follow-up date itself, that is yours.
+
+**Checked.** `npm test` all passing, 7 new in `tests/oversight-285.test.mjs`. Browser walk on the real My Road at 375 and 1280, nurse and esthetician.
+
+**Next for me.** The older browser walks that fail on every recent build: search, one-task-calendar, milestone-answers, milestone-order, connected-home, room-connected, task-fold, and start-page.
