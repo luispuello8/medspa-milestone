@@ -125,6 +125,8 @@ Blocks open with `:::name` and close with `:::` on its own line:
 | --- | --- | --- |
 | `suite-tour` | Answers the app's own tour questions for a suite (wording from the engine) | none |
 | `suite-compare` | Puts in rent, deposit and setup for two suites and compares the cash over 1, 6, 12 or 24 months | `A \| rent \| deposit \| setup`, `B \| ...`, `months \| 6` |
+| `app-steps` | Taps through real pictures of the app, one step at a time (Build 287) | first line `title \| sub-line \| note`, then one line for each step: `picture id \| title \| what happens \| left,top,width,height` (the spot to tap, in percent of the picture; the last step has none). The pictures live in the media manifest. |
+| `facial-basket` | Prices the bottles for two facials as one order, counts a shared bottle once, and copies a price request for her rep (Build 287) | `facials \| first name \| second name`, `budget \| 400`, then `product \| price \| both`, `first` or `second`. Example prices only, never a brand's. |
 
 A new demo, for example "click a vision, build a menu, see the money" for a skincare comparison, is built by Claude from the app's engine and added to this list. Ask for it in the draft's notes.
 

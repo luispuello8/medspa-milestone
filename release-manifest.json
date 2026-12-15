@@ -16,6 +16,33 @@
   },
   "builds": [
     {
+      "build": 287,
+      "date": "2026-12-15",
+      "by": "Claude",
+      "engine": "1.8.62",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Blog 002 is ready to read: skincare lines with no minimum order",
+      "review": "founder",
+      "whatsNew": [
+        "A new guide compares six skincare lines with no opening minimum, and three lines that ask for something first.",
+        "Tap through four real app screens inside the guide.",
+        "Price the bottles for two facials. A bottle used in both is counted once.",
+        "One tap copies a price request for her skincare rep."
+      ],
+      "known": [
+        "The guide is waiting for approval. It shows only as a preview on the test site.",
+        "The app itself did not change.",
+        "The prices in the tool are examples, not any brand's prices."
+      ],
+      "toTest": [
+        "Open the guide and read it on your phone.",
+        "Tap the glowing spot on the app picture three times.",
+        "Change a price, tap a facial on or off, and watch the two totals.",
+        "Tap Copy my list for my rep, then paste it in a note."
+      ]
+    },
+    {
       "build": 286,
       "date": "2026-12-15",
       "by": "Claude",

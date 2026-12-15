@@ -164,6 +164,7 @@ into this list.
 
 ## Log
 
+- 2026-12-15, Claude: Build 287 on test (engine, guide and plan format unchanged). Decision Library only: Blog 002 from ChatGPT's draft, status `review`, with two new demos (`app-steps`, `facial-basket`) and tables of sentences. Shared files touched: guides-core.mjs, guides-demos.mjs, guides-page.mjs (one line), guides.js, guides.css. No app file changed. No file holds.
 - 2026-12-15, Claude: Build 286 on test (engine 1.8.62, guide 56, **plan format 19**). Approved by the founder for the test site: Money remembers how far over budget she was when she reviewed. `G.reviewMoney` takes a fifth argument, `review.over`; any screen that marks her numbers reviewed passes it. `save()` in companion.js calls `G.settleReview`. Shared files touched: companion.js (one line), companion.html (version marks). No file holds.
 - 2026-12-15, Claude: tests only, no build number and no deploy. Eleven browser walks and the shared `lib/road.cjs` helper follow the current screens. 26 of the 69 walks still look for replaced screens; the list is at the end of the handoff. Run walks one at a time. No app file changed. No file holds.
 - 2026-12-14, Claude: Build 285 on test (engine 1.8.61, guide 56, plan format still 18). Review finding 06, approved by the founder: the medical oversight question first for founders it applies to. Shared files touched: guide.json (three `after` lines), companion.html (engine version marks), engine-parts.md (section "Build 285"). `dec:medical-oversight` can take a follow-up date (`FOLLOW_UP`). No screen file changed.

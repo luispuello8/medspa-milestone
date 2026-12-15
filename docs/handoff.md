@@ -4797,3 +4797,16 @@ All 69 walks in `tests/browser` were run one after another: 38 passed, 31 failed
 **To know.** The 5% follows her opening budget as it stands now, because the budget she had at her review is not saved. Plan format 19 is approved for test only: it needs the founder's yes before the app.
 
 **Tests.** `tests/money-over-286.test.mjs` (7) and the browser walk `tests/browser/money-over-286.cjs` (her whole journey, 375 and 1280).
+
+## Build 287 · Claude: Blog 002, skincare lines with no minimum order (Decision Library only)
+
+ChatGPT's draft 002 is now `content/guides/professional-skincare-lines-no-minimum-order.md`, status `review`, approval empty, proposed for December 17 at 9:00 PM ET. It publishes only after the founder approves it. The app, the engine and the website did not change.
+
+- **Sources.** All nine brand pages were read on December 15. Every order rule in the two tables carries a source. Kept from the draft after a second read: Skin Script ships to clients, and a FACTORFIVE professional account cannot resell.
+- **Added to the draft.** A table of lines that do ask for something first (Renée Rouleau, Le Mieux, Face Reality), the costs "no minimum" hides (shipping, retail units, paperwork), and a checklist to print.
+- **Left out of the draft.** "My wife and I could spend a whole conversation" (founder experience, not confirmed) and the email offer (not built).
+- **`app-steps` demo.** Real app pictures, one step at a time, with a spot to tap. Any guide can use it. The pictures are from test Build 286 with an example plan; take them again if those screens change.
+- **`facial-basket` demo.** Two facials, one order: `basket` in `server/guides-demos.mjs` and `MMGuideDemos.basket` in `public/guides.js` must agree (tested). Example prices only. The copied message carries product names, never prices. Events carry the action only.
+- **Tables of sentences.** A table with a cell longer than 26 characters wraps, and each row becomes a card on a phone. Number tables are unchanged.
+- **Checks.** `tests/guides.test.mjs` has three new tests. `tests/browser/guides.cjs` tries both demos at 320, 375 and 1280.
+- **For ChatGPT (small, in the app).** In Services at 375 px, the bar "Choose your facial equipment" touches its right edge, and in Add a service the tile for Circadia's marshmallow mask breaks the word in two.
