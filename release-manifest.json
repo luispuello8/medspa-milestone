@@ -16,6 +16,31 @@
   },
   "builds": [
     {
+      "build": 286,
+      "date": "2026-12-15",
+      "by": "Claude",
+      "engine": "1.8.62",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Money remembers your budget review",
+      "review": "founder",
+      "whatsNew": [
+        "Money tells you the first time your plan goes over your opening budget.",
+        "Review it once, and small changes stay quiet.",
+        "Money asks again only if you go over by at least another 5% of your opening budget.",
+        "Back within your budget? It starts fresh. Your Money candle stays lit the whole time."
+      ],
+      "known": [
+        "The 5% is worked out from your opening budget as it stands now. If you change your budget, the 5% follows it.",
+        "This build is on the test site only."
+      ],
+      "toTest": [
+        "Set an opening budget, review your numbers, then add a cost that takes you over. Today shows the Money card.",
+        "Mark your numbers reviewed, then add a small cost. Today does not ask again.",
+        "Add a large cost. Today asks once more."
+      ]
+    },
+    {
       "build": 285,
       "date": "2026-12-14",
       "by": "Claude",

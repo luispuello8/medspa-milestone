@@ -467,7 +467,7 @@ test('a record with no words of its own uses the default sheet', () => {
 test('nothing new is saved: every tap is a write the engine already had', () => {
   const part = G.parts().find(x => x.id === 'sheet');
   assert.deepEqual([part.saves, part.commands, part.functions, part.gives], [false, [], ['sheetSave'], ['sheet']]);
-  assert.equal(G.FORMAT, 18, 'no new plan format from this part (18 is the saved task answers and renewals, Build 281)');
+  assert.equal(G.FORMAT, 19, 'no new plan format from this part (19 is the amount over budget at her Money review, Build 286)');
   let p = sample();
   p = tap(p, 'step:biz-name', { answer: 'yes', fields: { name: 'Willow Aesthetics' } });
   p = tap(p, 'step:room-measure', { answer: 'yes', fields: { size: '10 ft by 12 ft' } });

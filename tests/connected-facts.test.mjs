@@ -181,7 +181,7 @@ test('her own words stay on her device; ids, numbers, days and yes or no may lea
 
 test('plan format 18 only once she saves a task answer here or a renewal; an older engine leaves such a plan alone', () => {
   const p = lockedMenu();
-  assert.equal(G.FORMAT, 18);
+  assert.equal(G.FORMAT, 19);
   assert.ok(p.v < 18);
   assert.ok(save(p, BUY, 'yearly-price', 24).v < 18, 'a quote was always kept');
   assert.ok(save(p, BUY, 'first-payment', 12).v < 18, 'so was a payment');
@@ -190,8 +190,8 @@ test('plan format 18 only once she saves a task answer here or a renewal; an old
   assert.equal(save(p, BUY, 'renews-on', '2027-12-14').v, 18);
   assert.equal(G.addTaskRecord(p, K, PRO, 'a').v, 18);
   assert.equal(save(save(p, BUY, 'own-login', true), BUY, 'own-login', '').v, p.v, 'and back when she takes it away');
-  assert.equal(G.newer({ ...save(p, BUY, 'own-login', true), v: 19 }), true);
-  const later = { ...save(p, BUY, 'own-login', true), v: 19 };
+  assert.equal(G.newer({ ...save(p, BUY, 'own-login', true), v: G.FORMAT + 1 }), true);
+  const later = { ...save(p, BUY, 'own-login', true), v: G.FORMAT + 1 };
   same(G.saveTaskFact(later, K, BUY, 'auto-renew', true, D), later);
 });
 

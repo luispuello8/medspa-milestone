@@ -147,7 +147,7 @@ Something on her opening list (`need:<id>`) is still bought, quoted and paid wit
 | `visit.range` | `{ low, high }`, each `{ treatmentId, name, leaves, visitsPerMonth, visitsPerWeek }`. Break-even if every visit were the treatment that leaves least, and most. `null` until supplies and fixed costs are known |
 | `visit.mix` | `null` until she gives expected sales; then `{ from, sales[], revenue, visits, perVisit, supplies, leaves, breakEvenPerMonth, breakEvenPerWeek, missing[] }` |
 | `visit.sharpen[]` | What would narrow the answer, most useful first: `{ kind, ref, label }`, kind `fixed-cost`, `supply-cost`, `no-margin` or `mix` |
-| `review` | `{ rev, reviewedOn, current, reviewed, changed, over, stale, canReview, paused, message }`. `rev` names her numbers as they stand. Since Build 284 one review is enough: see the section "Build 284" |
+| `review` | `{ rev, reviewedOn, current, reviewed, changed, over, acknowledged, stale, settled, canReview, paused, message }`. `rev` names her numbers as they stand. Since Build 284 one review is enough: see the sections "Build 284" and "Build 286" |
 
 **One visit she is still pricing: `G.visitPreview` (1.8.16, Build 105, the founder's Add a service mockups, December 4).** `G.visitPreview(input, { service: 'skin', amount: 95, minutes: 60, offering })` gives `{ state, perVisit, supplies, leaves, perHour }`. `amount` is her price for one visit, typed by her (a price is never suggested); `offering` is given when she edits a saved treatment. `state` is `no-price`, `no-supplies` (no figure of hers and no researched example: no number) or `ready`. `supplies` is `{ amount, from }`, `from` `yours` (her figure for that treatment), `earlier-entry` (the per-visit figure she gave the earlier simulator) or `estimate` (a researched example from `moneyExamples`, with `label`, `note`, `sourceUrl` and `checkedOn`; a screen writes est. and names the source). `leaves` is `perVisit` minus supplies; `perHour` is `leaves` over her minutes, null without minutes. It reads `money.supplyBasis` `{ earlier, own, byService }` (today `byService` has only `skin`). Nothing is saved.
 
@@ -159,7 +159,8 @@ Something on her opening list (`need:<id>`) is still bought, quoted and paid wit
 | --- | --- |
 | `G.setVisitMix(plan, K, { 'off:1': 8, 'off:2': 2 })` | The sales she expects in a month. The whole mix is replaced at once. `{}` goes back to the range |
 | `G.setSupplyCost(plan, K, offeringId, dollars)` | What one visit of a treatment uses up. Zero is an answer; empty takes it away |
-| `G.reviewMoney(plan, K, g.money.review.rev, asOf)` | "I have reviewed my opening numbers". Pass back the `rev` she was shown |
+| `G.reviewMoney(plan, K, g.money.review.rev, asOf, g.money.review.over)` | "I have reviewed my opening numbers". Pass back the `rev` and the dollars over budget she was shown |
+| `G.settleReview(input)` | Run on every save: once she is back within her budget, forgets the amount she acknowledged. Returns the same plan when there is nothing to do. It uses `G.forgetReviewOver(plan, K)`; a screen never calls that one itself |
 
 ### 3.3 `roadmap`: everything she has to do
 
@@ -1271,3 +1272,21 @@ It is a heads up, **never a lock**: she can register or insure first, and the ro
 ### Wording
 
 The question and its two answers are unchanged. The app does not decide who may oversee what: the task points her to her state board, her insurer and her adviser.
+
+## Build 286: Money remembers how far over she was
+
+Build 286 uses engine 1.8.62, guide 56 and plan format 19. The founder's decision, December 15, 2026, for the test site.
+
+| Her plan | What Money does |
+| --- | --- |
+| Goes over her opening budget for the first time since her review | The Money card is on Today (`stale`) |
+| She marks her numbers reviewed | The dollars over are saved as `ext.visit.review.over`. Today lets go |
+| Still over, and by less than another 5% of her opening budget | The quiet note in Money. Nothing on Today |
+| Over by at least another 5% since that review | Today asks once more. That review becomes the new mark |
+| Within her budget again, or no budget | `settled`. `G.settleReview` forgets the amount, so the next time counts as the first |
+
+The candle is lit in every row. The 5% is `ASK_AGAIN` in `engine/parts/profits.js`, taken from `plan.capital` as it stands. Her budget at the time of the review is not saved, so a budget she edits moves the 5% with it.
+
+**Saved data.** One number, only when she was over at her review. A plan is level 19 only while that number is kept; every other plan keeps its level. A review saved by Build 284 or 285 has no amount: her next change while over asks once, and that review keeps it.
+
+A guide is read without writing, so the app clears the amount: `save()` in `public/companion.js` calls `G.settleReview(engineInput())` on every save. A new way to save her plan must call it too.

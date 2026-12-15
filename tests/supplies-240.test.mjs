@@ -41,7 +41,7 @@ test('the suggestions are ChatGPT\'s fourteen, with its names and pictures, and 
 test('a tick and a set-aside are saved as ids only, and the plan is level 16 only while it holds one', () => {
   let p = lockedMenu();
   const before = p.v;
-  assert.equal(G.FORMAT, 18);
+  assert.equal(G.FORMAT, 19);
   assert.ok(before < 16 && slice(p) === undefined, 'a plan with no ticks has no slice and keeps its level');
   assert.deepEqual([list(p).total, list(p).have, list(p).hidden, list(p).covered], [14, 0, [], []]);
   p = G.setSupplyHave(p, K, COTTON, true);

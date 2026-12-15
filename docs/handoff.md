@@ -4787,3 +4787,13 @@ All 69 walks in `tests/browser` were run one after another: 38 passed, 31 failed
 **Not a failure.** opening-guide failed once in the full run (a slow click) and passes alone, four runs of four. Run walks with no other browser open: one-task-calendar and add-a-service also failed once that way.
 
 **Still failing (26).** audit-fixes, build-179, build-181, build-182, build-183, callback-log, candle-00-flow, filter-standard, guides, home-stairs, menu-to-first-week, milestone-foundation, money-first-estimate, opening-inventory, opening-money, room-guidance, services-way-back, suite-172, suite-provides-spot, suite-record, suppliers-178, task-safety-money, task-sheets, today-final, today-swap, week-desk. Every one stops at the same first error on Build 283, so Builds 284 and 285 did not cause them. The first errors seen are old screens or names (My Suite's three parts, the week strip, eight Foundation questions). A walk stops at its first error, so what comes after it has not been checked.
+
+## Build 286: Money remembers how far over she was (Claude, 2026-12-15)
+
+**Approved by the founder for the test site only:** alert her when she first exceeds her opening budget; once acknowledged, keep smaller changes quiet; alert again only if the overage grows by another 5% of her opening budget; reset when she is back within it; keep the Money candle lit; preserve saved plans.
+
+**What changed.** Engine 1.8.62, guide 56, plan format 19 (one number, `ext.visit.review.over`). Reference: `docs/contracts/engine-parts.md`, section "Build 286". Screens look the same; the three places that mark her numbers reviewed pass the amount along.
+
+**To know.** The 5% follows her opening budget as it stands now, because the budget she had at her review is not saved. Plan format 19 is approved for test only: it needs the founder's yes before the app.
+
+**Tests.** `tests/money-over-286.test.mjs` (7) and the browser walk `tests/browser/money-over-286.cjs` (her whole journey, 375 and 1280).

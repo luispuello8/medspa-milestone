@@ -442,7 +442,7 @@ test('before her list is started the sheet shows it as it will be, and her first
 test('nothing new is saved: every tap is a write the engine already had', () => {
   const part = G.parts().find(x => x.id === 'sheet');
   assert.deepEqual([part.saves, part.commands, part.functions, part.gives], [false, [], ['sheetSave'], ['sheet']]);
-  assert.equal(G.FORMAT, 18, 'no new plan format from this part (18 is the saved task answers and renewals, Build 281)');
+  assert.equal(G.FORMAT, 19, 'no new plan format from this part (19 is the amount over budget at her Money review, Build 286)');
   let p = started();
   p = tap(p, 'step:room-own', { row: WARMER, on: true });
   p = tap(p, 'step:room-own', { row: WARMER, fields: { spot: 'Hall closet' } });

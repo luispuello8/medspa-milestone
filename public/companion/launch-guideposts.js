@@ -31,7 +31,7 @@
     if (!ui.host.canWrite() || !ui.profitsSynced()) return;
     const review=ui.guide().money.review;
     if(!review.current && !review.canReview)return;
-    if (!review.current)ui.host.change(p=>ui.G.reviewMoney(p,ui.K,review.rev,ui.host.today()),true);
+    if (!review.current)ui.host.change(p=>ui.G.reviewMoney(p,ui.K,review.rev,ui.host.today(),review.over),true);
     ui.openLaunchTile('');
   };
 

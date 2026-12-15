@@ -71,7 +71,7 @@ test('nothing saved changes: the same plan, read a new way', () => {
   const p = G.setComply(lockedMenu(), K, 'comp:pro-liability', 'onfile', PAST), before = JSON.stringify(p);
   build(p);
   assert.equal(JSON.stringify(p), before);
-  assert.equal(G.FORMAT, 18);
+  assert.equal(G.FORMAT, 19);
 });
 
 test('the guide is checked: a choice may only name a task that exists, and the order never goes round', () => {

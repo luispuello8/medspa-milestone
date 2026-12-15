@@ -411,21 +411,36 @@
   /* Build 284 (the founder, December 14): is her plan over her opening budget? The total is the one the To open tab
      shows her (her amounts and the sourced estimates), else the ledger's known costs. `over` is the dollars past her
      budget, 0 when she is within it or has not given one. `stale` is the one case where Money asks for her again:
-     her numbers moved since her review AND the plan is over her budget. Reviewing again settles it. */
+     her numbers moved since her review AND the plan is over her budget. Reviewing again settles it.
+     Build 286 (the founder, December 15): her review keeps how far over she was (`acknowledged`). After that Money
+     asks again only when she is over by at least another 5% of her opening budget. Smaller changes are the quiet note.
+     `settled` says she is within her budget again while that amount is still kept: G.settleReview forgets it, so the
+     next time she goes over counts as the first. */
+  const ASK_AGAIN = 0.05;
   function budgetCheck(guide, t) {
     const money = guide.money, review = money && money.review;
     if (!review) return;
     const board = t.obj(t.obj(money.board).setup), total = typeof board.total === 'number' ? board.total : t.obj(money.setup).total;
     review.over = typeof money.capital === 'number' && typeof total === 'number' && total > money.capital ? t.cents(total - money.capital) : 0;
-    review.stale = !!review.changed && review.over > 0;
+    const seen = review.acknowledged, grew = seen === null ? review.over : t.cents(review.over - seen);
+    review.stale = !!review.changed && review.over > 0 && grew > 0 && (seen === null || grew >= t.cents(money.capital * ASK_AGAIN));
+    review.settled = seen !== null && review.over === 0;
+  }
+  /* Called by the app each time her plan is saved: G.settleReview(input) returns her plan, the same object unless she
+     is back within her budget and the amount she acknowledged can be forgotten. */
+  function settleReview(input) {
+    const raw = input && input.progress, kept = raw && raw.ext && raw.ext.visit && raw.ext.visit.review;
+    if (!kept || !kept.over || G.newer(raw)) return raw;
+    const money = G.build(input).money;
+    return money && money.review && money.review.settled ? G.forgetReviewOver(raw, input.knowledge) : raw;
   }
 
   G.extend({
     id: 'profits',
     needs: ['ledger', 'visit', 'roadmap'],
-    gives: ['money.board'],   // and it finishes money.review (`over`, `stale`), which the visit part gives
+    gives: ['money.board'],   // and it finishes money.review (`over`, `stale`, `settled`), which the visit part gives
     read: (c, guide, t) => { read(c, guide, t); budgetCheck(guide, t); },
     questions: { menuPayback: menuPayback, profits: profits, calendarProfits: calendarProfits },
-    functions: { saveProfits: saveProfits, unownNeed: unownNeed }
+    functions: { saveProfits: saveProfits, unownNeed: unownNeed, settleReview: settleReview }
   });
 });

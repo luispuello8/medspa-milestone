@@ -258,7 +258,7 @@
          btn('Mix', function () { var x = ask('Sales a month, as off:1=2, off:2=1, off:3=1. Empty goes back to the range.', v.mix ? v.mix.sales.map(function (s) { return s.id + '=' + s.sales; }).join(', ') : ''); if (x === undefined) return; var mix = {}; x.split(',').forEach(function (part) { var kv = part.split('='); if (kv.length === 2) mix[kv[0].trim()] = Number(kv[1]); }); change(function (p) { return G.setVisitMix(p, K, mix); }); })]));
     }
     var r = m.review;
-    kids.push(row([text('t', r.current ? 'Reviewed on ' + r.reviewedOn : r.stale ? 'Over her budget since her review' : r.changed ? 'Updated since her review on ' + r.reviewedOn : 'Not reviewed'), text('s', 'rev ' + r.rev)], [r.canReview && !r.current ? btn('I reviewed my numbers', function () { change(function (p) { return G.reviewMoney(p, K, r.rev, d); }); }, 'small go') : null]));
+    kids.push(row([text('t', r.current ? 'Reviewed on ' + r.reviewedOn : r.stale ? 'Over her budget since her review' : r.changed ? 'Updated since her review on ' + r.reviewedOn : 'Not reviewed'), text('s', 'rev ' + r.rev)], [r.canReview && !r.current ? btn('I reviewed my numbers', function () { change(function (p) { return G.reviewMoney(p, K, r.rev, d, r.over); }); }, 'small go') : null]));
     return section('money', 'Money', sum(m.setup) + ' to open', kids);
   }
 

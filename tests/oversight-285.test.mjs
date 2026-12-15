@@ -79,7 +79,7 @@ test('her answer frees the tasks that came after it', () => {
 });
 
 test('nothing saved changes, and the guide is still valid', () => {
-  assert.equal(G.FORMAT, 18);
+  assert.equal(G.FORMAT, 19);
   assert.deepEqual(G.validateKnowledge(K).errors, []);
   assert.deepEqual(JSON.stringify(lockedMenu()), JSON.stringify(lockedMenu()));
 });

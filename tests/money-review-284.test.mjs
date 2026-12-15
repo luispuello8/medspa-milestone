@@ -64,7 +64,8 @@ test('Money comes back to Today when her plan goes over her opening budget, once
   const after = build(p);
   assert.ok(after.money.review.over > 0);
   assert.deepEqual([after.money.review.current, after.money.review.stale, after.homeJourney.attention, money(after).note], [true, false, null, 'reviewed']);
-  // Known limit: nothing remembers how far over she was, so while she is over, a further change asks again.
+  // This review was saved without the amount (as Builds 284 and 285 did), so her next change asks. Build 286 keeps the
+  // amount and stays quiet: tests/money-over-286.test.mjs.
   assert.equal(build(G.setCost(p, K, 'cost:rent', RENT, D)).money.review.stale, true);
   // Back within her budget, later changes are notes again.
   p = G.setCapital(p, budget + 10000, D);
@@ -82,7 +83,7 @@ test('a budget she lowers below her plan counts as going over', () => {
 
 test('nothing new is saved, and a review saved by an older build still lights the candle', () => {
   const p = review(G.setCapital(lockedMenu(), 50000, D));
-  assert.equal(G.FORMAT, 18);
+  assert.equal(G.FORMAT, 19);
   assert.deepEqual(Object.keys(p.ext.visit.review).sort(), ['on', 'rev']);
   // A review whose rev no longer names today's numbers (any plan reviewed before this build, then changed).
   const old = clone(p); old.ext.visit.review = { on: G.addDays(D, -20), rev: 'deadbeef' };

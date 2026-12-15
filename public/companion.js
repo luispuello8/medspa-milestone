@@ -175,6 +175,7 @@
   function save(quiet) {
     if (outdated()) return;
     if(state.guide?.vision?.savedOn || state.guide?.ext?.inventory)state.guide=G.syncOpeningInventory(engineInput());
+    state.guide = G.settleReview(engineInput()); // Build 286: back within her budget, what she acknowledged is forgotten
     try {
       if (real) { var p = readPlan(); if (p) { p.work.guide = state.guide; p.work.sim = state.sim; p.work.inventory = state.inventory; p.work.team = state.team; localStorage.setItem(PLAN_KEY, JSON.stringify(named(p))); } else volatile = true; }
       else localStorage.setItem(SAMPLE_KEY, JSON.stringify(state));

@@ -1278,11 +1278,13 @@
    WHAT IT GIVES
      guide.money.visit    the projection: state, treatments, excluded, fixedMonthly, range, mix, sharpen
      guide.money.review   her one review of her numbers (what lights Candle 03), and what has happened since:
-                          { rev, reviewedOn, current, reviewed, changed, over, stale, canReview, paused, message }.
+                          { rev, reviewedOn, current, reviewed, changed, over, acknowledged, stale, settled, canReview, paused, message }.
                           Build 284 (the founder, December 14): she reviews once and the candle stays lit.
                           `reviewed` she has reviewed, `current` nothing has moved since, `changed` something has
                           (a quiet note, never a task). `over` and `stale` are finished by the profits part, which
                           knows her To open total: `stale` is the one time Money asks for her again.
+                          Build 286: `acknowledged` is how far over her budget she was when she reviewed (saved as
+                          `over` on the review, plan format 19), or null. Smaller changes after that stay quiet.
      G.visitProjection(input, { perWeek })   her month at a chosen number of visits a week (the slider)
      G.visitPreview(input, { service, amount, minutes, offering })   while she types a price in My Menu: what one
                           visit would leave after its supplies, and per hour (1.8.16, Build 105). Nothing is saved.
@@ -1371,7 +1373,12 @@
     if (Object.keys(mix).length) {out.mix = mix; if(raw.period==='week')out.period='week';}
     if (Object.keys(supplies).length) out.supplies = supplies;
     const review = t.obj(r.review);
-    if (t.isDate(review.on) && typeof review.rev === 'string' && /^[a-f0-9]{8}$/.test(review.rev)) out.review = { on: review.on, rev: review.rev };
+    if (t.isDate(review.on) && typeof review.rev === 'string' && /^[a-f0-9]{8}$/.test(review.rev)) {
+      out.review = { on: review.on, rev: review.rev };
+      // Build 286: dollars over her opening budget at this review. Kept only when she was over.
+      const over = t.amount(review.over);
+      if (over !== null && over > 0) out.review.over = over;
+    }
     return Object.keys(out).length ? out : null;
   }
 
@@ -1590,7 +1597,8 @@
     /* Her review of her numbers. `rev` names the numbers as they stand; she reviews that rev. Opening a screen never
        reviews anything. Build 284: one review is enough. A later change is `changed`, a quiet note in Money; it is no
        longer a task. Money asks for her again (`stale`) only when her plan is also over her opening budget, which the
-       profits part works out once the To open total is known. Nothing new is saved: the record is still { on, rev }. */
+       profits part works out once the To open total is known. Build 286: the record also keeps how far over she was
+       ({ on, rev, over }), so once she has seen it Money stays quiet until it grows enough to matter. */
     const setup = t.obj(money.setup), done = t.obj(slice.review);
     const revOf = v => fingerprint([setup.total, setup.unknown, monthly.total, monthly.unknown, money.capital, v.state, v.treatments.map(x => [x.id, x.amount, x.visits, x.supplies]), v.mix ? v.mix.sales.map(x => [x.id, x.sales]) : null]);
     // A finished menu she has reopened: the projection is paused and her review is read against the menu as locked.
@@ -1606,7 +1614,7 @@
     const something = knownContribution || t.arr(setup.groups).some(g => g.lines.some(hasNumber)) || fixedLines.some(hasNumber) || typeof money.capital === 'number';
     const current = something && done.rev === rev;
     const reviewed = something && !!done.rev, changed = reviewed && done.rev !== rev;
-    money.review = { rev: rev, reviewedOn: done.on || '', current: current, reviewed: reviewed, changed: changed, over: 0, stale: false, canReview: something && !paused,
+    money.review = { rev: rev, reviewedOn: done.on || '', current: current, reviewed: reviewed, changed: changed, over: 0, acknowledged: reviewed && typeof done.over === 'number' ? done.over : null, stale: false, settled: false, canReview: something && !paused,
       paused: paused, message: paused && !current ? MESSAGES.paused : '' };
   }
 
@@ -1621,9 +1629,13 @@
       if (!OFFER_ID.test(String(offeringId))) return;
       if (a === null) delete supplies[offeringId]; else supplies[offeringId] = a;
     },
-    /* She looked at her numbers: G.reviewMoney(plan, K, guide.money.review.rev, asOf). The screen passes back the
-       rev it showed her, so a review is always of the numbers she actually saw. */
-    reviewMoney(ctx, rev, asOf) { if (ctx.tools.isDate(asOf)) ctx.slice.review = { on: asOf, rev: rev }; }
+    /* She looked at her numbers: G.reviewMoney(plan, K, guide.money.review.rev, asOf, guide.money.review.over). The
+       screen passes back the rev and the dollars over budget it showed her, so a review is always of the numbers she
+       actually saw. `over` is kept only when she is over (Build 286). */
+    reviewMoney(ctx, rev, asOf, over) { if (ctx.tools.isDate(asOf)) ctx.slice.review = { on: asOf, rev: rev, over: over }; },
+    /* Her plan is within her budget again: what she had acknowledged is forgotten, her review is not (Build 286).
+       Called through G.settleReview (the profits part). */
+    forgetReviewOver(ctx) { if (ctx.slice.review) delete ctx.slice.review.over; }
   };
 
   /* Her month at a chosen number of visits a week: G.visitProjection(input, { perWeek: 5 }).
@@ -3300,22 +3312,37 @@
   /* Build 284 (the founder, December 14): is her plan over her opening budget? The total is the one the To open tab
      shows her (her amounts and the sourced estimates), else the ledger's known costs. `over` is the dollars past her
      budget, 0 when she is within it or has not given one. `stale` is the one case where Money asks for her again:
-     her numbers moved since her review AND the plan is over her budget. Reviewing again settles it. */
+     her numbers moved since her review AND the plan is over her budget. Reviewing again settles it.
+     Build 286 (the founder, December 15): her review keeps how far over she was (`acknowledged`). After that Money
+     asks again only when she is over by at least another 5% of her opening budget. Smaller changes are the quiet note.
+     `settled` says she is within her budget again while that amount is still kept: G.settleReview forgets it, so the
+     next time she goes over counts as the first. */
+  const ASK_AGAIN = 0.05;
   function budgetCheck(guide, t) {
     const money = guide.money, review = money && money.review;
     if (!review) return;
     const board = t.obj(t.obj(money.board).setup), total = typeof board.total === 'number' ? board.total : t.obj(money.setup).total;
     review.over = typeof money.capital === 'number' && typeof total === 'number' && total > money.capital ? t.cents(total - money.capital) : 0;
-    review.stale = !!review.changed && review.over > 0;
+    const seen = review.acknowledged, grew = seen === null ? review.over : t.cents(review.over - seen);
+    review.stale = !!review.changed && review.over > 0 && grew > 0 && (seen === null || grew >= t.cents(money.capital * ASK_AGAIN));
+    review.settled = seen !== null && review.over === 0;
+  }
+  /* Called by the app each time her plan is saved: G.settleReview(input) returns her plan, the same object unless she
+     is back within her budget and the amount she acknowledged can be forgotten. */
+  function settleReview(input) {
+    const raw = input && input.progress, kept = raw && raw.ext && raw.ext.visit && raw.ext.visit.review;
+    if (!kept || !kept.over || G.newer(raw)) return raw;
+    const money = G.build(input).money;
+    return money && money.review && money.review.settled ? G.forgetReviewOver(raw, input.knowledge) : raw;
   }
 
   G.extend({
     id: 'profits',
     needs: ['ledger', 'visit', 'roadmap'],
-    gives: ['money.board'],   // and it finishes money.review (`over`, `stale`), which the visit part gives
+    gives: ['money.board'],   // and it finishes money.review (`over`, `stale`, `settled`), which the visit part gives
     read: (c, guide, t) => { read(c, guide, t); budgetCheck(guide, t); },
     questions: { menuPayback: menuPayback, profits: profits, calendarProfits: calendarProfits },
-    functions: { saveProfits: saveProfits, unownNeed: unownNeed }
+    functions: { saveProfits: saveProfits, unownNeed: unownNeed, settleReview: settleReview }
   });
 });
 
