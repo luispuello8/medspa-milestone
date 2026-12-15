@@ -16,6 +16,26 @@
   },
   "builds": [
     {
+      "build": 289,
+      "date": "2026-12-15",
+      "by": "Claude",
+      "engine": "1.8.62",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Blog 003: the founder story",
+      "review": "founder",
+      "whatsNew": [
+        "The founder story opens by itself on December 15 at 8:00 PM Eastern.",
+        "Four real app screens you can tap through: vision, menu, money, next step."
+      ],
+      "known": [
+        "The app itself did not change."
+      ],
+      "toTest": [
+        "After 8 PM, open the Guides page and read the story on your phone."
+      ]
+    },
+    {
       "build": 288,
       "date": "2026-12-15",
       "by": "Claude",

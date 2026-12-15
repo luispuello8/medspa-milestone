@@ -172,5 +172,110 @@
       }
     ],
     "file": "images/guides/app-money-skincare-opening-order-750.webp"
+  },
+  "app-my-service-vision": {
+    "original": "content/media/originals/app-my-service-vision.png",
+    "type": "app-screenshot",
+    "source": "Medspa Milestone app, test Build 288, example plan",
+    "rights": "owned",
+    "approved": true,
+    "alt": "Medspa Milestone screen called My service vision, with facials and the products picked for them",
+    "caption": "Pick what you want to offer.",
+    "credit": "",
+    "entities": [
+      "service vision",
+      "Medspa Milestone app"
+    ],
+    "added": "2026-12-15",
+    "width": 750,
+    "height": 1520,
+    "variants": [
+      {
+        "w": 480,
+        "file": "images/guides/app-my-service-vision-480.webp",
+        "bytes": 36452
+      },
+      {
+        "w": 640,
+        "file": "images/guides/app-my-service-vision-640.webp",
+        "bytes": 50104
+      },
+      {
+        "w": 750,
+        "file": "images/guides/app-my-service-vision-750.webp",
+        "bytes": 62304
+      }
+    ],
+    "file": "images/guides/app-my-service-vision-750.webp"
+  },
+  "app-my-menu-two-facials": {
+    "original": "content/media/originals/app-my-menu-two-facials.png",
+    "type": "app-screenshot",
+    "source": "Medspa Milestone app, test Build 288, example plan",
+    "rights": "owned",
+    "approved": true,
+    "alt": "Medspa Milestone treatment menu with a hydro facial at $165 and a signature facial at $95",
+    "caption": "Give each service a price and a time.",
+    "credit": "",
+    "entities": [
+      "treatment menu",
+      "Medspa Milestone app"
+    ],
+    "added": "2026-12-15",
+    "width": 750,
+    "height": 1520,
+    "variants": [
+      {
+        "w": 480,
+        "file": "images/guides/app-my-menu-two-facials-480.webp",
+        "bytes": 29118
+      },
+      {
+        "w": 640,
+        "file": "images/guides/app-my-menu-two-facials-640.webp",
+        "bytes": 39792
+      },
+      {
+        "w": 750,
+        "file": "images/guides/app-my-menu-two-facials-750.webp",
+        "bytes": 50338
+      }
+    ],
+    "file": "images/guides/app-my-menu-two-facials-750.webp"
+  },
+  "app-today-next-step": {
+    "original": "content/media/originals/app-today-next-step.png",
+    "type": "app-screenshot",
+    "source": "Medspa Milestone app, test Build 288, example plan",
+    "rights": "owned",
+    "approved": true,
+    "alt": "Medspa Milestone Today tab with one card that says See what opening will cost",
+    "caption": "One card shows the next step.",
+    "credit": "",
+    "entities": [
+      "opening plan",
+      "Medspa Milestone app"
+    ],
+    "added": "2026-12-15",
+    "width": 750,
+    "height": 1520,
+    "variants": [
+      {
+        "w": 480,
+        "file": "images/guides/app-today-next-step-480.webp",
+        "bytes": 31494
+      },
+      {
+        "w": 640,
+        "file": "images/guides/app-today-next-step-640.webp",
+        "bytes": 42940
+      },
+      {
+        "w": 750,
+        "file": "images/guides/app-today-next-step-750.webp",
+        "bytes": 53760
+      }
+    ],
+    "file": "images/guides/app-today-next-step-750.webp"
   }
 }

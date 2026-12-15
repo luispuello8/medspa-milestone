@@ -4816,3 +4816,7 @@ ChatGPT's draft 002 is now `content/guides/professional-skincare-lines-no-minimu
 The founder approved it on December 15. The guide opens by its own time, with no deploy that night.
 
 The website is published as **Build 280 plus the guide files only** (`content/guides`, `content/media`, `server/guides-*.mjs`, `public/guides.*`, `public/images/guides`). Builds 281 to 286 are approved for the test site only, so none of their app, engine or /start files go with it.
+
+## Build 289 · Claude: Blog 003, the founder story
+
+Written from the founder's own words on December 15 and the original letter in Drive. Approved by the founder for December 15 at 8:00 PM ET. It makes no vendor, price or legal claim, so it has no source list. The only outside facts are the founder's own (two openings, a lease exit of about $6,000). The website gets the guide files only, the same way as Build 288.
