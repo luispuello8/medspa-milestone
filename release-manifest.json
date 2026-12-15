@@ -16,6 +16,28 @@
   },
   "builds": [
     {
+      "build": 291,
+      "date": "2026-12-15",
+      "by": "Claude",
+      "engine": "1.8.62",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Blogs that lead to each other and to the app",
+      "review": "founder",
+      "whatsNew": [
+        "Blogs 004 and 005 each show one real app screen, with a button to the matching part of the sales page.",
+        "The blogs link to each other. A link to a blog that isn't open yet turns on by itself when it opens.",
+        "Sources are linked by name inside the sentences."
+      ],
+      "known": [
+        "Blogs 004 and 005 wait for the founder's yes. They are not on the website.",
+        "The app itself did not change."
+      ],
+      "toTest": [
+        "On your phone, read both blogs and tap the button under each app picture."
+      ]
+    },
+    {
       "build": 290,
       "date": "2026-12-15",
       "by": "Claude",

@@ -43,7 +43,7 @@
       "url": "https://faculty.law.harvard.edu/joseph-singer/?p=763",
       "title": "State courts disagree about whether commercial landlords have a duty to mitigate damages",
       "publisher": "Joseph William Singer, Harvard Law School",
-      "type": "article",
+      "type": "professional",
       "claim": "Courts do not agree on whether a commercial landlord must try to find a new tenant. Massachusetts courts do not apply that rule to commercial leases. A Colorado court did in 2023.",
       "verified": "2026-12-15",
       "status": "verified"
@@ -53,7 +53,7 @@
       "url": "https://cl.cobar.org/from-the-courts/tremitek-llc-v-resilience-code-llc/",
       "title": "Tremitek, LLC v. Resilience Code, LLC",
       "publisher": "Colorado Lawyer, Colorado Bar Association",
-      "type": "article",
+      "type": "professional",
       "claim": "In Colorado, a landlord must typically make commercially reasonable efforts to find a replacement tenant.",
       "verified": "2026-12-15",
       "status": "verified"
@@ -63,7 +63,7 @@
       "url": "https://form.jotform.com/212595716631055",
       "title": "Salon Booth Rental Agreement (sample form)",
       "publisher": "Jotform",
-      "type": "article",
+      "type": "other",
       "claim": "This one-year sample asks for 30 days of written notice, charges rent through the end of the lease or until a replacement renter is found, names a $500 early cancellation fee, and does not let the renter sublet or assign.",
       "verified": "2026-12-15",
       "status": "verified"
@@ -73,7 +73,7 @@
       "url": "https://www.findlaw.com/legalblogs/small-business/four-tips-to-get-out-of-your-commercial-lease/",
       "title": "4 Tips to Get out of Your Commercial Lease",
       "publisher": "FindLaw",
-      "type": "article",
+      "type": "professional",
       "claim": "Read the lease, talk to the landlord and look for a replacement tenant. The landlord is not obligated to take the tenant you find.",
       "verified": "2026-12-15",
       "status": "verified"
@@ -83,8 +83,18 @@
       "url": "https://www.findlaw.com/legalblogs/small-business/what-is-a-personal-guarantee-commercial-lease-and-how-to-get-out-of-one/",
       "title": "What Is a Personal Guarantee Commercial Lease (and How to Get out of One)",
       "publisher": "FindLaw",
-      "type": "article",
+      "type": "professional",
       "claim": "A personal guarantee makes you personally liable for rent if the business can't pay.",
+      "verified": "2026-12-15",
+      "status": "verified"
+    },
+    {
+      "id": "sba-help",
+      "url": "https://www.sba.gov/local-assistance",
+      "title": "Local assistance",
+      "publisher": "U.S. Small Business Administration",
+      "type": "government",
+      "claim": "The SBA and its partners offer free or low-cost counseling and training, with a search by ZIP code.",
       "verified": "2026-12-15",
       "status": "verified"
     }
@@ -101,7 +111,7 @@ How much depends on three things: what your lease says, what state you're in, an
 
 At one point, getting out of a lease cost my wife and me around $6,000.
 
-I don't only think about the money we lost. I think about what we learned. There were questions we could have asked earlier.
+I don't only think about the money we lost. I think about [what opening twice taught us](guide:why-i-built-medspa-milestone). There were questions we could have asked earlier.
 
 What if that $6,000 was everything you had saved? That's why I'm writing this.
 
@@ -113,7 +123,7 @@ I'm not a lawyer, and this isn't legal advice. It's a place to start, with sourc
 
 This can be the big one. Your lease is a promise to pay for a set time, even if you stop using the room.
 
-I read one sample booth rental form to see how this looks on paper. It's a one-year agreement. If the renter leaves early, they keep paying rent to the end of the lease, or until a new renter is found[^booth-form].
+I read [one sample booth rental form](https://form.jotform.com/212595716631055) to see how this looks on paper. It's a one-year agreement. If the renter leaves early, they keep paying rent to the end of the lease, or until a new renter is found[^booth-form].
 
 That's one sample, not your lease. But it shows you which line to look for.
 
@@ -133,7 +143,7 @@ Your deposit may go toward what you owe. Find out what has to happen for you to 
 
 Let's say you leave. Does your landlord have to look for a new renter, or can they let the room sit while you pay?
 
-It depends on where you are. The courts don't agree on this for business leases[^harvard-mitigate].
+It depends on where you are. A Harvard Law professor wrote about [how state courts disagree on this](https://faculty.law.harvard.edu/joseph-singer/?p=763)[^harvard-mitigate].
 
 | State | Does a business landlord have to look for a new renter? |
 | --- | --- |
@@ -186,6 +196,8 @@ You might know other estheticians, lash artists or stylists. Offer names. Your l
 
 If you agree on an amount, ask for a signed paper that says what you'll pay, when you're done and that you don't owe anything after that. If the number is big, ask a local attorney to read it first.
 
+For the business side, the SBA can point you to [free or low-cost help near you](https://www.sba.gov/local-assistance)[^sba-help]. You don't have to figure this out alone.
+
 ## Haven't signed yet? Ask these first
 
 This is the best time to ask. You still have choices.
@@ -203,6 +215,12 @@ This is the best time to ask. You still have choices.
 :::
 
 Ask for the answers in writing, inside the lease. A nice conversation during the tour isn't the same thing.
+
+:::app app-suite-tour-answers #try
+title | Three tours later, who said what?
+After a few rooms, the answers start to blend together. In Medspa Milestone, each suite keeps its own: the rent, the deposit, what's included and what you still need to ask.
+button | Look inside the app
+:::
 
 :::ember
 Look for the words "personal guarantee." They mean you could have to pay the rent yourself if your business can't[^findlaw-guarantee].

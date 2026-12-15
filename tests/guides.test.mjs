@@ -3,14 +3,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { parseArticle, renderBody, checkArticle, linkIndex, isLive } from '../server/guides-core.mjs';
+import { openLinks, parseArticle, renderBody, checkArticle, linkIndex, isLive } from '../server/guides-core.mjs';
 import { demos, SUITE_TOUR, cash, basket, basketLine, cover, coverLine, exit, exitLine } from '../server/guides-demos.mjs';
 import { handleGuides } from '../server/guides.mjs';
 import { build } from '../scripts/guides.mjs';
 
 const require = createRequire(import.meta.url);
 const FILE = 'content/guides/esthetician-suite-rental-questions.md';
-const blog = () => parseArticle(readFileSync(new URL('../' + FILE, import.meta.url), 'utf8'), FILE);
+// On its own in these tests, so its links to other guides (Build 291) are taken out. build() checks the real links.
+const blog = () => { const a = parseArticle(readFileSync(new URL('../' + FILE, import.meta.url), 'utf8'), FILE); return { ...a, body: a.body.replace(/\[([^\]]+)\]\(guide:[^)]+\)/g, '$1') }; };
 const lib = (articles, extra = {}) => {
   const media = JSON.parse(readFileSync(new URL('../content/media/manifest.json', import.meta.url), 'utf8'));
   const rendered = Object.fromEntries(articles.map(a => [a.slug, renderBody(a, { media, demos })]));
@@ -61,12 +62,18 @@ test('the gate catches em dashes, bad links, unknown demos, missing images and r
   assert.match(checkArticle(reserved, lib([reserved])).errors.map(e => e.msg).join(), /reserved/);
 });
 
-test('an approved guide cannot link to a guide that publishes later', () => {
+test('a link to a guide that opens later is allowed, and stays plain text until it opens', () => {
   const a = approve(blog());
   const later = { ...approve(blog()), id: 'MSM-002', slug: 'later-guide', file: 'content/guides/later-guide.md', cta: { src: 'guide-later' }, publishAt: '2026-12-20T21:00:00-05:00' };
   const linking = { ...a, body: a.body + '\nSee [the next one](guide:later-guide).\n' };
-  const errs = checkArticle(linking, lib([linking, later])).errors.map(e => e.msg).join();
-  assert.match(errs, /will not be live/);
+  const r = checkArticle(linking, lib([linking, later]));
+  assert.deepEqual(r.errors.filter(e => e.area === 'links'), []);
+  assert.match(r.warnings.map(w => w.msg).join(), /opens later/);
+  const html = renderBody(linking).html;
+  assert.match(openLinks(html, () => true, false), /<a class="g-link" href="\/guides\/later-guide" data-guide-link="later-guide">the next one<\/a>/);
+  assert.match(openLinks(html, () => true, true), /href="\/guides\/later-guide\?preview=1"/);
+  const shut = openLinks(html, () => false, false);
+  assert.ok(shut.includes('See the next one.') && !shut.includes('later-guide'), 'no link and no address before its time');
 });
 
 test('the link index finds related guides, links in and out, and orphans', () => {
@@ -217,6 +224,18 @@ test('leaving a lease early: the page, the compiler and guide 005 agree', () => 
   assert.equal(exit({ ...s, refill: 20 }).found, 1300 * 8 + 1100, 'never more months than the lease has left');
   const { data } = build(), g = data.articles.find(a => a.slug === 'cost-to-leave-salon-suite-lease-early');
   for (const n of ['$3,700', '$11,000', '$7,300']) assert.ok(g.html.includes(n), n + ' is in the guide');
+});
+
+test('the app card and a text link to the landing page say which guide sent her', () => {
+  const a = { cta: { src: 'guide-x' }, sources: [], body: '## A\n\nSee [how it works](/start).\n\n:::app shot #numbers\ntitle | One slider\nMove it.\nbutton | Try it\n:::\n' };
+  const r = renderBody(a, { media: { shot: { file: 'images/a.webp', width: 10, height: 10, alt: 'A real screen' } }, demos });
+  assert.deepEqual(r.problems, []);
+  assert.match(r.html, /href="\/start\?src=guide-x&amp;at=text" data-guide-cta="text">how it works</);
+  assert.match(r.html, /href="\/start\?src=guide-x&amp;at=app#numbers" data-guide-cta="app">Try it</);
+  assert.ok(renderBody({ ...a, body: '## A\n\n:::app shot\nNo title\n:::\n' }, { media: {}, demos }).problems.length >= 2);
+  // Every section a guide's card points to is really on the landing page.
+  const start = readFileSync(new URL('../public/start.html', import.meta.url), 'utf8');
+  for (const g of build().data.articles) for (const m of g.html.matchAll(/at=app(?:#([a-z-]+))?"/g)) if (m[1]) assert.ok(start.includes('id="' + m[1] + '"'), g.slug + ' points to #' + m[1]);
 });
 
 test('app-steps places pictures from the manifest, with a spot to tap on every step but the last', () => {

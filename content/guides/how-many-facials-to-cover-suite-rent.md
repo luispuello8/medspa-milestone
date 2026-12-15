@@ -43,7 +43,7 @@
       "url": "https://www.nav.com/blog/salon-suite-vs-booth-rental/",
       "title": "Salon suite vs. booth rental: costs, agreements, and what you actually keep",
       "publisher": "Nav",
-      "type": "article",
+      "type": "news",
       "claim": "Most suites rent for roughly $265 to $900 a week, depending on the market. Product, insurance, booking software and card fees are usually the renter's.",
       "verified": "2026-12-15",
       "status": "verified"
@@ -78,7 +78,7 @@ Facials to cover rent | 17 | $1,300 divided by $80.38, rounded up | key
 note | Example numbers. The card fee is 2.6% + 15¢, Square's in-person price on its free plan in December 2026.
 :::
 
-The card fee comes from Square's own price page[^square-fees]. Yours may be different.
+The card fee comes from [Square's price page](https://squareup.com/us/en/pricing)[^square-fees]. If you use someone else, check theirs.
 
 :::ember
 Rent by the week? Don't multiply by 4. A year has 52 weeks, so $300 a week is $1,300 a month, not $1,200.
@@ -86,7 +86,7 @@ Rent by the week? Don't multiply by 4. A year has 52 weeks, so $300 a week is $1
 
 ## Find your rent on this table
 
-Most suites rent for roughly $265 to $900 a week, depending on where you are[^nav-suite-cost]. Find the row closest to your rent.
+[Nav looked at suite rents](https://www.nav.com/blog/salon-suite-vs-booth-rental/) and puts most of them at roughly $265 to $900 a week, depending on where you are[^nav-suite-cost]. Find the row closest to yours.
 
 | Rent a month | At $75 | At $95 | At $125 |
 |---|---|---|---|
@@ -124,12 +124,18 @@ note | Same example: $95 a facial, with $80.38 left after product and the card f
 
 Ten a week might feel fine. It might feel like a lot if you still work another job. It's better to know that now than after you sign.
 
+:::app app-money-price-per-visit #numbers
+title | What does one more visit a week do?
+That's one facial at one price. You'll probably have a few services, and each one leaves you something different. In Medspa Milestone you slide your visits up and down and watch your month change.
+button | Slide the visits yourself
+:::
+
 ## What if my number is too high?
 
 It doesn't mean you can't open. It means something has to move. You can:
 
 - **Look at your price.** Even $10 more per facial changes the count.
-- **Look at your product cost.** Know what each facial really uses.
+- **Look at your product cost.** Know what each facial really uses, and [which skincare lines let you start small](guide:professional-skincare-lines-no-minimum-order).
 - **Look at another room.** Ask about part-time days, or a smaller suite.
 - **Give yourself time.** Set aside rent for your first few months, while you build your clients.
 
@@ -138,5 +144,7 @@ That last one matters. You might not have 17 facials booked in your first month.
 ## Before you say yes to the room
 
 Ask what the rent includes. Electricity, internet and laundry can change your number. I wrote down [15 questions to ask before renting a suite](guide:esthetician-suite-rental-questions) so you don't have to think of them on the spot.
+
+Ask about the ending too. I know [what it can cost to leave a lease early](guide:cost-to-leave-salon-suite-lease-early), because we paid it.
 
 Then run your number again. If it feels like something you can do, that's a good sign. If it doesn't, you found out before you signed anything.

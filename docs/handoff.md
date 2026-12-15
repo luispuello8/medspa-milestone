@@ -4830,3 +4830,13 @@ Written by Claude at the founder's direct request, from `docs/marketing/blog-cal
 - **`rent-cover` demo.** `cover` in `server/guides-demos.mjs` and `MMGuideDemos.cover` in `public/guides.js` must agree (tested). Weekly rent is 52 weeks over 12 months. The test also checks every number in the guide's table.
 - **`lease-exit` demo.** `exit` and `MMGuideDemos.exit` must agree (tested). It leaves the deposit out, because a lease decides where that goes.
 - Both demos count nothing she types in events: actions only.
+
+## Build 291 · Claude: app cards and links between guides
+
+The founder asked for the app, buttons to /start, links between blogs and outside links, "all naturally". No app, engine or /start change.
+
+- **`:::app <picture> #section`.** One small card in the middle of a guide: a real app picture, two or three sentences and a button. The button goes to `/start?src=<cta.src>&at=app#section` and counts as `guide_cta_click` with place `app`. Use one for each guide, right after the moment she feels the problem. A test checks the section exists on /start.
+- **Links in the text.** `[words](/start)` carries the guide's `src` too (place `text`).
+- **Links to a later guide.** Allowed now. The Worker shows plain text until that guide opens, then the link. Write the sentence so it reads well both ways.
+- **Older guides.** 001, 002 and 003 each got one or two links to 004 and 005. Nothing else in their text changed, except one short sentence in 001, question 15.
+- **Pictures.** `app-money-price-per-visit` and `app-suite-tour-answers` are crops of real screens with an example plan. The monthly profit number is left out of the crop on purpose.

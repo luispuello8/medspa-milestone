@@ -5,7 +5,7 @@
    with no deploy that evening. ?preview=1 shows drafts, on test only, never on the website.
    /guides/feed.json says library: true, which tells /start and /pricing that this host has the library. */
 import { GUIDES } from './guides-data.mjs';
-import { SITE, isLive } from './guides-core.mjs';
+import { SITE, isLive, openLinks } from './guides-core.mjs';
 import { articlePage, indexPage, editorialPage, sitemap, feed } from './guides-page.mjs';
 
 const html = (body, cache, status = 200) => new Response(body, { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': cache, 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin' } });
@@ -45,5 +45,6 @@ export async function handleGuides(req, env, url, data = GUIDES, now = Date.now(
   if (!preview && !isLive(a, now)) return notFound(req, env);
   const pool = data.articles.filter(x => x !== a && (preview || isLive(x, now)));
   const related = (data.links.related[a.slug] || []).map(s => pool.find(x => x.slug === s)).filter(Boolean).slice(0, 3);
-  return html(articlePage(a, data, { preview, related, now }), preview ? NO_STORE : LIVE_CACHE);
+  const text = openLinks(a.html, s => pool.some(x => x.slug === s), preview);
+  return html(articlePage({ ...a, html: text }, data, { preview, related, now }), preview ? NO_STORE : LIVE_CACHE);
 }
