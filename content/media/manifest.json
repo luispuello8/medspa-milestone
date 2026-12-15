@@ -29,5 +29,148 @@
       }
     ],
     "file": "images/guides/app-suite-record-tour-questions-600.webp"
+  },
+  "app-skincare-brand-order-rules": {
+    "original": "content/media/originals/app-skincare-brand-order-rules.png",
+    "type": "app-screenshot",
+    "source": "Medspa Milestone app, test Build 286, example plan",
+    "rights": "owned",
+    "approved": true,
+    "alt": "Medspa Milestone list of skincare brands, each with its order rule, such as No minimum order",
+    "caption": "In the app, each brand shows its order rule before you open it.",
+    "credit": "",
+    "entities": [
+      "professional skincare lines",
+      "minimum order",
+      "Medspa Milestone app"
+    ],
+    "added": "2026-12-15",
+    "width": 750,
+    "height": 1520,
+    "variants": [
+      {
+        "w": 480,
+        "file": "images/guides/app-skincare-brand-order-rules-480.webp",
+        "bytes": 33278
+      },
+      {
+        "w": 640,
+        "file": "images/guides/app-skincare-brand-order-rules-640.webp",
+        "bytes": 44492
+      },
+      {
+        "w": 750,
+        "file": "images/guides/app-skincare-brand-order-rules-750.webp",
+        "bytes": 56918
+      }
+    ],
+    "file": "images/guides/app-skincare-brand-order-rules-750.webp"
+  },
+  "app-skincare-choose-products": {
+    "original": "content/media/originals/app-skincare-choose-products.png",
+    "type": "app-screenshot",
+    "source": "Medspa Milestone app, test Build 286, example plan",
+    "rights": "owned",
+    "approved": true,
+    "alt": "Medspa Milestone product list for one skincare brand, with a plus button beside each cleanser",
+    "caption": "Tap the plus to add a product to your plan.",
+    "credit": "",
+    "entities": [
+      "backbar products",
+      "Medspa Milestone app"
+    ],
+    "added": "2026-12-15",
+    "width": 750,
+    "height": 1520,
+    "variants": [
+      {
+        "w": 480,
+        "file": "images/guides/app-skincare-choose-products-480.webp",
+        "bytes": 34072
+      },
+      {
+        "w": 640,
+        "file": "images/guides/app-skincare-choose-products-640.webp",
+        "bytes": 46786
+      },
+      {
+        "w": 750,
+        "file": "images/guides/app-skincare-choose-products-750.webp",
+        "bytes": 58696
+      }
+    ],
+    "file": "images/guides/app-skincare-choose-products-750.webp"
+  },
+  "app-facial-shared-products": {
+    "original": "content/media/originals/app-facial-shared-products.png",
+    "type": "app-screenshot",
+    "source": "Medspa Milestone app, test Build 286, example plan",
+    "rights": "owned",
+    "approved": true,
+    "alt": "Medspa Milestone hydro facial with three shared skincare products ticked",
+    "caption": "Tick the products each facial uses.",
+    "credit": "",
+    "entities": [
+      "facial menu",
+      "backbar products",
+      "Medspa Milestone app"
+    ],
+    "added": "2026-12-15",
+    "width": 750,
+    "height": 1520,
+    "variants": [
+      {
+        "w": 480,
+        "file": "images/guides/app-facial-shared-products-480.webp",
+        "bytes": 27610
+      },
+      {
+        "w": 640,
+        "file": "images/guides/app-facial-shared-products-640.webp",
+        "bytes": 38706
+      },
+      {
+        "w": 750,
+        "file": "images/guides/app-facial-shared-products-750.webp",
+        "bytes": 48628
+      }
+    ],
+    "file": "images/guides/app-facial-shared-products-750.webp"
+  },
+  "app-money-skincare-opening-order": {
+    "original": "content/media/originals/app-money-skincare-opening-order.png",
+    "type": "app-screenshot",
+    "source": "Medspa Milestone app, test Build 286, example plan",
+    "rights": "owned",
+    "approved": true,
+    "alt": "Medspa Milestone Money tab with one skincare opening order waiting for a quote",
+    "caption": "One order for the brand, waiting for your real quote.",
+    "credit": "",
+    "entities": [
+      "skincare opening order",
+      "opening budget",
+      "Medspa Milestone app"
+    ],
+    "added": "2026-12-15",
+    "width": 750,
+    "height": 1520,
+    "variants": [
+      {
+        "w": 480,
+        "file": "images/guides/app-money-skincare-opening-order-480.webp",
+        "bytes": 32332
+      },
+      {
+        "w": 640,
+        "file": "images/guides/app-money-skincare-opening-order-640.webp",
+        "bytes": 44610
+      },
+      {
+        "w": 750,
+        "file": "images/guides/app-money-skincare-opening-order-750.webp",
+        "bytes": 56564
+      }
+    ],
+    "file": "images/guides/app-money-skincare-opening-order-750.webp"
   }
 }

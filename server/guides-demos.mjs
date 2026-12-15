@@ -5,7 +5,12 @@
    suite-tour     the app's own tour questions for a suite (engine/parts/room.js RENT_QUESTIONS). The wording and
                   the choices are copied from the engine, and tests/guides.test.mjs fails if they drift apart.
    suite-compare  two suites, her numbers: cash out the door after 1, 6, 12 or 24 months
-                  (deposit + equipment + rent for each month). MMGuideDemos.cash in public/guides.js. */
+                  (deposit + equipment + rent for each month). MMGuideDemos.cash in public/guides.js.
+   app-steps      real pictures of the app, one step at a time (Build 287). The first line is the demo's title and
+                  sub-line; each line after it is one step: picture id | title | what happens | the spot to tap as
+                  left,top,width,height in percent of the picture. The last step needs no spot.
+   facial-basket  two facials sharing one shelf (Build 287): what the first order costs when a bottle used in both
+                  is counted once. MMGuideDemos.basket in public/guides.js. */
 import { esc } from './guides-core.mjs';
 
 export const SUITE_TOUR = [
@@ -17,13 +22,49 @@ export const SUITE_TOUR = [
 
 const usd = n => '$' + Math.round(n).toLocaleString('en-US');
 export const cash = (s, months) => s.deposit + s.equipment + s.rent * months;
+/* One shelf for two facials: each bottle she ticks for a facial is bought once, however many facials use it. */
+export const basket = items => {
+  const sum = f => items.reduce((n, i) => n + (f(i) ? i.price : 0), 0);
+  const a = sum(i => i.a), b = sum(i => i.b), order = sum(i => i.a || i.b);
+  return { a, b, order, twice: a + b - order };
+};
+export const basketLine = (r, budget) => (r.order > budget ? 'This order is ' + usd(r.order - budget) + ' over your ' + usd(budget) + '.' : 'You keep ' + usd(budget - r.order) + ' of your ' + usd(budget) + '.') +
+  (r.twice ? ' Sharing bottles keeps ' + usd(r.twice) + ' from being counted twice.' : ' No bottle is shared yet.');
+const lines = inner => String(inner || '').split('\n').map(l => l.split('|').map(x => x.trim())).filter(r => r[0]);
 
-function frame(id, title, sub, inner, note) {
-  return '<figure class="g-demo" data-demo="' + id + '"><div class="g-demo-head"><img src="/images/ember/guide.svg" width="40" height="40" alt="" loading="lazy" decoding="async"><div><p class="g-label">Try it · from the Medspa Milestone app</p><p class="g-demo-title">' + esc(title) + '</p><p class="g-demo-sub">' + esc(sub) + '</p></div></div>' +
+function frame(id, title, sub, inner, note, label = 'Try it · from the Medspa Milestone app') {
+  return '<figure class="g-demo" data-demo="' + id + '"><div class="g-demo-head"><img src="/images/ember/guide.svg" width="40" height="40" alt="" loading="lazy" decoding="async"><div><p class="g-label">' + esc(label) + '</p><p class="g-demo-title">' + esc(title) + '</p><p class="g-demo-sub">' + esc(sub) + '</p></div></div>' +
     inner + '<figcaption class="g-demo-note">' + esc(note) + '</figcaption></figure>';
 }
 
 export const demos = {
+  'app-steps': (inner, ctx) => {
+    const [head, ...steps] = lines(inner);
+    const pics = steps.map((s, i) => {
+      const at = (s[3] || '').split(',').map(Number);
+      return '<div class="g-step-pic"' + (i ? ' hidden' : '') + ' data-pic="' + i + '">' + ctx.pic(s[0], '', false) +
+        (at.length === 4 && i < steps.length - 1 ? '<button type="button" class="g-hot" data-step-next aria-label="Tap here: ' + esc(steps[i + 1][1]) + '" style="left:' + at[0] + '%;top:' + at[1] + '%;width:' + at[2] + '%;height:' + at[3] + '%"></button>' : '') + '</div>';
+    }).join('');
+    return frame('app-steps', head[0], head[1] || '',
+      '<div class="g-steps"><div class="g-step-phone">' + pics + '</div><ol class="g-step-list">' +
+      steps.map((s, i) => '<li' + (i ? '' : ' class="on"') + '><button type="button" data-step="' + i + '"' + (i ? '' : ' aria-current="step"') + '><span class="g-step-n" aria-hidden="true">' + (i + 1) + '</span><span><b>' + esc(s[1]) + '</b><span class="g-step-line">' + esc(s[2]) + '</span></span></button></li>').join('') + '</ol></div>',
+      head[2] || 'Real app pictures from an example plan.');
+  },
+  'facial-basket': inner => {
+    const rows = lines(inner), get = k => rows.find(r => r[0] === k) || [];
+    const names = get('facials').slice(1), budget = +get('budget')[1] || 0;
+    const items = rows.filter(r => !['facials', 'budget'].includes(r[0])).map(r => ({ name: r[0], price: +r[1] || 0, a: /both|first/.test(r[2]), b: /both|second/.test(r[2]) }));
+    const r = basket(items);
+    const row = i => '<li class="g-item"><input type="text" class="g-item-name" data-name value="' + esc(i.name) + '" maxlength="60" autocomplete="off" aria-label="Product name"><span class="g-money"><span aria-hidden="true">$</span><input type="text" inputmode="decimal" autocomplete="off" data-price value="' + i.price + '" aria-label="Price in dollars"></span>' +
+      '<div class="g-item-in"><button type="button" data-in="a" aria-pressed="' + i.a + '">' + esc(names[0]) + '</button><button type="button" data-in="b" aria-pressed="' + i.b + '">' + esc(names[1]) + '</button><span class="g-later"' + (i.a || i.b ? ' hidden' : '') + '>Later list</span></div></li>';
+    return frame('facial-basket', 'Two facials. One shelf.', 'Put in your own quotes. Tap the facial that uses each bottle.',
+      '<label class="g-field g-budget"><span>My skincare budget</span><span class="g-money"><span aria-hidden="true">$</span><input type="text" inputmode="numeric" autocomplete="off" data-budget value="' + budget.toLocaleString('en-US') + '" aria-label="Skincare budget in dollars"></span></label>' +
+      '<ul class="g-items" data-items>' + items.map(row).join('') + '</ul><button type="button" class="g-add" data-add>+ Add a product</button>' +
+      '<div class="g-out" aria-live="polite"><div><span>Bought as two lists</span><b data-two>' + usd(r.a + r.b) + '</b></div><div><span>Bought as one shelf</span><b data-order>' + usd(r.order) + '</b></div></div>' +
+      '<p class="g-verdict" data-basket-line>' + esc(basketLine(r, budget)) + '</p>' +
+      '<button type="button" class="g-print g-copy" data-copy>Copy my list for my rep</button><p class="g-copied" data-copied role="status"></p>',
+      'Example prices, not any brand’s. Shipping, tax and supplies like gloves and towels are left out. Nothing you type is saved or sent.', 'Try it · free, no sign-up');
+  },
   'suite-tour': () => frame('suite-tour', 'Your tour questions, answered once', 'Tap the landlord’s answer. The app keeps each one with its date.',
     '<div class="g-phone"><div class="sim" aria-label="Example from the app"><div class="sim-top"><span class="sim-title">Suite B</span></div><div class="sim-sub">12 Harbor Street · Comparing</div><div class="sim-k">Tour questions <span data-tour-count>0 of ' + SUITE_TOUR.length + ' answered</span></div>' +
     SUITE_TOUR.map((q, i) => '<div class="sim-q' + (i === 0 ? ' open' : '') + '"><div class="sim-qt">' + esc(q.subject) + '</div><div class="sim-qa">Not answered yet</div><div class="sim-chips">' + q.choices.map(c => '<button type="button" data-tour-answer>' + esc(c) + '</button>').join('') + '</div></div>').join('') +

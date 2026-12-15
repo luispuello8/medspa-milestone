@@ -9,7 +9,7 @@
 
 export const SITE = 'https://medspamilestone.com';
 export const STATUSES = ['draft', 'review', 'approved'];
-export const DEMOS = ['suite-tour', 'suite-compare'];
+export const DEMOS = ['suite-tour', 'suite-compare', 'app-steps', 'facial-basket'];
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const SRC = /^guide-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
@@ -144,6 +144,7 @@ export function renderBody(article, { media = {}, demos = {} } = {}) {
     figures.push(asset);
     return picture(a, cls, eager);
   };
+  ctx.pic = pic;   // Build 287: a demo can place pictures from the manifest (app-steps)
   const html = blocks => blocks.map(b => {
     switch (b.t) {
       case 'error': problems.push(b.text); return '';
@@ -163,6 +164,11 @@ export function renderBody(article, { media = {}, demos = {} } = {}) {
     }
   }).join('\n');
   function table(head, rows, cls, c) {
+    // Build 287: a table of sentences, not numbers. Its cells wrap, and on a phone each row becomes a card.
+    if (rows.some(r => r.slice(1).some(cell => cell.replace(/\[\^[^\]]+\]/g, '').length > 26))) {
+      return '<div class="g-table-wrap words' + (cls ? ' ' + cls : '') + '"><table class="g-table"><thead><tr>' + head.map(h => '<th scope="col">' + inline(h, c) + '</th>').join('') + '</tr></thead><tbody>' +
+        rows.map(r => '<tr>' + r.map((cell, k) => k === 0 ? '<th scope="row">' + inline(cell, c) + '</th>' : '<td data-k="' + esc(head[k] || '') + '"><span>' + inline(cell, c) + '</span></td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+    }
     return '<div class="g-table-wrap' + (cls ? ' ' + cls : '') + '"><table class="g-table"><thead><tr>' + head.map(h => '<th scope="col">' + inline(h, c) + '</th>').join('') + '</tr></thead><tbody>' +
       rows.map(r => '<tr>' + r.map((cell, k) => k === 0 ? '<th scope="row">' + inline(cell, c) + '</th>' : '<td>' + inline(cell, c) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
   }

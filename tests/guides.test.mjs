@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { parseArticle, renderBody, checkArticle, linkIndex, isLive } from '../server/guides-core.mjs';
-import { demos, SUITE_TOUR, cash } from '../server/guides-demos.mjs';
+import { demos, SUITE_TOUR, cash, basket, basketLine } from '../server/guides-demos.mjs';
 import { handleGuides } from '../server/guides.mjs';
 import { build } from '../scripts/guides.mjs';
 
@@ -170,6 +170,37 @@ test('the suite demo uses the app engine wording, and the compare math matches t
   const html = demos['suite-compare']('A | 1200 | 1200 | 3500\nB | 1500 | 1500 | 500\nmonths | 6');
   assert.match(html, /data-out="A">\$11,900/);
   assert.match(html, /Suite B takes \$900 less cash over 6 months/);
+});
+
+test('one shelf for two facials: a shared bottle is bought once, and the page, the compiler and guide 002 agree', () => {
+  require('../public/guides.js');
+  const D = globalThis.MMGuideDemos;
+  const items = [[30, 1, 1], [42, 1, 1], [45, 1, 1], [38, 1, 0], [40, 0, 1], [48, 0, 1], [52, 0, 0]].map(([price, a, b]) => ({ price, a: !!a, b: !!b }));
+  assert.deepEqual(basket(items), { a: 155, b: 205, order: 243, twice: 117 });
+  assert.deepEqual(D.basket(items), basket(items));
+  for (const [list, budget] of [[items, 300], [items, 200], [[{ price: 10, a: true, b: false }], 10], [[], 0]]) assert.equal(D.basketLine(D.basket(list), budget), basketLine(basket(list), budget));
+  assert.equal(basketLine(basket(items), 300), 'You keep $57 of your $300. Sharing bottles keeps $117 from being counted twice.');
+  assert.equal(basketLine(basket(items), 200), 'This order is $43 over your $200. Sharing bottles keeps $117 from being counted twice.');
+  const { data } = build(), g = data.articles.find(a => a.slug === 'professional-skincare-lines-no-minimum-order');
+  for (const n of ['$155', '$205', '$360', '$243']) assert.ok(g.html.includes(n), n + ' is in the guide');
+  assert.match(g.html, /data-order>\$243</);
+  assert.doesNotMatch(D.repList(['Cleanser']), /\$/, 'the rep message never carries a price she typed');
+});
+
+test('app-steps places pictures from the manifest, with a spot to tap on every step but the last', () => {
+  const { data } = build(), g = data.articles.find(a => a.slug === 'professional-skincare-lines-no-minimum-order');
+  const box = g.html.slice(g.html.indexOf('data-demo="app-steps"'), g.html.indexOf('data-demo="facial-basket"'));
+  assert.equal((box.match(/data-pic="/g) || []).length, 4);
+  assert.equal((box.match(/data-step-next/g) || []).length, 3);
+  assert.equal((box.match(/<img[^>]+alt="[^"]{20,}"/g) || []).length, 4);
+  const bad = renderBody({ body: '## A\n\n:::demo app-steps\nT | S\nno-such-picture | One | Line | 1,1,1,1\n:::\n', sources: [] }, { media: {}, demos });
+  assert.ok(bad.problems.some(p => /no-such-picture/.test(p)), 'a missing picture is reported');
+});
+
+test('a table of sentences becomes cards on a phone, and a table of numbers stays a table', () => {
+  const t = cell => renderBody({ body: '## A\n\n| Line | Rule |\n| --- | --- |\n| One | ' + cell + ' |\n', sources: [] }).html;
+  assert.match(t('No minimum and no required opening order'), /g-table-wrap words.*<td data-k="Rule">/s);
+  assert.doesNotMatch(t('$1,200'), /words/);
 });
 
 test('the compiled library has no error that blocks an approved guide', () => {

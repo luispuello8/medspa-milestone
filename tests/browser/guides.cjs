@@ -59,6 +59,30 @@ const qaFile = path.join(__dirname, '../../content/guides/qa.json');
         const count = await page.locator('[data-tour-count]').textContent();
         if (!/^1 of/.test(count)) problems.push(width + ' px: the tour demo does not answer a keyboard Enter');
       }
+      if (await page.locator('[data-demo="app-steps"]').count()) {
+        const box = page.locator('[data-demo="app-steps"]'), steps = await box.locator('[data-step]').count();
+        for (let i = 1; i < steps; i++) {
+          if (i === 1) { await box.locator('.g-hot:visible').focus(); await page.keyboard.press('Enter'); } else await box.locator('.g-hot:visible').click();
+          await box.locator('[data-pic="' + i + '"]').waitFor({ timeout: 3000 }).catch(() => {});
+          if (!await box.locator('[data-pic="' + i + '"] img').evaluate(img => img.checkVisibility() && img.complete && img.naturalWidth > 0)) problems.push(width + ' px: app steps does not move to step ' + (i + 1));
+        }
+        if (await box.locator('.g-hot:visible').count()) problems.push(width + ' px: the last app step still shows a spot to tap');
+      }
+      if (await page.locator('[data-demo="facial-basket"]').count()) {
+        const box = page.locator('[data-demo="facial-basket"]'), order = () => box.locator('[data-order]').textContent();
+        if (await order() !== '$243') problems.push(width + ' px: the basket starts at ' + await order());
+        await box.locator('[data-price]').first().fill('60'); await box.locator('[data-price]').first().press('Tab');
+        if (await order() !== '$273') problems.push(width + ' px: a new price gives ' + await order() + ', expected $273');
+        await box.locator('.g-item').nth(6).locator('[data-in="a"]').click();
+        if (await order() !== '$325') problems.push(width + ' px: the later bottle gives ' + await order() + ', expected $325');
+        await box.locator('[data-add]').click();
+        if (await box.locator('.g-item').count() !== 8 || await order() !== '$325') problems.push(width + ' px: an added product changes the order before she fills it in');
+        await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: t => { window.__copied = t; return Promise.resolve(); } } }));
+        await box.locator('[data-copy]').click();
+        await page.waitForTimeout(50);
+        const said = await page.evaluate(() => window.__copied || '');
+        if (!/- Eye cream/.test(said) || /\$/.test(said)) problems.push(width + ' px: the copied list is wrong');
+      }
       await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
       await page.waitForTimeout(300);
       const perf = await page.evaluate(() => ({ cls: window.__cls, lcp: window.__lcp }));

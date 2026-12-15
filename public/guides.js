@@ -12,6 +12,21 @@
       var span = months + (months === 1 ? ' month' : ' months');
       if (a === b) return 'Both suites take the same cash over ' + span + '.';
       return 'Suite ' + (a < b ? 'A' : 'B') + ' takes ' + Demos.usd(Math.abs(a - b)) + ' less cash over ' + span + '.';
+    },
+    // One shelf for two facials: a bottle used in both is bought once (Build 287).
+    basket: function (items) {
+      var a = 0, b = 0, order = 0;
+      items.forEach(function (i) { if (i.a) a += i.price; if (i.b) b += i.price; if (i.a || i.b) order += i.price; });
+      return { a: a, b: b, order: order, twice: a + b - order };
+    },
+    basketLine: function (r, budget) {
+      return (r.order > budget ? 'This order is ' + Demos.usd(r.order - budget) + ' over your ' + Demos.usd(budget) + '.' : 'You keep ' + Demos.usd(budget - r.order) + ' of your ' + Demos.usd(budget) + '.') +
+        (r.twice ? ' Sharing bottles keeps ' + Demos.usd(r.twice) + ' from being counted twice.' : ' No bottle is shared yet.');
+    },
+    // What she sends her rep: names only, never the prices she typed.
+    repList: function (names) {
+      return 'Hi! I am pricing my first skincare order. Could you quote each of these?\n\n' + names.map(function (n) { return '- ' + n; }).join('\n') +
+        '\n\nFor each one, please tell me the professional size, about how many visits it covers, and how long it lasts after opening.\n\nIs there a minimum for my first order or for reorders? What would I pay, with shipping, to reorder just one item? Do I need training before I can order?\n\nThank you!';
     }
   };
   root.MMGuideDemos = Demos;
@@ -107,6 +122,90 @@
       Array.prototype.forEach.call(box.querySelectorAll('[data-months]'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
       track('demo_interaction', { demo: 'suite-compare', action: 'months', months: months });
       draw();
+    });
+  });
+
+  // app-steps: real app pictures. She taps the glowing spot, or a step in the list (Build 287).
+  Array.prototype.forEach.call(document.querySelectorAll('[data-demo="app-steps"]'), function (box) {
+    var pics = box.querySelectorAll('[data-pic]'), steps = box.querySelectorAll('[data-step]'), at = 0, seen = { 0: 1 }, finished = false;
+    function load() { Array.prototype.forEach.call(box.querySelectorAll('img[loading]'), function (i) { i.removeAttribute('loading'); }); }
+    // The other pictures load as the demo comes near, so a tap never shows an empty phone.
+    if ('IntersectionObserver' in root) {
+      var near = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { load(); near.disconnect(); } }, { rootMargin: '600px 0px' });
+      near.observe(box);
+    }
+    var want = 0;
+    function go(n, focus) {
+      var img = pics[n].querySelector('img'), done = false, mine = ++want;
+      function ready() { if (!done && mine === want) { done = true; show(n, focus); } }
+      load();
+      if (img && img.decode) { img.decode().then(ready, ready); setTimeout(ready, 1200); } else ready();
+    }
+    function show(n, focus) {
+      at = n; seen[n] = 1;
+      Array.prototype.forEach.call(pics, function (p, i) { p.hidden = i !== n; });
+      Array.prototype.forEach.call(steps, function (s, i) {
+        s.parentNode.classList.toggle('on', i === n); s.parentNode.classList.toggle('seen', !!seen[i] && i !== n);
+        if (i === n) s.setAttribute('aria-current', 'step'); else s.removeAttribute('aria-current');
+      });
+      if (focus) (pics[n].querySelector('.g-hot') || steps[n]).focus();
+      track('demo_interaction', { demo: 'app-steps', step: n + 1 });
+      if (!finished && Object.keys(seen).length === steps.length) { finished = true; track('demo_complete', { demo: 'app-steps' }); }
+    }
+    box.addEventListener('click', function (ev) {
+      var hot = ev.target.closest('[data-step-next]'), s = ev.target.closest('[data-step]');
+      if (!hot && !s) return;
+      begin('app-steps');
+      go(hot ? at + 1 : Number(s.getAttribute('data-step')), !!hot && ev.detail === 0);
+    });
+  });
+
+  // facial-basket: two facials, one shelf, her quotes (Build 287).
+  Array.prototype.forEach.call(document.querySelectorAll('[data-demo="facial-basket"]'), function (box) {
+    var list = box.querySelector('[data-items]'), touched = 0;
+    function num(el) { var n = Number(String(el.value).replace(/[^0-9.]/g, '')); return isFinite(n) ? Math.min(n, 1000000) : 0; }
+    function rows() {
+      return Array.prototype.map.call(list.children, function (li) {
+        return { name: li.querySelector('[data-name]').value.trim(), price: num(li.querySelector('[data-price]')), a: li.querySelector('[data-in="a"]').getAttribute('aria-pressed') === 'true', b: li.querySelector('[data-in="b"]').getAttribute('aria-pressed') === 'true' };
+      });
+    }
+    function draw() {
+      var items = rows(), r = Demos.basket(items);
+      items.forEach(function (i, n) { list.children[n].querySelector('.g-later').hidden = i.a || i.b; });
+      box.querySelector('[data-two]').textContent = Demos.usd(r.a + r.b);
+      box.querySelector('[data-order]').textContent = Demos.usd(r.order);
+      box.querySelector('[data-basket-line]').textContent = Demos.basketLine(r, num(box.querySelector('[data-budget]')));
+    }
+    function did(action) {
+      begin('facial-basket'); touched++;
+      track('demo_interaction', { demo: 'facial-basket', action: action });
+      if (touched === 3) track('demo_complete', { demo: 'facial-basket' });
+    }
+    box.addEventListener('input', function () { begin('facial-basket'); draw(); });
+    box.addEventListener('change', function (ev) {
+      if (ev.target.matches('[data-budget]')) ev.target.value = num(ev.target).toLocaleString('en-US');
+      if (ev.target.matches('[data-price]')) ev.target.value = String(num(ev.target));
+      did(ev.target.matches('[data-name]') ? 'name' : 'number');
+    });
+    box.addEventListener('click', function (ev) {
+      var chip = ev.target.closest('[data-in]');
+      if (chip) { chip.setAttribute('aria-pressed', String(chip.getAttribute('aria-pressed') !== 'true')); draw(); did('facial'); return; }
+      if (ev.target.closest('[data-add]')) {
+        var li = list.children[0].cloneNode(true), name = li.querySelector('[data-name]');
+        name.value = ''; name.placeholder = 'Product name'; li.querySelector('[data-price]').value = '0';
+        Array.prototype.forEach.call(li.querySelectorAll('[data-in]'), function (b) { b.setAttribute('aria-pressed', 'false'); });
+        list.appendChild(li); draw(); name.focus(); did('add');
+        if (list.children.length >= 20) box.querySelector('[data-add]').hidden = true;
+        return;
+      }
+      if (ev.target.closest('[data-copy]')) {
+        var said = box.querySelector('[data-copied]'), names = rows().filter(function (i) { return (i.a || i.b) && i.name; }).map(function (i) { return i.name; });
+        if (!names.length) { said.textContent = 'Tap a facial for at least one product first.'; return; }
+        var text = Demos.repList(names), done = function (ok) { said.textContent = ok ? 'Copied. Paste it in an email or text to your rep.' : 'Your browser did not let us copy. Use the message below.'; };
+        did('copy');
+        if (root.navigator.clipboard && root.navigator.clipboard.writeText) root.navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+        else done(false);
+      }
     });
   });
 
