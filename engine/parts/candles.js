@@ -11,7 +11,10 @@
        openedOn  the day she says her practice opened ('' until she marks it). Saved by G.markPracticeOpen
        target    the date she is planning for (plan.openingDate), untouched by marking the practice open
        ready     true once every step on her roadmap is resolved: the screen offers "Mark my practice open" then
-     guide.homeJourney   { chapters[7], review[], lit, planningComplete, suggested, next }   (engine 1.8.5, rules settled in 1.8.6)
+     guide.homeJourney   { chapters[7], review[], lit, planningComplete, suggested, next, attention }   (engine 1.8.5, rules settled in 1.8.6)
+       attention (1.8.60, Build 284) a lit chapter that needs her once more, in the shape of `next`, else null.
+                 Today shows it ahead of `next`. The only case: Money, when her plan went over her opening budget
+                 after her review (money.review.stale). The candle stays lit and the road's next step is untouched.
        next      (1.8.33) the one next step, for every screen that says what comes next:
                  { chapter, n, label, kind, state, kicker, title, text, cta, step }. kind 'plan' (01 to 03: the words of
                  the candle card), 'launch' (04 to 07: `step` is the roadmap item to open, `title` its title, `text`
@@ -35,7 +38,7 @@
    THE CANDLE SHE IS ON (engine 1.8.4)
      Today shows the four candles as its staircase and one card for the candle she is on: the first that is not
      lit. That one has `current: true`. Nothing is a lock: every candle can be opened at any time. A candle that
-     opens again (an unlocked menu, numbers that changed after her review) is the one she is on again, so work
+     opens again (a menu with no priced treatment left) is the one she is on again, so work
      moves in and out of the four as her plan moves. My Milestone stays the one she is on for as long as steps
      remain. `candleFocus` carries the words for that card; with all four lit, `candle` is '' and the words say so.
      `status` is the candle's state in a word for a label ("Complete", "Started", "Not started").
@@ -52,10 +55,11 @@
                 and lights by itself once each service has a pick. ember: she saved a vision or chose anything
                 herself. Services that only came from the questionnaire do not start the candle
      menu       lit: her menu counts (a treatment ready, priced and timed; Build 154). ember: she has any offering
-     money      lit: she reviewed her numbers as they stand today (G.reviewMoney, the visit part); `note` is
-                'paused' while a finished menu is open and nothing she reviewed has changed. ember: she
-                reviewed them and they have changed since (`note: 'changed'`, the screen says "Review updated
-                numbers"), or she has entered any money at all. Opening the Money tab never lights it
+     money      lit: she reviewed her numbers once (G.reviewMoney, the visit part) and it stays lit (Build 284).
+                `note` is 'reviewed' (nothing moved since), 'updated' (numbers moved since her review: a quiet
+                note in Money, never a task) or 'over' (they moved and her plan is over her opening budget:
+                homeJourney.attention brings Money to Today once). ember: she has entered any money at all
+                and has not reviewed. Opening the Money tab never lights it
      milestone  lit: every step she needs is resolved, opening week included. ember: she put a step on her desk,
                 completed one herself, or started a wait. Steps credited from Foundation do not start the candle,
                 and a roadmap with no steps is unlit, never complete
@@ -72,8 +76,8 @@
   'use strict';
 
   const IDS = ['services', 'menu', 'money', 'milestone'];
-  /* The next-card words each candle needs. 'changed' is Money after her numbers moved since her review. */
-  const ACTIONS = { services: ['start', 'complete'], menu: ['start', 'complete'], money: ['start', 'review', 'changed'], milestone: ['start', 'continue'] };
+  /* The next-card words each candle needs. 'over' is Money when her plan went over her budget after her review. */
+  const ACTIONS = { services: ['start', 'complete'], menu: ['start', 'complete'], money: ['start', 'review', 'over'], milestone: ['start', 'continue'] };
 
   function validate(k, check, t) {
     const list = t.arr(t.obj(k.connect).candles);
@@ -118,8 +122,8 @@
       const m = t.obj(guide.money), review = t.obj(m.review), setup = t.obj(m.setup);
       const entered = m.capital !== null && m.capital !== undefined || setup.paid > 0 || t.arr(setup.groups).some(g => g.lines.some(l => l.evidence === 'quote' || l.evidence === 'allowance' || l.evidence === 'paid'))
         || t.arr(t.obj(m.monthly).groups).some(g => g.lines.some(l => l.amount !== null)) || !!t.obj(m.visit).mix;
-      if (review.current) return ['lit', review.paused ? 'paused' : 'reviewed', ''];
-      if (review.stale) return ['ember', 'changed', 'review'];
+      // Build 284: one review lights it and it stays lit. What moved since is a note, never an ember.
+      if (review.reviewed) return ['lit', review.paused ? 'paused' : review.stale ? 'over' : review.changed ? 'updated' : 'reviewed', ''];
       if (entered) return ['ember', 'started', 'review'];
       return ['unlit', '', 'start'];
     },
@@ -177,7 +181,7 @@
       if (x.state === 'lit') { x.now = null; return; }
       const candle = guide.candles.find(y => y.id === x.id);
       if (candle) {
-        const w = t.obj(t.obj(cardWords[x.id])[candle.note === 'changed' ? 'changed' : candle.action || 'start']);
+        const w = t.obj(t.obj(cardWords[x.id])[candle.action || 'start']);
         x.now = { title: w.title || '', text: w.text || '', cta: w.cta || '', step: '' };
         return;
       }
@@ -188,11 +192,16 @@
     guide.homeJourney.next = at && at.now
       ? Object.assign({ chapter: at.id, n: at.n, label: at.label, kind: nextPlan ? 'plan' : 'launch', state: at.state, kicker: kickerOf(at) }, at.now)
       : { chapter: '', n: '', label: '', kind: 'done', state: 'lit', kicker: all.kicker || '', title: all.title || '', text: all.text || '', cta: all.cta || '', step: '' };
+    /* Build 284: Money asks for her once more only when her plan went over her opening budget after her review. */
+    const moneyAt = chapters.find(x => x.id === 'money'), overWords = t.obj(t.obj(cardWords.money).over);
+    guide.homeJourney.attention = moneyAt && t.obj(t.obj(guide.money).review).stale
+      ? { chapter: 'money', n: moneyAt.n, label: moneyAt.label, kind: 'plan', state: moneyAt.state, kicker: kickerOf(moneyAt), title: overWords.title || '', text: overWords.text || '', cta: overWords.cta || '', step: '' }
+      : null;
     /* The candle she is on: the first that is not lit. */
     const focus = t.obj(t.obj(c.k.connect).candleFocus), states = t.obj(focus.states), hints = t.obj(focus.hints);
     const current = guide.candles.find(x => x.state !== 'lit') || null;
     guide.candles.forEach(x => { x.current = x === current; x.status = states[x.state] || ''; });
-    const key = !current ? '' : current.note === 'changed' ? 'changed' : current.action || 'start';
+    const key = !current ? '' : current.action || 'start';
     const words = current ? t.obj(t.obj(t.obj(focus.next)[current.id])[key]) : t.obj(focus.done);
     const openedOn = t.obj(c.ext.candles).openedOn;
     guide.practiceOpening = { openedOn: t.isDate(openedOn) ? openedOn : '', target: guide.openingDate || '', ready: !!t.obj(guide.roadmap).complete };

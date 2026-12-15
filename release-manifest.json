@@ -16,6 +16,30 @@
   },
   "builds": [
     {
+      "build": 284,
+      "date": "2026-12-14",
+      "by": "Claude",
+      "engine": "1.8.60",
+      "guide": "2026-12-14.guide.55",
+      "library": "2026-12-12.library.20",
+      "title": "Money asks you to review once",
+      "review": "founder",
+      "whatsNew": [
+        "Review your numbers one time and the Money candle stays lit.",
+        "When a task changes your numbers, Money updates by itself. A small line says \"Updated since your review\".",
+        "Today brings Money back only when your opening costs go over your opening budget."
+      ],
+      "known": [
+        "While your plan stays over your budget, another change asks you to look one more time.",
+        "The over-budget check uses the To open total you see, estimates included.",
+        "This build is on the test site only."
+      ],
+      "toTest": [
+        "Mark your numbers reviewed. Then change your rent. Today keeps your next task, and Money shows the small \"Updated since your review\" line.",
+        "Set an opening budget lower than your To open total, then change a cost. Today shows \"Your plan is over your budget.\" Review once and it goes away."
+      ]
+    },
+    {
       "build": 283,
       "date": "2026-12-14",
       "by": "ChatGPT",

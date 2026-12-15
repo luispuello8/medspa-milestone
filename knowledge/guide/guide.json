@@ -1,6 +1,6 @@
 {
   "schemaVersion": "guide-1",
-  "id": "2026-12-14.guide.54",
+  "id": "2026-12-14.guide.55",
   "reviewBy": "2027-05-29",
   "moneyExamples": {
     "facial": {
@@ -4719,10 +4719,10 @@
             "text": "Look over what you entered, then mark your numbers reviewed to light this candle.",
             "cta": "Review my numbers"
           },
-          "changed": {
-            "title": "Your numbers changed.",
-            "text": "Something in your plan moved your numbers. Review them again to relight this candle.",
-            "cta": "Review updated numbers"
+          "over": {
+            "title": "Your plan is over your budget.",
+            "text": "Your opening costs are now more than your opening budget. Open Money to see what changed.",
+            "cta": "Review my numbers"
           }
         },
         "milestone": {

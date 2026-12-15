@@ -4737,3 +4737,27 @@ The five answer kinds stay (pick, words, money, date, yes or no). Still not appr
 - Three dismissible highlights at 30-second opportunities. A recent purchase can replace one highlight once per page. A same-origin, rate-limited GET /api/buy/recent returns only a boolean for a paid live row in the previous seven complete UTC days. No buyer fields, test sales, refunded or disputed rows. Missing data falls back to the product. No customer identity or sample endorsement in the repo.
 - Local reconstructed Build 282 plus patch. All 1,150 Node tests, guide, parts and release checks passed. Chrome tests/browser/start-notice.cjs and start-output.cjs passed 320, 375, 390, 1280. Intercepted the test checkout to check the referral, inspected the live URL with a fixture only. No charge or customer data used.
 - After staging deployment, verify on a phone and in the Instagram browser. Wallet options and live fulfillment remain unverified. No production changes. If CI still lacks the Cloudflare key, run npm run deploy:test on a signed-in checkout of the newest test branch.
+
+## Build 284: Money asks once (Claude, 2026-12-14)
+
+**The founder's word.** Both ideas approved for the test site: "Review once and light the candle permanently. Automatically update numbers as she completes tasks. Show a subtle 'Updated since your review' indicator. Bring Money back to Today only when she exceeds her budget. Keep missing costs visible without repeatedly interrupting her." This is finding 03 of the product review. Build 283 was ChatGPT's (quick checkout); I checked it and deployed it to test before this.
+
+**What changed.** Engine 1.8.60, guide 55. Plan format stays 18: nothing new is saved. Reference: `docs/contracts/engine-parts.md`, section "Build 284".
+
+- `g.money.review` gains `reviewed`, `changed` and `over`. `stale` now means "her numbers moved AND her plan is over her opening budget".
+- The Money candle is lit once she has reviewed and stays lit (`note`: `reviewed`, `updated`, `over`).
+- `g.homeJourney.attention` is the Money card for Today when `stale`, else `null`. `homeJourney.next` is untouched.
+- Guide: `candleFocus.next.money.changed` is replaced by `.over` ("Your plan is over your budget.").
+
+**ChatGPT, three screen files I touched** (small, to keep the screens true to the new rule; change the look as you see fit):
+
+- `public/companion/today.js`: `todayCard` shows `g.homeJourney.attention` with the existing `roadCard`, before `next`.
+- `public/companion/money-ledger.js` and `.css`: one small line `.ml-review-note` above the bottom card on To open and Monthly. The big "Mark numbers reviewed" button shows only before her first review or when `stale`.
+- `public/companion/connected-milestone.js`: the sentences in `ui.review` (Profits), and `launchOnboarding` reads `review.reviewed`.
+- `public/companion.html`: version marks for those files and the engine (284).
+
+**Checked.** `npm test` all passing, 7 new in `tests/money-review-284.test.mjs`; six older tests that described "ask again after every change" now describe the new rule. Browser walk at 375 and 1280, within budget and over budget, on the real Today and Money screens.
+
+**Open, the founder's decision.** While she stays over her budget, each later change asks once more, because nothing remembers how far over she was at her review. Remembering it is one saved number (plan format 19).
+
+**Next.** Build 285: the medical oversight question first for founders it applies to (finding 06). Then the six older browser walks that fail.

@@ -147,7 +147,7 @@ Something on her opening list (`need:<id>`) is still bought, quoted and paid wit
 | `visit.range` | `{ low, high }`, each `{ treatmentId, name, leaves, visitsPerMonth, visitsPerWeek }`. Break-even if every visit were the treatment that leaves least, and most. `null` until supplies and fixed costs are known |
 | `visit.mix` | `null` until she gives expected sales; then `{ from, sales[], revenue, visits, perVisit, supplies, leaves, breakEvenPerMonth, breakEvenPerWeek, missing[] }` |
 | `visit.sharpen[]` | What would narrow the answer, most useful first: `{ kind, ref, label }`, kind `fixed-cost`, `supply-cost`, `no-margin` or `mix` |
-| `review` | `{ rev, reviewedOn, current, stale, canReview }`. `rev` names her numbers as they stand |
+| `review` | `{ rev, reviewedOn, current, reviewed, changed, over, stale, canReview, paused, message }`. `rev` names her numbers as they stand. Since Build 284 one review is enough: see the section "Build 284" |
 
 **One visit she is still pricing: `G.visitPreview` (1.8.16, Build 105, the founder's Add a service mockups, December 4).** `G.visitPreview(input, { service: 'skin', amount: 95, minutes: 60, offering })` gives `{ state, perVisit, supplies, leaves, perHour }`. `amount` is her price for one visit, typed by her (a price is never suggested); `offering` is given when she edits a saved treatment. `state` is `no-price`, `no-supplies` (no figure of hers and no researched example: no number) or `ready`. `supplies` is `{ amount, from }`, `from` `yours` (her figure for that treatment), `earlier-entry` (the per-visit figure she gave the earlier simulator) or `estimate` (a researched example from `moneyExamples`, with `label`, `note`, `sourceUrl` and `checkedOn`; a screen writes est. and names the source). `leaves` is `perVisit` minus supplies; `perHour` is `leaves` over her minutes, null without minutes. It reads `money.supplyBasis` `{ earlier, own, byService }` (today `byService` has only `skin`). Nothing is saved.
 
@@ -287,7 +287,7 @@ Since Build 175 (Candle 00) the list has 14 fields: `strategy` (How you want to 
 
 **Reads:** `g.candles`: `[{ id, n, label, state, note, action }]`, ids `services`, `menu`, `money`, `milestone`. `state` is `unlit`, `ember` or `lit`. `note` says why in one word (`started`, `editing`, `changed`, `reviewed`, `complete`, `empty`); `action` names the next thing to do there (`start`, `complete`, `review`, `continue`).
 
-Money lights only on `G.reviewMoney`, and goes back to ember (`note: 'changed'`) when her numbers change. Milestone starts on her own action, never on a Foundation credit.
+Money lights only on `G.reviewMoney`. Until Build 284 it went back to ember (`note: 'changed'`) when her numbers changed; since Build 284 it stays lit, with `note` `updated` or `over` (section "Build 284"). Milestone starts on her own action, never on a Foundation credit.
 
 **Services follows her vision as it stands (1.8.50, Build 227).** Lit means she saved her vision and `vision.buildProgress.ready` is still true: every service in it has a real choice. A saved vision she emptied, or added an empty service to, is an ember again (`action: 'complete'`), it is `homeJourney.suggested`, and it lights by itself when each service has a pick. Nothing is saved twice.
 
@@ -1210,3 +1210,38 @@ A record on file (`plan.comply[id].status === 'onfile'`) whose renewal date has 
 | `rank` | First. It leads `guide.recommended`, so Today offers it first |
 
 A new renewal date (`G.setComply(plan, K, id, 'onfile', date)`, the write the sheet already uses) closes it again. A record with no date stays on file. The step that checks her records (`recordsStep`) already opened again for an expired record; that has not changed.
+
+## Build 284: Money asks once
+
+Build 284 uses engine 1.8.60, guide 55 and plan format 18. Nothing new is saved: her review is still `plan.ext.visit.review = { on, rev }`, read a new way. The founder's decision, December 14, 2026: review once and the candle stays lit; numbers update on their own with a quiet "Updated since your review" note; Money comes back to Today only when she goes over her budget; missing costs stay visible and never interrupt her.
+
+### `g.money.review`
+
+| Field | Meaning |
+| --- | --- |
+| `rev`, `reviewedOn`, `canReview`, `paused`, `message` | As before |
+| `current` | Nothing has moved since her review (as before) |
+| `reviewed` | She has reviewed once, and there is still something in Money. This is what lights Candle 03 |
+| `changed` | Her numbers moved after her review. A quiet note in Money, never a task |
+| `over` | Dollars her To open total is past her opening budget; `0` when she is within it or has given no budget. The total is the one the To open tab shows (`money.board.setup.total`: her amounts and the sourced estimates), else the ledger's known costs |
+| `stale` | **New meaning.** `changed` and `over > 0`: the one case where Money asks for her again. Reviewing again settles it |
+
+The `visit` part gives the record; the `profits` part finishes `over` and `stale`, because it is the part that knows the To open total.
+
+### The candle and Today
+
+- `g.candles` Money: `lit` once `reviewed`, and it stays lit. `note` is `reviewed` (nothing moved), `updated` (numbers moved) or `over` (they moved and the plan is over her budget). It is `ember` only before her first review.
+- `g.homeJourney.attention`: `null`, or a card in the shape of `homeJourney.next` for a lit chapter that needs her once more. The only case today is Money when `review.stale`. Its words are `connect.candleFocus.next.money.over`. Today shows it ahead of `next`; `next`, `suggested`, `lit` and `planningComplete` do not change, so My Road keeps its own "Up next".
+- The card "Your numbers changed. / Review updated numbers" (`candleFocus.next.money.changed`) is gone.
+
+### Screens that read it (three small edits in this build)
+
+| Screen | Reads | Shows |
+| --- | --- | --- |
+| Today (`public/companion/today.js`) | `homeJourney.attention` | The Money card, after a due item and before the road's next step |
+| Money, To open and Monthly (`money-ledger.js`) | `review.reviewed`, `.changed`, `.stale` | A small line above the bottom card: "Updated since your review on {date}." with a text button "Mark reviewed", or the over-budget sentence. The big "Mark numbers reviewed" button shows before her first review and when `stale` |
+| Money, Profits (`connected-milestone.js`, `ui.review`) | the same | The same sentences in the "Review my numbers" box |
+
+### Known limit
+
+Nothing remembers how far over her budget she was when she reviewed, so while she stays over, a later change asks once more. Remembering that amount would be one new saved number (plan format 19) and is the founder's decision.

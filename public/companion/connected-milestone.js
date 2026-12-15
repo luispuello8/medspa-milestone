@@ -142,7 +142,7 @@
     return active===id?'<small class="le-focus">In focus</small>':'<button type="button" class="cx-back mt-focus" data-cx="focusHere" data-id="'+esc(id)+'">Focus here</button>';
   }
   ui.launchOnboarding=(g,home=false)=>{
-    const chapter=!g.vision.saved?'services':!g.vision.myMenu.locked?'menu':!g.money.review.current?'money':'';
+    const chapter=!g.vision.saved?'services':!g.vision.myMenu.locked?'menu':!g.money.review.reviewed?'money':'';
     const next=g.homeJourney.chapters.find(c=>c.id===chapter);
     // Build 175: the kind of space she picks in Candle 00 (My Foundation) is part of her foundation, so it does not hide
     // Start your Vision, the step that comes after it.
@@ -233,7 +233,7 @@
     if(pane==='profits')return {text:'Add a monthly bill or a consumable cost in Monthly to review your numbers.',action:ui.host.canWrite()?'<button class="cx-button" data-cx="moneyNext" data-id="monthly">Open Monthly →</button>':''};
     return {text:'Enter a supply cost for a priced treatment, an opening budget, or a cost in Money to review your numbers.',action:ui.host.canWrite()?'<button class="cx-button" data-act="plan-capital">Add opening budget</button>':''};
   };
-  ui.review=(r,pane,g)=>{const help=reviewHelp(pane,g);return '<section class="cx-review"><h2>Review my numbers</h2><p>'+(r.current?'Reviewed '+esc(ui.date(r.reviewedOn))+'.':r.message?esc(r.message):!r.canReview?help.text:r.stale?'Your figures have changed since your last review.':'Review this version of your costs and menu figures to light your Money candle.')+'</p>'+(r.canReview&&!r.current?button('Mark numbers reviewed','review',r.rev):!r.current&&r.paused?'<button class="cx-button primary" data-act="tab" data-v="myMenu">Open My Menu →</button>':!r.current&&!r.canReview&&!r.paused?help.action:'')+'</section>'};
+  ui.review=(r,pane,g)=>{const help=reviewHelp(pane,g);return '<section class="cx-review"><h2>Review my numbers</h2><p>'+(r.current?'Reviewed '+esc(ui.date(r.reviewedOn))+'.':r.message?esc(r.message):!r.canReview?help.text:r.stale?'Your opening costs are now more than your opening budget. Look them over, then mark them reviewed.':r.changed?'Updated since your review on '+esc(ui.date(r.reviewedOn))+'.':'Review this version of your costs and menu figures to light your Money candle.')+'</p>'+(r.canReview&&!r.current?button('Mark numbers reviewed','review',r.rev):!r.current&&r.paused?'<button class="cx-button primary" data-act="tab" data-v="myMenu">Open My Menu →</button>':!r.current&&!r.canReview&&!r.paused?help.action:'')+'</section>'};
   ui.actions.review=rev=>{
     if(!ui.host.canWrite())return;
     const r=ui.guide().money.review;

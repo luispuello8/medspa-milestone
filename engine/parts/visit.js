@@ -4,7 +4,12 @@
 
    WHAT IT GIVES
      guide.money.visit    the projection: state, treatments, excluded, fixedMonthly, range, mix, sharpen
-     guide.money.review   whether she has looked at her numbers as they stand today (what lights Candle 03)
+     guide.money.review   her one review of her numbers (what lights Candle 03), and what has happened since:
+                          { rev, reviewedOn, current, reviewed, changed, over, stale, canReview, paused, message }.
+                          Build 284 (the founder, December 14): she reviews once and the candle stays lit.
+                          `reviewed` she has reviewed, `current` nothing has moved since, `changed` something has
+                          (a quiet note, never a task). `over` and `stale` are finished by the profits part, which
+                          knows her To open total: `stale` is the one time Money asks for her again.
      G.visitProjection(input, { perWeek })   her month at a chosen number of visits a week (the slider)
      G.visitPreview(input, { service, amount, minutes, offering })   while she types a price in My Menu: what one
                           visit would leave after its supplies, and per hour (1.8.16, Build 105). Nothing is saved.
@@ -309,8 +314,10 @@
       if (names.length) neededFor[line.id] = names;
     });
     money.neededFor = neededFor;
-    /* Her review of her numbers. `rev` names the numbers as they stand; she reviews that rev; a later change makes
-       the review stale and the screen asks her to look again. Opening a screen never reviews anything. */
+    /* Her review of her numbers. `rev` names the numbers as they stand; she reviews that rev. Opening a screen never
+       reviews anything. Build 284: one review is enough. A later change is `changed`, a quiet note in Money; it is no
+       longer a task. Money asks for her again (`stale`) only when her plan is also over her opening budget, which the
+       profits part works out once the To open total is known. Nothing new is saved: the record is still { on, rev }. */
     const setup = t.obj(money.setup), done = t.obj(slice.review);
     const revOf = v => fingerprint([setup.total, setup.unknown, monthly.total, monthly.unknown, money.capital, v.state, v.treatments.map(x => [x.id, x.amount, x.visits, x.supplies]), v.mix ? v.mix.sales.map(x => [x.id, x.sales]) : null]);
     // A finished menu she has reopened: the projection is paused and her review is read against the menu as locked.
@@ -325,7 +332,8 @@
     const knownContribution = reviewVisit.state === 'ready' && reviewVisit.treatments.some(row => Number.isFinite(row.leaves));
     const something = knownContribution || t.arr(setup.groups).some(g => g.lines.some(hasNumber)) || fixedLines.some(hasNumber) || typeof money.capital === 'number';
     const current = something && done.rev === rev;
-    money.review = { rev: rev, reviewedOn: done.on || '', current: current, stale: !!done.rev && done.rev !== rev, canReview: something && !paused,
+    const reviewed = something && !!done.rev, changed = reviewed && done.rev !== rev;
+    money.review = { rev: rev, reviewedOn: done.on || '', current: current, reviewed: reviewed, changed: changed, over: 0, stale: false, canReview: something && !paused,
       paused: paused, message: paused && !current ? MESSAGES.paused : '' };
   }
 

@@ -122,24 +122,25 @@ test('no lock (Build 154): unlocking her menu or Services changes nothing, and h
   }
 });
 
-test('E-56 (Build 154): a price she changes at any time asks for one review, right away', () => {
+test('E-56, as changed by Build 284: a price she changes after her review is a quiet note, and Money stays lit', () => {
   const p = planned(), first = p.offerings.find(o => o.id === 'off:1');
   const edited = G.setOffering(p, K, Object.assign({}, first, { amount: 95 }), D), g = guide(edited), r = g.money.review;
-  assert.deepEqual([g.candles[2].state, g.candles[2].note, r.stale, r.paused, r.canReview, r.message], ['ember', 'changed', true, false, true, '']);
-  assert.deepEqual([g.homeJourney.review, g.homeJourney.lit, g.homeJourney.suggested], [[], 2, 'money']);
+  assert.deepEqual([g.candles[2].state, g.candles[2].note, r.changed, r.stale, r.paused, r.canReview, r.message], ['lit', 'updated', true, false, false, true, '']);
+  assert.deepEqual([g.homeJourney.review, g.homeJourney.lit, g.homeJourney.suggested, g.homeJourney.attention], [[], 3, 'business', null]);
   // Putting the price back is no change at all.
   assert.equal(guide(G.setOffering(edited, K, Object.assign({}, first), D)).money.review.current, true);
   const again = G.reviewMoney(edited, K, r.rev, D);
   assert.deepEqual([J(again).lit, J(again).suggested], [3, 'business']);
 });
 
-test('E-56 (Build 154): a supply cost, or a treatment that no longer counts, asks too', () => {
+test('E-56, as changed by Build 284: a supply cost, or a treatment that no longer counts, is noted too and never asked', () => {
   const p = planned();
   const supplies = guide(G.setSupplyCost(p, K, 'off:1', 18)).money.review;
-  assert.deepEqual([supplies.current, supplies.stale, supplies.paused], [false, true, false]);
+  assert.deepEqual([supplies.current, supplies.changed, supplies.stale, supplies.paused], [false, true, false, false]);
   const fewer = guide(G.removeOffering(p, 'off:1', D)).money.review;
-  assert.deepEqual([fewer.current, fewer.stale], [false, true]);
-  assert.equal(guide(G.setCost(p, K, 'cost:rent', { amount: 1300, kind: 'quote' }, D)).money.review.stale, true);
+  assert.deepEqual([fewer.current, fewer.changed, fewer.stale], [false, true, false]);
+  const rent = guide(G.setCost(p, K, 'cost:rent', { amount: 1300, kind: 'quote' }, D)).money.review;
+  assert.deepEqual([rent.changed, rent.stale], [true, false]);
 });
 
 test('a second device reads the same chapters from the plan that is shared', () => {

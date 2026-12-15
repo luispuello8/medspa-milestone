@@ -202,14 +202,18 @@
       return '<div class="ml-row is-'+c.status+'" data-row="'+esc(c.id)+'"><span class="ml-thumb" aria-hidden="true"><img src="'+ILL+'supply.webp" alt="" loading="lazy" decoding="async"></span><span class="ml-row-text"><strong>'+esc(c.name)+' consumables</strong><small>'+sub(l)+'</small></span><b>'+esc(figure(l,'/visit'))+'</b><span class="ml-meta"><span class="ml-acts">'+edit+'</span></span>'+(write&&open?inlineForm(c.id,'supply','Consumables per visit for '+c.name,'/visit',c.status==='mine'?c.amount:null):'')+'</div>';
     }).join('')+'</div></details>':'';
     const write=ui.host.canWrite(), r=g.money.review;
-    // Her review lights the Money candle: offered in the bottom card whenever her numbers can be reviewed.
-    const review=write&&r.canReview&&!r.current?button('Mark numbers reviewed','review',r.rev):'';
+    // Her review lights the Money candle: offered in the bottom card until she has reviewed once (Build 284), and
+    // again when her plan went over her budget. After that the quiet note in "Review my numbers" carries it.
+    const review=write&&r.canReview&&!r.current&&(!r.reviewed||r.stale)?button('Mark numbers reviewed','review',r.rev):'';
     const end=monthly
       ? cta('See how many patients cover these bills',(write?button('+ Add a bill','newLedgerCost','monthly'):'')+review+'<button class="cx-button primary" data-cx="moneyNext" data-id="profits">Open Profits →</button>')
       : cta('Add your own opening cost or continue',(write?button('+ Add a cost','newLedgerCost','setup')+(b.groups.some(x=>x.key==='skincare')?'':button('+ Add a skincare line','addSkincareLine','')):'')+review+'<button class="cx-button primary" data-cx="moneyNext" data-id="monthly">Next: Monthly →</button>');
+    // Build 284: after her one review, numbers that moved are a quiet line, never a task. Over her budget, the line says so.
+    const note=!r.reviewed||r.current?'':'<p class="ml-review-note'+(r.stale?' is-over':'')+'">'+(r.stale?'Your opening costs are now more than your opening budget.':'Updated since your review on '+esc(ui.date(r.reviewedOn))+'.')+
+      (write&&r.canReview&&!r.stale?' <button type="button" data-cx="review" data-id="'+esc(r.rev)+'">Mark reviewed</button>':'')+'</p>';
     const budget=monthly?'':'<button class="ml-secondary" data-act="plan-capital">Opening budget · '+(g.money.capital===null?'Add amount':esc(currency(g.money.capital)))+'</button>';
     settle();
-    return '<section>'+hero+filters+foldAll+list+(consumables?'<p class="ml-variable-label">Costs that depend on your visits</p>'+consumables:'')+budget+end+'</section>';
+    return '<section>'+hero+filters+foldAll+list+(consumables?'<p class="ml-variable-label">Costs that depend on your visits</p>'+consumables:'')+budget+note+end+'</section>';
   }
   // Profits: prices and times save to My Menu as she leaves the field (Build 179); the sliders are for trying numbers.
   const calendar = {view:'week', month:'', workdays:[1,2,3,4,5], rates:{}, monthlyRates:{}};

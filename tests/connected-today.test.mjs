@@ -245,7 +245,7 @@ test('02 My Menu: ember with an offer still to price, lit once a treatment is pr
   assert.equal(candle(guide(G.setOffering(p, K, { id: first.id, amount: 95 }, D)), 'menu').state, 'lit', 'a new price keeps it lit');
 });
 
-test('03 Money: lit only by her review of her numbers as they stand, and it goes back to ember when they change', () => {
+test('03 Money: lit only by her review of her numbers, and it stays lit when they change (Build 284)', () => {
   let p = lockedMenu();
   assert.equal(candle(guide(p), 'money').state, 'unlit', 'a finished menu alone does not start Money');
   p = G.setCapital(p, 5000);
@@ -254,9 +254,9 @@ test('03 Money: lit only by her review of her numbers as they stand, and it goes
   assert.deepEqual([candle(guide(p), 'money').state, candle(guide(p), 'money').note], ['lit', 'reviewed']);
   // Building the guide again, or on another day, does not un-light it.
   assert.equal(candle(guide(p, { asOf: G.addDays(D, 3) }), 'money').state, 'lit');
-  // A number changes: she reviewed something that is no longer her plan.
+  // A number changes: her one review stands, and the candle says the numbers moved.
   p = G.setCost(p, K, 'cost:rent', { amount: 900, kind: 'quote' });
-  assert.deepEqual([candle(guide(p), 'money').state, candle(guide(p), 'money').note, candle(guide(p), 'money').action], ['ember', 'changed', 'review']);
+  assert.deepEqual([candle(guide(p), 'money').state, candle(guide(p), 'money').note, candle(guide(p), 'money').action], ['lit', 'updated', '']);
   p = G.reviewMoney(p, K, guide(p).money.review.rev, D);
   assert.equal(candle(guide(p), 'money').state, 'lit');
 });
@@ -304,9 +304,9 @@ test('a candle that opens again is the one she is on again, and with all four li
   assert.equal(guide(p).candleFocus.candle, 'milestone');
   // Nothing is locked (Build 154): unlocking changes nothing, and she stays on My Milestone.
   assert.equal(guide(G.unlockMenu(p)).candleFocus.candle, 'milestone');
-  // Her numbers change after her review: Money says so in its own words.
+  // Her numbers change after her review: she stays on My Milestone (Build 284).
   const moved = guide(G.setCost(p, K, 'cost:rent', { amount: 900, kind: 'quote' })).candleFocus;
-  assert.deepEqual([moved.candle, moved.action, moved.title, moved.hint], ['money', 'changed', W.next.money.changed.title, W.hints.continue]);
+  assert.deepEqual([moved.candle, moved.action], ['milestone', guide(p).candleFocus.action]);
   // Everything done, and her numbers reviewed as they stand.
   let all = finished(p);
   if (!guide(all).money.review.current) all = G.reviewMoney(all, K, guide(all).money.review.rev, D);
@@ -315,8 +315,8 @@ test('a candle that opens again is the one she is on again, and with all four li
   assert.deepEqual([f.lit, f.candle, f.action, f.kicker, f.title, f.cta, f.hint], [4, '', '', W.done.kicker, W.done.title, W.done.cta, '']);
   assert.ok(g.candles.every(c => !c.current && c.status === W.states.lit));
   // The words are checked when the knowledge is published.
-  const bad = clone(K); delete bad.connect.candleFocus.next.money.changed;
-  assert.match(G.validateKnowledge(bad).errors.join(' | '), /candle money changed title/);
+  const bad = clone(K); delete bad.connect.candleFocus.next.money.over;
+  assert.match(G.validateKnowledge(bad).errors.join(' | '), /candle money over title/);
 });
 
 /* ---------- the Launch Blueprint ---------- */

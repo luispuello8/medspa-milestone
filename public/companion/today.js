@@ -239,6 +239,9 @@
     if(t.picks.length)return pickCard(g,t);
     const due=nextDue(g);
     if(due)return urgentCard(g,due);
+    // Build 284: a lit chapter that needs her once more (Money, when her plan went over her budget after her review).
+    const need=g.homeJourney.attention;
+    if(need&&need.chapter)return roadCard(g,need);
     const up=g.homeJourney.next;
     if(up&&up.kind==='plan'&&up.chapter)return roadCard(g,up);
     if(t.model.auto){const next=autoNext(g,t);if(next)return previewCard(g,next);}

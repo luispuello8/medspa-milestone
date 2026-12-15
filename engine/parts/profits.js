@@ -408,11 +408,23 @@
       breakEvenVisits, openingTotal, openingMissing, openingEstimated:!!setup.estimated, paybackStatus, paybackMonths };
   }
 
+  /* Build 284 (the founder, December 14): is her plan over her opening budget? The total is the one the To open tab
+     shows her (her amounts and the sourced estimates), else the ledger's known costs. `over` is the dollars past her
+     budget, 0 when she is within it or has not given one. `stale` is the one case where Money asks for her again:
+     her numbers moved since her review AND the plan is over her budget. Reviewing again settles it. */
+  function budgetCheck(guide, t) {
+    const money = guide.money, review = money && money.review;
+    if (!review) return;
+    const board = t.obj(t.obj(money.board).setup), total = typeof board.total === 'number' ? board.total : t.obj(money.setup).total;
+    review.over = typeof money.capital === 'number' && typeof total === 'number' && total > money.capital ? t.cents(total - money.capital) : 0;
+    review.stale = !!review.changed && review.over > 0;
+  }
+
   G.extend({
     id: 'profits',
     needs: ['ledger', 'visit', 'roadmap'],
-    gives: ['money.board'],
-    read: read,
+    gives: ['money.board'],   // and it finishes money.review (`over`, `stale`), which the visit part gives
+    read: (c, guide, t) => { read(c, guide, t); budgetCheck(guide, t); },
     questions: { menuPayback: menuPayback, profits: profits, calendarProfits: calendarProfits },
     functions: { saveProfits: saveProfits, unownNeed: unownNeed }
   });

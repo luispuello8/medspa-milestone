@@ -275,8 +275,9 @@
         if (c.state !== 'lit') out.open.push({ kind: 'todo', id: '', key: '', label: list.length ? 'Give a treatment a price and visit time' : 'Price your first treatment', text: '', date: '' });
       } else {
         const review = (guide.money && guide.money.review) || {};
-        if (review.reviewedOn) out.decisions.push({ on: review.reviewedOn, label: 'Numbers reviewed', text: review.current ? 'Still current' : 'Changed since your review', id: '' });
-        if (c.state !== 'lit') out.open.push({ kind: 'todo', id: '', key: '', label: review.stale ? 'Review your updated numbers' : 'Review what a visit leaves', text: '', date: '' });
+        if (review.reviewedOn) out.decisions.push({ on: review.reviewedOn, label: 'Numbers reviewed', text: review.current ? 'Still current' : 'Updated since your review', id: '' });
+        // Build 284: after one review Money is open again only when her plan went over her budget.
+        if (c.state !== 'lit' || review.stale) out.open.push({ kind: 'todo', id: '', key: '', label: review.stale ? 'Review your updated numbers' : 'Review what a visit leaves', text: '', date: '' });
       }
       return out;
     }

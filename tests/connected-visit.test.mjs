@@ -146,16 +146,16 @@ test('her supply cost: her own number for a treatment, else the one figure she g
   assert.equal(visit(G.setVisitMix(G.setVisitMix(finished(), K, FIVE_VISITS), K, {})).mix, null, 'an empty mix takes it away, and Money goes back to the range');
 });
 
-test('her review of her numbers: it names the numbers she saw, and a later change makes it stale', () => {
+test('her review of her numbers: it names the numbers she saw, and a later change is a note, never a new task (Build 284)', () => {
   const p = G.setVisitMix(costed(), K, FIVE_VISITS), r = guide(p).money.review;
   assert.deepEqual([r.current, r.stale, r.reviewedOn, r.canReview], [false, false, '', true]);
   assert.match(r.rev, /^[a-f0-9]{8}$/);
   assert.equal(guide(p).money.review.rev, r.rev, 'looking again does not change it, and looking never reviews');
   const reviewed = G.reviewMoney(p, K, r.rev, D);
-  assert.deepEqual(guide(reviewed).money.review, { rev: r.rev, reviewedOn: D, current: true, stale: false, canReview: true, paused: false, message: '' });
+  assert.deepEqual(guide(reviewed).money.review, { rev: r.rev, reviewedOn: D, current: true, reviewed: true, changed: false, over: 0, stale: false, canReview: true, paused: false, message: '' });
   // A rent change is a material change.
   const changed = G.setCost(reviewed, K, 'cost:rent', { amount: 1400, kind: 'quote' }, D), after = guide(changed).money.review;
-  assert.deepEqual([after.current, after.stale, after.reviewedOn], [false, true, D]);
+  assert.deepEqual([after.current, after.reviewed, after.changed, after.stale, after.reviewedOn], [false, true, true, false, D]);
   assert.notEqual(after.rev, r.rev);
   assert.equal(guide(G.reviewMoney(changed, K, after.rev, G.addDays(D, 1))).money.review.current, true);
   // Reviewing numbers she did not see is not a review of today's numbers.
@@ -453,7 +453,7 @@ test('published cost defaults respect eligibility, billing units, founder overri
   assert.deepEqual([receipt.evidence, receipt.amount, receipt.billed], ['paid', 10, 120]);
 });
 
-test('no lock (Build 154): Money follows her menu as she edits, and a changed price asks for one review at once', () => {
+test('no lock (Build 154): Money follows her menu as she edits, and a changed price is noted (Build 284)', () => {
   const p=G.setSupplyCost(menu(vision(),{single:65}),K,SINGLE,18);
   const reviewed=G.reviewMoney(p,K,guide(p).money.review.rev,D), before=guide(reviewed).money;
   const open=G.unlockMenu(reviewed,D), g=guide(open).money;
@@ -461,7 +461,7 @@ test('no lock (Build 154): Money follows her menu as she edits, and a changed pr
   assert.deepEqual(g.visit.treatments, before.visit.treatments);
   const first=open.offerings.find(o=>o.id===SINGLE), edited=G.setOffering(open,K,Object.assign({},first,{amount:95}),D), e=guide(edited).money;
   assert.equal(e.visit.treatments.find(r=>r.id===SINGLE).leaves, 77);
-  assert.deepEqual([e.review.current, e.review.stale, e.review.canReview], [false, true, true], 'she reviews the new numbers once, right away');
+  assert.deepEqual([e.review.current, e.review.changed, e.review.stale, e.review.canReview], [false, true, false, true], 'her one review stands; the change is a note');
 });
 
 test('money.neededFor names the treatments in her menu that a service-driven purchase is for', () => {
