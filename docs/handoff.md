@@ -4780,7 +4780,7 @@ The five answer kinds stay (pick, words, money, date, yes or no). Still not appr
 
 ## Browser walks caught up with the screens (Claude, 2026-12-15, tests only, no build number)
 
-All 69 walks in `tests/browser` were run one after another for the first time: 38 passed, 31 failed. Nothing in the app was changed.
+All 69 walks in `tests/browser` were run one after another: 38 passed, 31 failed. Nothing in the app was changed.
 
 **Repaired (11 walks).** search, connected-home, milestone-answers, milestone-order, room-connected, task-fold, start-page, one-task-calendar, today-records, candle-00-profile, add-a-service. Each one looked for a screen or a name that was replaced on purpose. `tests/browser/lib/road.cjs` `suite()` now opens a chapter of the Opening Binder (Build 241), and Inventory or Vendors as Today's sheets (Build 238).
 
