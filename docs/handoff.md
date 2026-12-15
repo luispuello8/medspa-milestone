@@ -4820,3 +4820,13 @@ The website is published as **Build 280 plus the guide files only** (`content/gu
 ## Build 289 · Claude: Blog 003, the founder story
 
 Written from the founder's own words on December 15 and the original letter in Drive. Approved by the founder for December 15 at 8:00 PM ET. It makes no vendor, price or legal claim, so it has no source list. The only outside facts are the founder's own (two openings, a lease exit of about $6,000). The website gets the guide files only, the same way as Build 288.
+
+## Build 290 · Claude: Blogs 004 and 005, for review
+
+Written by Claude at the founder's direct request, from `docs/marketing/blog-calendar-2026-12.md` (two a day to January 2). Both are status `review`. The app, the engine and the website did not change.
+
+- **Blog 004**, how many facials cover the suite rent. Planned for December 16, 9:00 AM ET. Sources: Nav (suite rent range) and Square (card fee), read December 15.
+- **Blog 005**, leaving a suite lease early. Planned for December 16, 9:00 PM ET. The only founder fact is the lease exit of about $6,000; nothing is said about what made up that amount. It says it is not legal advice and sends her to a local attorney. Nolo and Salons by JC could not be read, so they are not used.
+- **`rent-cover` demo.** `cover` in `server/guides-demos.mjs` and `MMGuideDemos.cover` in `public/guides.js` must agree (tested). Weekly rent is 52 weeks over 12 months. The test also checks every number in the guide's table.
+- **`lease-exit` demo.** `exit` and `MMGuideDemos.exit` must agree (tested). It leaves the deposit out, because a lease decides where that goes.
+- Both demos count nothing she types in events: actions only.

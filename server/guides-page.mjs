@@ -18,7 +18,7 @@ export const fmtDay = iso => new Date(iso).toLocaleDateString('en-US', { timeZon
 const fmtWhen = iso => new Date(iso).toLocaleString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET';
 const startHref = (src, place) => '/start?src=' + encodeURIComponent(src) + (place ? '&amp;at=' + place : '');
 /* What the demo inside a guide lets her do, said on its card. */
-const DEMO_LINES = { 'suite-compare': 'Compare two suites on your numbers', 'suite-tour': 'Try the suite tour questions', 'facial-basket': 'Price one shelf for two facials', 'app-steps': 'Tap through the app' };
+const DEMO_LINES = { 'suite-compare': 'Compare two suites on your numbers', 'suite-tour': 'Try the suite tour questions', 'facial-basket': 'Price one shelf for two facials', 'app-steps': 'Tap through the app', 'rent-cover': 'Count your visits to cover rent', 'lease-exit': 'Price leaving early' };
 
 function head({ title, description, canonical, robots, og, jsonld, type = 'website', extra = '' }) {
   return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' +

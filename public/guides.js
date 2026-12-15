@@ -23,6 +23,18 @@
       return (r.order > budget ? 'This order is ' + Demos.usd(r.order - budget) + ' over your ' + Demos.usd(budget) + '.' : 'You keep ' + Demos.usd(budget - r.order) + ' of your ' + Demos.usd(budget) + '.') +
         (r.twice ? ' Sharing bottles keeps ' + Demos.usd(r.twice) + ' from being counted twice.' : ' No bottle is shared yet.');
     },
+    // Visits that cover the rent, and what leaving a lease early could cost (Build 290). Same math as guides-demos.mjs.
+    cover: function (s) {
+      var month = s.unit === 'week' ? s.rent * 52 / 12 : s.rent, left = s.price - s.product - (s.price > 0 ? s.price * 0.026 + 0.15 : 0);
+      function up(n) { return Math.ceil(n - 1e-9); }
+      return { month: month, left: left, rent: left > 0 ? up(month / left) : null, all: left > 0 ? up((month + s.bills) / left) : null };
+    },
+    coverLine: function (r) {
+      return r.rent === null ? 'This price does not cover the product and the card fee yet.' :
+        'Each visit leaves $' + r.left.toFixed(2) + ' after product and the card fee. Rent takes about ' + Math.max(r.rent ? 1 : 0, Math.round(r.rent * 12 / 52)) + ' a week.';
+    },
+    exit: function (s) { return { found: s.rent * Math.min(s.refill, s.months) + s.fee + s.setup, empty: s.rent * s.months + s.setup }; },
+    exitLine: function (r) { return r.empty > r.found ? 'In this example, a new renter takes ' + Demos.usd(r.empty - r.found) + ' off the cost.' : 'In this example, a new renter does not lower the cost. Look at the exit fee.'; },
     // What she sends her rep: names only, never the prices she typed.
     repList: function (names) {
       return 'Hi! I am pricing my first skincare order. Could you quote each of these?\n\n' + names.map(function (n) { return '- ' + n; }).join('\n') +
@@ -206,6 +218,38 @@
         if (root.navigator.clipboard && root.navigator.clipboard.writeText) root.navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
         else done(false);
       }
+    });
+  });
+
+  // rent-cover and lease-exit: a few number boxes and two answers (Build 290).
+  ['rent-cover', 'lease-exit'].forEach(function (id) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-demo="' + id + '"]'), function (box) {
+      var touched = 0;
+      function num(el) { var n = Number(String(el.value).replace(/[^0-9.]/g, '')); return isFinite(n) ? Math.min(n, 1000000) : 0; }
+      function draw() {
+        var s = {}, r;
+        Array.prototype.forEach.call(box.querySelectorAll('[data-num]'), function (el) { s[el.getAttribute('data-num')] = num(el); });
+        if (id === 'rent-cover') {
+          s.unit = box.querySelector('[data-unit][aria-pressed="true"]').getAttribute('data-unit'); r = Demos.cover(s);
+          box.querySelector('[data-cover="rent"]').textContent = r.rent === null ? 'None yet' : r.rent.toLocaleString('en-US');
+          box.querySelector('[data-cover="all"]').textContent = r.all === null ? 'None yet' : r.all.toLocaleString('en-US');
+          box.querySelector('[data-cover-line]').textContent = Demos.coverLine(r);
+        } else {
+          r = Demos.exit(s);
+          box.querySelector('[data-exit="found"]').textContent = Demos.usd(r.found);
+          box.querySelector('[data-exit="empty"]').textContent = Demos.usd(r.empty);
+          box.querySelector('[data-exit-line]').textContent = Demos.exitLine(r);
+        }
+      }
+      function did(action) { begin(id); touched++; track('demo_interaction', { demo: id, action: action }); if (touched === 3) track('demo_complete', { demo: id }); }
+      box.addEventListener('input', function () { begin(id); draw(); });
+      box.addEventListener('change', function (ev) { ev.target.value = num(ev.target).toLocaleString('en-US'); did('number'); });
+      box.addEventListener('click', function (ev) {
+        var u = ev.target.closest('[data-unit]');
+        if (!u) return;
+        Array.prototype.forEach.call(box.querySelectorAll('[data-unit]'), function (x) { x.setAttribute('aria-pressed', String(x === u)); });
+        draw(); did('unit');
+      });
     });
   });
 

@@ -213,6 +213,12 @@ p{margin:0}
 .g-step-list .on .g-step-n{background:var(--plum);color:#fff}.g-step-list .seen .g-step-n{background:var(--sage-bg);color:var(--sage)}
 .g-step-list .on .g-step-line{display:block}
 @media (min-width:640px){.g-steps{grid-template-columns:272px 1fr;align-items:center;gap:26px}}
+/* rent-cover and lease-exit: number boxes, two answers (Build 290) */
+.g-calc{border:1px solid var(--line);border-radius:18px;padding:8px 14px 14px;background:#FBF8F4}
+.g-unit{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 10px}
+.g-unit button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer}
+.g-unit button[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:#fff}
+.g-out small{font-size:12px;font-weight:500;letter-spacing:0;text-transform:none}
 /* facial-basket: two facials, one shelf (Build 287) */
 .g-budget{margin:0 0 12px;font-weight:600;color:var(--ink)}
 .g-items{list-style:none;margin:0;padding:0;display:grid;gap:8px}

@@ -164,6 +164,7 @@ into this list.
 
 ## Log
 
+- 2026-12-15, Claude: Build 290 on test: Blogs 004 and 005 with two new demos (`rent-cover`, `lease-exit`), status `review`. Shared files touched: guides-core.mjs, guides-demos.mjs, guides-page.mjs (one line), guides.js, guides.css. No app file changed. No file holds.
 - 2026-12-15, Claude: Build 289 on test and the guide files on the website: Blog 003, the founder story, approved for December 15 at 8:00 PM ET. No app, engine or /start change. No file holds.
 - 2026-12-15, Claude: Build 288 on test: the founder approved Blog 002 for December 17 at 9:00 PM ET. The website gets the guide files only, on top of its Build 280; no app, engine or /start change from 281 to 286 goes with it. After the publish, `master` is merged back into `test`. No file holds.
 - 2026-12-15, Claude: Build 287 on test (engine, guide and plan format unchanged). Decision Library only: Blog 002 from ChatGPT's draft, status `review`, with two new demos (`app-steps`, `facial-basket`) and tables of sentences. Shared files touched: guides-core.mjs, guides-demos.mjs, guides-page.mjs (one line), guides.js, guides.css. No app file changed. No file holds.

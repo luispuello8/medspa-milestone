@@ -9,7 +9,7 @@
 
 export const SITE = 'https://medspamilestone.com';
 export const STATUSES = ['draft', 'review', 'approved'];
-export const DEMOS = ['suite-tour', 'suite-compare', 'app-steps', 'facial-basket'];
+export const DEMOS = ['suite-tour', 'suite-compare', 'app-steps', 'facial-basket', 'rent-cover', 'lease-exit'];
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const SRC = /^guide-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;

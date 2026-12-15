@@ -16,6 +16,27 @@
   },
   "builds": [
     {
+      "build": 290,
+      "date": "2026-12-15",
+      "by": "Claude",
+      "engine": "1.8.62",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Blogs 004 and 005, ready to read",
+      "review": "founder",
+      "whatsNew": [
+        "Blog 004: how many facials cover your suite rent, with a calculator she can fill in.",
+        "Blog 005: what it costs to leave a salon suite lease early, with a calculator and a list to print."
+      ],
+      "known": [
+        "Both wait for the founder's yes. They are not on the website.",
+        "The app itself did not change."
+      ],
+      "toTest": [
+        "Read both blogs on your phone. Put your own numbers in each calculator."
+      ]
+    },
+    {
       "build": 289,
       "date": "2026-12-15",
       "by": "Claude",

@@ -134,7 +134,7 @@ test('the pricing page links only to pages that exist, and its pictures are real
 });
 
 /* ---------- the Decision Library index ---------- */
-const real = GUIDES.articles[0];
+const real = GUIDES.articles.find(a => a.slug === 'esthetician-suite-rental-questions');
 const copy = (n, over) => ({ ...real, slug: 'guide-' + n, headline: 'Guide number ' + n, publishAt: '2026-12-1' + n + 'T21:00:00-05:00', cardImage: null, demo: null, ...over });
 
 test('the library draws the newest guide large, with its topic picture, its demo and a link that works in a preview', () => {

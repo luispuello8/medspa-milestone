@@ -83,6 +83,22 @@ const qaFile = path.join(__dirname, '../../content/guides/qa.json');
         const said = await page.evaluate(() => window.__copied || '');
         if (!/- Eye cream/.test(said) || /\$/.test(said)) problems.push(width + ' px: the copied list is wrong');
       }
+      if (await page.locator('[data-demo="rent-cover"]').count()) {
+        const box = page.locator('[data-demo="rent-cover"]'), out = k => box.locator('[data-cover="' + k + '"]').textContent();
+        if (await out('rent') !== '17' || await out('all') !== '20') problems.push(width + ' px: rent cover starts at ' + await out('rent') + ' and ' + await out('all'));
+        await box.locator('[data-num="price"]').fill('125'); await box.locator('[data-num="price"]').press('Tab');
+        if (await out('rent') !== '12') problems.push(width + ' px: a $125 facial gives ' + await out('rent') + ', expected 12');
+        await box.locator('[data-unit="month"]').click();
+        if (await out('rent') !== '3') problems.push(width + ' px: monthly rent gives ' + await out('rent') + ', expected 3');
+        await box.locator('[data-num="price"]').fill('');
+        if (await out('rent') !== 'None yet') problems.push(width + ' px: an empty price shows ' + await out('rent'));
+      }
+      if (await page.locator('[data-demo="lease-exit"]').count()) {
+        const box = page.locator('[data-demo="lease-exit"]'), out = k => box.locator('[data-exit="' + k + '"]').textContent();
+        if (await out('found') !== '$3,700' || await out('empty') !== '$11,000') problems.push(width + ' px: lease exit starts at ' + await out('found') + ' and ' + await out('empty'));
+        await box.locator('[data-num="months"]').fill('4'); await box.locator('[data-num="months"]').press('Tab');
+        if (await out('empty') !== '$5,800') problems.push(width + ' px: four months left gives ' + await out('empty') + ', expected $5,800');
+      }
       await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
       await page.waitForTimeout(300);
       const perf = await page.evaluate(() => ({ cls: window.__cls, lcp: window.__lcp }));

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { parseArticle, renderBody, checkArticle, linkIndex, isLive } from '../server/guides-core.mjs';
-import { demos, SUITE_TOUR, cash, basket, basketLine } from '../server/guides-demos.mjs';
+import { demos, SUITE_TOUR, cash, basket, basketLine, cover, coverLine, exit, exitLine } from '../server/guides-demos.mjs';
 import { handleGuides } from '../server/guides.mjs';
 import { build } from '../scripts/guides.mjs';
 
@@ -185,6 +185,38 @@ test('one shelf for two facials: a shared bottle is bought once, and the page, t
   for (const n of ['$155', '$205', '$360', '$243']) assert.ok(g.html.includes(n), n + ' is in the guide');
   assert.match(g.html, /data-order>\$243</);
   assert.doesNotMatch(D.repList(['Cleanser']), /\$/, 'the rep message never carries a price she typed');
+});
+
+test('visits that cover the rent: the page, the compiler and guide 004 agree', () => {
+  require('../public/guides.js');
+  const D = globalThis.MMGuideDemos, s = { rent: 300, unit: 'week', price: 95, product: 12, bills: 250 }, r = cover(s);
+  assert.equal(r.month, 1300); assert.equal(r.rent, 17); assert.equal(r.all, 20);
+  assert.equal(coverLine(r), 'Each visit leaves $80.38 after product and the card fee. Rent takes about 4 a week.');
+  for (const x of [s, { ...s, unit: 'month' }, { ...s, price: 10 }, { ...s, price: 0, product: 0 }, { ...s, rent: 0, bills: 0 }]) {
+    assert.deepEqual(D.cover(x), cover(x)); assert.equal(D.coverLine(D.cover(x)), coverLine(cover(x)));
+  }
+  assert.equal(cover({ ...s, price: 10 }).rent, null, 'a price under its own costs never covers rent');
+  const { data } = build(), g = data.articles.find(a => a.slug === 'how-many-facials-to-cover-suite-rent');
+  assert.match(g.html, /data-cover="rent">17</);
+  // Every number in the guide's table comes from the same math.
+  const rows = [...g.html.matchAll(/<tr>(.*?)<\/tr>/gs)].map(m => [...m[1].matchAll(/<t[hd][^>]*>(.*?)<\/t[hd]>/gs)].map(c => c[1].replace(/<[^>]+>/g, '').trim()));
+  for (const rent of [900, 1300, 1700, 2200]) {
+    const want = [75, 95, 125].map(price => String(cover({ rent, unit: 'month', price, product: 12, bills: 0 }).rent));
+    const row = rows.find(c => c[0] === '$' + rent.toLocaleString('en-US'));
+    assert.ok(row, 'a row for ' + rent); assert.deepEqual(row.slice(1), want, 'rent ' + rent);
+  }
+  assert.equal(cover({ ...s, bills: 2250 }).all, 45, 'the pay example in the guide');
+});
+
+test('leaving a lease early: the page, the compiler and guide 005 agree', () => {
+  require('../public/guides.js');
+  const D = globalThis.MMGuideDemos, s = { rent: 1300, months: 8, refill: 2, fee: 500, setup: 600 };
+  assert.deepEqual(exit(s), { found: 3700, empty: 11000 });
+  assert.equal(exitLine(exit(s)), 'In this example, a new renter takes $7,300 off the cost.');
+  for (const x of [s, { ...s, refill: 20 }, { ...s, months: 0 }, { ...s, fee: 99999 }]) { assert.deepEqual(D.exit(x), exit(x)); assert.equal(D.exitLine(D.exit(x)), exitLine(exit(x))); }
+  assert.equal(exit({ ...s, refill: 20 }).found, 1300 * 8 + 1100, 'never more months than the lease has left');
+  const { data } = build(), g = data.articles.find(a => a.slug === 'cost-to-leave-salon-suite-lease-early');
+  for (const n of ['$3,700', '$11,000', '$7,300']) assert.ok(g.html.includes(n), n + ' is in the guide');
 });
 
 test('app-steps places pictures from the manifest, with a spot to tap on every step but the last', () => {
