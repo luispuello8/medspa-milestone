@@ -105,7 +105,7 @@ export function articlePage(a, data, { preview = false, related = [], now = Date
 function sourcesBlock(a) {
   const cited = a.cites.map(id => a.sources.find(s => s.id === id)).filter(Boolean), more = a.sources.filter(s => !a.cites.includes(s.id));
   const li = (s, n) => '<li id="source-' + esc(s.id) + '">' + (n ? '<span class="g-src-n">' + n + '</span>' : '') + '<div><a href="' + esc(s.url) + '" rel="' + (s.rel === 'sponsored' ? 'sponsored noopener' : 'noopener') + '" target="_blank">' + esc(s.title) + '</a><span class="g-src-pub">' + esc(s.publisher) + ' · checked ' + esc(fmtDay(s.verified + 'T12:00:00-05:00')) + '</span></div></li>';
-  return '<section class="g-sources" id="sources" aria-labelledby="g-src-title"><h2 id="g-src-title">Sources and how we checked</h2>' +
+  return '<section class="g-sources" id="sources" aria-labelledby="g-src-title"><h2 id="g-src-title">' + (a.sources.length ? 'Sources and how we checked' : 'Good to know') + '</h2>' +
     (cited.length || more.length ? '<ol class="g-src-list">' + cited.map((s, i) => li(s, i + 1)).join('') + more.map(s => li(s, 0)).join('') + '</ol>' : '') +
     '<p class="g-method">' + esc(a.method || 'This guide is general business planning information for independent estheticians and nurse practitioners in the United States. Licensing, facility and lease rules vary by state, city and service. Confirm them with the authorities and qualified professionals.') + '</p>' +
     '<p class="g-method">Medspa Milestone does not accept payment to rank products, brands or rental spaces.</p></section>\n';
