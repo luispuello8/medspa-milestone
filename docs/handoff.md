@@ -4810,3 +4810,9 @@ ChatGPT's draft 002 is now `content/guides/professional-skincare-lines-no-minimu
 - **Tables of sentences.** A table with a cell longer than 26 characters wraps, and each row becomes a card on a phone. Number tables are unchanged.
 - **Checks.** `tests/guides.test.mjs` has three new tests. `tests/browser/guides.cjs` tries both demos at 320, 375 and 1280.
 - **For ChatGPT (small, in the app).** In Services at 375 px, the bar "Choose your facial equipment" touches its right edge, and in Add a service the tile for Circadia's marshmallow mask breaks the word in two.
+
+## Build 288 · Claude: Blog 002 approved for December 17, 9:00 PM ET
+
+The founder approved it on December 15. The guide opens by its own time, with no deploy that night.
+
+The website is published as **Build 280 plus the guide files only** (`content/guides`, `content/media`, `server/guides-*.mjs`, `public/guides.*`, `public/images/guides`). Builds 281 to 286 are approved for the test site only, so none of their app, engine or /start files go with it.

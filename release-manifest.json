@@ -16,6 +16,26 @@
   },
   "builds": [
     {
+      "build": 288,
+      "date": "2026-12-15",
+      "by": "Claude",
+      "engine": "1.8.62",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Blog 002 is approved for Thursday at 9 PM",
+      "review": "founder",
+      "whatsNew": [
+        "The skincare guide is approved. It opens by itself on December 17 at 9:00 PM Eastern."
+      ],
+      "known": [
+        "Until then the guide shows only as a preview on the test site.",
+        "The app itself did not change."
+      ],
+      "toTest": [
+        "After Thursday at 9 PM, open the Guides page and look for the skincare guide."
+      ]
+    },
+    {
       "build": 287,
       "date": "2026-12-15",
       "by": "Claude",
