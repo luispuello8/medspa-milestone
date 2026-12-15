@@ -133,7 +133,7 @@ async function check(browser, width, motion = 'reduce') {
     await drawer.locator('[name=amount]').fill('165');
     await drawer.locator('[name=minutes]').fill('60');
     await tap(drawer.locator('.mq-tile[data-use="MMV-001"]'));
-    await tap(button(drawer,'Add Hydrodermabrasion · $165 · 60m ✓'));
+    await tap(button(drawer,'Add Hydro facial · $165 · 60m ✓'));
     await drawer.waitFor({state:'detached'});
 
     // Build 176 (Lu): the add-on ideas live in "Add an add-on" only. One tap picks one, a price adds it.
@@ -148,7 +148,7 @@ async function check(browser, width, motion = 'reduce') {
     await page.waitForFunction(()=>MMCompanionHost.guide().vision.offerings.some(o=>o.label==='Hydrojelly Mask'));
     let items = await offers();
     assert.deepEqual(items.map(o=>[o.service,o.label,o.amount,o.minutes ?? null]),[
-      ['skin','Signature facial',95,60],['skin','Hydrodermabrasion',165,60],['skin','Hydrojelly Mask',25,null]
+      ['skin','Signature facial',95,60],['skin','Hydro facial',165,60],['skin','Hydrojelly Mask',25,null]
     ]);
     assert.deepEqual(items[0].uses.map(i=>i.id),['prod:face-reality-ultra-gentle-cleanser']);
     assert(items[1].uses.some(i=>i.id==='MMV-001'));

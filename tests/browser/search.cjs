@@ -66,7 +66,7 @@ async function check(browser, width, fixture) {
     }
     // A misspelled brand still finds the treatment.
     await input.fill('hydrafcial');
-    assert.match(await rows().first().innerText(),/Hydrodermabrasion/);
+    assert.match(await rows().first().innerText(),/Hydro facial/);   // the treatment's name since Build 227
     // Keyboard: Escape closes and gives focus back.
     await page.keyboard.press('Escape');
     assert.equal(await layer.count(),0);
@@ -93,9 +93,11 @@ async function check(browser, width, fixture) {
     await sheet.waitFor();
     // Build 129: a safety item that is a milestone task opens its task sheet; her record is "Where does this stand?".
     assert.match(await sheet.innerText(),/Malpractice insurance[\s\S]*Where does this stand\?[\s\S]*On file/i);
-    // Build 165: Service Safety is My Suite's first part, so the item opens over My Suite > Safety.
+    // Build 241: My Suite is the Opening Binder. The item opens over the Binder, on the chapter that holds it:
+    // 05 Service Safety, or 06 Records for a license or an insurance record.
     assert.equal(await page.evaluate(()=>document.documentElement.dataset.tab),'suite');
-    assert.equal(await page.locator('#stage [data-suite-pane=safety]').count(),1);
+    assert.equal(await page.locator('#stage [data-suite-pane=binder]').count(),1);
+    assert.equal(await page.locator('#stage details[data-binder-part=records][open], #stage details[data-binder-part=safety][open]').count(),1,'its chapter is open behind the sheet');
     await sheet.locator('.cx-close').click();
     await page.locator('.c-layer.is-open').waitFor({state:'detached'});
     // + Add: Microneedling joins her vision, the search stays open, the button says Added and the toast offers Undo.

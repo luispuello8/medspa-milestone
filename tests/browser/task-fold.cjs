@@ -60,7 +60,7 @@ async function run(){
       await page.locator('nav [data-v=today]').click();
       // Build 120: the card's actions stay above the nav. Since Build 141 a plan with no task card (a new plan, a finished
       // one) shows one hero card in its place. Build 161: with nothing lined up, the ways to start are the actions.
-      const home=await page.locator('.th-home .tc-actions,.th-home .tc-starter-list,.th-home .tc-clear,.th-home>.wd-card.th-plan,.th-home>.fl-hero').first().boundingBox();
+      const home=await page.locator('.th-home .tc-deck .tc-card,.th-home .le-start .mm-start').first().boundingBox();
       const nav=await page.locator('.c-nav').boundingBox();
       if(home.y+home.height>nav.y+1)failures.push(['Today',Math.round(home.y+home.height-nav.y)]);
       if(tasks.length)await road(page);
@@ -85,13 +85,17 @@ async function run(){
           foot=l.querySelector('.ts-foot');return !!r&&r.bottom>Math.min(innerHeight,foot?foot.getBoundingClientRect().top:innerHeight)+1;}))below.push(id);
         const result=await layer.evaluate(l=>{
           const ts=l.classList.contains('task-contract-sheet');
+          // Builds 277 to 279: the business name, registration and domain steps open My Workspace, one guided form
+          // (form.dw: her question as the heading, her answer, one filled button in the footer), not the task sheet.
+          const dw=!ts&&!!l.querySelector('form.dw');
           // On a task sheet (standard, section 1): the guidance is the title with Ember's line, the answer is the
           // action card (her first choice in it, or its one line when there is nothing to choose yet), and the action
           // is the foot, stuck to the bottom (the one filled button, else "Do this later").
           const card=ts?[...l.querySelectorAll('.ts-body > .ts-card')].pop():null;
-          const first=ts?l.querySelector('.ts-ember,.cx-sheet-head h2'):l.querySelector('.ms-questions,.mq-list,.rg-sheet ol,.ms-locked-context');
-          const action=ts?l.querySelector('.ts-foot .primary,.ts-foot .ts-link'):l.querySelector('[data-choose],[data-room-done],[data-finish],form button[type=submit]');
+          const first=ts?l.querySelector('.ts-ember,.cx-sheet-head h2'):dw?l.querySelector('form.dw h3'):l.querySelector('.ms-questions,.mq-list,.rg-sheet ol,.ms-locked-context');
+          const action=ts?l.querySelector('.ts-foot .primary,.ts-foot .ts-link'):dw?l.querySelector('form.dw footer .primary'):l.querySelector('[data-choose],[data-room-done],[data-finish],form button[type=submit]');
           const input=ts?(card&&(card.querySelector('[data-ts]')||card))||l.querySelector('.ts-foot [data-ts=complete]'):
+            dw?l.querySelector('form.dw input:not([type=hidden]),form.dw select,form.dw textarea')||action:
             l.querySelector('.ms-option-picker select,.rg-sheet textarea,.s-record input,.s-record textarea,form select');
           if(!first||!action||!input)return 'missing guidance, answer or primary action';
           const covered=el=>{const r=el.getBoundingClientRect();return !el.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));};
@@ -102,7 +106,7 @@ async function run(){
           const reach=el=>{el.scrollIntoView({block:'center',behavior:'instant'});return onScreen(el);};
           for(const [key,el] of [['guidance',first],['answer',input],['action',action]]){
             const r=el.getBoundingClientRect();
-            if(!(key==='answer'&&ts?reach(el):onScreen(el)))return key+' at '+[r.top,r.bottom].map(Math.round).join('..');
+            if(!(key==='answer'&&(ts||dw)?reach(el):onScreen(el)))return key+' at '+[r.top,r.bottom].map(Math.round).join('..');
           }
           const owner=l.querySelector('.c-page,.c-sheet-body');
           const essential=owner.querySelectorAll('input:not([type=hidden]),select,textarea,button,summary');
@@ -110,7 +114,7 @@ async function run(){
             if(Array.from(owner.querySelectorAll('details:not([open])')).some(d=>d.contains(control)&&d.firstElementChild!==control))continue;
             let r=control.getBoundingClientRect();
             if(!r.width||!r.height||!control.checkVisibility())continue;
-            if(ts){control.scrollIntoView({block:'center',behavior:'instant'});r=control.getBoundingClientRect();}
+            if(ts||dw){control.scrollIntoView({block:'center',behavior:'instant'});r=control.getBoundingClientRect();}
             if(r.bottom>innerHeight+1 || r.top<0 || r.left< -1 || r.right>innerWidth+1 || (!control.disabled && covered(control)))return (control.name||control.textContent||control.tagName).trim().slice(0,36)+' extends past viewport';
           }
           return '';

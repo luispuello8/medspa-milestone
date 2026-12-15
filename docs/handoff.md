@@ -4777,3 +4777,13 @@ The five answer kinds stay (pick, words, money, date, yes or no). Still not appr
 **Checked.** `npm test` all passing, 7 new in `tests/oversight-285.test.mjs`. Browser walk on the real My Road at 375 and 1280, nurse and esthetician.
 
 **Next for me.** The older browser walks that fail on every recent build: search, one-task-calendar, milestone-answers, milestone-order, connected-home, room-connected, task-fold, and start-page.
+
+## Browser walks caught up with the screens (Claude, 2026-12-15, tests only, no build number)
+
+All 69 walks in `tests/browser` were run one after another for the first time: 38 passed, 31 failed. Nothing in the app was changed.
+
+**Repaired (11 walks).** search, connected-home, milestone-answers, milestone-order, room-connected, task-fold, start-page, one-task-calendar, today-records, candle-00-profile, add-a-service. Each one looked for a screen or a name that was replaced on purpose. `tests/browser/lib/road.cjs` `suite()` now opens a chapter of the Opening Binder (Build 241), and Inventory or Vendors as Today's sheets (Build 238).
+
+**Not a failure.** opening-guide failed once in the full run (a slow click) and passes alone, four runs of four. Run walks with no other browser open: one-task-calendar and add-a-service also failed once that way.
+
+**Still failing (26).** audit-fixes, build-179, build-181, build-182, build-183, callback-log, candle-00-flow, filter-standard, guides, home-stairs, menu-to-first-week, milestone-foundation, money-first-estimate, opening-inventory, opening-money, room-guidance, services-way-back, suite-172, suite-provides-spot, suite-record, suppliers-178, task-safety-money, task-sheets, today-final, today-swap, week-desk. Every one stops at the same first error on Build 283, so Builds 284 and 285 did not cause them. The first errors seen are old screens or names (My Suite's three parts, the week strip, eight Foundation questions). A walk stops at its first error, so what comes after it has not been checked.

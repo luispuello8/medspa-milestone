@@ -5,7 +5,7 @@
 // (History: Build 162 opened My Milestone on a milestone with tabs above it; Build 137 read a milestone in one order.)
 //   MM_TEST_STAGING=1  run on https://test.medspamilestone.com
 //   ENGINE=webkit      a Safari-engine phone (iPhone 13) instead of a Chrome-engine one (375 x 812)
-//   SHOTS=<folder>     save screenshots
+//   MM_WIDTH=1280      page width (default 375); MM_SHOT_DIR=<folder> (or SHOTS) saves screenshots
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -14,7 +14,8 @@ const R = require('./lib/road.cjs');
 const assets = path.resolve(__dirname, '../../public');
 const live = process.env.MM_TEST_STAGING === '1';
 const engine = process.env.ENGINE === 'webkit' ? 'webkit' : 'chromium';
-const shots = process.env.SHOTS || '';
+const shots = process.env.MM_SHOT_DIR || process.env.SHOTS || '';
+const W = Number(process.env.MM_WIDTH || 375);
 
 (async () => {
   const f = await import('../fixtures/connected-lib.mjs');
@@ -25,13 +26,13 @@ const shots = process.env.SHOTS || '';
   plan = G.choose(plan, K, 'dec:space-type', K.decisions.find(d => d.id === 'dec:space-type').options[0].id, D);
   plan = G.setStep(plan, K, 'step:space-needs', true, D);
   const browser = engine === 'webkit' ? await pw.webkit.launch() : await pw.chromium.launch({channel: process.env.PW_CHANNEL || undefined});
-  const context = await browser.newContext(engine === 'webkit' ? {...pw.devices['iPhone 13'], reducedMotion: 'reduce'} : {viewport: {width: 375, height: 812}, hasTouch: true, reducedMotion: 'reduce'});
+  const context = await browser.newContext(engine === 'webkit' ? {...pw.devices['iPhone 13'], reducedMotion: 'reduce'} : {viewport: {width: W, height: 812}, hasTouch: true, reducedMotion: 'reduce'});
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   page.setDefaultTimeout(live ? 15000 : 8000);
   if (shots) fs.mkdirSync(shots, {recursive: true});
-  const shot = async name => { if (shots) { await page.waitForTimeout(300); await page.screenshot({path: path.join(shots, 'order-' + engine + '-' + name + '.png')}); } };
+  const shot = async name => { if (shots) { await page.waitForTimeout(300); await page.screenshot({path: path.join(shots, 'order-' + engine + '-' + name + '-' + W + '.png')}); } };
   // The size, weight and typeface a piece of text is really drawn in.
   const type = sel => page.locator(sel).first().evaluate(el => { const s = getComputedStyle(el); return {size: parseFloat(s.fontSize), weight: Number(s.fontWeight), face: s.fontFamily.split(',')[0].replace(/["']/g, '').trim(), caps: s.textTransform === 'uppercase'}; });
   try {
@@ -122,9 +123,14 @@ const shots = process.env.SHOTS || '';
     // (docs/contracts/task-sheet-standard.md): the quiet chapter line, the title, then what to do, then the foot with
     // at most one filled button (none until she answers or a site is given; "Done" once she has answered).
     await R.chapter(page, 'business');
-    const second = page.locator('.mr-chapter > .mr-tasks [data-act=week-item]').nth(1);
-    const id = await second.getAttribute('data-v');
-    const item = await page.evaluate(id => { const i = MMConnected.G.milestoneItem(MMCompanionHost.guide(), id); return {title: i.title, how: i.how, tile: i.tileLabel}; }, id);
+    // Builds 277 and 278: the business name and registration steps (and the domain steps) open My Workspace, not the
+    // standard sheet, so the second step that opens the standard sheet is the one read here.
+    const ids = await page.locator('.mr-chapter > .mr-tasks [data-act=week-item]').evaluateAll(list => list.map(b => b.dataset.v));
+    const standard = await page.evaluate(ids => { const g = MMCompanionHost.guide(); return ids.filter(i => MMConnected.supportsTaskSheet(g.sheet.tasks[i]) && !MMConnected.businessAvailable(i, g) && !MMConnected.domainAvailable(i, g)); }, ids);
+    assert.ok(standard.length >= 2, 'two steps open the standard sheet: ' + JSON.stringify(ids));
+    const id = standard[1], second = page.locator('.mr-chapter > .mr-tasks [data-act=week-item][data-v="' + id + '"]');
+    const item = await page.evaluate(id => { const i = MMConnected.G.milestoneItem(MMCompanionHost.guide(), id); return {title: i.title, how: MMCompanionHost.guide().sheet.tasks[id].ember, tile: i.tileLabel}; }, id);
+    // The line under the title is Ember's one line from the engine's sheet (sheet.tasks[id].ember), the band of the sheet standard.
     await second.click();
     const sheet = page.locator('.task-contract-sheet.is-open');
     await sheet.waitFor();

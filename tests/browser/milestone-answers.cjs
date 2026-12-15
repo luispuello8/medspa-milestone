@@ -29,19 +29,14 @@ async function walk(browser,width,f) {
     // under Done in that candle).
     const tile=await page.evaluate(id=>MMConnected.G.milestoneItem(MMCompanionHost.guide(),id).tile,id);
     if(!tile){
-      // A practice record that belongs to no chapter (her own license) opens from Service Safety, in My Suite.
-      await R.suite(page,'safety');
-      // Build 138: her records sit under a fold below the one next safety step.
-      const fold=page.locator('#stage details[data-safety-section=records]:not([open]) > summary');
-      if(await fold.count())await fold.click();
-      // A record that is on file has left "Needs attention"; it is under All records, in its group's fold.
-      const row=page.locator('#stage [data-cx=safetyItem][data-id="'+id+'"]');
-      if(!await row.first().isVisible()){
-        await page.locator('#stage [data-ss-view=records]').click();
-        const group=page.locator('#stage [data-ss-panel=records] details',{has:page.locator('[data-cx=safetyItem][data-id="'+id+'"]')});
-        if(!await group.evaluate(d=>d.open))await group.locator('summary').click();
-      }
-      await page.locator('#stage [data-cx=safetyItem][data-id="'+id+'"]:visible').first().click();
+      // A practice record that belongs to no chapter (her own license) opens from My Suite. Build 241: My Suite is the
+      // Opening Binder; her license, insurance and business records are its chapter 06, Licenses & Insurance, one row
+      // per record (public/companion/suite-binder.js).
+      await page.locator('nav [data-v=suite]').click();
+      const part=page.locator('#stage details.bn-part[data-binder-part=records]');
+      await part.waitFor();
+      if(!await part.evaluate(d=>d.open))await part.locator('> summary').click();
+      await part.locator('[data-cx=safetyItem][data-id="'+id+'"]:visible').first().click();
     } else {
       const step=(await R.step(page,id,tile)).first();
       await step.click();

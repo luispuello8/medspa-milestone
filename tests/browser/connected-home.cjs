@@ -8,7 +8,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright-core');
 // calendar" / Synced) went with Task options; her dates reach her calendar through View week › All dates.
 // Build 161 (Today | My Road): Today is the greeting, one card, three rows and the week. Waiting and Planned for this
 // week left Today; what she plans for the week is under View week, and Waiting is on My Road.
-const BLOCKS=['th-strip','tc-deck','th-calendar','tc-row'];   // Build 165: the week, then one My Suite card
+const BLOCKS=['th-strip','tc-deck','tw-work'];   // Build 165: the week, then one My Suite card. Since the workspace cards: greeting, one card, Your workspace
 (async()=>{
  const f=await import('../fixtures/connected-lib.mjs'), root=path.resolve(__dirname,'../../public'), browser=await chromium.launch({channel:process.env.PW_CHANNEL||'chrome'});
  try{for(const width of [320,390,1280]){
@@ -48,7 +48,8 @@ const BLOCKS=['th-strip','tc-deck','th-calendar','tc-row'];   // Build 165: the 
  await p.waitForFunction(()=>document.querySelector('.th-launch-date').textContent.includes('Dec 15'));assert.deepEqual(await blocks(),planned);
  // Build 181: the launch date is on Today only, not on the candle card.
  await period('journey');assert.doesNotMatch(await home.locator('.hs-dial').innerText(),/Launch|Dec 15/);await period('today');
- await home.locator('.th-profile summary').click();await home.getByRole('button',{name:'Preview your Launch Blueprint'}).click();download=p.waitForEvent('download');await modal.getByRole('button',{name:'Download PDF'}).click();const pdf=fs.readFileSync(await (await download).path(),'latin1');assert(pdf.startsWith('%PDF-'));assert(pdf.split('/Type /Page ').length>4);assert(!/\bNaN\b/.test(pdf));await p.reload();
+ // Build 242: one document. The profile menu saves My Opening Binder as a PDF in one tap; the Launch Blueprint preview is gone.
+ await home.locator('.th-profile summary').click();download=p.waitForEvent('download');await home.locator('.th-profile [data-cx=binderPdf]').click();const pdf=fs.readFileSync(await (await download).path(),'latin1');assert(pdf.startsWith('%PDF-'));assert(pdf.split('/Type /Page ').length>4);assert(!/\bNaN\b/.test(pdf));await p.reload();
  await p.locator('nav [data-v=money]').click();await p.locator('[data-cx=moneyPane][data-id=monthly]').click();
  const net=p.locator('.ml-summary');assert.match(await net.innerText(),/est\.\/mo/);const rentRow=p.locator('.ml-row',{hasText:'Rent'});assert.match(await rentRow.innerText(),/\$1,200\/mo/);assert.match(await rentRow.innerText(),/Your quote/);assert.doesNotMatch(await rentRow.innerText(),/est\./);await p.locator(`[data-cx=editRow][data-id="cost:rent"]`).locator('xpath=ancestor::details/summary').click();
  if(width===390 && process.env.MM_SCREEN_DIR)await p.screenshot({path:path.join(process.env.MM_SCREEN_DIR,'money-monthly-ledger.png')});

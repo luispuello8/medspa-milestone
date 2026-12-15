@@ -49,6 +49,11 @@ async function check(browser, width, f) {
       plan = f.G.setOffering(plan, f.K, {name, service: 'skin', kind: 'treatment', approaches: ['hands-on'], visit: 'trt:' + visit, minutes: 60, amount, status: 'ready'}, f.D);
     plan = f.G.setTreatments(plan, f.K, 'skin', ['trt:signature', 'trt:hydro'], f.D);
     plan = f.G.setSpace(plan, 's1', {name: 'Suite A', rent: 1450});
+    // Build 282: the room follows the space ("Ask what the rent includes" usually comes after "Visit two spaces"), and
+    // Build 284: Today leads with her road's next planning candle (Money) until she has reviewed her numbers once. So she
+    // has toured her spaces and reviewed Money; then Today offers the rent task as a way to start, as it did before.
+    plan = f.G.setStep(plan, f.K, 'step:space-tour', true, f.D);
+    plan = f.G.reviewMoney(plan, f.K, f.guide(plan).money.review.rev, f.D);
     await page.evaluate(({plan, answers}) => {
       const key = 'mm-companion-sample-v2', sample = JSON.parse(localStorage.getItem(key));
       localStorage.setItem(key, JSON.stringify({...sample, guide: plan, answers}));

@@ -126,11 +126,13 @@ function founder(f) {
     await click('.pt-form [type=submit]');
     await click('.tc-card .fl-primary');
     await capture('13-open-task');
-    await sheet().getByRole('button',{name:'Yes',exact:true}).click();
-    await sheet().locator('textarea').first().fill('Willow Skin Studio');
-    await sheet().locator('textarea').first().blur();
+    // Build 278: the business name task opens the My Workspace naming sheet (name, review, confirm, summary).
+    await sheet().locator('input[name=name]').fill('Willow Skin Studio');
+    await sheet().getByRole('button',{name:'Review this name'}).click();
+    await sheet().getByRole('button',{name:'I\u2019ve checked and chosen it',exact:true}).click();
+    await sheet().getByText('Chosen name').waitFor();
     await capture('14-complete');
-    await sheet().getByRole('button',{name:'Done',exact:true}).click();
+    await sheet().locator('[data-bw=done]').click();
     await page.waitForTimeout(720);
     await page.reload();await today();
     assert.equal((await g()).roadmap.items.find(i=>i.id==='step:biz-name').done,true);

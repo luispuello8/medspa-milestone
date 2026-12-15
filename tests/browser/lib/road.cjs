@@ -1,5 +1,5 @@
 /* Walk helpers for Build 165: My Milestone retired into My Road (Today's second view), and the fifth tab is My Suite
-   (Safety, Inventory, Suppliers). Walks reach a milestone's steps through the candle dial instead of the old tab. */
+   (the Opening Binder since Build 241). Walks reach a milestone's steps through the candle dial instead of the old tab. */
 
 // My Road: the Today tab, then its My Road view.
 async function road(page) {
@@ -48,14 +48,20 @@ async function step(page, id, tile) {
   return section.locator('[data-act=week-item][data-v="' + id + '"]');
 }
 
-// My Suite, on one of its parts (safety, inventory, suppliers) or where it was left.
+/* My Suite is the Opening Binder (Build 241): a chapter (safety, records and the rest) is a fold on the page. Inventory
+   and Vendors are Today's sheets (Build 238), opened the way an older link opens them (my-suite.js, suiteOpen). */
 async function suite(page, pane) {
-  await page.locator('nav [data-v=suite]').click();
-  if (pane) {
-    const pill = page.locator('[data-cx=suitePane][data-id=' + pane + ']');
-    if (await pill.getAttribute('aria-pressed') !== 'true') await pill.click();
+  if (pane === 'inventory' || pane === 'suppliers') {
+    await page.evaluate(id => MMConnected.actions.suiteOpen(id), pane);
+    await page.locator('dialog[open], [role=dialog]').last().waitFor();
+    return;
   }
-  await page.locator('#stage [data-suite-pane' + (pane ? '="' + pane + '"' : '') + ']').waitFor();
+  await page.locator('nav [data-v=suite]').click();
+  await page.locator('#stage [data-binder]').waitFor();
+  if (!pane) return;
+  const part = page.locator('#stage details.bn-part[data-binder-part=' + pane + ']');
+  await part.waitFor();
+  if (!await part.evaluate(el => el.open)) await part.locator('> summary').click();
 }
 
 module.exports = {road, candle, show, chapter, step, suite};

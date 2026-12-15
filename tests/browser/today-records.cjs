@@ -141,10 +141,10 @@ async function check(browser, width, f) {
     assert.equal(fs.readFileSync(await download.path()).subarray(0,5).toString(),'%PDF-');
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.reload();
-    // Build 165: Service Safety is the first part of My Suite (it was a view of My Milestone since Build 124).
+    // Build 241: Service Safety is a chapter of the Opening Binder in My Suite (it was a view of My Milestone since Build 124).
     // The record itself still opens and saves.
     await road.suite(page,'safety');
-    assert.equal(await page.locator('[data-cx=suitePane][data-id=safety]').getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('#stage details[data-binder-part=safety][open]').count(), 1);
     await page.evaluate(()=>MMConnected.actions.safetyItem('comp:establishment'));
     // Builds 146-151: the record opens as its one task sheet (Edit record and its status dropdown went). Her answer
     // (the building's license covers the room) and "Not part of my setup" are saved on the same record.

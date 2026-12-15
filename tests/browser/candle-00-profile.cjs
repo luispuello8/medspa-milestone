@@ -200,7 +200,7 @@ async function services(browser, f, width) {
   assert.deepEqual(seen.over.names, KNOWLEDGE, 'a fact about money moves nothing');
   assert.equal(seen.over.lines.length, 1);
   assert.equal(seen.over.lines[0].card, 'Facials');
-  assert.match(seen.over.lines[0].text, /Hydrodermabrasion · Machines for this start at \$2,950 on our list, more than the \$2,000 you have left to invest/);
+  assert.match(seen.over.lines[0].text, /Hydro facial · Machines for this start at \$2,950 on our list, more than the \$2,000 you have left to invest/);
 }
 
 (async () => {
