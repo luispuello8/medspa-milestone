@@ -26,7 +26,7 @@
   },
   "author": "luis-puello",
   "reviewer": null,
-  "publishAt": "2026-12-17T21:00:00-05:00",
+  "publishAt": "2026-12-17T18:00:00-05:00",
   "updated": null,
   "sourcesChecked": "2026-12-15",
   "approval": { "by": "Luis Puello", "date": "2026-12-15" },
@@ -265,7 +265,7 @@ Ask for the quote in writing. Then check it against this list.
 - [ ] I still have cash for rent and a slow first month.
 :::
 
-Now put that quote next to your deposit, your equipment and your insurance. If you haven't picked a room yet, start with [the 15 questions to ask before renting a suite](guide:esthetician-suite-rental-questions).
+Now put that quote next to your deposit, your equipment and your insurance. If you haven't picked a room yet, start with [the 15 questions to ask before renting a suite](guide:esthetician-suite-rental-questions). If you have, see [how many facials it takes to cover your rent](guide:how-many-facials-to-cover-suite-rent).
 
 If buying the line leaves you short on rent, you've learned something valuable while you can still change the order.
 

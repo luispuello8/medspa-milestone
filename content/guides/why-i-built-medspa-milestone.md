@@ -52,7 +52,7 @@ I tried to help her open. Twice. And we did open, so I count that as a success. 
 
 It's an emotional roller coaster. There's a domain to set up. A business email. An EIN. A bank account. What does it even mean to be compliant?
 
-At one point, getting out of a lease cost us around $6,000. I don't only think about the money we lost. I think about what we learned.
+At one point, [getting out of a lease](guide:cost-to-leave-salon-suite-lease-early) cost us around $6,000. I don't only think about the money we lost. I think about what we learned.
 
 And I kept thinking about someone else. What if she doesn't have another $6,000? What if that was everything she had saved?
 

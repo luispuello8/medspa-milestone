@@ -10,7 +10,11 @@
                   sub-line; each line after it is one step: picture id | title | what happens | the spot to tap as
                   left,top,width,height in percent of the picture. The last step needs no spot.
    facial-basket  two facials sharing one shelf (Build 287): what the first order costs when a bottle used in both
-                  is counted once. MMGuideDemos.basket in public/guides.js. */
+                  is counted once. MMGuideDemos.basket in public/guides.js.
+   rent-cover     how many visits cover the suite rent, then the rent and the other monthly bills (Build 290).
+                  MMGuideDemos.cover in public/guides.js.
+   lease-exit     what leaving a lease early could cost, with a new renter and without one (Build 290).
+                  MMGuideDemos.exit in public/guides.js. */
 import { esc } from './guides-core.mjs';
 
 export const SUITE_TOUR = [
@@ -30,6 +34,18 @@ export const basket = items => {
 };
 export const basketLine = (r, budget) => (r.order > budget ? 'This order is ' + usd(r.order - budget) + ' over your ' + usd(budget) + '.' : 'You keep ' + usd(budget - r.order) + ' of your ' + usd(budget) + '.') +
   (r.twice ? ' Sharing bottles keeps ' + usd(r.twice) + ' from being counted twice.' : ' No bottle is shared yet.');
+/* Visits that cover the rent. Suite rent is often weekly: 52 weeks over 12 months. The card fee is Square's in-person
+   price on its free plan (2.6% + 15 cents), read December 15, 2026. A part of a visit counts as a whole one. */
+const up = n => Math.ceil(n - 1e-9);
+export const cover = s => {
+  const month = s.unit === 'week' ? s.rent * 52 / 12 : s.rent, left = s.price - s.product - (s.price > 0 ? s.price * 0.026 + 0.15 : 0);
+  return { month, left, rent: left > 0 ? up(month / left) : null, all: left > 0 ? up((month + s.bills) / left) : null };
+};
+export const coverLine = r => r.rent === null ? 'This price does not cover the product and the card fee yet.' :
+  'Each visit leaves $' + r.left.toFixed(2) + ' after product and the card fee. Rent takes about ' + Math.max(r.rent ? 1 : 0, Math.round(r.rent * 12 / 52)) + ' a week.';
+/* Leaving early. With a new renter: rent until they start, plus the exit fee. Without one: rent for every month left. */
+export const exit = s => ({ found: s.rent * Math.min(s.refill, s.months) + s.fee + s.setup, empty: s.rent * s.months + s.setup });
+export const exitLine = r => r.empty > r.found ? 'In this example, a new renter takes ' + usd(r.empty - r.found) + ' off the cost.' : 'In this example, a new renter does not lower the cost. Look at the exit fee.';
 const lines = inner => String(inner || '').split('\n').map(l => l.split('|').map(x => x.trim())).filter(r => r[0]);
 
 function frame(id, title, sub, inner, note, label = 'Try it · from the Medspa Milestone app') {
@@ -37,7 +53,30 @@ function frame(id, title, sub, inner, note, label = 'Try it · from the Medspa M
     inner + '<figcaption class="g-demo-note">' + esc(note) + '</figcaption></figure>';
 }
 
+/* One number box: a dollar sign in front, unless it counts months. */
+const box = (key, label, v, plain) => '<label class="g-field"><span>' + label + '</span><span class="g-money">' + (plain ? '' : '<span aria-hidden="true">$</span>') + '<input type="text" inputmode="decimal" autocomplete="off" data-num="' + key + '" value="' + v.toLocaleString('en-US') + '" aria-label="' + label + (plain ? '' : ' in dollars') + '"></span></label>';
+const setup = inner => { const rows = lines(inner); return k => (rows.find(r => r[0] === k) || [])[1]; };
+
 export const demos = {
+  'rent-cover': inner => {
+    const get = setup(inner), s = { rent: +get('rent') || 0, unit: get('unit') === 'month' ? 'month' : 'week', price: +get('price') || 0, product: +get('product') || 0, bills: +get('bills') || 0 }, r = cover(s);
+    return frame('rent-cover', 'How many visits cover your rent?', 'Put in your own numbers.',
+      '<div class="g-calc">' + box('rent', 'Suite rent', s.rent) +
+      '<div class="g-unit" role="group" aria-label="Rent is paid">' + ['week', 'month'].map(u => '<button type="button" data-unit="' + u + '" aria-pressed="' + (u === s.unit) + '">Every ' + u + '</button>').join('') + '</div>' +
+      box('price', 'Price of one facial', s.price) + box('product', 'Product and supplies per facial', s.product) + box('bills', 'Other bills each month', s.bills) + '</div>' +
+      '<div class="g-out" aria-live="polite"><div><span>Visits for rent</span><b data-cover="rent">' + (r.rent === null ? 'None yet' : r.rent) + '</b><small>a month</small></div><div><span>Rent and bills</span><b data-cover="all">' + (r.all === null ? 'None yet' : r.all) + '</b><small>a month</small></div></div>' +
+      '<p class="g-verdict" data-cover-line>' + esc(coverLine(r)) + '</p>',
+      'Example numbers. The card fee is 2.6% + 15¢ a visit. Your own pay, taxes and tips are left out. Nothing you type is saved or sent.', 'Try it · free, no sign-up');
+  },
+  'lease-exit': inner => {
+    const get = setup(inner), s = {}; for (const k of ['rent', 'months', 'refill', 'fee', 'setup']) s[k] = +get(k) || 0;
+    const r = exit(s);
+    return frame('lease-exit', 'What could leaving early cost?', 'Put in the numbers from your lease.',
+      '<div class="g-calc">' + box('rent', 'Monthly rent', s.rent) + box('months', 'Months left on the lease', s.months, true) + box('refill', 'Months until a new renter starts', s.refill, true) + box('fee', 'Exit fee in the lease', s.fee) + box('setup', 'Setup you would leave behind', s.setup) + '</div>' +
+      '<div class="g-out" aria-live="polite"><div><span>A new renter starts</span><b data-exit="found">' + usd(r.found) + '</b></div><div><span>The room stays empty</span><b data-exit="empty">' + usd(r.empty) + '</b></div></div>' +
+      '<p class="g-verdict" data-exit-line>' + esc(exitLine(r)) + '</p>',
+      'A rough picture, not what you owe. Your lease and your state decide that. Your deposit may count toward it. Nothing you type is saved or sent.', 'Try it · free, no sign-up');
+  },
   'app-steps': (inner, ctx) => {
     const [head, ...steps] = lines(inner);
     const pics = steps.map((s, i) => {

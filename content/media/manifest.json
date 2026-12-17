@@ -277,5 +277,70 @@
       }
     ],
     "file": "images/guides/app-today-next-step-750.webp"
+  },
+  "app-money-price-per-visit": {
+    "original": "content/media/originals/app-money-price-per-visit.png",
+    "type": "app-screenshot",
+    "source": "Medspa Milestone app, test Build 290, example plan, cropped",
+    "rights": "owned",
+    "approved": true,
+    "alt": "Medspa Milestone Profits screen with visit sliders: a signature facial leaves $85 a visit, a hydro facial $155",
+    "caption": "Slide the visits for each service.",
+    "credit": "",
+    "entities": [
+      "visits",
+      "Medspa Milestone app"
+    ],
+    "added": "2026-12-15",
+    "width": 750,
+    "height": 763,
+    "variants": [
+      {
+        "w": 480,
+        "file": "images/guides/app-money-price-per-visit-480.webp",
+        "bytes": 13710
+      },
+      {
+        "w": 640,
+        "file": "images/guides/app-money-price-per-visit-640.webp",
+        "bytes": 19322
+      },
+      {
+        "w": 750,
+        "file": "images/guides/app-money-price-per-visit-750.webp",
+        "bytes": 24460
+      }
+    ],
+    "file": "images/guides/app-money-price-per-visit-750.webp"
+  },
+  "app-suite-tour-answers": {
+    "original": "content/media/originals/app-suite-tour-answers.png",
+    "type": "app-screenshot",
+    "source": "Medspa Milestone app, suite record, example practice, cropped",
+    "rights": "owned",
+    "approved": true,
+    "alt": "Medspa Milestone suite record with answers for rent, utilities and the sink, and laundry not answered yet",
+    "caption": "Each suite keeps its own answers.",
+    "credit": "",
+    "entities": [
+      "suite tour",
+      "Medspa Milestone app"
+    ],
+    "added": "2026-12-15",
+    "width": 600,
+    "height": 500,
+    "variants": [
+      {
+        "w": 480,
+        "file": "images/guides/app-suite-tour-answers-480.webp",
+        "bytes": 15672
+      },
+      {
+        "w": 600,
+        "file": "images/guides/app-suite-tour-answers-600.webp",
+        "bytes": 21866
+      }
+    ],
+    "file": "images/guides/app-suite-tour-answers-600.webp"
   }
 }

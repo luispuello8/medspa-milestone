@@ -88,7 +88,7 @@ So let's talk about your suite.
 
 This sounds obvious, but there's a difference between the advertised rent and what you're responsible for every month. Ask whether the price includes electricity, water, internet, cleaning and any common-area fees.
 
-If rent is quoted weekly, convert it properly. There are 52 weeks in a year, not 48.
+If rent is quoted weekly, convert it properly. There are 52 weeks in a year, not 48. Then work out [how many facials it takes to cover it](guide:how-many-facials-to-cover-suite-rent).
 
 :::ember
 $300 a week is about $1,300 a month, not $1,200. That gap alone adds up to $1,200 over a year.
@@ -180,7 +180,7 @@ Those dates might not be the same. If you're paying rent for a month before you 
 
 Nobody opens a business expecting it to fail. But understanding your options isn't being negative. It's being responsible.
 
-How long is the lease? Can the rent go up? Does it renew on its own? What happens if you need to leave early? Are you personally guaranteeing it? Get these answers before signing, and consider having a qualified professional review the lease.
+How long is the lease? Can the rent go up? Does it renew on its own? What happens if you need to leave early? Are you personally guaranteeing it? Leaving a lease early [cost us around $6,000](guide:cost-to-leave-salon-suite-lease-early), so I really mean this one. Get these answers before signing, and consider having a qualified professional review the lease.
 
 You can be excited about your dream and still protect yourself. Both things can be true.
 

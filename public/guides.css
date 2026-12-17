@@ -213,6 +213,24 @@ p{margin:0}
 .g-step-list .on .g-step-n{background:var(--plum);color:#fff}.g-step-list .seen .g-step-n{background:var(--sage-bg);color:var(--sage)}
 .g-step-list .on .g-step-line{display:block}
 @media (min-width:640px){.g-steps{grid-template-columns:272px 1fr;align-items:center;gap:26px}}
+.g-body>.g-table-wrap+p{margin-top:18px}
+/* A small look at the real app inside a guide (Build 291) */
+.g-app{margin:30px 0;border:1px solid var(--line);border-radius:24px;background:var(--plum-soft);overflow:hidden;display:grid}
+.g-app-pic{padding:20px 20px 0}
+.g-app-pic img{display:block;width:100%;max-width:340px;height:auto;margin:0 auto;border-radius:18px;border:1px solid var(--line);box-shadow:0 16px 36px rgba(84,30,50,.14)}
+.g-app-text{padding:18px 20px 22px}
+.g-app-text p{margin:0 0 14px;font-size:16px;line-height:1.55;color:var(--plum)}
+.g-app-text .g-label{color:var(--gold-ink);margin:0 0 6px;font-size:10.5px}
+.g-app-text .g-app-title{font-family:var(--serif);font-size:27px;font-weight:600;line-height:1.12;margin:0 0 8px;color:var(--ink)}
+.g-app .g-btn{min-height:50px;padding:0 22px;font-size:15px}
+@media (max-width:639px){.g-app .g-btn{width:100%}}
+@media (min-width:640px){.g-app{grid-template-columns:270px 1fr;align-items:center}.g-app-pic{padding:24px 0 24px 24px}.g-app-text{padding:24px 26px}}
+/* rent-cover and lease-exit: number boxes, two answers (Build 290) */
+.g-calc{border:1px solid var(--line);border-radius:18px;padding:8px 14px 14px;background:#FBF8F4}
+.g-unit{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 10px}
+.g-unit button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer}
+.g-unit button[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:#fff}
+.g-out small{font-size:12px;font-weight:500;letter-spacing:0;text-transform:none}
 /* facial-basket: two facials, one shelf (Build 287) */
 .g-budget{margin:0 0 12px;font-weight:600;color:var(--ink)}
 .g-items{list-style:none;margin:0;padding:0;display:grid;gap:8px}

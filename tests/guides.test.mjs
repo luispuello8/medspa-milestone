@@ -3,14 +3,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { parseArticle, renderBody, checkArticle, linkIndex, isLive } from '../server/guides-core.mjs';
-import { demos, SUITE_TOUR, cash, basket, basketLine } from '../server/guides-demos.mjs';
+import { openLinks, parseArticle, renderBody, checkArticle, linkIndex, isLive } from '../server/guides-core.mjs';
+import { demos, SUITE_TOUR, cash, basket, basketLine, cover, coverLine, exit, exitLine } from '../server/guides-demos.mjs';
 import { handleGuides } from '../server/guides.mjs';
 import { build } from '../scripts/guides.mjs';
 
 const require = createRequire(import.meta.url);
 const FILE = 'content/guides/esthetician-suite-rental-questions.md';
-const blog = () => parseArticle(readFileSync(new URL('../' + FILE, import.meta.url), 'utf8'), FILE);
+// On its own in these tests, so its links to other guides (Build 291) are taken out. build() checks the real links.
+const blog = () => { const a = parseArticle(readFileSync(new URL('../' + FILE, import.meta.url), 'utf8'), FILE); return { ...a, body: a.body.replace(/\[([^\]]+)\]\(guide:[^)]+\)/g, '$1') }; };
 const lib = (articles, extra = {}) => {
   const media = JSON.parse(readFileSync(new URL('../content/media/manifest.json', import.meta.url), 'utf8'));
   const rendered = Object.fromEntries(articles.map(a => [a.slug, renderBody(a, { media, demos })]));
@@ -61,12 +62,18 @@ test('the gate catches em dashes, bad links, unknown demos, missing images and r
   assert.match(checkArticle(reserved, lib([reserved])).errors.map(e => e.msg).join(), /reserved/);
 });
 
-test('an approved guide cannot link to a guide that publishes later', () => {
+test('a link to a guide that opens later is allowed, and stays plain text until it opens', () => {
   const a = approve(blog());
   const later = { ...approve(blog()), id: 'MSM-002', slug: 'later-guide', file: 'content/guides/later-guide.md', cta: { src: 'guide-later' }, publishAt: '2026-12-20T21:00:00-05:00' };
   const linking = { ...a, body: a.body + '\nSee [the next one](guide:later-guide).\n' };
-  const errs = checkArticle(linking, lib([linking, later])).errors.map(e => e.msg).join();
-  assert.match(errs, /will not be live/);
+  const r = checkArticle(linking, lib([linking, later]));
+  assert.deepEqual(r.errors.filter(e => e.area === 'links'), []);
+  assert.match(r.warnings.map(w => w.msg).join(), /opens later/);
+  const html = renderBody(linking).html;
+  assert.match(openLinks(html, () => true, false), /<a class="g-link" href="\/guides\/later-guide" data-guide-link="later-guide">the next one<\/a>/);
+  assert.match(openLinks(html, () => true, true), /href="\/guides\/later-guide\?preview=1"/);
+  const shut = openLinks(html, () => false, false);
+  assert.ok(shut.includes('See the next one.') && !shut.includes('later-guide'), 'no link and no address before its time');
 });
 
 test('the link index finds related guides, links in and out, and orphans', () => {
@@ -93,7 +100,9 @@ test('a guide in review is hidden on the website and previewable on test only', 
   const slug = '/guides/esthetician-suite-rental-questions';
   assert.equal((await get(PROD, slug, data)).status, 404);
   assert.equal((await get(PROD, slug + '?preview=1', data)).status, 404, 'no preview on the website');
-  const empty = await get(PROD, '/guides', data);
+  // Build 292: the clock is set before any guide opened, so the library is empty whatever today's date is.
+  const early = Date.parse('2026-12-10T12:00:00Z');
+  const empty = await get(PROD, '/guides', data, early);
   assert.equal(empty.status, 200, 'Build 276: an empty library still answers, so a Guides link never lands on "not found"');
   const emptyHtml = await empty.text();
   assert.match(emptyHtml, /The first guide is on its way\./);
@@ -106,7 +115,7 @@ test('a guide in review is hidden on the website and previewable on test only', 
   assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
   assert.match(html, /class="g-preview"/);
   assert.equal((await get(TEST, '/guides/editorial', data)).status, 200);
-  const feed = await (await get(PROD, '/guides/feed.json', data)).json();
+  const feed = await (await get(PROD, '/guides/feed.json', data, early)).json();
   assert.deepEqual(feed.guides, []);
   assert.equal(feed.library, true, 'the feed says this host has the library');
 });
@@ -185,6 +194,50 @@ test('one shelf for two facials: a shared bottle is bought once, and the page, t
   for (const n of ['$155', '$205', '$360', '$243']) assert.ok(g.html.includes(n), n + ' is in the guide');
   assert.match(g.html, /data-order>\$243</);
   assert.doesNotMatch(D.repList(['Cleanser']), /\$/, 'the rep message never carries a price she typed');
+});
+
+test('visits that cover the rent: the page, the compiler and guide 004 agree', () => {
+  require('../public/guides.js');
+  const D = globalThis.MMGuideDemos, s = { rent: 300, unit: 'week', price: 95, product: 12, bills: 250 }, r = cover(s);
+  assert.equal(r.month, 1300); assert.equal(r.rent, 17); assert.equal(r.all, 20);
+  assert.equal(coverLine(r), 'Each visit leaves $80.38 after product and the card fee. Rent takes about 4 a week.');
+  for (const x of [s, { ...s, unit: 'month' }, { ...s, price: 10 }, { ...s, price: 0, product: 0 }, { ...s, rent: 0, bills: 0 }]) {
+    assert.deepEqual(D.cover(x), cover(x)); assert.equal(D.coverLine(D.cover(x)), coverLine(cover(x)));
+  }
+  assert.equal(cover({ ...s, price: 10 }).rent, null, 'a price under its own costs never covers rent');
+  const { data } = build(), g = data.articles.find(a => a.slug === 'how-many-facials-to-cover-suite-rent');
+  assert.match(g.html, /data-cover="rent">17</);
+  // Every number in the guide's table comes from the same math.
+  const rows = [...g.html.matchAll(/<tr>(.*?)<\/tr>/gs)].map(m => [...m[1].matchAll(/<t[hd][^>]*>(.*?)<\/t[hd]>/gs)].map(c => c[1].replace(/<[^>]+>/g, '').trim()));
+  for (const rent of [900, 1300, 1700, 2200]) {
+    const want = [75, 95, 125].map(price => String(cover({ rent, unit: 'month', price, product: 12, bills: 0 }).rent));
+    const row = rows.find(c => c[0] === '$' + rent.toLocaleString('en-US'));
+    assert.ok(row, 'a row for ' + rent); assert.deepEqual(row.slice(1), want, 'rent ' + rent);
+  }
+  assert.equal(cover({ ...s, bills: 2250 }).all, 45, 'the pay example in the guide');
+});
+
+test('leaving a lease early: the page, the compiler and guide 005 agree', () => {
+  require('../public/guides.js');
+  const D = globalThis.MMGuideDemos, s = { rent: 1300, months: 8, refill: 2, fee: 500, setup: 600 };
+  assert.deepEqual(exit(s), { found: 3700, empty: 11000 });
+  assert.equal(exitLine(exit(s)), 'In this example, a new renter takes $7,300 off the cost.');
+  for (const x of [s, { ...s, refill: 20 }, { ...s, months: 0 }, { ...s, fee: 99999 }]) { assert.deepEqual(D.exit(x), exit(x)); assert.equal(D.exitLine(D.exit(x)), exitLine(exit(x))); }
+  assert.equal(exit({ ...s, refill: 20 }).found, 1300 * 8 + 1100, 'never more months than the lease has left');
+  const { data } = build(), g = data.articles.find(a => a.slug === 'cost-to-leave-salon-suite-lease-early');
+  for (const n of ['$3,700', '$11,000', '$7,300']) assert.ok(g.html.includes(n), n + ' is in the guide');
+});
+
+test('the app card and a text link to the landing page say which guide sent her', () => {
+  const a = { cta: { src: 'guide-x' }, sources: [], body: '## A\n\nSee [how it works](/start).\n\n:::app shot #numbers\ntitle | One slider\nMove it.\nbutton | Try it\n:::\n' };
+  const r = renderBody(a, { media: { shot: { file: 'images/a.webp', width: 10, height: 10, alt: 'A real screen' } }, demos });
+  assert.deepEqual(r.problems, []);
+  assert.match(r.html, /href="\/start\?src=guide-x&amp;at=text" data-guide-cta="text">how it works</);
+  assert.match(r.html, /href="\/start\?src=guide-x&amp;at=app#numbers" data-guide-cta="app">Try it</);
+  assert.ok(renderBody({ ...a, body: '## A\n\n:::app shot\nNo title\n:::\n' }, { media: {}, demos }).problems.length >= 2);
+  // Every section a guide's card points to is really on the landing page.
+  const start = readFileSync(new URL('../public/start.html', import.meta.url), 'utf8');
+  for (const g of build().data.articles) for (const m of g.html.matchAll(/at=app(?:#([a-z-]+))?"/g)) if (m[1]) assert.ok(start.includes('id="' + m[1] + '"'), g.slug + ' points to #' + m[1]);
 });
 
 test('app-steps places pictures from the manifest, with a spot to tap on every step but the last', () => {

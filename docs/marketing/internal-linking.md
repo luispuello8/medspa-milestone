@@ -25,3 +25,10 @@ The "Your next decision" section shows up to three related guides that are live 
 ## Outside links
 
 Sources are listed with their publisher and the date checked. Body links to outside pages open in a new tab with `rel="noopener"`. A paid or affiliate link must carry `rel: "sponsored"` on its source record. Trusted sources are normal links; we do not add `nofollow` to everything. `npm run guides:sources` asks each source page whether it still answers; a refusal or a timeout is a reason to check by hand, never proof a fact is wrong.
+
+## Every guide, from Build 291
+
+- One `:::app` card in the middle, with a real app picture and a button to the matching section of /start.
+- Two or more links to other guides, inside sentences. A guide that opens later is fine: the link turns on by itself.
+- Two or more outside links, by name, to sources she can open.
+- When a new guide is added, give at least one older guide a link to it.

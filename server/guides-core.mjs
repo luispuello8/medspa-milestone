@@ -9,7 +9,7 @@
 
 export const SITE = 'https://medspamilestone.com';
 export const STATUSES = ['draft', 'review', 'approved'];
-export const DEMOS = ['suite-tour', 'suite-compare', 'app-steps', 'facial-basket'];
+export const DEMOS = ['suite-tour', 'suite-compare', 'app-steps', 'facial-basket', 'rent-cover', 'lease-exit'];
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const SRC = /^guide-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
@@ -98,6 +98,13 @@ export function parseBody(body) {
 
 export const slugify = s => String(s).toLowerCase().replace(/&[a-z]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 
+export const startLink = (src, place, hash = '') => '/start?src=' + encodeURIComponent(src || 'guide-library') + '&amp;at=' + place + esc(hash);
+
+/* A link to a guide that is not open yet is plain text until its time comes (Build 291), so a guide can point to
+   tonight's or next week's guide today. In a preview every link works and stays in the preview. */
+export const openLinks = (html, isOpen, preview) => html.replace(/<a class="g-link" href="(\/guides\/[a-z0-9-]+)(#[^"]*)?" data-guide-link="([a-z0-9-]+)">(.*?)<\/a>/g, (m, path, hash, slug, label) =>
+  !isOpen(slug) ? label : preview ? '<a class="g-link" href="' + path + '?preview=1' + (hash || '') + '" data-guide-link="' + slug + '">' + label + '</a>' : m);
+
 /* Inline: **bold**, *italic*, [text](https://...), [text](guide:slug), [text](/start), and [^source-id]. */
 export function inline(text, ctx) {
   let s = esc(text);
@@ -112,6 +119,8 @@ export function inline(text, ctx) {
       ctx.link(target[0]);
       return '<a class="g-link" href="/guides/' + esc(target[0]) + (target[1] ? '#' + esc(target[1]) : '') + '" data-guide-link="' + esc(target[0]) + '">' + label + '</a>';
     }
+    // Build 291: a link to the landing page inside the text says which guide sent her, like the buttons do.
+    if (/^\/start(#[a-z-]+)?$/.test(raw)) { ctx.local('/start'); return '<a class="g-link" href="' + startLink(ctx.src, 'text', raw.slice(6)) + '" data-guide-cta="text">' + label + '</a>'; }
     if (raw.startsWith('/') && !raw.startsWith('//')) { ctx.local(raw); return '<a class="g-link" href="' + esc(raw) + '">' + label + '</a>'; }
     if (raw.startsWith('#')) return '<a class="g-link" href="' + esc(raw) + '">' + label + '</a>';
     if (!/^https:\/\//.test(raw)) { ctx.problem('Link "' + raw + '" must start with https://, /, # or guide:'); return label; }
@@ -127,6 +136,7 @@ export function renderBody(article, { media = {}, demos = {} } = {}) {
   const cites = [], links = new Set(), locals = new Set(), problems = [], toc = [], figures = [], demosUsed = [];
   const srcById = Object.fromEntries((article.sources || []).map(s => [s.id, s]));
   const ctx = {
+    src: article.cta && article.cta.src,
     cite: id => { if (!srcById[id]) { problems.push('Citation [^' + id + '] has no source with that id.'); return 0; } if (!cites.includes(id)) cites.push(id); return cites.indexOf(id) + 1; },
     link: slug => links.add(slug),
     local: href => locals.add(href),
@@ -195,6 +205,17 @@ export function renderBody(article, { media = {}, demos = {} } = {}) {
       case 'figure': {
         const [asset, ...cap] = b.args.split(/\s+/);
         return '<figure class="g-figure">' + pic(asset, '', false) + (b.inner || media[asset]?.caption ? '<figcaption>' + inline(b.inner || media[asset].caption, ctx) + '</figcaption>' : '') + '</figure>';
+      }
+      // Build 291: a small look at the real app, in the middle of a guide. ":::app <picture> [#section of /start]",
+      // then "title | ...", the text, and "button | ...".
+      case 'app': {
+        const [asset, hash = ''] = b.args.split(/\s+/), ls = b.inner.split('\n').map(x => x.trim()).filter(Boolean);
+        const part = k => { const l = ls.find(x => x.startsWith(k + ' |')); return l ? l.slice(k.length + 2).trim() : ''; };
+        if (!part('title') || !part('button')) problems.push(':::app needs a title and a button.');
+        if (hash && !/^#[a-z-]+$/.test(hash)) problems.push(':::app section "' + hash + '" must look like #numbers.');
+        ctx.local('/start');
+        return '<aside class="g-app" aria-label="From the app"><div class="g-app-pic">' + pic(asset, '', false) + '</div><div class="g-app-text"><p class="g-label">From the app</p><p class="g-app-title">' + inline(part('title'), ctx) + '</p>' +
+          ls.filter(x => !/^(title|button) \|/.test(x)).map(x => '<p>' + inline(x, ctx) + '</p>').join('') + '<a class="g-btn" href="' + startLink(ctx.src, 'app', hash) + '" data-guide-cta="app">' + esc(part('button')) + '</a></div></aside>';
       }
       case 'demo': {
         const id = b.args.split(/\s+/)[0];
@@ -281,7 +302,7 @@ export function checkArticle(a, lib) {
     for (const slug of r.links) {
       const t = lib.articles.find(x => x.slug === slug);
       if (!t) err('links', 'Links to guide "' + slug + '", which does not exist.');
-      else if (live && !(t.status === 'approved' && t.publishAt <= a.publishAt)) err('links', 'Links to "' + slug + '", which will not be live when this guide publishes.');
+      else if (live && !(t.status === 'approved' && t.publishAt <= a.publishAt)) warn('links', 'Links to "' + slug + '", which opens later. It stays plain text until then.');
     }
     for (const href of r.locals) if (!lib.localOk(href)) err('links', 'Link "' + href + '" is not a page on this site.');
     if (a.demo && !r.demos.includes(a.demo)) warn('demo', 'Record names demo "' + a.demo + '" but the body has no :::demo ' + a.demo + ' block.');
