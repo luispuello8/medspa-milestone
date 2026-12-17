@@ -100,7 +100,9 @@ test('a guide in review is hidden on the website and previewable on test only', 
   const slug = '/guides/esthetician-suite-rental-questions';
   assert.equal((await get(PROD, slug, data)).status, 404);
   assert.equal((await get(PROD, slug + '?preview=1', data)).status, 404, 'no preview on the website');
-  const empty = await get(PROD, '/guides', data);
+  // Build 292: the clock is set before any guide opened, so the library is empty whatever today's date is.
+  const early = Date.parse('2026-12-10T12:00:00Z');
+  const empty = await get(PROD, '/guides', data, early);
   assert.equal(empty.status, 200, 'Build 276: an empty library still answers, so a Guides link never lands on "not found"');
   const emptyHtml = await empty.text();
   assert.match(emptyHtml, /The first guide is on its way\./);
@@ -113,7 +115,7 @@ test('a guide in review is hidden on the website and previewable on test only', 
   assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
   assert.match(html, /class="g-preview"/);
   assert.equal((await get(TEST, '/guides/editorial', data)).status, 200);
-  const feed = await (await get(PROD, '/guides/feed.json', data)).json();
+  const feed = await (await get(PROD, '/guides/feed.json', data, early)).json();
   assert.deepEqual(feed.guides, []);
   assert.equal(feed.library, true, 'the feed says this host has the library');
 });

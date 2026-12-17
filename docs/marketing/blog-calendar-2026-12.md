@@ -5,10 +5,10 @@ The chance is a read of the search results on 2026-12-15, not Google rank or vol
 
 | Date | Time (ET) | Headline | Search | Chance | Demo | Note |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2026-12-16 | 9 AM | How Many Facials Does It Take to Cover Your Suite Rent? | how many facials to cover suite rent | Good shot | Rent calculator (new, small) |  |
-| 2026-12-16 | 9 PM | What It Really Costs to Leave a Salon Suite Lease Early | break salon suite lease early | Best shot | Suite questions from the app | Uses your $6,000 story |
+| 2026-12-17 | Live | How Many Facials Does It Take to Cover Your Suite Rent? | how many facials to cover suite rent | Good shot | Rent calculator (new, small) |  |
+| 2026-12-17 | Live | What It Really Costs to Leave a Salon Suite Lease Early | break salon suite lease early | Best shot | Suite questions from the app | Uses your $6,000 story |
 | 2026-12-17 | 9 AM | Furnished or Unfurnished Suite: Which One Costs Less to Open? | furnished vs unfurnished esthetician suite | Best shot | Compare two suites |  |
-| 2026-12-17 | 9 PM | Which Professional Skincare Lines Have No Minimum Opening Order? | skincare lines no minimum order esthetician | Already loaded | Two facials, one shelf | Blog 002. Approved and loaded. |
+| 2026-12-17 | Live | Which Professional Skincare Lines Have No Minimum Opening Order? | skincare lines no minimum order esthetician | Already loaded | Two facials, one shelf | Blog 002. Approved and loaded. |
 | 2026-12-18 | 9 AM | How Much Does Face Reality Certification Cost? | face reality certification cost | Best shot | Two facials, one shelf |  |
 | 2026-12-18 | 9 PM | Circadia or Face Reality: Which Fits Your First Facial Room? | circadia vs face reality | Best shot | Two facials, one shelf |  |
 | 2026-12-19 | 9 AM | Can You Use More Than One Skincare Line? | can estheticians use multiple skincare lines | Good shot | App pictures: one bottle, two facials |  |

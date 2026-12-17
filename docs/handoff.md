@@ -4840,3 +4840,13 @@ The founder asked for the app, buttons to /start, links between blogs and outsid
 - **Links to a later guide.** Allowed now. The Worker shows plain text until that guide opens, then the link. Write the sentence so it reads well both ways.
 - **Older guides.** 001, 002 and 003 each got one or two links to 004 and 005. Nothing else in their text changed, except one short sentence in 001, question 15.
 - **Pictures.** `app-money-price-per-visit` and `app-suite-tour-answers` are crops of real screens with an example plan. The monthly profit number is left out of the crop on purpose.
+
+## Build 292 · Claude: Blogs 004 and 005 approved, all five open
+
+The founder said on December 17: "Post all blogs", to read everything live now. No app, engine or /start change.
+
+- **Blogs 004 and 005** are status `approved`, approval dated December 17. They open the same evening, not on the calendar's 9 AM and 9 PM times.
+- **Blog 002** was set for December 17 at 9:00 PM ET. It opens about three hours earlier, at the founder's word.
+- The links added to Blogs 001, 002 and 003 in Build 291 go to the website with this publish.
+- The website gets the guide files only, the same way as Builds 288 and 289, plus `server/guides.mjs` (the links that turn on when a guide opens).
+- The calendar in `docs/marketing/blog-calendar-2026-12.md` is behind from December 17 on. The later blogs are not written.
