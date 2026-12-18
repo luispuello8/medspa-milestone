@@ -4850,3 +4850,17 @@ The founder said on December 17: "Post all blogs", to read everything live now. 
 - The links added to Blogs 001, 002 and 003 in Build 291 go to the website with this publish.
 - The website gets the guide files only, the same way as Builds 288 and 289, plus `server/guides.mjs` (the links that turn on when a guide opens).
 - The calendar in `docs/marketing/blog-calendar-2026-12.md` is behind from December 17 on. The later blogs are not written.
+
+## Build 293 · Claude: the pricing page with three plans and calls
+
+The founder sent ChatGPT's preview file (`Medspa-Milestone-Preview.html`, December 17) and asked for the new page. The V2 ZIP and its patch never reached this computer, so the page was built from the preview itself. No app or engine change.
+
+- **`public/pricing.html`.** The preview's header, plans, call section, four questions and its new styles are in, word for word. The app bundle part below is the Build 275 page with the preview's small changes (its heading is an `h2` now, so the page still has one `h1`).
+- **Not taken from the preview:** the embedded fonts and pictures (the page uses the site's own font links and files; all six pictures were checked to be the same bytes), `noindex`, the "Private preview" bar and the sample booking dialog.
+- **Call button.** `public/launch-booking.js` holds one `BOOKING_URL`. Blank today, so the button reads "Request a call by email" and opens an email to support. Put the booking page's https link there and the button becomes "Book a call". Nothing else needs to change.
+- **Only the app is sold on the page.** Sprint and Partner have no `data-buy`; both go to the call section. `public/buy-links.js` did not change.
+- **`public/start.html`.** One line under the first screen (`aside.mm-support`), as in the preview: "Want to work through your numbers with Luis? Compare plans & calls". It is outside the first screen's section. Nothing else on /start changed.
+- **Photo.** `public/images/luis-founder.webp` is the founder photo from the preview, unchanged.
+- **No `/consulting` page.** The V2 notes named one; the preview has none, and the calls live on /pricing. Say so if it should come back.
+- **Checks.** `tests/pricing-library-275.test.mjs` has a Build 293 test (three plans and prices, call button, booking file, the /start line). `tests/browser/pricing-library-275.cjs` walks /pricing at 320, 375, 768 and 1280 px. Its old Decision Library part expected one guide and had been failing since more went live; it is out, since `tests/browser/guides.cjs` covers the library.
+- **Open for the founder:** the booking provider, and written terms for calls (the page says scope, price and terms are confirmed in writing before she pays).

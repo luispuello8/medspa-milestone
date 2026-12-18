@@ -16,6 +16,30 @@
   },
   "builds": [
     {
+      "build": 293,
+      "date": "2026-12-17",
+      "by": "Claude",
+      "engine": "1.8.62",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Pricing page with three plans and calls",
+      "review": "founder",
+      "whatsNew": [
+        "The Pricing page now shows three plans: Essential $89, Launch Sprint $597 and Launch Partner $2,500.",
+        "Under the plans, a new part offers a free 15-minute fit call and a $100 Clarity Session.",
+        "The landing page has one new line under the first screen that leads to the plans."
+      ],
+      "known": [
+        "The call button says \"Request a call by email\" until a booking page is chosen.",
+        "Only the $89 app has a buy button. Sprint and Partner start with a free call.",
+        "The app itself did not change."
+      ],
+      "toTest": [
+        "On your phone, open Pricing and tap each plan in the row under the title.",
+        "Tap \"Start with a free call\", then \"Request a call by email\"."
+      ]
+    },
+    {
       "build": 292,
       "date": "2026-12-17",
       "by": "Claude",

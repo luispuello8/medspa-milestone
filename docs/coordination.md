@@ -164,6 +164,7 @@ into this list.
 
 ## Log
 
+- 2026-12-17, Claude: Build 293 on test: the pricing page with three plans and calls, built from ChatGPT's preview file at the founder's word. Shared files touched: public/pricing.html, public/start.html (one line under the first screen). New: public/launch-booking.js, public/images/luis-founder.webp. No app or engine file changed. No file holds.
 - 2026-12-17, Claude: Build 292 on test and the guide files on the website: Blogs 004 and 005 approved, and all five blogs open now at the founder's word. No app, engine or /start change. No file holds.
 - 2026-12-15, Claude: Build 291 on test: the `:::app` card, links between guides that turn on when the other guide opens, and source links in the text. Shared files touched: guides-core.mjs, guides.mjs, guides.css. No app file changed. No file holds.
 - 2026-12-15, Claude: Build 290 on test: Blogs 004 and 005 with two new demos (`rent-cover`, `lease-exit`), status `review`. Shared files touched: guides-core.mjs, guides-demos.mjs, guides-page.mjs (one line), guides.js, guides.css. No app file changed. No file holds.

@@ -74,10 +74,27 @@ const facts = page => page.evaluate(async () => {
       assert.equal(buys.length, 3);
       for (const h of buys) assert.equal(h, '/assessment?src=ig_bio');
       // On a phone the price comes before the three parts; on a wide screen it sits beside the words.
-      const price = await page.locator('.price').boundingBox(), parts = await page.locator('.parts').boundingBox(), words = await page.locator('.hero h1').boundingBox();
+      const price = await page.locator('.price').boundingBox(), parts = await page.locator('.parts').boundingBox(), words = await page.locator('.hero h2').boundingBox();
       if (width < 900) assert.ok(price.y > words.y && price.y < parts.y, width + ': words, then the price, then the parts');
       else assert.ok(price.x > words.x + words.width / 2 && Math.abs(price.y - words.y) < 200, width + ': the price sits beside the words');
       assert.equal((await page.locator('.price .num b').textContent()).trim(), '89');
+      // Build 293: three plans above the bundle. Side by side on a wide screen; stacked on a smaller one, with a jump row.
+      const cards = await page.$$eval('.mm-plan', l => l.map(c => { const r = c.getBoundingClientRect(); return { x: Math.round(r.x), y: Math.round(r.y + scrollY), bottom: Math.round(r.bottom + scrollY) }; }));
+      assert.equal(cards.length, 3);
+      if (width > 960) assert.ok(cards[0].y === cards[1].y && cards[1].y === cards[2].y && cards[0].bottom === cards[2].bottom && cards[0].x < cards[1].x && cards[1].x < cards[2].x, width + ': three plans side by side, the same height');
+      else assert.ok(cards[0].bottom <= cards[1].y && cards[1].bottom <= cards[2].y, width + ': the plans stack');
+      assert.equal(await page.locator('.mm-jump').isVisible(), width <= 960, width + ': the jump row');
+      assert.match(await page.locator('[data-mm-book]').textContent(), /Request a call by email/);
+      assert.equal(await page.locator('[data-mm-book]').getAttribute('href'), 'mailto:support@medspamilestone.com?subject=Medspa%20Milestone%20call%20request');
+      const weeks = page.locator('#sprint details');
+      await weeks.locator('summary').click();
+      assert.notEqual(await weeks.getAttribute('open'), null);
+      assert.equal(await weeks.locator('ol li').count(), 4);
+      const low = await page.$$eval('.mm-action, .mm-link, .mm-jump a, .mm-plan summary, .mm-questions summary', l => l.filter(b => { const r = b.getBoundingClientRect(); return r.width && r.height < 44; }).map(b => b.textContent.trim().slice(0, 30)));
+      assert.deepEqual(low, [], width + ': plan buttons and links under 44 px');
+      // "Start with a free call" lands on the call section.
+      await page.locator('#partner .mm-action').click();
+      await page.waitForFunction(() => { const r = document.querySelector('#book').getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; });
       // The header links show on a wide screen only. Build 276: Guides shows too, since the library always answers.
       assert.equal(await page.locator('.top nav').isVisible(), width >= 760);
       assert.equal(await page.locator('.top nav [data-guides-link]').isVisible(), width >= 760);
@@ -94,41 +111,8 @@ const facts = page => page.evaluate(async () => {
       // "Try the app" lands on the demo on the landing page.
       assert.equal(await page.locator('.faq a[data-track=pricing-try]').getAttribute('href'), '/start?src=pricing#try');
 
-      /* ---- the Decision Library, as a preview with the draft guide ---- */
-      await page.goto(origin + '/guides?preview=1', { waitUntil: 'networkidle' });
-      f = await facts(page);
-      assert.equal(f.overflow, 0, width + ': the library scrolls sideways');
-      assert.equal(f.h1, 1);
-      assert.deepEqual(f.broken, []);
-      assert.deepEqual(f.unsized, []);
-      assert.deepEqual(f.small, []);
-      assert.equal(await page.locator('.g-nav').isVisible(), width >= 760);
-      const lead = page.locator('.g-lead-card');
-      assert.match(await lead.locator('h2').textContent(), /Esthetician Suite/);
-      const art = await lead.locator('.g-lead-art').boundingBox(), body = await lead.locator('.g-lead-body').boundingBox();
-      if (width < 900) assert.ok(art.y < body.y && art.height > 150, 'picture above the words'); else assert.ok(art.x < body.x && art.height > 300, 'picture beside the words');
-      const shot = await page.locator('.g-bridge-shot').boundingBox();
-      assert.ok(shot.height / shot.width > 1.3 && shot.height / shot.width < 1.42, 'the app picture shows the top of the Today screen');
-      assert.equal(await page.locator('.g-door').count(), 8);
-      assert.equal(await page.locator('.g-door.is-empty').count(), 7);
-      // The guide opens from the large card, and its way back keeps the preview.
-      await Promise.all([page.waitForURL(/\/guides\/esthetician-suite-rental-questions\?preview=1$/), lead.click()]);
-      assert.match(await page.locator('h1').textContent(), /15 Questions/);
-      await page.locator('.g-crumbs a').first().click();
-      await page.waitForURL(/\/guides\?preview=1$/);
-      // Build 280: the first guide is approved and live, so the library shows it without the preview.
-      // (The empty library, "The first guide is on its way.", stays covered in tests/guides.test.mjs.)
-      await page.goto(origin + '/guides', { waitUntil: 'networkidle' });
-      assert.equal(await page.locator('.g-soon').count(), 0, 'the library is no longer empty');
-      assert.equal(await page.locator('.g-preview').count(), 0, 'no preview flag on the live library');
-      assert.equal(await page.locator('meta[name=robots]').getAttribute('content'), 'index, follow, max-image-preview:large');
-      assert.match(await page.locator('.g-lead-card h2').textContent(), /Esthetician Suite/);
-      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, width + ': no sideways scroll on the live library');
-      await Promise.all([page.waitForURL(/\/guides\/esthetician-suite-rental-questions$/), page.locator('.g-lead-card').click()]);
-      assert.match(await page.locator('h1').textContent(), /15 Questions/);
-      assert.equal(await page.locator('.g-preview').count(), 0);
-      assert.ok(!/Massachusetts/.test(await page.locator('body').innerText()), 'the unchecked state sentence is out');
-      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, width + ': no sideways scroll on the live guide');
+      /* ---- the Decision Library has its own walk since five guides went live: tests/browser/guides.cjs (Build 293). ---- */
+
       await page.goto(origin + '/start', { waitUntil: 'networkidle' });
 
       // The landing page: Guides and Pricing in the top bar from tablet size up; on a phone they sit in the footer.
@@ -146,6 +130,23 @@ const facts = page => page.evaluate(async () => {
       assert.deepEqual(errors, [], width + ': page errors');
       await page.close();
       console.log('PASS', width);
+    }
+
+    /* ---- Build 293: the smallest phone. The three plans, the call section and the line on the landing page. ---- */
+    {
+      const small = await browser.newPage({ viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
+      await small.goto(origin + '/pricing', { waitUntil: 'networkidle' });
+      assert.equal(await small.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, '320: pricing scrolls sideways');
+      const cut = await small.$$eval('.mm-plans *, .mm-book *', l => l.filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.left < -1 || r.right > innerWidth + 1); }).map(e => e.className || e.tagName));
+      assert.deepEqual(cut, [], '320: something runs off the screen');
+      await small.goto(origin + '/start', { waitUntil: 'networkidle' });
+      assert.equal(await small.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, '320: the landing page scrolls sideways');
+      const line = small.locator('.mm-support a');
+      assert.equal(await line.getAttribute('href'), '/pricing#plans');
+      assert.ok((await line.boundingBox()).height >= 44);
+      await Promise.all([small.waitForURL(/\/pricing#plans$/), line.click()]);
+      await small.close();
+      console.log('PASS 320');
     }
 
     /* ---- a host that sells: the test site's address, answered by this server. Stripe itself is never reached. ---- */

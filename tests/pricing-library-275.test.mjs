@@ -69,7 +69,7 @@ test('/start wires its buttons through the shared file and still works if that f
 });
 
 test('the pricing page has the tags a search engine needs and one heading', () => {
-  assert.match(pricing, /<title>Pricing: One Payment of \$89 \| Medspa Milestone<\/title>/);
+  assert.match(pricing, /<title>Pricing &amp; Private Launch Support \| Medspa Milestone<\/title>/);
   assert.match(pricing, /<link rel="canonical" href="https:\/\/medspamilestone\.com\/pricing">/);
   assert.match(pricing, /<meta name="robots" content="index, follow, max-image-preview:large">/);
   assert.equal((pricing.match(/<h1[ >]/g) || []).length, 1);
@@ -84,7 +84,7 @@ test('the pricing page has the tags a search engine needs and one heading', () =
 
 test('the pricing page says only what the landing page and the refund policy already say', () => {
   assert.doesNotMatch(pricing, /—/, 'no em dash');
-  assert.doesNotMatch(pricing, /Digital setup|\$ \?|Not for sale yet|mock-note/i, 'the second option stays off the page until it is defined');
+  assert.doesNotMatch(pricing, /\$ \?|Not for sale yet|mock-note|Preview only|sample time|noindex|data:image\/(png|webp|jpe?g)|data:font|<dialog/i, 'Build 293: nothing from a mockup is on the page');
   assert.doesNotMatch(pricing, /testimonial|guarantee|\d+ founders|rated/i, 'no invented proof');
   for (const line of ['The Solo Suite Launch Bundle', 'Plan · Price · Open', '9 chapters · One PDF', '15 designs · PDF or PNG', 'Get the whole bundle · $89',
     'US list prices for one person for a year, read December 13 and 14, 2026: Trello Standard, Google Workspace Business Starter, LivePlan Standard, Adobe Express Premium and Notion Plus. General tools, shown only to compare.',
@@ -111,8 +111,40 @@ test('the pricing page says only what the landing page and the refund policy alr
 test('every buy button on the pricing page is named, and opens the free start until the shared file says otherwise', () => {
   const buys = pricing.match(/<a [^>]*data-buy[^>]*>/g);
   assert.equal(buys.length, 3);
-  for (const a of buys) { assert.match(a, /href="\/assessment\?src=pricing"/); assert.match(a, /data-track="buy-pricing-(header|card|final)"/); }
+  for (const a of buys) { assert.match(a, /href="\/assessment\?src=pricing"/); assert.match(a, /data-track="buy-pricing-(essential|card|final)"/); }
   assert.match(pricing, /window\.MMBuy\.wire\(window\.MMBuy\.source\("pricing"\)\);/);
+});
+
+test('Build 293: three plans sit above the app bundle, and only the app can be bought on the page', () => {
+  const plans = [...pricing.matchAll(/<article class="mm-plan[^"]*" id="(\w+)">[\s\S]*?<p class="mm-amount">(\$[\d,]+) <small>([^<]+)<\/small>[\s\S]*?<\/article>/g)].map(m => [m[1], m[2], m[3]]);
+  assert.deepEqual(plans, [['essential', '$89', 'one payment'], ['sprint', '$597', 'for 30 days'], ['partner', '$2,500', 'for 90 days']]);
+  const at = id => pricing.indexOf('id="' + id + '"');
+  assert.ok(at('plans') > 0 && at('plans') < at('book') && at('book') < at('app-bundle'), 'plans, then the calls, then the bundle');
+  // Sprint and Partner start with a free call. Nothing but the app has a buy button.
+  for (const id of ['sprint', 'partner']) {
+    const card = pricing.match(new RegExp('id="' + id + '">[\\s\\S]*?</article>'))[0];
+    assert.doesNotMatch(card, /data-buy/);
+    assert.match(card, /<a class="mm-action" href="#book"/);
+  }
+  // The call button asks by email until a booking page is named in the one shared file.
+  assert.match(pricing, /<a class="mm-action" data-mm-book data-track="pricing-book" href="mailto:support@medspamilestone\.com\?subject=Medspa%20Milestone%20call%20request">Request a call by email /);
+  assert.match(pricing, /<script src="\/launch-booking\.js\?v=293"><\/script>/);
+  const booking = read('public/launch-booking.js');
+  assert.match(booking, /var BOOKING_URL = "";/, 'no booking page yet');
+  const link = { href: 'mailto:x', firstChild: { nodeType: 3, nodeValue: 'Request a call by email ' } };
+  const run = code => vm.runInNewContext(code, { document: { querySelectorAll: () => [link] } });
+  run(booking);
+  assert.equal(link.href, 'mailto:x', 'blank: the button stays as written');
+  run(booking.replace('var BOOKING_URL = "";', 'var BOOKING_URL = "https://book.example/luis";'));
+  assert.deepEqual([link.href, link.firstChild.nodeValue, link.rel], ['https://book.example/luis', 'Book a call ', 'noopener']);
+  // Every link inside the page has somewhere to land.
+  for (const m of pricing.matchAll(/href="#([\w-]+)"/g)) assert.ok(pricing.includes('id="' + m[1] + '"'), m[1]);
+  // The landing page: one quiet line under the first screen, never inside it.
+  assert.equal((start.match(/class="mm-support"/g) || []).length, 1);
+  const line = start.indexOf('class="mm-support"');
+  assert.ok(line > start.indexOf('<p class="fs-honest">') && line < start.indexOf('<section class="dz"'));
+  assert.match(start, /<a href="\/pricing#plans" data-track="start-support">Compare plans &amp; calls /);
+  assert.doesNotMatch(start.slice(line, line + 400), /data-buy/);
 });
 
 test('the pricing page links only to pages that exist, and its pictures are real app screens with size and alt', () => {
@@ -122,7 +154,7 @@ test('the pricing page links only to pages that exist, and its pictures are real
   assert.match(start, /<section id="try"/, 'the "Try the app" link has somewhere to land');
   assert.ok(hrefs.includes('/start?src=pricing#try'));
   const imgs = pricing.match(/<img [^>]+>/g);
-  assert.equal(imgs.length, 5);
+  assert.equal(imgs.length, 6);
   for (const i of imgs) {
     assert.match(i, / width="\d+" height="\d+"/); assert.match(i, / alt="[^"]+"/);
     assert.ok(there('public' + i.match(/src="([^"?]+)/)[1]), i);
