@@ -4864,3 +4864,14 @@ The founder sent ChatGPT's preview file (`Medspa-Milestone-Preview.html`, Decemb
 - **No `/consulting` page.** The V2 notes named one; the preview has none, and the calls live on /pricing. Say so if it should come back.
 - **Checks.** `tests/pricing-library-275.test.mjs` has a Build 293 test (three plans and prices, call button, booking file, the /start line). `tests/browser/pricing-library-275.cjs` walks /pricing at 320, 375, 768 and 1280 px. Its old Decision Library part expected one guide and had been failing since more went live; it is out, since `tests/browser/guides.cjs` covers the library.
 - **Open for the founder:** the booking provider, and written terms for calls (the page says scope, price and terms are confirmed in writing before she pays).
+
+## Build 294 · Claude: Blogs 006 and 007, in review
+
+The founder said yes on December 21 to writing the next two blogs on the calendar and seeing them before they go live. Both are status `review`. Neither is approved or on the website. No app, engine or /start change.
+
+- **Blog 006**, `face-reality-certification-cost`. $800 upfront, non-refundable; $800 off a single order of $1,200 or more within 30 days of passing; eight modules, about 4.5 hours; the four documents the offer asks for. Sources: Face Reality's $800 Offer FAQ and its certification training page, read December 21.
+- **Blog 007**, `circadia-vs-face-reality`. A side-by-side of what each brand's own pages say about starting: account, first order, training, shipping, who can buy, and the rules that come later (Circadia's peel certification, optional $49 a month membership, online selling rule). Sources: four Circadia pages and the two Face Reality pages, read December 21. It does not rank how well products work.
+- **Left out on purpose:** three things Face Reality's pages did not answer (buying before certification, a minimum on later orders, a renewal fee). Both blogs say so and give her a note to send. The two Face Reality pages word the Shop Pay terms differently; Blog 006 says that and sends her to checkout.
+- **Blog 007 reuses the `facial-basket` demo** with its own example bottles ($432 as two lists, $279 on one shelf). `tests/browser/guides.cjs` had Blog 002's numbers written into the demo check; it now reads the numbers off the page and names the starting total for each guide.
+- **Layout shift.** A paragraph that ends near the edge of a line can gain a line when the web fonts arrive, which pushed Blog 006 over the walk's 0.1 limit at 1280 px. The short answer was cut into shorter lines. Worth knowing for the next guide.
+- **Calendar.** `docs/marketing/blog-calendar-2026-12.md` marks both rows as written. Eight slots from December 18 to 21 were missed; the calendar picks up from these two.

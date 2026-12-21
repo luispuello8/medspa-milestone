@@ -16,6 +16,28 @@
   },
   "builds": [
     {
+      "build": 294,
+      "date": "2026-12-21",
+      "by": "Claude",
+      "engine": "1.8.62",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Blogs 006 and 007 written, waiting for a yes",
+      "review": "founder",
+      "whatsNew": [
+        "Blog 006 is written: How Much Does Face Reality Certification Cost?",
+        "Blog 007 is written: Circadia or Face Reality: Which Fits Your First Facial Room?",
+        "Both can be read on the test site only. Neither is on the website."
+      ],
+      "known": [
+        "Both blogs wait for your yes before they go live.",
+        "The app itself did not change."
+      ],
+      "toTest": [
+        "On your phone, read both blogs on the test site and try the price demo in Blog 007."
+      ]
+    },
+    {
       "build": 293,
       "date": "2026-12-17",
       "by": "Claude",

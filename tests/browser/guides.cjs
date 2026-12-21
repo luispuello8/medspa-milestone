@@ -70,13 +70,20 @@ const qaFile = path.join(__dirname, '../../content/guides/qa.json');
       }
       if (await page.locator('[data-demo="facial-basket"]').count()) {
         const box = page.locator('[data-demo="facial-basket"]'), order = () => box.locator('[data-order]').textContent();
-        if (await order() !== '$243') problems.push(width + ' px: the basket starts at ' + await order());
-        await box.locator('[data-price]').first().fill('60'); await box.locator('[data-price]').first().press('Tab');
-        if (await order() !== '$273') problems.push(width + ' px: a new price gives ' + await order() + ', expected $273');
-        await box.locator('.g-item').nth(6).locator('[data-in="a"]').click();
-        if (await order() !== '$325') problems.push(width + ' px: the later bottle gives ' + await order() + ', expected $325');
+        // Build 294: two guides use this demo with their own example bottles, so the numbers are read off the page.
+        // In both, the last bottle starts on the later list. Blog 002 starts at $243, Blog 007 at $279.
+        const money = t => Number(String(t).replace(/[^0-9.]/g, ''));
+        const start = money(await order()), items = await box.locator('.g-item').count();
+        const want = { 'professional-skincare-lines-no-minimum-order': 243, 'circadia-vs-face-reality': 279 }[g.slug];
+        if (want && start !== want) problems.push(width + ' px: the basket starts at $' + start + ', expected $' + want);
+        const first = box.locator('[data-price]').first(), was = money(await first.inputValue());
+        await first.fill(String(was + 30)); await first.press('Tab');
+        if (money(await order()) !== start + 30) problems.push(width + ' px: a new price gives ' + await order() + ', expected $' + (start + 30));
+        const last = box.locator('.g-item').nth(items - 1), later = money(await last.locator('[data-price]').inputValue());
+        await last.locator('[data-in="a"]').click();
+        if (money(await order()) !== start + 30 + later) problems.push(width + ' px: the later bottle gives ' + await order() + ', expected $' + (start + 30 + later));
         await box.locator('[data-add]').click();
-        if (await box.locator('.g-item').count() !== 8 || await order() !== '$325') problems.push(width + ' px: an added product changes the order before she fills it in');
+        if (await box.locator('.g-item').count() !== items + 1 || money(await order()) !== start + 30 + later) problems.push(width + ' px: an added product changes the order before she fills it in');
         await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: t => { window.__copied = t; return Promise.resolve(); } } }));
         await box.locator('[data-copy]').click();
         await page.waitForTimeout(50);
