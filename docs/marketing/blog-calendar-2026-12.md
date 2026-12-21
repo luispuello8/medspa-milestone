@@ -9,8 +9,8 @@ The chance is a read of the search results on 2026-12-15, not Google rank or vol
 | 2026-12-17 | Live | What It Really Costs to Leave a Salon Suite Lease Early | break salon suite lease early | Best shot | Suite questions from the app | Uses your $6,000 story |
 | 2026-12-17 | 9 AM | Furnished or Unfurnished Suite: Which One Costs Less to Open? | furnished vs unfurnished esthetician suite | Best shot | Compare two suites |  |
 | 2026-12-17 | Live | Which Professional Skincare Lines Have No Minimum Opening Order? | skincare lines no minimum order esthetician | Already loaded | Two facials, one shelf | Blog 002. Approved and loaded. |
-| 2026-12-18 | 9 AM | How Much Does Face Reality Certification Cost? | face reality certification cost | Best shot | Two facials, one shelf |  |
-| 2026-12-18 | 9 PM | Circadia or Face Reality: Which Fits Your First Facial Room? | circadia vs face reality | Best shot | Two facials, one shelf |  |
+| 2026-12-21 | Live | How Much Does Face Reality Certification Cost? | face reality certification cost | Best shot | None. The offer math in a table | Blog 006. Approved and live 2026-12-21. |
+| 2026-12-21 | Live | Circadia or Face Reality: Which Fits Your First Facial Room? | circadia vs face reality | Best shot | Two facials, one shelf | Blog 007. Approved and live 2026-12-21. |
 | 2026-12-19 | 9 AM | Can You Use More Than One Skincare Line? | can estheticians use multiple skincare lines | Good shot | App pictures: one bottle, two facials |  |
 | 2026-12-19 | 9 PM | How Much Product Does One Facial Really Use Up? | product cost per facial esthetician | Good shot | Two facials, one shelf |  |
 | 2026-12-20 | 9 AM | Does Your Esthetician Suite Need a Sink? | does an esthetician room need a sink | Good shot | Suite questions from the app |  |
