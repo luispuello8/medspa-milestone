@@ -4875,3 +4875,10 @@ The founder said yes on December 21 to writing the next two blogs on the calenda
 - **Blog 007 reuses the `facial-basket` demo** with its own example bottles ($432 as two lists, $279 on one shelf). `tests/browser/guides.cjs` had Blog 002's numbers written into the demo check; it now reads the numbers off the page and names the starting total for each guide.
 - **Layout shift.** A paragraph that ends near the edge of a line can gain a line when the web fonts arrive, which pushed Blog 006 over the walk's 0.1 limit at 1280 px. The short answer was cut into shorter lines. Worth knowing for the next guide.
 - **Calendar.** `docs/marketing/blog-calendar-2026-12.md` marks both rows as written. Eight slots from December 18 to 21 were missed; the calendar picks up from these two.
+
+## Build 295 · Claude: Blogs 006 and 007 approved and open
+
+The founder read both on test and said on December 21: "yes you can publish it now even". No app, engine or /start change.
+
+- **Blogs 006 and 007** are status `approved`, approval dated December 21. They open at once (3:45 PM and 3:50 PM ET), not on the calendar's 9 AM and 9 PM slots.
+- The website gets the guide files only, the same way as Build 292.

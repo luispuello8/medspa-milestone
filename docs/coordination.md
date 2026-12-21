@@ -164,6 +164,7 @@ into this list.
 
 ## Log
 
+- 2026-12-21, Claude: Build 295 on test and the guide files on the website: Blogs 006 and 007 approved and open at the founder's word. No app, engine or /start change. No file holds.
 - 2026-12-21, Claude: Build 294 on test: Blogs 006 (Face Reality certification cost) and 007 (Circadia or Face Reality) written, status review, waiting for the founder's yes. Shared file touched: tests/browser/guides.cjs (the price demo check reads its numbers off the page). No app file changed. No file holds.
 - 2026-12-17, Claude: Build 293 on test: the pricing page with three plans and calls, built from ChatGPT's preview file at the founder's word. Shared files touched: public/pricing.html, public/start.html (one line under the first screen). New: public/launch-booking.js, public/images/luis-founder.webp. No app or engine file changed. No file holds.
 - 2026-12-17, Claude: Build 292 on test and the guide files on the website: Blogs 004 and 005 approved, and all five blogs open now at the founder's word. No app, engine or /start change. No file holds.

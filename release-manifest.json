@@ -16,6 +16,26 @@
   },
   "builds": [
     {
+      "build": 295,
+      "date": "2026-12-21",
+      "by": "Claude",
+      "engine": "1.8.62",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Blogs 006 and 007 approved and open",
+      "review": "founder",
+      "whatsNew": [
+        "The Face Reality cost blog and the Circadia or Face Reality blog are approved and open now."
+      ],
+      "known": [
+        "The app itself did not change.",
+        "The next blogs on the calendar are not written yet."
+      ],
+      "toTest": [
+        "On your phone, open the Guides page and read the two new blogs."
+      ]
+    },
+    {
       "build": 294,
       "date": "2026-12-21",
       "by": "Claude",
