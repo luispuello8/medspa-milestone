@@ -16,6 +16,26 @@
   },
   "builds": [
     {
+      "build": 296,
+      "date": "2026-12-23",
+      "by": "Claude",
+      "engine": "1.8.62",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Website buy buttons go straight to the $89 checkout",
+      "review": "founder",
+      "whatsNew": [
+        "On the website, every $89 button on the landing page and the pricing page opens the Stripe checkout. Before, it opened the questions in the app."
+      ],
+      "known": [
+        "Do not publish this to the website until one real purchase has worked on the app.",
+        "The test site keeps the test checkout, so nothing looks different there."
+      ],
+      "toTest": [
+        "On the test site, tap an $89 button on the landing page and on the pricing page. Each one opens the test checkout."
+      ]
+    },
+    {
       "build": 295,
       "date": "2026-12-21",
       "by": "Claude",

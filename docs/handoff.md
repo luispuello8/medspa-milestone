@@ -4882,3 +4882,14 @@ The founder read both on test and said on December 21: "yes you can publish it n
 
 - **Blogs 006 and 007** are status `approved`, approval dated December 21. They open at once (3:45 PM and 3:50 PM ET), not on the calendar's 9 AM and 9 PM slots.
 - The website gets the guide files only, the same way as Build 292.
+
+## Build 296 · Claude: website buy buttons go straight to the $89 checkout (in review, not published)
+
+`public/buy-links.js` lists medspamilestone.com and www with the live link. Before this, a website buyer met the app's questions and no checkout. No Stripe, app, engine or saved-data change.
+
+**Order that matters.** The last recorded app build is 269. It has no buy settings, so its webhook answers 503 and a real payment would open no account.
+
+1. `npx wrangler secret list -c wrangler.app.jsonc` shows `RESEND_API_KEY`, `TURNSTILE_SECRET`, `RATE_PEPPER` and `STRIPE_BUY_WEBHOOK_SECRET`, and the Turnstile widget lists app.medspamilestone.com.
+2. The founder accepts a current build and it goes to the app.
+3. One real purchase works on the app: receipt, welcome page, welcome email, saved plan.
+4. Only then is this published to the website.

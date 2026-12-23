@@ -23,18 +23,19 @@ function buyOn(host, { search = '', width = 1280 } = {}) {
   return { buy: window.MMBuy, buttons, tracked };
 }
 
-test('one list of hosts sells: the test site with the test link, the app with the real one, the website not yet', () => {
+test('one list of hosts sells: the test site with the test link, the app and the website with the real one', () => {
   assert.match(buyOn('test.medspamilestone.com').buy.link, /^https:\/\/buy\.stripe\.com\/test_[A-Za-z0-9]+$/);
   assert.match(buyOn('app.medspamilestone.com').buy.link, /^https:\/\/buy\.stripe\.com\/(?!test_)[A-Za-z0-9]+$/);
-  for (const host of ['medspamilestone.com', 'www.medspamilestone.com', 'localhost']) assert.equal(buyOn(host).buy.link, '', host);
+  for (const host of ['medspamilestone.com', 'www.medspamilestone.com']) assert.equal(buyOn(host).buy.link, buyOn('app.medspamilestone.com').buy.link, host);
+  assert.equal(buyOn('localhost').buy.link, '');
   for (const page of [pricing, start]) {
     assert.doesNotMatch(page, /buy\.stripe\.com/, 'no page carries its own checkout link');
-    assert.match(page, /<script src="\/buy-links\.js\?v=275"><\/script>/);
+    assert.match(page, /<script src="\/buy-links\.js\?v=296"><\/script>/);
   }
 });
 
 test('on a host that does not sell, every buy button opens the free start and keeps where she came from', () => {
-  const { buy, buttons } = buyOn('medspamilestone.com', { search: '?src=Reel_01' });
+  const { buy, buttons } = buyOn('localhost', { search: '?src=Reel_01' });
   assert.equal(buy.source('pricing'), 'reel_01');
   buy.wire(buy.source('pricing'));
   for (const a of buttons) assert.equal(a.href, '/assessment?src=reel_01');
@@ -62,7 +63,7 @@ test('on a host that sells, a tap sends the source and the device, and the serve
 });
 
 test('/start wires its buttons through the shared file and still works if that file does not load', () => {
-  assert.ok(start.indexOf('<script src="/buy-links.js?v=275"></script>') < start.indexOf('function buyRef(src)'), 'the shared file loads first');
+  assert.ok(start.indexOf('<script src="/buy-links.js?v=296"></script>') < start.indexOf('function buyRef(src)'), 'the shared file loads first');
   assert.match(start, /if \(window\.MMBuy\) \{ window\.MMBuy\.wire\(src, buyRef\); return; \}/);
   assert.match(start, /document\.querySelectorAll\("\[data-buy\]"\)\.forEach\(function \(a\) \{ a\.href = "\/assessment\?src=" \+ encodeURIComponent\(src\); \}\);/);
   assert.match(start, /<a href="\/guides" id="lib-foot" data-guides-link>Guides<\/a><a href="\/pricing">Pricing<\/a>/);
