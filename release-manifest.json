@@ -16,6 +16,27 @@
   },
   "builds": [
     {
+      "build": 296,
+      "date": "2026-12-23",
+      "by": "Claude",
+      "engine": "1.8.62",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Three blogs updated for California and Circadia",
+      "review": "founder",
+      "whatsNew": [
+        "The three blogs that cover Face Reality now say which of its peels leave California on January 1, 2027.",
+        "The Circadia or Face Reality blog now says Circadia's $49 a month membership has a 3-month minimum."
+      ],
+      "known": [
+        "The app itself did not change.",
+        "The website still shows the older versions until you say publish."
+      ],
+      "toTest": [
+        "On your phone, open the Face Reality cost blog and read \"If you work in California\"."
+      ]
+    },
+    {
       "build": 295,
       "date": "2026-12-21",
       "by": "Claude",

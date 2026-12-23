@@ -27,7 +27,7 @@
   "author": "luis-puello",
   "reviewer": null,
   "publishAt": "2026-12-17T18:00:00-05:00",
-  "updated": null,
+  "updated": "2026-12-23",
   "sourcesChecked": "2026-12-15",
   "approval": { "by": "Luis Puello", "date": "2026-12-15" },
   "heroImage": null,
@@ -126,6 +126,16 @@
       "type": "vendor",
       "claim": "Certification costs $800 upfront and is non-refundable. One qualifying order of $1,200 or more within 30 days of passing gets $800 off. The offer asks for a license, liability insurance, a tax-exempt document and a seller's permit.",
       "verified": "2026-12-15",
+      "status": "verified"
+    },
+    {
+      "id": "fr-tca-california",
+      "url": "https://facerealityskincare.com/blogs/the-clear-skin-edit/tca-peels-california-2027-eshteticians-guide",
+      "title": "Are TCA Peels Being Banned in California? What Estheticians Need to Know",
+      "publisher": "Face Reality Skincare",
+      "type": "vendor",
+      "claim": "Beginning January 1, 2027, Clear Skin Peels (TCA) will no longer be available for shipment to or use in California. Clear Synergy Peels, its non-TCA peel collection, will remain available to California providers.",
+      "verified": "2026-12-23",
       "status": "verified"
     }
   ]
@@ -235,6 +245,8 @@ The $1,200 belongs to this offer. It isn't a minimum for every purchase.
 :::
 
 The offer asks for a current professional license, liability insurance, a tax-exempt document and a seller's permit. The training fee isn't refundable[^face-reality]. Check that you can provide all four before you plan around the discount.
+
+Working in California? Starting January 1, 2027, Face Reality says its Clear Skin Peels, which have TCA, won't ship there or be for use there. Its Clear Synergy Peels stay[^fr-tca-california].
 
 ### If you have $1,000 left for training and stock
 
