@@ -42,7 +42,7 @@ test('buy buttons open the free start except where we sell: the test site with t
   // Build 197: the test site sells with a Stripe TEST link. Build 270: the founder approved the real $89 checkout, so the app and the website carry the live link.
   // Build 275: the list of selling hosts moved to /buy-links.js, shared with /pricing. The page itself names no checkout link.
   const links = read('buy-links.js');
-  assert.match(links, /var STRIPE_LINKS = \{ "test\.medspamilestone\.com": "https:\/\/buy\.stripe\.com\/test_[A-Za-z0-9]+", "app\.medspamilestone\.com": LIVE_BUY \};/);
+  assert.match(links, /var STRIPE_LINKS = \{ "test\.medspamilestone\.com": "https:\/\/buy\.stripe\.com\/test_[A-Za-z0-9]+", "app\.medspamilestone\.com": LIVE_BUY, "medspamilestone\.com": LIVE_BUY, "www\.medspamilestone\.com": LIVE_BUY \};/);
   assert.equal((links.match(/https:\/\/buy\.stripe\.com\/(?!test_)/g) || []).length, 1, 'the live Stripe link is written once');
   assert.doesNotMatch(html, /buy\.stripe\.com/, 'the landing page reads the links from the shared file');
   assert.match(html, /<script src="\/buy-links\.js\?v=\d+"><\/script>/);

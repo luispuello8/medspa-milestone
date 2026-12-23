@@ -31,11 +31,11 @@ test('the example app inside the landing page is served by the website itself', 
   assert.match(await r.text(), /file \/companion/);
 });
 
-test('the website does not sell or save plans yet', () => {
+test('the website keeps no purchases or plans itself: its buttons open Stripe, and the app records the sale', () => {
   for (const k of ['STRIPE_BUY_LINK_ID', 'BUY_LIVE', 'BUY_AMOUNT_CENTS']) assert.equal(web.vars[k], undefined, k);
   assert.equal(web.vars.TURNSTILE_SITE_KEY, '');
   const map = read('public/buy-links.js').match(/var STRIPE_LINKS = \{([^}]+)\};/)[1];
-  assert.doesNotMatch(map, /"(www\.)?medspamilestone\.com"/, 'buy buttons on the website open the free start');
+  for (const host of ['medspamilestone.com', 'www.medspamilestone.com']) assert.ok(map.includes('"' + host + '": LIVE_BUY'), host);
 });
 
 test('the sitemap names the landing page, and the library appears only once a guide is live', async () => {
