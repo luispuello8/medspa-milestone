@@ -4882,3 +4882,12 @@ The founder read both on test and said on December 21: "yes you can publish it n
 
 - **Blogs 006 and 007** are status `approved`, approval dated December 21. They open at once (3:45 PM and 3:50 PM ET), not on the calendar's 9 AM and 9 PM slots.
 - The website gets the guide files only, the same way as Build 292.
+
+## Build 296 · Claude: three blogs updated for the California peel change, in review
+
+Branch `claude/project-thread-y6xjwd`, into `test`. Guide files only. No app, engine or /start change. The founder has not approved these edits yet.
+
+- **Blogs 002, 006 and 007** now say that Face Reality's Clear Skin Peels (TCA) will not ship to or be for use in California from January 1, 2027, and that Clear Synergy Peels stay. Sources: Face Reality's own post, and Section 108980 of the California Health and Safety Code (Blog 006), read December 23.
+- **Blog 007** adds the 3-month minimum on Circadia's $49 a month membership.
+- **Left out on purpose:** whether a provider may use up TCA stock already on the shelf. The law names "hold", and the sources read do not settle it.
+- **Build number.** Pull request 133 is also numbered 296. Whichever merges second takes the next number.
