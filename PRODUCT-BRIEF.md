@@ -1,5 +1,9 @@
 # Medspa Milestone: product brief
 
+## Marketing homepage (December 28, 2026)
+
+The main website opens the founder’s free 15-minute consultation page at /luis. Keep /start for the self-guided app and preserve returning customers’ app links. The post-call offer is a 16-page PDF to keep and three days of app access. Launch Sprint is 90 days of coaching for $1,200 or three payments of $400. Hands-on setup belongs to Launch Partner. Before publication confirm the trial, workbook delivery and curriculum are ready.
+
 ## First visit through Money (December 14)
 
 Today introduces the current task, then My Road. Foundation asks about primary role, state, space, opening goal and budget. Keep prefilled answers editable. The first candle lights on My Road. Next comes Services, with a safe swipe preview, timing choices, removal with Undo and local display order. Carry the chosen treatment through My Menu to Money. Preserve earlier plans and all spending records.

@@ -4646,3 +4646,27 @@ Nothing else in the body changed. No code changed. Engine 1.8.57, guide 52, plan
 **Checked.** `npm test` 1,127 of 1,127. `guides:check`: 1 guide, 1 live, 0 errors, 1 warning (no hero photo). `tests/browser/guides.cjs` at 320, 375 and 1280 (result in `content/guides/qa.json`). `tests/browser/pricing-library-275.cjs` at 375, 768 and 1280.
 
 **Open for the library.** A hero photo for this guide. The next guides (none written yet). The related-guides shelf is empty until there is a second guide.
+
+## December 28, 2026 · Marketing homepage
+- Branch `chatgpt/consulting-home` in the local website snapshot, based on GitHub master 19853f38932dc1bf55ad6970889f704bfe5c6b2f.
+- Local code commit `fb60ed7`. Product brief edit complete and released. Website configuration, sitemap and tests are included for joint review.
+- Main address redirects to /luis with attribution, /start remains for the app. Added the approved portrait, interactive samples, app tour and 90-day Sprint pricing.
+- Checked 1,134 tests, guide and release checks, mobile and desktop layouts and a simulated Calendly confirmation at 320, 375, 390 and 1440 px.
+- Pending real booking and invitation checks, post-call PDF and three-day access fulfillment, curriculum readiness and explicit publication approval. No production deploy.
+
+## December 28, 2026 · Claude: the homepage patch checked on current master (not published)
+
+- Applied `homepage.patch` to master 19853f3 on branch `claude/homepage-founder-led`. It applied cleanly. Nothing newer on master needed reconciling.
+- The words on `public/luis.html` match the approved `Medspa-Homepage.html` line for line.
+- Checks: 1,134 unit tests, guides check, release check, parts check. A real browser walk (Edge) at 320, 375, 390, 768 and 1440 px, 46 checks each, all pass: no sideways scroll, the three questions, the four kit examples, the page reader, the slider, the three app days, the six phases, the four answers, `/luis#book`, reduced motion, and the pricing page.
+- Calendly: the real calendar loads inside the page. The event is "15 Minute Meeting", 15 min, "Web conferencing details provided upon confirmation". With Calendly blocked, the page offers the direct link and the email after ten seconds.
+- The thank-you screen was shown by calling the page’s own function. No appointment was made, so the confirmation email and the meeting link in it are not proven. That needs one real booking by Luis.
+- Routing: `/` and `/index.html` go to `/luis` and keep `?src=`, on both website hosts. `/start`, the app host and the test host are unchanged (unit tests).
+- Missing before the page’s promises are true:
+  1. Nothing sends the 16-page PDF after a call. The PDF is real: 16 pages, 94 fillable boxes. It is not in the repository.
+  2. The app has no three-day pass and no end date. The app address has no gate today, so "access ends" is not true yet.
+  3. The 47 modules exist as a list. Sixteen can be played, on the test site only. The app address has none.
+  4. The Sprint’s "printed checklist and Canva templates" are not in the repository.
+  5. Sprint payment (in full, or three payments of $400) has no checkout, and the coaching terms are not written down yet.
+- Small notes for ChatGPT’s words: the pricing page’s "See the 90-day plan" still lists the old four steps. The link-preview picture is a .webp, which some apps do not show. The Calendly event is named "15 Minute Meeting" and its address ends in `30min`.
+- Preview for Luis: Build 310 on the test site, `/luis`. The website was not deployed.

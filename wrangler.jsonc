@@ -18,8 +18,8 @@
     { "pattern": "www.medspamilestone.com", "custom_domain": true }
   ],
   "vars": {
-    // Build 272: the landing page (/start) is the website. The home address goes there and keeps its ?src=... for tracking.
-    "APP_HOME": "/start",
+    // The free consultation is the marketing homepage. Keep /start for the self-guided app.
+    "APP_HOME": "/luis",
     "PLAN_ORIGIN": "https://medspamilestone.com",
     "APP_ORIGIN": "https://app.medspamilestone.com",
     "PLAN_FROM_EMAIL": "Medspa Milestone <plans@send.medspamilestone.com>",
