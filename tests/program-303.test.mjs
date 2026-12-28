@@ -106,16 +106,22 @@ test('the words are plain, guide and never order, and promise nothing', () => {
   assert.ok(!/testimonial|clients say|members have/i.test(words + screens), 'no invented proof');
 });
 
-test('the program keeps its notes on the device, writes her plan only through her collection, and sends nothing', () => {
+test('the program is kept in her plan by one engine write, changes nothing else but her collection, and sends nothing', () => {
   assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon|WebSocket|navigator\.share/.test(screens), 'nothing is sent anywhere');
   assert.ok(!/getUserMedia|MediaRecorder/.test(screens), 'the app does not record');
   assert.ok(!/mm-launch-preview|mm-companion-sample|mm-companion-ui/.test(screens), 'it never opens the plan’s own storage');
-  // The only engine calls that change a plan are the two collection writes, both through the host.
+  // Three engine calls change a plan, all through the host: the two collection writes of Module 23, and her program (Build 304).
   const writes = screens.match(/h\.change\(function \(plan\) \{[^\n]*/g) || [];
-  assert.equal(writes.length, 2); writes.forEach(wr => assert.match(wr, /h\.G\.collect\(plan, h\.knowledge/));
-  assert.equal((screens.match(/\.G\.[a-zA-Z]+\(/g) || []).filter(c => c !== '.G.collect(').length, 0, 'no other engine write or sum');
+  assert.equal(writes.length, 3);
+  assert.equal(writes.filter(wr => /h\.G\.collect\(plan, h\.knowledge/.test(wr)).length, 2);
+  assert.equal(writes.filter(wr => /h\.G\.setProgram\(plan, h\.knowledge, next\); \}, true\)/.test(wr)).length, 1, 'her program is saved quietly, by the program part');
+  assert.deepEqual([...new Set(screens.match(/\.G\.[a-zA-Z]+\(/g))].sort(), ['.G.collect(', '.G.setProgram('], 'no other engine write or sum');
   assert.match(screens, /state: 'interested'/, 'a kept bottle is only marked as one she likes: nothing reaches Money');
+  // Beside her plan the device keeps only the switch. The two older names are Build 303's notes: read once, moved into her plan, then removed.
   assert.deepEqual([...new Set(screens.match(/'mm-program[a-z0-9-]*'/g))].sort(), ["'mm-program-on'", "'mm-program-sample-v1'", "'mm-program-v1'"]);
+  assert.match(screens, /OLD_KEYS = \['mm-program-v1', 'mm-program-sample-v1'\]/);
+  assert.equal((screens.match(/localStorage\.setItem\(/g) || []).length, 1, 'the only thing it writes beside her plan is the switch');
+  assert.match(screens, /localStorage\.setItem\(ON_KEY/);
 });
 
 test('it is switched on only by address, and never on the live app, the website or the sales demo', () => {

@@ -81,6 +81,7 @@ A scoped fee or bill published through a cost definition's native `estimate` use
 | `brand` | `engine/parts/brand.js` | `brand` | `plan.ext.brand`: her colour codes (Build 140) | none |
 | `sheet` | `engine/parts/sheet.js` | `sheet` | nothing (Builds 144 and 145) | roadmap, ledger, room |
 | `supplies` | `engine/parts/supplies.js` | `supplyList` | `plan.ext.supplies`: the ids of the everyday suggestions she ticked and the ones she set aside (Build 240) | inventory |
+| `program` | `engine/parts/program.js` | `program` | `plan.ext.program`: her place in the 90-day program (Build 304). Her taps, days and marks are part of her online copy; what she typed stays on her device | none |
 
 ### 3.1 `ledger`: her money in two pipes
 
@@ -1290,3 +1291,52 @@ The candle is lit in every row. The 5% is `ASK_AGAIN` in `engine/parts/profits.j
 **Saved data.** One number, only when she was over at her review. A plan is level 19 only while that number is kept; every other plan keeps its level. A review saved by Build 284 or 285 has no amount: her next change while over asks once, and that review keeps it.
 
 A guide is read without writing, so the app clears the amount: `save()` in `public/companion.js` calls `G.settleReview(engineInput())` on every save. A new way to save her plan must call it too.
+
+## Build 304: her 90-day program in her plan
+
+Build 304 uses engine 1.8.63, guide 56 and plan format 20. The founder approved saving her program in her plan on December 28, 2026, for the test site only. Claude wrote it.
+
+Build 303 kept her place in "Before you're ready" in a note beside her plan, on one phone. The new `program` part (`engine/parts/program.js`) keeps it in her plan, so it follows her.
+
+**The part does not hold the curriculum.** The 47 modules, their questions and every word she reads stay in `public/companion/program-data.js`. The part keeps only her side. A new module needs no engine release.
+
+### `guide.program`
+
+| Field | What it is |
+| --- | --- |
+| `started`, `startedOn` | Whether she has begun, and the day she began (`''` until then) |
+| `day` | The day of her 90 she is on, counted from `startedOn` to `asOf`: 1 on the first day, 0 before she begins. It keeps counting past 90 |
+| `picks` | `{ <key>: n }`. The option she tapped for a question, as its **position** in that question's list in `program-data.js` (`PICKS`, or `QUESTIONS` for a key that starts with `q.`) |
+| `done` | The module ids she finished, in the order she finished them |
+| `chal` | `{ <module id>: { state: 'done', mode, on } }` or `{ state: 'later' }`. `mode` is `video`, `voice` or `photo` |
+| `use` | `{ <product type>: { mode: 'both' or 'one', ml } }`. Module 23: how she uses the bottles she kept for one step, and the millilitres one facial uses |
+| `checkins` | `[{ day: 30, 60 or 90, on, picks }]`, one for each day, the last one she gave |
+| `posts` | `{ <module id>: { tone, aud, lines[], cap } }`. `tone` and `aud` are positions. `lines` and `cap` are her words |
+| `words` | `{ <key>: text }`. What she typed: a detail for her story, the email to her board |
+| `vals` | `{ <product id>: { p, z, u } }`. A price or a size she typed for a product in a lesson. 0 means she cleared it, so it is unknown |
+
+### One write
+
+`G.setProgram(plan, K, next)` replaces her program with `next`. The part checks it field by field and keeps only what fits: keys of lower-case letters, whole numbers, real dates, the few known words, and text cut to a limit with `<`, `>` and control characters taken out. A value that is not an object changes nothing. An empty object takes her program out of her plan.
+
+The screens call it through the host, quietly: `host.change(plan => G.setProgram(plan, knowledge, next), true)`. A tap saves at once. Typing saves 400 ms after she stops, and when the page is hidden.
+
+### What leaves her device
+
+| Part of her online copy (`G.shareable`) | Stays on her device |
+| --- | --- |
+| `startedOn`, `picks`, `done`, `chal`, `use`, `checkins`, a post's `tone` and `aud` | `words`, `vals`, a post's `lines` and `cap` |
+
+A tapped answer is saved as a position, never as its words, so nothing she typed can ride along in it. On another device a post is written again from her taps; the words she changed are on the device where she changed them.
+
+**Because answers are positions, the lists in `program-data.js` only grow at the end.** Never reorder or remove an option in `PICKS` or `QUESTIONS`: a saved position would then mean a different answer.
+
+### Saved data and level
+
+One slice, `plan.ext.program`, each field only when it holds something. A plan is level 20 only while it holds her program; every other plan keeps its level. Nothing in it reaches her money, her menu, her road or her opening date: with and without a program the rest of the guide is the same (`tests/connected-program.test.mjs`).
+
+Build 303's device notes (`mm-program-v1`, `mm-program-sample-v1`) are read once, moved into her plan with the first save, and then removed.
+
+### To extend
+
+A new answer that is a tap: a new key in `picks`, no change to the part. A new thing she types: a new key in `words`. Only a new shape needs a field in the part, a line in `clean`, a decision in `share`, and the founder's word, because it is saved data.

@@ -1,4 +1,6 @@
 // Build 303: the 90-day program inside the companion (test site only). Real engine, real library, the customer's screens.
+// Build 304: her program is kept in her plan by the engine's program part. These walks read it there, check what may
+// leave her device, and that the notes Build 303 kept on the device move into her plan once.
 // Three walks, so they can run side by side: MM_PART=A (welcome, Module 01 and 02, My Path, My Business, the app without
 // the program), MM_PART=B (Modules 04, 05, 23 and 32, with what Module 23 writes to her plan) and MM_PART=C (her own saved
 // plan, the /ready shortcut, and the live addresses where the program never runs). Without MM_PART all three run.
@@ -35,7 +37,9 @@ async function open(browser) {
   return {page, errors, seen, stage, now, look, title, tap, closed, dock};
 }
 const plan = page => page.evaluate(key => JSON.parse(localStorage.getItem(key)).guide, PLAN);
-const notes = page => page.evaluate(key => JSON.parse(localStorage.getItem(key)), NOTES);
+// What would leave her device: the engine's own shareable copy of her plan.
+const online = page => page.evaluate(key => window.MMCompanionHost.G.shareable(JSON.parse(localStorage.getItem(key)).guide), PLAN);
+const beside = page => page.evaluate(() => Object.keys(localStorage).filter(k => /^mm-program-(sample-)?v1$/.test(k)));
 
 /* The welcome, her starting point, Module 01 and 02, My Path, My Business, and the app with the program off. */
 async function walkA(browser) {
@@ -133,8 +137,28 @@ async function walkA(browser) {
   for (let i = 0; i < 8; i++) { const q = await now().locator('h1').innerText(); await now().locator('.bp-opt').nth(1).click(); if (i < 7) await now().locator('h1').filter({hasNotText: q}).waitFor(); }
   await title(/^Your plan is up to date\.$/, 'checkin'); await tap('Done'); await closed();
   assert.match(await stage.locator('[data-bp=checkin][data-id="30"]').innerText(), /Done on Dec 3/);
-  const kept = await notes(page);
-  assert.deepEqual(kept.done, ['intro', 'why']); assert.equal(kept.chal.intro.m, 'voice'); assert.equal(kept.chal.why, 'later'); assert.equal(kept.checkins.length, 1);
+  // Build 304: all of it is in her plan. A tap is kept as its position; what she typed is kept as her words.
+  const whole = await plan(page), kept = whole.ext.program;
+  assert.equal(whole.v, 20, 'a plan with her program is level 20');
+  assert.equal(kept.startedOn, D); assert.deepEqual(kept.done, ['intro', 'why']);
+  assert.deepEqual(kept.chal, {intro: {state: 'done', mode: 'voice', on: D}, why: {state: 'later'}});
+  assert.equal(kept.picks.pull, 3); assert.equal(kept.picks.who, 1); assert.equal(kept.picks['q.cam'], 1, 'her Day 30 answer is her answer now');
+  assert.deepEqual(kept.checkins.map(c => [c.day, c.on, Object.keys(c.picks).length]), [[30, D, 8]]);
+  assert.equal(kept.words.det, 'I wrote the name on a napkin at work'); assert.equal(kept.posts.why.lines[0], 'My own words now.'); assert.equal(kept.posts.why.lines.length, 5);
+  assert.deepEqual(await beside(page), [], 'nothing of her program is kept beside her plan');
+  // Her online copy: taps, days and marks. Nothing she typed.
+  const out = (await online(page)).ext.program;
+  assert.deepEqual(out.posts, {why: {tone: 0, aud: 0}}); assert(!('words' in out) && !('vals' in out));
+  assert(!/napkin|My own words/.test(JSON.stringify(out)), 'her words stay on her device');
+  assert.deepEqual(out.done, ['intro', 'why']); assert.equal(out.picks.pull, 3);
+  // After a reload it all comes back from her plan: her place, her post with her own words, her challenge.
+  await page.goto(origin + '/companion?sample=1'); await stage.waitFor();
+  assert.match(await stage.innerText(), /Module 04 of 47/);
+  await dock('My Business'); await page.locator('[data-bp-view=business]').waitFor();
+  assert.match(await stage.innerText(), /Voice · Module 01[\s\S]*My own words now\.[\s\S]*My why/);
+  await stage.locator('[data-bp=open-post]').click(); await title(/^We wrote your why\.$/, 'reopen-after-reload');
+  assert.deepEqual((await now().locator('.bp-tx').allInnerTexts()).slice(0, 3), ['My own words now.', 'I wrote the name on a napkin at work.', 'I’m building a place for busy moms.']);
+  await tap('Done'); await closed();
 
   // Behind My Business the app's own screens are untouched, and My Business stays lit.
   await dock('My Business'); await stage.locator('[data-act=tab][data-v=money]').click(); await page.locator('html[data-tab=money]').waitFor();
@@ -160,6 +184,10 @@ async function walkB(browser) {
   await page.evaluate(([key, day]) => localStorage.setItem(key, JSON.stringify({v: 1, startedOn: day, done: ['intro', 'why'], A: {cam: 'Fine', time: 'About 30 minutes a week', learn: 'Show me an example', fear: 'Money'}})), [NOTES, D]);
   await page.reload(); await stage.waitFor();
   assert.match(await stage.innerText(), /Module 04 of 47/);
+  // Those were Build 303's notes on the device. They are in her plan now, and the device copy is gone.
+  await page.waitForFunction(key => !localStorage.getItem(key), NOTES);
+  const moved = (await plan(page)).ext.program;
+  assert.deepEqual(moved.done, ['intro', 'why']); assert.equal(moved.startedOn, D); assert.deepEqual(moved.picks, {'q.cam': 0, 'q.time': 1, 'q.learn': 0, 'q.fear': 3});
 
   // Module 04: a day, a time and a real calendar file that repeats every week.
   await stage.getByRole('button', {name: 'Start'}).click(); await title(/A small time you keep/, 'hook-04'); await tap('Let’s go');
@@ -262,6 +290,14 @@ async function walkB(browser) {
   await tap('I did it'); await tap('Keep going'); await title(/^Post it when you’re ready\.$/, 'when-32'); await tap('Save to My Content');
   await title(/^You know what an EIN is\.$/, 'finish-32'); await tap('See My Path'); await closed(); await page.locator('[data-bp-view=path]').waitFor();
   await dock('Today'); await stage.getByText('You’ve done every module that’s open.').waitFor(); await look('all-done');
+  // What Module 23 keeps of hers: how she uses her cleansers, the price she typed, the size of her own bottle.
+  const end = (await plan(page)).ext.program, mine23 = Object.keys(end.vals).find(k => k.startsWith('my:'));
+  assert.deepEqual(end.done, ['intro', 'why', 'time', 'lic', 'use', 'ein']);
+  assert.deepEqual(end.use, {cleanser: {mode: 'one', ml: 5}, exfoliant: {mode: 'one'}}); assert.deepEqual(end.vals[CLEANSER], {p: 33}); assert.deepEqual(end.vals[mine23], {z: 200, u: 'ml'});
+  assert.deepEqual(end.chal.time, {state: 'done', mode: 'photo', on: D}); assert.deepEqual(end.chal.lic, {state: 'later'}); assert.equal(end.chal.ein.mode, 'voice');
+  assert.equal(end.picks.day, 0); assert.equal(end.picks.hr, 2); assert.equal(end.picks.svc, 1); assert.equal(end.picks.biz, 1); assert.match(end.words.mail, /^Hello,\n\nI am a nurse practitioner/);
+  const leaves = (await online(page)).ext.program;
+  assert(!('vals' in leaves) && !('words' in leaves), 'a price she typed and her email stay on her device'); assert.deepEqual(Object.keys(leaves.posts).sort(), ['ein', 'use']);
 
   assert.deepEqual(errors, [], 'no script errors');
   assert(!seen.join('\n').includes('\u2014'), 'no em dashes in the words she reads');
@@ -296,12 +332,12 @@ async function walkC(browser) {
   const saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key)), OWN);
   assert.deepEqual(saved.work.guide.collect, {[CLEANSER]: {on: D, state: 'interested', service: 'skin'}});
   assert.deepEqual(saved.answers, own.answers, 'her answers are untouched'); assert.equal(saved.firstName, 'Ana');
-  const keys = await page.evaluate(() => Object.keys(localStorage).sort());
-  assert(keys.includes('mm-program-v1') && !keys.includes('mm-program-sample-v1'), 'her program notes sit under her own key');
+  assert.equal(saved.work.guide.ext.program.startedOn, D, 'her program is in her own plan'); assert.equal(saved.work.guide.v, 20);
+  assert.deepEqual(await beside(page), [], 'nothing of her program is kept beside her plan');
   await page.locator('.bp-flow .c-x').click(); await closed();
-  // Start over (the app's own) clears the program notes too. Checked through the program's own reset.
+  // The program's own reset only lets go of its working copy. Her plan keeps her program until she starts over.
   await page.evaluate(() => window.MMProgram.reset());
-  assert.equal(await page.evaluate(() => localStorage.getItem('mm-program-v1')), null);
+  assert.equal((await page.evaluate(key => JSON.parse(localStorage.getItem(key)), OWN)).work.guide.ext.program.startedOn, D);
 
   // With the program off, her own plan gets the app's own tour and its five tabs, as before.
   await page.goto(origin + '/companion?program=0'); await page.locator('.et-card').waitFor();

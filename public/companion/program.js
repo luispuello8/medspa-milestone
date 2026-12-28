@@ -15,13 +15,15 @@
 
    HOW IT TALKS TO THE APP. Through the companion's host (window.MMCompanionHost), like every other screen file:
      - reads come from host.guide(), host.answers() and host.discover()
-     - the one thing it writes to her plan is a product she keeps in Module 23, with the engine's own
-       G.collect(), through host.change(). That is her existing collection: no new plan field.
+     - it writes to her plan in two ways, both through host.change(): a product she keeps in Module 23, with the
+       engine's own G.collect() (her existing collection), and her program itself, with G.setProgram().
      - the companion calls MMProgram.view() from render() for the three tabs 'ready', 'path' and 'business'.
 
-   WHAT IT KEEPS, AND WHERE. Her program answers, which modules and challenges are done, and the words of the
-   posts it wrote live on this device only (localStorage, key below). They are not in her plan and are never
-   sent anywhere. Moving them into her plan is the founder's decision (saved data).
+   WHAT IT KEEPS, AND WHERE (Build 304, the founder's yes of December 28). Her program is in her plan, kept by the
+   engine's program part (engine/parts/program.js, plan.ext.program) and written with G.setProgram() through
+   host.change(). An answer she tapped is saved as its position in its list. Her online copy carries taps, days
+   and marks; what she typed (a post's words, a detail, an email, a price) stays on her device, like every other
+   word of hers in the app. Build 303 kept all of it on the device: those notes move into her plan once.
 
    WHAT IT DOES NOT DO. It does not record. A confidence challenge gives her the words and a place to practice;
    she records with her own phone and keeps the file. Where a recording would live is the founder's decision. */
@@ -56,21 +58,88 @@
   var MIC = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>';
   function niceDate(iso) { try { return new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); } catch (e) { return iso; } }
 
-  /* ---------- what this device remembers ---------- */
-  var st = null;
-  function storeKey() { return H() && H().isSample() ? 'mm-program-sample-v1' : 'mm-program-v1'; }
-  function fresh() { return { v: 1, A: {}, startedOn: '', done: [], chal: {}, ans: {}, content: {}, mode: {}, ml: {}, vals: {}, checkins: [], open: 0 }; }
+  /* ---------- what she has done: kept in her plan (engine part `program`) ----------
+     `st` is the working copy while she taps. It is read from her plan (host.guide().program) and written back
+     with G.setProgram() through host.change(), so it is saved, and follows her online copy, like the rest of her
+     plan. toPlan() and fromPlan() are the only two places that know both shapes. */
+  var st = null, dirty = false, saveTimer = 0, openPhase = null;
+  var TONES = ['Warm', 'Bold'], AUDS = ['Future clients', 'People building too'], OLD_KEYS = ['mm-program-v1', 'mm-program-sample-v1'];
+  function fresh() { return { A: {}, startedOn: '', done: [], chal: {}, ans: {}, content: {}, mode: {}, ml: {}, vals: {}, checkins: [] }; }
+  function question(k) { return D.QUESTIONS.find(function (x) { return x.k === k; }); }
+  function at(list, value) { var n = list ? list.indexOf(value) : -1; return n >= 0 ? n : undefined; }
+  function typed(v) { return typeof v !== 'string' ? undefined : parseFloat(v) > 0 ? parseFloat(v) : 0; }   // '' is a number she cleared: 0
+  function picksOf(A) { var out = {}; Object.keys(A || {}).forEach(function (k) { var x = question(k), n = x ? at(x.o, A[k]) : undefined; if (n !== undefined) out['q.' + k] = n; }); return out; }
+  function answersOf(picks) { var out = {}; Object.keys(picks || {}).forEach(function (k) { var x = k.indexOf('q.') === 0 ? question(k.slice(2)) : null; if (x && x.o[picks[k]] !== undefined) out[x.k] = x.o[picks[k]]; }); return out; }
+  /* The working copy, as the engine keeps it. */
+  function toPlan(s) {
+    var picks = picksOf(s.A), words = {}, chal = {}, use = {}, posts = {}, vals = {};
+    Object.keys(s.ans).forEach(function (k) { var list = D.PICKS[k]; if (list) { var n = at(list, s.ans[k]); if (n !== undefined) picks[k] = n; } else if (typeof s.ans[k] === 'string' && s.ans[k]) words[k] = s.ans[k]; });
+    Object.keys(s.chal).forEach(function (id) { var c = s.chal[id]; chal[id] = c === 'later' ? { state: 'later' } : { state: 'done', mode: c.m, on: c.on }; });
+    Object.keys(s.mode).concat(Object.keys(s.ml)).forEach(function (c) { use[c] = { mode: s.mode[c], ml: s.ml[c] }; });
+    Object.keys(s.content).forEach(function (id) { var c = s.content[id]; posts[id] = { tone: at(TONES, c.tone), aud: at(AUDS, c.aud), lines: c.lines || [], cap: c.cap || '' }; });
+    Object.keys(s.vals).forEach(function (id) { var v = s.vals[id]; vals[id] = { p: typed(v.p), z: typed(v.z), u: v.u }; });
+    return { startedOn: s.startedOn, picks: picks, done: s.done, chal: chal, use: use, posts: posts, words: words, vals: vals,
+      checkins: s.checkins.map(function (c) { return { day: c.day, on: c.on, picks: picksOf(c.A) }; }) };
+  }
+  /* Her plan's copy, as the working copy. A saved post comes back as its words; postOf() draws the rest again. */
+  function fromPlan(p) {
+    var s = fresh();
+    s.startedOn = p.startedOn || ''; s.done = (p.done || []).slice(); s.A = answersOf(p.picks);
+    Object.keys(p.picks || {}).forEach(function (k) { var list = D.PICKS[k]; if (list && list[p.picks[k]] !== undefined) s.ans[k] = list[p.picks[k]]; });
+    Object.keys(p.words || {}).forEach(function (k) { s.ans[k] = p.words[k]; });
+    Object.keys(p.chal || {}).forEach(function (id) { var c = p.chal[id]; s.chal[id] = c.state === 'done' ? { m: c.mode, on: c.on } : 'later'; });
+    Object.keys(p.use || {}).forEach(function (c) { if (p.use[c].mode) s.mode[c] = p.use[c].mode; if (p.use[c].ml) s.ml[c] = p.use[c].ml; });
+    Object.keys(p.posts || {}).forEach(function (id) { var x = p.posts[id]; s.content[id] = { tone: TONES[x.tone] || TONES[0], aud: AUDS[x.aud] || AUDS[0], lines: x.lines || null, cap: x.cap || '' }; });
+    Object.keys(p.vals || {}).forEach(function (id) { var v = p.vals[id], o = {}; if (v.p !== undefined) o.p = v.p ? String(v.p) : ''; if (v.z !== undefined) { o.z = v.z ? String(v.z) : ''; o.u = v.u || 'oz'; } s.vals[id] = o; });
+    s.checkins = (p.checkins || []).map(function (c) { return { day: c.day, on: c.on, A: answersOf(c.picks) }; });
+    return s;
+  }
   function S() {
     if (st) return st;
-    st = fresh();
-    try {
-      var raw = JSON.parse(w.localStorage.getItem(storeKey()));
-      if (raw && raw.v === 1) Object.keys(st).forEach(function (k) { if (raw[k] !== undefined && typeof raw[k] === typeof st[k] && Array.isArray(raw[k]) === Array.isArray(st[k])) st[k] = raw[k]; });
-    } catch (e) { /* first visit, or storage is off */ }
+    var p = null;
+    try { p = H().guide().program; } catch (e) { p = null; }
+    st = p ? fromPlan(p) : fresh();
+    if (!st.startedOn && !st.done.length) moveOldNotes();
     return st;
   }
-  function keep() { try { w.localStorage.setItem(storeKey(), JSON.stringify(S())); } catch (e) { /* not kept on this device */ } }
-  function reset() { st = fresh(); try { w.localStorage.removeItem(storeKey()); } catch (e) { /* nothing to remove */ } }
+  /* Build 303 kept her program on the device. The first visit after it moves those notes into her plan, once. */
+  function moveOldNotes() {
+    var raw = null, base = fresh();
+    try { raw = JSON.parse(w.localStorage.getItem(OLD_KEYS[H() && H().isSample() ? 1 : 0])); } catch (e) { raw = null; }
+    if (!raw || raw.v !== 1) return;
+    Object.keys(base).forEach(function (k) { if (raw[k] !== undefined && typeof raw[k] === typeof base[k] && Array.isArray(raw[k]) === Array.isArray(base[k])) st[k] = raw[k]; });
+    keep(true);   // a moment later: never write her plan while a screen is being drawn
+  }
+  /* Save the working copy into her plan. A tap saves at once. Typing (keep(true)) saves when she pauses. */
+  function keep(soon) {
+    dirty = true; w.clearTimeout(saveTimer);
+    if (soon) saveTimer = w.setTimeout(flush, 400); else flush();
+  }
+  function flush() {
+    w.clearTimeout(saveTimer);
+    var h = H();
+    if (!dirty || !st || !h || !h.G.setProgram) return;
+    dirty = false;
+    var next = toPlan(st);
+    h.change(function (plan) { return h.G.setProgram(plan, h.knowledge, next); }, true);
+    forgetOldNotes();
+  }
+  function forgetOldNotes() { OLD_KEYS.forEach(function (k) { try { w.localStorage.removeItem(k); } catch (e) { /* nothing to remove */ } }); }
+  /* Start over: the app clears her plan, and her program with it. This lets go of the working copy. */
+  function reset() { st = null; dirty = false; openPhase = null; w.clearTimeout(saveTimer); forgetOldNotes(); }
+  /* A post she saved, whole. After a reload her plan holds its words only, so the picture and the layout are made
+     again from her answers and her words are laid over them. */
+  function postOf(id) {
+    var c = S().content[id];
+    if (!c || c.slides) return c || null;
+    var was = [cur, tone, aud], made;
+    cur = id; tone = c.tone || TONES[0]; aud = c.aud || AUDS[0];
+    try { made = make(); } finally { cur = was[0]; tone = was[1]; aud = was[2]; }
+    if (c.lines && c.lines.length === made.lines.length) { made.lines = c.lines.slice(); made.slides.forEach(function (x, k) { x.x = made.lines[k]; }); made.t = made.lines[0]; }
+    if (c.cap) made.cap = c.cap;
+    made.tone = c.tone || TONES[0]; made.aud = c.aud || AUDS[0];
+    return (S().content[id] = made);
+  }
 
   /* ---------- her starting point: her plan answers first, so she is never asked twice ---------- */
   var ROLE = { esthetician: 'Esthetician', rn: 'Registered nurse', np: 'Nurse practitioner', md: 'Physician', pa: 'Physician assistant' };
@@ -97,10 +166,11 @@
   /* =====================================================================================
      THE THREE TABS (drawn into the app's stage by companion.js render())
      ===================================================================================== */
+  function phaseOpen() { if (openPhase === null) { var nx = nextLesson(); openPhase = nx ? D.phaseOf(D.LESSONS[nx].n) : 0; } return openPhase; }
   function owns(tab) { return on && (tab === 'ready' || tab === 'path' || tab === 'business'); }
   /* Which dock button is lit: one of ours, or My Business for every screen that lives behind it. */
   function dock(tab) { return tab === 'ready' || tab === 'path' ? tab : 'business'; }
-  function view(host, tab) { shelfCache = null; return '<section class="bp-page" data-bp-view="' + tab + '">' + (tab === 'path' ? pathView() : tab === 'business' ? businessView() : readyView()) + '</section>'; }
+  function view(host, tab) { if (!dirty) st = null; shelfCache = null; return '<section class="bp-page" data-bp-view="' + tab + '">' + (tab === 'path' ? pathView() : tab === 'business' ? businessView() : readyView()) + '</section>'; }
 
   function readyView() {
     var h = H(), s = S(), name = h.firstName(), greet = h.logic.greeting(new Date().getHours()) + (name ? ', ' + esc(name) : '');
@@ -135,7 +205,7 @@
       '<div class="bp-card fl-card"><p class="bp-k">My confidence</p><div class="bp-bar"><i style="width:' + Math.max(2, Math.round(challenges / D.TOTAL * 100)) + '%"></i></div>' +
       '<p class="bp-m">' + challenges + ' of ' + D.TOTAL + ' challenges done. Private first. Public only when you’re ready.</p></div>';
     D.PHASES.forEach(function (p, k) {
-      var openNow = s.open === k;
+      var openNow = phaseOpen() === k;
       out += '<div class="bp-phase fl-card' + (k === here ? ' is-here' : '') + '"><button type="button" class="bp-phase-top" data-bp="phase" data-id="' + k + '" aria-expanded="' + openNow + '">' +
         '<span class="bp-num">' + (k + 1) + '</span><span><b>' + p.n + '</b><small>' + (k === here ? 'You’re here · ' : '') + p.d + ' · ' + p.w + '</small></span></button>';
       if (openNow) {
@@ -172,7 +242,7 @@
       var c = s.chal[id];
       return '<div class="bp-tile"><div class="bp-thumb is-me"><span>' + D.moduleAt(D.LESSONS[id].n)[1] + '</span></div><b>' + (c.m === 'photo' ? 'Photo' : c.m === 'voice' ? 'Voice' : 'Video') + ' · Module ' + pad(D.LESSONS[id].n) + '</b><small>Done ' + niceDate(c.on) + '. It’s on your phone.</small></div>';
     }).join('') + posts.map(function (id) {
-      var c = s.content[id];
+      var c = postOf(id);
       return '<button type="button" class="bp-tile" data-bp="open-post" data-id="' + id + '"><div class="bp-thumb" style="background-image:url(' + c.img + ')"><span>' + esc(c.t) + '</span></div><b>' + { why: 'My why', use: 'Product post', ein: 'EIN voiceover' }[id] + '</b><small>' + (id === 'why' ? 'Saved for Module 18' : 'Ready when you are') + '</small></button>';
     }).join('');
     return '<h1>My Business</h1><p class="bp-m">' + (g.practiceName ? esc(g.practiceName) : s.done.length ? 'Look what your modules already filled in.' : 'Your modules fill this in for you.') + '</p>' +
@@ -242,7 +312,7 @@
   /* ---------- a module, step by step ---------- */
   function flow() { return D.FLOW[cur].filter(function (name) { return !(name === 'l1' && licensed() && A('pro') !== 'Student'); }); }
   function lesson(id, sameLayer) {
-    cur = id; idx = 0; draft = S().content[id] ? JSON.parse(JSON.stringify(S().content[id])) : null; viewAs = id === 'ein' ? 'reel' : 'car'; tick = 0; term = ''; reopened = false; madeFile = false; shelfCache = null;
+    cur = id; idx = 0; draft = S().content[id] ? JSON.parse(JSON.stringify(postOf(id))) : null; if (draft) { tone = draft.tone || tone; aud = draft.aud || aud; } viewAs = id === 'ein' ? 'reel' : 'car'; tick = 0; term = ''; reopened = false; madeFile = false; shelfCache = null;
     if (id === 'use') { cat = keptAll().length && nextCat() ? nextCat() : 'cleanser'; picks = {}; }
     if (!sameLayer || !alive()) open('Module ' + pad(D.LESSONS[id].n));
     step();
@@ -316,7 +386,7 @@
         '<div class="bp-card fl-card"><b>When they answer</b><p class="bp-m">Keep their reply. Your insurer may ask about it too.</p></div>', btn('Next', 'data-bp="next"'), false, back);
     },
     /* Module 32: the EIN. */
-    e1: function (back) { choose('biz', 'Have you set up your business with your state?', 'For example, as an LLC.', ['Yes', 'Not yet', 'I don’t know what that means'], back); },
+    e1: function (back) { choose('biz', 'Have you set up your business with your state?', 'For example, as an LLC.', D.PICKS.biz, back); },
     sheet: function (back) {
       var yes = S().ans.biz === 'Yes';
       page(backBar() + '<h1>Your EIN sheet</h1><div class="bp-card fl-card"><h3>What it is</h3><p>An EIN is a tax ID for a business. Think of a Social Security number, but for your business.</p></div>' +
@@ -564,7 +634,7 @@
       show(); left = beat(list[tick]);
     }, 250);
   }
-  function savePost() { if (draft) { S().content[cur] = draft; keep(); } }
+  function savePost(soon) { if (draft) { draft.tone = tone; draft.aud = aud; S().content[cur] = draft; keep(soon); } }
 
   /* ---------- the confidence challenge: her words, a place to practice, and her own camera ---------- */
   function challengeStep(back) {
@@ -607,7 +677,7 @@
     var s = S(), l = D.LESSONS[cur], first = cur === 'intro';
     savePost();
     if (s.done.indexOf(cur) < 0) s.done.push(cur);
-    var nx = nextLesson(); s.open = nx ? D.phaseOf(D.LESSONS[nx].n) : s.open; keep();
+    var nx = nextLesson(); openPhase = nx ? D.phaseOf(D.LESSONS[nx].n) : phaseOpen(); keep();
     segs(1, 1);
     page('<div class="bp-finish"><img src="/images/ember/default.svg" alt="" width="130" height="130"><p class="bp-k">Module ' + pad(l.n) + ' of ' + D.TOTAL + '</p><h1>' + D.DONE[cur] + '</h1><p>' + (chalDone(cur) ? 'Your challenge is done. Keep that file safe.' : 'Your challenge waits for you. No rush.') + '</p></div>',
       btn(first ? 'See my first module' : nx ? 'What’s next' : 'See My Path', 'data-bp="leave" data-id="' + (first || nx ? 'ready' : 'path') + '"') + (first ? '' : link('See My Business', 'data-bp="leave" data-id="business"')), true);
@@ -632,9 +702,9 @@
     start: function () { startQuestions(0); },
     checkin: function (b) { startQuestions(+b.dataset.id); },
     lesson: function (b) { var id = b.dataset.id; if (id === 'intro' && !S().startedOn) return startQuestions(0); lesson(id, false); },
-    phase: function (b) { var k = +b.dataset.id, s = S(); s.open = s.open === k ? -1 : k; keep(); H().refresh(); },
+    phase: function (b) { var k = +b.dataset.id; openPhase = phaseOpen() === k ? -1 : k; H().refresh(); },
     coach: function (b) { coach(+b.dataset.id); },
-    'open-post': function (b) { cur = b.dataset.id; draft = JSON.parse(JSON.stringify(S().content[cur])); viewAs = 'car'; tick = 0; reopened = true; shelfCache = null; open('My Content'); segs(1, 1); postStep(); },
+    'open-post': function (b) { cur = b.dataset.id; draft = JSON.parse(JSON.stringify(postOf(cur))); tone = draft.tone || tone; aud = draft.aud || aud; viewAs = 'car'; tick = 0; reopened = true; shelfCache = null; open('My Content'); segs(1, 1); postStep(); },
     answer: function (b) {
       var q = qList[qAt]; S().A[q.k] = q.o[+b.dataset.id]; keep();
       b.parentNode.querySelectorAll('.bp-opt').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
@@ -696,19 +766,19 @@
         own[t.dataset.bpOwn] = /price|size/.test(t.dataset.bpOwn) ? t.value.replace(/[^0-9.]/g, '') : t.value;
         if (t.dataset.bpOwn === 'name') q('#bp-oad').disabled = !own.name.trim();
       } else if (t.id === 'bp-s') { term = t.value; listProducts(); now().querySelectorAll('[data-bp="chip"]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.id === term); }); }
-      else if (t.id === 'bp-ml') { s.ml[cat] = +t.value; keep(); calc(); }
+      else if (t.id === 'bp-ml') { s.ml[cat] = +t.value; keep(true); calc(); }
       else if (t.dataset.bpF) {
         var v = s.vals[t.dataset.id] || (s.vals[t.dataset.id] = {}), clean = t.value.replace(/[^0-9.]/g, '');
         v[t.dataset.bpF] = clean; if (t.dataset.bpF === 'z') v.u = t.dataset.unit || 'oz';
-        keep(); calc();
-      } else if (t.id === 'bp-det') { s.ans.det = t.value; keep(); }
-      else if (t.id === 'bp-clock') { s.ans.clock = t.value; keep(); }
-      else if (t.id === 'bp-mail') { s.ans.mail = t.value; keep(); var m = q('#bp-mailto'); if (m) m.href = mailto(); }
-      else if (t.id === 'bp-cap' && draft) { draft.cap = t.value; if (reopened) savePost(); }
+        keep(true); calc();
+      } else if (t.id === 'bp-det') { s.ans.det = t.value; keep(true); }
+      else if (t.id === 'bp-clock') { s.ans.clock = t.value; keep(true); }
+      else if (t.id === 'bp-mail') { s.ans.mail = t.value; keep(true); var m = q('#bp-mailto'); if (m) m.href = mailto(); }
+      else if (t.id === 'bp-cap' && draft) { draft.cap = t.value; if (reopened) savePost(true); }
       else if (t.dataset.bpSlide !== undefined && draft) {
         var text = t.textContent, k = +t.dataset.bpSlide;
         draft.slides[k].x = draft.lines[k] = text; if (k === 0) draft.t = text;
-        if (reopened) savePost();
+        if (reopened) savePost(true);
       }
     });
     /* The dock: Today, My Path, My Business. The hidden fourth button keeps the app's own menu-tab code happy. */
@@ -723,6 +793,9 @@
       d.documentElement.classList.add('bp-on');
     }
   }
+
+  w.addEventListener('pagehide', flush);
+  d.addEventListener('visibilitychange', function () { if (d.visibilityState === 'hidden') flush(); });
 
   w.MMProgram = { active: function () { return on; }, owns: owns, dock: dock, view: view, reset: reset, state: function () { return JSON.parse(JSON.stringify(S())); } };
 })(window);

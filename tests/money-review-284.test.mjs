@@ -83,7 +83,7 @@ test('a budget she lowers below her plan counts as going over', () => {
 
 test('nothing new is saved, and a review saved by an older build still lights the candle', () => {
   const p = review(G.setCapital(lockedMenu(), 50000, D));
-  assert.equal(G.FORMAT, 19);
+  assert.equal(G.FORMAT, 20);
   assert.deepEqual(Object.keys(p.ext.visit.review).sort(), ['on', 'rev']);
   // A review whose rev no longer names today's numbers (any plan reviewed before this build, then changed).
   const old = clone(p); old.ext.visit.review = { on: G.addDays(D, -20), rev: 'deadbeef' };

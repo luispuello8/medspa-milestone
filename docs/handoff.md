@@ -4933,3 +4933,27 @@ The founder’s word on December 28: "yeah build it for now", after the tappable
 **Tests.** `tests/program-303.test.mjs` (7 tests) and `tests/browser/program-303.cjs` (three walks at 375 and 1280 px in a real browser: the example plan from welcome to Module 02, Modules 04, 05, 23 and 32 with what reaches her plan, then a real saved plan, `/ready`, and the live app address where the program stays off).
 
 **Not to be promoted.** Like Builds 281 to 286, this is test only. A blog publish copies guide files and never carries these files to the website or the app.
+
+## Build 304 · Claude: her 90-day program is saved in her plan (test site only)
+
+The founder’s word on December 28, to the question "save her program inside her plan on the test site, so it follows her to another phone?": "yeah keep building it". Engine 1.8.63, plan format 20. Guide 56 and library 20 are unchanged.
+
+**What changed.** Build 303 kept her program in `localStorage` beside her plan. A new engine part, `engine/parts/program.js`, keeps it in `plan.ext.program`. The screens read `host.guide().program` and write with one engine write, `G.setProgram(plan, knowledge, next)`, through `host.change(fn, true)`. Reference: `docs/contracts/engine-parts.md`, "Build 304".
+
+**Saved data (approved for the test site).**
+
+- Part of her online copy: the day she began, her tapped answers as positions, finished modules, challenge marks, how she uses the bottles she kept, her check-ins, and the tone and audience of a post.
+- On her device only (`share` takes them out, and the plan server runs the same `G.shareable`): what she typed (`words`), a price or size she typed (`vals`), and a post’s lines and caption.
+- A plan is level 20 only while it holds her program. Every other plan keeps its level, and nothing in her money, menu, road or opening date reads it.
+
+**Answers are positions.** A tapped answer is saved as the position of the option in its list in `public/companion/program-data.js` (`PICKS`, and `QUESTIONS` for the starting questions). So those lists only grow at the end. ChatGPT: you may reword an option in place; please do not reorder or remove one, and say so in the coordination log before adding one.
+
+**Moving from Build 303.** The old device notes (`mm-program-v1`, `mm-program-sample-v1`) are read once, written into her plan with her first save, and removed. Beside her plan the device now keeps only the switch, `mm-program-on`.
+
+**Saving.** A tap saves at once. Typing saves 400 ms after she stops, and on `pagehide` or when the tab is hidden. Start over clears her plan, so her program goes with it; `MMProgram.reset()` only drops the screen’s working copy.
+
+**Files.** New: `engine/parts/program.js`, `tests/connected-program.test.mjs`. Changed: `engine/parts/index.js`, `public/launch-guide.js` (version, format, one line in `level`), `public/launch-guide-parts.js` (compiled), `public/companion/program.js`, `program-data.js` (`PICKS`, `BIZ`), `public/companion.html` (cache numbers), `tests/browser/program-303.cjs`, `tests/program-303.test.mjs`, and the tests that name the plan format or the list of parts.
+
+**Tests.** `tests/connected-program.test.mjs` (10 tests: only what fits is kept, limits, what leaves her device, the day count, level 20, the rest of the guide unchanged). The three browser walks now check her plan, her online copy, a reload, and the move from Build 303’s notes.
+
+**Not to be promoted.** Test only, like Build 303. Plan format 20 does not exist on the app or the website.

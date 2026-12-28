@@ -16,6 +16,37 @@
   },
   "builds": [
     {
+      "build": 304,
+      "date": "2026-12-28",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Her 90-day program is saved in her plan (test site only)",
+      "review": "founder",
+      "whatsNew": [
+        "Her program is now part of her plan: her answers, finished modules, challenges, check-ins and the posts it wrote.",
+        "Close the app and come back, and she is on the same module. Her post still has the words she changed.",
+        "For a buyer who is signed in, her place follows her to another phone.",
+        "What she typed stays on the phone where she typed it: her story detail, her post words, the email to her board, a price she entered.",
+        "A phone that used Build 303 keeps everything: its program notes move into her plan the first time she taps."
+      ],
+      "known": [
+        "Test site only. The live app, the website and the sales page demo do not show the program.",
+        "On a second phone a post is written fresh from her taps. The words she changed are on the first phone.",
+        "Start over clears her plan, and her program with it.",
+        "Still six modules to play: 01, 02, 04, 05, 23 and 32. Modules 03 and 06 come next, to finish Phase 1.",
+        "The app does not record. No lesson videos yet."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/ready and tap Start. Answer the taps and finish Module 01.",
+        "Start Module 02. Change a word in the post it writes. Tap I like it.",
+        "Close the browser tab. Open test.medspamilestone.com/ready again. Are you on the next module?",
+        "Open My Business. Is your post there, with the word you changed?",
+        "If you tried Build 303 on this phone before: is everything you did still there?"
+      ]
+    },
+    {
       "build": 303,
       "date": "2026-12-28",
       "by": "Claude",

@@ -181,7 +181,7 @@ test('her own words stay on her device; ids, numbers, days and yes or no may lea
 
 test('plan format 18 only once she saves a task answer here or a renewal; an older engine leaves such a plan alone', () => {
   const p = lockedMenu();
-  assert.equal(G.FORMAT, 19);
+  assert.equal(G.FORMAT, 20);
   assert.ok(p.v < 18);
   assert.ok(save(p, BUY, 'yearly-price', 24).v < 18, 'a quote was always kept');
   assert.ok(save(p, BUY, 'first-payment', 12).v < 18, 'so was a payment');

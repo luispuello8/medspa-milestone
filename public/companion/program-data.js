@@ -119,6 +119,11 @@
   /* Module 05: the question for her board. */
   var LICENSES = ['Esthetician', 'Registered nurse', 'Nurse practitioner', 'Cosmetologist'];
   var ASK_ABOUT = ['Microneedling', 'Chemical peels', 'Dermaplaning', 'LED light therapy'];
+  var BIZ = ['Yes', 'Not yet', 'I don’t know what that means'];
+  /* The answers she taps inside a module, by the name the screens save them under. Her plan keeps the POSITION of
+     the option she tapped (and the same for QUESTIONS above), so: add new options at the end of a list, and never
+     reorder or remove one. Changing an option's words is fine. A new tapped answer needs its list here. */
+  var PICKS = { pull: Object.keys(WHY), who: WHO, day: DAYS, hr: HOURS.map(function (x) { return x[0]; }), lic: LICENSES, svc: ASK_ABOUT, biz: BIZ };
 
   /* Module 23: the facial, in the order she uses it. `ml` is an example amount for one facial, never a rule:
      she sets her own with the slider. `id` is the library's category. */
@@ -154,5 +159,5 @@
 
   return { PHASES: PHASES, QUESTIONS: QUESTIONS, PLAN: PLAN, LESSONS: LESSONS, ORDER: ORDER, FLOW: FLOW, HOW: HOW, DONE: DONE, MADE: MADE,
     WHO: WHO, WHY: WHY, DAYS: DAYS, HOURS: HOURS, LICENSES: LICENSES, ASK_ABOUT: ASK_ABOUT, FACIAL: FACIAL, EIN: EIN, WHEN: WHEN, LADDER: LADDER,
-    TOTAL: TOTAL, PLAY: PLAY, moduleAt: moduleAt, phaseOf: phaseOf };
+    TOTAL: TOTAL, PLAY: PLAY, PICKS: PICKS, moduleAt: moduleAt, phaseOf: phaseOf };
 });
