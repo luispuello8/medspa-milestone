@@ -1,0 +1,158 @@
+/* Before You're Ready: the 90-day program, as data (Build 303, test site only).
+
+   This file holds the words and the order. It has no screens and saves nothing.
+   The screens are in program.js. The sums are in program-math.js.
+
+   THE CURRICULUM IS THE FRAME (Lu, December 28, 2026). Six phases, 47 modules. Every module has what we teach
+   and one confidence challenge. Both are the founder's words: change them only when he changes the curriculum.
+
+   To add a module she can play:
+     1. Add an entry to LESSONS with its module number `n`.
+     2. Add its steps to FLOW (the names are the step functions in program.js).
+     3. Add the line under the challenge to HOW.
+   A module with no entry in LESSONS still shows on My Path, with its challenge, and does not open.
+
+   Copy rules: plain words, short lines, no em dashes. Nothing here says "must" or "required". */
+(function (root, make) {
+  'use strict';
+  var data = make();
+  if (typeof module === 'object' && module.exports) module.exports = data;
+  else root.MMProgramData = data;
+})(typeof window !== 'undefined' ? window : globalThis, function () {
+  'use strict';
+
+  /* Six phases. `m` is the list of modules: [what we teach, confidence challenge]. `cp` is the coaching checkpoint. */
+  var PHASES = [
+    { n: 'Discover yourself', d: 'Days 1 to 14', w: 'Direction', tools: 'Google Drive, Calendar, Notes, ChatGPT',
+      cp: 'You and Luis look at who you are, what you want and where you need support.',
+      m: [['Welcome, onboarding and personal assessment', 'Record a private introduction'], ['Your dream, motivations and lifestyle', 'Explain why you want your own business'], ['Strengths, weaknesses and limiting beliefs', 'Identify something you’re afraid to do'], ['Time management and organization', 'Document your first work session'], ['Understanding licenses and professional limitations', 'Record something you learned'], ['Exploring different business models', 'Explain your ideal working environment']] },
+    { n: 'Build your identity', d: 'Days 15 to 30', w: 'Clarity', tools: 'Pinterest, Canva, domain registrars, Google Workspace, password managers',
+      cp: 'You review your brand, your customer, your message and your online presence together.',
+      m: [['Market and competitor research', 'Capture research B-roll'], ['Identifying your ideal customer', 'Describe who you want to help'], ['Brand positioning and messaging', 'Write your founder story'], ['Brand personality and inspiration', 'Create a vision board'], ['Naming your business', 'Document the naming process'], ['Domains, handles and digital ownership', 'Record your first voiceover'], ['Business email and account security', 'Explain your latest milestone'], ['Canva, colors, fonts and visual identity', 'Create your first branded design']] },
+    { n: 'Become visible', d: 'Days 31 to 45', w: 'Confidence', tools: 'Instagram, TikTok, CapCut, Canva, Buffer',
+      cp: 'You look at your real content, find what comes naturally, and set a posting routine you can keep.',
+      m: [['Setting up social media profiles', 'Complete your public profile'], ['Understanding content pillars', 'Develop 20 content ideas'], ['Photography, lighting and framing', 'Capture intentional B-roll'], ['Canva carousels and educational content', 'Publish your first educational post when ready'], ['Basic video editing', 'Edit a 10-second Reel'], ['Hooks, captions and storytelling', 'Record an educational voiceover'], ['Speaking naturally on camera', 'Record your first talking head'], ['Scheduling and consistency', 'Prepare one week of content']] },
+    { n: 'Understand your business', d: 'Days 46 to 60', w: 'Knowledge', tools: 'Google Sheets, vendor resources, financial calculators',
+      cp: 'You review your services, what you plan to buy, your numbers and what you could really earn.',
+      m: [['Product knowledge and professional brands', 'Explain something you learned about a product'], ['Vendors and opening order requirements', 'Contact your first representative'], ['Equipment research and purchasing decisions', 'Explain why you’re postponing a purchase'], ['Building a service menu', 'Describe your proposed signature service'], ['Cost per service and profitability', 'Explain a cost you hadn’t considered'], ['Pricing and competitive positioning', 'Practice communicating your price'], ['Startup costs and monthly overhead', 'Build your first business budget'], ['Break-even and income replacement', 'Explain your financial goals']] },
+    { n: 'Make it real', d: 'Days 61 to 75', w: 'Business infrastructure', tools: 'Government business portals, IRS resources, bookkeeping software, Canva floor plans',
+      cp: 'You decide what you’re ready to do, what a professional should check, and what should wait.',
+      m: [['Business structures and registration', 'Explain what you’ve researched'], ['EIN and tax registration', 'Create an educational voiceover'], ['Banking and bookkeeping', 'Establish a financial organization routine'], ['Insurance and risk management', 'Request and compare quotes'], ['Home studios, suites and commercial spaces', 'Document a room evaluation'], ['Lease considerations and facility requirements', 'Practice speaking with a landlord'], ['Floor plans, furniture and inventory', 'Design your future treatment room'], ['Professional compliance and operational readiness', 'Identify your outstanding requirements']] },
+    { n: 'Prepare to launch', d: 'Days 76 to 90', w: 'Execution', tools: 'Square, GlossGenius, website builders, Google Business Profile, client management software',
+      cp: 'You review your whole business foundation and set your next 90-day plan.',
+      m: [['Choosing booking software', 'Create a practice booking page'], ['POS systems and accepting payments', 'Practice a checkout experience'], ['Websites and local search visibility', 'Create a simple landing page'], ['Policies, forms and client communication', 'Practice answering an inquiry'], ['Client acquisition and relationship building', 'Introduce yourself to a local business'], ['Client experience and retention', 'Rehearse your customer journey'], ['Prelaunch marketing and waitlists', 'Record your business introduction'], ['Opening readiness and next steps', 'Present your business plan'], ['Graduation and personal reflection', 'Compare your first video with today’s']] }
+  ];
+
+  /* Module 01, her starting point: one question for each of the ten areas in the curriculum's assessment.
+     [key, area, question, options]. `plan` on a question names what her plan may already hold, so she is never asked twice
+     (program.js reads it): 'role', 'budget' or 'date'. */
+  var QUESTIONS = [
+    { k: 'pro', area: 'Professional experience', q: 'What are you right now?', o: ['Student', 'Esthetician', 'Registered nurse', 'Nurse practitioner', 'Injector'], plan: 'role' },
+    { k: 'biz', area: 'Business experience', q: 'Have you ever run a business?', o: ['Yes', 'A small side thing', 'Never'] },
+    { k: 'money', area: 'Financial readiness', q: 'What could you put into this right now?', o: ['Almost nothing yet', 'A little each month', 'I have some saved', 'I’d rather not say'], plan: 'budget' },
+    { k: 'tech', area: 'Digital literacy', q: 'How are you with apps and websites?', o: ['I figure things out', 'I get by', 'Someone has to show me'] },
+    { k: 'mkt', area: 'Marketing experience', q: 'Have you ever posted for a business?', o: ['Yes, a lot', 'A few times', 'Never'] },
+    { k: 'cam', area: 'Camera confidence', q: 'How does recording yourself feel?', o: ['Fine', 'Nervous, but I’ll try', 'I’d rather not'] },
+    { k: 'time', area: 'Personal circumstances', q: 'How much time do you have most weeks?', o: ['About 5 minutes a day', 'About 30 minutes a week', 'A few hours a week'] },
+    { k: 'when', area: 'Opening timeline', q: 'When would you like to open?', o: ['In 3 months', 'In 6 months', 'In about a year', 'I don’t know yet'], plan: 'date' },
+    { k: 'learn', area: 'Learning preferences', q: 'How do you learn best?', o: ['Show me an example', 'Let me read it', 'Walk me through it'] },
+    { k: 'fear', area: 'Emotional barriers', q: 'What worries you most?', o: ['Being judged', 'Failing', 'It not being perfect', 'Money'] }
+  ];
+
+  /* What her answers change. Each line is only what the app really does today. */
+  var PLAN = {
+    time: { 'About 5 minutes a day': ['Small steps', 'Do one step, then stop. Your answers are kept.'], 'About 30 minutes a week': ['A steady pace', 'One module a sitting is plenty.'], 'A few hours a week': ['Room to go deeper', 'Nothing is locked. Do more when you feel like it.'] },
+    cam: { 'Fine': ['Challenges on video', 'You’re okay on camera, so we start there.'], 'Nervous, but I’ll try': ['Private challenges first', 'Nobody sees them but you.'], 'I’d rather not': ['Your voice first', 'No face until you want to.'] },
+    learn: { 'Show me an example': ['Examples first', 'When there’s an example, you see it before your turn.'], 'Let me read it': ['Short reading', 'Each step is a few plain lines.'], 'Walk me through it': ['One step at a time', 'Every module walks you through it.'] },
+    fear: { 'Being judged': ['Nothing is public', 'Unless you choose to post it.'], 'Failing': ['You can’t fail this', 'You only move forward.'], 'It not being perfect': ['Done beats perfect', 'We’ll remind you.'], 'Money': ['Know what can wait', 'So you don’t spend too soon.'] }
+  };
+
+  /* The modules she can play today. n: module number. t: the friendly title. m: minutes. img: one of our own pictures.
+     get: the finished thing she leaves with. hook and sub: the first screen. video: a short video from Luis, when there is one. */
+  var LESSONS = {
+    intro: { n: 1, t: 'Say hello to your Day 90 self', m: 3, img: '/images/vision-candle.webp', get: 'Your starting point, and your first challenge done', video: '' },
+    why: { n: 2, t: 'Find the words for your why', m: 8, img: '/images/candle-01/scene-skin.webp', get: 'Your why in your own words, saved for your first post', hook: 'Before the name and the logo, know your reason.', sub: 'Tap a few answers. We’ll put it into words with you.', video: '' },
+    time: { n: 4, t: 'Find your 20 minutes', m: 3, img: '/images/vision-candle.webp', get: 'A weekly time on your calendar', hook: 'A small time you keep beats a big time you miss.', sub: 'Tap a day and a time. We’ll make the calendar event.', video: '' },
+    lic: { n: 5, t: 'Ask what your license allows', m: 6, img: '/images/hero-message-scene.webp', get: 'An email to your state board, ready to send', hook: 'Don’t guess what you can offer. Ask, and keep the answer.', sub: 'Tap an answer. We’ll write the email.', video: '' },
+    use: { n: 23, t: 'Build your facial, one bottle at a time', m: 8, img: '/images/candle-01/illustrations/cleanser.webp', get: 'How many facials are in each bottle, and what each one costs you', hook: 'A cheaper bottle can cost you more per facial.', sub: 'Keep one or keep several. We count the facials for you.', video: '' },
+    ein: { n: 32, t: 'Know what an EIN is before you need one', m: 6, img: '/images/hero-message-scene.webp', get: 'Your EIN sheet, and a voiceover script', hook: 'It’s a tax number for your business. And it’s free.', sub: 'One tap. We’ll tell you what to have ready.', video: '' }
+  };
+  var ORDER = ['intro', 'why', 'time', 'lic', 'use', 'ein'];
+
+  /* The steps of each module, in order. Every module ends with its confidence challenge. */
+  var FLOW = {
+    intro: ['plan', 'chal'],
+    why: ['hook', 'w1', 'w2', 'w3', 'post', 'chal', 'when'],
+    time: ['hook', 't1', 't2', 'held', 'chal'],
+    lic: ['hook', 'l1', 'l2', 'mail', 'chal'],
+    use: ['hook', 'find', 'cmp', 'added', 'post', 'chal', 'when'],
+    ein: ['hook', 'e1', 'sheet', 'post', 'chal', 'when']
+  };
+
+  /* One plain line under each challenge. */
+  var HOW = {
+    intro: 'Say hello to the you on Day 90. You’ll watch this again at the end.',
+    why: 'Read your words out loud, once.',
+    time: 'Take one photo of where you’ll work. A desk, a couch, the kitchen table.',
+    lic: 'Say one thing you learned today.',
+    use: 'Say what surprised you, in your own words.',
+    ein: 'Read it like you’re telling a friend. Your voice, no face.'
+  };
+  /* What the finished-module screen says. */
+  var DONE = { intro: 'Day 1 is done.', why: 'You know your why.', use: 'You know your number.', lic: 'Your question is ready.', time: 'That time is yours.', ein: 'You know what an EIN is.' };
+  /* What each finished module is called on a coaching checkpoint and in My Content. */
+  var MADE = { intro: 'My private introduction', why: 'My why, in words', time: 'My weekly time', lic: 'My question for the board', use: 'My facial and what it costs', ein: 'My EIN voiceover' };
+
+  /* Module 02: her why. h: first line, warm then bold. b: the second line when she adds no detail. ph: an example detail. */
+  var WHO = ['Teens with breakouts', 'Busy moms', 'Brides', 'People who’ve never had a facial', 'Women over 40'];
+  var WHY = {
+    'I struggled with my own skin': { h: ['I know what it’s like to hide your skin.', 'I used to hide my skin. Now I’m building a place where you don’t have to.'], b: 'I struggled with mine. So I learned everything I could.', ph: 'I was 16 and wore makeup to bed.' },
+    'Someone was kind to me in a treatment room': { h: ['One kind person changed what I wanted to do.', 'One appointment changed my whole plan.'], b: 'I walked in nervous. I walked out feeling like myself.', ph: 'She held my hand before we started.' },
+    'I love making people feel cared for': { h: ['You take care of everybody. Who takes care of you?', 'You’re allowed to be taken care of.'], b: 'Taking care of people is what I’m good at. I want to do it all day.', ph: 'I do my sister’s skin at the kitchen table.' },
+    'I want something of my own': { h: ['I’m building something of my own.', 'I stopped waiting to feel ready.'], b: 'I don’t have it all figured out. I’m starting anyway.', ph: 'I wrote the name on a napkin at work.' }
+  };
+
+  /* Module 04: a weekly time. The clock time is only a start: she can change it before the calendar event is made. */
+  var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var HOURS = [['Early, before everyone is up', '06:00'], ['At lunch', '12:00'], ['After dinner', '19:30'], ['After everyone is in bed', '21:00']];
+
+  /* Module 05: the question for her board. */
+  var LICENSES = ['Esthetician', 'Registered nurse', 'Nurse practitioner', 'Cosmetologist'];
+  var ASK_ABOUT = ['Microneedling', 'Chemical peels', 'Dermaplaning', 'LED light therapy'];
+
+  /* Module 23: the facial, in the order she uses it. `ml` is an example amount for one facial, never a rule:
+     she sets her own with the slider. `id` is the library's category. */
+  var FACIAL = [
+    { id: 'cleanser', t: 'Cleanser', s: 'cleanser', p: 'cleansers', ml: 5 },
+    { id: 'exfoliant', t: 'Exfoliant', s: 'exfoliant', p: 'exfoliants', ml: 3 },
+    { id: 'mask', t: 'Mask', s: 'mask', p: 'masks', ml: 8 },
+    { id: 'serum', t: 'Serum', s: 'serum', p: 'serums', ml: 1 },
+    { id: 'moisturiser', t: 'Moisturizer', s: 'moisturizer', p: 'moisturizers', ml: 2 },
+    { id: 'spf', t: 'Sunscreen', s: 'sunscreen', p: 'sunscreens', ml: 2 }
+  ];
+
+  /* Module 32: the EIN sheet. The facts are the ones on the app's own EIN step (knowledge/guide, step:ein, read at IRS.gov). */
+  var EIN = {
+    link: 'https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number',
+    ready: ['Your business’s legal name', 'Your business address', 'Your own Social Security number or tax ID', 'The date your business started'],
+    lines: ['Today I learned what an EIN is.', 'It’s a tax number for a business. Like a Social Security number, but for the business.', 'And it’s free on IRS.gov.']
+  };
+
+  /* Where a piece of content comes back on her path. */
+  var WHEN = {
+    why: [['Module 09 · Days 15 to 30', 'It becomes your founder story.'], ['Module 18 · Days 31 to 45', 'Your first post, when you’re ready.'], ['Module 45 · Days 76 to 90', 'You use it to introduce your business.']],
+    use: [['This week', 'Post it, if you want to.'], ['Later', 'Use the same idea for your mask or your serum.']],
+    ein: [['This week', 'Post the voiceover, if you want to.'], ['Later', 'Do one for your business name.']]
+  };
+  /* How her confidence grows: the challenges that step up, by module number. */
+  var LADDER = [[1, 'A private introduction', 'Just for you'], [12, 'Your first voiceover', 'Your voice, no face'], [18, 'Your first post', 'When you’re ready'], [21, 'Your first talking head', 'You, on camera'], [45, 'Your business introduction', 'For the people you want to help'], [47, 'Your Day 1 video, again', 'See how far you came']];
+
+  function moduleAt(n) { if (!(n >= 1)) return null; for (var i = 0; i < PHASES.length; i++) { if (n <= PHASES[i].m.length) return PHASES[i].m[n - 1]; n -= PHASES[i].m.length; } return null; }
+  function phaseOf(n) { if (!(n >= 1)) return -1; for (var i = 0; i < PHASES.length; i++) { if (n <= PHASES[i].m.length) return i; n -= PHASES[i].m.length; } return -1; }
+  var TOTAL = PHASES.reduce(function (sum, p) { return sum + p.m.length; }, 0);
+  var PLAY = {}; Object.keys(LESSONS).forEach(function (id) { PLAY[LESSONS[id].n] = id; });
+
+  return { PHASES: PHASES, QUESTIONS: QUESTIONS, PLAN: PLAN, LESSONS: LESSONS, ORDER: ORDER, FLOW: FLOW, HOW: HOW, DONE: DONE, MADE: MADE,
+    WHO: WHO, WHY: WHY, DAYS: DAYS, HOURS: HOURS, LICENSES: LICENSES, ASK_ABOUT: ASK_ABOUT, FACIAL: FACIAL, EIN: EIN, WHEN: WHEN, LADDER: LADDER,
+    TOTAL: TOTAL, PLAY: PLAY, moduleAt: moduleAt, phaseOf: phaseOf };
+});

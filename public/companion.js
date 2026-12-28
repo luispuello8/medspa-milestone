@@ -152,6 +152,8 @@
   if (!real && !new URLSearchParams(location.search).has('sample')) { location.replace('/assessment'); return; }
   if (guideEntry && !real) { location.replace('/assessment'); return; }
   if (guideEntry) tab = 'openingGuide';
+  /* Build 303 (test site only): the 90-day program opens on its own Today. See companion/program.js. */
+  else if (window.MMProgram && window.MMProgram.active()) tab = 'ready';
   var ui = (function () { try { var u = JSON.parse(localStorage.getItem(UI_KEY)); if (u && typeof u === 'object') return { resume: u.resume && typeof u.resume === 'object' ? u.resume : {}, kept: u.kept && typeof u.kept === 'object' ? u.kept : {}, swiped: !!u.swiped, sky: u.sky === 'day' || u.sky === 'dusk' ? u.sky : '' }; } catch (e) { /* first visit */ } return { resume: {}, kept: {}, swiped: false, sky: '' }; })();
   function saveUi() { try { localStorage.setItem(UI_KEY, JSON.stringify(ui)); } catch (e) { /* not essential */ } }
   var savedTimer = 0;
@@ -1806,7 +1808,9 @@
     var current = guide();
     syncMenuTab(current.vision.saved || tab === 'today' || tab === 'myMenu');
     window.MMConnected.header(host,current);
-    if (tab === 'openingGuide' && real) stage.innerHTML=openingGuideView();
+    var program = window.MMProgram && window.MMProgram.active() ? window.MMProgram : null; // Build 303
+    if (program && program.owns(tab)) stage.innerHTML = program.view(host, tab, current);
+    else if (tab === 'openingGuide' && real) stage.innerHTML=openingGuideView();
     else if (tab === 'myMenu' && !current.vision.saved) stage.innerHTML = '<section class="cx-page mm-start-page"><h1>My Menu</h1>' + startCard({ id: 'menu-start-title', art: '/images/candle-01/treatment-menu.jpg',
       eyebrow: 'Your menu starts here', title: 'Start with your services', text: 'Pick the services you would love to offer. Each one comes here, ready for a price and a time.', step: 1,
       button: startButton('Start a service', 'data-act="tab" data-v="services"') }) + '</section>';
@@ -1824,7 +1828,8 @@
     doc.dataset.tab = tab;
 
     if (tab === 'journey' && !arrived) after(1700, function () { arrived = true; var s = stage.querySelector('.c-scene'); if (s) s.classList.add('is-settled'); });
-    document.querySelectorAll('.c-nav button').forEach(function (b) { if (b.dataset.v === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    var lit = program ? program.dock(tab) : tab; // Build 303: in the program, My Business stays lit for every screen behind it
+    document.querySelectorAll('.c-nav button').forEach(function (b) { if (b.dataset.v === lit) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     movePill();
   }
   function refresh() {
@@ -1976,9 +1981,10 @@
       state.guide = {}; state.sim = {}; state.inventory = []; state.team = [];
       begin(state);
       ui.kept = {}; ui.resume = {}; saveUi();
+      if (window.MMProgram) window.MMProgram.reset(); // Build 303: the program's notes on this device start over too
       save(true);
       if (window.MMConnected && window.MMConnected.todayTab) window.MMConnected.todayTab('today');
-      tab = 'today'; render(); window.scrollTo(0, 0);
+      tab = window.MMProgram && window.MMProgram.active() ? 'ready' : 'today'; render(); window.scrollTo(0, 0);
       return true;
     },
     /* Today's "Mark received" (Build 120): the same record as the item sheet's "It arrived": the purchase is received

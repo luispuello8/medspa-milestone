@@ -4900,3 +4900,36 @@ For review against test. The founder chose the sunglasses portrait and an inline
 - Calendly is connected to the organizer’s public /30min URL. The current event displays 15 minutes. Plum #583146, cream #FCF8F3 and ink #382630 were verified in the inline embed at 375px and desktop. Live times displayed. No appointment was submitted. The email request is a fallback. Keep the draft film private.
 - Umami on /luis records fit-open, fit-calendar-ready, fit-time-selected and fit-booked. Count unique visitors with fit-booked divided by unique visitors to /luis for the same dates and hostname. The target is 6%. Exclude test traffic. Reconcile against Calendly. Manual requests, attendance and paid coaching are separate.
 - Check the privacy disclosure for Calendly before launch. Verify the live event on a phone. Run the full repository checks on current test and resolve the existing deployment configuration before merging. Only the personal page was tested in isolation here.
+
+## Build 303 · Claude: Before you’re ready, the 90-day program inside the companion (test site only)
+
+The founder’s word on December 28: "yeah build it for now", after the tappable mockup of the 47-module curriculum. This is that mockup built for real on the test site. Engine 1.8.62, guide 56, library 20 and the plan format are unchanged.
+
+**What it is.** A second way through the same app, switched on only by address: `/ready` or `/companion?program=1` (`?program=0` switches it off; the choice is remembered on the device under `mm-program-on`). The dock becomes Today, My Path and My Business. Without the switch the app is exactly Build 302. The program never runs on `app.medspamilestone.com`, `medspamilestone.com`, `www.` or in the sales page demo: `program.js` leaves before it reads anything there.
+
+**The parts (all new).**
+
+- `public/companion/program-data.js`: the curriculum word for word (six phases, 47 modules and their confidence challenges, tools, coaching checkpoints), the ten starting questions, and every word of the six modules that can be played (01, 02, 04, 05, 23, 32). To make another module playable, add its lesson, its steps in `FLOW` and its number in `PLAY`; the notes at the top of the file say how.
+- `public/companion/program-math.js`: the sums of Module 23 (facials in a bottle, cost of one facial, one-or-the-other as a range, both as a sum). Pure, tested, and unknown stays unknown. It is a lesson’s worked example and never reaches Money. When Module 27 connects to Money this moves into `engine/parts/visit.js`, whose notes already name product costs and yields as the next extension.
+- `public/companion/program.js` and `program.css`: the screens (classes start with `bp-`, tokens from `tokens.css`, the opt-in `fl-` components).
+- `public/ready.html`: the short address. It opens her own plan when the device has one, the example plan when it does not.
+
+**How it talks to the app.** Through `window.MMCompanionHost`, like every screen file. `companion.js` gained four small seams: the starting tab, `render()` asks `MMProgram.view()` for the three program tabs, the dock highlight asks `MMProgram.dock()`, and Start over also clears the program notes. `ember-tour.js` stays out while the program is on (one condition). `companion.html` loads the four files.
+
+**Saved data: nothing new in the plan.**
+
+- Reads: `host.guide()` (profile.role, openingDate, practiceName, board, vision), `host.answers().budget`, `host.discover()` for the product library.
+- The one write: a product she keeps in Module 23, with the engine’s own `G.collect(plan, knowledge, id, {service: 'skin', state: 'interested'})` through `host.change()`. That is her existing collection (Rule M: nothing there reaches her money). Her own product uses the engine’s `'my:'` entry. The module only adds; she removes in Services.
+- Her program answers, finished modules, challenge marks, post words, the amount she uses each facial and prices or sizes she typed live on the device only: `localStorage` `mm-program-v1` (`mm-program-sample-v1` for the example plan). Not in her plan, never sent.
+
+**Decisions waiting for the founder (saved data and scope), not taken here.**
+
+1. Whether her program answers and progress move into her plan, so they follow her to another device.
+2. Where a recording would live. Today the app does not record: a challenge gives her lines, a practice run and a choice of camera, voice or photo; she records on her own phone and taps I did it.
+3. A photo and a saved size on a product she adds herself (the engine’s own-product entry has no size field; the size she types stays with the lesson on her device).
+
+**Held to the rules.** Curriculum numbers, titles and challenges are the founder’s words. No invented prices: every price is the library’s own with its kind and checked date, an unknown price stays "Ask for the price" or "Price to confirm", a price she clears is unknown and never ours again, and a bottle with no price is left out of a sum and named as not counted. The facial amounts (5 ml of cleanser and so on) are labelled as our example for her to change. The license module never says what she may offer: it writes her question and points to her own board. The EIN module uses the guide’s own EIN step and the IRS link. No "must", no "required", no em dashes, no testimonials, no video placeholders. A coaching checkpoint says that nothing in the app is sent to Luis.
+
+**Tests.** `tests/program-303.test.mjs` (7 tests) and `tests/browser/program-303.cjs` (three walks at 375 and 1280 px in a real browser: the example plan from welcome to Module 02, Modules 04, 05, 23 and 32 with what reaches her plan, then a real saved plan, `/ready`, and the live app address where the program stays off).
+
+**Not to be promoted.** Like Builds 281 to 286, this is test only. A blog publish copies guide files and never carries these files to the website or the app.

@@ -39,7 +39,7 @@
   }
   function write(mode, seen) { ui.host.keep(KEY, mode || seen.size ? mode+'|'+[...seen].join(',') : ''); stale(); document.dispatchEvent(new Event('mm-tour-note')); }
   ui.tour = {
-    on: () => (!ui.host.isSample() || !!window.MMDemo) && !note().mode,   // Build 208: on in the sales page demo
+    on: () => (!ui.host.isSample() || !!window.MMDemo) && !note().mode && !(window.MMProgram && window.MMProgram.active()),   // Build 303: the program has its own way in   // Build 208: on in the sales page demo
     done: () => note().mode==='done',
     replay: () => { write('', new Set()); tick(true); },
     // The Pro badge is drawn once the last card shows (today.js reads this).

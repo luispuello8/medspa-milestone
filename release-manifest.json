@@ -16,6 +16,44 @@
   },
   "builds": [
     {
+      "build": 303,
+      "date": "2026-12-28",
+      "by": "Claude",
+      "engine": "1.8.62",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Before you’re ready: the 90-day program inside the app (test site only)",
+      "review": "founder",
+      "whatsNew": [
+        "A new way through the app on the test site: Today, My Path and My Business. Open test.medspamilestone.com/ready.",
+        "My Path is your curriculum: six phases, 47 modules, each with its confidence challenge, in your words.",
+        "Six modules can be played now: 01 Welcome, 02 Your dream, 04 Time, 05 Licenses, 23 Product knowledge, 32 EIN.",
+        "Module 01 asks only what her plan does not already know. Her license, budget and opening date are not asked twice.",
+        "Module 23 uses the app’s real product library. It counts the facials in each bottle, she can keep one or several, and add her own.",
+        "What she keeps in Module 23 goes into her collection, the same one she sees in Services.",
+        "Module 04 makes a real weekly calendar file. Module 05 writes an email to her board that she can change and send.",
+        "My Business opens the screens you already have: Services, My Menu, Money, My Suite and My Road. Nothing in them changed."
+      ],
+      "known": [
+        "Test site only. The live app, the website and the sales page demo do not show it.",
+        "Her program answers, finished modules and post words are kept on her phone only. They are not in her plan yet.",
+        "The app does not record. She records with her own phone and taps I did it.",
+        "The other 41 modules show on My Path but cannot be played yet.",
+        "No lesson videos yet. Community, workbook and Canva templates are not built.",
+        "A coaching checkpoint explains itself and links to the pricing page. It sends nothing to you.",
+        "The numbers in Module 23 are a lesson example. They do not reach Money."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/ready and tap Start.",
+        "Answer the quick taps. Do the plan screen and your first challenge feel like your program?",
+        "On Today, start Module 02 and read the post it writes. Change a word. Tap I like it.",
+        "On My Path, open phase 4 and play Module 23. Pick two cleansers, count the facials, keep both.",
+        "Add your own product with a price and a size. Does it show the facials?",
+        "Open My Business, then Services. Are the bottles you kept there?",
+        "Open test.medspamilestone.com/companion?program=0. The app you know comes back."
+      ]
+    },
+    {
       "build": 302,
       "date": "2026-12-27",
       "by": "Claude",

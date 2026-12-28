@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before you’re ready · Medspa Milestone</title><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#F9F4ED;color:#2B1A20;display:grid;place-items:center;min-height:100vh;text-align:center;padding:24px}a{color:#541E32;font-weight:600}</style>
+</head><body>
+<!-- Build 303 (test site only): the short way into the 90-day program. It opens the app with the program switched on:
+     her own plan when this device has one, the example plan when it does not. Nothing is saved or sent from this page. -->
+<p>Opening your program. <a id="go" href="/companion?sample=1&amp;program=1">Tap here if nothing happens.</a></p>
+<script>
+(function () {
+  var own = false;
+  try { var p = JSON.parse(localStorage.getItem('mm-launch-preview-v2')); own = !!(p && p.v === 1 && !p.sample && (p.phase === 'workspace' || p.phase === 'result') && p.answers && p.answers.role && p.work); } catch (e) { own = false; }
+  var to = own ? '/companion?program=1' : '/companion?sample=1&program=1';
+  document.getElementById('go').setAttribute('href', to);
+  location.replace(to);
+})();
+</script>
+</body></html>

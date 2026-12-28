@@ -1,0 +1,728 @@
+/* Before You're Ready: the 90-day program inside the companion (Build 303, test site only).
+
+   WHAT IT IS. A second way through the same app: Today, My Path and My Business. Today shows her next module.
+   My Path is the curriculum: six phases, 47 modules, each with its confidence challenge. My Business is the door
+   to the screens she already has (Services, My Menu, Money, My Suite, My Road). Nothing in those screens changes.
+
+   HOW IT IS SWITCHED ON. Only by address: /companion?program=1 (or /ready). ?program=0 switches it off. It is
+   remembered on that device. It never runs on the live app, the website or the sales page demo.
+
+   THE PARTS
+     program-data.js   the curriculum and every word (no screens)
+     program-math.js   the sums of Module 23 (no screens, tested)
+     program.js        this file: what she sees and taps
+     program.css       the look, every class starts with bp-
+
+   HOW IT TALKS TO THE APP. Through the companion's host (window.MMCompanionHost), like every other screen file:
+     - reads come from host.guide(), host.answers() and host.discover()
+     - the one thing it writes to her plan is a product she keeps in Module 23, with the engine's own
+       G.collect(), through host.change(). That is her existing collection: no new plan field.
+     - the companion calls MMProgram.view() from render() for the three tabs 'ready', 'path' and 'business'.
+
+   WHAT IT KEEPS, AND WHERE. Her program answers, which modules and challenges are done, and the words of the
+   posts it wrote live on this device only (localStorage, key below). They are not in her plan and are never
+   sent anywhere. Moving them into her plan is the founder's decision (saved data).
+
+   WHAT IT DOES NOT DO. It does not record. A confidence challenge gives her the words and a place to practice;
+   she records with her own phone and keeps the file. Where a recording would live is the founder's decision. */
+(function (w) {
+  'use strict';
+  var D = w.MMProgramData, M = w.MMProgramMath, d = w.document;
+  if (!D || !M || !d) return;
+
+  /* ---------- on or off ---------- */
+  var LIVE = /^(app\.|www\.)?medspamilestone\.com$/, ON_KEY = 'mm-program-on';
+  var on = false;
+  (function () {
+    if (w.MMDemo || LIVE.test((w.location && w.location.hostname) || '')) return;
+    var asked = '';
+    try { asked = new URLSearchParams(w.location.search).get('program') || ''; } catch (e) { /* old browser */ }
+    try {
+      if (asked === '1') w.localStorage.setItem(ON_KEY, '1');
+      if (asked === '0') w.localStorage.removeItem(ON_KEY);
+      on = w.localStorage.getItem(ON_KEY) === '1';
+    } catch (e) { on = asked === '1'; }
+  })();
+
+  /* ---------- small helpers ---------- */
+  function H() { return w.MMCompanionHost; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function lower(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
+  function $(sel, root) { return (root || d).querySelector(sel); }
+  function btn(text, attrs, disabled) { return '<button type="button" class="bp-btn fl-primary" ' + attrs + (disabled ? ' disabled' : '') + '>' + text + '</button>'; }
+  function link(text, attrs) { return '<button type="button" class="bp-link" ' + attrs + '>' + text + '</button>'; }
+  var CHECK = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var MIC = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>';
+  function niceDate(iso) { try { return new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); } catch (e) { return iso; } }
+
+  /* ---------- what this device remembers ---------- */
+  var st = null;
+  function storeKey() { return H() && H().isSample() ? 'mm-program-sample-v1' : 'mm-program-v1'; }
+  function fresh() { return { v: 1, A: {}, startedOn: '', done: [], chal: {}, ans: {}, content: {}, mode: {}, ml: {}, vals: {}, checkins: [], open: 0 }; }
+  function S() {
+    if (st) return st;
+    st = fresh();
+    try {
+      var raw = JSON.parse(w.localStorage.getItem(storeKey()));
+      if (raw && raw.v === 1) Object.keys(st).forEach(function (k) { if (raw[k] !== undefined && typeof raw[k] === typeof st[k] && Array.isArray(raw[k]) === Array.isArray(st[k])) st[k] = raw[k]; });
+    } catch (e) { /* first visit, or storage is off */ }
+    return st;
+  }
+  function keep() { try { w.localStorage.setItem(storeKey(), JSON.stringify(S())); } catch (e) { /* not kept on this device */ } }
+  function reset() { st = fresh(); try { w.localStorage.removeItem(storeKey()); } catch (e) { /* nothing to remove */ } }
+
+  /* ---------- her starting point: her plan answers first, so she is never asked twice ---------- */
+  var ROLE = { esthetician: 'Esthetician', rn: 'Registered nurse', np: 'Nurse practitioner', md: 'Physician', pa: 'Physician assistant' };
+  var LICENSED = ['Esthetician', 'Registered nurse', 'Nurse practitioner', 'Physician', 'Physician assistant'];
+  function known() {
+    var h = H(), out = {}, g, a;
+    try { g = h.guide(); a = h.answers() || {}; } catch (e) { return out; }
+    if (g.profile && ROLE[g.profile.role]) out.pro = ROLE[g.profile.role];
+    if (a.budget && a.budget !== 'unsure') out.money = 'In my plan';
+    if (g.openingDate) out.when = 'In my plan';
+    return out;
+  }
+  function toAsk() { var k = known(); return D.QUESTIONS.filter(function (q) { return !k[q.k]; }); }
+  function A(k) { return known()[k] || S().A[k] || ''; }
+  function licensed() { return LICENSED.indexOf(A('pro')) >= 0; }
+  function nextLesson() { return D.ORDER.find(function (id) { return S().done.indexOf(id) < 0; }) || ''; }
+  function chalDone(id) { var c = S().chal[id]; return !!c && c !== 'later'; }
+  function dayNumber() {
+    var s = S().startedOn; if (!s) return 0;
+    var a = new Date(s + 'T12:00:00'), b = new Date(H().today() + 'T12:00:00');
+    return Math.max(1, Math.round((b - a) / 86400000) + 1);
+  }
+
+  /* =====================================================================================
+     THE THREE TABS (drawn into the app's stage by companion.js render())
+     ===================================================================================== */
+  function owns(tab) { return on && (tab === 'ready' || tab === 'path' || tab === 'business'); }
+  /* Which dock button is lit: one of ours, or My Business for every screen that lives behind it. */
+  function dock(tab) { return tab === 'ready' || tab === 'path' ? tab : 'business'; }
+  function view(host, tab) { shelfCache = null; return '<section class="bp-page" data-bp-view="' + tab + '">' + (tab === 'path' ? pathView() : tab === 'business' ? businessView() : readyView()) + '</section>'; }
+
+  function readyView() {
+    var h = H(), s = S(), name = h.firstName(), greet = h.logic.greeting(new Date().getHours()) + (name ? ', ' + esc(name) : '');
+    if (!s.startedOn) {
+      var n = toAsk().length;
+      return '<img class="bp-cover" src="/images/vision-candle.webp" alt="" width="640" height="480">' +
+        '<h1>Before you’re ready.</h1><p class="bp-lead">90 days. ' + D.TOTAL + ' small modules. You don’t need a suite, a plan or an opening date.</p>' +
+        btn('Start', 'data-bp="start"') + '<p class="bp-m bp-center">' + n + ' quick taps, then your first small step</p>';
+    }
+    var id = nextLesson();
+    if (!id) {
+      return '<p class="bp-k">Day ' + dayNumber() + '</p><h1>' + greet + '</h1>' +
+        '<div class="bp-card fl-card"><h2>You’ve done every module that’s open.</h2><p>More modules are on the way. Everything you made is in My Business.</p>' +
+        btn('See My Business', 'data-act="tab" data-v="business"') + link('See My Path', 'data-act="tab" data-v="path"') + '</div>';
+    }
+    var l = D.LESSONS[id], k = D.phaseOf(l.n), p = D.PHASES[k], mod = D.moduleAt(l.n);
+    var doneHere = s.done.filter(function (x) { return D.phaseOf(D.LESSONS[x].n) === k; }).length;
+    var camLine = (D.PLAN.cam[A('cam')] || D.PLAN.cam.Fine).join('. ');
+    var line = id === 'intro' ? 'Start with a hello.' : s.done.length > 1 ? 'Here’s your next one.' : camLine;
+    return '<p class="bp-k">Day ' + dayNumber() + ' · Phase ' + (k + 1) + ' · ' + p.n + '</p><h1>' + greet + '</h1><p class="bp-m">' + line + '</p>' +
+      '<div class="bp-hero" style="background-image:url(' + l.img + ')"><p class="bp-k">Module ' + pad(l.n) + ' of ' + D.TOTAL + ' · ' + l.m + ' min</p><h2>' + l.t + '</h2>' +
+      '<p class="bp-get">' + CHECK + '<span>You leave with: ' + lower(l.get) + '</span></p><p class="bp-get">' + MIC + '<span>Your challenge: ' + lower(mod[1]) + '</span></p>' +
+      '<button type="button" class="bp-btn bp-on-dark" data-bp="lesson" data-id="' + id + '">Start</button></div>' +
+      '<div class="bp-card fl-card"><p class="bp-k">' + p.n + ' · ' + p.d + '</p><div class="bp-bar"><i style="width:' + Math.round(doneHere / p.m.length * 100) + '%"></i></div>' +
+      '<p class="bp-m">' + doneHere + ' of ' + p.m.length + ' modules done. A coaching checkpoint waits at the end.</p></div>';
+  }
+
+  function pathView() {
+    var s = S(), next = nextLesson(), here = next ? D.phaseOf(D.LESSONS[next].n) : -1, n = 0;
+    var challenges = Object.keys(s.chal).filter(chalDone).length;
+    var out = '<h1>My Path</h1><p class="bp-m">90 days. Six phases. ' + D.TOTAL + ' small modules. Nothing is locked.</p>' +
+      '<div class="bp-card fl-card"><p class="bp-k">My confidence</p><div class="bp-bar"><i style="width:' + Math.max(2, Math.round(challenges / D.TOTAL * 100)) + '%"></i></div>' +
+      '<p class="bp-m">' + challenges + ' of ' + D.TOTAL + ' challenges done. Private first. Public only when you’re ready.</p></div>';
+    D.PHASES.forEach(function (p, k) {
+      var openNow = s.open === k;
+      out += '<div class="bp-phase fl-card' + (k === here ? ' is-here' : '') + '"><button type="button" class="bp-phase-top" data-bp="phase" data-id="' + k + '" aria-expanded="' + openNow + '">' +
+        '<span class="bp-num">' + (k + 1) + '</span><span><b>' + p.n + '</b><small>' + (k === here ? 'You’re here · ' : '') + p.d + ' · ' + p.w + '</small></span></button>';
+      if (openNow) {
+        out += '<div class="bp-mods">' + p.m.map(function (m, j) {
+          var num = n + j + 1, id = D.PLAY[num], state = !id ? '' : s.done.indexOf(id) < 0 ? 'Open ›' : chalDone(id) ? 'Done' : 'Challenge waiting';
+          return '<button type="button" ' + (id ? 'data-bp="lesson" data-id="' + id + '"' : 'disabled') + '><span><b>' + pad(num) + ' · ' + m[0] + '</b><small>Challenge: ' + lower(m[1]) + '</small></span>' + (id ? '<i>' + state + '</i>' : '') + '</button>';
+        }).join('') +
+          '<button type="button" data-bp="coach" data-id="' + k + '"><span><b>Coaching checkpoint</b><small>' + p.cp + '</small></span><i>›</i></button>' +
+          '<p class="bp-m bp-tools">Tools you’ll meet: ' + p.tools + '</p></div>';
+      }
+      out += '</div>';
+      n += p.m.length;
+      if (k % 2) {
+        var day = (k + 1) * 15, did = s.checkins.filter(function (c) { return c.day === day; }).pop();
+        out += '<button type="button" class="bp-checkin" data-bp="checkin" data-id="' + day + '"><b>Day ' + day + ' check-in</b><small>' + (did ? 'Done on ' + niceDate(did.on) + '. Tap to do it again.' : 'We ask your starting questions again' + (k === 5 ? ', and you watch your Day 1 video.' : '.')) + '</small></button>';
+      }
+    });
+    out += '<h2 class="bp-h2">How your confidence grows</h2><div class="bp-ladder">' + D.LADDER.map(function (x) {
+      return '<div class="' + (chalDone(D.PLAY[x[0]]) ? 'is-on' : '') + '"><b>Module ' + pad(x[0]) + ' · ' + x[1] + '</b><small>' + x[2] + '</small></div>';
+    }).join('') + '</div>';
+    return out;
+  }
+
+  function businessView() {
+    var h = H(), s = S(), g = h.guide(), posts = Object.keys(s.content), done = Object.keys(s.chal).filter(chalDone);
+    var kept = keptAll(), services = (g.vision.services || []).filter(function (x) { return x.inVision; }).length, offers = (g.vision.offerings || []).length;
+    var doors = [
+      ['services', '/images/candle-01/scene-skin.webp', 'Services', kept.length ? kept.length + (kept.length > 1 ? ' products kept' : ' product kept') : services ? services + ' chosen' : 'What you’d love to offer'],
+      ['myMenu', '/images/candle-01/treatment-menu.jpg', 'My Menu', offers ? offers + (offers > 1 ? ' treatments' : ' treatment') : 'Your prices and times'],
+      ['money', '/images/money/business.webp', 'Money', 'What it costs to open'],
+      ['suite', '/images/location.jpg', 'My Suite', 'Your space, safety and binder']
+    ];
+    var shelf = done.map(function (id) {
+      var c = s.chal[id];
+      return '<div class="bp-tile"><div class="bp-thumb is-me"><span>' + D.moduleAt(D.LESSONS[id].n)[1] + '</span></div><b>' + (c.m === 'photo' ? 'Photo' : c.m === 'voice' ? 'Voice' : 'Video') + ' · Module ' + pad(D.LESSONS[id].n) + '</b><small>Done ' + niceDate(c.on) + '. It’s on your phone.</small></div>';
+    }).join('') + posts.map(function (id) {
+      var c = s.content[id];
+      return '<button type="button" class="bp-tile" data-bp="open-post" data-id="' + id + '"><div class="bp-thumb" style="background-image:url(' + c.img + ')"><span>' + esc(c.t) + '</span></div><b>' + { why: 'My why', use: 'Product post', ein: 'EIN voiceover' }[id] + '</b><small>' + (id === 'why' ? 'Saved for Module 18' : 'Ready when you are') + '</small></button>';
+    }).join('');
+    return '<h1>My Business</h1><p class="bp-m">' + (g.practiceName ? esc(g.practiceName) : s.done.length ? 'Look what your modules already filled in.' : 'Your modules fill this in for you.') + '</p>' +
+      '<h2 class="bp-h2">My Content</h2>' + (shelf ? '<div class="bp-shelf">' + shelf + '</div>' : '<p class="bp-empty">Your challenges and your posts land here.</p>') +
+      '<div class="bp-doors">' + doors.map(function (x) { return '<button type="button" data-act="tab" data-v="' + x[0] + '"><img src="' + x[1] + '" alt="" loading="lazy"><b>' + x[2] + '</b><small>' + x[3] + '</small></button>'; }).join('') + '</div>' +
+      '<button type="button" class="bp-row fl-card" data-act="tab" data-v="today"><span><b>My week and My Road</b><small>Your opening plan, step by step</small></span><span aria-hidden="true">›</span></button>';
+  }
+
+  /* =====================================================================================
+     THE MODULE PLAYER (one full-screen layer, opened with the app's own openFlow)
+     ===================================================================================== */
+  var layer = null, cur = '', idx = 0, qAt = 0, qList = [], checkinDay = 0;
+  var draft = null, viewAs = 'car', tone = 'Warm', aud = 'Future clients', tick = 0, timer = 0, playing = false, lines = [], chalMode = 'video', reopened = false;
+  var cat = 'cleanser', term = '', picks = {}, keepSel = [], own = null, shelfCache = null, madeFile = false;
+
+  function open(label) {
+    var h = H();
+    layer = h.openFlow(label, '');
+    layer.classList.add('bp-flow');
+    return layer;
+  }
+  function alive() { return !!layer && layer.isConnected && !layer.classList.contains('is-closing'); }
+  function stopTimer() { w.clearInterval(timer); timer = 0; playing = false; }
+  /* The page she is looking at. While one page slides out and the next slides in, both are in the layer:
+     always read and write the newest one. */
+  function now() { var pages = layer ? layer.querySelectorAll('.c-flow-body > .c-page') : []; return pages.length ? pages[pages.length - 1] : null; }
+  function q(sel) { var p = now(); return p ? p.querySelector(sel) : null; }
+  /* One page of the player. foot: the buttons pinned to the bottom. dark: the plum pages.
+     back: slide in from the left. same: redraw this page where it stands (a filter, a tab), with no slide. */
+  function page(html, foot, dark, back, same) {
+    if (!alive()) return;
+    stopTimer();
+    layer.classList.toggle('is-dark', !!dark);
+    var inner = '<div class="bp-main">' + html + '</div><div class="bp-foot"' + (foot ? '' : ' hidden') + '>' + (foot || '') + '</div>', p = same ? now() : null;
+    if (p) { var y = p.querySelector('.bp-main') ? p.querySelector('.bp-main').scrollTop : 0; p.innerHTML = inner; p.querySelector('.bp-main').scrollTop = y; }
+    else H().swap($('.c-flow-body', layer), inner, back);
+  }
+  function foot(html) { var f = q('.bp-foot'); if (f) { f.hidden = !html; f.innerHTML = html || ''; } }
+  function segs(n, at) { if (alive()) H().setSegs(layer, n, at); }
+  function closeTo(tab) { var h = H(); if (!alive()) return; h.closeThen(layer, function () { if (tab) h.showTab(tab); else h.refresh(); }); }
+  function backBar() { return '<button type="button" class="bp-back" data-bp="prev" aria-label="Back">‹</button>'; }
+
+  /* ---------- Module 01, part one: her starting point ---------- */
+  function startQuestions(day) {
+    checkinDay = day || 0; qList = toAsk(); qAt = 0; cur = 'ask';
+    open(day ? 'Day ' + day + ' check-in' : 'Module 01');
+    if (!qList.length) return afterQuestions();
+    ask();
+  }
+  function ask(back) {
+    var q = qList[qAt];
+    segs(qList.length, qAt);
+    page(backBar() + '<p class="bp-k">' + (checkinDay ? 'Day ' + checkinDay + ' check-in' : 'Module 01') + ' · ' + q.area + '</p><h1>' + q.q + '</h1>' +
+      q.o.map(function (x, j) { return '<button type="button" class="bp-opt" data-bp="answer" data-id="' + j + '" aria-pressed="' + (S().A[q.k] === x) + '">' + x + '</button>'; }).join(''), '', false, back);
+  }
+  function afterQuestions() {
+    var s = S();
+    if (checkinDay) {
+      s.checkins.push({ day: checkinDay, on: H().today(), A: Object.assign({}, s.A) }); if (s.checkins.length > 12) s.checkins.shift(); keep();
+      segs(1, 1);
+      return page('<div class="bp-finish"><img src="/images/ember/default.svg" alt="" width="120" height="120"><p class="bp-k">Day ' + checkinDay + ' check-in</p><h1>Your plan is up to date.</h1><p>Your challenges follow your new answers.</p></div>', btn('Done', 'data-bp="leave"'), true);
+    }
+    if (!s.startedOn) { s.startedOn = H().today(); keep(); }
+    lesson('intro', true);
+  }
+
+  /* ---------- a module, step by step ---------- */
+  function flow() { return D.FLOW[cur].filter(function (name) { return !(name === 'l1' && licensed() && A('pro') !== 'Student'); }); }
+  function lesson(id, sameLayer) {
+    cur = id; idx = 0; draft = S().content[id] ? JSON.parse(JSON.stringify(S().content[id])) : null; viewAs = id === 'ein' ? 'reel' : 'car'; tick = 0; term = ''; reopened = false; madeFile = false; shelfCache = null;
+    if (id === 'use') { cat = keptAll().length && nextCat() ? nextCat() : 'cleanser'; picks = {}; }
+    if (!sameLayer || !alive()) open('Module ' + pad(D.LESSONS[id].n));
+    step();
+  }
+  function step(back) { var list = flow(); segs(list.length, idx); STEP[list[idx]](back); }
+  function go(name, back) { idx = Math.max(0, flow().indexOf(name)); step(back); }
+  function next() { if (idx >= flow().length - 1) return finish(); idx++; step(); }
+  function prev() {
+    if (cur === 'ask') { if (qAt > 0) { qAt--; return ask(true); } return H().close(); }
+    if (reopened) return H().close();
+    if (cur === 'use' && flow()[idx] === 'find' && keptAll().length) return go('added', true);
+    if (cur === 'use' && flow()[idx] === 'added') return go('hook', true);
+    if (idx > 0) { idx--; return step(true); }
+    H().close();
+  }
+  function choose(key, title, sub, list, back) {
+    page(backBar() + '<h1>' + title + '</h1><p class="bp-m">' + sub + '</p>' + list.map(function (x) {
+      return '<button type="button" class="bp-opt" data-bp="pick-answer" data-key="' + key + '" data-val="' + esc(x) + '" aria-pressed="' + (S().ans[key] === x) + '">' + x + '</button>';
+    }).join(''), '', true, back);
+  }
+
+  var STEP = {
+    hook: function (back) {
+      var l = D.LESSONS[cur], m = D.moduleAt(l.n);
+      page(backBar() + (l.video ? '<video class="bp-video" src="' + esc(l.video) + '" controls playsinline preload="metadata"></video>' : '<div class="bp-hook" style="background-image:url(' + l.img + ')"></div>') +
+        '<p class="bp-k">Module ' + pad(l.n) + ' · ' + m[0] + '</p><h1>' + l.hook + '</h1><p class="bp-lead">' + l.sub + '</p>' +
+        '<p class="bp-get">' + CHECK + '<span>You leave with: ' + lower(l.get) + '</span></p><p class="bp-get">' + MIC + '<span>Then your challenge: ' + lower(m[1]) + '</span></p>', btn('Let’s go', 'data-bp="next"'), true, back);
+    },
+    /* Module 01: what her answers change, then her first challenge. */
+    plan: function (back) {
+      var rows = ['time', 'cam', 'learn', 'fear'].map(function (k) { return D.PLAN[k][A(k)] || D.PLAN[k][Object.keys(D.PLAN[k])[0]]; }), k = known();
+      var from = [k.pro, k.when ? 'an opening date' : '', k.money ? 'a budget' : ''].filter(Boolean);
+      page('<p class="bp-k">Module 01 · Built from your answers</p><h1>Here’s how we’ll do your 90 days.</h1>' +
+        rows.map(function (r) { return '<div class="bp-rc"><i>✓</i><span><b>' + r[0] + '</b><small>' + r[1] + '</small></span></div>'; }).join('') +
+        (from.length ? '<p class="bp-m">Already in your plan: ' + esc(from.join(', ')) + '. We didn’t ask again.</p>' : '') +
+        '<p class="bp-m">' + (k.when ? '' : 'No opening date needed. ') + 'We ask these again on Day 30, Day 60 and Day 90, so your plan changes as you do.</p>', btn('Do my first challenge', 'data-bp="next"'), true, back);
+    },
+    /* Module 02: her why. */
+    w1: function (back) { choose('pull', 'What pulled you into this?', 'Pick the truest one.', Object.keys(D.WHY), back); },
+    w2: function (back) { choose('who', 'Who do you picture in your chair?', 'You can change this later.', D.WHO, back); },
+    w3: function (back) {
+      var why = D.WHY[S().ans.pull] || D.WHY[Object.keys(D.WHY)[0]];
+      page(backBar() + '<h1>Add one thing only you could say.</h1><p class="bp-m">One real detail keeps it from sounding like everyone else.</p>' +
+        '<input class="bp-input" id="bp-det" maxlength="140" aria-label="One real detail" placeholder="' + esc(why.ph) + '" value="' + esc(S().ans.det || '') + '">' +
+        '<div class="bp-rc is-block"><b>Good details</b><small>How old you were. What someone said to you. What you did next.</small></div>', btn('Put it into words', 'data-bp="next"') + link('Skip this', 'data-bp="no-detail"'), true, back);
+    },
+    /* Module 04: a weekly time. */
+    t1: function (back) { choose('day', 'Which day is quietest?', 'Just one.', D.DAYS, back); },
+    t2: function (back) { choose('hr', 'What time?', 'Think of a hard week. Could you still do it?', D.HOURS.map(function (x) { return x[0]; }), back); },
+    held: function (back) {
+      var a = S().ans, hr = D.HOURS.find(function (x) { return x[0] === a.hr; }) || D.HOURS[0];
+      if (!a.clock) a.clock = hr[1];
+      page(backBar() + '<img class="bp-cover is-short" src="/images/vision-candle.webp" alt="" width="640" height="300"><h1>' + esc(a.day) + ' is yours.</h1><p>' + esc(a.hr) + '. 20 minutes, every week.</p>' +
+        '<label class="bp-label">Start time<input class="bp-input" type="time" id="bp-clock" value="' + esc(a.clock) + '"></label>' +
+        '<div class="bp-rc"><i>✓</i><span><b>A calendar event, every week</b><small>We make the file. You open it once.</small></span></div>' +
+        '<div class="bp-rc"><i>✓</i><span><b>Missed a week?</b><small>Nothing gets lost. You start where you stopped.</small></span></div>', heldFoot(), true, back);
+    },
+    /* Module 05: the question for her board. */
+    l1: function (back) { choose('lic', 'What’s your license?', 'Or the one you’re working on.', D.LICENSES, back); },
+    l2: function (back) { choose('svc', 'Which service are you wondering about?', 'Pick one. You can ask about more later.', D.ASK_ABOUT, back); },
+    mail: function (back) {
+      var h = H(), a = S().ans, g = h.guide(), student = A('pro') === 'Student';
+      if (licensed()) a.lic = A('pro');
+      var lic = (a.lic || 'professional').toLowerCase(), svc = (a.svc || D.ASK_ABOUT[0]).replace(/^[A-Z](?![A-Z])/, function (c) { return c.toLowerCase(); }), art = /^[aeiou]/.test(lic) ? 'an' : 'a';
+      if (!a.mail) a.mail = 'Hello,\n\nI am ' + (student ? 'studying to be ' : '') + art + ' ' + lic + ' and I am planning my own practice.\n\n1. ' + (student ? 'Once I have my license, can I' : 'Can I') + ' offer ' + svc + '?\n2. Are there limits on the device, the strength or the depth?\n3. Would I need training, or someone to oversee me?\n4. Where can I read this rule?\n\nThank you,\n' + (h.firstName() || '');
+      a.subject = 'Question about ' + svc;
+      page(backBar() + '<h1>Your email is ready.</h1><p class="bp-m">Change anything you like. Subject: ' + esc(a.subject) + '</p>' +
+        '<textarea class="bp-input" id="bp-mail" rows="13" aria-label="Email to your state board">' + esc(a.mail) + '</textarea>' +
+        '<div class="bp-two"><button type="button" class="bp-ghost" data-bp="copy-mail">Copy it</button><a class="bp-ghost" id="bp-mailto" href="' + mailto() + '">Open my email</a></div>' +
+        (g.board && g.board.url ? '<a class="bp-row fl-card" href="' + esc(g.board.url) + '" target="_blank" rel="noopener"><span><b>Where to send it</b><small>' + esc(g.board.label || 'Your board') + '</small></span><span aria-hidden="true">›</span></a>' : '') +
+        '<div class="bp-card fl-card"><b>When they answer</b><p class="bp-m">Keep their reply. Your insurer may ask about it too.</p></div>', btn('Next', 'data-bp="next"'), false, back);
+    },
+    /* Module 32: the EIN. */
+    e1: function (back) { choose('biz', 'Have you set up your business with your state?', 'For example, as an LLC.', ['Yes', 'Not yet', 'I don’t know what that means'], back); },
+    sheet: function (back) {
+      var yes = S().ans.biz === 'Yes';
+      page(backBar() + '<h1>Your EIN sheet</h1><div class="bp-card fl-card"><h3>What it is</h3><p>An EIN is a tax ID for a business. Think of a Social Security number, but for your business.</p></div>' +
+        '<div class="bp-card fl-card"><h3>' + (yes ? 'You can apply now' : 'Not today') + '</h3><p>' + (yes ? 'Your business is set up, so this can be your next step.' : 'If you’re starting an LLC, set it up with your state first. Then get your EIN.') + '</p></div>' +
+        '<div class="bp-card fl-card"><h3>Have these ready</h3>' + D.EIN.ready.map(function (x, k) { return '<div class="bp-ln"><span>' + (k + 1) + '</span><p>' + x + '</p></div>'; }).join('') + '</div>' +
+        '<div class="bp-card fl-card"><h3>Don’t pay for it</h3><p>It’s free on IRS.gov. If a website asks for money, you’re in the wrong place.</p><a class="bp-src" href="' + D.EIN.link + '" target="_blank" rel="noopener">Read it at IRS.gov</a></div>', btn('Now make it a voiceover', 'data-bp="next"'), false, back);
+    },
+    /* Module 23: her facial. */
+    find: function (back) { findStep(back); },
+    cmp: function (back) { compareStep(back); },
+    added: function (back) { addedStep(back); },
+    /* The finished thing, as a post. */
+    post: function (back) { if (!draft) draft = make(); postStep(back); },
+    chal: function (back) { challengeStep(back); },
+    when: function (back) {
+      var early = D.phaseOf(D.LESSONS[cur].n) < 2, rows = D.WHEN[cur] || [];
+      page(backBar() + '<h1>' + (early ? 'Don’t post this one yet.' : 'Post it when you’re ready.') + '</h1><p>' + (early ? 'It’s finished, and it’s safe. Your path brings it back at the right time.' : 'By this phase you’ve made your first post. This one can go out this week, or it can wait.') + '</p>' +
+        '<div class="bp-ladder"><div class="is-on"><b>Today</b><small>Saved in My Content</small></div>' + rows.map(function (r) { return '<div><b>' + r[0] + '</b><small>' + r[1] + '</small></div>'; }).join('') + '</div>' +
+        (early ? '<div class="bp-card fl-card"><b>Want to post it sooner?</b><p class="bp-m">Go for it. You can share your story before you open. Just don’t offer services yet.</p></div>' : ''), btn('Save to My Content', 'data-bp="next"'), false, back);
+    }
+  };
+
+  /* ---------- Module 04: the calendar file ---------- */
+  function heldFoot() { return madeFile ? btn('Next', 'data-bp="next"') + link('Make the file again', 'data-bp="calendar"') : btn('Add it to my calendar', 'data-bp="calendar"') + link('Skip the calendar', 'data-bp="next"'); }
+  function calendarFile() {
+    var a = S().ans, want = D.DAYS.indexOf(a.day), t = /^(\d\d):(\d\d)$/.exec(a.clock || '') || [0, '19', '30'], day = new Date(H().today() + 'T12:00:00');
+    for (var i = 0; i < 7 && want >= 0 && day.getDay() !== want; i++) day.setDate(day.getDate() + 1);
+    var p2 = function (n) { return String(n).padStart(2, '0'); };
+    var start = day.getFullYear() + p2(day.getMonth() + 1) + p2(day.getDate()) + 'T' + t[1] + t[2] + '00';
+    var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Medspa Milestone//Before You Are Ready//EN', 'BEGIN:VEVENT', 'UID:mm-my-20-minutes-' + stamp + '@medspamilestone.com', 'DTSTAMP:' + stamp,
+      'DTSTART:' + start, 'DURATION:PT20M', 'RRULE:FREQ=WEEKLY', 'SUMMARY:My 20 minutes', 'DESCRIPTION:One small step for my business.', 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
+  }
+  function mailto() { var a = S().ans; return 'mailto:?subject=' + encodeURIComponent(a.subject || '') + '&body=' + encodeURIComponent(a.mail || ''); }
+
+  /* ---------- Module 23: search the real library, count the facials, keep one or several ---------- */
+  var CAT = {}; D.FACIAL.forEach(function (c) { CAT[c.id] = c; });
+  var CATS = D.FACIAL.map(function (c) { return c.id; });
+  /* The skincare shelf from the engine, with her own products first. Read again after every write. */
+  function shelf() {
+    if (!shelfCache) shelfCache = H().discover({ service: 'skin', approaches: ['hands-on'] }).items.filter(function (i) { return i.kind === 'product' && CAT[i.category]; });
+    return shelfCache;
+  }
+  function item(id) { return shelf().find(function (i) { return i.id === id; }) || null; }
+  function keptIn(c) { return shelf().filter(function (i) { return i.category === c && i.collected; }); }
+  function keptAll() { try { return shelf().filter(function (i) { return i.collected; }); } catch (e) { return []; } }
+  function nextCat() { var at = CATS.indexOf(cat); return CATS.find(function (c, j) { return j > at && !keptIn(c).length; }) || CATS.find(function (c) { return !keptIn(c).length; }) || ''; }
+  function bottle(it) { return w.MMBottles ? w.MMBottles.svg({ brand: it.brand || 'own:' + (it.brandName || ''), name: it.name, category: it.category, tags: it.tags || [], quantity: sizeOf(it) }) : ''; }
+  /* Her own number wins: a price or a size she typed over ours stays in this lesson, on this device. */
+  function priceOf(it) { var v = S().vals[it.id]; if (v && typeof v.p === 'string') return parseFloat(v.p) > 0 ? parseFloat(v.p) : null; return it.price && typeof it.price.amount === 'number' ? it.price.amount : null; }
+  function sizeOf(it) { var v = S().vals[it.id]; if (v && typeof v.z === 'string') return parseFloat(v.z) > 0 ? { amount: parseFloat(v.z), unit: v.u || 'oz' } : null; return it.quantity && (it.quantity.unit === 'oz' || it.quantity.unit === 'ml') ? it.quantity : null; }
+  function sizeText(z) { return z.amount + ' ' + z.unit; }
+  function mlFor(c) { return S().ml[c] || CAT[c].ml; }
+  function usesOf(it) { return M.uses(sizeOf(it), mlFor(it.category)); }
+  function costOf(it) { return M.costPerUse(priceOf(it), sizeOf(it), mlFor(it.category)); }
+  function spanOf(c) { return M.span(keptIn(c).map(costOf), S().mode[c]); }
+  function eachText(c) { var sp = spanOf(c); return sp ? M.range(sp) + ' a facial' : 'Add a price or size'; }
+  function totals() {
+    var all = keptAll(), sum = M.total(CATS.map(spanOf)), priced = all.map(priceOf).filter(function (p) { return p !== null; });
+    return { each: sum ? M.range(sum) : '?', buy: priced.length ? M.usd(+priced.reduce(function (a, b) { return a + b; }, 0).toFixed(2)) : '?', miss: all.filter(function (i) { return costOf(i) === null; }).length };
+  }
+  function pk() { return picks[cat] || (picks[cat] = []); }
+  function priceLine(it) {
+    var p = priceOf(it), z = sizeOf(it);
+    if (p !== null) return '<em>' + M.usd(p) + (z ? ' · ' + sizeText(z) : ' · size not listed') + '</em>';
+    return '<em class="is-ask">' + (it.custom ? (z ? sizeText(z) + ' · ' : '') + 'add your price' : it.price && it.price.kind === 'account' ? 'Ask for the price' : 'Price to confirm') + '</em>';
+  }
+  function findStep(back, same) {
+    var c = CAT[cat], brands = {};
+    shelf().forEach(function (i) { if (i.category === cat && i.brandName && !i.custom) brands[i.brandName] = (brands[i.brandName] || 0) + 1; });
+    var chips = Object.keys(brands).sort(function (a, b) { return brands[b] - brands[a]; }).slice(0, 6);
+    page(backBar() + '<h1>Pick your ' + c.p + '</h1><p class="bp-m">One or more. You can keep them all.</p>' +
+      '<div class="bp-search"><input id="bp-s" type="search" aria-label="Search ' + c.p + '" placeholder="Search a brand or a name" value="' + esc(term) + '">' +
+      '<div class="bp-chips">' + chips.map(function (x) { return '<button type="button" data-bp="chip" data-id="' + esc(x) + '" aria-pressed="' + (term === x) + '">' + esc(x) + '</button>'; }).join('') + '</div></div><div class="bp-grid" id="bp-grid"></div>', ' ', false, back, same);
+    listProducts();
+  }
+  function listProducts() {
+    var grid = q('#bp-grid'); if (!grid) return;
+    var words = term.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    var rows = shelf().filter(function (i) { return i.category === cat && words.every(function (x) { return ((i.brandName || '') + ' ' + i.name).toLowerCase().indexOf(x) >= 0; }); });
+    grid.innerHTML = '<button type="button" class="bp-add" data-bp="add-own"><i><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i><span><b>' +
+      (!rows.length && words.length ? 'Add “' + esc(term.trim()) + '”' : 'Can’t find yours? Add it') + '</b><small>' + (rows.length ? 'Any brand. It takes a few seconds.' : 'We don’t have that one yet. Add it and keep going.') + '</small></span></button>' +
+      rows.slice(0, 60).map(function (i) {
+        return '<button type="button" class="bp-prod" data-bp="pick" data-id="' + esc(i.id) + '" aria-pressed="' + (pk().indexOf(i.id) >= 0) + '"><span class="bp-bottle">' + bottle(i) + '</span><small>' + (i.custom ? 'Yours' + (i.brandName ? ' · ' + esc(i.brandName) : '') : esc(i.brandName)) + '</small><b>' + esc(i.name) + '</b>' + priceLine(i) + (i.collected ? '<u>In your collection</u>' : '') + '</button>';
+      }).join('');
+    findFoot();
+  }
+  function findFoot() {
+    var P = pk().map(item).filter(Boolean), any = keptAll().length, c = CAT[cat];
+    foot((P.length ? '<div class="bp-slots">' + P.map(function (i) { return '<div>' + bottle(i) + (P.length < 3 ? '<span>' + esc(i.brandName || 'Yours') + '</span>' : '') + '</div>'; }).join('') + '</div>' : '') +
+      btn(P.length ? 'Count the facials' : 'Tap one to start', 'data-bp="next"', !P.length) +
+      (any && !P.length ? link('I don’t use ' + (/^[aeiou]/.test(c.s) ? 'an ' : 'a ') + c.s, 'data-bp="skip-cat"') : ''));
+  }
+  function compareStep(back) {
+    var P = pk().map(item).filter(Boolean);
+    if (!P.length) return go('find', true);
+    keepSel = P.filter(function (i) { return i.collected; }).map(function (i) { return i.id; });
+    if (!keepSel.length && P.length === 1) keepSel = [P[0].id];
+    var checked = P.map(function (i) { return i.checkedOn || ''; }).sort().pop();
+    page(backBar() + '<div id="bp-win" aria-live="polite"></div><div class="bp-vs' + (P.length === 1 ? ' is-one' : '') + '">' + P.map(function (i, k) {
+      var z = sizeOf(i), unit = z ? z.unit : (S().vals[i.id] || {}).u || 'oz', p = priceOf(i);
+      return '<div id="bp-c' + k + '"><span class="bp-bottle">' + bottle(i) + '</span><small>' + esc(i.brandName || 'Yours') + '</small><b>' + esc(i.name) + '</b><div class="bp-big" id="bp-r' + k + '"></div><small id="bp-u' + k + '"></small>' +
+        '<button type="button" class="bp-keep" data-bp="keep-one" data-id="' + esc(i.id) + '" aria-pressed="false"></button><div class="bp-dots" id="bp-d' + k + '" aria-hidden="true"></div>' +
+        '<div class="bp-pr"><label>Price $<input data-bp-f="p" data-id="' + esc(i.id) + '" inputmode="decimal" value="' + (p === null ? '' : p) + '" placeholder="?"></label><label>Size, ' + unit + '<input data-bp-f="z" data-id="' + esc(i.id) + '" data-unit="' + unit + '" inputmode="decimal" value="' + (z ? z.amount : '') + '" placeholder="?"></label></div></div>';
+    }).join('') + '</div><div class="bp-card fl-card"><label for="bp-ml"><b>You use <span id="bp-mlv"></span> each facial</b></label><input id="bp-ml" type="range" min="1" max="15" value="' + mlFor(cat) + '"><small class="bp-m">5 ml is about a teaspoon. It’s only our example. Measure yours once.</small></div>' +
+      '<p class="bp-m">A retail price is what the brand shows shoppers' + (checked ? ', checked ' + niceDate(checked) : '') + '. Got your pro price? Type over it.</p>', ' ', false, back);
+    calc(); keepFoot();
+  }
+  function calc() {
+    var P = pk().map(item).filter(Boolean), costs = P.map(costOf), mlv = q('#bp-mlv');
+    if (!mlv) return;
+    mlv.textContent = mlFor(cat) + ' ml';
+    P.forEach(function (i, k) {
+      var n = usesOf(i);
+      q('#bp-r' + k).textContent = n || '?';
+      q('#bp-u' + k).innerHTML = (n ? 'facials in one bottle' : 'We need the size') + '<br><strong>' + (costs[k] === null ? (n ? 'Add the price' : 'Check the label or quote') : M.cents(costs[k]) + ' each') + '</strong>';
+      q('#bp-d' + k).innerHTML = new Array(Math.min(n || 0, 100) + 1).join('<i></i>');
+    });
+    var ok = costs.map(function (c, k) { return [c, k]; }).filter(function (x) { return x[0] !== null; }).sort(function (a, b) { return a[0] - b[0]; });
+    var lo = ok[0], hi = ok[ok.length - 1], full = ok.length > 1 && ok.length === P.length, same = full && hi[0] - lo[0] < 0.005;
+    P.forEach(function (i, k) { q('#bp-c' + k).classList.toggle('is-win', full && !same && lo[1] === k); });
+    q('#bp-win').innerHTML = !full ? '<h1>' + (P.length === 1 ? 'What’s in this bottle' : 'What’s in each bottle') + '</h1>' :
+      same ? '<div class="bp-win"><strong>They cost the same to use.</strong>Keep the one you like, or keep them all.</div>' :
+      '<div class="bp-win"><strong>' + (priceOf(P[lo[1]]) > priceOf(P[hi[1]]) ? 'The bigger price is the better deal.' : esc(P[lo[1]].brandName || 'Yours') + ' costs less to use.') + '</strong>About ' + M.usd(Math.round((hi[0] - lo[0]) * 100)) + ' less over 100 facials. You can still keep ' + (P.length === 2 ? 'both' : 'them all') + '.</div>';
+  }
+  function keepFoot() {
+    var P = pk(), n = keepSel.length;
+    foot(btn(!n ? 'Tap Keep on the ones you want' : n === 1 ? (P.length === 1 ? 'Keep it' : 'Keep this one') : n === 2 ? 'Keep both' : 'Keep all ' + n, 'data-bp="kept"', !n));
+    now().querySelectorAll('.bp-keep').forEach(function (b) { var is = keepSel.indexOf(b.dataset.id) >= 0; b.setAttribute('aria-pressed', is); b.textContent = is ? 'Keeping it' : 'Keep it'; });
+  }
+  function howUse() {
+    var P = keepSel.map(item).filter(Boolean), prices = P.map(priceOf), all = prices.every(function (p) { return p !== null; });
+    page('<button type="button" class="bp-back" data-bp="un-how" aria-label="Back">‹</button><div class="bp-lineup">' + P.slice(0, 3).map(bottle).join('') + '</div><h1>How will you use them?</h1><p class="bp-m">This keeps your numbers right.' +
+      (all ? ' Buying ' + (P.length === 2 ? 'both' : 'all ' + P.length) + ' is ' + M.usd(+prices.reduce(function (a, b) { return a + b; }, 0).toFixed(2)) + '.' : '') + '</p>' +
+      '<button type="button" class="bp-opt" data-bp="how" data-id="one">One or the other. It depends on the skin.</button><button type="button" class="bp-opt" data-bp="how" data-id="both">' + (P.length === 2 ? 'Both' : 'All of them') + ' in the same facial.</button>', '', true);
+  }
+  /* Keeping is the one write to her plan: each bottle joins her collection as "interested", which counts nothing. */
+  function keepIt(mode) {
+    var h = H(), today = h.today(), ids = keepSel.filter(function (id) { var it = item(id); return it && !it.collected; });
+    if (ids.length && !h.canWrite()) return;
+    if (ids.length) h.change(function (plan) { ids.forEach(function (id) { plan = h.G.collect(plan, h.knowledge, id, { service: 'skin', state: 'interested' }, today); }); return plan; }, true);
+    shelfCache = null;
+    S().mode[cat] = mode; keep(); draft = null;
+    go('added');
+  }
+  function addedStep(back) {
+    var t = totals(), n = nextCat(), any = keptAll().length;
+    page(backBar() + '<h1>Your facial so far</h1><p class="bp-m">You haven’t bought anything. These are in your collection now.</p>' +
+      '<div class="bp-sum"><div><small>Products, each facial</small><div class="bp-big">' + t.each + '</div></div><div><small>To buy every bottle once</small><div class="bp-big">' + t.buy + '</div></div></div>' +
+      (t.miss ? '<p class="bp-m">' + t.miss + ' still ' + (t.miss > 1 ? 'need' : 'needs') + ' a price or a size, so it isn’t counted yet. Add it when you get your quote.</p>' : '') +
+      CATS.map(function (c, j) {
+        var K = keptIn(c);
+        return '<button type="button" class="bp-fc' + (c === n ? ' is-next' : '') + '" data-bp="cat" data-id="' + c + '"><span class="bp-fb">' + (K.length ? K.slice(0, 3).map(bottle).join('') : '<i>' + (j + 1) + '</i>') + '</span><span class="bp-grow"><b>' + CAT[c].t + '</b><small>' +
+          (K.length ? eachText(c) + (K.length > 1 ? ' · ' + (S().mode[c] === 'both' ? 'used together' : 'depends on the skin') : '') : c === n ? 'Up next' : 'When you’re ready') + '</small></span><span aria-hidden="true">' + (K.length ? '✓' : '›') + '</span></button>';
+      }).join('') + '<p class="bp-m">Skip any you don’t use. To take one out, open Services.</p>',
+      !any ? btn('Pick a product', 'data-bp="cat" data-id="cleanser"') : btn(n ? 'Next: ' + CAT[n].s : 'Turn it into a post', n ? 'data-bp="cat" data-id="' + n + '"' : 'data-bp="next"') + (n ? link('Enough for today. Make my post.', 'data-bp="next"') : ''), true, back);
+  }
+  /* Her own product: a name is enough. It joins her collection through the engine, like the one in Services. */
+  function addOwn() {
+    var c = CAT[cat], typed = term.trim(), isBrand = shelf().some(function (i) { return i.brandName === typed; });
+    own = own || { name: isBrand ? '' : typed, brandName: isBrand ? typed : '', price: '', size: '', unit: 'oz' };
+    page('<button type="button" class="bp-back" data-bp="un-add" aria-label="Back to search">‹</button><p class="bp-k">Add your own</p><h1>What’s on the bottle?</h1><p class="bp-m">The name is enough. Add the rest when you have it.</p>' +
+      '<label class="bp-label">Name<input class="bp-input" id="bp-on" data-bp-own="name" maxlength="60" autocomplete="off" placeholder="Like: Gentle ' + c.s + '" value="' + esc(own.name) + '"></label>' +
+      '<label class="bp-label">Brand<input class="bp-input" data-bp-own="brandName" maxlength="40" autocomplete="off" placeholder="If you know it" value="' + esc(own.brandName) + '"></label>' +
+      '<div class="bp-cols"><label class="bp-label">Price $<input class="bp-input" data-bp-own="price" inputmode="decimal" placeholder="?" value="' + esc(own.price) + '"></label>' +
+      '<div class="bp-label"><label for="bp-osz">Size</label><div class="bp-unit"><input class="bp-input" id="bp-osz" data-bp-own="size" inputmode="decimal" placeholder="?" value="' + esc(own.size) + '">' +
+      ['oz', 'ml'].map(function (u) { return '<button type="button" data-bp="unit" data-id="' + u + '" aria-pressed="' + (own.unit === u) + '">' + u + '</button>'; }).join('') + '</div></div></div>' +
+      '<p class="bp-m">The size is usually near the bottom of the label.</p>', btn('Add it', 'data-bp="add-ok" id="bp-oad"', !own.name.trim()), false);
+  }
+  function saveOwn() {
+    var h = H(), name = own.name.trim(); if (!name || !h.canWrite()) return;
+    var before = keptAll().map(function (i) { return i.id; }), price = parseFloat(own.price), patch = { name: name, service: 'skin', category: cat, state: 'interested' };
+    if (own.brandName.trim()) patch.brandName = own.brandName.trim();
+    if (price > 0) patch.amount = price;
+    h.change(function (plan) { return h.G.collect(plan, h.knowledge, 'my:', patch, h.today()); }, true);
+    shelfCache = null;
+    var made = keptAll().find(function (i) { return i.custom && before.indexOf(i.id) < 0; });
+    if (!made) { h.toast('That one could not be added. Try a shorter name.'); return; }
+    if (parseFloat(own.size) > 0) { S().vals[made.id] = { z: String(parseFloat(own.size)), u: own.unit }; keep(); }
+    if (pk().length > 3) pk().pop();
+    pk().push(made.id); own = null; term = '';
+    go('find', true);
+  }
+
+  /* ---------- the post: built from her answers, in her words to change ---------- */
+  function make() {
+    var bold = tone === 'Bold', a = S().ans, ls, img;
+    if (cur === 'why') {
+      var why = D.WHY[a.pull] || D.WHY[Object.keys(D.WHY)[0]], who = lower(a.who || D.WHO[0]), det = (a.det || '').trim().replace(/([^.!?])$/, '$1.');
+      var stage = A('pro') === 'Student' ? 'I’m still in school. I’m starting now anyway.' : licensed() ? 'I have my license. Now I’m building the rest.' : 'I’m not open yet. I’m building it one step at a time.';
+      var place = 'I’m building a place for ' + who + '.', end = bold ? 'Watch me build it.' : 'Come with me. I’ll show you as I go.';
+      ls = [why.h[bold ? 1 : 0], det || why.b, place, stage, end]; img = D.LESSONS.why.img;
+      return { t: ls[0], img: img, two: [], slides: ls.map(function (x, k) { return { x: x, c: k === 0 ? 'ph' : k % 2 ? '' : 'p' }; }), lines: ls, shots: ['Look right at the camera', 'Sit by a window', 'Show your hands or your tools', 'Show a notebook or your books', 'Smile, then stop talking'],
+        cap: ls[0] + '\n\n' + (det || why.b) + ' ' + place + '\n\n' + stage + '\n\nTell me one thing you wish someone had told you about your skin.' };
+    }
+    if (cur === 'use') {
+      var k0 = CATS.find(function (c) { return keptIn(c).length; }) || 'cleanser', N = CAT[k0], K = keptIn(k0), O = (picks[k0] || []).map(item).filter(function (i) { return i && !i.collected; });
+      var W = ['', 'One', 'Two', 'Three', 'Four'], first = K[0], other = K.length > 1 ? K[1] : O[0], ca = first ? costOf(first) : null, cb = other ? costOf(other) : null, pa = first ? priceOf(first) : null, pb = other ? priceOf(other) : null;
+      var n = first ? usesOf(first) : null, both = ca !== null && cb !== null, clients = aud === 'Future clients', end = bold ? 'Do the math before you buy the bottle.' : 'Before you buy, ask how many facials are in the bottle.';
+      ls = clients ? (K.length > 1 ? [(W[K.length] || 'Several') + ' ' + N.p + '. ' + (K.length === 2 ? 'Both' : 'All') + ' made it into my room.', S().mode[k0] === 'both' ? 'I use them together, one after the other.' : 'Because not everybody’s skin needs the same thing.', 'I look at how it feels, how long it lasts, and who it’s for.', 'Which one would you try first?']
+        : other ? ['Two ' + N.p + '. ' + (bold ? 'Only one gets into' : 'One spot in') + ' my room.', 'I don’t pick by the prettiest bottle.', 'I look at how it feels, how long it lasts, and who it’s for.', 'I have a favorite. Which would you pick, left or right?']
+        : ['I picked the ' + N.s + ' for my room.', 'I’m choosing everything one bottle at a time.', 'I look at how it feels, how long it lasts, and who it’s for.', 'What should I pick next?'])
+        : K.length > 1 ? ['I kept ' + (W[K.length] || 'several').toLowerCase() + ' ' + N.p + '. Here’s the math.', both ? 'One is ' + M.cents(ca) + ' a facial. Another is ' + M.cents(cb) + '.' : 'I counted how many facials are in each bottle.', 'The price on the bottle doesn’t tell you that.', end]
+        : both ? [ca < cb && pa > pb ? 'The ' + M.usd(pa) + ' bottle costs less than the ' + M.usd(pb) + ' one.' : ca > cb + 0.005 ? 'The cheaper one didn’t win.' : 'I did the math on two ' + N.p + '.', 'I figured out what each facial really uses.', M.cents(ca) + ' a facial, or ' + M.cents(cb) + ' a facial.', end]
+        : [n ? 'One bottle. About ' + n + ' facials.' : 'I’m pricing my first ' + N.s + '.', ca !== null ? 'That’s ' + M.cents(ca) + ' each time.' : 'I’m asking for the price and the size.', 'The price on the bottle doesn’t tell you that.', end];
+      img = k0 === 'cleanser' ? D.LESSONS.use.img : D.LESSONS.why.img;
+      return { t: ls[0], img: img, two: K.concat(O).slice(0, 3).map(function (i) { return { brand: i.brand || '', brandName: i.brandName || '', name: i.name, category: i.category, tags: i.tags || [], quantity: sizeOf(i) }; }),
+        slides: ls.map(function (x, k) { return { x: x, c: k % 2 ? '' : 'p', b: k === 0 || k === 3 }; }), lines: ls, shots: ['Hold up what you picked', 'Put it where it will live', 'Squeeze some into your hand', 'Point to your favorite'],
+        cap: clients ? ls[0] + '\n\nI’m choosing what goes in my treatment room, one bottle at a time.\n\n' + (k0 === 'cleanser' ? 'What does your skin like best: gel, cream or oil?' : 'What would you want to know before a facial?')
+          : ls[0] + '\n\nI look at the price, the size, and how much one facial uses (I counted ' + mlFor(k0) + ' ml). That’s how I’m choosing.\n\nWhat’s the last thing you did the math on?' };
+    }
+    ls = D.EIN.lines.concat(bold ? 'If a site wants money for it, leave.' : 'One small thing at a time. That’s how I’m building this.'); img = D.LESSONS.ein.img;
+    return { t: ls[0], img: img, two: [], slides: ls.map(function (x, k) { return { x: x, c: k === 0 ? 'ph' : k % 2 ? '' : 'p' }; }), lines: ls, shots: ['Sit at your desk', 'Talk like you’re telling a friend', 'Show IRS.gov on your screen', 'Close your notebook'], cap: ls.join('\n\n') };
+  }
+  function seconds() { return Math.max(6, Math.round(draft.lines.join(' ').split(/\s+/).length / 2.4)); }
+  function beat(text) { return Math.max(8, Math.round(String(text).split(/\s+/).length / 2.4 * 4)); }
+  function postStep(back, same) {
+    var x = draft, name = H().guide().practiceName || '', clients = cur === 'use' && aud === 'Future clients';
+    var top = (cur === 'use' ? '<div class="bp-chips" role="group" aria-label="Who it’s for">' + ['Future clients', 'People building too'].map(function (v) { return '<button type="button" data-bp="aud" data-id="' + v + '" aria-pressed="' + (aud === v) + '">For ' + v.toLowerCase() + '</button>'; }).join('') + '</div>' : '') +
+      '<div class="bp-tabs fl-segments">' + [['car', 'Carousel'], ['reel', 'Reel'], ['cap', 'Caption']].map(function (v) { return '<button type="button" data-bp="as" data-id="' + v[0] + '" aria-pressed="' + (viewAs === v[0]) + '">' + v[1] + '</button>'; }).join('') + '</div>';
+    var body = viewAs === 'car' ? '<div class="bp-car">' + x.slides.map(function (s, k) {
+      return '<div class="bp-slide ' + (s.c === 'p' ? 'is-plum' : s.c === 'ph' ? 'is-photo' : '') + '"' + (s.c === 'ph' ? ' style="background-image:url(' + x.img + ')"' : '') + '><div class="bp-tx" contenteditable="true" role="textbox" aria-label="Words on slide ' + (k + 1) + '" data-bp-slide="' + k + '">' + esc(s.x) + '</div>' +
+        (s.b && x.two.length ? '<div class="bp-bb">' + x.two.map(bottle).join('') + '</div>' : '') + '<div class="bp-ft"><span>' + esc(name) + '</span><span>' + (k + 1) + ' of ' + x.slides.length + '</span></div></div>';
+    }).join('') + '</div>' : viewAs === 'reel' ? reel() + link('Play it · about ' + seconds() + ' seconds', 'data-bp="play" id="bp-pb"') +
+      '<div class="bp-card fl-card"><h3>What to film</h3>' + x.shots.map(function (s, k) { return '<div class="bp-ln"><span>' + (k + 1) + '</span><p><b>' + s + '</b><small>“' + esc(x.lines[k] || '') + '”</small></p></div>'; }).join('') + '</div>'
+      : '<textarea class="bp-input" id="bp-cap" rows="11" aria-label="Caption">' + esc(x.cap) + '</textarea>';
+    page((reopened ? '<button type="button" class="bp-back" data-bp="leave" aria-label="Close">‹</button>' : backBar()) + '<h1>' + { why: 'We wrote your why.', use: 'We made your post.', ein: 'We wrote your voiceover.' }[cur] + '</h1><p class="bp-m">' +
+      (clients ? 'Your costs and the brand names stay private.' : cur === 'why' ? 'Change any words. It becomes your first post in Module 18.' : 'Built from your answers. Change any words.') + '</p>' + top + body +
+      '<p class="bp-k bp-gap">How should it sound?</p><div class="bp-chips">' + ['Warm', 'Bold'].map(function (v) { return '<button type="button" data-bp="tone" data-id="' + v + '" aria-pressed="' + (tone === v) + '">' + v + '</button>'; }).join('') + '</div>',
+      btn(reopened ? 'Done' : 'I like it', reopened ? 'data-bp="leave"' : 'data-bp="next"') + link('Copy the words', 'data-bp="copy-post"'), false, back, same);
+  }
+  function reel() {
+    return '<div class="bp-phone" style="background-image:url(' + draft.img + ')"><div class="bp-ticks">' + draft.lines.map(function (_, k) { return '<i class="' + (k <= tick ? 'is-on' : '') + '"></i>'; }).join('') + '</div><div class="bp-cp" id="bp-cp" aria-live="polite">' + esc(draft.lines[tick]) + '</div></div>';
+  }
+  /* Read lines on a clock, one at a time: the Reel preview and the challenge's practice run share it. */
+  function run(list, done) {
+    stopTimer(); playing = true; tick = 0;
+    var show = function () { var cp = q('#bp-cp'); if (cp) cp.textContent = list[tick]; now().querySelectorAll('.bp-ticks i').forEach(function (x, k) { x.classList.toggle('is-on', k <= tick); }); };
+    show();
+    var left = beat(list[tick]);
+    timer = w.setInterval(function () {
+      if (!alive()) return stopTimer();
+      if (--left > 0) return;
+      if (++tick >= list.length) { tick = list.length - 1; stopTimer(); return done(); }
+      show(); left = beat(list[tick]);
+    }, 250);
+  }
+  function savePost() { if (draft) { S().content[cur] = draft; keep(); } }
+
+  /* ---------- the confidence challenge: her words, a place to practice, and her own camera ---------- */
+  function challengeStep(back) {
+    var l = D.LESSONS[cur], title = D.moduleAt(l.n)[1], photo = cur === 'time', done = chalDone(cur), name = H().firstName();
+    var roleLine = { Student: 'I’m still in school.', Esthetician: 'I’m an esthetician.', 'Registered nurse': 'I’m a registered nurse.', 'Nurse practitioner': 'I’m a nurse practitioner.', Injector: 'I’m an injector.', Physician: 'I’m a physician.', 'Physician assistant': 'I’m a physician assistant.' }[A('pro')] || 'I’m just getting started.';
+    lines = cur === 'intro' ? [name ? 'Hi, I’m ' + name + '.' : 'Hi.', roleLine, 'One day I want my own business.', 'Today I’m starting.'] :
+      cur === 'lic' ? ['Today I learned something about my license.', 'What I can offer depends on my state.', 'So I’m asking my board, in writing.'] : photo ? [] : (draft || (draft = make())).lines;
+    chalMode = done ? S().chal[cur].m : photo ? 'photo' : cur === 'ein' || A('cam') === 'I’d rather not' ? 'voice' : 'video';
+    tick = 0;
+    page(backBar() + '<p class="bp-k">Confidence challenge ' + l.n + ' of ' + D.TOTAL + '</p><h1>' + title + '</h1><p class="bp-m">' + D.HOW[cur] + '</p>' +
+      (photo ? '' : '<div class="bp-tabs fl-segments" id="bp-modes">' + [['video', 'On camera'], ['voice', 'Voice only']].map(function (v) { return '<button type="button" data-bp="chal-mode" data-id="' + v[0] + '" aria-pressed="' + (chalMode === v[0]) + '">' + v[1] + '</button>'; }).join('') + '</div>') +
+      '<div class="bp-phone is-me" id="bp-frame"><div class="bp-ticks">' + lines.map(function (_, k) { return '<i class="' + (k ? '' : 'is-on') + '"></i>'; }).join('') + '</div><div id="bp-mid">' + midArt(chalMode) + '</div><div class="bp-cp" id="bp-cp" aria-live="polite">' + esc(lines[0] || '') + '</div></div>' +
+      '<ol class="bp-how"><li>' + (photo ? 'Open your phone’s camera.' : 'Practice your lines here, once.') + '</li><li>' + (photo ? 'Take the photo. Keep it.' : 'Record it with your phone’s own ' + '<span id="bp-tool">' + toolWord(chalMode) + '</span>. Keep it.') + '</li><li>Come back and tap I did it.</li></ol>' +
+      '<p class="bp-m bp-center" id="bp-priv">Private. It stays on your phone. This app doesn’t record or keep it.</p>', ' ', true, back);
+    chalFoot();
+  }
+  function toolWord(m) { return m === 'voice' ? 'voice recorder' : 'camera'; }
+  function midArt(m) {
+    return m === 'voice' ? '<div class="bp-wave">' + new Array(10).join('<i></i>') + '</div>' :
+      m === 'photo' ? '<svg class="bp-sil is-photo" width="96" height="80" viewBox="0 0 96 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path d="M8 22h18l6-10h32l6 10h18v50H8z"/><circle cx="48" cy="45" r="15"/></svg>' :
+      '<svg class="bp-sil" width="120" height="130" viewBox="0 0 120 130" aria-hidden="true"><circle cx="60" cy="42" r="26" fill="currentColor"/><path d="M12 130c0-30 22-46 48-46s48 16 48 46z" fill="currentColor"/></svg>';
+  }
+  function chalFoot() {
+    var done = chalDone(cur), photo = cur === 'time', last = idx === flow().length - 1;
+    if (done) {
+      var priv = q('#bp-priv'); if (priv) priv.textContent = 'Done on ' + niceDate(S().chal[cur].on) + '. Keep the file. You’ll want it on Day 90.';
+      return foot(btn(last ? 'Finish' : 'Keep going', 'data-bp="next"') + (photo ? '' : link('Practice again', 'data-bp="practice"')));
+    }
+    foot(btn('I did it', 'data-bp="chal-done"') + '<div class="bp-two">' + (photo ? '' : link('Practice my lines', 'data-bp="practice"')) + link('I’ll do it later', 'data-bp="chal-later"') + '</div>');
+  }
+  function practice() {
+    if (!lines.length) return;
+    var frame = q('#bp-frame'); frame.classList.add('is-on');
+    foot(btn('Stop', 'data-bp="practice-stop"'));
+    run(lines, function () { frame.classList.remove('is-on'); chalFoot(); });
+  }
+
+  /* ---------- a module is finished ---------- */
+  function finish() {
+    var s = S(), l = D.LESSONS[cur], first = cur === 'intro';
+    savePost();
+    if (s.done.indexOf(cur) < 0) s.done.push(cur);
+    var nx = nextLesson(); s.open = nx ? D.phaseOf(D.LESSONS[nx].n) : s.open; keep();
+    segs(1, 1);
+    page('<div class="bp-finish"><img src="/images/ember/default.svg" alt="" width="130" height="130"><p class="bp-k">Module ' + pad(l.n) + ' of ' + D.TOTAL + '</p><h1>' + D.DONE[cur] + '</h1><p>' + (chalDone(cur) ? 'Your challenge is done. Keep that file safe.' : 'Your challenge waits for you. No rush.') + '</p></div>',
+      btn(first ? 'See my first module' : nx ? 'What’s next' : 'See My Path', 'data-bp="leave" data-id="' + (first || nx ? 'ready' : 'path') + '"') + (first ? '' : link('See My Business', 'data-bp="leave" data-id="business"')), true);
+  }
+  function coach(k) {
+    var p = D.PHASES[k], made = S().done.filter(function (id) { return D.phaseOf(D.LESSONS[id].n) === k; });
+    H().openSheet('Coaching checkpoint', '<div class="bp-sheet"><p class="bp-k">End of phase ' + (k + 1) + ' · With coaching</p><h2>Your coaching checkpoint</h2><p>' + p.cp + '</p>' +
+      '<div class="bp-card fl-card"><h3>What you could bring</h3>' + (made.length ? made.map(function (id) { return '<div class="bp-ln"><span>✓</span><p>' + D.MADE[id] + '</p></div>'; }).join('') : '<p class="bp-m">Finish a module in this phase and it shows up here.</p>') + '</div>' +
+      '<div class="bp-card fl-card"><b>Always private</b><p class="bp-m">Nothing in this app is sent to Luis. You choose what to show on the call.</p></div>' +
+      '<a class="bp-btn fl-primary" href="/pricing">See coaching with Luis</a></div>');
+  }
+  function copy(text, said) {
+    var h = H(), ok = function () { h.toast(said || 'Copied'); };
+    if (w.navigator.clipboard && w.navigator.clipboard.writeText) w.navigator.clipboard.writeText(text).then(ok, function () { h.toast('Select the words and copy them.'); });
+    else h.toast('Select the words and copy them.');
+  }
+
+  /* =====================================================================================
+     HER TAPS AND TYPING
+     ===================================================================================== */
+  var TAP = {
+    start: function () { startQuestions(0); },
+    checkin: function (b) { startQuestions(+b.dataset.id); },
+    lesson: function (b) { var id = b.dataset.id; if (id === 'intro' && !S().startedOn) return startQuestions(0); lesson(id, false); },
+    phase: function (b) { var k = +b.dataset.id, s = S(); s.open = s.open === k ? -1 : k; keep(); H().refresh(); },
+    coach: function (b) { coach(+b.dataset.id); },
+    'open-post': function (b) { cur = b.dataset.id; draft = JSON.parse(JSON.stringify(S().content[cur])); viewAs = 'car'; tick = 0; reopened = true; shelfCache = null; open('My Content'); segs(1, 1); postStep(); },
+    answer: function (b) {
+      var q = qList[qAt]; S().A[q.k] = q.o[+b.dataset.id]; keep();
+      b.parentNode.querySelectorAll('.bp-opt').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      w.setTimeout(function () { if (!alive() || cur !== 'ask') return; if (qAt < qList.length - 1) { qAt++; ask(); } else afterQuestions(); }, 180);
+    },
+    'pick-answer': function (b) {
+      var s = S(), at = idx, was = cur; s.ans[b.dataset.key] = b.dataset.val; if (b.dataset.key === 'hr') delete s.ans.clock; if (b.dataset.key === 'svc' || b.dataset.key === 'lic') delete s.ans.mail; keep(); draft = null;
+      b.parentNode.querySelectorAll('.bp-opt').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      w.setTimeout(function () { if (alive() && cur === was && idx === at) next(); }, 180);
+    },
+    next: function () { if (flow()[idx] === 'post') savePost(); next(); },
+    prev: prev,
+    leave: function (b) { closeTo(b.dataset.id || ''); },
+    'no-detail': function () { S().ans.det = ''; keep(); draft = null; next(); },
+    calendar: function () { H().saveFile(calendarFile(), 'text/calendar', 'my-20-minutes.ics'); madeFile = true; foot(heldFoot()); H().toast('Open the file to add it to your calendar.'); },
+    'copy-mail': function () { copy(S().ans.mail, 'Email copied'); },
+    chip: function (b) { term = term === b.dataset.id ? '' : b.dataset.id; findStep(false, true); },
+    pick: function (b) {
+      var id = b.dataset.id, P = pk(), at = P.indexOf(id);
+      if (at >= 0) P.splice(at, 1); else { if (P.length > 3) P.pop(); P.push(id); }
+      var main = q('.bp-main'), y = main ? main.scrollTop : 0; listProducts(); if (main) main.scrollTop = y;
+    },
+    'skip-cat': function () { var n = CATS[CATS.indexOf(cat) + 1]; if (n && !keptIn(n).length) { cat = n; term = ''; findStep(); } else go('added'); },
+    cat: function (b) { cat = b.dataset.id; term = ''; go('find'); },
+    'keep-one': function (b) { var id = b.dataset.id, at = keepSel.indexOf(id); if (at >= 0) keepSel.splice(at, 1); else keepSel.push(id); keepFoot(); },
+    kept: function () { if (keepSel.length > 1) howUse(); else keepIt('one'); },
+    'un-how': function () { compareStep(true); },
+    how: function (b) { keepIt(b.dataset.id); },
+    'add-own': addOwn,
+    'un-add': function () { own = null; findStep(true); },
+    'add-ok': saveOwn,
+    unit: function (b) { own.unit = b.dataset.id; b.parentNode.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); },
+    as: function (b) { tick = 0; viewAs = b.dataset.id; postStep(false, true); },
+    tone: function (b) { tick = 0; tone = b.dataset.id; draft = make(); if (reopened) savePost(); postStep(false, true); },
+    aud: function (b) { tick = 0; aud = b.dataset.id; draft = make(); if (reopened) savePost(); postStep(false, true); },
+    play: function () {
+      var pb = q('#bp-pb');
+      if (playing) { stopTimer(); pb.textContent = 'Play again'; return; }
+      pb.textContent = 'Stop'; run(draft.lines, function () { pb.textContent = 'Play again'; });
+    },
+    'copy-post': function () { copy(viewAs === 'cap' ? draft.cap : draft.lines.join('\n\n'), 'Words copied'); },
+    'chal-mode': function (b) { chalMode = b.dataset.id; b.parentNode.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); q('#bp-mid').innerHTML = midArt(chalMode); q('#bp-tool').textContent = toolWord(chalMode); },
+    practice: practice,
+    'practice-stop': function () { stopTimer(); q('#bp-frame').classList.remove('is-on'); chalFoot(); },
+    'chal-done': function () { S().chal[cur] = { m: chalMode, on: H().today() }; keep(); var m = q('#bp-modes'); if (m) m.hidden = true; chalFoot(); },
+    'chal-later': function () { if (!S().chal[cur]) { S().chal[cur] = 'later'; keep(); } next(); }
+  };
+  if (on) {
+    d.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-bp]');
+      if (!b || b.disabled || !TAP[b.dataset.bp]) return;
+      if (b.closest('.bp-flow') && b.closest('.bp-flow') !== layer) return;
+      TAP[b.dataset.bp](b);
+    });
+    d.addEventListener('input', function (e) {
+      var t = e.target, s = S();
+      if (!t.closest || !t.closest('.bp-flow')) return;
+      if (t.dataset.bpOwn) {
+        own[t.dataset.bpOwn] = /price|size/.test(t.dataset.bpOwn) ? t.value.replace(/[^0-9.]/g, '') : t.value;
+        if (t.dataset.bpOwn === 'name') q('#bp-oad').disabled = !own.name.trim();
+      } else if (t.id === 'bp-s') { term = t.value; listProducts(); now().querySelectorAll('[data-bp="chip"]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.id === term); }); }
+      else if (t.id === 'bp-ml') { s.ml[cat] = +t.value; keep(); calc(); }
+      else if (t.dataset.bpF) {
+        var v = s.vals[t.dataset.id] || (s.vals[t.dataset.id] = {}), clean = t.value.replace(/[^0-9.]/g, '');
+        v[t.dataset.bpF] = clean; if (t.dataset.bpF === 'z') v.u = t.dataset.unit || 'oz';
+        keep(); calc();
+      } else if (t.id === 'bp-det') { s.ans.det = t.value; keep(); }
+      else if (t.id === 'bp-clock') { s.ans.clock = t.value; keep(); }
+      else if (t.id === 'bp-mail') { s.ans.mail = t.value; keep(); var m = q('#bp-mailto'); if (m) m.href = mailto(); }
+      else if (t.id === 'bp-cap' && draft) { draft.cap = t.value; if (reopened) savePost(); }
+      else if (t.dataset.bpSlide !== undefined && draft) {
+        var text = t.textContent, k = +t.dataset.bpSlide;
+        draft.slides[k].x = draft.lines[k] = text; if (k === 0) draft.t = text;
+        if (reopened) savePost();
+      }
+    });
+    /* The dock: Today, My Path, My Business. The hidden fourth button keeps the app's own menu-tab code happy. */
+    var nav = $('.c-nav');
+    if (nav) {
+      nav.classList.add('bp-dock');
+      nav.innerHTML = '<span class="c-nav-pill" aria-hidden="true"></span>' +
+        '<button type="button" data-act="tab" data-v="ready" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3 4 4.5 6.5 4.5 9a4.5 4.5 0 0 1-9 0c0-2.5 1.5-5 4.5-9Z"/><path d="M8 21h8"/></svg><span>Today</span></button>' +
+        '<button type="button" data-act="tab" data-v="path"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20c0-4 12-4 12-8s-12-4-12-8"/><circle cx="6" cy="20" r="1.6"/><circle cx="6" cy="4" r="1.6"/></svg><span>My Path</span></button>' +
+        '<button type="button" data-act="tab" data-v="business"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3.5 13h17"/></svg><span>My Business</span></button>' +
+        '<button type="button" hidden data-act="tab" data-menu-slot data-v="myMenu"><svg viewBox="0 0 24 24" aria-hidden="true"></svg><span></span></button>';
+      d.documentElement.classList.add('bp-on');
+    }
+  }
+
+  w.MMProgram = { active: function () { return on; }, owns: owns, dock: dock, view: view, reset: reset, state: function () { return JSON.parse(JSON.stringify(S())); } };
+})(window);
