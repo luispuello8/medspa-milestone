@@ -16,6 +16,25 @@
   },
   "builds": [
     {
+      "build": 302,
+      "date": "2026-12-27",
+      "by": "Claude",
+      "engine": "1.8.62",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Monday blog approved for 9 PM",
+      "review": "founder",
+      "whatsNew": [
+        "You approved the Monday blog. It opens Monday, December 28 at 9 PM Eastern."
+      ],
+      "known": [
+        "The blog stays hidden until Monday 9 PM Eastern."
+      ],
+      "toTest": [
+        "On medspamilestone.com/luis, open the calendar on your phone."
+      ]
+    },
+    {
       "build": 301,
       "date": "2026-12-27",
       "by": "Claude",
