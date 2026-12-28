@@ -15,11 +15,14 @@
 
    HOW IT TALKS TO THE APP. Through the companion's host (window.MMCompanionHost), like every other screen file:
      - reads come from host.guide(), host.answers() and host.discover()
-     - it writes to her plan in three ways, all through host.change(): a product she keeps in Module 23, with the
+     - it writes to her plan in four ways, all through host.change(): a product she keeps in Module 23, with the
        engine's own G.collect() (her existing collection); the kind of space she leans toward in Module 06 and
        the look she leans toward in Module 10, each with the engine's own G.choose() on the plan's own decision
-       (the ones My Foundation and the Branding screen ask, so she is asked once); and her program itself, with
-       G.setProgram().
+       (the ones My Foundation and the Branding screen ask, so she is asked once); her working name in Module 11,
+       with the engine's own G.setBlank() on the plan's own practice name (the one My Menu shows); and her
+       program itself, with G.setProgram(). Module 12 writes nothing: it opens the app's own web address
+       sheet (MMConnected.openTaskSheet) with an idea typed in, as that sheet's own unsent draft
+       (host.domainDraft). The sheet saves her address, once.
      - the companion calls MMProgram.view() from render() for the three tabs 'ready', 'path' and 'business'.
 
    WHAT IT KEEPS, AND WHERE (Build 304, the founder's yes of December 28). Her program is in her plan, kept by the
@@ -267,7 +270,7 @@
      ===================================================================================== */
   var layer = null, cur = '', idx = 0, qAt = 0, qList = [], checkinDay = 0;
   var draft = null, viewAs = 'car', tone = 'Warm', aud = 'Future clients', tick = 0, timer = 0, playing = false, lines = [], chalMode = 'video', reopened = false;
-  var cat = 'cleanser', term = '', picks = {}, keepSel = [], own = null, shelfCache = null, madeFile = false;
+  var cat = 'cleanser', term = '', picks = {}, keepSel = [], own = null, shelfCache = null, madeFile = false, nameAt = -1, sheetTimer = 0;
 
   function open(label) {
     var h = H();
@@ -323,7 +326,7 @@
   /* ---------- a module, step by step ---------- */
   function flow() { return D.FLOW[cur].filter(function (name) { return !(name === 'l1' && licensed() && A('pro') !== 'Student'); }); }
   function lesson(id, sameLayer) {
-    cur = id; idx = 0; draft = S().content[id] ? JSON.parse(JSON.stringify(postOf(id))) : null; if (draft) { tone = draft.tone || tone; aud = draft.aud || aud; } viewAs = id === 'ein' || D.BROLL[id] ? 'reel' : 'car'; tick = 0; term = ''; reopened = false; madeFile = false; shelfCache = null;
+    cur = id; idx = 0; draft = S().content[id] ? JSON.parse(JSON.stringify(postOf(id))) : null; if (draft) { tone = draft.tone || tone; aud = draft.aud || aud; } viewAs = D.VOICE.indexOf(id) >= 0 || D.BROLL[id] ? 'reel' : 'car'; tick = 0; term = ''; reopened = false; madeFile = false; shelfCache = null; nameAt = -1;
     if (id === 'use') { cat = keptAll().length && nextCat() ? nextCat() : 'cleanser'; picks = {}; }
     if (!sameLayer || !alive()) open('Module ' + pad(D.LESSONS[id].n));
     step();
@@ -442,6 +445,13 @@
     b2: function (back) { pickMany('word', 'Pick three words for your brand.', 'Up to three. How should it feel to walk in?', D.PICKS.word1, back); },
     b3: function (back) { picsStep(back); },
     vis: function (back) { boardStep(back); },
+    /* Module 11: her name. */
+    k1: function (back) { choose('nstyle', 'What kind of name feels like you?', 'Pick one. It shapes the ideas we show.', D.PICKS.nstyle, back); },
+    names: function (back) { namesStep(back); },
+    tryon: function (back) { tryStep(back); },
+    /* Module 12: her name online. */
+    ideas: function (back) { ideasStep(back); },
+    own: function (back) { ownStep(back); },
     /* Module 32: the EIN. */
     e1: function (back) { choose('biz', 'Have you set up your business with your state?', 'For example, as an LLC.', D.PICKS.biz, back); },
     sheet: function (back) {
@@ -459,10 +469,10 @@
     post: function (back) { if (!draft) draft = make(); postStep(back); },
     chal: function (back) { challengeStep(back); },
     when: function (back) {
-      var early = D.phaseOf(D.LESSONS[cur].n) < 2, rows = D.WHEN[cur] || [];
+      var early = D.phaseOf(D.LESSONS[cur].n) < 2, rows = D.WHEN[cur] || [], wait = D.WAIT[cur] || ['Want to post it sooner?', 'Go for it. You can share your story before you open. Just don’t offer services yet.'];
       page(backBar() + '<h1>' + (early ? 'Don’t post this one yet.' : 'Post it when you’re ready.') + '</h1><p>' + (early ? 'It’s finished, and it’s safe. Your path brings it back at the right time.' : 'By this phase you’ve made your first post. This one can go out this week, or it can wait.') + '</p>' +
         '<div class="bp-ladder"><div class="is-on"><b>Today</b><small>Saved in My Content</small></div>' + rows.map(function (r) { return '<div><b>' + r[0] + '</b><small>' + r[1] + '</small></div>'; }).join('') + '</div>' +
-        (early ? '<div class="bp-card fl-card"><b>Want to post it sooner?</b><p class="bp-m">Go for it. You can share your story before you open. Just don’t offer services yet.</p></div>' : ''), btn('Save to My Content', 'data-bp="next"'), false, back);
+        (early ? '<div class="bp-card fl-card"><b>' + wait[0] + '</b><p class="bp-m">' + wait[1] + '</p></div>' : ''), btn('Save to My Content', 'data-bp="next"'), false, back);
     }
   };
 
@@ -823,6 +833,110 @@
     });
   }
 
+  /* ---------- Module 11: her name ----------
+     She types up to three names (her program's `words`: they stay on her device). She sees each one on her menu,
+     on a profile and on a sign. The one she taps as her working name goes in her plan's own practice name, with
+     the engine's own G.setBlank(): My Menu, her Field Kit and her posts already read it, so she types it once.
+     The app cannot check a name. The checks are the ones on her road's own step, read from the guide. */
+  var NAME_KEYS = ['nm1', 'nm2', 'nm3'];
+  function tidy(s) { return String(s || '').replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 60); }   // as the engine keeps a practice name
+  function planName() { try { return tidy(H().guide().practiceName); } catch (e) { return ''; } }
+  function myNames() { var a = S().ans; return NAME_KEYS.map(function (k) { return tidy(a[k]); }).filter(function (x, i, all) { return x && all.indexOf(x) === i; }); }
+  function stepOf(id) { return (H().knowledge.steps || []).find(function (x) { return x.id === id; }) || null; }
+  function asks(id) { var st = stepOf(id); return (st && st.assist && st.assist.asks) || []; }
+  function ticks(list) { return list.map(function (x) { return '<div class="bp-ln"><span>✓</span><p>' + esc(x) + '</p></div>'; }).join(''); }
+  /* A check that is hers to make: an open circle, never a tick, so nothing on the screen looks confirmed. */
+  function todo(list) { return list.map(function (x) { return '<div class="bp-ln is-todo"><span aria-hidden="true"></span><p>' + esc(x) + '</p></div>'; }).join(''); }
+  /* Starts for a name, made only from her own first name and the words she picked in Module 10. */
+  function starts() {
+    var kind = row(D.KIND, S().ans.nstyle) || D.KIND[0], me = tidy(H().firstName()), words = many('word'), what = skinFirst() ? 'Skin' : 'Aesthetics';
+    return kind[2].map(function (t, k) {
+      var word = words.length ? words[k % words.length] : '';
+      if ((t.indexOf('{me}') >= 0 && !me) || (t.indexOf('{word}') >= 0 && !word)) return '';
+      return t.replace('{me}', me).replace('{word}', word).replace('{do}', what);
+    }).filter(Boolean);
+  }
+  function namesStep(back) {
+    var a = S().ans, plan = planName(), kind = row(D.KIND, a.nstyle) || D.KIND[0], ideas = starts();
+    if (plan && !myNames().length) a.nm1 = plan;   // her plan already has a name: she starts from it, and is not asked again
+    page(backBar() + '<h1>Type the names you’re thinking about.</h1><p class="bp-m">' + (plan ? 'Your plan says: ' + esc(plan) + '. Keep it, or try others.' : 'Up to three. A bad idea is fine. It gets you to the good one.') + '</p>' +
+      NAME_KEYS.map(function (k, n) { return '<label class="bp-label">' + ['Name one', 'Name two', 'Name three'][n] + '<input class="bp-input" data-bp-n="' + k + '" maxlength="60" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="' + ['A name you like', 'Another one', 'One more'][n] + '" value="' + esc(a[k] || '') + '"></label>'; }).join('') +
+      '<div class="bp-card fl-card"><h3>' + kind[0] + '</h3><p>' + kind[1] + '</p>' +
+      (ideas.length ? '<p class="bp-k bp-gap">Starts, made from your own words</p><div class="bp-chips is-wrap">' + ideas.map(function (x) { return '<button type="button" data-bp="name-start" data-val="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div><p class="bp-m">Tap one to try it. Nobody has checked these.</p>' : '') + '</div>' +
+      '<p class="bp-m">Only you see these. They stay on your phone.</p>',
+      btn('See them on your things', 'data-bp="next" id="bp-named"', !myNames().length) + link('I don’t have a name yet', 'data-bp="next"'), false, back);
+  }
+  function tryStep(back, same) {
+    var names = myNames(), plan = planName(), b = boardOf();
+    var tests = '<div class="bp-card fl-card"><h3>Three quick tests</h3>' + D.TESTS.map(function (x, k) { return '<div class="bp-ln"><span>' + (k + 1) + '</span><p>' + x + '</p></div>'; }).join('') + '</div>';
+    var checks = '<div class="bp-card fl-card"><h3>Before you print it</h3><p class="bp-m">This app can’t check a name. These are yours to check.</p>' + todo(asks(D.NAME.step)) +
+      '<p class="bp-m">Check the name with your filing office. Ask about trade names and possible conflicts.</p><p class="bp-k bp-gap">Your path comes back to it here</p>' + D.NAME.later.map(pathRow).join('') + '</div>';
+    if (!names.length) return page(backBar() + '<h1>No name yet. That’s fine.</h1><p class="bp-m">Names show up in the car and in the shower. When one does, open this module again.</p>' + tests + checks, btn('Next', 'data-bp="next"'), false, back, same);
+    if (nameAt < 0 || nameAt >= names.length) nameAt = Math.max(0, names.indexOf(plan));
+    var name = names[nameAt], on = name === plan, bio = S().ans.leave ? messageOf().bio : 'Your one line goes here.';
+    var paint = b.look ? ' style="background:' + esc(b.colors[0]) + ';color:' + esc(b.colors[b.colors.length - 1]) + '"' : '';
+    var initials = name.split(' ').filter(function (x) { var c = x.charAt(0); return c.toLowerCase() !== c.toUpperCase() || /\d/.test(c); }).slice(0, 2).map(function (x) { return x.charAt(0).toUpperCase(); }).join('');
+    page(backBar() + '<h1>See it on your things.</h1><p class="bp-m">' + (names.length > 1 ? 'Tap a name to try it on.' : 'Here’s how it looks.') + '</p>' +
+      (names.length > 1 ? '<div class="bp-chips is-wrap" role="group" aria-label="Your names">' + names.map(function (x, k) { return '<button type="button" data-bp="name-at" data-id="' + k + '" aria-pressed="' + (k === nameAt) + '">' + esc(x) + '</button>'; }).join('') + '</div>' : '') +
+      '<div class="bp-try is-menu" id="bp-try"' + paint + '><small>Treatment menu</small><b>' + esc(name) + '</b></div>' +
+      '<div class="bp-try is-profile"><i>' + esc(initials) + '</i><span><b>' + esc(name) + '</b><small>' + bio + '</small></span></div>' +
+      '<div class="bp-try is-sign"><b>' + esc(name) + '</b>' + (b.words.length ? '<small>' + b.words.join(' · ') + '</small>' : '') + '</div>' +
+      '<p class="bp-m bp-center" id="bp-named-on">' + (on ? '✓ It’s your working name. It’s in your plan now.' : 'A working name only goes in your plan. You can change it any time.') + '</p>' + tests + checks,
+      on ? btn('Make it a post', 'data-bp="next"') : btn('Use it as my working name', 'data-bp="name-use"') + link('I’m still deciding', 'data-bp="next"'), false, back, same);
+  }
+
+  /* ---------- Module 12: her name online ----------
+     Ideas for a web address and a handle, made from her own name by spelling it in small letters. The app looks
+     nothing up and never says one is free: the lookup link and the checks are her road's own (the guide's). An
+     address idea opens the app's own web address sheet (My Workspace) with it typed in, so her address is
+     asked once and saved there, by that sheet. This module writes nothing to her plan. */
+  function spell(name) { var s = String(name || '').toLowerCase(); if (s.normalize) s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); return s.replace(/&/g, ' and ').replace(/[^a-z0-9 ]+/g, '').split(/\s+/).filter(Boolean); }
+  function onlineOf(name) {
+    var words = spell(name), one = words.join(''), what = skinFirst() ? 'skin' : 'studio', uniq = function (x, i, all) { return x && all.indexOf(x) === i; };
+    if (!one) return { web: [], at: [] };
+    return { web: [one, one.indexOf(what) < 0 ? one + what : '', one.indexOf('the') ? 'the' + one : ''].filter(uniq).filter(function (x) { return x.length < 60; }).map(function (x) { return x + D.WEB.end; }),
+      at: [one, words.length > 1 ? words.join('.') : one + '.' + what, words.length > 1 ? words.join('_') : ''].filter(uniq).filter(function (x) { return x.length <= 30; }).map(function (x) { return '@' + x; }) };
+  }
+  function webName() { return planName() || myNames()[0] || ''; }
+  function task(id) { try { return (H().guide().sheet.tasks || {})[id] || null; } catch (e) { return null; } }
+  function isDone(id) { var t = task(id); return !!t && t.state === 'done'; }
+  function webCan() { var ui = w.MMConnected, h = H(); try { return !!ui && !!ui.openTaskSheet && !!ui.domainAvailable && ui.domainAvailable(D.WEB.pick, h.guide()) && h.canWrite(); } catch (e) { return false; } }
+  function idea(x, act, say) { return '<button type="button" class="bp-idea" data-bp="' + act + '" data-val="' + esc(x) + '"><b>' + esc(x) + '</b><span>' + say + '</span></button>'; }
+  function onlineHtml(name) {
+    var o = onlineOf(name), pick = stepOf(D.WEB.pick), buy = stepOf(D.WEB.buy), picked = isDone(D.WEB.pick), bought = isDone(D.WEB.buy), open = webCan() && !picked;
+    if (!o.web.length) return '<p class="bp-empty">Type a name, and your ideas show up here.</p>';
+    return (picked && webCan() ? '<button type="button" class="bp-row fl-card" data-bp="web-open"><span><b>✓ ' + (bought ? 'Your web address is yours' : 'You picked your web address') + '</b><small>' + (bought || !buy ? 'It’s in your plan. Tap to see it.' : 'Next in your plan: ' + esc(lower(buy.title)) + '.') + '</small></span><span aria-hidden="true">›</span></button>' : '') +
+      '<div class="bp-card fl-card"><h3>Web address ideas</h3>' + o.web.map(function (x) { return open ? idea(x, 'web-try', 'Try it ›') : idea(x, 'copy-idea', 'Copy'); }).join('') +
+      (open ? '<p class="bp-m">Tap one. The step in your plan opens with it typed in.</p>' : '') + '<p class="bp-k bp-gap">What to look for</p>' + todo(asks(D.WEB.pick)) + '</div>' +
+      '<div class="bp-card fl-card"><h3>Handle ideas</h3>' + o.at.map(function (x) { return idea(x, 'copy-idea', 'Copy'); }).join('') + '<p class="bp-m">A handle is your name on social media. The same one on every app makes you easy to find.</p></div>' +
+      '<div class="bp-card fl-card"><h3>You look them up</h3><p>This app doesn’t look anything up. A lookup can’t promise a name is free. The company you buy it from tells you for sure.</p>' +
+      (pick && pick.link ? '<a class="bp-src" href="' + esc(pick.link) + '" target="_blank" rel="noopener">' + esc(pick.linkLabel || 'Look up a web address') + '</a>' : '') +
+      '<p class="bp-m">For a handle, search it in the app. You know for sure when you make the account.</p></div>';
+  }
+  function ideasStep(back, same) {
+    var plan = planName(), name = webName();
+    page(backBar() + '<h1>Your name, online.</h1><p class="bp-m">' + (plan ? 'Made from “' + esc(plan) + '”, the name in your plan.' : 'Made from your name. Type one to try.') + ' Nobody has looked these up.</p>' +
+      (plan ? '' : '<label class="bp-label">A name to try<input class="bp-input" data-bp-n="nm1" maxlength="60" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Your business name" value="' + esc(name) + '"></label>') +
+      '<div id="bp-online">' + onlineHtml(name) + '</div>', btn('Next', 'data-bp="next"'), false, back, same);
+  }
+  function ownStep(back) {
+    var buy = stepOf(D.WEB.buy), rule = asks(D.WEB.buy)[0];
+    page(backBar() + '<h1>Make every account yours.</h1><p class="bp-m">Your web address, your email, your profiles. Online, they are your business.</p>' +
+      (rule ? '<div class="bp-card fl-card"><h3>The rule</h3><p class="bp-say">' + esc(rule) + '.</p>' + (buy && buy.why ? '<p>' + esc(buy.why) + '</p>' : '') + '</div>' : '') +
+      '<div class="bp-card fl-card"><h3>When someone helps you</h3>' + ticks(D.HELP) + '</div>' +
+      '<div class="bp-card fl-card"><p class="bp-k">Your path sets up each account here</p>' + D.WEB.later.map(pathRow).join('') + '</div>', btn('Now your first voiceover', 'data-bp="next"'), false, back);
+  }
+  /* One of her plan's own sheets, opened over the module. When it closes, the step is drawn again from her plan. */
+  function openPlanSheet(id) {
+    var sheet = w.MMConnected.openTaskSheet(id);
+    w.clearInterval(sheetTimer);
+    sheetTimer = w.setInterval(function () {
+      if (sheet && sheet.isConnected) return;
+      w.clearInterval(sheetTimer);
+      if (alive() && cur === 'web' && flow()[idx] === 'ideas') ideasStep(false, true);
+    }, 300);
+  }
+
   /* A post of plain lines: a photo first, then plum and cream in turn. One thing to film for each line. */
   function asPost(ls, img, shots, cap) {
     return { t: ls[0], img: img, two: [], slides: ls.map(function (x, k) { return { x: x, c: k === 0 ? 'ph' : k % 2 ? '' : 'p' }; }), lines: ls, shots: shots.slice(0, ls.length), cap: cap };
@@ -893,6 +1007,18 @@
         ['I made a board, so every choice after this is easier.', bold ? 'Would you walk in?' : 'Does this feel like a place you’d walk into?']);
       return asPost(ls, bd.pics.length ? bd.pics[0][1] : D.LESSONS.board.img, ['Film your board on your screen', 'Show one real thing in your colors', 'Show a towel, a candle or a plant', 'Show your hands putting something in place', 'Look at the camera and ask'], ls.join('\n\n'));
     }
+    if (cur === 'name') {
+      var mine = myNames(), kept = planName(), fav = mine.indexOf(kept) >= 0 ? kept : '', dot = function (x) { return x + (/[.!?]$/.test(x) ? '' : '.'); };
+      var test = 'My test: easy to say, easy to spell.', face = 'Look right at the camera', ask = 'Look at the camera and ask', paper = 'Write it on paper and hold it up';
+      if (!mine.length) return asPost(ls = ['I’m naming my business.', 'I don’t have the name yet.', test, bold ? 'What would you call it?' : 'What would you call a place like mine?'], D.LESSONS.name.img, [face, 'Show a blank page', 'Show your pen on the page', ask], ls.join('\n\n'));
+      if (mine.length === 1) return asPost(ls = [bold ? 'My business has a name.' : 'I’m naming my business.', dot('Right now I’m calling it ' + mine[0]), test, bold ? 'Would you remember it?' : 'Say it out loud. Would you remember it?'], D.LESSONS.name.img, [face, paper, 'Say it out loud', ask], ls.join('\n\n'));
+      ls = [bold ? 'I’m naming my business. Help me pick.' : 'I’m naming my business.'].concat(mine.map(function (x, k) { return dot(['One', 'Two', 'Three'][k] + ': ' + x); }), fav ? [dot('The one I keep coming back to: ' + fav)] : [], [test, bold ? 'Which one would you book?' : 'Which one would you pick?']);
+      return asPost(ls, D.LESSONS.name.img, [face].concat(mine.map(function () { return paper; }), fav ? ['Circle your favorite'] : [], ['Say each one out loud', ask]), ls.join('\n\n'));
+    }
+    if (cur === 'web') {
+      ls = [bold ? 'Before I print one card, I’m looking up my name online.' : 'Today I’m looking up my business name online.', 'A web address is what people type to find you.', 'A handle is your name on social media.', 'I want the same name in both places.', 'And every account in my own name, with my own login.', bold ? 'I keep the keys.' : 'One small thing at a time. That’s how I’m building this.'];
+      return asPost(ls, D.LESSONS.web.img, ['Your hands, typing', 'Your screen, from the side', 'Your phone in your hand', 'Your notebook, with names on it', 'Your hand, closing the laptop', 'Your coffee, and a deep breath'], ls.join('\n\n'));
+    }
     ls = D.EIN.lines.concat(bold ? 'If a site wants money for it, leave.' : 'One small thing at a time. That’s how I’m building this.');
     return asPost(ls, D.LESSONS.ein.img, ['Sit at your desk', 'Talk like you’re telling a friend', 'Show IRS.gov on your screen', 'Close your notebook'], ls.join('\n\n'));
   }
@@ -943,7 +1069,7 @@
       cur === 'client' ? ['I want to help ' + person.one + '.', person.want, voice('What I’d tell {them}: ', person.she) + lower(person.stop[2])] :
       clips ? clips.map(function (x, k) { return 'Clip ' + (k + 1) + '. ' + x; }) :
       photo ? [] : (draft || (draft = make())).lines;
-    chalMode = done ? S().chal[cur].m : photo ? 'photo' : clips ? 'video' : cur === 'ein' || A('cam') === 'I’d rather not' ? 'voice' : 'video';
+    chalMode = done ? S().chal[cur].m : photo ? 'photo' : clips ? 'video' : D.VOICE.indexOf(cur) >= 0 || A('cam') === 'I’d rather not' ? 'voice' : 'video';
     tick = 0;
     page(backBar() + '<p class="bp-k">Confidence challenge ' + l.n + ' of ' + D.TOTAL + '</p><h1>' + title + '</h1><p class="bp-m">' + D.HOW[cur] + (cur === 'self' ? ' Your path comes back to it in Module ' + pad(fear[2]) + '.' : '') + '</p>' +
       (photo || clips ? '' : '<div class="bp-tabs fl-segments" id="bp-modes">' + [['video', 'On camera'], ['voice', 'Voice only']].map(function (v) { return '<button type="button" data-bp="chal-mode" data-id="' + v[0] + '" aria-pressed="' + (chalMode === v[0]) + '">' + v[1] + '</button>'; }).join('') + '</div>') +
@@ -1046,6 +1172,32 @@
       });
     },
     'copy-line': function () { var m = messageOf(); copy(m.line + ' ' + m.diff[1], 'Line copied'); },
+    /* Module 11: a start she taps goes in the first empty box. */
+    'name-start': function (b) {
+      var a = S().ans, k = NAME_KEYS.find(function (x) { return !tidy(a[x]); });
+      if (!k) return H().toast('Three is plenty. Clear one to try another.');
+      a[k] = b.dataset.val; keep(); draft = null; nameAt = -1;
+      var box = q('[data-bp-n="' + k + '"]'), named = q('#bp-named'); if (box) box.value = a[k]; if (named) named.disabled = false;
+    },
+    'name-at': function (b) { nameAt = +b.dataset.id; tryStep(false, true); },
+    /* Module 11: her working name goes in her plan's own practice name, the one My Menu shows. */
+    'name-use': function () {
+      var h = H(), name = myNames()[nameAt];
+      if (!name || !h.canWrite()) return;
+      flush();
+      h.change(function (plan) { return h.G.setBlank(plan, h.knowledge, D.NAME.blank, name); }, true);
+      draft = null; tryStep(false, true);
+    },
+    /* Module 12: an address idea opens the app's own web address sheet with it typed in. That sheet saves it. */
+    'web-try': function (b) {
+      var h = H(), was = webCan() ? h.domainDraft() : null;
+      if (!webCan()) return;
+      flush();   // a name she just typed is saved before the sheet opens
+      if (!was || was.stage === 'name') h.domainDraft({ stage: 'name', name: b.dataset.val });
+      openPlanSheet(D.WEB.pick);
+    },
+    'web-open': function () { flush(); if (webCan()) openPlanSheet(isDone(D.WEB.pick) && !isDone(D.WEB.buy) ? D.WEB.buy : D.WEB.pick); },
+    'copy-idea': function (b) { copy(b.dataset.val, 'Copied'); },
     next: function () { if (flow()[idx] === 'post') savePost(); next(); },
     prev: prev,
     leave: function (b) { closeTo(b.dataset.id || ''); },
@@ -1106,6 +1258,12 @@
         var price = t.value.replace(/[^0-9.]/g, '');
         if (price) s.ans[t.dataset.bpM] = price; else delete s.ans[t.dataset.bpM];
         keep(true); draft = null;
+      } else if (t.dataset.bpN) {
+        if (t.value.trim()) s.ans[t.dataset.bpN] = t.value.slice(0, 60); else delete s.ans[t.dataset.bpN];
+        keep(true); draft = null; nameAt = -1;
+        var named = q('#bp-named'), online = q('#bp-online');
+        if (named) named.disabled = !myNames().length;
+        if (online) online.innerHTML = onlineHtml(webName());
       } else if (t.id === 'bp-det') { s.ans.det = t.value; keep(true); }
       else if (t.id === 'bp-clock') { s.ans.clock = t.value; keep(true); }
       else if (t.id === 'bp-mail') { s.ans.mail = t.value; keep(true); var m = q('#bp-mailto'); if (m) m.href = mailto(); }

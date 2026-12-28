@@ -82,10 +82,12 @@
     client: { n: 8, t: 'Picture the person you’re for', m: 6, img: '/images/items/linens.webp', get: 'Your client card, and the words for who you help', hook: 'You can’t talk to everyone. Start with one person.', sub: 'Four taps. We’ll put them on a card for you.', video: '' },
     story: { n: 9, t: 'Say what you do in one line', m: 6, img: '/images/ember/welcome-staircase.webp', get: 'Your one line, and your founder story', hook: 'One clear line beats ten clever ones.', sub: 'Two taps. We’ll write your line and your story from what you’ve told us.', video: '' },
     board: { n: 10, t: 'Find your look and feel', m: 6, img: '/images/candle-01/illustrations/facial.webp', get: 'Your vision board: your colors, your words and your pictures', hook: 'Before the logo, find the feeling.', sub: 'Three taps. We’ll build your board.', video: '' },
+    name: { n: 11, t: 'Try a name on', m: 6, img: '/images/candle-01/illustrations/skincare.webp', get: 'Your name on your menu, and a post that asks people to help you pick', hook: 'A good name is easy to say and easy to spell.', sub: 'Type a name or two. We’ll show you how each one looks.', video: '' },
+    web: { n: 12, t: 'Line up your name online', m: 6, img: '/images/hero-message-scene.webp', get: 'A web address and a handle to look up, and your first voiceover', hook: 'Get your name online before you print it anywhere.', sub: 'We’ll turn your name into a web address and a handle. You look them up.', video: '' },
     use: { n: 23, t: 'Build your facial, one bottle at a time', m: 8, img: '/images/candle-01/illustrations/cleanser.webp', get: 'How many facials are in each bottle, and what each one costs you', hook: 'A cheaper bottle can cost you more per facial.', sub: 'Keep one or keep several. We count the facials for you.', video: '' },
     ein: { n: 32, t: 'Know what an EIN is before you need one', m: 6, img: '/images/hero-message-scene.webp', get: 'Your EIN sheet, and a voiceover script', hook: 'It’s a tax number for your business. And it’s free.', sub: 'One tap. We’ll tell you what to have ready.', video: '' }
   };
-  var ORDER = ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'use', 'ein'];
+  var ORDER = ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'use', 'ein'];
 
   /* The steps of each module, in order. Every module ends with its confidence challenge. */
   var FLOW = {
@@ -99,6 +101,8 @@
     client: ['hook', 'c1', 'c2', 'c3', 'c4', 'meet', 'post', 'chal', 'when'],
     story: ['hook', 'p1', 'p2', 'line', 'post', 'chal', 'when'],
     board: ['hook', 'b1', 'b2', 'b3', 'vis', 'post', 'chal', 'when'],
+    name: ['hook', 'k1', 'names', 'tryon', 'post', 'chal', 'when'],
+    web: ['hook', 'ideas', 'own', 'post', 'chal', 'when'],
     use: ['hook', 'find', 'cmp', 'added', 'post', 'chal', 'when'],
     ein: ['hook', 'e1', 'sheet', 'post', 'chal', 'when']
   };
@@ -115,13 +119,15 @@
     client: 'Say it like you’re telling a friend about them.',
     story: 'It’s written. Now make it yours: read your story out loud, once.',
     board: 'Your board is made. Now find one real thing near you that matches it, and take its photo.',
+    name: 'Tell it like a story: the names you tried, and the one you keep coming back to.',
+    web: 'Your first voiceover. Your voice, no face. Read it like you’re telling a friend.',
     use: 'Say what surprised you, in your own words.',
     ein: 'Read it like you’re telling a friend. Your voice, no face.'
   };
   /* What the finished-module screen says. */
-  var DONE = { intro: 'Day 1 is done.', why: 'You know your why.', self: 'You named it.', model: 'You can picture it.', market: 'You’ve seen what’s out there.', client: 'You know who you’re for.', story: 'You have your story.', board: 'You can see it now.', use: 'You know your number.', lic: 'Your question is ready.', time: 'That time is yours.', ein: 'You know what an EIN is.' };
+  var DONE = { intro: 'Day 1 is done.', why: 'You know your why.', self: 'You named it.', model: 'You can picture it.', market: 'You’ve seen what’s out there.', client: 'You know who you’re for.', story: 'You have your story.', board: 'You can see it now.', name: 'It has a name to try.', web: 'You know what’s yours to own.', use: 'You know your number.', lic: 'Your question is ready.', time: 'That time is yours.', ein: 'You know what an EIN is.' };
   /* What each finished module is called on a coaching checkpoint and in My Content. */
-  var MADE = { intro: 'My private introduction', why: 'My why, in words', self: 'My strengths, and my first small step', model: 'The kind of space I picture', market: 'My market card', client: 'My client card', story: 'My one line and my founder story', board: 'My vision board', time: 'My weekly time', lic: 'My question for the board', use: 'My facial and what it costs', ein: 'My EIN voiceover' };
+  var MADE = { intro: 'My private introduction', why: 'My why, in words', self: 'My strengths, and my first small step', model: 'The kind of space I picture', market: 'My market card', client: 'My client card', story: 'My one line and my founder story', board: 'My vision board', name: 'My name ideas', web: 'My web address and handle ideas', time: 'My weekly time', lic: 'My question for the board', use: 'My facial and what it costs', ein: 'My EIN voiceover' };
 
   /* Module 02: her why. h: first line, warm then bold. b: the second line when she adds no detail. ph: an example detail. */
   var WHO = ['Teens with breakouts', 'Busy moms', 'Brides', 'People who’ve never had a facial', 'Women over 40'];
@@ -300,8 +306,39 @@
     ['Shelves in order', '/images/industry/supplies/storage-shelves.webp']
   ];
 
+  /* Module 11: her name. She types her own names: what she types stays on her device (her program's `words`). The
+     one she taps as her working name goes in her plan's own practice name, the one My Menu already shows.
+     Nothing here checks a name, and nothing says a name is free.
+     KIND   [what she taps, one plain tip, how a name of that kind can start]. A start is made only from words
+            that are already hers: {me} is her first name, {word} a word she picked in Module 10, {do} what she
+            does. A start that needs a word she does not have is left out. The screen says nobody checked them.
+     TESTS  three quick tests for a name.
+     NAME   step: the step on her road with the checks for a name (its words are read from the guide, never
+            retyped). blank: where her plan keeps her practice name. later: where her path comes back to it. */
+  var KIND = [
+    ['My own name', 'Your name is easy to remember, and it grows with you.', ['{do} by {me}', '{me} {do} Studio', 'Studio {me}']],
+    ['A feeling', 'Start from one of the words you picked for your brand.', ['{word} {do} Studio', 'The {word} Room', '{word} {do}']],
+    ['A place', 'A street, a neighborhood or a town tells people where to find you.', []],
+    ['Something from my story', 'A word only you would pick. Read your why again.', []]
+  ];
+  var TESTS = ['Say it out loud three times.', 'Spell it for a friend. Did they get it right?', 'Picture it on a sign. Would a stranger know what you do?'];
+  var NAME = { step: 'step:biz-name', blank: 'practice_name', later: [[12, 'm'], [31, 'm']] };
+
+  /* Module 12: her name online. The app looks nothing up, and nothing here says an address or a handle is free:
+     it makes ideas from her own name and sends her to look.
+     WEB    pick and buy: the two steps on her road (their words and their lookup link are read from the guide,
+            never retyped). The pick step opens in the app's own web address sheet, so her address is saved
+            once, by that sheet. end: how an address idea ends. later: where her path sets up each account.
+     HELP   what to hold on to when someone sets an account up for her.
+     VOICE  the modules whose post is a voiceover: the challenge starts on her voice.
+     WAIT   a module's own reason to wait before posting: [the question, the answer]. */
+  var WEB = { pick: 'step:domain-pick', buy: 'step:domain-buy', end: '.com', later: [[13, 'm'], [15, 'm'], [39, 'm'], [41, 'm']] };
+  var HELP = ['They sign in as you. They don’t open the account in their own name.', 'You keep the login. Change the password when the work is done.', 'A password never goes in a text or a note. Module 13 gives it a safe place.'];
+  var VOICE = ['ein', 'web'];
+  var WAIT = { name: ['Posting names?', 'Do Module 12 first, so the web address and the handle are in your name.'] };
+
   /* A post a module writes: [the headline over it, its name in My Content]. */
-  var POST = { why: ['We wrote your why.', 'My why'], self: ['We made your strengths card.', 'What I bring'], model: ['We wrote your post.', 'Where I’ll work'], market: ['We wrote your research post.', 'Research day'], client: ['We wrote your post.', 'Who I help'], story: ['We wrote your founder story.', 'My founder story'], board: ['We wrote your post.', 'My look'], use: ['We made your post.', 'Product post'], ein: ['We wrote your voiceover.', 'EIN voiceover'] };
+  var POST = { why: ['We wrote your why.', 'My why'], self: ['We made your strengths card.', 'What I bring'], model: ['We wrote your post.', 'Where I’ll work'], market: ['We wrote your research post.', 'Research day'], client: ['We wrote your post.', 'Who I help'], story: ['We wrote your founder story.', 'My founder story'], board: ['We wrote your post.', 'My look'], name: ['We wrote your naming post.', 'Help me pick a name'], web: ['We wrote your first voiceover.', 'My first voiceover'], use: ['We made your post.', 'Product post'], ein: ['We wrote your voiceover.', 'EIN voiceover'] };
   var first = function (list) { return list.map(function (x) { return x[0]; }); };
   /* The answers she taps inside a module, by the name the screens save them under. Her plan keeps the POSITION of
      the option she tapped (and the same for QUESTIONS above), so: add new options at the end of a list, and never
@@ -309,7 +346,7 @@
   var PICKS = { pull: Object.keys(WHY), who: WHO, day: DAYS, hr: HOURS.map(function (x) { return x[0]; }), lic: LICENSES, svc: ASK_ABOUT, biz: BIZ,
     good1: first(GOOD), good2: first(GOOD), good3: first(GOOD), hard: first(HARD), belief: first(BELIEF), afraid: first(AFRAID), room: first(ROOM),
     best: first(BEST), gap1: first(GAP), gap2: first(GAP), gap3: first(GAP), want: first(WANT), stop: first(STOP), where: first(WHERE),
-    diff: first(DIFF), leave: first(LEAVE), word1: WORDS, word2: WORDS, word3: WORDS, pic1: first(PICS), pic2: first(PICS), pic3: first(PICS) };
+    diff: first(DIFF), leave: first(LEAVE), word1: WORDS, word2: WORDS, word3: WORDS, pic1: first(PICS), pic2: first(PICS), pic3: first(PICS), nstyle: first(KIND) };
 
   /* Module 23: the facial, in the order she uses it. `ml` is an example amount for one facial, never a rule:
      she sets her own with the slider. `id` is the library's category. */
@@ -338,6 +375,8 @@
     client: [['Module 09 · Days 15 to 30', 'They go into your message and your founder story.'], ['Module 16 · Days 31 to 45', 'Your content ideas are written for them.'], ['Module 43 · Days 76 to 90', 'You go and meet them.']],
     story: [['Module 15 · Days 31 to 45', 'Your one line goes in your bio.'], ['Module 20 · Days 31 to 45', 'You learn hooks, and tell it shorter.'], ['Module 45 · Days 76 to 90', 'You say it when you introduce your business.']],
     board: [['Module 14 · Days 15 to 30', 'Your colors and fonts come from this board.'], ['Module 17 · Days 31 to 45', 'You take photos that match it.'], ['Module 37 · Days 61 to 75', 'You design your room from it.']],
+    name: [['Module 12 · Days 15 to 30', 'You look up the web address and the handle.'], ['Module 15 · Days 31 to 45', 'Your name goes on your profile.'], ['Module 45 · Days 76 to 90', 'You say it when you introduce your business.']],
+    web: [['Module 13 · Days 15 to 30', 'Your business email lives at your web address.'], ['Module 15 · Days 31 to 45', 'Your handle goes on your profile.'], ['Module 41 · Days 76 to 90', 'Your website opens at your web address.']],
     use: [['This week', 'Post it, if you want to.'], ['Later', 'Use the same idea for your mask or your serum.']],
     ein: [['This week', 'Post the voiceover, if you want to.'], ['Later', 'Do one for your business name.']]
   };
@@ -354,5 +393,6 @@
     GOOD: GOOD, HARD: HARD, BELIEF: BELIEF, AFRAID: AFRAID, SPACE: SPACE, ROOM: ROOM, POST: POST,
     MARKET: MARKET, LOOK: LOOK, BEST: BEST, GAP: GAP, BROLL: BROLL, WHOM: WHOM, WANT: WANT, STOP: STOP, WHERE: WHERE,
     DIFF: DIFF, LEAVE: LEAVE, LOOKS: LOOKS, WORDS: WORDS, PICS: PICS,
+    KIND: KIND, TESTS: TESTS, NAME: NAME, WEB: WEB, HELP: HELP, VOICE: VOICE, WAIT: WAIT,
     TOTAL: TOTAL, PLAY: PLAY, PICKS: PICKS, moduleAt: moduleAt, phaseOf: phaseOf };
 });

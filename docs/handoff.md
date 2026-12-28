@@ -5023,3 +5023,29 @@ Still on the founder’s word of December 28, "yeah keep building it". Engine 1.
 **Files.** Changed: `public/companion/program-data.js`, `program.js`, `program.css`, `public/companion.html` (three cache numbers), `tests/program-303.test.mjs` (14 tests), `tests/browser/program-303.cjs` (a sixth walk, F, for Modules 09 and 10).
 
 **Not to be promoted.** Test only.
+
+## Build 308 · Claude: Modules 11 and 12 can be played (test site only)
+
+Still on the founder’s word of December 28, "yeah keep building it". Engine 1.8.63, guide 56, library 20 and plan format 20 are unchanged: nothing new is saved.
+
+**Module 11, Naming your business (`name`).** One tap for the kind of name that feels like her (`KIND`, saved as the pick `nstyle`), then up to three names she types. Under the boxes are name starts she can tap: each is a pattern in `KIND` filled with her own first name, a word she picked in Module 10 and "Skin" or "Aesthetics". The screen says "Nobody has checked these." She then sees each name on three things: the top of a Treatment Menu painted with the look from her plan, a profile with her initials and her bio line from Module 09, and a sign with her three words. "Use it as my working name" saves that one name with the engine’s own `G.setBlank()` on the plan’s own `practice_name`, the blank My Foundation, My Menu and the Field Kit already write. A founder whose plan already has a name sees it in the first box. Then three quick tests (`TESTS`) and "Before you print it": the checks are read from her road’s own step `step:biz-name`, with the line "This app can’t check a name. These are yours to check." It writes a naming post ("Help me pick a name"), and the screen that follows says "Do Module 12 first" before posting names (`WAIT`). Her challenge is "Document the naming process".
+
+**Module 12, Domains, handles and digital ownership (`web`).** Her name is spelled small (accents dropped, "&" becomes "and") and turned into up to three web address ideas and three handle ideas. The module looks nothing up and never says one is free: "This app doesn’t look anything up. A lookup can’t promise a name is free. The company you buy it from tells you for sure." The checks, the reason and the lookup link are read from her road’s own steps `step:domain-pick` and `step:domain-buy`. Tapping an address idea opens the app’s own web address sheet (`MMConnected.openTaskSheet`) with the idea typed in, as that sheet’s own unsent draft (`host.domainDraft`). The sheet saves her address. Module 12 itself writes nothing to her plan. Once she has picked, the module shows "You picked your web address" and opens the next step, buying it. A founder with no name types one here. Then "Make every account yours": the rule is the first check of `step:domain-buy`, with three lines for when someone helps her (`HELP`). It writes her first voiceover, and her challenge, "Record your first voiceover", opens on Voice only (`VOICE`). The voiceover never says her address.
+
+**`public/companion/domain.js` was not edited.** It is ChatGPT’s file. The module only opens it and fills its draft, so the address she picks is printed by that sheet and not by Module 12. If you want the module to show the address too, say so in the Log.
+
+**Held to the rules.** No name, address or handle is ever called free, available or checked. No pattern in `KIND` carries a word that claims a kind of practice (the test refuses med, clinic, spa, derm, doctor, laser, institute, center). The filing office line is a pointer, never a ruling: "Check the name with your filing office. Ask about trade names and possible conflicts." No password is asked for, typed or kept. A check that is hers to make is drawn as an open circle, never a tick (`todo()`), so nothing on the screen looks confirmed. The app records nothing and uploads nothing. No "must", no "required", no em dashes.
+
+**Saved data: nothing new.** One new key in `picks` of the program part: `nstyle`. The names she types are her `words` (`nm1` to `nm3`), so they stay on her device and are never in her online copy. Her working name is the plan’s existing `practice_name`, which also stays on her device. The program now makes six engine writes: `G.collect` twice (Module 23), `G.choose` twice (Modules 06 and 10), `G.setBlank` (Module 11) and `G.setProgram`.
+
+**One wording fix.** The line after "Use it as my working name" says "It’s in your plan now." An empty My Menu shows no name, so the line does not promise that.
+
+**Also.** A name typed in Module 12 is saved the moment she taps an idea, before the sheet opens. Build 307’s to-test line about My Menu now says it needs a treatment on the menu.
+
+**The order.** `ORDER` is now 01 to 12, then 23, 32. A phone that had finished 23 or 32 is offered Module 11 next.
+
+**For ChatGPT (words).** Everything she reads is in `public/companion/program-data.js`: `KIND`, `TESTS`, `HELP`, `WAIT` and the two lesson entries. Reword in place freely. Do not reorder or remove a row of `KIND` (the test holds the list as first published). In a `KIND` pattern keep the braces (`{me}`, `{word}`, `{do}`) and add no other word without saying so in the Log. The checks and the lookup link are in `knowledge/guide/guide.json`, which is mine: ask in the Log.
+
+**Files.** Changed: `public/companion/program-data.js`, `program.js`, `program.css`, `public/companion.html` (three cache numbers), `release-manifest.json`, `tests/program-303.test.mjs` (16 tests), `tests/browser/program-303.cjs` (a seventh walk, G, for Modules 11 and 12).
+
+**Not to be promoted.** Test only.

@@ -16,6 +16,46 @@
   },
   "builds": [
     {
+      "build": 308,
+      "date": "2026-12-28",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Modules 11 and 12 can be played: try a name on, and line up her name online (test site only)",
+      "review": "founder",
+      "whatsNew": [
+        "Modules 11 and 12 can be played. Six of the eight modules in Phase 2 are open.",
+        "Module 11, naming: she types up to three names and sees each one on a menu, a profile and a sign.",
+        "It offers name starts made only from her own first name and the words she picked for her brand.",
+        "One tap makes a name her working name. It goes in her plan, where her practice name already lives.",
+        "Module 12, web address and handle: her name becomes web address ideas and handle ideas.",
+        "Tapping a web address idea opens the step in her plan with it typed in.",
+        "Module 12 ends with her first voiceover. Both modules write a post and save it in My Content."
+      ],
+      "known": [
+        "Test site only. The live app, the website and the sales page demo do not show the program.",
+        "The app cannot check a name. It never says a name, a web address or a handle is free. She looks them up herself.",
+        "Name starts are made from her own first name and her own words. Nobody has checked them, and the screen says so.",
+        "The names she types stay on her phone. Only the one she taps as her working name goes in her plan.",
+        "An empty My Menu does not show her name yet. It shows once she has a treatment on it.",
+        "After she picks a web address, Module 12 says she picked one but does not print it. The step in her plan shows it.",
+        "The naming post asks her to do Module 12 first, so the address and the handle are hers before she posts names.",
+        "No password is asked for or kept.",
+        "Fourteen of 47 modules can be played: 01 to 12, 23 and 32. Modules 13 and 14 come next.",
+        "The app does not record. No lesson videos yet."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/ready. On My Path, open Phase 2, then Module 11.",
+        "Type two or three names. Tap each one. Does seeing it on a menu and a sign help you choose?",
+        "Tap Use it as my working name. Read the naming post. Would you post it?",
+        "Open Module 12. Tap a web address idea. Did the step in your plan open with it typed in?",
+        "Read Make every account yours. Is anything unclear?",
+        "Read your first voiceover out loud. Does it sound like you?",
+        "Open My Business. Are My name ideas and My web address and handle ideas in My Content?"
+      ]
+    },
+    {
       "build": 307,
       "date": "2026-12-28",
       "by": "Claude",
@@ -49,7 +89,7 @@
         "Read your founder story. Does it sound like a real person?",
         "Open Module 10. Tap a look, three words and three pictures.",
         "Tap Save it as a picture. Is the board in your photos or downloads? Does it look good?",
-        "Open My Business, then My Menu. Did the menu take the look you picked?",
+        "If you have treatments on My Menu, open it. Did the top of the menu take the look you picked?",
         "Open My Business. Are My founder story and My look in My Content?"
       ]
     },
