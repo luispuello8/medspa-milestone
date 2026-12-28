@@ -126,17 +126,8 @@ test('Build 293: three plans sit above the app bundle, and only the app can be b
     assert.doesNotMatch(card, /data-buy/);
     assert.match(card, /<a class="mm-action" href="#book"/);
   }
-  // The call button asks by email until a booking page is named in the one shared file.
-  assert.match(pricing, /<a class="mm-action" data-mm-book data-track="pricing-book" href="mailto:support@medspamilestone\.com\?subject=Medspa%20Milestone%20call%20request">Request a call by email /);
-  assert.match(pricing, /<script src="\/launch-booking\.js\?v=293"><\/script>/);
-  const booking = read('public/launch-booking.js');
-  assert.match(booking, /var BOOKING_URL = "";/, 'no booking page yet');
-  const link = { href: 'mailto:x', firstChild: { nodeType: 3, nodeValue: 'Request a call by email ' } };
-  const run = code => vm.runInNewContext(code, { document: { querySelectorAll: () => [link] } });
-  run(booking);
-  assert.equal(link.href, 'mailto:x', 'blank: the button stays as written');
-  run(booking.replace('var BOOKING_URL = "";', 'var BOOKING_URL = "https://book.example/luis";'));
-  assert.deepEqual([link.href, link.firstChild.nodeValue, link.rel], ['https://book.example/luis', 'Book a call ', 'noopener']);
+  // Build 300: the free call is booked on /luis, where the Calendly calendar opens on the page.
+  assert.match(pricing, /<a class="mm-action" data-track="pricing-book" href="\/luis">Book a free call /);
   // Every link inside the page has somewhere to land.
   for (const m of pricing.matchAll(/href="#([\w-]+)"/g)) assert.ok(pricing.includes('id="' + m[1] + '"'), m[1]);
   // The landing page: one quiet line under the first screen, never inside it.
@@ -148,7 +139,7 @@ test('Build 293: three plans sit above the app bundle, and only the app can be b
 });
 
 test('the pricing page links only to pages that exist, and its pictures are real app screens with size and alt', () => {
-  const routes = ['/start', '/pricing', '/guides', '/privacy', '/terms', '/refund', '/assessment'];
+  const routes = ['/start', '/pricing', '/luis', '/guides', '/privacy', '/terms', '/refund', '/assessment'];
   const hrefs = [...pricing.matchAll(/<a [^>]*href="([^"]+)"/g)].map(m => m[1]).filter(h => h.startsWith('/'));
   for (const h of hrefs) assert.ok(routes.includes(h.split(/[?#]/)[0]), h);
   assert.match(start, /<section id="try"/, 'the "Try the app" link has somewhere to land');
