@@ -2,6 +2,7 @@
 // These tests hold what keeps it honest: the curriculum is the founder's 47 modules word for word, every module that
 // can be played has every screen it names, the sums of Module 23 never guess, the program only ever writes to her
 // plan through the engine's own collection, it sends nothing, and it never runs on the live addresses.
+// Build 306 adds Modules 07 and 08: the prices she saw near her are hers alone, and her client is built from taps.
 // The screens themselves are walked in a real browser by tests/browser/program-303.cjs.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -56,8 +57,8 @@ test('her starting point is the ten areas, and three of them can come from her p
 });
 
 test('every module that can be played has all its screens, and hands her something finished', () => {
-  assert.deepEqual(DATA.ORDER, ['intro', 'why', 'self', 'time', 'lic', 'model', 'use', 'ein']);
-  assert.deepEqual(DATA.PLAY, {1: 'intro', 2: 'why', 3: 'self', 4: 'time', 5: 'lic', 6: 'model', 23: 'use', 32: 'ein'});
+  assert.deepEqual(DATA.ORDER, ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'use', 'ein']);
+  assert.deepEqual(DATA.PLAY, {1: 'intro', 2: 'why', 3: 'self', 4: 'time', 5: 'lic', 6: 'model', 7: 'market', 8: 'client', 23: 'use', 32: 'ein'});
   // A module that writes a post has its two names, and every module has its name on a coaching checkpoint.
   DATA.ORDER.forEach(id => { assert.ok(DATA.MADE[id], id); if (DATA.FLOW[id].includes('post')) assert.equal(DATA.POST[id].length, 2, id + ' names its post'); });
   assert.deepEqual(Object.keys(DATA.POST).sort(), DATA.ORDER.filter(id => DATA.FLOW[id].includes('post')).sort());
@@ -161,8 +162,14 @@ test('a tapped answer is saved as its position, so the lists only grow at the en
     hard: ['Being on camera', 'Talking about money', 'Apps and tech', 'Talking about myself', 'Sticking with it', 'Asking for help'],
     belief: ['I’m not ready', 'Who would pay me?', 'Other people do it better', 'It’s too late for me', 'I’m not a business person', 'What if I fail?'],
     afraid: ['Show my face on camera', 'Tell people I’m starting', 'Say my price out loud', 'Call a vendor or a rep', 'Spend money on this', 'Leave my job'],
-    room: ['Quiet and private', 'A window and good light', 'Close to home', 'Other people around me', 'Easy for clients to find']
+    room: ['Quiet and private', 'A window and good light', 'Close to home', 'Other people around me', 'Easy for clients to find'],
+    // Build 306
+    best: ['Their photos made me want to go', 'Booking took one minute', 'The reviews felt real', 'I knew the price right away', 'I could see who works there'],
+    want: ['Calmer, clearer skin', 'To look rested', 'An hour that’s only theirs', 'To feel ready for a big day', 'To understand their own skin'],
+    stop: ['They don’t know what to ask for', 'They think it costs too much', 'They feel embarrassed', 'They have no time', 'They had a bad visit somewhere'],
+    where: ['Instagram', 'TikTok', 'Facebook groups', 'The gym or a studio', 'School and kids’ events', 'At work']
   };
+  SHIPPED.gap1 = SHIPPED.gap2 = SHIPPED.gap3 = ['Prices shown up front', 'Easy online booking', 'Real photos of the room', 'A face and a story', 'Someone who explains things', 'Evening or weekend times', 'A place for first-timers'];
   const GOOD = ['I’m good with people', 'I notice small things', 'I love to learn', 'I stay calm', 'I’m organized', 'I don’t give up'];
   SHIPPED.good1 = SHIPPED.good2 = SHIPPED.good3 = GOOD;
   assert.deepEqual(Object.keys(DATA.PICKS).sort(), Object.keys(SHIPPED).sort());
@@ -176,6 +183,62 @@ test('a tapped answer is saved as its position, so the lists only grow at the en
   // The engine keeps such a set of taps, and gives it back.
   const picks = { good1: 0, good2: 3, good3: 5, hard: 0, belief: 0, afraid: 2, room: 1 };
   assert.deepEqual(guide(G.setProgram(begin(), K, { startedOn: TODAY, picks })).program.picks, picks);
+});
+
+test('Module 07 shows only the prices she typed, places her own, and sends nothing of hers (Build 306)', () => {
+  assert.equal(DATA.PLAY[7], 'market');
+  // The sums: an empty box is left out, never a zero. The middle price needs three. Her own price is only placed.
+  assert.deepEqual(MATH.market(['65', '120', '85'], 80), {n: 3, lo: 65, hi: 120, mid: 85, at: 'inside'});
+  assert.deepEqual(MATH.market(['95', '', '120'], 80), {n: 2, lo: 95, hi: 120, mid: null, at: 'under'});
+  assert.deepEqual(MATH.market(['95', undefined, '0'], 130), {n: 1, lo: 95, hi: 95, mid: null, at: 'over'});
+  assert.deepEqual(MATH.market(['85'], 85), {n: 1, lo: 85, hi: 85, mid: null, at: 'inside'});
+  assert.deepEqual(MATH.market(['', 'abc', null], 80), {n: 0, lo: null, hi: null, mid: null, at: ''}, 'nothing typed: nothing to show and nothing to compare');
+  assert.deepEqual(MATH.market(['65', '120'], null), {n: 2, lo: 65, hi: 120, mid: null, at: ''}, 'no price on her menu: her price is not guessed');
+  assert.equal(MATH.market(undefined).n, 0);
+  // What she typed is her words: kept on her device, never a tap, never in her online copy.
+  ['m1', 'm2', 'm3'].forEach(k => assert.ok(!(k in DATA.PICKS)));
+  const saved = G.setProgram(begin(), K, { startedOn: TODAY, picks: { best: 3, gap1: 3, gap2: 0 }, words: { m1: '65', m2: '120' } });
+  assert.deepEqual(guide(saved).program.words, { m1: '65', m2: '120' });
+  assert.deepEqual(G.shareable(saved).ext.program, { startedOn: TODAY, picks: { best: 3, gap1: 3, gap2: 0 } });
+  // The card says whose numbers they are, and never what to charge. Her own price comes from her menu.
+  assert.match(screens, /These are the prices you saw, not a rule\./);
+  assert.match(screens, /H\(\)\.guide\(\)\.vision\.offerings/);
+  assert.ok(!/should charge|charge more|charge less|raise your|lower your|market rate|average price/i.test(screens + words));
+  // The one link out is a plain search. It carries no word of hers: not her name, her state or her business.
+  assert.equal(DATA.MARKET.maps, 'https://www.google.com/maps/search/');
+  assert.match(screens, /find = \(skinFirst\(\) \? 'facial' : 'med spa'\) \+ ' near me'/);
+  assert.match(screens, /D\.MARKET\.maps \+ encodeURIComponent\(find\)/);
+  assert.equal((screens.match(/D\.MARKET\.maps/g) || []).length, 1);
+  // Every place on her path is a real module, shown in the curriculum's own words; her price is set in Module 28.
+  assert.equal(DATA.moduleAt(DATA.MARKET.price)[0], 'Pricing and competitive positioning');
+  DATA.BEST.concat(DATA.GAP).forEach(([tap, line, [n, kind]]) => { assert.ok(tap && /\.$/.test(line), tap); assert.ok(DATA.moduleAt(n) && n !== 7, tap + ' names module ' + n); assert.ok(kind === 'm' || kind === 'c'); });
+  assert.equal(DATA.LOOK.length, 4);
+  // The challenge is filmed, not spoken: three clips, and the app still records nothing.
+  assert.equal(DATA.moduleAt(7)[1], 'Capture research B-roll');
+  assert.equal(DATA.BROLL.market.length, 3);
+  assert.deepEqual(Object.keys(DATA.BROLL), ['market']);
+  assert.match(screens, /clips \? 'Film each one with your phone’s own camera\. Keep them\.'/);
+});
+
+test('Module 08 builds one client from four taps, asks for the group once, and promises no result (Build 306)', () => {
+  assert.equal(DATA.PLAY[8], 'client');
+  assert.equal(DATA.FLOW.client.filter(s => /^c\d$/.test(s)).length, 4);
+  // The group is Module 02's own answer: the same key and the same list, so she is asked once.
+  assert.match(screens, /choose\('who', 'Who do you picture in your chair\?'/);
+  assert.match(screens, /choose\('who', 'Who do you most want to help\?'/);
+  assert.deepEqual(DATA.WHOM.map(x => x[0]), DATA.WHO, 'every group has its one person');
+  DATA.WHOM.forEach(([group, one, she]) => { assert.match(one, /^(a|someone) /, group); assert.equal(typeof she, 'boolean'); assert.ok(!/\.$/.test(one)); });
+  // The words in braces are the ones voice() knows, so "they" can become "she" and nothing is left in braces.
+  const known = ['They', 'they', 'their', 'theirs', 'them', 'want', 'wish'];
+  DATA.WANT.forEach(([tap, line]) => { (line.match(/\{(\w+)\}/g) || []).forEach(t => assert.ok(known.includes(t.slice(1, -1)), tap + ' ' + t)); assert.match(line, /^\{They\} \{want\} /); });
+  known.filter(k => k !== 'They' && k !== 'they').concat('They', 'they').forEach(k => assert.match(screens, new RegExp('\\b' + k + ": '"), 'voice() turns ' + k));
+  // What she could say to them never promises a result or a cure.
+  DATA.STOP.forEach(([tap, short, say]) => { assert.ok(tap && short && /\.$/.test(say), tap); assert.ok(!/\bcure|\bheal|\bfix|\bclear\b|results?\b|always|never fail/i.test(say), say); });
+  DATA.WHERE.forEach(([tap, line, [n, kind]]) => { assert.ok(tap && line && DATA.moduleAt(n) && n !== 8, tap); assert.ok(kind === 'm' || kind === 'c'); });
+  assert.equal(DATA.moduleAt(8)[1], 'Describe who you want to help');
+  assert.equal(DATA.moduleAt(9)[0], 'Brand positioning and messaging'); assert.equal(DATA.moduleAt(16)[0], 'Understanding content pillars');
+  // Phase 2 has begun: two of its eight modules can be played, and the others still show on My Path, closed.
+  assert.deepEqual([7, 8, 9, 10, 11, 12, 13, 14].map(n => !!DATA.PLAY[n]), [true, true, false, false, false, false, false, false]);
 });
 
 test('Module 06 is her plan’s own decision about her space: asked once, her words nowhere else', () => {

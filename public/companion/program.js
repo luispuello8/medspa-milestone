@@ -64,6 +64,9 @@
   /* An answer of up to three taps is kept as key1, key2 and key3, in the order she tapped. */
   function many(key) { var a = S().ans; return [a[key + '1'], a[key + '2'], a[key + '3']].filter(Boolean); }
   function setMany(key, list) { var a = S().ans; [1, 2, 3].forEach(function (n) { if (list[n - 1]) a[key + n] = list[n - 1]; else delete a[key + n]; }); }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  /* A place on her path, as one row: the module's number and its own words (what it teaches, or its challenge). */
+  function pathRow(r) { return '<div class="bp-ln"><span>' + pad(r[0]) + '</span><p><b>' + D.moduleAt(r[0])[r[1] === 'c' ? 1 : 0] + '</b><small>' + D.PHASES[D.phaseOf(r[0])].d + (r[1] === 'c' ? ' · a confidence challenge' : '') + '</small></p></div>'; }
 
   /* ---------- what she has done: kept in her plan (engine part `program`) ----------
      `st` is the working copy while she taps. It is read from her plan (host.guide().program) and written back
@@ -319,7 +322,7 @@
   /* ---------- a module, step by step ---------- */
   function flow() { return D.FLOW[cur].filter(function (name) { return !(name === 'l1' && licensed() && A('pro') !== 'Student'); }); }
   function lesson(id, sameLayer) {
-    cur = id; idx = 0; draft = S().content[id] ? JSON.parse(JSON.stringify(postOf(id))) : null; if (draft) { tone = draft.tone || tone; aud = draft.aud || aud; } viewAs = id === 'ein' ? 'reel' : 'car'; tick = 0; term = ''; reopened = false; madeFile = false; shelfCache = null;
+    cur = id; idx = 0; draft = S().content[id] ? JSON.parse(JSON.stringify(postOf(id))) : null; if (draft) { tone = draft.tone || tone; aud = draft.aud || aud; } viewAs = id === 'ein' || D.BROLL[id] ? 'reel' : 'car'; tick = 0; term = ''; reopened = false; madeFile = false; shelfCache = null;
     if (id === 'use') { cat = keptAll().length && nextCat() ? nextCat() : 'cleanser'; picks = {}; }
     if (!sameLayer || !alive()) open('Module ' + pad(D.LESSONS[id].n));
     step();
@@ -339,6 +342,14 @@
     page(backBar() + '<h1>' + title + '</h1><p class="bp-m">' + sub + '</p>' + list.map(function (x) {
       return '<button type="button" class="bp-opt" data-bp="pick-answer" data-key="' + key + '" data-val="' + esc(x) + '" aria-pressed="' + (S().ans[key] === x) + '">' + x + '</button>';
     }).join(''), '', true, back);
+  }
+
+  /* Up to three: the taps are handled by 'pick-many'. Next waits for the first one. */
+  function pickMany(key, title, sub, list, back) {
+    var mine = many(key);
+    page(backBar() + '<h1>' + title + '</h1><p class="bp-m">' + sub + '</p>' + list.map(function (x) {
+      return '<button type="button" class="bp-opt" data-bp="pick-many" data-key="' + key + '" data-val="' + esc(x) + '" aria-pressed="' + (mine.indexOf(x) >= 0) + '">' + x + '</button>';
+    }).join(''), btn('Next', 'data-bp="next" id="bp-many"', !mine.length), true, back);
   }
 
   var STEP = {
@@ -367,21 +378,14 @@
         '<div class="bp-rc is-block"><b>Good details</b><small>How old you were. What someone said to you. What you did next.</small></div>', btn('Put it into words', 'data-bp="next"') + link('Skip this', 'data-bp="no-detail"'), true, back);
     },
     /* Module 03: what she brings, what is hard, and the doubt. */
-    g1: function (back) {
-      var mine = many('good');
-      page(backBar() + '<h1>What are you already good at?</h1><p class="bp-m">Pick up to three. Nobody is watching.</p>' + D.GOOD.map(function (x) {
-        return '<button type="button" class="bp-opt" data-bp="pick-many" data-key="good" data-val="' + esc(x[0]) + '" aria-pressed="' + (mine.indexOf(x[0]) >= 0) + '">' + x[0] + '</button>';
-      }).join(''), btn('Next', 'data-bp="next" id="bp-many"', !mine.length), true, back);
-    },
+    g1: function (back) { pickMany('good', 'What are you already good at?', 'Pick up to three. Nobody is watching.', D.PICKS.good1, back); },
     g2: function (back) { choose('hard', 'What do you put off because it feels hard?', 'Pick the biggest one.', D.PICKS.hard, back); },
     g3: function (back) { choose('belief', 'What does the doubt in your head say?', 'Pick the loudest one.', D.PICKS.belief, back); },
     mine: function (back) {
       var a = S().ans, good = many('good').map(function (t) { return row(D.GOOD, t); }).filter(Boolean), hard = row(D.HARD, a.hard) || D.HARD[0], belief = row(D.BELIEF, a.belief) || D.BELIEF[0];
       page(backBar() + '<h1>Here’s what you bring.</h1><p class="bp-m">And what we do with the hard parts.</p>' +
         '<div class="bp-card fl-card"><h3>Your strengths</h3>' + good.map(function (x) { return '<div class="bp-ln"><span>✓</span><p>' + x[1] + '</p></div>'; }).join('') + '</div>' +
-        '<div class="bp-card fl-card"><h3>The hard part: ' + lower(hard[0]) + '</h3><p>' + hard[2] + '</p><p class="bp-k bp-gap">Your path works on it here</p>' + hard[1].map(function (r) {
-          return '<div class="bp-ln"><span>' + pad(r[0]) + '</span><p><b>' + D.moduleAt(r[0])[r[1] === 'c' ? 1 : 0] + '</b><small>' + D.PHASES[D.phaseOf(r[0])].d + (r[1] === 'c' ? ' · a confidence challenge' : '') + '</small></p></div>';
-        }).join('') + '</div>' +
+        '<div class="bp-card fl-card"><h3>The hard part: ' + lower(hard[0]) + '</h3><p>' + hard[2] + '</p><p class="bp-k bp-gap">Your path works on it here</p>' + hard[1].map(pathRow).join('') + '</div>' +
         '<div class="bp-card fl-card"><h3>When you hear “' + belief[0] + '”</h3><p>' + belief[1] + '</p></div>', btn('Make it a post', 'data-bp="next"'), false, back);
     },
     f1: function (back) { choose('afraid', 'What are you afraid to do?', 'Pick one. Naming it is the challenge.', D.PICKS.afraid, back); },
@@ -414,6 +418,20 @@
     /* Module 06: where she will work. */
     side: function (back) { sideStep(back); },
     r1: function (back) { choose('room', 'What matters most in your room?', 'Pick the one you’d miss most.', D.PICKS.room, back); },
+    /* Module 07: what is already near her. */
+    look: function (back) { lookStep(back); },
+    best: function (back) { choose('best', 'What did the best one do well?', 'Pick the one you’d borrow.', D.PICKS.best, back); },
+    gap: function (back) { pickMany('gap', 'What didn’t you see anywhere?', 'Pick up to three. This is where you could fit.', D.PICKS.gap1, back); },
+    card: function (back) { cardStep(back); },
+    /* Module 08: the one person she is for. The group is the one from Module 02: asked once, changed here if she likes. */
+    c1: function (back) {
+      var was = S().ans.who;
+      choose('who', 'Who do you most want to help?', !was ? 'Pick one group. You can change it later.' : (S().done.indexOf('why') >= 0 ? 'In Module 02 you pictured ' : 'You picked ') + lower(was) + '. Keep them, or pick another.', D.WHO, back);
+    },
+    c2: function (back) { choose('want', 'What do they want most?', 'Pick the biggest one.', D.PICKS.want, back); },
+    c3: function (back) { choose('stop', 'What stops them from booking?', 'Your best guess is fine.', D.PICKS.stop, back); },
+    c4: function (back) { choose('where', 'Where do they spend their time?', 'Your best guess is fine.', D.PICKS.where, back); },
+    meet: function (back) { meetStep(back); },
     /* Module 32: the EIN. */
     e1: function (back) { choose('biz', 'Have you set up your business with your state?', 'For example, as an LLC.', D.PICKS.biz, back); },
     sheet: function (back) {
@@ -638,6 +656,61 @@
       lean ? btn('Next', 'data-bp="next"') : link('I’m still exploring', 'data-bp="next"'), false, back, same);
   }
 
+  /* ---------- Module 07: what is already near her ----------
+     Every number on her market card is one she typed after looking. The app holds no prices for other businesses
+     and names none; what she types stays on her device (her program's `words`). Her own price is read from her
+     menu (guide.vision.offerings), never asked again. The card places her price. It never says what to charge. */
+  function myTreatment() {
+    var list = [];
+    try { list = H().guide().vision.offerings || []; } catch (e) { list = []; }
+    return list.find(function (o) { return o.kind === 'treatment' && o.amount > 0 && o.name; }) || null;
+  }
+  function skinFirst() { var s = []; try { s = H().answers().services || []; } catch (e) { s = []; } return !s.length || s.indexOf('skin') >= 0; }
+  function nearby() { var a = S().ans, mine = myTreatment(); return M.market([a.m1, a.m2, a.m3], mine ? mine.amount : null); }
+  function lookStep(back) {
+    var a = S().ans, mine = myTreatment(), find = (skinFirst() ? 'facial' : 'med spa') + ' near me';
+    var like = mine ? 'something like your ' + esc(mine.name) : skinFirst() ? 'a basic facial' : 'the first treatment you’d offer';
+    page(backBar() + '<h1>Look at three places near you.</h1><p class="bp-m">Ten minutes. You’re looking, not judging.</p>' +
+      '<a class="bp-row fl-card" href="' + D.MARKET.maps + encodeURIComponent(find) + '" target="_blank" rel="noopener"><span><b>Open Maps</b><small>Search “' + find + '”</small></span><span aria-hidden="true">›</span></a>' +
+      '<div class="bp-card fl-card"><h3>In each place, look at</h3>' + D.LOOK.map(function (x, k) { return '<div class="bp-ln"><span>' + (k + 1) + '</span><p>' + x + '</p></div>'; }).join('') + '</div>' +
+      '<div class="bp-card fl-card"><h3>What do they charge?</h3><p class="bp-m">For ' + like + '. Leave a box empty if you can’t find it.</p><div class="bp-cols is-three">' +
+      [1, 2, 3].map(function (n) { return '<label class="bp-label">Place ' + n + ' $<input class="bp-input" data-bp-m="m' + n + '" inputmode="decimal" maxlength="7" placeholder="?" value="' + esc(a['m' + n] || '') + '"></label>'; }).join('') +
+      '</div><p class="bp-m">Only you see these. They stay on your phone.</p></div>', btn('Next', 'data-bp="next"'), false, back);
+  }
+  function cardStep(back) {
+    var a = S().ans, mine = myTreatment(), mk = nearby(), best = row(D.BEST, a.best), gaps = many('gap').map(function (t) { return row(D.GAP, t); }).filter(Boolean);
+    var prices = !mk.n ? '<p>No prices yet. Open this module again when you’ve looked, and add them.</p>' :
+      '<div class="bp-big">' + (mk.n === 1 ? M.usd(mk.lo) : M.usd(mk.lo) + ' to ' + M.usd(mk.hi)) + '</div><p class="bp-m">' + (mk.n === 1 ? 'One price so far.' : mk.mid !== null ? 'The middle one is ' + M.usd(mk.mid) + '.' : 'Two prices so far.') + ' These are the prices you saw, not a rule.</p>';
+    var you = !mine || !mk.n ? '' : '<p>Your ' + esc(mine.name) + ' is ' + M.usd(mine.amount) + ' on your menu. That’s ' +
+      (mk.n === 1 ? (mk.at === 'inside' ? 'the same as' : mk.at) + ' the one you saw' : mk.at + ' what you saw') + '.</p>';
+    page(backBar() + '<h1>Your market card</h1><p class="bp-m">Built from what you saw. Nobody else’s numbers.</p>' +
+      '<div class="bp-card fl-card"><h3>Prices near you</h3>' + prices + you + '<p class="bp-k bp-gap">Your path sets your price here</p>' + pathRow([D.MARKET.price, 'm']) + '</div>' +
+      (best ? '<div class="bp-card fl-card"><h3>Worth borrowing</h3><p>' + best[1] + '</p>' + pathRow(best[2]) + '</div>' : '') +
+      (gaps.length ? '<div class="bp-card fl-card"><h3>The gap you could fill</h3>' + gaps.map(function (x) {
+        return '<div class="bp-ln"><span>✓</span><p><b>' + x[0] + '</b><small>' + x[1] + ' Module ' + pad(x[2][0]) + ' · ' + D.moduleAt(x[2][0])[x[2][1] === 'c' ? 1 : 0] + '</small></p></div>';
+      }).join('') + '</div>' : ''), btn('Make it a post', 'data-bp="next"'), false, back);
+  }
+
+  /* ---------- Module 08: the one person she is for ----------
+     Four taps become one card. The sentences are in program-data.js; voice() turns "they" into "she" when the
+     person on the card is one. Nothing is written to her plan but the taps themselves. */
+  function voice(text, she) {
+    var as = she ? { They: 'She', they: 'she', their: 'her', theirs: 'hers', them: 'her', want: 'wants', wish: 'wishes' } : {};
+    return text.replace(/\{(\w+)\}/g, function (_, k) { return as[k] || k; });
+  }
+  function clientOf() {
+    var a = S().ans, who = a.who || D.WHO[0], whom = row(D.WHOM, who), she = !!whom && whom[2];
+    return { one: whom ? whom[1] : lower(who), she: she, want: voice((row(D.WANT, a.want) || D.WANT[0])[1], she), stop: row(D.STOP, a.stop) || D.STOP[0], where: row(D.WHERE, a.where) || D.WHERE[0] };
+  }
+  function meetStep(back) {
+    var c = clientOf();
+    page(backBar() + '<h1>Meet your client.</h1><p class="bp-m">One person. You can change your mind any time.</p>' +
+      '<div class="bp-card fl-card"><h3>' + cap(c.one) + '.</h3><div class="bp-ln"><span>✓</span><p>' + c.want + '</p></div>' +
+      '<div class="bp-ln"><span>✓</span><p>What gets in the way: ' + lower(c.stop[1]) + '.</p></div><div class="bp-ln"><span>✓</span><p>' + c.where[1] + '</p></div></div>' +
+      '<div class="bp-card fl-card"><h3>What you could say</h3><p>“' + c.stop[2] + '”</p></div>' +
+      '<div class="bp-card fl-card"><p class="bp-k">Your path uses this card here</p>' + pathRow([9, 'm']) + pathRow([16, 'm']) + pathRow(c.where[2]) + '</div>', btn('Make it a post', 'data-bp="next"'), false, back);
+  }
+
   /* A post of plain lines: a photo first, then plum and cream in turn. One thing to film for each line. */
   function asPost(ls, img, shots, cap) {
     return { t: ls[0], img: img, two: [], slides: ls.map(function (x, k) { return { x: x, c: k === 0 ? 'ph' : k % 2 ? '' : 'p' }; }), lines: ls, shots: shots.slice(0, ls.length), cap: cap };
@@ -685,6 +758,17 @@
           bold ? 'Tell me: spa, suite or home studio?' : 'Where do you like to get a facial: a spa, a suite or a home studio?']);
       return asPost(ls, D.LESSONS.model.img, ['Film a door or a hallway', 'Show a room you love', 'Film light coming through a window', 'Show your notebook', 'Look at the camera and ask'], ls.join('\n\n'));
     }
+    if (cur === 'market') {
+      var gapRow = many('gap').map(function (t) { return row(D.GAP, t); }).filter(Boolean)[0];
+      ls = [bold ? 'I’m studying before I spend.' : 'Research day.', 'I looked at what’s already near me.']
+        .concat(gapRow ? ['One thing I didn’t see: ' + lower(gapRow[0]) + '.', bold ? 'So that’s what I’m building.' : 'So that’s what I want to build.'] : ['I want to know what’s here before I add to it.'], ['What do you wish your spa did better?']);
+      return asPost(ls, D.LESSONS.market.img, D.BROLL.market.map(function (x) { return x.replace(/\.$/, ''); }).concat(['You, walking down your street', 'You, looking up at the camera']), ls.join('\n\n'));
+    }
+    if (cur === 'client') {
+      var person = clientOf();
+      ls = [bold ? 'I’m not for everyone. Here’s who I’m for.' : 'This is who I’m building it for.', cap(person.one) + '.', person.want, person.stop[2], bold ? 'If that’s you, stay close.' : 'If that’s you, I’m building this for you.'];
+      return asPost(ls, D.LESSONS.client.img, ['Look right at the camera', 'Show your table, made and ready', 'Show your hands getting ready', 'Sit close and speak softly', 'Smile, then stop talking'], ls.join('\n\n') + '\n\nIs this you, or someone you love?');
+    }
     ls = D.EIN.lines.concat(bold ? 'If a site wants money for it, leave.' : 'One small thing at a time. That’s how I’m building this.');
     return asPost(ls, D.LESSONS.ein.img, ['Sit at your desk', 'Talk like you’re telling a friend', 'Show IRS.gov on your screen', 'Close your notebook'], ls.join('\n\n'));
   }
@@ -725,20 +809,22 @@
 
   /* ---------- the confidence challenge: her words, a place to practice, and her own camera ---------- */
   function challengeStep(back) {
-    var l = D.LESSONS[cur], title = D.moduleAt(l.n)[1], photo = cur === 'time', done = chalDone(cur), name = H().firstName();
+    var l = D.LESSONS[cur], title = D.moduleAt(l.n)[1], photo = cur === 'time', clips = D.BROLL[cur] || null, done = chalDone(cur), name = H().firstName();
     var roleLine = { Student: 'I’m still in school.', Esthetician: 'I’m an esthetician.', 'Registered nurse': 'I’m a registered nurse.', 'Nurse practitioner': 'I’m a nurse practitioner.', Injector: 'I’m an injector.', Physician: 'I’m a physician.', 'Physician assistant': 'I’m a physician assistant.' }[A('pro')] || 'I’m just getting started.';
-    var fear = row(D.AFRAID, S().ans.afraid) || D.AFRAID[0], leanNow = cur === 'model' ? leaning() : null, want = row(D.ROOM, S().ans.room);
+    var fear = row(D.AFRAID, S().ans.afraid) || D.AFRAID[0], leanNow = cur === 'model' ? leaning() : null, want = row(D.ROOM, S().ans.room), person = cur === 'client' ? clientOf() : null;
     lines = cur === 'intro' ? [name ? 'Hi, I’m ' + name + '.' : 'Hi.', roleLine, 'One day I want my own business.', 'Today I’m starting.'] :
       cur === 'lic' ? ['Today I learned something about my license.', 'What I can offer depends on my state.', 'So I’m asking my board, in writing.'] :
       cur === 'self' ? ['Something I’m afraid to do: ' + lower(fear[0]) + '.', 'Saying it out loud makes it smaller.', 'My first small step: ' + lower(fear[1])] :
       cur === 'model' ? [leanNow ? 'My ideal place to work is ' + sayKind(leanNow) + '.' : 'I’m still choosing where I’ll work.'].concat(want ? [want[1]] : [], ['I’m not there yet. I’m learning what it takes.']) :
+      cur === 'client' ? ['I want to help ' + person.one + '.', person.want, voice('What I’d tell {them}: ', person.she) + lower(person.stop[2])] :
+      clips ? clips.map(function (x, k) { return 'Clip ' + (k + 1) + '. ' + x; }) :
       photo ? [] : (draft || (draft = make())).lines;
-    chalMode = done ? S().chal[cur].m : photo ? 'photo' : cur === 'ein' || A('cam') === 'I’d rather not' ? 'voice' : 'video';
+    chalMode = done ? S().chal[cur].m : photo ? 'photo' : clips ? 'video' : cur === 'ein' || A('cam') === 'I’d rather not' ? 'voice' : 'video';
     tick = 0;
     page(backBar() + '<p class="bp-k">Confidence challenge ' + l.n + ' of ' + D.TOTAL + '</p><h1>' + title + '</h1><p class="bp-m">' + D.HOW[cur] + (cur === 'self' ? ' Your path comes back to it in Module ' + pad(fear[2]) + '.' : '') + '</p>' +
-      (photo ? '' : '<div class="bp-tabs fl-segments" id="bp-modes">' + [['video', 'On camera'], ['voice', 'Voice only']].map(function (v) { return '<button type="button" data-bp="chal-mode" data-id="' + v[0] + '" aria-pressed="' + (chalMode === v[0]) + '">' + v[1] + '</button>'; }).join('') + '</div>') +
-      '<div class="bp-phone is-me" id="bp-frame"><div class="bp-ticks">' + lines.map(function (_, k) { return '<i class="' + (k ? '' : 'is-on') + '"></i>'; }).join('') + '</div><div id="bp-mid">' + midArt(chalMode) + '</div><div class="bp-cp" id="bp-cp" aria-live="polite">' + esc(lines[0] || '') + '</div></div>' +
-      '<ol class="bp-how"><li>' + (photo ? 'Open your phone’s camera.' : 'Practice your lines here, once.') + '</li><li>' + (photo ? 'Take the photo. Keep it.' : 'Record it with your phone’s own ' + '<span id="bp-tool">' + toolWord(chalMode) + '</span>. Keep it.') + '</li><li>Come back and tap I did it.</li></ol>' +
+      (photo || clips ? '' : '<div class="bp-tabs fl-segments" id="bp-modes">' + [['video', 'On camera'], ['voice', 'Voice only']].map(function (v) { return '<button type="button" data-bp="chal-mode" data-id="' + v[0] + '" aria-pressed="' + (chalMode === v[0]) + '">' + v[1] + '</button>'; }).join('') + '</div>') +
+      '<div class="bp-phone is-me" id="bp-frame"><div class="bp-ticks">' + lines.map(function (_, k) { return '<i class="' + (k ? '' : 'is-on') + '"></i>'; }).join('') + '</div><div id="bp-mid">' + midArt(clips ? 'photo' : chalMode) + '</div><div class="bp-cp" id="bp-cp" aria-live="polite">' + esc(lines[0] || '') + '</div></div>' +
+      '<ol class="bp-how"><li>' + (photo ? 'Open your phone’s camera.' : clips ? 'See your three clips here.' : 'Practice your lines here, once.') + '</li><li>' + (photo ? 'Take the photo. Keep it.' : clips ? 'Film each one with your phone’s own camera. Keep them.' : 'Record it with your phone’s own ' + '<span id="bp-tool">' + toolWord(chalMode) + '</span>. Keep it.') + '</li><li>Come back and tap I did it.</li></ol>' +
       '<p class="bp-m bp-center" id="bp-priv">Private. It stays on your phone. This app doesn’t record or keep it.</p>', ' ', true, back);
     chalFoot();
   }
@@ -749,12 +835,12 @@
       '<svg class="bp-sil" width="120" height="130" viewBox="0 0 120 130" aria-hidden="true"><circle cx="60" cy="42" r="26" fill="currentColor"/><path d="M12 130c0-30 22-46 48-46s48 16 48 46z" fill="currentColor"/></svg>';
   }
   function chalFoot() {
-    var done = chalDone(cur), photo = cur === 'time', last = idx === flow().length - 1;
+    var done = chalDone(cur), photo = cur === 'time', clips = !!D.BROLL[cur], last = idx === flow().length - 1;
     if (done) {
       var priv = q('#bp-priv'); if (priv) priv.textContent = 'Done on ' + niceDate(S().chal[cur].on) + '. Keep the file. You’ll want it on Day 90.';
-      return foot(btn(last ? 'Finish' : 'Keep going', 'data-bp="next"') + (photo ? '' : link('Practice again', 'data-bp="practice"')));
+      return foot(btn(last ? 'Finish' : 'Keep going', 'data-bp="next"') + (photo ? '' : link(clips ? 'See the clips again' : 'Practice again', 'data-bp="practice"')));
     }
-    foot(btn('I did it', 'data-bp="chal-done"') + '<div class="bp-two">' + (photo ? '' : link('Practice my lines', 'data-bp="practice"')) + link('I’ll do it later', 'data-bp="chal-later"') + '</div>');
+    foot(btn('I did it', 'data-bp="chal-done"') + '<div class="bp-two">' + (photo ? '' : link(clips ? 'Show me the clips' : 'Practice my lines', 'data-bp="practice"')) + link('I’ll do it later', 'data-bp="chal-later"') + '</div>');
   }
   function practice() {
     if (!lines.length) return;
@@ -877,6 +963,10 @@
         var v = s.vals[t.dataset.id] || (s.vals[t.dataset.id] = {}), clean = t.value.replace(/[^0-9.]/g, '');
         v[t.dataset.bpF] = clean; if (t.dataset.bpF === 'z') v.u = t.dataset.unit || 'oz';
         keep(true); calc();
+      } else if (t.dataset.bpM) {
+        var price = t.value.replace(/[^0-9.]/g, '');
+        if (price) s.ans[t.dataset.bpM] = price; else delete s.ans[t.dataset.bpM];
+        keep(true); draft = null;
       } else if (t.id === 'bp-det') { s.ans.det = t.value; keep(true); }
       else if (t.id === 'bp-clock') { s.ans.clock = t.value; keep(true); }
       else if (t.id === 'bp-mail') { s.ans.mail = t.value; keep(true); var m = q('#bp-mailto'); if (m) m.href = mailto(); }

@@ -78,10 +78,12 @@
     time: { n: 4, t: 'Find your 20 minutes', m: 3, img: '/images/vision-candle.webp', get: 'A weekly time on your calendar', hook: 'A small time you keep beats a big time you miss.', sub: 'Tap a day and a time. We’ll make the calendar event.', video: '' },
     lic: { n: 5, t: 'Ask what your license allows', m: 6, img: '/images/hero-message-scene.webp', get: 'An email to your state board, ready to send', hook: 'Don’t guess what you can offer. Ask, and keep the answer.', sub: 'Tap an answer. We’ll write the email.', video: '' },
     model: { n: 6, t: 'Picture where you’ll work', m: 5, img: '/images/items/bed.webp', get: 'Your options side by side, and a post about the room you picture', hook: 'You don’t have to sign anything to picture it.', sub: 'See the ways to have your own room, side by side.', video: '' },
+    market: { n: 7, t: 'See what’s already near you', m: 10, img: '/images/hero-message-scene.webp', get: 'Your market card: the prices you saw, and the gap you could fill', hook: 'You’re not copying anyone. You’re looking for the gap.', sub: 'Look at three places near you. We’ll turn what you find into one card.', video: '' },
+    client: { n: 8, t: 'Picture the person you’re for', m: 6, img: '/images/items/linens.webp', get: 'Your client card, and the words for who you help', hook: 'You can’t talk to everyone. Start with one person.', sub: 'Four taps. We’ll put them on a card for you.', video: '' },
     use: { n: 23, t: 'Build your facial, one bottle at a time', m: 8, img: '/images/candle-01/illustrations/cleanser.webp', get: 'How many facials are in each bottle, and what each one costs you', hook: 'A cheaper bottle can cost you more per facial.', sub: 'Keep one or keep several. We count the facials for you.', video: '' },
     ein: { n: 32, t: 'Know what an EIN is before you need one', m: 6, img: '/images/hero-message-scene.webp', get: 'Your EIN sheet, and a voiceover script', hook: 'It’s a tax number for your business. And it’s free.', sub: 'One tap. We’ll tell you what to have ready.', video: '' }
   };
-  var ORDER = ['intro', 'why', 'self', 'time', 'lic', 'model', 'use', 'ein'];
+  var ORDER = ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'use', 'ein'];
 
   /* The steps of each module, in order. Every module ends with its confidence challenge. */
   var FLOW = {
@@ -91,6 +93,8 @@
     time: ['hook', 't1', 't2', 'held', 'chal'],
     lic: ['hook', 'l1', 'l2', 'mail', 'chal'],
     model: ['hook', 'side', 'r1', 'post', 'chal', 'when'],
+    market: ['hook', 'look', 'best', 'gap', 'card', 'post', 'chal', 'when'],
+    client: ['hook', 'c1', 'c2', 'c3', 'c4', 'meet', 'post', 'chal', 'when'],
     use: ['hook', 'find', 'cmp', 'added', 'post', 'chal', 'when'],
     ein: ['hook', 'e1', 'sheet', 'post', 'chal', 'when']
   };
@@ -103,13 +107,15 @@
     time: 'Take one photo of where you’ll work. A desk, a couch, the kitchen table.',
     lic: 'Say one thing you learned today.',
     model: 'Say it like you’re showing a friend around.',
+    market: 'B-roll is short clips with no talking. Three clips, about five seconds each.',
+    client: 'Say it like you’re telling a friend about them.',
     use: 'Say what surprised you, in your own words.',
     ein: 'Read it like you’re telling a friend. Your voice, no face.'
   };
   /* What the finished-module screen says. */
-  var DONE = { intro: 'Day 1 is done.', why: 'You know your why.', self: 'You named it.', model: 'You can picture it.', use: 'You know your number.', lic: 'Your question is ready.', time: 'That time is yours.', ein: 'You know what an EIN is.' };
+  var DONE = { intro: 'Day 1 is done.', why: 'You know your why.', self: 'You named it.', model: 'You can picture it.', market: 'You’ve seen what’s out there.', client: 'You know who you’re for.', use: 'You know your number.', lic: 'Your question is ready.', time: 'That time is yours.', ein: 'You know what an EIN is.' };
   /* What each finished module is called on a coaching checkpoint and in My Content. */
-  var MADE = { intro: 'My private introduction', why: 'My why, in words', self: 'My strengths, and my first small step', model: 'The kind of space I picture', time: 'My weekly time', lic: 'My question for the board', use: 'My facial and what it costs', ein: 'My EIN voiceover' };
+  var MADE = { intro: 'My private introduction', why: 'My why, in words', self: 'My strengths, and my first small step', model: 'The kind of space I picture', market: 'My market card', client: 'My client card', time: 'My weekly time', lic: 'My question for the board', use: 'My facial and what it costs', ein: 'My EIN voiceover' };
 
   /* Module 02: her why. h: first line, warm then bold. b: the second line when she adds no detail. ph: an example detail. */
   var WHO = ['Teens with breakouts', 'Busy moms', 'Brides', 'People who’ve never had a facial', 'Women over 40'];
@@ -188,14 +194,81 @@
     ['Other people around me', 'I want other people around me.'],
     ['Easy for clients to find', 'I want it easy to find.']
   ];
+  /* Module 07: what is already near her. Every number on her market card is one she typed after looking: nothing
+     here is a market price, and nothing names another business.
+     MARKET  maps: the search she opens in Maps (the words are added by the screen). price: the module where her
+             path sets her own price.
+     LOOK    what to look at in each place.
+     BEST    [what the best one did well, one plain line, where her path teaches it].
+     GAP     [what she did not see anywhere, how she could fill it, where her path builds it]. She picks up to three.
+     BROLL   a challenge that is filmed, not spoken: the three clips, by module.
+     A place on her path is [module number, 'm' or 'c'], as in HARD. */
+  var MARKET = { maps: 'https://www.google.com/maps/search/', price: 28 };
+  var LOOK = ['What they charge', 'How you book', 'What their photos show', 'What the reviews say'];
+  var BEST = [
+    ['Their photos made me want to go', 'Good photos did the selling.', [17, 'm']],
+    ['Booking took one minute', 'Easy booking gets the yes.', [39, 'm']],
+    ['The reviews felt real', 'Real words from real clients build trust.', [44, 'm']],
+    ['I knew the price right away', 'Clear prices make it easy to say yes.', [26, 'm']],
+    ['I could see who works there', 'People book a person, not a logo.', [9, 'c']]
+  ];
+  var GAP = [
+    ['Prices shown up front', 'You can show yours.', [26, 'm']],
+    ['Easy online booking', 'You can make booking take one minute.', [39, 'm']],
+    ['Real photos of the room', 'You can show your real room.', [17, 'm']],
+    ['A face and a story', 'You can let people meet you first.', [9, 'c']],
+    ['Someone who explains things', 'You can teach in plain words.', [18, 'm']],
+    ['Evening or weekend times', 'You can open when people are free.', [44, 'm']],
+    ['A place for first-timers', 'You can be the easy first visit.', [8, 'm']]
+  ];
+  var BROLL = { market: ['Your hands, scrolling on your phone.', 'Your notebook, and your pen moving.', 'Your coffee, next to your screen.'] };
+
+  /* Module 08: the one person she is for. The group is the one she tapped in Module 02 (WHO), so she is asked once.
+     WHOM   [the group, one person from it, true when that person is a "she"]. A group with no row here still
+            works: the card uses the group's own words.
+     WANT   [what they want most, the same thing as a sentence]. The words in {braces} turn into she, wants, her
+            and hers when the person is a "she" (voice() in program.js).
+     STOP   [what stops them from booking, the same thing in a few words, what she could say to them].
+            What she could say never promises a result.
+     WHERE  [where they spend their time, where to show up, where her path goes there]. */
+  var WHOM = [
+    ['Teens with breakouts', 'a teenager who’s tired of hiding their skin', false],
+    ['Busy moms', 'a mom who takes care of everyone but herself', true],
+    ['Brides', 'a bride who wants to feel like herself on the day', true],
+    ['People who’ve never had a facial', 'someone who has never had a facial and doesn’t know where to start', false],
+    ['Women over 40', 'a woman over 40 who wants skin care that fits her now', true]
+  ];
+  var WANT = [
+    ['Calmer, clearer skin', '{They} {want} to stop thinking about {their} skin all day.'],
+    ['To look rested', '{They} {want} to look as rested as {they} {wish} {they} felt.'],
+    ['An hour that’s only theirs', '{They} {want} one hour that’s only {theirs}.'],
+    ['To feel ready for a big day', '{They} {want} to feel ready for a big day.'],
+    ['To understand their own skin', '{They} {want} someone to explain {their} own skin.']
+  ];
+  var STOP = [
+    ['They don’t know what to ask for', 'Not knowing what to ask for', 'You don’t have to know what to ask for. That’s my job.'],
+    ['They think it costs too much', 'The cost', 'You’ll see every price before you book.'],
+    ['They feel embarrassed', 'Feeling embarrassed', 'Nobody is judging your skin here.'],
+    ['They have no time', 'No time', 'Give me one hour. I’ll take care of the rest.'],
+    ['They had a bad visit somewhere', 'A bad visit somewhere else', 'We go slow. Nothing happens without your yes.']
+  ];
+  var WHERE = [
+    ['Instagram', 'Show up on Instagram first.', [15, 'm']],
+    ['TikTok', 'Show up on TikTok first.', [15, 'm']],
+    ['Facebook groups', 'Local groups are where people ask for a name.', [43, 'm']],
+    ['The gym or a studio', 'A gym or a studio near you could be a first partner.', [43, 'c']],
+    ['School and kids’ events', 'Other parents are how word gets around.', [43, 'm']],
+    ['At work', 'Word travels fast in an office.', [43, 'm']]
+  ];
   /* A post a module writes: [the headline over it, its name in My Content]. */
-  var POST = { why: ['We wrote your why.', 'My why'], self: ['We made your strengths card.', 'What I bring'], model: ['We wrote your post.', 'Where I’ll work'], use: ['We made your post.', 'Product post'], ein: ['We wrote your voiceover.', 'EIN voiceover'] };
+  var POST = { why: ['We wrote your why.', 'My why'], self: ['We made your strengths card.', 'What I bring'], model: ['We wrote your post.', 'Where I’ll work'], market: ['We wrote your research post.', 'Research day'], client: ['We wrote your post.', 'Who I help'], use: ['We made your post.', 'Product post'], ein: ['We wrote your voiceover.', 'EIN voiceover'] };
   var first = function (list) { return list.map(function (x) { return x[0]; }); };
   /* The answers she taps inside a module, by the name the screens save them under. Her plan keeps the POSITION of
      the option she tapped (and the same for QUESTIONS above), so: add new options at the end of a list, and never
      reorder or remove one. Changing an option's words is fine. A new tapped answer needs its list here. */
   var PICKS = { pull: Object.keys(WHY), who: WHO, day: DAYS, hr: HOURS.map(function (x) { return x[0]; }), lic: LICENSES, svc: ASK_ABOUT, biz: BIZ,
-    good1: first(GOOD), good2: first(GOOD), good3: first(GOOD), hard: first(HARD), belief: first(BELIEF), afraid: first(AFRAID), room: first(ROOM) };
+    good1: first(GOOD), good2: first(GOOD), good3: first(GOOD), hard: first(HARD), belief: first(BELIEF), afraid: first(AFRAID), room: first(ROOM),
+    best: first(BEST), gap1: first(GAP), gap2: first(GAP), gap3: first(GAP), want: first(WANT), stop: first(STOP), where: first(WHERE) };
 
   /* Module 23: the facial, in the order she uses it. `ml` is an example amount for one facial, never a rule:
      she sets her own with the slider. `id` is the library's category. */
@@ -220,6 +293,8 @@
     why: [['Module 09 · Days 15 to 30', 'It becomes your founder story.'], ['Module 18 · Days 31 to 45', 'Your first post, when you’re ready.'], ['Module 45 · Days 76 to 90', 'You use it to introduce your business.']],
     self: [['Module 09 · Days 15 to 30', 'It goes into your founder story.'], ['Module 21 · Days 31 to 45', 'You say it on camera, when you’re ready.']],
     model: [['Module 35 · Days 61 to 75', 'You look at real rooms, one by one.'], ['Module 36 · Days 61 to 75', 'You practice your questions for a landlord.'], ['Module 37 · Days 61 to 75', 'You design your treatment room.']],
+    market: [['Module 17 · Days 31 to 45', 'You learn light and framing, and film it again.'], ['Module 19 · Days 31 to 45', 'You edit clips like these into a 10-second Reel.'], ['Module 28 · Days 46 to 60', 'You set your price, with these prices beside you.']],
+    client: [['Module 09 · Days 15 to 30', 'They go into your message and your founder story.'], ['Module 16 · Days 31 to 45', 'Your content ideas are written for them.'], ['Module 43 · Days 76 to 90', 'You go and meet them.']],
     use: [['This week', 'Post it, if you want to.'], ['Later', 'Use the same idea for your mask or your serum.']],
     ein: [['This week', 'Post the voiceover, if you want to.'], ['Later', 'Do one for your business name.']]
   };
@@ -234,5 +309,6 @@
   return { PHASES: PHASES, QUESTIONS: QUESTIONS, PLAN: PLAN, LESSONS: LESSONS, ORDER: ORDER, FLOW: FLOW, HOW: HOW, DONE: DONE, MADE: MADE,
     WHO: WHO, WHY: WHY, DAYS: DAYS, HOURS: HOURS, LICENSES: LICENSES, ASK_ABOUT: ASK_ABOUT, FACIAL: FACIAL, EIN: EIN, WHEN: WHEN, LADDER: LADDER,
     GOOD: GOOD, HARD: HARD, BELIEF: BELIEF, AFRAID: AFRAID, SPACE: SPACE, ROOM: ROOM, POST: POST,
+    MARKET: MARKET, LOOK: LOOK, BEST: BEST, GAP: GAP, BROLL: BROLL, WHOM: WHOM, WANT: WANT, STOP: STOP, WHERE: WHERE,
     TOTAL: TOTAL, PLAY: PLAY, PICKS: PICKS, moduleAt: moduleAt, phaseOf: phaseOf };
 });

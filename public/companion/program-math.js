@@ -1,4 +1,5 @@
-/* Before You're Ready: the sums behind Module 23, "how many facials are in a bottle" (Build 303, test site only).
+/* Before You're Ready: the sums behind Module 23, "how many facials are in a bottle" (Build 303, test site only),
+   and behind Module 07, "the prices you saw near you" (Build 306).
 
    Pure arithmetic. No screens, no storage, nothing from the page. Tests: tests/program-303.test.mjs.
 
@@ -57,11 +58,22 @@
     if (!have.length) return null;
     return [have.reduce(function (n, s) { return n + s[0]; }, 0), have.reduce(function (n, s) { return n + s[1]; }, 0)];
   }
+  /* Module 07: the prices she saw near her. Only her own numbers: an empty box is left out, never counted as zero.
+     prices: what she typed, up to three. mine: her own price for the same kind of treatment, when her menu has one.
+     Gives { n, lo, hi, mid, at }. n: how many prices she found. mid: the middle one when there are three, else null.
+     at: where her own price sits against what she saw, 'under', 'inside' or 'over', or '' with nothing to compare.
+     It places her price. It never says what her price should be. */
+  function market(prices, mine) {
+    var have = (prices || []).map(num).filter(function (p) { return p !== null; }).sort(function (a, b) { return a - b; }), m = num(mine);
+    var out = { n: have.length, lo: have.length ? have[0] : null, hi: have.length ? have[have.length - 1] : null, mid: have.length === 3 ? have[1] : null, at: '' };
+    if (m !== null && have.length) out.at = m < out.lo ? 'under' : m > out.hi ? 'over' : 'inside';
+    return out;
+  }
   /* Money as she reads it: 73¢ under a dollar, $1.66 above. An unknown amount has no words: null. */
   function known(n) { return typeof n === 'number' && isFinite(n) && n >= 0; }
   function cents(dollars) { return !known(dollars) ? null : dollars < 1 ? Math.round(dollars * 100) + '¢' : '$' + dollars.toFixed(2); }
   function usd(n) { return !known(n) ? null : '$' + (n % 1 ? n.toFixed(2) : n); }
   function range(pair) { if (!pair || !known(pair[0]) || !known(pair[1])) return null; var a = cents(pair[0]), b = cents(pair[1]); return a === b ? a : a + ' to ' + b; }
 
-  return { ML_PER_OZ: ML_PER_OZ, toMl: toMl, uses: uses, costPerUse: costPerUse, span: span, total: total, cents: cents, usd: usd, range: range };
+  return { ML_PER_OZ: ML_PER_OZ, toMl: toMl, uses: uses, costPerUse: costPerUse, span: span, total: total, market: market, cents: cents, usd: usd, range: range };
 });

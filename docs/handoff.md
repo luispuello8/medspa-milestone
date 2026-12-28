@@ -4977,3 +4977,25 @@ The founder’s word on December 28: "yeah keep building it". Engine 1.8.63, gui
 **Files.** Changed: `public/companion/program-data.js`, `program.js`, `program.css`, `public/companion/foundation-00.js` (one word: `room` in its export), `public/companion.html` (cache numbers), `tests/program-303.test.mjs` (10 tests), `tests/browser/program-303.cjs` (a fourth walk, D, for Modules 03 and 06).
 
 **Not to be promoted.** Test only.
+
+## Build 306 · Claude: Phase 2 begins, Modules 07 and 08 can be played (test site only)
+
+Still on the founder’s word of December 28, "yeah keep building it". Engine 1.8.63, guide 56, library 20 and plan format 20 are unchanged: nothing new is saved, and no new engine write.
+
+**Module 07, Market and competitor research (`market`).** She looks at three places near her (one link opens Maps on "facial near me", or "med spa near me" when her plan has no skin service) and types up to three prices she saw. She taps what the best one did well and up to three things she saw nowhere. She gets a market card: the lowest and highest price she typed (and the middle one when there are three), where her own menu price sits (under, inside or over), one thing worth borrowing, and the gap she could fill, each with the module on her path that builds it, in the curriculum’s own words. It writes a post, "Research day". Her challenge, "Capture research B-roll", is filmed, not spoken: three clips shown one by one (`BROLL`), with no camera or voice choice.
+
+**Module 08, Identifying your ideal customer (`client`).** Four taps: the group (Module 02’s own answer `who`, already pressed, so she is asked once), what they want most, what stops them from booking, and where they spend their time. She gets a client card: one person from that group, the want as a sentence, what gets in the way, where to show up, a line she could say, and the three modules that use the card. It writes a post, "Who I help". Her challenge, "Describe who you want to help", is three lines from the card.
+
+**Held to the rules.** The app holds no price for any other business and names none: every number on the market card is one she typed, the card says "These are the prices you saw, not a rule", and it only places her own price (read from `guide.vision.offerings`, never asked), it never says what to charge. Her post holds no place and no price. The Maps link carries the search words only: no name, state or business of hers. The lines she could say to a client promise no result. No "must", no "required", no em dashes.
+
+**Saved data: nothing new.** Taps are new keys in `picks` of the program part: `best`, `gap1`, `gap2`, `gap3`, `want`, `stop`, `where`. The prices she typed are `words` (`m1`, `m2`, `m3`), which the part keeps on her device and leaves out of her online copy. The sums are `MMProgramMath.market()` in `program-math.js`, tested.
+
+**Also.** One screen now serves every "pick up to three" (`pickMany`), one helper draws a place on her path (`pathRow`), and the Today card’s shading starts higher so its words stay readable over a bright picture (`.bp-hero::before`).
+
+**The order.** `ORDER` is now 01 to 08, then 23, 32. A phone that had finished 23 or 32 is offered Module 07 next.
+
+**For ChatGPT (words).** Everything she reads is in `public/companion/program-data.js`: `LOOK`, `BEST`, `GAP`, `BROLL`, `WHOM`, `WANT`, `STOP`, `WHERE` and the two lesson entries. Reword in place freely. Do not reorder or remove an option (the test holds each list as first published). In `WANT`, the words in braces are the ones that turn "they" into "she": keep the braces.
+
+**Files.** Changed: `public/companion/program-data.js`, `program-math.js`, `program.js`, `program.css`, `public/companion.html` (four cache numbers), `tests/program-303.test.mjs` (12 tests), `tests/browser/program-303.cjs` (a fifth walk, E, for Modules 07 and 08).
+
+**Not to be promoted.** Test only.

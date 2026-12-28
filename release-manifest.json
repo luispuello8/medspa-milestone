@@ -16,6 +16,45 @@
   },
   "builds": [
     {
+      "build": 306,
+      "date": "2026-12-28",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Phase 2 begins: Modules 07 and 08 can be played (test site only)",
+      "review": "founder",
+      "whatsNew": [
+        "Phase 2, Build your identity, has begun: Modules 07 and 08 can be played.",
+        "Module 07, market research: she looks at three places near her and types the prices she saw.",
+        "It hands her a market card: the prices she saw, where her own menu price sits, and the gap she could fill.",
+        "Her challenge is three short clips with no talking. The app shows her the clips to film.",
+        "Module 08, ideal customer: four taps become a client card, with a line she could say to that person.",
+        "The group she pictured in Module 02 is already picked. She is not asked twice.",
+        "Both modules write a post and save it in My Content.",
+        "The module card on Today is easier to read over a bright picture."
+      ],
+      "known": [
+        "Test site only. The live app, the website and the sales page demo do not show the program.",
+        "The prices on her market card are only the ones she types. The app has no prices for other businesses.",
+        "Her typed prices stay on her phone. They do not follow her to another phone.",
+        "The card places her price beside what she saw. It never says what to charge.",
+        "Open Maps leaves the app and searches for a facial near her. Nothing of hers is sent.",
+        "Ten of 47 modules can be played: 01 to 08, 23 and 32. Modules 09 to 14 come next.",
+        "A phone that already finished Module 23 or 32 is offered Module 07 next, because it is new.",
+        "The app does not record. No lesson videos yet."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/ready. On My Path, open Phase 2, then Module 07.",
+        "Tap Open Maps. Does it open a search near you? Come back and type two or three prices.",
+        "Read your market card. Is it clear these are only the prices you saw?",
+        "Do the challenge. Tap Show me the clips. Are the three clips easy to film?",
+        "Open Module 08. Is the group from Module 02 already picked?",
+        "Read your client card. Does the line under What you could say sound like you?",
+        "Open My Business. Are Research day and Who I help in My Content?"
+      ]
+    },
+    {
       "build": 305,
       "date": "2026-12-28",
       "by": "Claude",

@@ -2,9 +2,10 @@
 // Build 304: her program is kept in her plan by the engine's program part. These walks read it there, check what may
 // leave her device, and that the notes Build 303 kept on the device move into her plan once.
 // Build 305: Modules 03 and 06 can be played. Walk D plays them; the kind of space she picks is her plan's own decision.
-// Four walks, so they can run side by side: MM_PART=D (Modules 03 and 06), MM_PART=A (welcome, Module 01 and 02, My Path, My Business, the app without
+// Build 306: Modules 07 and 08 can be played. Walk E plays them; the prices she saw near her stay on her device.
+// Five walks, so they can run side by side: MM_PART=E (Modules 07 and 08), MM_PART=D (Modules 03 and 06), MM_PART=A (welcome, Module 01 and 02, My Path, My Business, the app without
 // the program), MM_PART=B (Modules 04, 05, 23 and 32, with what Module 23 writes to her plan) and MM_PART=C (her own saved
-// plan, the /ready shortcut, and the live addresses where the program never runs). Without MM_PART all four run.
+// plan, the /ready shortcut, and the live addresses where the program never runs). Without MM_PART all five run.
 // MM_WIDTH (375 by default), MM_SHOT_DIR for pictures, PLAYWRIGHT_MODULE, PW_CHANNEL.
 const assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path');
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
@@ -190,8 +191,8 @@ async function walkB(browser) {
   await page.waitForFunction(key => !localStorage.getItem(key), NOTES);
   const moved = (await plan(page)).ext.program;
   assert.deepEqual(moved.done, ['intro', 'why']); assert.equal(moved.startedOn, D); assert.deepEqual(moved.picks, {'q.cam': 0, 'q.time': 1, 'q.learn': 0, 'q.fear': 3});
-  // This walk is about Modules 04, 05, 23 and 32. Modules 03 and 06 have their own (walk D), so they are marked done here.
-  await page.evaluate(() => { const h = window.MMCompanionHost, p = h.guide().program; h.change(plan => h.G.setProgram(plan, h.knowledge, {startedOn: p.startedOn, picks: p.picks, done: p.done.concat(['self', 'model'])}), true); });
+  // This walk is about Modules 04, 05, 23 and 32. Modules 03 and 06 (walk D) and 07 and 08 (walk E) have their own, so they are marked done here.
+  await page.evaluate(() => { const h = window.MMCompanionHost, p = h.guide().program; h.change(plan => h.G.setProgram(plan, h.knowledge, {startedOn: p.startedOn, picks: p.picks, done: p.done.concat(['self', 'model', 'market', 'client'])}), true); });
   await page.reload(); await stage.waitFor(); assert.match(await stage.innerText(), /Module 04 of 47/);
 
   // Module 04: a day, a time and a real calendar file that repeats every week.
@@ -297,7 +298,7 @@ async function walkB(browser) {
   await dock('Today'); await stage.getByText('You’ve done every module that’s open.').waitFor(); await look('all-done');
   // What Module 23 keeps of hers: how she uses her cleansers, the price she typed, the size of her own bottle.
   const end = (await plan(page)).ext.program, mine23 = Object.keys(end.vals).find(k => k.startsWith('my:'));
-  assert.deepEqual(end.done, ['intro', 'why', 'self', 'model', 'time', 'lic', 'use', 'ein']);
+  assert.deepEqual(end.done, ['intro', 'why', 'self', 'model', 'market', 'client', 'time', 'lic', 'use', 'ein']);
   assert.deepEqual(end.use, {cleanser: {mode: 'one', ml: 5}, exfoliant: {mode: 'one'}}); assert.deepEqual(end.vals[CLEANSER], {p: 33}); assert.deepEqual(end.vals[mine23], {z: 200, u: 'ml'});
   assert.deepEqual(end.chal.time, {state: 'done', mode: 'photo', on: D}); assert.deepEqual(end.chal.lic, {state: 'later'}); assert.equal(end.chal.ein.mode, 'voice');
   assert.equal(end.picks.day, 0); assert.equal(end.picks.hr, 2); assert.equal(end.picks.svc, 1); assert.equal(end.picks.biz, 1); assert.match(end.words.mail, /^Hello,\n\nI am a nurse practitioner/);
@@ -461,6 +462,147 @@ async function walkD(browser) {
   await page.close();
 }
 
+/* Modules 07 and 08 (Build 306). 07: three places she looks up become her market card. Every number on it is one she
+   typed, it stays on her device, and her post names no place and no price. 08: four taps become her client card; the
+   group is the one she pictured in Module 02, so she is asked once. */
+async function walkE(browser) {
+  const {page, errors, seen, stage, now, look, title, tap, closed, dock} = await open(browser);
+  await page.goto(origin + '/companion?sample=1&program=1'); await stage.waitFor();
+  // She has finished Phase 1. In Module 02 she pictured busy moms.
+  await page.evaluate(day => { const h = window.MMCompanionHost; h.change(plan => h.G.setProgram(plan, h.knowledge, {startedOn: day, done: ['intro', 'why', 'self', 'time', 'lic', 'model'], picks: {'q.cam': 0, who: 1}}), true); }, D);
+  await page.reload(); await stage.waitFor();
+  assert.match(await stage.innerText(), /Phase 2 · Build your identity[\s\S]*Module 07 of 47[\s\S]*See what’s already near you[\s\S]*Your challenge: capture research B-roll/);
+  await look('today-07');
+  const mine = await page.evaluate(() => (window.MMCompanionHost.guide().vision.offerings || []).find(o => o.kind === 'treatment' && o.amount > 0 && o.name) || null);
+
+  // Module 07. She looks, then types what she saw. The search she opens carries nothing of hers.
+  await stage.getByRole('button', {name: 'Start'}).click(); await title(/You’re looking for the gap/, 'hook-07');
+  assert.match(await now().innerText(), /Module 07 · Market and competitor research[\s\S]*Then your challenge: capture research B-roll/);
+  await tap('Let’s go'); await title(/^Look at three places near you\.$/, 'look');
+  assert.match(await now().locator('a.bp-row').getAttribute('href'), /^https:\/\/www\.google\.com\/maps\/search\/(facial|med%20spa)%20near%20me$/);
+  assert.match(await now().innerText(), mine ? new RegExp('For something like your ' + mine.name + '\\.') : /For (a basic facial|the first treatment you’d offer)\./);
+  await now().locator('[data-bp-m=m1]').fill('65'); await now().locator('[data-bp-m=m2]').fill('$120'); await now().locator('[data-bp-m=m3]').fill('85');
+  await look('look-typed');
+  await tap('Next'); await title(/What did the best one do well/, 'best'); await tap('I knew the price right away');
+  await title(/What didn’t you see anywhere/, 'gap');
+  assert(await now().locator('#bp-many').isDisabled(), 'Next waits for the first gap');
+  await now().locator('.bp-opt').filter({hasText: 'A face and a story'}).click(); await now().locator('.bp-opt').filter({hasText: 'Prices shown up front'}).click();
+  await look('gap-picked');
+  await tap('Next'); await title(/^Your market card$/, 'market-card');
+  const card = await now().innerText();
+  assert.match(card, /\$65 to \$120\s+The middle one is \$85\. These are the prices you saw, not a rule\./);
+  if (mine) assert.match(card, new RegExp('Your ' + mine.name + ' is \\$' + mine.amount + ' on your menu\\. That’s ' + (mine.amount < 65 ? 'under' : mine.amount > 120 ? 'over' : 'inside') + ' what you saw\\.'), 'her own price is read from her menu and only placed');
+  assert.match(card, /Your path sets your price here\s+28\s+Pricing and competitive positioning\s+Days 46 to 60/i);
+  assert.match(card, /Worth borrowing\s+Clear prices make it easy to say yes\.\s+26\s+Building a service menu/);
+  assert.match(card, /The gap you could fill[\s\S]*A face and a story\s+You can let people meet you first\. Module 09 · Write your founder story[\s\S]*Prices shown up front\s+You can show yours\. Module 26 · Building a service menu/);
+  assert(!/should charge|raise your|lower your/i.test(card), 'the card places her price, it never says what to charge');
+
+  // The post opens on what to film, and holds no place and no price.
+  await tap('Make it a post'); await title(/^We wrote your research post\.$/, 'post-07');
+  assert.equal(await now().locator('[data-bp=as][data-id=reel]').getAttribute('aria-pressed'), 'true');
+  assert.match(await now().innerText(), /What to film[\s\S]*Your hands, scrolling on your phone[\s\S]*“Research day\.”[\s\S]*You, looking up at the camera/);
+  await now().locator('[data-bp=as][data-id=car]').click(); await now().locator('.bp-tx').first().waitFor(); await look('post-07-slides');
+  const said = await now().locator('.bp-tx').allInnerTexts();
+  assert.deepEqual(said, ['Research day.', 'I looked at what’s already near me.', 'One thing I didn’t see: a face and a story.', 'So that’s what I want to build.', 'What do you wish your spa did better?']);
+  assert(!/\$|\d/.test(said.join(' ')), 'no price in the post');
+  await tap('I like it'); await title(/^Capture research B-roll$/, 'challenge-07');
+  assert.equal(await now().locator('#bp-modes').count(), 0, 'clips have no camera or voice choice');
+  assert.equal(await now().locator('#bp-cp').innerText(), 'Clip 1. Your hands, scrolling on your phone.');
+  assert.match(await now().innerText(), /Confidence challenge 7 of 47[\s\S]*B-roll is short clips with no talking[\s\S]*See your three clips here\.[\s\S]*Film each one with your phone’s own camera\. Keep them\.[\s\S]*This app doesn’t record or keep it/);
+  assert.match(await now().innerText(), /Show me the clips/);
+  await tap('I did it'); await tap('Keep going'); await title(/^Don’t post this one yet\.$/, 'when-07');
+  assert.match(await now().innerText(), /Module 17 · Days 31 to 45[\s\S]*Module 19 · Days 31 to 45[\s\S]*Module 28 · Days 46 to 60/);
+  await tap('Save to My Content'); await title(/^You’ve seen what’s out there\.$/, 'finish-07'); await tap('What’s next'); await closed();
+  // What her plan keeps: the taps as positions, and the prices as her own words, which never leave her device.
+  const seven = (await plan(page)).ext.program;
+  assert.deepEqual(seven.words, {m1: '65', m2: '120', m3: '85'});
+  assert.deepEqual([seven.picks.best, seven.picks.gap1, seven.picks.gap2, seven.picks.gap3], [3, 3, 0, undefined]);
+  assert.deepEqual(seven.chal.market, {state: 'done', mode: 'video', on: D});
+  const out7 = (await online(page)).ext.program;
+  assert(!('words' in out7), 'the prices she saw stay on her device'); assert.deepEqual(out7.posts.market, {tone: 0, aud: 0});
+
+  // Module 08. The group from Module 02 is already there.
+  assert.match(await stage.innerText(), /Module 08 of 47[\s\S]*Picture the person you’re for[\s\S]*Your challenge: describe who you want to help/);
+  await look('today-08');
+  await stage.getByRole('button', {name: 'Start'}).click(); await title(/Start with one person/, 'hook-08'); await tap('Let’s go');
+  await title(/^Who do you most want to help\?$/, 'who');
+  assert.match(await now().innerText(), /In Module 02 you pictured busy moms\. Keep them, or pick another\./);
+  assert.equal(await now().locator('.bp-opt[aria-pressed=true]').innerText(), 'Busy moms');
+  await tap('Busy moms'); await title(/What do they want most/, 'want'); await tap('An hour that’s only theirs');
+  await title(/What stops them from booking/, 'stop'); await tap('They think it costs too much');
+  await title(/Where do they spend their time/, 'where'); await tap('The gym or a studio');
+  await title(/^Meet your client\.$/, 'client-card');
+  const who = await now().innerText();
+  assert.match(who, /A mom who takes care of everyone but herself\.\s+✓\s+She wants one hour that’s only hers\.\s+✓\s+What gets in the way: the cost\.\s+✓\s+A gym or a studio near you could be a first partner\./);
+  assert.match(who, /What you could say\s+“You’ll see every price before you book\.”/);
+  assert.match(who, /Your path uses this card here\s+09\s+Brand positioning and messaging[\s\S]*16\s+Understanding content pillars[\s\S]*43\s+Introduce yourself to a local business\s+Days 76 to 90 · a confidence challenge/i);
+  await tap('Make it a post'); await title(/^We wrote your post\.$/, 'post-08');
+  assert.deepEqual(await now().locator('.bp-tx').allInnerTexts(), ['This is who I’m building it for.', 'A mom who takes care of everyone but herself.', 'She wants one hour that’s only hers.', 'You’ll see every price before you book.', 'If that’s you, I’m building this for you.']);
+  await now().locator('[data-bp=tone][data-id=Bold]').click();
+  await now().locator('.bp-tx').filter({hasText: 'I’m not for everyone. Here’s who I’m for.'}).waitFor(); await look('post-08-bold');
+  await now().locator('[data-bp=tone][data-id=Warm]').click(); await now().locator('.bp-tx').filter({hasText: 'This is who I’m building it for.'}).waitFor();
+  await tap('I like it'); await title(/^Describe who you want to help$/, 'challenge-08');
+  assert.equal(await now().locator('#bp-cp').innerText(), 'I want to help a mom who takes care of everyone but herself.');
+  assert.match(await now().innerText(), /Confidence challenge 8 of 47[\s\S]*Say it like you’re telling a friend about them\./);
+  await tap('I’ll do it later'); await title(/^Don’t post this one yet\.$/, 'when-08');
+  assert.match(await now().innerText(), /Module 09 · Days 15 to 30[\s\S]*Module 16 · Days 31 to 45[\s\S]*Module 43 · Days 76 to 90/);
+  await tap('Save to My Content'); await title(/^You know who you’re for\.$/, 'finish-08'); await tap('See My Business'); await closed(); await page.locator('[data-bp-view=business]').waitFor();
+  assert.match(await stage.innerText(), /Video · Module 07[\s\S]*Research day\s+Saved for later on your path[\s\S]*Who I help\s+Saved for later on your path/); await look('business-after-08');
+  const eight = (await plan(page)).ext.program;
+  assert.deepEqual(eight.done, ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client']);
+  assert.deepEqual([eight.picks.who, eight.picks.want, eight.picks.stop, eight.picks.where], [1, 2, 1, 3]); assert.deepEqual(eight.chal.client, {state: 'later'});
+
+  // My Path: Phase 2 shows two modules done or waiting, and the rest still closed.
+  await dock('My Path'); await page.locator('[data-bp-view=path]').waitFor();
+  await stage.locator('[data-bp=phase][data-id="1"]').click(); await stage.locator('[data-bp=lesson][data-id=client]').waitFor(); await look('path-phase-2');
+  assert.match(await stage.innerText(), /07 · Market and competitor research\s+Challenge: capture research B-roll\s+Done[\s\S]*08 · Identifying your ideal customer\s+Challenge: describe who you want to help\s+Challenge waiting/);
+  assert.equal(await stage.locator('[data-bp=lesson]').count(), 2, 'only the two modules that can be played open in this phase');
+
+  // Another person: a teenager is a "they", and the card says so.
+  await stage.locator('[data-bp=lesson][data-id=client]').click(); await title(/Start with one person/, 'hook-08-again'); await tap('Let’s go');
+  await title(/^Who do you most want to help\?$/, 'who-again'); await tap('Teens with breakouts');
+  await title(/What do they want most/, 'want-again'); await tap('Calmer, clearer skin');
+  await title(/What stops them from booking/, 'stop-again'); await tap('They feel embarrassed');
+  await title(/Where do they spend their time/, 'where-again'); await tap('TikTok');
+  await title(/^Meet your client\.$/, 'client-card-teen');
+  assert.match(await now().innerText(), /A teenager who’s tired of hiding their skin\.\s+✓\s+They want to stop thinking about their skin all day\.\s+✓\s+What gets in the way: feeling embarrassed\.\s+✓\s+Show up on TikTok first\.[\s\S]*“Nobody is judging your skin here\.”/);
+  await page.locator('.bp-flow .c-x').click(); await closed();
+
+  // Module 07 again, with the prices taken out: the card says so and shows no number.
+  await stage.locator('[data-bp=lesson][data-id=market]').click(); await title(/You’re looking for the gap/, 'hook-07-again'); await tap('Let’s go');
+  await title(/^Look at three places near you\.$/, 'look-again');
+  assert.equal(await now().locator('[data-bp-m=m2]').inputValue(), '120', 'her prices are still there');
+  for (const k of ['m1', 'm2', 'm3']) await now().locator('[data-bp-m=' + k + ']').fill('');
+  await tap('Next'); await title(/What did the best one do well/, 'best-again'); await tap('I knew the price right away');
+  await title(/What didn’t you see anywhere/, 'gap-again'); await tap('Next'); await title(/^Your market card$/, 'market-card-empty');
+  const empty = await now().innerText();
+  assert.match(empty, /No prices yet\. Open this module again when you’ve looked, and add them\./);
+  assert(!/on your menu/.test(empty) && !/\$\d/.test(empty), 'no number is shown that she did not type');
+  assert.equal((await plan(page)).ext.program.words, undefined, 'the boxes she cleared are gone from her plan');
+  await page.locator('.bp-flow .c-x').click(); await closed();
+
+  // With a priced treatment on her menu, the card places her own price beside what she saw. It is read, never asked.
+  await page.evaluate(day => { const h = window.MMCompanionHost; h.change(plan => h.G.setOffering(plan, h.knowledge, {name: 'Classic Facial', service: 'skin', kind: 'treatment', approaches: ['hands-on'], minutes: 60, amount: 80, status: 'ready'}, day), true); }, D);
+  await page.reload(); await stage.waitFor(); await dock('My Path'); await page.locator('[data-bp-view=path]').waitFor();
+  if (!await stage.locator('[data-bp=lesson][data-id=market]').count()) await stage.locator('[data-bp=phase][data-id="1"]').click();
+  await stage.locator('[data-bp=lesson][data-id=market]').click(); await title(/You’re looking for the gap/, 'hook-07-menu'); await tap('Let’s go');
+  await title(/^Look at three places near you\.$/, 'look-menu');
+  assert.match(await now().innerText(), /For something like your Classic Facial\./);
+  await now().locator('[data-bp-m=m1]').fill('95'); await now().locator('[data-bp-m=m3]').fill('120');
+  await tap('Next'); await title(/What did the best one do well/, 'best-menu'); await tap('I knew the price right away');
+  await title(/What didn’t you see anywhere/, 'gap-menu'); await tap('Next'); await title(/^Your market card$/, 'market-card-menu');
+  assert.match(await now().innerText(), /\$95 to \$120\s+Two prices so far\. These are the prices you saw, not a rule\.\s+Your Classic Facial is \$80 on your menu\. That’s under what you saw\./);
+  assert.deepEqual((await plan(page)).ext.program.words, {m1: '95', m3: '120'});
+  await page.locator('.bp-flow .c-x').click(); await closed();
+
+  assert.deepEqual(errors, [], 'no script errors');
+  const words = seen.join('\n');
+  assert(!words.includes('\u2014'), 'no em dashes in the words she reads');
+  assert(!/\bmust\b|\brequired\b/i.test(words), 'a guide, never an order');
+  assert(!/should charge|raise your|lower your/i.test(words), 'her price is placed, never advised');
+  await page.close();
+}
+
 (async () => {
   const browser = await chromium.launch({channel: process.env.PW_CHANNEL || 'chrome'});
   try {
@@ -468,6 +610,7 @@ async function walkD(browser) {
     if (!part || part === 'B') await walkB(browser);
     if (!part || part === 'C') await walkC(browser);
     if (!part || part === 'D') await walkD(browser);
-    console.log('program-303 ' + (part || 'A+B+C+D') + ' passed at ' + width + ' px');
+    if (!part || part === 'E') await walkE(browser);
+    console.log('program-303 ' + (part || 'A+B+C+D+E') + ' passed at ' + width + ' px');
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exit(1); });
