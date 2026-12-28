@@ -16,6 +16,26 @@
   },
   "builds": [
     {
+      "build": 301,
+      "date": "2026-12-27",
+      "by": "Claude",
+      "engine": "1.8.62",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Draft blog: start before you have a suite",
+      "review": "founder",
+      "whatsNew": [
+        "New draft blog for Monday: You Don't Need a Suite to Start Building Your Business. It ends with the free call."
+      ],
+      "known": [
+        "It is a draft. It is not on the website until you say yes.",
+        "It links to /luis, so /luis has to go on the website with it."
+      ],
+      "toTest": [
+        "Open /guides/start-before-you-have-a-suite?preview=1 on your phone and read it all."
+      ]
+    },
+    {
       "build": 300,
       "date": "2026-12-27",
       "by": "Claude",
