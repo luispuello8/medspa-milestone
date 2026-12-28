@@ -84,7 +84,7 @@ nav a{gap:7px;font-size:.93rem}nav a svg{width:19px}
 section{gap:clamp(24px,4vh,48px);padding-block:clamp(28px,4.7vh,70px)}
 article{padding:0}
 h1{margin:1.05rem 0}
-.book{padding:1rem 1.65rem;margin-top:22px}
+.book{color:#FCF8F3;padding:1rem 1.65rem;margin-top:22px}
 .small{font-size:.94rem;margin:12px 0 0;line-height:1.48;color:#684f58;max-width:44ch}
 details{border-bottom:1px solid var(--edge)}
 details:last-child{border-bottom:0}
@@ -120,7 +120,7 @@ nav .privacy{font-size:.87rem;color:#704d5e}
 @media (min-width:761px) and (min-aspect-ratio:2/1){figure img{object-position:50% 40%}}
 
 [hidden]{display:none!important}
-#fit-call{scroll-margin-top:45px;margin-top:20px;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);padding:14px 0 21px;text-align:left}
+#fit-call{scroll-margin-top:0;margin-top:20px;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);padding:14px 0 21px;text-align:left}
 .calendar-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #schedule-heading{font:700 clamp(1.65rem,2.4vw,2.25rem)/1.1 Gar,serif;letter-spacing:-.035em;margin:0;color:var(--plum)}
 #hide-schedule{font-size:1.65rem;color:var(--plum);min-width:44px;min-height:44px}
@@ -133,7 +133,7 @@ nav .privacy{font-size:.87rem;color:#704d5e}
 @media(min-width:761px) and (max-width:910px){#schedule{margin-inline:-2vw}}
 </style>
 <script src="/mm-analytics.js?v=3" data-site="0af066f7-8ec1-4a0a-946f-abbe90c6469d" defer></script>
-<script src="/build-info.js?v=1" defer></script><script src="luis-files/fit-call.js?v=1" defer></script></head>
+<script src="/build-info.js?v=1" defer></script><script src="luis-files/fit-call.js?v=2" defer></script></head>
 <body>
 <main>
 <figure>
@@ -146,13 +146,13 @@ nav .privacy{font-size:.87rem;color:#704d5e}
 <div class="tag">For students &amp; future spa owners</div>
 <h1>You can start <em>before you feel ready.</em></h1>
 <p>Still in school and wondering what to post before you have clients? Bring me the draft you keep deleting. We’ll figure out what you can share today.</p>
-<button class="book" type="button" id="book-call" aria-expanded="false" aria-controls="fit-call"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h.1m3.9 0h.1m3.9 0h.1m-8.1 3h.1m3.9 0h.1"/></svg><span>Request a free 15-minute call</span></button>
+<button class="book" type="button" id="book-call" aria-expanded="false" aria-controls="fit-call"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h.1m3.9 0h.1m3.9 0h.1m-8.1 3h.1m3.9 0h.1"/></svg><span>Book a free 15-minute call</span></button>
 <noscript><p><a href="mailto:support@medspamilestone.com?subject=Free%2015-minute%20fit%20call">Email me for a free 15-minute call</a></p></noscript>
 <div id="fit-call" role="region" aria-labelledby="schedule-heading" hidden>
   <div class="calendar-top"><h2 tabindex="-1" id="schedule-heading">Let’s find a time</h2>
   <button type="button" id="hide-schedule" aria-label="Close scheduling">×</button></div>
   <p role="status" id="schedule-status">My calendar isn’t available here yet. Send me two times that work for you and your time zone.</p>
-  <div hidden id="schedule" data-calendly-url=""></div>
+  <div hidden id="schedule" data-calendly-url="https://calendly.com/medspamilestone-info/30min"></div>
   <a id="request-time" data-track="fit-email" href="mailto:support@medspamilestone.com?subject=Free%2015-minute%20fit%20call&amp;body=Hi%20Luis%2C%20I%27d%20like%20to%20schedule%20a%20fit%20call.%20My%20time%20zone%20is%20____.%20Two%20times%20that%20work%20are%20____%20and%20____.">Email Luis to request a time</a>
 </div>
 <p class="small">You don’t need a suite, a business plan or an opening date. Just bring one question.</p>
@@ -163,7 +163,7 @@ nav .privacy{font-size:.87rem;color:#704d5e}
 <details data-topic="early"><summary>Can I book while I’m still in school?</summary>
 <p>Yes, even if opening is a year away. We could draft a post about what you’re learning or make a list of questions for your first suite tour.</p></details>
 <details data-topic="call"><summary>What happens on the call?</summary>
-<p>We’ll spend 15 minutes on one decision you’ve been putting off and agree on a next step you can take that day.</p></details>
+<p>You’ll get the video details when you book. We’ll spend 15 minutes on one decision you’ve been putting off and agree on a next step you can take that day.</p></details>
 <details data-topic="sales"><summary>Will I be expected to buy anything?</summary>
 <p>No. The call is free and there’s no commitment. If you’d like ongoing help, I can explain how the 30-day Launch Sprint works. The next step we pick is yours either way.</p></details>
 </aside>

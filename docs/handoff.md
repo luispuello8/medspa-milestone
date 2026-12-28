@@ -4897,6 +4897,6 @@ Branch `claude/project-thread-y6xjwd`, into `test`. Guide files only. No app, en
 
 For review against test. The founder chose the sunglasses portrait and an inline Calendly fit call. This change adds only the personal page and its assets. No app, guide, pricing or existing booking service change. Student coaching is the next direction. No changes to existing buyers' access or pricing.
 
-- Add the public 15-minute event URL to data-calendly-url in public/luis.html and change the call button from Request to Book when ready. Until then the visitor can request a time by email. Keep the draft film private.
+- Calendly is connected to the organizer’s public /30min URL. The current event displays 15 minutes. Plum #583146, cream #FCF8F3 and ink #382630 were verified in the inline embed at 375px and desktop. Live times displayed. No appointment was submitted. The email request is a fallback. Keep the draft film private.
 - Umami on /luis records fit-open, fit-calendar-ready, fit-time-selected and fit-booked. Count unique visitors with fit-booked divided by unique visitors to /luis for the same dates and hostname. The target is 6%. Exclude test traffic. Reconcile against Calendly. Manual requests, attendance and paid coaching are separate.
 - Check the privacy disclosure for Calendly before launch. Verify the live event on a phone. Run the full repository checks on current test and resolve the existing deployment configuration before merging. Only the personal page was tested in isolation here.

@@ -29,12 +29,12 @@
         "The fit call opens on the page. A confirmed Calendly booking is counted separately from a click."
       ],
       "known": [
-        "Until the event URL is set, the page offers an email request. No booking is implied.",
+        "The booking link ends in /30min but the calendar shows a 15-minute meeting. An email request is available if the calendar fails.",
         "The story is written while the founder film is being revised. The existing pricing page and app are unchanged."
       ],
       "toTest": [
         "Visit /luis on a phone. Open each question and check the call request.",
-        "Once the event is connected, select a time, confirm a test call and check that one booking is counted."
+        "Select a time, confirm a test call and check that one booking is counted."
       ]
     },
     {
