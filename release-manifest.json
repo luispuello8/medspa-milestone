@@ -16,6 +16,48 @@
   },
   "builds": [
     {
+      "build": 309,
+      "date": "2026-12-28",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Modules 13 and 14 can be played: her business email with its lock-up steps, and her brand kit with her first design (test site only)",
+      "review": "founder",
+      "whatsNew": [
+        "Modules 13 and 14 can be played. All eight modules in Phase 2 are open.",
+        "Module 13, business email: she picks where her business email will live.",
+        "The choices, their prices and their steps come from her plan. Her pick goes in her plan.",
+        "It makes address ideas and a signature to copy, from the web address in her plan.",
+        "It ends with three safety habits, and the steps from her plan one tap away.",
+        "Module 14, brand kit: her colors with their codes, and three ways to write her name.",
+        "Her first design saves to her phone as a picture: a post or a profile picture."
+      ],
+      "known": [
+        "Test site only. The live app, the website and the sales page demo do not show the program.",
+        "Picking an email home in Module 13 is the same pick as on her road. Money adds its monthly price.",
+        "The email prices in her plan were checked November 29. From December 31 the cards say the price needs checking again.",
+        "The app never asks for a password and keeps none.",
+        "Address ideas are made from her web address. Nobody has set them up, and the screen says so.",
+        "Her signature holds her name, her practice name and her address. Her phone and booking link are hers to add.",
+        "The design uses the look in her plan. Her own colors from Branding are shown beside it, not used to paint it.",
+        "The kit names two free Google Fonts. It does not say Canva has them.",
+        "The app keeps no copy of her design. It saves to her phone.",
+        "Correction to Build 308: the two cards in My Content are called Help me pick a name and My first voiceover.",
+        "Sixteen of 47 modules can be played: 01 to 14, 23 and 32. Phase 3 comes next.",
+        "The app does not record. No lesson videos yet."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/ready. On My Path, open Phase 2, then Module 13.",
+        "Answer the email question. Tap I’ll use this one. Is it clear what was added to your plan?",
+        "Copy an address idea and your signature. Do they look right?",
+        "On Lock the door behind you, tap a step. Did the step from your plan open?",
+        "Open Module 14. Tap a color to copy its code. Pick how your name is written.",
+        "Tap Save it as a picture. Find it in your photos or downloads. Would you post it?",
+        "Open My Business, then Money. Do you see the monthly cost of your email?"
+      ]
+    },
+    {
       "build": 308,
       "date": "2026-12-28",
       "by": "Claude",
@@ -52,7 +94,7 @@
         "Open Module 12. Tap a web address idea. Did the step in your plan open with it typed in?",
         "Read Make every account yours. Is anything unclear?",
         "Read your first voiceover out loud. Does it sound like you?",
-        "Open My Business. Are My name ideas and My web address and handle ideas in My Content?"
+        "Open My Business. Are Help me pick a name and My first voiceover in My Content?"
       ]
     },
     {

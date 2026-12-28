@@ -16,10 +16,11 @@
    HOW IT TALKS TO THE APP. Through the companion's host (window.MMCompanionHost), like every other screen file:
      - reads come from host.guide(), host.answers() and host.discover()
      - it writes to her plan in four ways, all through host.change(): a product she keeps in Module 23, with the
-       engine's own G.collect() (her existing collection); the kind of space she leans toward in Module 06 and
-       the look she leans toward in Module 10, each with the engine's own G.choose() on the plan's own decision
-       (the ones My Foundation and the Branding screen ask, so she is asked once); her working name in Module 11,
-       with the engine's own G.setBlank() on the plan's own practice name (the one My Menu shows); and her
+       engine's own G.collect() (her existing collection); the kind of space she leans toward in Module 06, the
+       look she leans toward in Modules 10 and 14 and where her business email lives in Module 13, each with the
+       engine's own G.choose() on the plan's own decision (the ones My Foundation, the Branding screen and her
+       road ask, so she is asked once); the email she uses today in Module 13 and her working name in Module 11,
+       each with the engine's own G.setBlank() on the plan's own question; and her
        program itself, with G.setProgram(). Module 12 writes nothing: it opens the app's own web address
        sheet (MMConnected.openTaskSheet) with an idea typed in, as that sheet's own unsent draft
        (host.domainDraft). The sheet saves her address, once.
@@ -254,7 +255,7 @@
     ];
     var shelf = done.map(function (id) {
       var c = s.chal[id];
-      return '<div class="bp-tile"><div class="bp-thumb is-me"><span>' + D.moduleAt(D.LESSONS[id].n)[1] + '</span></div><b>' + (c.m === 'photo' ? 'Photo' : c.m === 'voice' ? 'Voice' : 'Video') + ' · Module ' + pad(D.LESSONS[id].n) + '</b><small>Done ' + niceDate(c.on) + '. It’s on your phone.</small></div>';
+      return '<div class="bp-tile"><div class="bp-thumb is-me"><span>' + D.moduleAt(D.LESSONS[id].n)[1] + '</span></div><b>' + (isMake(id) ? 'Design' : c.m === 'photo' ? 'Photo' : c.m === 'voice' ? 'Voice' : 'Video') + ' · Module ' + pad(D.LESSONS[id].n) + '</b><small>Done ' + niceDate(c.on) + '. It’s on your phone.</small></div>';
     }).join('') + posts.map(function (id) {
       var c = postOf(id);
       return '<button type="button" class="bp-tile" data-bp="open-post" data-id="' + id + '"><div class="bp-thumb" style="background-image:url(' + c.img + ')"><span>' + esc(c.t) + '</span></div><b>' + D.POST[id][1] + '</b><small>' + (id === 'why' ? 'Saved for Module 18' : D.phaseOf(D.LESSONS[id].n) < 2 ? 'Saved for later on your path' : 'Ready when you are') + '</small></button>';
@@ -270,7 +271,7 @@
      ===================================================================================== */
   var layer = null, cur = '', idx = 0, qAt = 0, qList = [], checkinDay = 0;
   var draft = null, viewAs = 'car', tone = 'Warm', aud = 'Future clients', tick = 0, timer = 0, playing = false, lines = [], chalMode = 'video', reopened = false;
-  var cat = 'cleanser', term = '', picks = {}, keepSel = [], own = null, shelfCache = null, madeFile = false, nameAt = -1, sheetTimer = 0;
+  var cat = 'cleanser', term = '', picks = {}, keepSel = [], own = null, shelfCache = null, madeFile = false, nameAt = -1, sheetTimer = 0, skipAsk = false, kitLooks = false, designAt = 0;
 
   function open(label) {
     var h = H();
@@ -326,7 +327,7 @@
   /* ---------- a module, step by step ---------- */
   function flow() { return D.FLOW[cur].filter(function (name) { return !(name === 'l1' && licensed() && A('pro') !== 'Student'); }); }
   function lesson(id, sameLayer) {
-    cur = id; idx = 0; draft = S().content[id] ? JSON.parse(JSON.stringify(postOf(id))) : null; if (draft) { tone = draft.tone || tone; aud = draft.aud || aud; } viewAs = D.VOICE.indexOf(id) >= 0 || D.BROLL[id] ? 'reel' : 'car'; tick = 0; term = ''; reopened = false; madeFile = false; shelfCache = null; nameAt = -1;
+    cur = id; idx = 0; draft = S().content[id] ? JSON.parse(JSON.stringify(postOf(id))) : null; if (draft) { tone = draft.tone || tone; aud = draft.aud || aud; } viewAs = D.VOICE.indexOf(id) >= 0 || D.BROLL[id] ? 'reel' : 'car'; tick = 0; term = ''; reopened = false; madeFile = false; shelfCache = null; nameAt = -1; skipAsk = false; kitLooks = false; designAt = 0;
     if (id === 'use') { cat = keptAll().length && nextCat() ? nextCat() : 'cleanser'; picks = {}; }
     if (!sameLayer || !alive()) open('Module ' + pad(D.LESSONS[id].n));
     step();
@@ -452,6 +453,15 @@
     /* Module 12: her name online. */
     ideas: function (back) { ideasStep(back); },
     own: function (back) { ownStep(back); },
+    /* Module 13: her business email, and the steps that lock it up. */
+    home: function (back) { mailStep(back); },
+    addr: function (back) { addrStep(back); },
+    s1: function (back) { choose('safe', 'Where will your passwords live?', 'Pick one. This app never asks for a password.', D.PICKS.safe, back); },
+    lock: function (back) { lockStep(back); },
+    /* Module 14: her brand kit and her first design. */
+    kit: function (back) { kitStep(back); },
+    ty: function (back) { typeStep(back); },
+    design: function (back) { designStep(back); },
     /* Module 32: the EIN. */
     e1: function (back) { choose('biz', 'Have you set up your business with your state?', 'For example, as an LLC.', D.PICKS.biz, back); },
     sheet: function (back) {
@@ -754,7 +764,7 @@
      The looks are her plan's own ("How should your practice feel?", the decision the Branding screen and her
      Treatment Menu already use), so her pick is saved once, with the engine's own G.choose(). "Still exploring"
      writes nothing. The pictures are our own. Her board is drawn on her device and saved as a picture there. */
-  function isPhoto(id) { return id === 'time' || id === 'board'; }
+  function isPhoto(id) { return id === 'time' || id === 'board' || isMake(id); }
   function looks() {
     var b = null, dec = decisionOf(D.LOOKS.id);
     try { b = H().guide().brand; } catch (e) { b = null; }
@@ -933,8 +943,196 @@
     sheetTimer = w.setInterval(function () {
       if (sheet && sheet.isConnected) return;
       w.clearInterval(sheetTimer);
-      if (alive() && cur === 'web' && flow()[idx] === 'ideas') ideasStep(false, true);
+      var again = alive() ? { ideas: ideasStep, addr: addrStep, lock: lockStep }[flow()[idx]] : null;
+      if (again) again(false, true);
     }, 300);
+  }
+
+  /* ---------- Module 13: her business email, and the steps that lock it up ----------
+     Where her email lives is her plan's own decision ("Where will your business email live?"). Its options, their
+     points, their advertised prices and the day each was checked are read from her plan, and her tap is saved with
+     the engine's own G.choose(): the same write the app's decision sheet makes, so her road gets its steps and
+     Money counts the monthly price, once. The email she uses today is the plan's own question, asked the way the
+     decision sheet asks it (G.setBlank). Address ideas are made from the web address in her plan. The app never
+     asks for a password and keeps none. */
+  function mailDec() { return decisionOf(D.MAIL.id); }
+  function mailDef() { return (H().knowledge.decisions || []).find(function (x) { return x.id === D.MAIL.id; }) || null; }
+  /* The plan's own question about the email she uses today, while her plan still has it open. */
+  function mailAsk() {
+    var dec = mailDec(), list = [];
+    try { list = H().guide().blanks || []; } catch (e) { list = []; }
+    return dec && dec.status === 'open' && !skipAsk ? list.find(function (b) { return b.id === D.MAIL.blank && (dec.blanks || []).indexOf(b.id) >= 0 && (b.options || []).length; }) || null : null;
+  }
+  /* What Money counts a month for her email, once she has picked. Read from her plan, never typed here. */
+  function mailCost() { var n = null; try { n = (H().guide().shop.needs || []).find(function (x) { return x.id === D.MAIL.need; }); } catch (e) { n = null; } return n && n.cost && n.cost.monthly > 0 ? n.cost.monthly : 0; }
+  /* The steps her choice put on her road, in the guide's own order, without the two web address steps. */
+  function mailSteps() {
+    var dec = mailDec(), def = mailDef(), c = dec && dec.chosen, opt = c && def ? (def.options || []).find(function (o) { return o.id === c.option; }) : null;
+    var list = !c || !def ? [] : opt ? opt.steps || [] : def.otherSteps || [];
+    return list.filter(function (id) { return id !== D.WEB.pick && id !== D.WEB.buy && !!task(id); });
+  }
+  function planCan(id) { var ui = w.MMConnected, t = task(id); try { return !!ui && !!ui.openTaskSheet && !!ui.supportsTaskSheet && !!t && ui.supportsTaskSheet(t) && H().canWrite(); } catch (e) { return false; } }
+  function mailStep(back, same) {
+    var h = H(), dec = mailDec(), def = mailDef(), ask = mailAsk(), c = dec && dec.chosen, cost = mailCost(), other = stepOf(D.MAIL.own);
+    if (!dec) return page(backBar() + '<h1>Your plan already has your business email.</h1><p class="bp-m">Nothing to pick here. Next, your address.</p>', btn('Next', 'data-bp="next"'), false, back, same);
+    if (ask) return page(backBar() + '<p class="bp-k">First, one quick thing</p><h1>' + esc(ask.ask) + '</h1><p class="bp-m">It helps us lean toward the right one for you.</p>' +
+      ask.options.map(function (o) { return '<button type="button" class="bp-opt" data-bp="mail-today" data-val="' + esc(o[0]) + '">' + esc(o[1]) + '</button>'; }).join(''), link('Skip this', 'data-bp="mail-skip"'), true, back, same);
+    page(backBar() + '<h1>' + esc(dec.title) + '</h1><p class="bp-m">' + (c ? 'Your plan says: ' + esc(c.label) + '. Keep it, or tap another.' : dec.status === 'settled' ? 'Your plan says you already have a business email. Tap the one it is, or keep going.' : esc((def && def.why) || 'Tap the one you’ll use. You can change it any time.')) + '</p>' +
+      dec.options.map(function (o) {
+        var on = !!c && c.option === o.id;
+        return '<div class="bp-kind fl-card' + (on ? ' is-on' : '') + '" data-kind="' + esc(o.id) + '"><span><b>' + esc(o.label) + '</b><small>' + esc(o.bestIf || '') + '</small></span>' +
+          (o.pick && dec.pickWhy ? '<p class="bp-k">' + esc(dec.pickWhy) + '</p>' : '') + ticks(o.points || []) +
+          (o.price ? '<p class="bp-price"><b>' + esc(o.price) + '</b><small>Advertised price, checked ' + esc(h.fmt(o.priceCheckedOn, 'long')) + '. ' + (o.priceStale ? 'It needs checking again. ' : '') + 'Confirm before you pay.</small></p>' : '<p class="bp-m">Check today’s price on their site.</p>') +
+          (o.link ? '<a class="bp-src" href="' + esc(o.link) + '" target="_blank" rel="noopener">' + esc(o.linkLabel || 'See it') + '</a>' : '') +
+          '<button type="button" class="bp-ghost" data-bp="mail-pick" data-id="' + esc(o.id) + '" aria-pressed="' + on + '">' + (on ? '✓ In your plan' : 'I’ll use this one') + '</button></div>';
+      }).join('') +
+      (def && def.otherLabel ? '<div class="bp-kind fl-card' + (c && c.option === 'other' ? ' is-on' : '') + '" data-kind="other"><span><b>' + esc(def.otherLabel) + '</b><small>' + esc((other && other.how) || '') + '</small></span>' +
+        '<button type="button" class="bp-ghost" data-bp="mail-pick" data-id="other" aria-pressed="' + (!!c && c.option === 'other') + '">' + (c && c.option === 'other' ? '✓ In your plan' : 'I’ll use this one') + '</button></div>' : '') +
+      (c ? '<p class="bp-m bp-gap" id="bp-mail-said">✓ It’s in your plan. Its steps are on your road.' + (cost ? ' Money counts ' + esc(h.money(cost)) + ' a month for it, at the advertised price.' : '') + '</p>' : ''),
+      c || dec.status === 'settled' ? btn('Next', 'data-bp="next"') : link('I’m still deciding', 'data-bp="next"'), false, back, same);
+  }
+  /* The web address she picked in her plan (the plan's own step holds it). '' until she has picked one. */
+  function myWeb() {
+    try {
+      var h = H(), qs = h.G.milestoneAnswers(h.guide(), D.WEB.pick).questions || [], a = qs.find(function (x) { return x.id === D.WEB.ask; });
+      var v = isDone(D.WEB.pick) && a && a.answer ? String(a.answer).trim().toLowerCase() : '';
+      return /^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}$/.test(v) ? v : '';
+    } catch (e) { return ''; }
+  }
+  function addresses() {
+    var web = myWeb(), nm = webName(), idea = !web && nm ? onlineOf(nm).web[0] || '' : '', at = web || idea, me = spell(H().firstName()).join('');
+    var leads = [D.MAIL.lead[0]].concat(me ? [me] : [], D.MAIL.lead.slice(1));
+    return { web: web, idea: idea, list: at ? leads.map(function (x) { return x + '@' + at; }) : [] };
+  }
+  /* Her signature: only what her plan knows. Her phone and her booking link are hers to add. */
+  function signature() { var a = addresses(); return [H().firstName(), planName(), a.web ? a.list[0] : ''].filter(Boolean); }
+  function addrStep(back, same) {
+    var a = addresses(), sign = signature(), steps = mailSteps(), first = steps.length ? asks(steps[0]) : [];
+    page(backBar() + '<h1>Your address, at your own name.</h1><p class="bp-m">' + (a.web ? 'Made from ' + esc(a.web) + ', the web address in your plan.' : a.idea ? 'Made from ' + esc(a.idea) + ', an idea from Module 12. Your plan has no web address yet.' : 'Your plan has no web address yet. Pick one, and your addresses show up here.') + '</p>' +
+      (a.list.length ? '<div class="bp-card fl-card"><h3>Address ideas</h3>' + a.list.map(function (x) { return idea(x, 'copy-idea', 'Copy'); }).join('') +
+        '<p class="bp-m">One inbox is plenty to start. Pick the one you’d say out loud.</p><p class="bp-m">Nobody has set these up. You make the address when you open your account.</p></div>' : '') +
+      (!a.web && webCan() ? '<button type="button" class="bp-row fl-card" data-bp="web-open"><span><b>' + esc((stepOf(D.WEB.pick) || {}).title || 'Pick your web address') + '</b><small>The step in your plan</small></span><span aria-hidden="true">›</span></button>' : '') +
+      (sign.length > 1 ? '<div class="bp-card fl-card"><h3>Your signature</h3><p class="bp-sign" id="bp-sign">' + sign.map(esc).join('<br>') + '</p><button type="button" class="bp-ghost" data-bp="copy-sign">Copy my signature</button>' +
+        '<p class="bp-m">Add your phone and your booking link when you have them.</p></div>' : '') +
+      (first.length ? '<div class="bp-card fl-card"><h3>When you open the account</h3><p class="bp-m">These are yours to check.</p>' + todo(first) + '</div>' : ''),
+      btn('Next', 'data-bp="next"'), false, back, same);
+  }
+  function lockStep(back, same) {
+    var safe = row(D.SAFE, S().ans.safe), mine = mailSteps(), dec = mailDec(), webAt = isDone(D.WEB.pick) ? D.WEB.buy : D.WEB.pick, steps = (task(webAt) ? [webAt] : []).concat(mine);
+    page(backBar() + '<h1>Lock the door behind you.</h1><p class="bp-m">Three habits keep every account yours.</p>' +
+      '<div class="bp-card fl-card"><h3>Three habits</h3>' + D.LOCK.map(function (x, k) { return '<div class="bp-ln"><span>' + (k + 1) + '</span><p>' + x + '</p></div>'; }).join('') + '</div>' +
+      (safe ? '<div class="bp-card fl-card"><p class="bp-k">Where your passwords live</p><h3>' + safe[0] + '</h3><p>' + safe[1] + '</p></div>' : '') +
+      '<div class="bp-card fl-card"><h3>On your road</h3>' + (steps.length ? '<p class="bp-m">Your plan holds these steps. Tap one to open it.</p>' + steps.map(function (id) {
+        var st = stepOf(id), done = isDone(id), can = planCan(id), inner = '<b>' + esc(st ? st.title : '') + '</b><span>' + (done ? '✓ Done' : can ? 'Open ›' : 'On your road') + '</span>';
+        return can ? '<button type="button" class="bp-idea" data-bp="plan-step" data-id="' + esc(id) + '">' + inner + '</button>' : '<div class="bp-idea">' + inner + '</div>';
+      }).join('') : '') + (dec && dec.status === 'open' ? '<p class="bp-m">Pick where your email lives, and its steps land here too.</p>' : '') + '</div>' +
+      '<p class="bp-m bp-center">This app never asks for a password. It keeps none.</p>' +
+      '<div class="bp-card fl-card"><p class="bp-k">Your path comes back to it here</p>' + D.MAIL.later.map(pathRow).join('') + '</div>', btn('Now your milestone', 'data-bp="next"'), false, back, same);
+  }
+  /* The milestone her post explains: the newest one that is true in her plan. */
+  function milestone() { var dec = mailDec(); return dec && dec.chosen ? 'mail' : isDone(D.WEB.pick) ? 'web' : planName() ? 'name' : boardOf().look ? 'look' : 'start'; }
+
+  /* ---------- Module 14: her brand kit, and her first design ----------
+     Her colors are the ones in her plan (the look she tapped in Module 10 or on the Branding screen, or her own
+     colors): the module keeps none. How her name is written is one tap. Her first design is drawn on her device
+     from her name, her line and her words, and saved as a picture there: nothing is uploaded, no copy is kept. */
+  function isMake(id) { return D.MAKES.indexOf(id) >= 0; }
+  function typeOf() { return row(D.TYPE, S().ans.letters) || D.TYPE[0]; }
+  function initials(name, fallback) {
+    var parts = String(name || '').split(/\s+/).filter(function (x) { return /^[A-Za-z0-9\u00C0-\u024F]/.test(x); });
+    return (parts.slice(0, 2).map(function (x) { return x.charAt(0).toUpperCase(); }).join('') || String(fallback || '').charAt(0).toUpperCase());
+  }
+  function kitOf() {
+    var b = boardOf(), four = !!b.look && b.colors.length === 4, name = planName(), line = S().ans.leave ? messageOf().line : '', words = b.words;
+    return { look: b.look, colors: b.colors, four: four, bg: four ? b.colors[0] : '', accent: four ? b.colors[2] : '', ink: four ? b.colors[3] : '', name: name, words: words, line: line, type: typeOf(),
+      hero: name || words.join(' · ') || 'Something new', under: name && words.length ? words.join(' · ') : '', mark: initials(name, H().firstName()) };
+  }
+  function lookCards(L) {
+    return L.list.map(function (k) {
+      return '<div class="bp-kind fl-card' + (k.on ? ' is-on' : '') + '" data-kind="' + esc(k.id) + '">' + swatches(k.colors) + '<span><b>' + esc(k.label) + '</b><small>' + esc(k.bestIf) + '</small></span>' +
+        '<button type="button" class="bp-ghost" data-bp="feel" data-id="' + esc(k.id) + '" aria-pressed="' + k.on + '">' + (k.on ? '✓ In your plan' : 'I lean this way') + '</button></div>';
+    }).join('');
+  }
+  function kitStep(back, same) {
+    var k = kitOf(), L = looks(), has = k.colors.length > 0;
+    page(backBar() + '<h1>Your brand kit</h1><p class="bp-m">' + (k.look ? 'From your plan: ' + esc(lower(k.look.label)) + '. Tap a color to copy its code.' : has ? 'Your own colors, from your plan. Tap one to copy its code.' : 'Your plan has no look yet. Tap the one you lean toward.') + '</p>' +
+      (has ? '<div class="bp-codes">' + k.colors.map(function (c, n) { return '<button type="button" class="bp-code" data-bp="copy-code" data-val="' + esc(c) + '"><i style="background:' + esc(c) + '"></i><b>' + esc(c) + '</b><small>' + (k.four ? D.KIT.roles[n] : 'Color ' + (n + 1)) + '</small></button>'; }).join('') + '</div>' +
+        (k.four ? '<div class="bp-card fl-card"><h3>How to use them</h3><p>Mostly your background color. A little of your accent. Your words in the darkest one.</p></div>' : '') : '') +
+      (!has || kitLooks ? lookCards(L) : L.list.length ? '<button type="button" class="bp-link bp-gap" data-bp="kit-looks">Try another look</button>' : '') +
+      '<div class="bp-card fl-card"><p class="bp-k">Your path uses this kit here</p>' + D.KIT.later.map(pathRow).join('') + '</div>',
+      has ? btn('Next', 'data-bp="next"') : link('I’m still exploring', 'data-bp="next"'), false, back, same);
+  }
+  function typeStep(back) {
+    var name = planName() || 'Your Name';
+    page(backBar() + '<h1>How should your name be written?</h1><p class="bp-m">Pick one. One or two fonts are plenty.</p>' + D.TYPE.map(function (t) {
+      return '<button type="button" class="bp-opt bp-type is-' + t[1] + '" data-bp="pick-answer" data-key="letters" data-val="' + esc(t[0]) + '" aria-pressed="' + (S().ans.letters === t[0]) + '"><b>' + esc(name) + '</b><span>' + t[0] + '</span><small>' + t[2] + '</small></button>';
+    }).join(''), '', true, back);
+  }
+  /* Her design on the screen. A look from her plan colors it; with her own colors, or none, it stays on our paper. */
+  function designHtml(k, which) {
+    var paint = k.four ? ' style="background:' + esc(which ? k.ink : k.bg) + ';color:' + esc(which ? k.bg : k.ink) + '"' : '';
+    if (which) return '<div class="bp-design is-mark is-' + k.type[1] + '" id="bp-design"' + paint + '><b>' + esc(k.mark) + '</b></div>';
+    return '<div class="bp-design is-post is-' + k.type[1] + '" id="bp-design"' + paint + '><i' + (k.four ? ' style="background:' + esc(k.accent) + '"' : '') + '></i><b>' + esc(k.hero) + '</b>' +
+      (k.line ? '<p>' + esc(k.line) + '</p>' : '') + (k.under ? '<small' + (k.four ? ' style="color:' + esc(k.accent) + '"' : '') + '>' + esc(k.under) + '</small>' : '') +
+      (!k.four && k.colors.length ? swatches(k.colors) : '') + '</div>';
+  }
+  function designFoot() { return madeFile ? btn('Make it a post', 'data-bp="next"') + link('Save it again', 'data-bp="design-save"') : btn('Save it as a picture', 'data-bp="design-save"') + link('Skip this', 'data-bp="next"'); }
+  function designStep(back, same) {
+    var k = kitOf(), caps = k.type[1] === 'caps';
+    page(backBar() + '<h1>Your first design</h1><p class="bp-m">' + (k.name ? (k.colors.length ? 'Your name, your colors and your lettering.' : 'Your name and your lettering. Your plan has no colors yet.') : k.words.length ? 'Your plan has no name yet, so it uses your words. Module 11 gives it a name.' : 'Your plan has no name yet. Module 11 gives it one.') + '</p>' +
+      '<div class="bp-chips">' + ['A post', 'A profile picture'].map(function (x, n) { return '<button type="button" data-bp="design-at" data-id="' + n + '" aria-pressed="' + (designAt === n) + '">' + x + '</button>'; }).join('') + '</div>' +
+      designHtml(k, designAt) +
+      '<div class="bp-card fl-card"><h3>Your kit, for Canva</h3><div class="bp-ln"><span>A</span><p><b>' + (caps ? D.FONTS.sans : D.FONTS.serif) + '</b><small>Your name. ' + k.type[0] + '.</small></p></div>' +
+      '<div class="bp-ln"><span>a</span><p><b>' + D.FONTS.sans + '</b><small>Everything else.</small></p></div>' +
+      (k.colors.length ? '<div class="bp-ln"><span>#</span><p><b>' + k.colors.map(esc).join(' · ') + '</b><small>Your colors.</small></p></div>' : '') +
+      '<p class="bp-m">Both fonts are free Google Fonts. Search the name in Canva or any design tool. Not there? Pick the closest one.</p></div>',
+      designFoot(), false, back, same);
+  }
+  /* Her design as one picture: a portrait post (1080 by 1350) or a square profile picture (1080 by 1080).
+     Drawn here, on her device: nothing is uploaded. */
+  function designPicture(done) {
+    var k = kitOf(), mark = designAt === 1, W = 1080, T = mark ? 1080 : 1350, c = d.createElement('canvas'), x = c.getContext('2d');
+    var head = q('h1'), serif = head ? w.getComputedStyle(head).fontFamily : 'serif';
+    var css = w.getComputedStyle(q('#bp-design') || d.documentElement), root = w.getComputedStyle(d.documentElement), sans = css.fontFamily || 'sans-serif';
+    var paper = root.getPropertyValue('--surface-card').trim() || 'white', plum = root.getPropertyValue('--plum-primary').trim() || 'black';
+    var bg = k.four ? k.bg : paper, ink = k.four ? k.ink : plum, accent = k.four ? k.accent : css.getPropertyValue('--bp-rose').trim() || plum, kind = k.type[1];
+    /* The italic asks for the real italic first (the app already loads it). Without it, the phone slants the upright one. */
+    var face = function (size) { return kind === 'caps' ? '700 ' + size + 'px ' + sans : kind === 'italic' ? 'italic 500 ' + size + 'px "' + D.FONTS.serif + '", ' + serif : '600 ' + size + 'px ' + serif; };
+    /* Capitals are spaced by hand: canvas letter spacing is not on every phone. */
+    var wide = function (text, gap) { return text.split('').reduce(function (sum, ch) { return sum + x.measureText(ch).width + gap; }, -gap); };
+    var spaced = function (text, cx, y, gap) { var at = cx - wide(text, gap) / 2; x.textAlign = 'left'; text.split('').forEach(function (ch) { x.fillText(ch, at, y); at += x.measureText(ch).width + gap; }); x.textAlign = 'center'; };
+    var wrap = function (text, max, gap) { var out = [], line = '', fits = function (t) { return (gap ? wide(t, gap) : x.measureText(t).width) <= max; }; text.split(/\s+/).forEach(function (word) { var next = line ? line + ' ' + word : word; if (line && !fits(next)) { out.push(line); line = word; } else line = next; }); if (line) out.push(line); return out; };
+    var draw = function () {
+      c.width = W; c.height = T; x.fillStyle = mark ? ink : bg; x.fillRect(0, 0, W, T); x.textAlign = 'center'; x.textBaseline = 'middle';
+      if (mark) {
+        var m = k.mark, ms = 430;
+        x.fillStyle = bg;
+        do { x.font = face(ms); ms -= 10; } while ((kind === 'caps' ? wide(m, 24) : x.measureText(m).width) > 620 && ms > 120);
+        if (kind === 'caps') spaced(m, W / 2, T / 2 + 10, 24); else x.fillText(m, W / 2, T / 2 + 10);
+        return c.toBlob ? c.toBlob(done, 'image/png') : done(null);
+      }
+      /* Her name on one line when it fits there at a good size. A longer name goes on as many lines as it needs:
+         it is never cut short. */
+      var hero = kind === 'caps' ? k.hero.toUpperCase() : k.hero, gap = kind === 'caps' ? 14 : 0, size = kind === 'caps' ? 84 : 132, least = kind === 'caps' ? 68 : 100;
+      var fit = function (t) { return (gap ? wide(t, gap) : x.measureText(t).width) <= 900; }, names = [hero];
+      x.font = face(size); while (!fit(hero) && size > least) { size -= 4; x.font = face(size); }
+      if (!fit(hero)) {
+        size = kind === 'caps' ? 60 : 96; x.font = face(size); names = wrap(hero, 900, gap);
+        while (names.some(function (ln) { return !fit(ln); }) && size > 36) { size -= 4; x.font = face(size); names = wrap(hero, 900, gap); }
+      }
+      var step = Math.round(size * 1.14);
+      x.font = '500 44px ' + sans; var said = k.line ? wrap(k.line, 800) : [];
+      var block = 8 + 76 + names.length * step + (said.length ? 44 + said.length * 64 : 0), y = Math.round((T - (k.under ? 110 : 0) - block) / 2);
+      x.fillStyle = accent; x.fillRect(W / 2 - 60, y, 120, 8); y += 8 + 76 + step / 2;
+      x.fillStyle = ink; x.font = face(size);
+      names.forEach(function (ln) { if (gap) spaced(ln, W / 2, y, gap); else x.fillText(ln, W / 2, y); y += step; });
+      y += 44 + 32 - step / 2;
+      if (said.length) { x.globalAlpha = .86; x.font = '500 44px ' + sans; said.forEach(function (ln) { x.fillText(ln, W / 2, y); y += 64; }); x.globalAlpha = 1; }
+      if (k.under) { x.fillStyle = accent; x.font = '700 30px ' + sans; spaced(k.under.toUpperCase(), W / 2, T - 150, 6); }
+      if (!k.four && k.colors.length) { var n = k.colors.length, sw = Math.min(150, (900 - (n - 1) * 18) / n), left = (W - (n * sw + (n - 1) * 18)) / 2; k.colors.forEach(function (col, j) { x.fillStyle = col; x.fillRect(left + j * (sw + 18), T - 110, sw, 46); }); }
+      return c.toBlob ? c.toBlob(done, 'image/png') : done(null);
+    };
+    if (d.fonts && d.fonts.load) Promise.all([d.fonts.load(face(100)), d.fonts.load('500 44px ' + sans)]).then(draw, draw); else draw();
   }
 
   /* A post of plain lines: a photo first, then plum and cream in turn. One thing to film for each line. */
@@ -1019,6 +1217,16 @@
       ls = [bold ? 'Before I print one card, I’m looking up my name online.' : 'Today I’m looking up my business name online.', 'A web address is what people type to find you.', 'A handle is your name on social media.', 'I want the same name in both places.', 'And every account in my own name, with my own login.', bold ? 'I keep the keys.' : 'One small thing at a time. That’s how I’m building this.'];
       return asPost(ls, D.LESSONS.web.img, ['Your hands, typing', 'Your screen, from the side', 'Your phone in your hand', 'Your notebook, with names on it', 'Your hand, closing the laptop', 'Your coffee, and a deep breath'], ls.join('\n\n'));
     }
+    if (cur === 'inbox') {
+      var mk = milestone(), ms = D.MILE[mk];
+      ls = [bold ? 'A milestone this week.' : 'A small milestone this week.', ms[0], ms[1]].concat(mk === 'mail' || mk === 'web' ? ['I’m keeping every account in my own name, with my own login.'] : [], [stageLine(), bold ? 'What’s your next small win?' : 'What small thing did you finish this week?']);
+      return asPost(ls, D.LESSONS.inbox.img, ['Look right at the camera', 'Show your screen or your notebook', 'Talk like you’re telling a friend', 'Show your hands at work', 'Look at the camera', 'Look at the camera and ask'], ls.join('\n\n'));
+    }
+    if (cur === 'kit') {
+      var kt = kitOf();
+      ls = [bold ? 'I made my first design.' : 'I made my first design today.'].concat(kt.colors.length ? ['These are my colors.'] : [], [kt.name ? 'This is how I write my name.' : 'This is my lettering.', 'A few colors and one or two fonts. That’s all a brand needs to start.', bold ? 'It finally looks like mine.' : 'It’s small. But it finally looks like mine.', bold ? 'What does it make you feel?' : 'What does it make you feel when you see it?']);
+      return asPost(ls, D.LESSONS.kit.img, ['Show your design on your screen', 'Show something real in your colors', 'Write your name on paper', 'Show your screen and your notebook', 'Look at the camera', 'Look at the camera and ask'], ls.join('\n\n'));
+    }
     ls = D.EIN.lines.concat(bold ? 'If a site wants money for it, leave.' : 'One small thing at a time. That’s how I’m building this.');
     return asPost(ls, D.LESSONS.ein.img, ['Sit at your desk', 'Talk like you’re telling a friend', 'Show IRS.gov on your screen', 'Close your notebook'], ls.join('\n\n'));
   }
@@ -1073,14 +1281,15 @@
     tick = 0;
     page(backBar() + '<p class="bp-k">Confidence challenge ' + l.n + ' of ' + D.TOTAL + '</p><h1>' + title + '</h1><p class="bp-m">' + D.HOW[cur] + (cur === 'self' ? ' Your path comes back to it in Module ' + pad(fear[2]) + '.' : '') + '</p>' +
       (photo || clips ? '' : '<div class="bp-tabs fl-segments" id="bp-modes">' + [['video', 'On camera'], ['voice', 'Voice only']].map(function (v) { return '<button type="button" data-bp="chal-mode" data-id="' + v[0] + '" aria-pressed="' + (chalMode === v[0]) + '">' + v[1] + '</button>'; }).join('') + '</div>') +
-      '<div class="bp-phone is-me" id="bp-frame"><div class="bp-ticks">' + lines.map(function (_, k) { return '<i class="' + (k ? '' : 'is-on') + '"></i>'; }).join('') + '</div><div id="bp-mid">' + midArt(clips ? 'photo' : chalMode) + '</div><div class="bp-cp" id="bp-cp" aria-live="polite">' + esc(lines[0] || '') + '</div></div>' +
-      '<ol class="bp-how"><li>' + (photo ? 'Open your phone’s camera.' : clips ? 'See your three clips here.' : 'Practice your lines here, once.') + '</li><li>' + (photo ? 'Take the photo. Keep it.' : clips ? 'Film each one with your phone’s own camera. Keep them.' : 'Record it with your phone’s own ' + '<span id="bp-tool">' + toolWord(chalMode) + '</span>. Keep it.') + '</li><li>Come back and tap I did it.</li></ol>' +
+      '<div class="bp-phone is-me" id="bp-frame"><div class="bp-ticks">' + lines.map(function (_, k) { return '<i class="' + (k ? '' : 'is-on') + '"></i>'; }).join('') + '</div><div id="bp-mid">' + midArt(isMake(cur) ? 'design' : clips ? 'photo' : chalMode) + '</div><div class="bp-cp" id="bp-cp" aria-live="polite">' + esc(lines[0] || '') + '</div></div>' +
+      '<ol class="bp-how"><li>' + (isMake(cur) ? 'Open Canva, or any design tool.' : photo ? 'Open your phone’s camera.' : clips ? 'See your three clips here.' : 'Practice your lines here, once.') + '</li><li>' + (isMake(cur) ? 'Make one square with your colors and your lettering. Save it to your phone.' : photo ? 'Take the photo. Keep it.' : clips ? 'Film each one with your phone’s own camera. Keep them.' : 'Record it with your phone’s own ' + '<span id="bp-tool">' + toolWord(chalMode) + '</span>. Keep it.') + '</li><li>Come back and tap I did it.</li></ol>' +
       '<p class="bp-m bp-center" id="bp-priv">Private. It stays on your phone. This app doesn’t record or keep it.</p>', ' ', true, back);
     chalFoot();
   }
   function toolWord(m) { return m === 'voice' ? 'voice recorder' : 'camera'; }
   function midArt(m) {
     return m === 'voice' ? '<div class="bp-wave">' + new Array(10).join('<i></i>') + '</div>' :
+      m === 'design' ? '<svg class="bp-sil is-photo" width="88" height="88" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="72" height="72" rx="8"/><path d="M26 34h36M34 48h20"/><circle cx="44" cy="62" r="3"/></svg>' :
       m === 'photo' ? '<svg class="bp-sil is-photo" width="96" height="80" viewBox="0 0 96 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path d="M8 22h18l6-10h32l6 10h18v50H8z"/><circle cx="48" cy="45" r="15"/></svg>' :
       '<svg class="bp-sil" width="120" height="130" viewBox="0 0 120 130" aria-hidden="true"><circle cx="60" cy="42" r="26" fill="currentColor"/><path d="M12 130c0-30 22-46 48-46s48 16 48 46z" fill="currentColor"/></svg>';
   }
@@ -1162,7 +1371,7 @@
       var h = H(), id = b.dataset.id;
       if (!h.canWrite()) return;
       h.change(function (plan) { return h.G.choose(plan, h.knowledge, D.LOOKS.id, id, h.today()); }, true);
-      draft = null; feelStep(false, true);
+      draft = null; kitLooks = false; if (cur === 'kit') kitStep(false, true); else feelStep(false, true);
     },
     'board-save': function () {
       boardPicture(function (blob) {
@@ -1198,6 +1407,29 @@
     },
     'web-open': function () { flush(); if (webCan()) openPlanSheet(isDone(D.WEB.pick) && !isDone(D.WEB.buy) ? D.WEB.buy : D.WEB.pick); },
     'copy-idea': function (b) { copy(b.dataset.val, 'Copied'); },
+    /* Module 13: the email she uses today is her plan's own question; where her business email lives is her plan's own decision. */
+    'mail-today': function (b) { var h = H(); if (!h.canWrite()) return; h.change(function (plan) { return h.G.setBlank(plan, h.knowledge, D.MAIL.blank, b.dataset.val); }, true); mailStep(false, true); },
+    'mail-skip': function () { skipAsk = true; mailStep(false, true); },
+    'mail-pick': function (b) {
+      var h = H(), id = b.dataset.id;
+      if (!h.canWrite()) return;
+      h.change(function (plan) { return h.G.choose(plan, h.knowledge, D.MAIL.id, id, h.today()); }, true);
+      draft = null; mailStep(false, true);
+    },
+    'plan-step': function (b) { flush(); if (planCan(b.dataset.id)) openPlanSheet(b.dataset.id); },
+    'copy-sign': function () { copy(signature().join('\n'), 'Signature copied'); },
+    /* Module 14: her kit and her first design. */
+    'copy-code': function (b) { copy(b.dataset.val, 'Copied ' + b.dataset.val); },
+    'kit-looks': function () { kitLooks = true; kitStep(false, true); },
+    'design-at': function (b) { designAt = Number(b.dataset.id) ? 1 : 0; designStep(false, true); },
+    'design-save': function () {
+      var mark = designAt === 1;
+      designPicture(function (blob) {
+        if (!alive()) return;
+        if (!blob) return H().toast('Take a screenshot to keep your design.');
+        H().saveFile(blob, 'image/png', mark ? 'my-profile-picture.png' : 'my-first-design.png'); madeFile = true; foot(designFoot()); H().toast(mark ? 'Your profile picture is saved.' : 'Your design is saved as a picture.');
+      });
+    },
     next: function () { if (flow()[idx] === 'post') savePost(); next(); },
     prev: prev,
     leave: function (b) { closeTo(b.dataset.id || ''); },

@@ -5049,3 +5049,44 @@ Still on the founder’s word of December 28, "yeah keep building it". Engine 1.
 **Files.** Changed: `public/companion/program-data.js`, `program.js`, `program.css`, `public/companion.html` (three cache numbers), `release-manifest.json`, `tests/program-303.test.mjs` (16 tests), `tests/browser/program-303.cjs` (a seventh walk, G, for Modules 11 and 12).
 
 **Not to be promoted.** Test only.
+
+## Build 309 · Claude: Modules 13 and 14 can be played, so Phase 2 is whole (test site only)
+
+Still on the founder’s word of December 28, "yeah keep building it". Engine 1.8.63, guide 56, library 20 and plan format 20 are unchanged: nothing new is saved.
+
+**Module 13, Business email and account security (`inbox`).** It is built on the plan’s own email decision, `dec:email`, so she is asked once.
+
+- First the plan’s own question, `email_today` ("Which email do you use today?"), shown only while her plan still has it open. Her tap is saved with `G.setBlank()`, the way the app’s decision sheet saves it. "Skip this" saves nothing.
+- Then the decision itself. Each option’s name, best-if line, points, advertised price, the day it was checked and its link are read from her plan. The lean line is the decision’s own `pickWhy`. "I’ll use this one" saves with `G.choose()`: the same write as the decision sheet. Its steps land on her road, and Money counts its monthly price once (read back from `shop.needs`, kind `listed`, and shown as "at the advertised price"). She can change her mind. "I use something else" is the guide’s own third answer: its own steps, nothing in Money. "I’m still deciding" writes nothing.
+- A price always shows the day it was checked and "Confirm before you pay." Once it is older than the engine’s 31 days it also says "It needs checking again." **The email prices in `guide.json` were checked 2026-11-29, so that line appears from 2026-12-31 unless they are checked again.**
+- Her address: `hello@`, her first name and `book@` on the web address she answered on her road’s own step `step:domain-pick` (read with `G.milestoneAnswers`, the module’s one engine read). With no web address yet they are made from her first Module 12 idea and the screen says so. With no name there are none. The screen says "Nobody has set these up. You make the address when you open your account."
+- Her signature to copy: her first name, her practice name, and her address once her plan has a web address. Her phone and her booking link are hers to add.
+- The checks for her new account are the `assist.asks` of her road’s own step, shown as open circles.
+- "Where will your passwords live?" is one tap (`SAFE`, saved as the pick `safe`). "Lock the door behind you" has three habits (`LOCK`), her tap with one tip, and her plan’s steps as rows. A row opens the app’s own task sheet (`MMConnected.openTaskSheet`) above the lesson. Finished there, it shows done here. The module keeps no list of its own.
+- It writes "My latest milestone": a post about the newest thing that is true in her plan (`MILE`: her email home, her web address, her name, her look, or simply starting). It never prints her address, a provider or a price. Her challenge is "Explain your latest milestone".
+
+**Module 14, Canva, colors, fonts and visual identity (`kit`).**
+
+- Her kit is the colors already in her plan: the look she tapped in Module 10 or on the Branding screen, or her own colors. The four colors of a look each get a plain job (`KIT.roles`), and a tap copies a code. "Try another look" is the same tap as Module 10, the plan’s own `dec:brand-feel`. The module keeps no color.
+- How her name is written is one tap of three (`TYPE`, saved as the pick `letters`): a soft serif, clean capitals spaced wide, or a serif italic.
+- Her first design: her name, her one line from Module 09 and her three words from Module 10, in the colors of her look. It saves to her device as a picture, drawn on a canvas there: a post (1080 by 1350) or a profile picture with her initials (1080 by 1080). Nothing is uploaded and the app keeps no copy. A long name wraps and is never cut short. Her own colors are shown as swatches and never used to paint it, the same rule as her vision board. With no name it uses her words and says Module 11 gives it a name.
+- "Your kit, for Canva" lists the two font names (`FONTS`, the two the app already loads) and her codes, with "Both fonts are free Google Fonts. Search the name in Canva or any design tool. Not there? Pick the closest one." It does not say a design tool has them.
+- It writes "My first design". Her challenge, "Create your first branded design", is a design she makes or the one we made (`MAKES`). It is saved like a photo challenge, so no new value is saved, and My Business calls it "Design".
+
+**A bug the first browser run caught.** Module 13’s first step was named `e1`, the name the EIN module already uses, so the wrong screen showed. It is `home` now, and a unit test refuses a step that is drawn twice or shared by two modules.
+
+**Held to the rules.** No password is asked for, typed or kept: Module 13 has no field at all. No price, link or provider is typed in the module: they are her plan’s. No address is said to exist. No design tool is said to carry a font. The app records nothing and uploads nothing. No "must", no "required", no em dashes.
+
+**Saved data: nothing new.** Two new keys in `picks` of the program part: `safe` and `letters`. The program now makes eight engine writes: `G.collect` twice (Module 23), `G.choose` three times (Modules 06, 10 and 13), `G.setBlank` twice (Modules 11 and 13) and `G.setProgram`. Her email choice is the plan’s own decision, so it is kept and shared exactly as when she picks it on her road.
+
+**Money is untouched.** Money is frozen and no Money code changed. Module 13 makes a choice the plan already had, which Money already counted.
+
+**Correction to Build 308’s notes.** Its last to-test line named two My Content cards wrongly. The manifest now says "Help me pick a name" and "My first voiceover".
+
+**The order.** `ORDER` is now 01 to 14, then 23, 32. A phone that had finished 23 or 32 is offered Module 13 next.
+
+**For ChatGPT (words).** Everything she reads is in `public/companion/program-data.js`: `SAFE`, `LOCK`, `MILE`, `KIT`, `TYPE`, and the two lesson entries with their `HOW`, `DONE` and `WHEN` lines. Reword in place freely. Do not reorder or remove a row of `SAFE` or `TYPE` (a tap is saved as its position). In a `TYPE` row leave the second item (`serif`, `caps`, `italic`): it is a style name, not a word she reads. The email options, their prices and their steps are in `knowledge/guide/guide.json`, which is mine: ask in the Log. **Research ask:** the two email prices need a fresh check before December 31.
+
+**Files.** Changed: `public/companion/program-data.js`, `program.js`, `program.css`, `public/companion.html` (three cache numbers), `release-manifest.json`, `tests/program-303.test.mjs` (18 tests), `tests/browser/program-303.cjs` (an eighth walk, H, for Modules 13 and 14).
+
+**Not to be promoted.** Test only.

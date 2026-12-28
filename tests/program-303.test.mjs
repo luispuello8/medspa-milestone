@@ -7,6 +7,8 @@
 // look is her plan's own decision, asked once.
 // Build 308 adds Modules 11 and 12: her working name is her plan's own practice name, her names stay on her device,
 // and her web address is saved once, by the app's own web address sheet. Nothing is looked up for her.
+// Build 309 adds Modules 13 and 14: where her email lives is her plan's own decision with her plan's own prices,
+// no password is ever asked for, and her kit and first design are made from the colors already in her plan.
 // The screens themselves are walked in a real browser by tests/browser/program-303.cjs.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -61,12 +63,17 @@ test('her starting point is the ten areas, and three of them can come from her p
 });
 
 test('every module that can be played has all its screens, and hands her something finished', () => {
-  assert.deepEqual(DATA.ORDER, ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'use', 'ein']);
-  assert.deepEqual(DATA.PLAY, {1: 'intro', 2: 'why', 3: 'self', 4: 'time', 5: 'lic', 6: 'model', 7: 'market', 8: 'client', 9: 'story', 10: 'board', 11: 'name', 12: 'web', 23: 'use', 32: 'ein'});
+  assert.deepEqual(DATA.ORDER, ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'use', 'ein']);
+  assert.deepEqual(DATA.PLAY, {1: 'intro', 2: 'why', 3: 'self', 4: 'time', 5: 'lic', 6: 'model', 7: 'market', 8: 'client', 9: 'story', 10: 'board', 11: 'name', 12: 'web', 13: 'inbox', 14: 'kit', 23: 'use', 32: 'ein'});
   // A module that writes a post has its two names, and every module has its name on a coaching checkpoint.
   DATA.ORDER.forEach(id => { assert.ok(DATA.MADE[id], id); if (DATA.FLOW[id].includes('post')) assert.equal(DATA.POST[id].length, 2, id + ' names its post'); });
   assert.deepEqual(Object.keys(DATA.POST).sort(), DATA.ORDER.filter(id => DATA.FLOW[id].includes('post')).sort());
   const steps = screens.slice(screens.indexOf('var STEP = {'));
+  // A step has one name in the whole program: two modules never share one by accident (Build 309).
+  const drawn = steps.slice(0, steps.indexOf('\n  };')).match(/^    [a-z0-9]+(?=: function)/gm).map(x => x.trim());
+  assert.deepEqual(drawn.filter((x, i) => drawn.indexOf(x) !== i), [], 'no step is drawn twice');
+  const used = {}; DATA.ORDER.forEach(id => DATA.FLOW[id].forEach(s => { if (!/^(hook|post|chal|when)$/.test(s)) (used[s] = used[s] || []).push(id); }));
+  assert.deepEqual(Object.keys(used).filter(s => used[s].length > 1), [], 'no two modules share a step of their own');
   DATA.ORDER.forEach(id => {
     const l = DATA.LESSONS[id];
     assert.equal(DATA.PLAY[l.n], id);
@@ -115,22 +122,27 @@ test('the words are plain, guide and never order, and promise nothing', () => {
   assert.ok(!/testimonial|clients say|members have/i.test(words + screens), 'no invented proof');
 });
 
-test('the program is kept in her plan by one engine write, changes nothing else but her collection, her kind of space, her look and her working name, and sends nothing', () => {
+test('the program is kept in her plan by one engine write, changes nothing else but her collection, her kind of space, her look, her working name and where her email lives, and sends nothing', () => {
   assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon|WebSocket|navigator\.share/.test(screens), 'nothing is sent anywhere');
   assert.ok(!/getUserMedia|MediaRecorder/.test(screens), 'the app does not record');
   assert.ok(!/mm-launch-preview|mm-companion-sample|mm-companion-ui/.test(screens), 'it never opens the plan’s own storage');
-  // Six engine calls change a plan, all through the host: the two collection writes of Module 23, her program
+  // Eight engine calls change a plan, all through the host: the two collection writes of Module 23, her program
   // (Build 304), the kind of space she leans toward in Module 06 (Build 305), the look she leans toward in
-  // Module 10 (Build 307) and her working name in Module 11 (Build 308). The last three are the plan's own
-  // decisions and its own practice name, so she is asked once.
+  // Module 10 (Build 307), her working name in Module 11 (Build 308), and in Module 13 (Build 309) the email she
+  // uses today and where her business email will live. The last five are the plan's own decisions and its own
+  // questions, so she is asked once.
   const writes = screens.match(/h\.change\(function \(plan\) \{[^\n]*/g) || [];
-  assert.equal(writes.length, 6);
+  assert.equal(writes.length, 8);
+  assert.equal(writes.filter(wr => /h\.G\.setBlank\(plan, h\.knowledge, D\.MAIL\.blank, b\.dataset\.val\); \}, true\)/.test(wr)).length, 1);
+  assert.equal(writes.filter(wr => /h\.G\.choose\(plan, h\.knowledge, D\.MAIL\.id, id, h\.today\(\)\); \}, true\)/.test(wr)).length, 1);
   assert.equal(writes.filter(wr => /h\.G\.setBlank\(plan, h\.knowledge, D\.NAME\.blank, name\); \}, true\)/.test(wr)).length, 1);
   assert.equal(writes.filter(wr => /h\.G\.choose\(plan, h\.knowledge, D\.SPACE\.id, /.test(wr)).length, 1);
   assert.equal(writes.filter(wr => /h\.G\.choose\(plan, h\.knowledge, D\.LOOKS\.id, id, h\.today\(\)\); \}, true\)/.test(wr)).length, 1);
   assert.equal(writes.filter(wr => /h\.G\.collect\(plan, h\.knowledge/.test(wr)).length, 2);
   assert.equal(writes.filter(wr => /h\.G\.setProgram\(plan, h\.knowledge, next\); \}, true\)/.test(wr)).length, 1, 'her program is saved quietly, by the program part');
-  assert.deepEqual([...new Set(screens.match(/\.G\.[a-zA-Z]+\(/g))].sort(), ['.G.choose(', '.G.collect(', '.G.setBlank(', '.G.setProgram('], 'no other engine write or sum');
+  // The one other engine call reads: the web address she already answered on her plan's own step (Module 13).
+  assert.deepEqual([...new Set(screens.match(/\.G\.[a-zA-Z]+\(/g))].sort(), ['.G.choose(', '.G.collect(', '.G.milestoneAnswers(', '.G.setBlank(', '.G.setProgram('], 'no other engine write or sum');
+  assert.equal((screens.match(/\.G\.milestoneAnswers\(/g) || []).length, 1);
   assert.match(screens, /state: 'interested'/, 'a kept bottle is only marked as one she likes: nothing reaches Money');
   // Beside her plan the device keeps only the switch. The two older names are Build 303's notes: read once, moved into her plan, then removed.
   assert.deepEqual([...new Set(screens.match(/'mm-program[a-z0-9-]*'/g))].sort(), ["'mm-program-on'", "'mm-program-sample-v1'", "'mm-program-v1'"]);
@@ -180,7 +192,10 @@ test('a tapped answer is saved as its position, so the lists only grow at the en
     diff: ['I take my time', 'I explain every step', 'My prices are easy to see', 'My room is calm and private', 'I remember people'],
     leave: ['Calm', 'Cared for', 'Confident', 'Seen and heard', 'Like themselves again'],
     // Build 308
-    nstyle: ['My own name', 'A feeling', 'A place', 'Something from my story']
+    nstyle: ['My own name', 'A feeling', 'A place', 'Something from my story'],
+    // Build 309
+    safe: ['A password manager', 'The password keeper on my phone', 'A notebook that stays at home', 'I’m not sure yet'],
+    letters: ['Soft and classic', 'Clean and modern', 'Quiet and elegant']
   };
   SHIPPED.word1 = SHIPPED.word2 = SHIPPED.word3 = ['Calm', 'Warm', 'Clean', 'Soft', 'Bright', 'Bold', 'Natural', 'Elegant', 'Friendly', 'Modern'];
   SHIPPED.pic1 = SHIPPED.pic2 = SHIPPED.pic3 = ['Candlelight', 'Soft towels', 'A quiet room', 'Tools, laid out', 'One golden drop', 'A bowl and a brush', 'Sage and green', 'Warm stone steps', 'Shelves in order'];
@@ -295,7 +310,7 @@ test('Module 10 keeps her look in her plan’s own decision, and builds her boar
   assert.equal(picked.v, begin().v, 'no new plan level: the decision is as old as the plan');
   assert.equal(guide(G.choose(picked, K, DATA.LOOKS.id, 'calm', TODAY)).brand.feel, 'calm', 'and she can change her mind');
   // Still exploring is a plain Next, and her look is never kept a second time in her program.
-  assert.equal((screens.match(/link\('I’m still exploring', 'data-bp="next"'\)/g) || []).length, 2);
+  assert.equal((screens.match(/link\('I’m still exploring', 'data-bp="next"'\)/g) || []).length, 3);
   assert.ok(!Object.keys(DATA.PICKS).some(k => /feel|look|color|colour/.test(k)));
   // Her own colors (the Branding screen) are shown as they are, and never used to paint her board.
   assert.match(screens, /\(b\.look \? ' style="background:' \+ esc\(b\.colors\[0\]\)/);
@@ -312,11 +327,12 @@ test('Module 10 keeps her look in her plan’s own decision, and builds her boar
   assert.match(screens, /d\.createElement\('canvas'\)/); assert.match(screens, /H\(\)\.saveFile\(blob, 'image\/png', 'my-vision-board\.png'\)/);
   assert.ok(!/toDataURL|FormData|\.upload/.test(screens));
   // The challenge is a photo: her own camera, and the app keeps nothing.
-  assert.match(screens, /function isPhoto\(id\) \{ return id === 'time' \|\| id === 'board'; \}/);
+  assert.match(screens, /function isPhoto\(id\) \{ return id === 'time' \|\| id === 'board' \|\| isMake\(id\); \}/);
   // Every place her content comes back names a real module, with that module's own days.
   Object.keys(DATA.WHEN).forEach(id => DATA.WHEN[id].forEach(([at]) => { const m = /^Module (\d\d) · (Days \d+ to \d+)$/.exec(at); if (m) assert.equal(DATA.PHASES[DATA.phaseOf(+m[1])].d, m[2], id + ': ' + at); }));
-  // Phase 2: six of its eight modules can be played (Build 308), and the others still show on My Path, closed.
-  assert.deepEqual([7, 8, 9, 10, 11, 12, 13, 14].map(n => !!DATA.PLAY[n]), [true, true, true, true, true, true, false, false]);
+  // Phase 2: all eight of its modules can be played (Build 309).
+  assert.ok([7, 8, 9, 10, 11, 12, 13, 14].every(n => !!DATA.PLAY[n]));
+  assert.ok(!DATA.PLAY[15], 'Phase 3 still shows on My Path, closed');
 });
 
 test('Module 11 keeps her working name in her plan’s own practice name, and never checks a name for her (Build 308)', () => {
@@ -374,7 +390,7 @@ test('Module 12 makes ideas from her own name, looks nothing up, and leaves the 
   assert.equal(pick.assist.asks.length, 3); assert.match(buy.assist.asks[0], /your own name/);
   [...pick.assist.asks, ...buy.assist.asks, pick.linkLabel, buy.why].forEach(x => assert.ok(!words.includes(x) && !screens.includes(x), 'read from the guide: ' + x));
   // The module itself changes no plan, calls no engine function and writes no link of its own.
-  const mod = screens.slice(screens.indexOf('/* ---------- Module 12: her name online'), screens.indexOf('/* A post of plain lines'));
+  const mod = screens.slice(screens.indexOf('/* ---------- Module 12: her name online'), screens.indexOf('/* ---------- Module 13: her business email'));
   assert.ok(mod.length > 1500 && !/h\.change\(|\.G\.|https?:/.test(mod));
   // An address idea opens the app's own web address sheet, with the idea as that sheet's own unsent draft.
   assert.match(screens, /if \(!was \|\| was\.stage === 'name'\) h\.domainDraft\(\{ stage: 'name', name: b\.dataset\.val \}\);/);
@@ -392,6 +408,114 @@ test('Module 12 makes ideas from her own name, looks nothing up, and leaves the 
   assert.ok(DATA.LADDER.some(x => x[0] === 12 && /voiceover/.test(x[1])));
   assert.match(screens, /D\.VOICE\.indexOf\(cur\) >= 0 \|\| A\('cam'\) === 'I’d rather not' \? 'voice' : 'video'/);
   assert.deepEqual(DATA.WEB.later.map(([n, kind]) => DATA.moduleAt(n)[kind === 'c' ? 1 : 0]), ['Business email and account security', 'Setting up social media profiles', 'Choosing booking software', 'Websites and local search visibility']);
+});
+
+test('Module 13 keeps where her email lives in her plan’s own decision, reads every price from her plan, and never asks for a password (Build 309)', () => {
+  assert.equal(DATA.PLAY[13], 'inbox');
+  assert.deepEqual(DATA.moduleAt(13), ['Business email and account security', 'Explain your latest milestone']);
+  assert.deepEqual(DATA.FLOW.inbox, ['hook', 'home', 'addr', 's1', 'lock', 'post', 'chal', 'when']);
+  // The decision, its one question, its need in Money and its steps are the guide's own.
+  const dec = K.decisions.find(d => d.id === DATA.MAIL.id), find = g => g.areas.flatMap(a => a.decisions || []).find(d => d.id === DATA.MAIL.id);
+  assert.ok(dec && dec.options.length >= 2 && dec.otherLabel && dec.why);
+  assert.deepEqual(dec.blanks, [DATA.MAIL.blank]);
+  assert.equal(guide(begin()).blanks.find(b => b.id === DATA.MAIL.blank).type, 'choice');
+  assert.ok(K.steps.find(s => s.id === DATA.MAIL.own).how);
+  const mod = screens.slice(screens.indexOf('/* ---------- Module 13: her business email'), screens.indexOf('/* ---------- Module 14: her brand kit'));
+  const mine = mod + JSON.stringify([DATA.MAIL, DATA.SAFE, DATA.LOCK, DATA.MILE, DATA.WHEN.inbox, DATA.LESSONS.inbox, DATA.HOW.inbox, DATA.DONE.inbox]);
+  assert.ok(mod.length > 3000);
+  // Every word of an option, its price and the day it was checked come from her plan. The module types no price,
+  // names no provider and writes no link of its own.
+  dec.options.forEach(o => {
+    [o.label, o.bestIf, o.price, o.link, o.pickWhy, ...o.points].forEach(x => assert.ok(x && !mine.includes(x), 'read from the guide: ' + x));
+    assert.match(o.priceCheckedOn, /^\d{4}-\d\d-\d\d$/, o.id + ' says when its price was checked');
+  });
+  assert.ok(!/\$\s?\d|https?:|Google|Microsoft|Gmail|Outlook/.test(mine), 'no price, link or provider is written in the module');
+  assert.match(mod, /'<p class="bp-price"><b>' \+ esc\(o\.price\) \+ '<\/b><small>Advertised price, checked ' \+ esc\(h\.fmt\(o\.priceCheckedOn, 'long'\)\) \+ '\. ' \+ \(o\.priceStale \? 'It needs checking again\. ' : ''\) \+ 'Confirm before you pay\.<\/small><\/p>'/, 'a price always shows the day it was checked, and an old one says so');
+  assert.match(read('companion.js'), /Advertised price, checked ' \+ esc\(fmt\(o\.priceCheckedOn, 'long'\)\) \+ '\. Confirm before you pay\./, 'the same words as the app’s own decision sheet');
+  assert.match(mod, /Check today’s price on their site\./);
+  // The email she uses today leans the plan, the way the app's own decision sheet does. Then it is not asked again.
+  const told = G.setBlank(begin(), K, DATA.MAIL.blank, 'gmail');
+  assert.ok(guide(begin()).blanks.some(b => b.id === DATA.MAIL.blank)); assert.ok(!guide(told).blanks.some(b => b.id === DATA.MAIL.blank));
+  assert.equal(find(guide(told)).pickId, 'google'); assert.equal(find(guide(told)).status, 'open');
+  // Her tap is the engine's own choice: her road gets its steps and Money counts the monthly price, once.
+  const picked = G.choose(told, K, DATA.MAIL.id, 'google', TODAY), g = guide(picked), need = g.shop.needs.find(n => n.id === DATA.MAIL.need);
+  assert.equal(find(g).status, 'made'); assert.equal(find(g).chosen.option, 'google');
+  assert.equal(picked.v, begin().v, 'no new plan level: the decision is as old as the plan');
+  assert.ok(g.roadmap.items.some(i => i.id === 'step:google-create') && g.roadmap.items.some(i => i.id === 'step:email-phone'));
+  assert.equal(guide(begin()).money.monthlyPlan, 0); assert.ok(need.cost.monthly > 0); assert.equal(g.money.monthlyPlan, need.cost.monthly);
+  assert.equal(need.cost.kind, 'listed', 'an advertised price, and the screen calls it that');
+  assert.match(mod, /' Money counts ' \+ esc\(h\.money\(cost\)\) \+ ' a month for it, at the advertised price\.'/);
+  assert.equal(guide(G.choose(picked, K, DATA.MAIL.id, 'google', TODAY)).money.monthlyPlan, need.cost.monthly, 'tapping twice counts it once');
+  // Something else is the guide's own third answer: its own steps, and nothing in Money.
+  const own = guide(G.choose(picked, K, DATA.MAIL.id, 'other', TODAY));
+  assert.equal(find(own).chosen.option, 'other'); assert.equal(own.money.monthlyPlan, 0);
+  assert.ok(own.roadmap.items.some(i => i.id === DATA.MAIL.own) && !own.roadmap.items.some(i => i.id === 'step:google-create'));
+  // Her address ideas are made from the web address she answered on her plan's own step: read, never written here.
+  assert.ok(G.milestoneAnswers(guide(begin()), DATA.WEB.pick).questions.some(q => q.id === DATA.WEB.ask));
+  assert.match(mod, /qs = h\.G\.milestoneAnswers\(h\.guide\(\), D\.WEB\.pick\)\.questions/);
+  assert.ok(!/h\.change\(/.test(mod), 'the screens of the module change nothing: its two writes are its two taps');
+  assert.match(mod, /Nobody has set these up\. You make the address when you open your account\./);
+  assert.deepEqual(DATA.MAIL.lead, ['hello', 'book']);
+  // Her signature holds only what her plan knows. Her phone and her booking link are hers to add.
+  assert.match(mod, /function signature\(\) \{ var a = addresses\(\); return \[H\(\)\.firstName\(\), planName\(\), a\.web \? a\.list\[0\] : ''\]\.filter\(Boolean\); \}/);
+  assert.match(mod, /Add your phone and your booking link when you have them\./);
+  // The checks for her new account are her road's own, shown as open circles. The steps open the plan's own sheets.
+  const make = K.steps.find(s => s.id === 'step:google-create');
+  make.assist.asks.forEach(x => assert.ok(!mine.includes(x), 'read from the guide: ' + x));
+  assert.match(mod, /todo\(first\)/);
+  assert.match(screens, /'plan-step': function \(b\) \{ flush\(\); if \(planCan\(b\.dataset\.id\)\) openPlanSheet\(b\.dataset\.id\); \}/);
+  // No password is asked for, typed or kept: the module has no field at all, and it says so.
+  assert.ok(!/<input|<textarea|type="password"/.test(mod)); assert.ok(!/type="password"/.test(screens));
+  assert.match(mod, /This app never asks for a password\. It keeps none\./);
+  assert.equal(DATA.LOCK.length, 3); assert.equal(DATA.SAFE.length, 4);
+  assert.deepEqual(DATA.PICKS.safe, DATA.SAFE.map(x => x[0]));
+  DATA.SAFE.forEach(([tap, tip]) => assert.ok(tap && /\.$/.test(tip), tap));
+  assert.ok(!/1Password|LastPass|Bitwarden|Dashlane|NordPass/i.test(words + screens), 'no product is named for her passwords');
+  // Her post explains the newest milestone that is true in her plan, and never prints her address.
+  assert.deepEqual(Object.keys(DATA.MILE), ['mail', 'web', 'name', 'look', 'start']);
+  Object.values(DATA.MILE).forEach(m => { assert.equal(m.length, 2); m.forEach(x => assert.match(x, /\.$/)); });
+  assert.match(mod, /function milestone\(\) \{ var dec = mailDec\(\); return dec && dec\.chosen \? 'mail' : isDone\(D\.WEB\.pick\) \? 'web' : planName\(\) \? 'name' : boardOf\(\)\.look \? 'look' : 'start'; \}/);
+  assert.deepEqual(DATA.MAIL.later.map(([n, kind]) => DATA.moduleAt(n)[kind === 'c' ? 1 : 0]), ['Setting up social media profiles', 'Choosing booking software', 'Policies, forms and client communication']);
+  assert.ok(existsSync(new URL('../public' + DATA.LESSONS.inbox.img, import.meta.url)) && existsSync(new URL('../public' + DATA.LESSONS.kit.img, import.meta.url)));
+});
+
+test('Module 14 builds her kit from the colors already in her plan, and draws her first design on her device (Build 309)', () => {
+  assert.equal(DATA.PLAY[14], 'kit');
+  assert.deepEqual(DATA.moduleAt(14), ['Canva, colors, fonts and visual identity', 'Create your first branded design']);
+  assert.deepEqual(DATA.FLOW.kit, ['hook', 'kit', 'ty', 'design', 'post', 'chal', 'when']);
+  // No color is written in the module and none is saved by it: they are the ones in her plan.
+  const mod = screens.slice(screens.indexOf('/* ---------- Module 14: her brand kit'), screens.indexOf('/* A post of plain lines'));
+  assert.ok(mod.length > 3000 && !/h\.change\(|\.G\.|https?:|#[0-9A-Fa-f]{6}\b|localStorage/.test(mod));
+  assert.ok(!/#[0-9A-Fa-f]{6}/.test(words));
+  assert.ok(!Object.keys(DATA.PICKS).some(k => /feel|look|color|colour|font/.test(k)));
+  // Another look is the same tap as Module 10: her plan's own Branding decision, written once in the whole program.
+  assert.equal((screens.match(/D\.LOOKS\.id, id, h\.today\(\)/g) || []).length, 1);
+  assert.match(screens, /if \(cur === 'kit'\) kitStep\(false, true\); else feelStep\(false, true\);/);
+  // A look gives four colors, and each gets a plain job. Her own colors are shown as they are.
+  assert.deepEqual(DATA.KIT.roles, ['Background', 'Soft touch', 'Accent', 'Words']);
+  K.decisions.find(d => d.id === DATA.LOOKS.id).options.forEach(o => assert.equal(o.palette.length, DATA.KIT.roles.length, o.id));
+  assert.match(mod, /\(k\.four \? D\.KIT\.roles\[n\] : 'Color ' \+ \(n \+ 1\)\)/);
+  // How her name is written is one tap of three, saved as its position like every other tap.
+  assert.deepEqual(DATA.TYPE.map(t => t[1]), ['serif', 'caps', 'italic']);
+  assert.deepEqual(DATA.PICKS.letters, DATA.TYPE.map(t => t[0]));
+  DATA.TYPE.forEach(t => { assert.match(t[2], /\.$/); assert.match(look, new RegExp('\\.bp-type\\.is-' + t[1] + '|\\.bp-type b')); });
+  // The two fonts it names are the two the app already loads. It never says a design tool has them.
+  assert.deepEqual(DATA.FONTS, { serif: 'Cormorant Garamond', sans: 'Plus Jakarta Sans' });
+  Object.values(DATA.FONTS).forEach(f => assert.ok(shell.includes('family=' + f.replace(/ /g, '+')), f + ' is loaded by the app'));
+  assert.match(mod, /Both fonts are free Google Fonts\. Search the name in Canva or any design tool\. Not there\? Pick the closest one\./);
+  // Her design is drawn on her own device and saved there: a post or a profile picture, never uploaded.
+  assert.match(mod, /W = 1080, T = mark \? 1080 : 1350, c = d\.createElement\('canvas'\)/);
+  assert.match(screens, /H\(\)\.saveFile\(blob, 'image\/png', mark \? 'my-profile-picture\.png' : 'my-first-design\.png'\)/);
+  assert.ok(!/toDataURL|FormData|\.upload/.test(screens));
+  // With no name in her plan the design uses her words, and says which module gives it a name. Nothing is made up.
+  assert.match(mod, /hero: name \|\| words\.join\(' · '\) \|\| 'Something new'/);
+  assert.match(mod, /k\.words\.length \? 'Your plan has no name yet, so it uses your words\. Module 11 gives it a name\.' : 'Your plan has no name yet\. Module 11 gives it one\.'/);
+  assert.ok(!/names\.slice|hero\.slice|\.slice\(0, 3\)/.test(mod), 'a long name is wrapped, never cut short');
+  // The challenge is a design she makes: counted like a photo, with nothing kept by the app.
+  assert.deepEqual(DATA.MAKES, ['kit']);
+  assert.match(screens, /function isMake\(id\) \{ return D\.MAKES\.indexOf\(id\) >= 0; \}/);
+  assert.match(DATA.HOW.kit, /Or keep the one we made\. Both count\./);
+  assert.deepEqual(DATA.KIT.later.map(([n, kind]) => DATA.moduleAt(n)[kind === 'c' ? 1 : 0]), ['Complete your public profile', 'Canva carousels and educational content', 'Create a simple landing page']);
 });
 
 test('Module 06 is her plan’s own decision about her space: asked once, her words nowhere else', () => {
