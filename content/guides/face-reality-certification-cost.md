@@ -27,7 +27,7 @@
   "author": "luis-puello",
   "reviewer": null,
   "publishAt": "2026-12-21T15:45:00-05:00",
-  "updated": null,
+  "updated": "2026-12-23",
   "sourcesChecked": "2026-12-21",
   "approval": { "by": "Luis Puello", "date": "2026-12-21" },
   "heroImage": null,
@@ -56,6 +56,26 @@
       "type": "vendor",
       "claim": "Eight online modules at your own pace, about 4.5 hours of video, a quiz after each module that can be retaken until passed, a study guide, a Welcome Box and ongoing access. Training is non-refundable and non-transferable. Licenses named: esthetics, cosmetology, nursing or medical. Products are only for professionals licensed in the United States. Shop Pay Installments run 0% to 36% APR after an eligibility check.",
       "verified": "2026-12-21",
+      "status": "verified"
+    },
+    {
+      "id": "fr-tca-california",
+      "url": "https://facerealityskincare.com/blogs/the-clear-skin-edit/tca-peels-california-2027-eshteticians-guide",
+      "title": "Are TCA Peels Being Banned in California? What Estheticians Need to Know",
+      "publisher": "Face Reality Skincare",
+      "type": "vendor",
+      "claim": "Beginning January 1, 2027, Clear Skin Peels (TCA) will no longer be available for shipment to or use in California. Clear Synergy Peels, its non-TCA peel collection, will remain available to California providers.",
+      "verified": "2026-12-23",
+      "status": "verified"
+    },
+    {
+      "id": "ca-tca-law",
+      "url": "https://law.justia.com/codes/california/code-hsc/division-104/part-3/chapter-14/section-108980",
+      "title": "California Health and Safety Code, Section 108980",
+      "publisher": "Justia (California Code)",
+      "type": "government",
+      "claim": "Starting January 1, 2027, no one may make, sell, deliver, hold or offer for sale in commerce a cosmetic product with an intentionally added listed ingredient. Trichloroacetic acid is on the list.",
+      "verified": "2026-12-23",
       "status": "verified"
     }
   ]
@@ -155,6 +175,12 @@ title | Where does $1,200 sit in your opening budget?
 Your skincare order is one piece of opening. In Medspa Milestone it sits next to your rent, your deposit and your equipment, so you can see what's left.
 button | See your whole budget
 :::
+
+## If you work in California
+
+Starting January 1, 2027, California won't allow cosmetics with TCA, a peel acid, to be made or sold there[^ca-tca-law]. Face Reality says its Clear Skin Peels, which have TCA, won't ship to California or be for use there after that date. Its Clear Synergy Peels don't have TCA, and those stay[^fr-tca-california].
+
+So before you build your $1,200 order, ask which peels you can still buy, and which ones your training covers.
 
 ## What I couldn't find
 

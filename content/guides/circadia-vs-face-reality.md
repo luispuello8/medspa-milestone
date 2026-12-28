@@ -27,7 +27,7 @@
   "author": "luis-puello",
   "reviewer": null,
   "publishAt": "2026-12-21T15:50:00-05:00",
-  "updated": null,
+  "updated": "2026-12-23",
   "sourcesChecked": "2026-12-21",
   "approval": { "by": "Luis Puello", "date": "2026-12-21" },
   "heroImage": null,
@@ -64,8 +64,8 @@
       "title": "Circadia Plus Business Accelerator Program",
       "publisher": "Circadia",
       "type": "vendor",
-      "claim": "A paid membership at $49 a month or $499 a year. Non-members pay $15 shipping on orders under $400. Members get a dropship store that ships retail to their clients.",
-      "verified": "2026-12-21",
+      "claim": "A paid membership at $49 a month with a 3-month minimum commitment, or $499 a year. Non-members pay $15 shipping on orders under $400. Members get a dropship store that ships retail to their clients.",
+      "verified": "2026-12-23",
       "status": "verified"
     },
     {
@@ -96,6 +96,16 @@
       "type": "vendor",
       "claim": "Eight online modules at your own pace, about 4.5 hours of video. Training is non-refundable and non-transferable. Licenses named: esthetics, cosmetology, nursing or medical. Products are only for professionals licensed in the United States.",
       "verified": "2026-12-21",
+      "status": "verified"
+    },
+    {
+      "id": "fr-tca-california",
+      "url": "https://facerealityskincare.com/blogs/the-clear-skin-edit/tca-peels-california-2027-eshteticians-guide",
+      "title": "Are TCA Peels Being Banned in California? What Estheticians Need to Know",
+      "publisher": "Face Reality Skincare",
+      "type": "vendor",
+      "claim": "Beginning January 1, 2027, Clear Skin Peels (TCA) will no longer be available for shipment to or use in California. Clear Synergy Peels, its non-TCA peel collection, will remain available to California providers.",
+      "verified": "2026-12-23",
       "status": "verified"
     }
   ]
@@ -146,12 +156,13 @@ Both lines have rules you'll want to know before your second order.
 ### Circadia
 
 - **Peels come with training.** [Circadia's ordering policy](https://circadia.com/pages/wholesale-ordering-policy) says you complete its chemical peel certification before you buy peels, and you send proof of liability insurance[^circadia-policy]. Ask what that training costs.
-- **There's a paid membership, and it's optional.** It costs $49 a month or $499 a year. Members get a store that ships retail to their clients, so they don't have to stock it[^circadia-accelerator].
+- **There's a paid membership, and it's optional.** It costs $49 a month, with a 3-month minimum, or $499 a year. Members get a store that ships retail to their clients, so they don't have to stock it[^circadia-accelerator].
 - **Selling online has rules.** You may sell only through your own website or Circadia's retailer program, at or above the listed retail price. Marketplaces like Amazon aren't allowed[^circadia-policy].
 
 ### Face Reality
 
 - **The discount needs paperwork.** [Face Reality's offer page](https://facerealityskincare.com/pages/800-offer-faq) asks for your license, proof of liability insurance, a tax-exempt document and a seller's permit[^fr-offer].
+- **California loses one peel line.** Starting January 1, 2027, Face Reality says its Clear Skin Peels, which have TCA, won't ship to California or be for use there. Its Clear Synergy Peels, without TCA, stay[^fr-tca-california]. Work there? Ask any brand which of its peels have TCA.
 - **Some answers aren't posted.** I couldn't find a minimum for later orders, a shipping price or a renewal fee on the pages I read. Ask.
 
 ## Price a first order for two facials
