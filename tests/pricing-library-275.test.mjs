@@ -126,9 +126,8 @@ test('Build 293: three plans sit above the app bundle, and only the app can be b
     assert.doesNotMatch(card, /data-buy/);
     assert.match(card, /<a class="mm-action" href="#book"/);
   }
-  // Build 298: the free call is booked on Square's calendar, with a plain link if the script is blocked.
-  assert.match(pricing, /<script src="https:\/\/square\.site\/appointments\/buyer\/widget\/ss6phuit63tlp9\/LHR4CX4B5RE7X\.js"><\/script>/);
-  assert.match(pricing, /href="https:\/\/app\.squareup\.com\/appointments\/book\/ss6phuit63tlp9\/LHR4CX4B5RE7X\/start"/);
+  // Build 300: the free call is booked on /luis, where the Calendly calendar opens on the page.
+  assert.match(pricing, /<a class="mm-action" data-track="pricing-book" href="\/luis">Book a free call /);
   // Every link inside the page has somewhere to land.
   for (const m of pricing.matchAll(/href="#([\w-]+)"/g)) assert.ok(pricing.includes('id="' + m[1] + '"'), m[1]);
   // The landing page: one quiet line under the first screen, never inside it.
@@ -140,7 +139,7 @@ test('Build 293: three plans sit above the app bundle, and only the app can be b
 });
 
 test('the pricing page links only to pages that exist, and its pictures are real app screens with size and alt', () => {
-  const routes = ['/start', '/pricing', '/guides', '/privacy', '/terms', '/refund', '/assessment'];
+  const routes = ['/start', '/pricing', '/luis', '/guides', '/privacy', '/terms', '/refund', '/assessment'];
   const hrefs = [...pricing.matchAll(/<a [^>]*href="([^"]+)"/g)].map(m => m[1]).filter(h => h.startsWith('/'));
   for (const h of hrefs) assert.ok(routes.includes(h.split(/[?#]/)[0]), h);
   assert.match(start, /<section id="try"/, 'the "Try the app" link has somewhere to land');
