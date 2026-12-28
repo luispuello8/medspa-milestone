@@ -126,17 +126,9 @@ test('Build 293: three plans sit above the app bundle, and only the app can be b
     assert.doesNotMatch(card, /data-buy/);
     assert.match(card, /<a class="mm-action" href="#book"/);
   }
-  // The call button asks by email until a booking page is named in the one shared file.
-  assert.match(pricing, /<a class="mm-action" data-mm-book data-track="pricing-book" href="mailto:support@medspamilestone\.com\?subject=Medspa%20Milestone%20call%20request">Request a call by email /);
-  assert.match(pricing, /<script src="\/launch-booking\.js\?v=293"><\/script>/);
-  const booking = read('public/launch-booking.js');
-  assert.match(booking, /var BOOKING_URL = "";/, 'no booking page yet');
-  const link = { href: 'mailto:x', firstChild: { nodeType: 3, nodeValue: 'Request a call by email ' } };
-  const run = code => vm.runInNewContext(code, { document: { querySelectorAll: () => [link] } });
-  run(booking);
-  assert.equal(link.href, 'mailto:x', 'blank: the button stays as written');
-  run(booking.replace('var BOOKING_URL = "";', 'var BOOKING_URL = "https://book.example/luis";'));
-  assert.deepEqual([link.href, link.firstChild.nodeValue, link.rel], ['https://book.example/luis', 'Book a call ', 'noopener']);
+  // Build 298: the free call is booked on Square's calendar, with a plain link if the script is blocked.
+  assert.match(pricing, /<script src="https:\/\/square\.site\/appointments\/buyer\/widget\/ss6phuit63tlp9\/LHR4CX4B5RE7X\.js"><\/script>/);
+  assert.match(pricing, /href="https:\/\/app\.squareup\.com\/appointments\/book\/ss6phuit63tlp9\/LHR4CX4B5RE7X\/start"/);
   // Every link inside the page has somewhere to land.
   for (const m of pricing.matchAll(/href="#([\w-]+)"/g)) assert.ok(pricing.includes('id="' + m[1] + '"'), m[1]);
   // The landing page: one quiet line under the first screen, never inside it.

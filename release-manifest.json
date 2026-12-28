@@ -16,6 +16,26 @@
   },
   "builds": [
     {
+      "build": 298,
+      "date": "2026-12-27",
+      "by": "Claude",
+      "engine": "1.8.62",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Book a free call right on the pricing page",
+      "review": "founder",
+      "whatsNew": [
+        "The Square calendar is on the pricing page for the free 15-minute call.",
+        "The privacy page now names Square."
+      ],
+      "known": [
+        "The website does not have the calendar until you say publish."
+      ],
+      "toTest": [
+        "On your phone, open Pricing and book a test time all the way through."
+      ]
+    },
+    {
       "build": 297,
       "date": "2026-12-27",
       "by": "Claude",
