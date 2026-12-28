@@ -117,7 +117,7 @@ test('every buy button on the pricing page is named, and opens the free start un
 
 test('Build 293: three plans sit above the app bundle, and only the app can be bought on the page', () => {
   const plans = [...pricing.matchAll(/<article class="mm-plan[^"]*" id="(\w+)">[\s\S]*?<p class="mm-amount">(\$[\d,]+) <small>([^<]+)<\/small>[\s\S]*?<\/article>/g)].map(m => [m[1], m[2], m[3]]);
-  assert.deepEqual(plans, [['essential', '$89', 'one payment'], ['sprint', '$597', 'for 30 days'], ['partner', '$2,500', 'for 90 days']]);
+  assert.deepEqual(plans, [['essential', '$89', 'one payment'], ['sprint', '$1,200', 'for 90 days'], ['partner', '$2,500', 'for 90 days']]);
   const at = id => pricing.indexOf('id="' + id + '"');
   assert.ok(at('plans') > 0 && at('plans') < at('book') && at('book') < at('app-bundle'), 'plans, then the calls, then the bundle');
   // Sprint and Partner start with a free call. Nothing but the app has a buy button.
@@ -127,7 +127,7 @@ test('Build 293: three plans sit above the app bundle, and only the app can be b
     assert.match(card, /<a class="mm-action" href="#book"/);
   }
   // Build 300: the free call is booked on /luis, where the Calendly calendar opens on the page.
-  assert.match(pricing, /<a class="mm-action" data-track="pricing-book" href="\/luis">Book a free call /);
+  assert.match(pricing, /<a class="mm-action" data-track="pricing-book" href="\/luis#book">Book a free call /);
   // Every link inside the page has somewhere to land.
   for (const m of pricing.matchAll(/href="#([\w-]+)"/g)) assert.ok(pricing.includes('id="' + m[1] + '"'), m[1]);
   // The landing page: one quiet line under the first screen, never inside it.

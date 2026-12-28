@@ -16,6 +16,40 @@
   },
   "builds": [
     {
+      "build": 310,
+      "date": "2026-12-28",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "The new homepage for review: the free 15-minute call page at /luis, and Launch Sprint at $1,200 on the pricing page (preview on the test site, the website is not changed)",
+      "review": "founder",
+      "whatsNew": [
+        "The homepage from ChatGPT’s approved package is on the test site at /luis, for a phone review.",
+        "It leads with one free 15-minute call. The calendar opens on the page.",
+        "It shows the Starter Kit, three days in the app and the 90-day Launch Sprint.",
+        "The pricing page shows Launch Sprint at $1,200 for 90 days, or three payments of $400.",
+        "The website’s settings send the home address to /luis. That starts only when the website is published."
+      ],
+      "known": [
+        "Preview only. The website was not published. The test site’s own home address still opens the app.",
+        "Nothing sends the 16-page PDF after a call yet.",
+        "The app has no three-day pass and no end date yet.",
+        "Of the 47 modules, sixteen can be played, on the test site only.",
+        "The Sprint’s printed checklist and Canva templates are not in the app.",
+        "Launch Sprint has no checkout. It starts with the free call.",
+        "No real booking was made. The thank-you screen was checked without one.",
+        "The app, its engine and the 90-day program are unchanged. The program’s next build is 311."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/luis. Is the first screen the one you approved?",
+        "Scroll slowly to the bottom. Do the pages and the phone move the way you approved?",
+        "Tap the three questions. Tap the four kit examples. Tap View full page.",
+        "Tap Book my free 15-minute call. Does the calendar open on the page? Picking a time makes a real appointment.",
+        "Open test.medspamilestone.com/pricing. Is Launch Sprint $1,200 for 90 days?"
+      ]
+    },
+    {
       "build": 309,
       "date": "2026-12-28",
       "by": "Claude",

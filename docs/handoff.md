@@ -5090,3 +5090,50 @@ Still on the founder’s word of December 28, "yeah keep building it". Engine 1.
 **Files.** Changed: `public/companion/program-data.js`, `program.js`, `program.css`, `public/companion.html` (three cache numbers), `release-manifest.json`, `tests/program-303.test.mjs` (18 tests), `tests/browser/program-303.cjs` (an eighth walk, H, for Modules 13 and 14).
 
 **Not to be promoted.** Test only.
+
+## Build 310 · Claude: ChatGPT’s approved homepage on the test site for review (the website is not published)
+
+The founder pasted ChatGPT’s handoff on December 28: "Implement the supplied package, verify everything and report back before publishing." The package is in the Shared Hub under 02 Handoffs: `homepage.patch` and its README, the approved page, a phone walkthrough video and the Starter Kit PDF.
+
+**What it is.** ChatGPT’s design and words, approved by Luis. Claude applied it, checked it and wrote this note. No engine, saved-data, app or program file changed. Engine 1.8.63, guide 56, library 20, plan format 20.
+
+- `public/luis.html` with `public/luis-files/home.css`, `home.js`, a changed `fit-call.js` and ten pictures: the free 15-minute consultation page.
+- `public/pricing.html`: Launch Sprint is $1,200 for 90 days, or three payments of $400. The call button opens `/luis#book`.
+- `wrangler.jsonc` (the website’s own settings): `APP_HOME` is `/luis`. The test site and the app use their own settings files, so their home address is unchanged.
+- `server/guides-page.mjs`: the sitemap lists `/luis`.
+- `tests/website-live-272.test.mjs` and `tests/pricing-library-275.test.mjs` follow.
+- `PRODUCT-BRIEF.md`: ChatGPT’s paragraph on the marketing homepage.
+
+**Two branches, one patch.** The website candidate is `claude/homepage-founder-led` (master 19853f3 plus the patch, commit 0398002, pushed, not merged, not deployed). This build is the same patch on `test`, so Luis can open it on a phone. The eight website files the patch touches were identical on master and test, so the two copies match.
+
+**Checked.**
+
+- The patch applied cleanly to master at the commit it was made from. Nothing newer needed reconciling.
+- The words on `public/luis.html` match the approved `Medspa-Homepage.html` line for line.
+- On the website branch: 1,134 unit tests, guides check, release check, parts check.
+- A real browser walk (Edge) at 320, 375, 390, 768 and 1440 px, 46 checks each, all pass: no sideways scroll, the call button on the first screen, the three questions, the four kit examples, the page reader with zoom, the slider, the three app days, the six phases, the four answers, the footer links, `/luis#book`, reduced motion, and the pricing page.
+- The pictures match the frames of ChatGPT’s walkthrough video.
+- Calendly: the real calendar loads inside the page. The event reads "15 Minute Meeting", 15 min, "Web conferencing details provided upon confirmation". With Calendly blocked, the page offers the direct link and an email after ten seconds.
+- The scripts send nothing and store nothing. The only outside address the page itself calls is Calendly’s.
+- The Starter Kit PDF is real: 16 pages, 94 fillable boxes. It is not in the repository.
+
+**Not proven.** The thank-you screen was shown by calling the page’s own function. No appointment was made, so the confirmation email and the meeting link inside it still need one real booking by Luis.
+
+**Missing before the page’s promises are true.** These are the founder’s decisions, not built here.
+
+1. Nothing sends the 16-page PDF after a call.
+2. The app has no three-day pass and no end date. The app address has no gate today (`PLAN_EXECUTION_GATE` is off), so "when access ends" is not true yet.
+3. The 47 modules exist as a list. Sixteen can be played, on the test site only. The app address has none.
+4. The Sprint’s "printed checklist and Canva templates" are not in the repository.
+5. Launch Sprint has no checkout for $1,200 or for three payments of $400, and the coaching terms with the 14-day guarantee are not written down outside the page.
+
+**Small notes for ChatGPT’s words (not changed by Claude).**
+
+- The pricing page’s "See the 90-day plan" still lists the old four steps.
+- The link-preview picture is a .webp. Some apps do not show webp previews.
+- The Calendly event is named "15 Minute Meeting" and its address ends in `30min`. Renaming the event is the founder’s to do in Calendly. If the address changes, three links on the page change with it.
+- After a tap on a question, the question buttons move a few pixels on wide screens as the card’s height changes.
+
+**To publish the website** (only on the founder’s word): from `claude/homepage-founder-led`, the usual website routine, then check both home addresses with `?src=`, `/luis#book`, `/pricing`, `/start`, the app link and the sitemap.
+
+**Not to be promoted.** The app does not take this build.

@@ -12,11 +12,11 @@ const get = (path, host = 'medspamilestone.com') => worker.fetch(new Request('ht
 const where = async r => [r.status, r.headers.get('Location')];
 
 test('the home address opens the landing page and keeps where she came from', async () => {
-  assert.equal(web.vars.APP_HOME, '/start');
+  assert.equal(web.vars.APP_HOME, '/luis');
   for (const p of ['/', '/index.html']) assert.ok(web.assets.run_worker_first.includes(p), p + ' reaches the worker');
-  assert.deepEqual(await where(await get('/')), [302, '/start']);
-  assert.deepEqual(await where(await get('/?src=reel01')), [302, '/start?src=reel01']);
-  assert.deepEqual(await where(await get('/index.html', 'www.medspamilestone.com')), [302, '/start']);
+  assert.deepEqual(await where(await get('/')), [302, '/luis']);
+  assert.deepEqual(await where(await get('/?src=reel01')), [302, '/luis?src=reel01']);
+  assert.deepEqual(await where(await get('/index.html', 'www.medspamilestone.com')), [302, '/luis']);
 });
 
 test('the website still sends her own app to the app address', async () => {
@@ -40,6 +40,7 @@ test('the website does not sell or save plans yet', () => {
 
 test('the sitemap names the landing page, and the library appears only once a guide is live', async () => {
   const xml = await (await get('/sitemap.xml')).text();
+  assert.ok(xml.includes('<loc>https://medspamilestone.com/luis</loc>'));
   assert.match(xml, /<loc>https:\/\/medspamilestone\.com\/start<\/loc>/);
   assert.doesNotMatch(xml, /<loc>https:\/\/medspamilestone\.com\/<\/loc>/);
   const { GUIDES } = await import('../server/guides-data.mjs');
