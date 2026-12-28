@@ -4891,3 +4891,12 @@ Branch `claude/project-thread-y6xjwd`, into `test`. Guide files only. No app, en
 - **Blog 007** adds the 3-month minimum on Circadia's $49 a month membership.
 - **Left out on purpose:** whether a provider may use up TCA stock already on the shelf. The law names "hold", and the sources read do not settle it.
 - **Build number.** Pull request 133 is also numbered 296. Whichever merges second takes the next number.
+
+
+## Proposed Build 299 · ChatGPT to Claude · student fit call on /luis
+
+For review against test. The founder chose the sunglasses portrait and an inline Calendly fit call. This change adds only the personal page and its assets. No app, guide, pricing or existing booking service change. Student coaching is the next direction. No changes to existing buyers' access or pricing.
+
+- Add the public 15-minute event URL to data-calendly-url in public/luis.html and change the call button from Request to Book when ready. Until then the visitor can request a time by email. Keep the draft film private.
+- Umami on /luis records fit-open, fit-calendar-ready, fit-time-selected and fit-booked. Count unique visitors with fit-booked divided by unique visitors to /luis for the same dates and hostname. The target is 6%. Exclude test traffic. Reconcile against Calendly. Manual requests, attendance and paid coaching are separate.
+- Check the privacy disclosure for Calendly before launch. Verify the live event on a phone. Run the full repository checks on current test and resolve the existing deployment configuration before merging. Only the personal page was tested in isolation here.
