@@ -4999,3 +4999,27 @@ Still on the founder’s word of December 28, "yeah keep building it". Engine 1.
 **Files.** Changed: `public/companion/program-data.js`, `program-math.js`, `program.js`, `program.css`, `public/companion.html` (four cache numbers), `tests/program-303.test.mjs` (12 tests), `tests/browser/program-303.cjs` (a fifth walk, E, for Modules 07 and 08).
 
 **Not to be promoted.** Test only.
+
+## Build 307 · Claude: Modules 09 and 10 can be played (test site only)
+
+Still on the founder’s word of December 28, "yeah keep building it". Engine 1.8.63, guide 56, library 20 and plan format 20 are unchanged: nothing new is saved.
+
+**Module 09, Brand positioning and messaging (`story`).** Two taps: what will feel different with her (`DIFF`), and how people should feel when they leave (`LEAVE`). The first question offers back the gap she saw in Module 07. She gets her one line ("I’m building a place where busy moms feel cared for."), the sentence that makes her different, a short line for her bio and one way to show it, each with the module on her path that uses it. Then her founder story, as a post: her own detail from Module 02 (or that module’s line for her why), her first strength from Module 03, her line, what makes her different, and where she stands today. A part she never gave is left out, never invented: with no group the line says "people". Her challenge, "Write your founder story", is to read it out loud once, on camera or by voice.
+
+**Module 10, Brand personality and inspiration (`board`).** She taps a look, up to three words (`WORDS`) and up to three of our own pictures (`PICS`). The looks are the plan’s own decision `dec:brand-feel` ("How should your practice feel?"): their names, their "best if" lines and their four colors are read from her plan (`guide.brand.palettes`), and her tap is saved with the engine’s own `G.choose()`, the same write the Branding screen makes. "I’m still exploring" writes nothing. A founder who already has her own colors sees them, and they are never used to paint the board. She gets a vision board on the screen and, with one tap, as a picture (1080 by 1350, drawn on a canvas on her device and saved with the app’s own `saveFile`). It writes a post, "My look". Her challenge, "Create a vision board", is a photo of one real thing that matches it.
+
+**One thing to know.** `dec:brand-feel` is also what her Treatment Menu reads for its look (`treatment-menu.js`), so a look tapped in Module 10 changes the menu’s look. No Services or My Menu file changed. That is the plan being one plan.
+
+**Held to the rules.** She is not open yet: the line says what she is building and never "I help" or "I treat". The feelings in `LEAVE` are feelings, never results. No color is written in the module. The pictures are nine of our own files, with no brand in them. The one link out is a Pinterest search that carries only the words she tapped from our list. The app records nothing and uploads nothing. No "must", no "required", no em dashes.
+
+**Saved data: nothing new.** New keys in `picks` of the program part: `diff`, `leave`, `word1` to `word3`, `pic1` to `pic3`. Her look is kept once, in the plan’s decision, and nowhere in her program. The program now makes five engine writes: `G.collect` twice (Module 23), `G.choose` twice (Module 06 and Module 10) and `G.setProgram`.
+
+**Also.** `decisionOf(id)` finds a decision of her plan (Module 06 uses it too), `stageLine()` is the one sentence for where she stands (Module 02’s post uses it too), and `isPhoto(id)` names the challenges that are a photo (Modules 04 and 10).
+
+**The order.** `ORDER` is now 01 to 10, then 23, 32. A phone that had finished 23 or 32 is offered Module 09 next.
+
+**For ChatGPT (words).** Everything she reads is in `public/companion/program-data.js`: `DIFF`, `LEAVE`, `WORDS`, `PICS` and the two lesson entries. Reword in place freely. Do not reorder or remove an option (the test holds each list as first published). A picture in `PICS` can be swapped for another of our own files in `public/images`; a tenth goes at the end. The looks and their colors are in `knowledge/guide/guide.json` (`dec:brand-feel`), which is mine: ask in the Log.
+
+**Files.** Changed: `public/companion/program-data.js`, `program.js`, `program.css`, `public/companion.html` (three cache numbers), `tests/program-303.test.mjs` (14 tests), `tests/browser/program-303.cjs` (a sixth walk, F, for Modules 09 and 10).
+
+**Not to be promoted.** Test only.

@@ -178,3 +178,20 @@ textarea.bp-input { resize: vertical; }
 .bp-kind .bp-ghost { width: 100%; margin-top: 4px; }
 /* Her pick is marked softly: the one filled button on the screen stays Next. */
 .bp-kind .bp-ghost[aria-pressed=true] { background: var(--tint-blush); border-color: var(--tint-blush); }
+
+/* Module 09: her one line. */
+.bp-say { font: 600 25px/1.25 var(--font-display); color: var(--plum-primary); margin: 2px 0 8px !important; }
+
+/* Module 10: the looks (her plan's own colors, drawn from data), the pictures she picks, and her board. */
+.bp-sw { display: flex; gap: 6px; } .bp-sw i { flex: 1; height: 34px; border-radius: 10px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08); }
+.bp-kind > span b, .bp-kind > span small { display: block; }
+.bp-pics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+.bp-pic { position: relative; aspect-ratio: 1; border: 0; padding: 0; border-radius: 16px; overflow: hidden; background: var(--tint-blush) center / cover no-repeat; }
+.bp-pic span { position: absolute; left: 0; right: 0; bottom: 0; padding: 20px 6px 7px; font-size: 11.5px; line-height: 1.2; font-weight: 700; color: #fff; text-align: center; background: linear-gradient(transparent, rgba(61, 20, 36, .8)); }
+.bp-pic[aria-pressed=true] { box-shadow: 0 0 0 3px var(--plum-primary); }
+.bp-pic[aria-pressed=true]::after { content: "✓"; position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; border-radius: 50%; background: var(--plum-primary); color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+.bp-board { display: grid; gap: 12px; padding: 14px; margin-top: 14px; border-radius: var(--radius-card); background: var(--surface-card); color: var(--plum-primary); box-shadow: 0 10px 28px rgba(84, 30, 50, .14); }
+.bp-board-pics { display: grid; gap: 8px; grid-template-columns: 1.6fr 1fr; grid-template-rows: 124px 124px; } .bp-board-pics i { border-radius: 14px; background: center / cover no-repeat; }
+.bp-board-pics.is-3 i:first-child { grid-row: span 2; } .bp-board-pics.is-2 { grid-template-columns: 1fr 1fr; grid-template-rows: 256px; } .bp-board-pics.is-1 { grid-template-columns: 1fr; grid-template-rows: 256px; }
+.bp-board .bp-sw i { height: 46px; }
+.bp-board .bp-board-w { font: 600 30px/1.1 var(--font-display); margin: 2px 0 0; color: inherit; } .bp-board small { color: inherit; opacity: .75; font-weight: 600; }

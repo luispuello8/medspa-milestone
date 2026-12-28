@@ -80,10 +80,12 @@
     model: { n: 6, t: 'Picture where you’ll work', m: 5, img: '/images/items/bed.webp', get: 'Your options side by side, and a post about the room you picture', hook: 'You don’t have to sign anything to picture it.', sub: 'See the ways to have your own room, side by side.', video: '' },
     market: { n: 7, t: 'See what’s already near you', m: 10, img: '/images/hero-message-scene.webp', get: 'Your market card: the prices you saw, and the gap you could fill', hook: 'You’re not copying anyone. You’re looking for the gap.', sub: 'Look at three places near you. We’ll turn what you find into one card.', video: '' },
     client: { n: 8, t: 'Picture the person you’re for', m: 6, img: '/images/items/linens.webp', get: 'Your client card, and the words for who you help', hook: 'You can’t talk to everyone. Start with one person.', sub: 'Four taps. We’ll put them on a card for you.', video: '' },
+    story: { n: 9, t: 'Say what you do in one line', m: 6, img: '/images/ember/welcome-staircase.webp', get: 'Your one line, and your founder story', hook: 'One clear line beats ten clever ones.', sub: 'Two taps. We’ll write your line and your story from what you’ve told us.', video: '' },
+    board: { n: 10, t: 'Find your look and feel', m: 6, img: '/images/candle-01/illustrations/facial.webp', get: 'Your vision board: your colors, your words and your pictures', hook: 'Before the logo, find the feeling.', sub: 'Three taps. We’ll build your board.', video: '' },
     use: { n: 23, t: 'Build your facial, one bottle at a time', m: 8, img: '/images/candle-01/illustrations/cleanser.webp', get: 'How many facials are in each bottle, and what each one costs you', hook: 'A cheaper bottle can cost you more per facial.', sub: 'Keep one or keep several. We count the facials for you.', video: '' },
     ein: { n: 32, t: 'Know what an EIN is before you need one', m: 6, img: '/images/hero-message-scene.webp', get: 'Your EIN sheet, and a voiceover script', hook: 'It’s a tax number for your business. And it’s free.', sub: 'One tap. We’ll tell you what to have ready.', video: '' }
   };
-  var ORDER = ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'use', 'ein'];
+  var ORDER = ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'use', 'ein'];
 
   /* The steps of each module, in order. Every module ends with its confidence challenge. */
   var FLOW = {
@@ -95,6 +97,8 @@
     model: ['hook', 'side', 'r1', 'post', 'chal', 'when'],
     market: ['hook', 'look', 'best', 'gap', 'card', 'post', 'chal', 'when'],
     client: ['hook', 'c1', 'c2', 'c3', 'c4', 'meet', 'post', 'chal', 'when'],
+    story: ['hook', 'p1', 'p2', 'line', 'post', 'chal', 'when'],
+    board: ['hook', 'b1', 'b2', 'b3', 'vis', 'post', 'chal', 'when'],
     use: ['hook', 'find', 'cmp', 'added', 'post', 'chal', 'when'],
     ein: ['hook', 'e1', 'sheet', 'post', 'chal', 'when']
   };
@@ -109,13 +113,15 @@
     model: 'Say it like you’re showing a friend around.',
     market: 'B-roll is short clips with no talking. Three clips, about five seconds each.',
     client: 'Say it like you’re telling a friend about them.',
+    story: 'It’s written. Now make it yours: read your story out loud, once.',
+    board: 'Your board is made. Now find one real thing near you that matches it, and take its photo.',
     use: 'Say what surprised you, in your own words.',
     ein: 'Read it like you’re telling a friend. Your voice, no face.'
   };
   /* What the finished-module screen says. */
-  var DONE = { intro: 'Day 1 is done.', why: 'You know your why.', self: 'You named it.', model: 'You can picture it.', market: 'You’ve seen what’s out there.', client: 'You know who you’re for.', use: 'You know your number.', lic: 'Your question is ready.', time: 'That time is yours.', ein: 'You know what an EIN is.' };
+  var DONE = { intro: 'Day 1 is done.', why: 'You know your why.', self: 'You named it.', model: 'You can picture it.', market: 'You’ve seen what’s out there.', client: 'You know who you’re for.', story: 'You have your story.', board: 'You can see it now.', use: 'You know your number.', lic: 'Your question is ready.', time: 'That time is yours.', ein: 'You know what an EIN is.' };
   /* What each finished module is called on a coaching checkpoint and in My Content. */
-  var MADE = { intro: 'My private introduction', why: 'My why, in words', self: 'My strengths, and my first small step', model: 'The kind of space I picture', market: 'My market card', client: 'My client card', time: 'My weekly time', lic: 'My question for the board', use: 'My facial and what it costs', ein: 'My EIN voiceover' };
+  var MADE = { intro: 'My private introduction', why: 'My why, in words', self: 'My strengths, and my first small step', model: 'The kind of space I picture', market: 'My market card', client: 'My client card', story: 'My one line and my founder story', board: 'My vision board', time: 'My weekly time', lic: 'My question for the board', use: 'My facial and what it costs', ein: 'My EIN voiceover' };
 
   /* Module 02: her why. h: first line, warm then bold. b: the second line when she adds no detail. ph: an example detail. */
   var WHO = ['Teens with breakouts', 'Busy moms', 'Brides', 'People who’ve never had a facial', 'Women over 40'];
@@ -260,15 +266,50 @@
     ['School and kids’ events', 'Other parents are how word gets around.', [43, 'm']],
     ['At work', 'Word travels fast in an office.', [43, 'm']]
   ];
+  /* Module 09: her one line, then her founder story. Two taps, plus what she already said in Modules 02, 03 and 08.
+     She is not open yet, so her line says what she is building, never what she already does.
+     DIFF   [what will feel different with her, the same thing as her sentence, how to show it, where her path builds it].
+     LEAVE  [how people should feel when they leave, the same words inside her line]. A feeling, never a result. */
+  var DIFF = [
+    ['I take my time', 'I take my time with every person.', 'Leave room between visits, and say so.', [26, 'm']],
+    ['I explain every step', 'I explain every step before I do it.', 'Teach one small thing in every post.', [18, 'm']],
+    ['My prices are easy to see', 'You see every price before you book.', 'Put your prices where people can find them.', [28, 'm']],
+    ['My room is calm and private', 'My room is calm, quiet and private.', 'Show the room before anyone walks in.', [37, 'c']],
+    ['I remember people', 'I remember you, and what we did last time.', 'Keep a short note after every visit.', [44, 'm']]
+  ];
+  var LEAVE = [['Calm', 'calm'], ['Cared for', 'cared for'], ['Confident', 'confident'], ['Seen and heard', 'seen and heard'], ['Like themselves again', 'like themselves again']];
+
+  /* Module 10: her look, her words and her pictures on one board.
+     LOOKS  id: her plan's own decision ("How should your practice feel?"). Its looks, their names and their colors
+            are the guide's, so this module, the Branding screen and her Treatment Menu always agree, and her pick
+            is saved once. pins: the search she can open for more ideas (the words are added by the screen: only
+            the words she tapped from WORDS, never a word of her own).
+     WORDS  the words she can pick for her brand. Up to three.
+     PICS   [what she taps, our own picture]. No brand is in any of them. Up to three. */
+  var LOOKS = { id: 'dec:brand-feel', pins: 'https://www.pinterest.com/search/pins/?q=' };
+  var WORDS = ['Calm', 'Warm', 'Clean', 'Soft', 'Bright', 'Bold', 'Natural', 'Elegant', 'Friendly', 'Modern'];
+  var PICS = [
+    ['Candlelight', '/images/vision-candle.webp'],
+    ['Soft towels', '/images/items/linens.webp'],
+    ['A quiet room', '/images/items/bed.webp'],
+    ['Tools, laid out', '/images/candle-01/scene-peels.webp'],
+    ['One golden drop', '/images/candle-01/illustrations/serum.webp'],
+    ['A bowl and a brush', '/images/candle-01/illustrations/mask.webp'],
+    ['Sage and green', '/images/items/storage.webp'],
+    ['Warm stone steps', '/images/ember/welcome-staircase.webp'],
+    ['Shelves in order', '/images/industry/supplies/storage-shelves.webp']
+  ];
+
   /* A post a module writes: [the headline over it, its name in My Content]. */
-  var POST = { why: ['We wrote your why.', 'My why'], self: ['We made your strengths card.', 'What I bring'], model: ['We wrote your post.', 'Where I’ll work'], market: ['We wrote your research post.', 'Research day'], client: ['We wrote your post.', 'Who I help'], use: ['We made your post.', 'Product post'], ein: ['We wrote your voiceover.', 'EIN voiceover'] };
+  var POST = { why: ['We wrote your why.', 'My why'], self: ['We made your strengths card.', 'What I bring'], model: ['We wrote your post.', 'Where I’ll work'], market: ['We wrote your research post.', 'Research day'], client: ['We wrote your post.', 'Who I help'], story: ['We wrote your founder story.', 'My founder story'], board: ['We wrote your post.', 'My look'], use: ['We made your post.', 'Product post'], ein: ['We wrote your voiceover.', 'EIN voiceover'] };
   var first = function (list) { return list.map(function (x) { return x[0]; }); };
   /* The answers she taps inside a module, by the name the screens save them under. Her plan keeps the POSITION of
      the option she tapped (and the same for QUESTIONS above), so: add new options at the end of a list, and never
      reorder or remove one. Changing an option's words is fine. A new tapped answer needs its list here. */
   var PICKS = { pull: Object.keys(WHY), who: WHO, day: DAYS, hr: HOURS.map(function (x) { return x[0]; }), lic: LICENSES, svc: ASK_ABOUT, biz: BIZ,
     good1: first(GOOD), good2: first(GOOD), good3: first(GOOD), hard: first(HARD), belief: first(BELIEF), afraid: first(AFRAID), room: first(ROOM),
-    best: first(BEST), gap1: first(GAP), gap2: first(GAP), gap3: first(GAP), want: first(WANT), stop: first(STOP), where: first(WHERE) };
+    best: first(BEST), gap1: first(GAP), gap2: first(GAP), gap3: first(GAP), want: first(WANT), stop: first(STOP), where: first(WHERE),
+    diff: first(DIFF), leave: first(LEAVE), word1: WORDS, word2: WORDS, word3: WORDS, pic1: first(PICS), pic2: first(PICS), pic3: first(PICS) };
 
   /* Module 23: the facial, in the order she uses it. `ml` is an example amount for one facial, never a rule:
      she sets her own with the slider. `id` is the library's category. */
@@ -295,6 +336,8 @@
     model: [['Module 35 · Days 61 to 75', 'You look at real rooms, one by one.'], ['Module 36 · Days 61 to 75', 'You practice your questions for a landlord.'], ['Module 37 · Days 61 to 75', 'You design your treatment room.']],
     market: [['Module 17 · Days 31 to 45', 'You learn light and framing, and film it again.'], ['Module 19 · Days 31 to 45', 'You edit clips like these into a 10-second Reel.'], ['Module 28 · Days 46 to 60', 'You set your price, with these prices beside you.']],
     client: [['Module 09 · Days 15 to 30', 'They go into your message and your founder story.'], ['Module 16 · Days 31 to 45', 'Your content ideas are written for them.'], ['Module 43 · Days 76 to 90', 'You go and meet them.']],
+    story: [['Module 15 · Days 31 to 45', 'Your one line goes in your bio.'], ['Module 20 · Days 31 to 45', 'You learn hooks, and tell it shorter.'], ['Module 45 · Days 76 to 90', 'You say it when you introduce your business.']],
+    board: [['Module 14 · Days 15 to 30', 'Your colors and fonts come from this board.'], ['Module 17 · Days 31 to 45', 'You take photos that match it.'], ['Module 37 · Days 61 to 75', 'You design your room from it.']],
     use: [['This week', 'Post it, if you want to.'], ['Later', 'Use the same idea for your mask or your serum.']],
     ein: [['This week', 'Post the voiceover, if you want to.'], ['Later', 'Do one for your business name.']]
   };
@@ -310,5 +353,6 @@
     WHO: WHO, WHY: WHY, DAYS: DAYS, HOURS: HOURS, LICENSES: LICENSES, ASK_ABOUT: ASK_ABOUT, FACIAL: FACIAL, EIN: EIN, WHEN: WHEN, LADDER: LADDER,
     GOOD: GOOD, HARD: HARD, BELIEF: BELIEF, AFRAID: AFRAID, SPACE: SPACE, ROOM: ROOM, POST: POST,
     MARKET: MARKET, LOOK: LOOK, BEST: BEST, GAP: GAP, BROLL: BROLL, WHOM: WHOM, WANT: WANT, STOP: STOP, WHERE: WHERE,
+    DIFF: DIFF, LEAVE: LEAVE, LOOKS: LOOKS, WORDS: WORDS, PICS: PICS,
     TOTAL: TOTAL, PLAY: PLAY, PICKS: PICKS, moduleAt: moduleAt, phaseOf: phaseOf };
 });

@@ -16,6 +16,44 @@
   },
   "builds": [
     {
+      "build": 307,
+      "date": "2026-12-28",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Modules 09 and 10 can be played: her one line, her founder story and her vision board (test site only)",
+      "review": "founder",
+      "whatsNew": [
+        "Modules 09 and 10 can be played. Half of Phase 2 is open.",
+        "Module 09, brand message: two taps become her one line, a short line for her bio, and a way to show it.",
+        "It writes her founder story from what she already said in Modules 02, 03 and 08. She is not asked twice.",
+        "Module 10, brand look: she taps a look, three words and three pictures.",
+        "It hands her a vision board, and saves it as a picture on her phone.",
+        "The look she taps is the same one her Branding screen and her Treatment Menu use.",
+        "Both modules write a post and save it in My Content."
+      ],
+      "known": [
+        "Test site only. The live app, the website and the sales page demo do not show the program.",
+        "She is not open yet, so her line says what she is building. It never says she already treats anyone.",
+        "The three looks are the ones already in her plan. Picking one here also changes the look of her Treatment Menu.",
+        "The nine pictures are our own, and all of them are warm and soft. She cannot add her own photos yet.",
+        "Want more ideas opens Pinterest with the words she tapped. Nothing of hers is sent.",
+        "Her board is saved as a picture file on her phone. The app does not keep a copy.",
+        "Twelve of 47 modules can be played: 01 to 10, 23 and 32. Modules 11 to 14 come next.",
+        "The app does not record. No lesson videos yet."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/ready. On My Path, open Phase 2, then Module 09.",
+        "Read Your one line. Would you say it out loud to someone?",
+        "Read your founder story. Does it sound like a real person?",
+        "Open Module 10. Tap a look, three words and three pictures.",
+        "Tap Save it as a picture. Is the board in your photos or downloads? Does it look good?",
+        "Open My Business, then My Menu. Did the menu take the look you picked?",
+        "Open My Business. Are My founder story and My look in My Content?"
+      ]
+    },
+    {
       "build": 306,
       "date": "2026-12-28",
       "by": "Claude",

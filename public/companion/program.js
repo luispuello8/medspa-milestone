@@ -16,9 +16,10 @@
    HOW IT TALKS TO THE APP. Through the companion's host (window.MMCompanionHost), like every other screen file:
      - reads come from host.guide(), host.answers() and host.discover()
      - it writes to her plan in three ways, all through host.change(): a product she keeps in Module 23, with the
-       engine's own G.collect() (her existing collection); the kind of space she leans toward in Module 06, with
-       the engine's own G.choose() on the plan's own decision (the one My Foundation asks, so she is asked
-       once); and her program itself, with G.setProgram().
+       engine's own G.collect() (her existing collection); the kind of space she leans toward in Module 06 and
+       the look she leans toward in Module 10, each with the engine's own G.choose() on the plan's own decision
+       (the ones My Foundation and the Branding screen ask, so she is asked once); and her program itself, with
+       G.setProgram().
      - the companion calls MMProgram.view() from render() for the three tabs 'ready', 'path' and 'business'.
 
    WHAT IT KEEPS, AND WHERE (Build 304, the founder's yes of December 28). Her program is in her plan, kept by the
@@ -432,6 +433,15 @@
     c3: function (back) { choose('stop', 'What stops them from booking?', 'Your best guess is fine.', D.PICKS.stop, back); },
     c4: function (back) { choose('where', 'Where do they spend their time?', 'Your best guess is fine.', D.PICKS.where, back); },
     meet: function (back) { meetStep(back); },
+    /* Module 09: her one line, then her founder story. */
+    p1: function (back) { var gap = row(D.GAP, many('gap')[0]); choose('diff', 'What will feel different with you?', gap ? 'Near you, you didn’t see ' + lower(gap[0]) + '. Pick what’s true for you.' : 'Pick the truest one.', D.PICKS.diff, back); },
+    p2: function (back) { choose('leave', 'How should people feel when they leave?', 'Pick one.', D.PICKS.leave, back); },
+    line: function (back) { lineStep(back); },
+    /* Module 10: her look, her words and her pictures on one board. */
+    b1: function (back) { feelStep(back); },
+    b2: function (back) { pickMany('word', 'Pick three words for your brand.', 'Up to three. How should it feel to walk in?', D.PICKS.word1, back); },
+    b3: function (back) { picsStep(back); },
+    vis: function (back) { boardStep(back); },
     /* Module 32: the EIN. */
     e1: function (back) { choose('biz', 'Have you set up your business with your state?', 'For example, as an LLC.', D.PICKS.biz, back); },
     sheet: function (back) {
@@ -623,11 +633,12 @@
      pick here shows there and a pick made there shows here: she is never asked twice. The drawings are My
      Foundation's own. A room at home is kept as the decision's "Something else". "Still exploring" writes nothing. */
   var HOME_ROOM = '<svg class="f00-room" viewBox="0 0 80 56" aria-hidden="true"><path d="M16 27 L40 9 L64 27 V48 H16 Z" fill="#FFFCF9" stroke="#4A2C3A" stroke-width="1.5" stroke-linejoin="round"/><rect x="34" y="33" width="12" height="15" rx="2" fill="#E89566" opacity=".4" stroke="#4A2C3A" stroke-width="1.3"/><rect x="21" y="31" width="8" height="8" rx="1.5" fill="#DCEAE2" stroke="#24553A" stroke-width="1.2"/></svg>';
-  function spaceDec() {
+  function decisionOf(id) {
     var found = null;
-    try { (H().guide().areas || []).forEach(function (a) { (a.decisions || []).forEach(function (x) { if (x.id === D.SPACE.id) found = x; }); }); } catch (e) { found = null; }
+    try { (H().guide().areas || []).forEach(function (a) { (a.decisions || []).forEach(function (x) { if (x.id === id) found = x; }); }); } catch (e) { found = null; }
     return found;
   }
+  function spaceDec() { return decisionOf(D.SPACE.id); }
   function spaceKinds() {
     var dec = spaceDec(), list = dec ? dec.options.map(function (o) { return { id: o.id, label: o.label, bestIf: o.bestIf || '', points: o.points || [] }; }) : [];
     return list.concat([{ id: 'home', label: D.SPACE.home.label, bestIf: D.SPACE.home.bestIf, points: [] }]);
@@ -711,6 +722,107 @@
       '<div class="bp-card fl-card"><p class="bp-k">Your path uses this card here</p>' + pathRow([9, 'm']) + pathRow([16, 'm']) + pathRow(c.where[2]) + '</div>', btn('Make it a post', 'data-bp="next"'), false, back);
   }
 
+  /* ---------- Module 09: her one line, then her founder story ----------
+     Two taps, plus what she already told us: who she is for (Module 02 or 08), her why and her own detail
+     (Module 02) and what she brings (Module 03). Nothing is asked twice and nothing new is typed. She is not
+     open yet, so her line says what she is building, never what she already does. */
+  function stageLine() { return A('pro') === 'Student' ? 'I’m still in school. I’m starting now anyway.' : licensed() ? 'I have my license. Now I’m building the rest.' : 'I’m not open yet. I’m building it one step at a time.'; }
+  function messageOf() {
+    var a = S().ans, diff = row(D.DIFF, a.diff) || D.DIFF[0], leave = (row(D.LEAVE, a.leave) || D.LEAVE[0])[1], who = a.who ? lower(a.who) : 'people';
+    return { who: who, diff: diff, line: 'I’m building a place where ' + who + ' feel ' + leave + '.', bio: 'For ' + who + ' who want to feel ' + leave + '.' };
+  }
+  function lineStep(back) {
+    var m = messageOf();
+    page(backBar() + '<h1>Your one line</h1><p class="bp-m">Built from your answers. Say it when someone asks what you do.</p>' +
+      '<div class="bp-card fl-card"><p class="bp-say">“' + m.line + '”</p><p>' + m.diff[1] + '</p></div>' +
+      '<div class="bp-card fl-card"><h3>For your bio</h3><p>' + m.bio + '</p>' + pathRow([15, 'c']) + '</div>' +
+      '<div class="bp-card fl-card"><h3>Don’t only say it. Show it.</h3><p>' + m.diff[2] + '</p>' + pathRow(m.diff[3]) + '</div>',
+      btn('Now your story', 'data-bp="next"') + link('Copy my line', 'data-bp="copy-line"'), false, back);
+  }
+
+  /* ---------- Module 10: her look, her words and her pictures on one board ----------
+     The looks are her plan's own ("How should your practice feel?", the decision the Branding screen and her
+     Treatment Menu already use), so her pick is saved once, with the engine's own G.choose(). "Still exploring"
+     writes nothing. The pictures are our own. Her board is drawn on her device and saved as a picture there. */
+  function isPhoto(id) { return id === 'time' || id === 'board'; }
+  function looks() {
+    var b = null, dec = decisionOf(D.LOOKS.id);
+    try { b = H().guide().brand; } catch (e) { b = null; }
+    return { own: (b && b.colors) || [], list: ((b && b.palettes) || []).map(function (p) {
+      var o = dec ? dec.options.find(function (x) { return x.id === p.id; }) : null;
+      return { id: p.id, label: p.label, colors: p.colors, bestIf: (o && o.bestIf) || '', on: !!p.chosen };
+    }) };
+  }
+  function boardOf() {
+    var L = looks(), on = L.list.find(function (x) { return x.on; }) || null;
+    return { look: on, colors: on ? on.colors : L.own.slice(0, 4), words: many('word'), pics: many('pic').map(function (t) { return row(D.PICS, t); }).filter(Boolean), name: H().guide().practiceName || '' };
+  }
+  function swatches(colors) { return '<div class="bp-sw">' + colors.map(function (c) { return '<i style="background:' + esc(c) + '"></i>'; }).join('') + '</div>'; }
+  function feelStep(back, same) {
+    var L = looks(), lean = L.list.find(function (x) { return x.on; });
+    page(backBar() + '<h1>How should your business feel?</h1><p class="bp-m">' + (lean ? 'Your plan says: ' + esc(lower(lean.label)) + '. Keep it, or tap another.' : L.own.length ? 'Your plan has your own colors. Keep them, or tap a look.' : 'Tap the one you lean toward. You can change it any time.') + '</p>' +
+      L.list.map(function (k) {
+        return '<div class="bp-kind fl-card' + (k.on ? ' is-on' : '') + '" data-kind="' + esc(k.id) + '">' + swatches(k.colors) + '<span><b>' + esc(k.label) + '</b><small>' + esc(k.bestIf) + '</small></span>' +
+          '<button type="button" class="bp-ghost" data-bp="feel" data-id="' + esc(k.id) + '" aria-pressed="' + k.on + '">' + (k.on ? '✓ In your plan' : 'I lean this way') + '</button></div>';
+      }).join('') +
+      (L.own.length && !lean ? '<div class="bp-kind fl-card is-on" data-kind="own">' + swatches(L.own) + '<span><b>Your own colors</b><small>From your Branding screen</small></span></div>' : ''),
+      lean || L.own.length ? btn('Next', 'data-bp="next"') : link('I’m still exploring', 'data-bp="next"'), false, back, same);
+  }
+  function picsStep(back) {
+    var mine = many('pic');
+    page(backBar() + '<h1>Pick three pictures that feel right.</h1><p class="bp-m">Up to three. These are ours. Your own photos come in Module 17.</p><div class="bp-pics">' +
+      D.PICS.map(function (x) { return '<button type="button" class="bp-pic" data-bp="pick-many" data-key="pic" data-val="' + esc(x[0]) + '" aria-pressed="' + (mine.indexOf(x[0]) >= 0) + '" style="background-image:url(' + x[1] + ')"><span>' + x[0] + '</span></button>'; }).join('') +
+      '</div>', btn('Next', 'data-bp="next" id="bp-many"', !mine.length), false, back);
+  }
+  /* Her board on the screen. A look from her plan colors the board; her own colors are shown as they are. */
+  function boardHtml(b) {
+    var under = [b.name, b.look ? b.look.label : ''].filter(Boolean).join(' · ');
+    return '<div class="bp-board" id="bp-board"' + (b.look ? ' style="background:' + esc(b.colors[0]) + ';color:' + esc(b.colors[b.colors.length - 1]) + '"' : '') + '>' +
+      (b.pics.length ? '<div class="bp-board-pics is-' + b.pics.length + '">' + b.pics.map(function (p) { return '<i style="background-image:url(' + p[1] + ')"></i>'; }).join('') + '</div>' : '') +
+      (b.colors.length ? swatches(b.colors) : '') +
+      '<p class="bp-board-w">' + (b.words.length ? b.words.join(' · ') : 'My vision board') + '</p>' + (under ? '<small>' + esc(under) + '</small>' : '') + '</div>';
+  }
+  function boardStep(back) {
+    var b = boardOf(), find = b.words.concat(['treatment room']).join(' ').toLowerCase();
+    page(backBar() + '<h1>Your vision board</h1><p class="bp-m">Your look, your words and your pictures in one place.</p>' + boardHtml(b) +
+      (b.colors.length ? '' : '<p class="bp-m bp-gap">No colors yet. Go back and tap a look when one feels right.</p>') +
+      '<a class="bp-row fl-card" href="' + D.LOOKS.pins + encodeURIComponent(find) + '" target="_blank" rel="noopener"><span><b>Want more ideas?</b><small>Search Pinterest for “' + find + '”</small></span><span aria-hidden="true">›</span></a>' +
+      '<div class="bp-card fl-card"><p class="bp-k">Your path uses this board here</p>' + pathRow([14, 'm']) + pathRow([37, 'c']) + '</div>', boardFoot(), false, back);
+  }
+  function boardFoot() { return madeFile ? btn('Make it a post', 'data-bp="next"') + link('Save it again', 'data-bp="board-save"') : btn('Save it as a picture', 'data-bp="board-save"') + link('Skip this', 'data-bp="next"'); }
+  /* Her board as one picture, 1080 by 1350 (a portrait post). Drawn here, on her device: nothing is uploaded. */
+  function boardPicture(done) {
+    var b = boardOf(), W = 1080, T = 1350, c = d.createElement('canvas'), x = c.getContext('2d'), left = b.pics.length, imgs = [];
+    var head = q('h1'), serif = head ? w.getComputedStyle(head).fontFamily : 'serif', sans = w.getComputedStyle(d.body).fontFamily;
+    var css = w.getComputedStyle(d.documentElement), paper = css.getPropertyValue('--surface-card').trim() || 'white', plum = css.getPropertyValue('--plum-primary').trim() || 'black';
+    c.width = W; c.height = T;
+    var box = function (r, fill) { x.beginPath(); if (x.roundRect) x.roundRect(r[0], r[1], r[2], r[3], 28); else x.rect(r[0], r[1], r[2], r[3]); if (fill) { x.fillStyle = fill; x.fill(); } };
+    var draw = function () {
+      var ink = b.look ? b.colors[b.colors.length - 1] : plum, y = 60, n = b.colors.length, sw = n ? (960 - (n - 1) * 20) / n : 0;
+      x.fillStyle = b.look ? b.colors[0] : paper; x.fillRect(0, 0, W, T);
+      var boxes = imgs.length === 1 ? [[60, 60, 960, 820]] : imgs.length === 2 ? [[60, 60, 470, 820], [550, 60, 470, 820]] : [[60, 60, 590, 820], [670, 60, 350, 400], [670, 480, 350, 400]];
+      imgs.forEach(function (im, k) {
+        var r = boxes[k], s = Math.max(r[2] / im.naturalWidth, r[3] / im.naturalHeight), cw = r[2] / s, ch = r[3] / s;
+        x.save(); box(r); x.clip(); x.drawImage(im, (im.naturalWidth - cw) / 2, (im.naturalHeight - ch) / 2, cw, ch, r[0], r[1], r[2], r[3]); x.restore();
+      });
+      if (imgs.length) y = 920;
+      b.colors.forEach(function (col, k) { var r = [60 + k * (sw + 20), y, sw, 130]; box(r, col); x.strokeStyle = 'rgba(0, 0, 0, .1)'; x.lineWidth = 2; x.stroke(); });
+      if (n) y += 170;
+      var text = b.words.length ? b.words.join(' · ') : 'My vision board', size = 84, under = [b.name, b.look ? b.look.label : ''].filter(Boolean).join(' · ');
+      x.fillStyle = ink; x.textBaseline = 'top';
+      do { x.font = '600 ' + size + 'px ' + serif; size -= 4; } while (x.measureText(text).width > 960 && size > 36);
+      x.fillText(text, 60, y); y += size + 40;
+      if (under) { x.globalAlpha = .75; x.font = '600 32px ' + sans; x.fillText(under, 60, y); x.globalAlpha = 1; }
+      if (c.toBlob) c.toBlob(done, 'image/png'); else done(null);
+    };
+    if (!left) return draw();
+    b.pics.forEach(function (p, k) {
+      var im = new w.Image();
+      im.onload = im.onerror = function () { if (--left) return; imgs = imgs.filter(function (i) { return i.naturalWidth > 0; }); draw(); };
+      imgs[k] = im; im.src = p[1];
+    });
+  }
+
   /* A post of plain lines: a photo first, then plum and cream in turn. One thing to film for each line. */
   function asPost(ls, img, shots, cap) {
     return { t: ls[0], img: img, two: [], slides: ls.map(function (x, k) { return { x: x, c: k === 0 ? 'ph' : k % 2 ? '' : 'p' }; }), lines: ls, shots: shots.slice(0, ls.length), cap: cap };
@@ -721,7 +833,7 @@
     var bold = tone === 'Bold', a = S().ans, ls, img;
     if (cur === 'why') {
       var why = D.WHY[a.pull] || D.WHY[Object.keys(D.WHY)[0]], who = lower(a.who || D.WHO[0]), det = (a.det || '').trim().replace(/([^.!?])$/, '$1.');
-      var stage = A('pro') === 'Student' ? 'I’m still in school. I’m starting now anyway.' : licensed() ? 'I have my license. Now I’m building the rest.' : 'I’m not open yet. I’m building it one step at a time.';
+      var stage = stageLine();
       var place = 'I’m building a place for ' + who + '.', end = bold ? 'Watch me build it.' : 'Come with me. I’ll show you as I go.';
       ls = [why.h[bold ? 1 : 0], det || why.b, place, stage, end]; img = D.LESSONS.why.img;
       return { t: ls[0], img: img, two: [], slides: ls.map(function (x, k) { return { x: x, c: k === 0 ? 'ph' : k % 2 ? '' : 'p' }; }), lines: ls, shots: ['Look right at the camera', 'Sit by a window', 'Show your hands or your tools', 'Show a notebook or your books', 'Smile, then stop talking'],
@@ -769,6 +881,18 @@
       ls = [bold ? 'I’m not for everyone. Here’s who I’m for.' : 'This is who I’m building it for.', cap(person.one) + '.', person.want, person.stop[2], bold ? 'If that’s you, stay close.' : 'If that’s you, I’m building this for you.'];
       return asPost(ls, D.LESSONS.client.img, ['Look right at the camera', 'Show your table, made and ready', 'Show your hands getting ready', 'Sit close and speak softly', 'Smile, then stop talking'], ls.join('\n\n') + '\n\nIs this you, or someone you love?');
     }
+    if (cur === 'story') {
+      var msg = messageOf(), whyRow = a.pull ? D.WHY[a.pull] : null, mine = (a.det || '').trim().replace(/([^.!?])$/, '$1.'), gift = many('good').map(function (t) { return row(D.GOOD, t); }).filter(Boolean)[0];
+      ls = [bold ? 'Here’s my story. The short one.' : 'Here’s why I’m building this.'].concat(whyRow ? [mine || whyRow.b] : [], gift ? [gift[1]] : [], [msg.line, msg.diff[1], stageLine(), bold ? 'Watch me build it.' : 'Come with me. I’ll show you as I go.']);
+      return asPost(ls, D.LESSONS.story.img, ['Look right at the camera', 'Sit by a window', 'Show your hands at work', 'Show the room, or a corner of it', 'Show one small thing you do with care', 'Show your notebook or your books', 'Smile, then stop talking'],
+        [ls[0], ls.slice(1, -4).join(' '), msg.line + ' ' + msg.diff[1], ls.slice(-2).join(' ')].filter(Boolean).join('\n\n') + '\n\nWhat would you want me to know before your first visit?');
+    }
+    if (cur === 'board') {
+      var bd = boardOf(), three = bd.words.map(lower), said = three.length > 1 ? three.slice(0, -1).join(', ') + ' and ' + three[three.length - 1] : three[0] || '';
+      ls = [bold ? 'This is the look I’m going for.' : 'I’m finding the look of my business.'].concat(said ? [['', 'One word', 'Two words', 'Three words'][three.length] + ': ' + said + '.'] : [], bd.look ? ['The feel I keep coming back to: ' + lower(bd.look.label) + '.'] : [],
+        ['I made a board, so every choice after this is easier.', bold ? 'Would you walk in?' : 'Does this feel like a place you’d walk into?']);
+      return asPost(ls, bd.pics.length ? bd.pics[0][1] : D.LESSONS.board.img, ['Film your board on your screen', 'Show one real thing in your colors', 'Show a towel, a candle or a plant', 'Show your hands putting something in place', 'Look at the camera and ask'], ls.join('\n\n'));
+    }
     ls = D.EIN.lines.concat(bold ? 'If a site wants money for it, leave.' : 'One small thing at a time. That’s how I’m building this.');
     return asPost(ls, D.LESSONS.ein.img, ['Sit at your desk', 'Talk like you’re telling a friend', 'Show IRS.gov on your screen', 'Close your notebook'], ls.join('\n\n'));
   }
@@ -809,7 +933,7 @@
 
   /* ---------- the confidence challenge: her words, a place to practice, and her own camera ---------- */
   function challengeStep(back) {
-    var l = D.LESSONS[cur], title = D.moduleAt(l.n)[1], photo = cur === 'time', clips = D.BROLL[cur] || null, done = chalDone(cur), name = H().firstName();
+    var l = D.LESSONS[cur], title = D.moduleAt(l.n)[1], photo = isPhoto(cur), clips = D.BROLL[cur] || null, done = chalDone(cur), name = H().firstName();
     var roleLine = { Student: 'I’m still in school.', Esthetician: 'I’m an esthetician.', 'Registered nurse': 'I’m a registered nurse.', 'Nurse practitioner': 'I’m a nurse practitioner.', Injector: 'I’m an injector.', Physician: 'I’m a physician.', 'Physician assistant': 'I’m a physician assistant.' }[A('pro')] || 'I’m just getting started.';
     var fear = row(D.AFRAID, S().ans.afraid) || D.AFRAID[0], leanNow = cur === 'model' ? leaning() : null, want = row(D.ROOM, S().ans.room), person = cur === 'client' ? clientOf() : null;
     lines = cur === 'intro' ? [name ? 'Hi, I’m ' + name + '.' : 'Hi.', roleLine, 'One day I want my own business.', 'Today I’m starting.'] :
@@ -835,7 +959,7 @@
       '<svg class="bp-sil" width="120" height="130" viewBox="0 0 120 130" aria-hidden="true"><circle cx="60" cy="42" r="26" fill="currentColor"/><path d="M12 130c0-30 22-46 48-46s48 16 48 46z" fill="currentColor"/></svg>';
   }
   function chalFoot() {
-    var done = chalDone(cur), photo = cur === 'time', clips = !!D.BROLL[cur], last = idx === flow().length - 1;
+    var done = chalDone(cur), photo = isPhoto(cur), clips = !!D.BROLL[cur], last = idx === flow().length - 1;
     if (done) {
       var priv = q('#bp-priv'); if (priv) priv.textContent = 'Done on ' + niceDate(S().chal[cur].on) + '. Keep the file. You’ll want it on Day 90.';
       return foot(btn(last ? 'Finish' : 'Keep going', 'data-bp="next"') + (photo ? '' : link(clips ? 'See the clips again' : 'Practice again', 'data-bp="practice"')));
@@ -907,6 +1031,21 @@
       h.change(function (plan) { return h.G.choose(plan, h.knowledge, D.SPACE.id, home ? 'other' : id, h.today(), home ? D.SPACE.home.label : ''); }, true);
       draft = null; sideStep(false, true);
     },
+    /* Module 10: the look she leans toward goes into her plan's own decision, the one the Branding screen asks. */
+    feel: function (b) {
+      var h = H(), id = b.dataset.id;
+      if (!h.canWrite()) return;
+      h.change(function (plan) { return h.G.choose(plan, h.knowledge, D.LOOKS.id, id, h.today()); }, true);
+      draft = null; feelStep(false, true);
+    },
+    'board-save': function () {
+      boardPicture(function (blob) {
+        if (!alive()) return;
+        if (!blob) return H().toast('Take a screenshot to keep your board.');
+        H().saveFile(blob, 'image/png', 'my-vision-board.png'); madeFile = true; foot(boardFoot()); H().toast('Your board is saved as a picture.');
+      });
+    },
+    'copy-line': function () { var m = messageOf(); copy(m.line + ' ' + m.diff[1], 'Line copied'); },
     next: function () { if (flow()[idx] === 'post') savePost(); next(); },
     prev: prev,
     leave: function (b) { closeTo(b.dataset.id || ''); },
