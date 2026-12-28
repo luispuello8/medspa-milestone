@@ -16,6 +16,41 @@
   },
   "builds": [
     {
+      "build": 305,
+      "date": "2026-12-28",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Phase 1 is complete: Modules 03 and 06 can be played (test site only)",
+      "review": "founder",
+      "whatsNew": [
+        "All six modules of Phase 1, Discover yourself, can now be played: 01 to 06.",
+        "Module 03, strengths and fears: she taps what she is good at, what feels hard and the doubt in her head.",
+        "It hands her a strengths card, and shows the modules on her path that work on her hard part, in your words.",
+        "Her challenge names one thing she is afraid to do, with one small first step.",
+        "Module 06, business models: the kinds of space side by side, with the room drawings from My Foundation.",
+        "Her pick in Module 06 is the same answer My Foundation asks for. She gives it once and both show it.",
+        "She can also say a room at home, or that she is still exploring. Nothing is forced.",
+        "Both modules write a post from her taps and save it in My Content."
+      ],
+      "known": [
+        "Test site only. The live app, the website and the sales page demo do not show the program.",
+        "A room at home is saved as Something else in her plan. The app says to ask her state board and her city first.",
+        "Eight of 47 modules can be played: 01 to 06, 23 and 32. Phase 2 comes next.",
+        "A phone that already finished Module 04 or 05 is offered Module 03 next, because it is new.",
+        "The app does not record. No lesson videos yet."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/ready. On My Path, open Module 03.",
+        "Pick three strengths, a hard part and a doubt. Does the card feel true and kind?",
+        "Read the post it writes. Then do the challenge. Is the first small step small enough?",
+        "On My Path, open Module 06. Tap I lean this way on one kind of space, then finish the module.",
+        "Open Module 06 again. Does it remember your pick? Tap another kind. Does it change?",
+        "Open My Business. Are your two new posts there: What I bring, and Where I’ll work?"
+      ]
+    },
+    {
       "build": 304,
       "date": "2026-12-28",
       "by": "Claude",

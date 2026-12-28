@@ -4957,3 +4957,23 @@ The founder’s word on December 28, to the question "save her program inside he
 **Tests.** `tests/connected-program.test.mjs` (10 tests: only what fits is kept, limits, what leaves her device, the day count, level 20, the rest of the guide unchanged). The three browser walks now check her plan, her online copy, a reload, and the move from Build 303’s notes.
 
 **Not to be promoted.** Test only, like Build 303. Plan format 20 does not exist on the app or the website.
+
+## Build 305 · Claude: Phase 1 is complete, Modules 03 and 06 can be played (test site only)
+
+The founder’s word on December 28: "yeah keep building it". Engine 1.8.63, guide 56, library 20 and plan format 20 are unchanged: nothing new is saved.
+
+**Module 03, Strengths, weaknesses and limiting beliefs (`self`).** She taps up to three strengths, the thing she puts off, and the doubt in her head. She gets a strengths card: her strengths, the places on her path that work on her hard part (read from the curriculum in `PHASES`, as what the module teaches or as its confidence challenge, never retyped), and a truer line for her doubt. It writes a post, "What I bring". Her challenge, "Identify something you’re afraid to do", names one fear with one small first step and the module where her path comes back to it.
+
+**Module 06, Exploring different business models (`model`).** This is the plan’s own decision `dec:space-type`, taught as a lesson. The three kinds of space, their names, their "best if" lines and their points come from the guide, so this module and My Foundation always say the same thing. The drawings are My Foundation’s (`MMConnected.foundation00.room`, one word added to that file’s export). "I lean this way" writes the decision with the engine’s own `G.choose()` through `host.change()`; My Foundation and My Road then show it as decided, and a pick made there shows here. A fourth card, a room at home, is saved as the decision’s "Something else" with that label. "I’m still exploring" writes nothing. Then she taps what matters most in her room, gets a post, and her challenge "Explain your ideal working environment" in her own sentence.
+
+**Held to the rules.** A plan that already says she has a space is told so and is not asked as if she had none. The home card never says a home studio is allowed: it says to ask her state board and her city first, and every screen of kinds ends with "Your board and your city have the answer for you." No prices, no "must", no "required", no em dashes. The post lines are hers to change.
+
+**Saved data: nothing new.** Her taps are new keys in `picks` of the program part (`good1`, `good2`, `good3`, `hard`, `belief`, `afraid`, `room`), which the part was built to take without a change. The kind of space is not kept a second time: it lives only in her plan’s decision.
+
+**The order.** `ORDER` is now 01, 02, 03, 04, 05, 06, 23, 32. A phone that had finished 04 or 05 on Build 303 or 304 is offered Module 03 next.
+
+**For ChatGPT (words).** All words of both modules are in `public/companion/program-data.js` (`GOOD`, `HARD`, `BELIEF`, `AFRAID`, `SPACE`, `ROOM`, `POST`, and the lesson entries). Reword in place freely. Do not reorder or remove an option: `tests/program-303.test.mjs` now holds each list as first published and fails if one moves.
+
+**Files.** Changed: `public/companion/program-data.js`, `program.js`, `program.css`, `public/companion/foundation-00.js` (one word: `room` in its export), `public/companion.html` (cache numbers), `tests/program-303.test.mjs` (10 tests), `tests/browser/program-303.cjs` (a fourth walk, D, for Modules 03 and 06).
+
+**Not to be promoted.** Test only.

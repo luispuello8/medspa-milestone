@@ -567,5 +567,5 @@
      screen she came from, as My Menu's practice name does). */
   ui.actions.foundation00 = id => open(id === 'reveal' || id === 'resume' || id === 'walk' ? id : /^[0-7]$/.test(id || '') ? Number(id) : undefined);
   ui.actions.foundation00Badge = () => { if (isLit() && ui.actions.foundation) ui.actions.foundation(); else open(); };
-  ui.foundation00 = { open, isLit, facts: g => facts(g || host().guide()), scenes: SCENES.map(s => s.id) };
+  ui.foundation00 = { open, isLit, facts: g => facts(g || host().guide()), scenes: SCENES.map(s => s.id), room };   // room: the drawing of a kind of space, shared with Module 06 of the program (Build 305)
 })(window.MMConnected);

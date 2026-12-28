@@ -9,7 +9,9 @@
    To add a module she can play:
      1. Add an entry to LESSONS with its module number `n`.
      2. Add its steps to FLOW (the names are the step functions in program.js).
-     3. Add the line under the challenge to HOW.
+     3. Add the line under the challenge to HOW, its last screen to DONE and its name to MADE.
+     4. An answer she taps goes in PICKS (her plan keeps its position: add at the end, never reorder or remove).
+     5. If it writes a post, add its two names to POST and its lines to make() in program.js.
    A module with no entry in LESSONS still shows on My Path, with its challenge, and does not open.
 
    Copy rules: plain words, short lines, no em dashes. Nothing here says "must" or "required". */
@@ -72,19 +74,23 @@
   var LESSONS = {
     intro: { n: 1, t: 'Say hello to your Day 90 self', m: 3, img: '/images/vision-candle.webp', get: 'Your starting point, and your first challenge done', video: '' },
     why: { n: 2, t: 'Find the words for your why', m: 8, img: '/images/candle-01/scene-skin.webp', get: 'Your why in your own words, saved for your first post', hook: 'Before the name and the logo, know your reason.', sub: 'Tap a few answers. We’ll put it into words with you.', video: '' },
+    self: { n: 3, t: 'Name what you bring, and what scares you', m: 6, img: '/images/candle-01/scene-peels.webp', get: 'Your strengths card, and a first small step for the thing that scares you', hook: 'You already have more than you think.', sub: 'A few taps. We’ll show you where your path works on the hard parts.', video: '' },
     time: { n: 4, t: 'Find your 20 minutes', m: 3, img: '/images/vision-candle.webp', get: 'A weekly time on your calendar', hook: 'A small time you keep beats a big time you miss.', sub: 'Tap a day and a time. We’ll make the calendar event.', video: '' },
     lic: { n: 5, t: 'Ask what your license allows', m: 6, img: '/images/hero-message-scene.webp', get: 'An email to your state board, ready to send', hook: 'Don’t guess what you can offer. Ask, and keep the answer.', sub: 'Tap an answer. We’ll write the email.', video: '' },
+    model: { n: 6, t: 'Picture where you’ll work', m: 5, img: '/images/items/bed.webp', get: 'Your options side by side, and a post about the room you picture', hook: 'You don’t have to sign anything to picture it.', sub: 'See the ways to have your own room, side by side.', video: '' },
     use: { n: 23, t: 'Build your facial, one bottle at a time', m: 8, img: '/images/candle-01/illustrations/cleanser.webp', get: 'How many facials are in each bottle, and what each one costs you', hook: 'A cheaper bottle can cost you more per facial.', sub: 'Keep one or keep several. We count the facials for you.', video: '' },
     ein: { n: 32, t: 'Know what an EIN is before you need one', m: 6, img: '/images/hero-message-scene.webp', get: 'Your EIN sheet, and a voiceover script', hook: 'It’s a tax number for your business. And it’s free.', sub: 'One tap. We’ll tell you what to have ready.', video: '' }
   };
-  var ORDER = ['intro', 'why', 'time', 'lic', 'use', 'ein'];
+  var ORDER = ['intro', 'why', 'self', 'time', 'lic', 'model', 'use', 'ein'];
 
   /* The steps of each module, in order. Every module ends with its confidence challenge. */
   var FLOW = {
     intro: ['plan', 'chal'],
     why: ['hook', 'w1', 'w2', 'w3', 'post', 'chal', 'when'],
+    self: ['hook', 'g1', 'g2', 'g3', 'mine', 'post', 'f1', 'chal', 'when'],
     time: ['hook', 't1', 't2', 'held', 'chal'],
     lic: ['hook', 'l1', 'l2', 'mail', 'chal'],
+    model: ['hook', 'side', 'r1', 'post', 'chal', 'when'],
     use: ['hook', 'find', 'cmp', 'added', 'post', 'chal', 'when'],
     ein: ['hook', 'e1', 'sheet', 'post', 'chal', 'when']
   };
@@ -93,15 +99,17 @@
   var HOW = {
     intro: 'Say hello to the you on Day 90. You’ll watch this again at the end.',
     why: 'Read your words out loud, once.',
+    self: 'Say it out loud, once. Naming it is the brave part.',
     time: 'Take one photo of where you’ll work. A desk, a couch, the kitchen table.',
     lic: 'Say one thing you learned today.',
+    model: 'Say it like you’re showing a friend around.',
     use: 'Say what surprised you, in your own words.',
     ein: 'Read it like you’re telling a friend. Your voice, no face.'
   };
   /* What the finished-module screen says. */
-  var DONE = { intro: 'Day 1 is done.', why: 'You know your why.', use: 'You know your number.', lic: 'Your question is ready.', time: 'That time is yours.', ein: 'You know what an EIN is.' };
+  var DONE = { intro: 'Day 1 is done.', why: 'You know your why.', self: 'You named it.', model: 'You can picture it.', use: 'You know your number.', lic: 'Your question is ready.', time: 'That time is yours.', ein: 'You know what an EIN is.' };
   /* What each finished module is called on a coaching checkpoint and in My Content. */
-  var MADE = { intro: 'My private introduction', why: 'My why, in words', time: 'My weekly time', lic: 'My question for the board', use: 'My facial and what it costs', ein: 'My EIN voiceover' };
+  var MADE = { intro: 'My private introduction', why: 'My why, in words', self: 'My strengths, and my first small step', model: 'The kind of space I picture', time: 'My weekly time', lic: 'My question for the board', use: 'My facial and what it costs', ein: 'My EIN voiceover' };
 
   /* Module 02: her why. h: first line, warm then bold. b: the second line when she adds no detail. ph: an example detail. */
   var WHO = ['Teens with breakouts', 'Busy moms', 'Brides', 'People who’ve never had a facial', 'Women over 40'];
@@ -120,10 +128,74 @@
   var LICENSES = ['Esthetician', 'Registered nurse', 'Nurse practitioner', 'Cosmetologist'];
   var ASK_ABOUT = ['Microneedling', 'Chemical peels', 'Dermaplaning', 'LED light therapy'];
   var BIZ = ['Yes', 'Not yet', 'I don’t know what that means'];
+
+  /* Module 03: what she brings, what is hard, and the doubt.
+     GOOD   [what she taps, the line on her card and in her post]. She picks up to three.
+     HARD   [what she taps, where her path works on it, one plain line]. A place on her path is [module number, 'm' or 'c']:
+            'm' shows what the module teaches, 'c' shows its confidence challenge. Both are read from PHASES, never retyped.
+     BELIEF [the doubt, a truer line].
+     AFRAID [what she is afraid to do, the smallest first step, the module where her path comes back to it]. */
+  var GOOD = [
+    ['I’m good with people', 'People feel at ease around me.'],
+    ['I notice small things', 'I notice the small things.'],
+    ['I love to learn', 'I never stop learning.'],
+    ['I stay calm', 'I stay calm when it gets busy.'],
+    ['I’m organized', 'I keep things clean and in order.'],
+    ['I don’t give up', 'I keep going when it gets hard.']
+  ];
+  var HARD = [
+    ['Being on camera', [[12, 'c'], [21, 'm']], 'Your voice comes first. Your face comes later, when you’re ready.'],
+    ['Talking about money', [[27, 'm'], [28, 'c']], 'You practice saying your price before a client ever hears it.'],
+    ['Apps and tech', [[12, 'm'], [13, 'm']], 'One account at a time, with each step shown.'],
+    ['Talking about myself', [[9, 'c'], [20, 'm']], 'You tell your story. That isn’t bragging.'],
+    ['Sticking with it', [[4, 'm'], [22, 'm']], 'You pick a small time you can keep.'],
+    ['Asking for help', [[24, 'c'], [43, 'c']], 'You start with one short message.']
+  ];
+  var BELIEF = [
+    ['I’m not ready', 'You don’t have to be ready. You only have to do today’s step.'],
+    ['Who would pay me?', 'You haven’t met your clients yet. Module 08 is where you start to picture them.'],
+    ['Other people do it better', 'Nobody else has your hands or your story.'],
+    ['It’s too late for me', 'You start from where you are. Day 1 was the hard part.'],
+    ['I’m not a business person', 'Nobody starts as one. Phases 4 and 5 teach it one small piece at a time.'],
+    ['What if I fail?', 'A small step can’t fail. It can only teach you something.']
+  ];
+  var AFRAID = [
+    ['Show my face on camera', 'Record ten seconds that nobody will see.', 21],
+    ['Tell people I’m starting', 'Tell one person I trust.', 15],
+    ['Say my price out loud', 'Say one price to the mirror.', 28],
+    ['Call a vendor or a rep', 'Write down the one question I’d ask.', 24],
+    ['Spend money on this', 'Write down the first thing I’d buy, and what could wait.', 25],
+    ['Leave my job', 'Write down what I’d need each month to feel safe.', 30]
+  ];
+
+  /* Module 06: where she will work. The kinds of space, their names and their "best if" lines are her plan's own
+     (the decision `id`), so this module and My Foundation always say the same thing, and her pick is saved once.
+     home   one more kind, kept in her plan as "Something else" with this label. Nothing here says a home studio is
+            allowed: it points her to her board and her city.
+     say    how each kind sounds in her own sentence.
+     later  the step on her road that comes back to each kind (its title is read from the guide).
+     ROOM   [what matters most in her room, the same thing as her sentence]. */
+  var SPACE = {
+    id: 'dec:space-type',
+    home: { label: 'A room at home', bestIf: 'Ask your state board and your city before you plan on it' },
+    say: { suite: 'a salon suite', sublease: 'a room inside a salon or a clinic', lease: 'a place with my own front door', home: 'a room at home' },
+    later: { suite: 'step:space-included', sublease: 'step:space-landlord', lease: 'step:space-review', home: 'step:space-zoning' }
+  };
+  var ROOM = [
+    ['Quiet and private', 'I want it quiet and private.'],
+    ['A window and good light', 'I want a window and good light.'],
+    ['Close to home', 'I want it close to home.'],
+    ['Other people around me', 'I want other people around me.'],
+    ['Easy for clients to find', 'I want it easy to find.']
+  ];
+  /* A post a module writes: [the headline over it, its name in My Content]. */
+  var POST = { why: ['We wrote your why.', 'My why'], self: ['We made your strengths card.', 'What I bring'], model: ['We wrote your post.', 'Where I’ll work'], use: ['We made your post.', 'Product post'], ein: ['We wrote your voiceover.', 'EIN voiceover'] };
+  var first = function (list) { return list.map(function (x) { return x[0]; }); };
   /* The answers she taps inside a module, by the name the screens save them under. Her plan keeps the POSITION of
      the option she tapped (and the same for QUESTIONS above), so: add new options at the end of a list, and never
      reorder or remove one. Changing an option's words is fine. A new tapped answer needs its list here. */
-  var PICKS = { pull: Object.keys(WHY), who: WHO, day: DAYS, hr: HOURS.map(function (x) { return x[0]; }), lic: LICENSES, svc: ASK_ABOUT, biz: BIZ };
+  var PICKS = { pull: Object.keys(WHY), who: WHO, day: DAYS, hr: HOURS.map(function (x) { return x[0]; }), lic: LICENSES, svc: ASK_ABOUT, biz: BIZ,
+    good1: first(GOOD), good2: first(GOOD), good3: first(GOOD), hard: first(HARD), belief: first(BELIEF), afraid: first(AFRAID), room: first(ROOM) };
 
   /* Module 23: the facial, in the order she uses it. `ml` is an example amount for one facial, never a rule:
      she sets her own with the slider. `id` is the library's category. */
@@ -146,6 +218,8 @@
   /* Where a piece of content comes back on her path. */
   var WHEN = {
     why: [['Module 09 · Days 15 to 30', 'It becomes your founder story.'], ['Module 18 · Days 31 to 45', 'Your first post, when you’re ready.'], ['Module 45 · Days 76 to 90', 'You use it to introduce your business.']],
+    self: [['Module 09 · Days 15 to 30', 'It goes into your founder story.'], ['Module 21 · Days 31 to 45', 'You say it on camera, when you’re ready.']],
+    model: [['Module 35 · Days 61 to 75', 'You look at real rooms, one by one.'], ['Module 36 · Days 61 to 75', 'You practice your questions for a landlord.'], ['Module 37 · Days 61 to 75', 'You design your treatment room.']],
     use: [['This week', 'Post it, if you want to.'], ['Later', 'Use the same idea for your mask or your serum.']],
     ein: [['This week', 'Post the voiceover, if you want to.'], ['Later', 'Do one for your business name.']]
   };
@@ -159,5 +233,6 @@
 
   return { PHASES: PHASES, QUESTIONS: QUESTIONS, PLAN: PLAN, LESSONS: LESSONS, ORDER: ORDER, FLOW: FLOW, HOW: HOW, DONE: DONE, MADE: MADE,
     WHO: WHO, WHY: WHY, DAYS: DAYS, HOURS: HOURS, LICENSES: LICENSES, ASK_ABOUT: ASK_ABOUT, FACIAL: FACIAL, EIN: EIN, WHEN: WHEN, LADDER: LADDER,
+    GOOD: GOOD, HARD: HARD, BELIEF: BELIEF, AFRAID: AFRAID, SPACE: SPACE, ROOM: ROOM, POST: POST,
     TOTAL: TOTAL, PLAY: PLAY, PICKS: PICKS, moduleAt: moduleAt, phaseOf: phaseOf };
 });

@@ -166,3 +166,14 @@ textarea.bp-input { resize: vertical; }
 
 @media (min-width: 900px) { .bp-page { padding-top: 96px; } }
 @media (prefers-reduced-motion: reduce) { .bp-phone.is-on .bp-wave i { animation: none; } }
+
+/* Module 06 (Build 305): the kinds of space, one card each. The drawing is My Foundation's (.f00-room). */
+.bp-kind { display: grid; gap: 8px; padding: 15px; margin-top: 12px; }
+.bp-kind.is-on { box-shadow: 0 0 0 2px var(--plum-primary); }
+.bp-kind-top { display: flex; align-items: center; gap: 12px; }
+.bp-kind-top b, .bp-kind-top small { display: block; }
+.bp-kind .bp-m { margin: 0; }
+.bp-kind .bp-ln { padding: 7px 0; border: 0; align-items: center; }
+.bp-kind .bp-ghost { width: 100%; margin-top: 4px; }
+/* Her pick is marked softly: the one filled button on the screen stays Next. */
+.bp-kind .bp-ghost[aria-pressed=true] { background: var(--tint-blush); border-color: var(--tint-blush); }

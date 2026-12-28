@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import DATA from '../public/companion/program-data.js';
 import MATH from '../public/companion/program-math.js';
+import { G, K, D as TODAY, begin, guide } from './fixtures/connected-lib.mjs';
 
 const read = name => readFileSync(new URL('../public/' + name, import.meta.url), 'utf8');
 const screens = read('companion/program.js'), words = read('companion/program-data.js'), sums = read('companion/program-math.js');
@@ -55,8 +56,11 @@ test('her starting point is the ten areas, and three of them can come from her p
 });
 
 test('every module that can be played has all its screens, and hands her something finished', () => {
-  assert.deepEqual(DATA.ORDER, ['intro', 'why', 'time', 'lic', 'use', 'ein']);
-  assert.deepEqual(DATA.PLAY, {1: 'intro', 2: 'why', 4: 'time', 5: 'lic', 23: 'use', 32: 'ein'});
+  assert.deepEqual(DATA.ORDER, ['intro', 'why', 'self', 'time', 'lic', 'model', 'use', 'ein']);
+  assert.deepEqual(DATA.PLAY, {1: 'intro', 2: 'why', 3: 'self', 4: 'time', 5: 'lic', 6: 'model', 23: 'use', 32: 'ein'});
+  // A module that writes a post has its two names, and every module has its name on a coaching checkpoint.
+  DATA.ORDER.forEach(id => { assert.ok(DATA.MADE[id], id); if (DATA.FLOW[id].includes('post')) assert.equal(DATA.POST[id].length, 2, id + ' names its post'); });
+  assert.deepEqual(Object.keys(DATA.POST).sort(), DATA.ORDER.filter(id => DATA.FLOW[id].includes('post')).sort());
   const steps = screens.slice(screens.indexOf('var STEP = {'));
   DATA.ORDER.forEach(id => {
     const l = DATA.LESSONS[id];
@@ -106,22 +110,100 @@ test('the words are plain, guide and never order, and promise nothing', () => {
   assert.ok(!/testimonial|clients say|members have/i.test(words + screens), 'no invented proof');
 });
 
-test('the program is kept in her plan by one engine write, changes nothing else but her collection, and sends nothing', () => {
+test('the program is kept in her plan by one engine write, changes nothing else but her collection and her kind of space, and sends nothing', () => {
   assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon|WebSocket|navigator\.share/.test(screens), 'nothing is sent anywhere');
   assert.ok(!/getUserMedia|MediaRecorder/.test(screens), 'the app does not record');
   assert.ok(!/mm-launch-preview|mm-companion-sample|mm-companion-ui/.test(screens), 'it never opens the plan’s own storage');
-  // Three engine calls change a plan, all through the host: the two collection writes of Module 23, and her program (Build 304).
+  // Four engine calls change a plan, all through the host: the two collection writes of Module 23, her program
+  // (Build 304), and the kind of space she leans toward in Module 06, which is the plan's own decision (Build 305).
   const writes = screens.match(/h\.change\(function \(plan\) \{[^\n]*/g) || [];
-  assert.equal(writes.length, 3);
+  assert.equal(writes.length, 4);
+  assert.equal(writes.filter(wr => /h\.G\.choose\(plan, h\.knowledge, D\.SPACE\.id, /.test(wr)).length, 1);
   assert.equal(writes.filter(wr => /h\.G\.collect\(plan, h\.knowledge/.test(wr)).length, 2);
   assert.equal(writes.filter(wr => /h\.G\.setProgram\(plan, h\.knowledge, next\); \}, true\)/.test(wr)).length, 1, 'her program is saved quietly, by the program part');
-  assert.deepEqual([...new Set(screens.match(/\.G\.[a-zA-Z]+\(/g))].sort(), ['.G.collect(', '.G.setProgram('], 'no other engine write or sum');
+  assert.deepEqual([...new Set(screens.match(/\.G\.[a-zA-Z]+\(/g))].sort(), ['.G.choose(', '.G.collect(', '.G.setProgram('], 'no other engine write or sum');
   assert.match(screens, /state: 'interested'/, 'a kept bottle is only marked as one she likes: nothing reaches Money');
   // Beside her plan the device keeps only the switch. The two older names are Build 303's notes: read once, moved into her plan, then removed.
   assert.deepEqual([...new Set(screens.match(/'mm-program[a-z0-9-]*'/g))].sort(), ["'mm-program-on'", "'mm-program-sample-v1'", "'mm-program-v1'"]);
   assert.match(screens, /OLD_KEYS = \['mm-program-v1', 'mm-program-sample-v1'\]/);
   assert.equal((screens.match(/localStorage\.setItem\(/g) || []).length, 1, 'the only thing it writes beside her plan is the switch');
   assert.match(screens, /localStorage\.setItem\(ON_KEY/);
+});
+
+test('Phase 1 can be played whole, and Module 03 points only at real places on her path (Build 305)', () => {
+  for (let n = 1; n <= 6; n++) assert.ok(DATA.PLAY[n], 'module ' + n + ' can be played');
+  // Where her path works on the hard part: a real module, shown as what it teaches ('m') or as its challenge ('c').
+  DATA.HARD.forEach(([tap, places, line]) => {
+    assert.ok(tap && line && places.length >= 1 && places.length <= 2, tap);
+    places.forEach(([n, kind]) => { assert.ok(DATA.moduleAt(n), tap + ' names module ' + n); assert.ok(kind === 'm' || kind === 'c'); assert.notEqual(n, 3); });
+  });
+  assert.deepEqual(DATA.HARD[0][1].map(([n, kind]) => DATA.moduleAt(n)[kind === 'c' ? 1 : 0]), ['Record your first voiceover', 'Speaking naturally on camera']);
+  DATA.AFRAID.forEach(([tap, step, n]) => { assert.ok(tap && /\.$/.test(step), tap + ' has one small step'); assert.ok(n > 3 && DATA.moduleAt(n), tap + ' comes back in a later module'); });
+  assert.equal(DATA.moduleAt(8)[0], 'Identifying your ideal customer', 'the line that names Module 08 means this module');
+  DATA.GOOD.concat(DATA.BELIEF, DATA.ROOM).forEach(x => assert.ok(x[0] && x[1]));
+  // Every "it comes back here" line names a module that exists, with the days of its phase.
+  Object.values(DATA.WHEN).flat().filter(r => /^Module/.test(r[0])).forEach(([where]) => {
+    const m = /^Module (\d\d) · (Days \d+ to \d+)$/.exec(where);
+    assert.ok(m, where); assert.equal(DATA.PHASES[DATA.phaseOf(+m[1])].d, m[2], where);
+  });
+});
+
+test('a tapped answer is saved as its position, so the lists only grow at the end', () => {
+  // The lists as they were first published. Add new options after these; never reorder or remove one.
+  const SHIPPED = {
+    pull: ['I struggled with my own skin', 'Someone was kind to me in a treatment room', 'I love making people feel cared for', 'I want something of my own'],
+    who: ['Teens with breakouts', 'Busy moms', 'Brides', 'People who’ve never had a facial', 'Women over 40'],
+    day: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    hr: ['Early, before everyone is up', 'At lunch', 'After dinner', 'After everyone is in bed'],
+    lic: ['Esthetician', 'Registered nurse', 'Nurse practitioner', 'Cosmetologist'],
+    svc: ['Microneedling', 'Chemical peels', 'Dermaplaning', 'LED light therapy'],
+    biz: ['Yes', 'Not yet', 'I don’t know what that means'],
+    hard: ['Being on camera', 'Talking about money', 'Apps and tech', 'Talking about myself', 'Sticking with it', 'Asking for help'],
+    belief: ['I’m not ready', 'Who would pay me?', 'Other people do it better', 'It’s too late for me', 'I’m not a business person', 'What if I fail?'],
+    afraid: ['Show my face on camera', 'Tell people I’m starting', 'Say my price out loud', 'Call a vendor or a rep', 'Spend money on this', 'Leave my job'],
+    room: ['Quiet and private', 'A window and good light', 'Close to home', 'Other people around me', 'Easy for clients to find']
+  };
+  const GOOD = ['I’m good with people', 'I notice small things', 'I love to learn', 'I stay calm', 'I’m organized', 'I don’t give up'];
+  SHIPPED.good1 = SHIPPED.good2 = SHIPPED.good3 = GOOD;
+  assert.deepEqual(Object.keys(DATA.PICKS).sort(), Object.keys(SHIPPED).sort());
+  Object.keys(SHIPPED).forEach(k => {
+    assert.deepEqual(DATA.PICKS[k].slice(0, SHIPPED[k].length), SHIPPED[k], k + ' keeps its first options in place');
+    assert.ok(DATA.PICKS[k].length <= 64 && new Set(DATA.PICKS[k]).size === DATA.PICKS[k].length, k + ' has no repeats and fits the plan');
+    assert.match(k, /^[a-z][a-z0-9.-]{0,23}$/, 'a key the program part keeps');
+  });
+  const FIRST = { pro: 'Student', biz: 'Yes', money: 'Almost nothing yet', tech: 'I figure things out', mkt: 'Yes, a lot', cam: 'Fine', time: 'About 5 minutes a day', when: 'In 3 months', learn: 'Show me an example', fear: 'Being judged' };
+  DATA.QUESTIONS.forEach(q => assert.equal(q.o[0], FIRST[q.k], q.k));
+  // The engine keeps such a set of taps, and gives it back.
+  const picks = { good1: 0, good2: 3, good3: 5, hard: 0, belief: 0, afraid: 2, room: 1 };
+  assert.deepEqual(guide(G.setProgram(begin(), K, { startedOn: TODAY, picks })).program.picks, picks);
+});
+
+test('Module 06 is her plan’s own decision about her space: asked once, her words nowhere else', () => {
+  const dec = K.decisions.find(d => d.id === DATA.SPACE.id);
+  assert.ok(dec, 'the decision exists in the guide');
+  const kinds = dec.options.map(o => o.id).concat('home');
+  kinds.forEach(k => {
+    assert.ok(DATA.SPACE.say[k], 'how ' + k + ' sounds in her sentence');
+    assert.ok(K.steps.find(st => st.id === DATA.SPACE.later[k]), 'the step that comes back to ' + k + ' is on the guide');
+  });
+  dec.options.forEach(o => assert.ok(o.label && o.bestIf, o.id + ' brings its own words, so the module writes none for it'));
+  // A room at home is the decision's own "Something else", with a label the engine keeps whole.
+  assert.ok(dec.otherLabel && DATA.SPACE.home.label.length <= 80);
+  const find = g => g.areas.flatMap(a => a.decisions || []).find(d => d.id === DATA.SPACE.id);
+  const home = G.choose(begin(), K, DATA.SPACE.id, 'other', TODAY, DATA.SPACE.home.label);
+  assert.deepEqual([find(guide(home)).status, find(guide(home)).chosen.label], ['made', 'A room at home']);
+  assert.equal(find(guide(G.choose(home, K, DATA.SPACE.id, 'suite', TODAY))).chosen.option, 'suite', 'and she can change her mind');
+  assert.equal(home.v, begin().v, 'no new plan level: the decision is as old as the plan');
+  // The home line points her to her board and her city. It never says a home studio is allowed.
+  assert.match(DATA.SPACE.home.bestIf, /state board and your city/);
+  assert.ok(!/\ballowed\b|\blegal\b|\bpermitted\b/i.test(JSON.stringify([DATA.SPACE.home, DATA.SPACE.say])));
+  assert.match(screens, /Your board and your city have the answer for you\./);
+  // Still exploring is a plain Next: nothing is written. The pick is never kept a second time in her program.
+  assert.match(screens, /link\('I’m still exploring', 'data-bp="next"'\)/);
+  assert.ok(!Object.keys(DATA.PICKS).some(k => /space|lean|kind/.test(k)));
+  // The drawings are My Foundation's own, shared by one word.
+  assert.match(read('companion/foundation-00.js'), /ui\.foundation00 = \{ open, isLit, facts: [^\n]*, room \};/);
+  assert.match(screens, /w\.MMConnected\.foundation00/);
 });
 
 test('it is switched on only by address, and never on the live app, the website or the sales demo', () => {
