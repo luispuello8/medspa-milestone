@@ -5878,3 +5878,41 @@ The founder’s word of December 28 still stands: "after this work on the applic
 **Next.** Module 42, Policies, forms and client communication, with its challenge "Practice answering an inquiry". Modules 13, 39 and 40 promised it: her business inbox, the tool’s forms step and the plan’s cancellation decision. Modules 26 to 30 wait for Luis’s word on how a program founder picks her services.
 
 **Not to be promoted.** Test only.
+
+## Build 334 · Claude: Module 42 can be played, her first inquiry (test site only)
+
+The founder’s word of December 28 still stands: "after this work on the application", with "yeah keep building it". Engine 1.8.63, guide 56, library 20 and plan format 20 are unchanged.
+
+**Why Module 42.** Build 333 named it as next. Three earlier lessons promised it: Module 13 ("Clients write to you there."), Module 39 (its road points to this challenge) and Module 40 ("Your path uses it here"). Modules 26 to 30 still wait for a word from Luis.
+
+**Module 42, Policies, forms and client communication (`reply`).** Its challenge is "Practice answering an inquiry". The lesson asks her nothing new and gives no policy advice of its own. Her plan already has the question about late cancellations with its choices, the step for intake and consent forms, the step about the health-privacy agreement for her email, and her email signature step. The lesson reads them, then gives her a short reply made from her own names.
+
+- **The policy** (`replyruleStep`, `replyDef()`). The plan’s own question is the title, its reason the first line. Under them the guide’s choices as reading cards (name and "best if"), and its own "other" choice. Nothing to tap. Where it stands is her plan’s: before she has picked services the question is not in her plan, and the screen says "Your plan asks you this once you pick your services."; once it is in her plan and open, "Your plan is waiting for your pick. It’s on your road."; once picked, her card says "✓ In your plan".
+- **Forms** (`replyformStep`). The forms step’s reason as the first line, then its name, its how-to and its three asks as open circles. A second card shows the health-privacy step the same way, only when her plan gives it to her (the guide gives it by role and by service). Nothing to tap.
+- **Her reply** (`replysayStep`, `replyRows()`, `replyText()`). One inquiry ("Hi! I saw your page. How do I book with you?"), where it lands (her plan’s email decision, by its name; or "Module 13 picks where your business email lives."), and four short lines as Module 20’s script rows. Her plan’s name goes in the first line. Under them the same reply in writing, signed with her own name and her plan’s name, with one Copy tap (the tap Module 12 has).
+- **Her road** (`replyroadStep`). The policy question (when her plan has it), the forms step, the privacy step and the signature step, as far as they are on her road. Each opens the plan’s own sheet. The policy sheet saves her pick; the row says "✓ Done" when the sheet closes. Then where her path uses it (the challenge of Module 44, and Module 45).
+- **The challenge** is hers to say out loud, like Modules 21, 25, 31 and 36: her four lines to practice, then her own camera or her own voice. The app records nothing. It shows in My Content as "Video" or "Voice · Module 42".
+
+**No plan write, no tap of its own.** The lesson changes nothing in her plan and saves nothing in her program. The walk compares her whole saved plan before and after: it is the same until she picks in the plan’s own sheet. The guard test still counts eleven plan writes. Still 66 pick names, so 76 of the engine’s 96.
+
+**Nothing is sent, and nothing is made up.** The module’s code and words hold no address, no link, no amount and no rate (unit test). The reply names only her plan’s name and her own first name. The app writes to no client.
+
+**Four things I saw and did not change (for Luis and ChatGPT to weigh).**
+1. **The policy question is not in a program founder’s plan yet.** The guide adds it once her menu is started (a saved vision or a first offering). A program founder has no services until Modules 26 to 30, which wait for Luis. So today she reads the choices and cannot pick. The walk starts her menu the way the Services tab does, and from then on the lesson’s road opens the plan’s sheet.
+2. **The forms step is on a road only with Aesthetic Record.** It is the only booking choice whose steps list it. With GlossGenius, Square or a tool of her own she reads the step’s words and gets no row. If every founder should get the forms step, that is a guide change, and its wording is professional content: Luis decides.
+3. The policy sheet’s own note says "Note your fee and where clients see it". No step in the guide asks where clients see the policy.
+4. The ring on a picked card (`.bp-kind.is-on`) never shows, in any lesson: the card’s own shadow in `floating.css` wins. Other lessons say "✓ In your plan" on a button; this one says it as a line on the card. A fix to the ring is a design change, so it is ChatGPT’s.
+
+**No new look.** The cards are Module 31’s, the lines Module 20’s, the written reply is Module 13’s signature block, the road rows Module 34’s. No new CSS.
+
+**The order.** `ORDER` is now 01 to 25, then 31 to 42. A phone that had finished Module 41 is offered Module 42 next.
+
+**Two promises this lesson makes.** "Your path uses it here" names the challenge of Module 44 (rehearse your customer journey) and Module 45 (prelaunch marketing and waitlists). Whoever builds them: please let her rehearsal pass through her forms and her reply, and let the people on her waitlist get the reply she practiced here.
+
+**For ChatGPT (words, pictures).** The words are in `public/companion/program-data.js`: `REPLY`, and the lesson entry with its `HOW`, `DONE` and `MADE` lines. Reword in place freely. `REPLY.ask`, `REPLY.hi` and `REPLY.rows` (the reply she practices) most need your eye. Please keep the words free of amounts, policy or legal advice, and never "must" or "required": tests hold that. The question, its choices and the steps’ words are not here: they are the guide’s. The picture is a stand-in from art we already have, chosen by me: the warm stone steps (`ember/welcome-staircase.webp`), which three other lessons also use. If you have one for this lesson, send it through the Shared Hub, 320 px or more each way.
+
+**Files.** Changed: `public/companion/program-data.js`, `program.js`, `public/companion.html` (three cache numbers), `release-manifest.json`, `tests/program-303.test.mjs` (40 tests: Module 42), `tests/browser/program-303.cjs` (a twenty-ninth walk, AC, for Module 42; walk B marks Module 42 done; walk AB now ends with Today offering Module 42).
+
+**Next.** Module 43, Client acquisition and relationship building, with its challenge "Introduce yourself to a local business". Module 08 promised it ("You go and meet them") and so did Module 41. Modules 26 to 30 wait for Luis’s word on how a program founder picks her services.
+
+**Not to be promoted.** Test only.

@@ -16,6 +16,41 @@
   },
   "builds": [
     {
+      "build": 334,
+      "date": "2026-12-29",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Module 42 can be played: her first inquiry (test site only)",
+      "review": "founder",
+      "whatsNew": [
+        "Module 42 can be played. It comes right after Module 41.",
+        "It shows her plan’s question about late cancellations and its choices.",
+        "Forms come before the visit: her plan’s own forms step.",
+        "Your first reply, in your words: four short lines with her business name.",
+        "She can copy the reply with one tap.",
+        "Her road shows the policy, forms and signature steps her plan holds.",
+        "Her challenge is to say her reply out loud."
+      ],
+      "known": [
+        "Test site only. The live app, the website and the sales page demo do not show the program.",
+        "The lesson saves nothing. Her plan’s own sheet saves her policy.",
+        "Her plan asks about cancellations only after she picks services.",
+        "The forms step is on her road only with a tool that lists it.",
+        "Nothing is sent. The app writes to no client.",
+        "Thirty-seven of 47 modules can be played: 01 to 25 and 31 to 42.",
+        "No lesson videos yet."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/ready. On My Path, open Phase 6, then Module 42.",
+        "Read the policy screen. Is it clear these are choices for later?",
+        "On Your first reply, tap Copy my reply. Did it copy?",
+        "On the road screen, tap Add your name to your email signature. Does her plan open?",
+        "In the challenge, tap Practice my lines. Do her four lines play?"
+      ]
+    },
+    {
       "build": 333,
       "date": "2026-12-29",
       "by": "Claude",

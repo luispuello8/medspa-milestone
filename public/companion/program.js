@@ -531,6 +531,10 @@
     sitewhy: function (back) { sitewhyStep(back); },
     sitesay: function (back) { sitesayStep(back); },
     siteroad: function (back) { siteroadStep(back); },
+    replyrule: function (back) { replyruleStep(back); },
+    replyform: function (back) { replyformStep(back); },
+    replysay: function (back) { replysayStep(back); },
+    replyroad: function (back) { replyroadStep(back); },
     /* Module 32: the EIN. */
     e1: function (back) { choose('biz', 'Have you set up your business with your state?', 'For example, as an LLC.', D.PICKS.biz, back); },
     sheet: function (back) {
@@ -1012,7 +1016,7 @@
     sheetTimer = w.setInterval(function () {
       if (sheet && sheet.isConnected) return;
       w.clearInterval(sheetTimer);
-      var again = alive() ? { ideas: ideasStep, addr: addrStep, lock: lockStep, regsay: regsayStep, bankask: bankaskStep, insask: insaskStep, tourroad: tourroadStep, landsign: landsignStep, drawroad: drawroadStep, fileroad: fileroadStep, bookask: bookaskStep, bookroad: bookroadStep, payfirst: payfirstStep, payroad: payroadStep, sitesay: sitesayStep, siteroad: siteroadStep }[flow()[idx]] : null;
+      var again = alive() ? { ideas: ideasStep, addr: addrStep, lock: lockStep, regsay: regsayStep, bankask: bankaskStep, insask: insaskStep, tourroad: tourroadStep, landsign: landsignStep, drawroad: drawroadStep, fileroad: fileroadStep, bookask: bookaskStep, bookroad: bookroadStep, payfirst: payfirstStep, payroad: payroadStep, sitesay: sitesayStep, siteroad: siteroadStep, replyroad: replyroadStep }[flow()[idx]] : null;
       if (again) again(false, true);
     }, 300);
   }
@@ -2486,6 +2490,57 @@
       btn('Now try it', 'data-bp="next"'), false, back, same);
   }
 
+  /* ---------- Module 42: her first inquiry ----------
+     Her plan already holds the policy question, the forms step, the privacy step for her email and her signature
+     step. Their words are read from the guide. Where the policy stands is read from her plan, and so is where her
+     business email lives. Her reply is made from her plan's name and her own name. The lesson sends nothing, picks
+     nothing for her, saves nothing of its own and writes nothing to her plan: the plan's own sheets do the saving. */
+  function replyDef() { return (H().knowledge.decisions || []).find(function (x) { return x.id === D.REPLY.rule; }) || null; }
+  /* Her reply as rows, [label, line]. Her plan's name goes in the first line when it has one. */
+  function replyRows() {
+    var n = D.REPLY, name = planName();
+    return [[n.first, name ? n.hi[0] + name + (/[.!?]$/.test(name) ? '' : '.') : n.hi[1]]].concat(n.rows);
+  }
+  function replyLines() { return replyRows().map(function (r) { return r[1]; }); }
+  /* The same reply to send in writing, signed with only what her plan knows: her own name and her plan's name. */
+  function replyText() { var sign = [tidy(H().firstName()), planName()].filter(Boolean); return replyLines().join('\n') + (sign.length ? '\n\n' + sign.join('\n') : ''); }
+  function replyruleStep(back) {
+    var n = D.REPLY, def = replyDef() || {}, dec = decisionOf(n.rule), c = dec && dec.chosen, other = !!c && c.option === 'other';
+    page(backBar() + '<h1>' + esc(curl(def.title || n.title)) + '</h1><p class="bp-m">' + esc(curl(def.why || '')) + '</p>' +
+      ((def.options || []).length ? '<p class="bp-k">' + n.opts + '</p>' : '') +
+      (def.options || []).map(function (o) {
+        var on = !!c && c.option === o.id;
+        return '<div class="bp-kind fl-card' + (on ? ' is-on' : '') + '"><span><b>' + esc(curl(o.label)) + '</b><small>' + esc(curl(o.bestIf || '')) + '</small></span>' + (on ? '<p class="bp-k">' + n.mine + '</p>' : '') + '</div>';
+      }).join('') +
+      (def.otherLabel ? '<div class="bp-kind fl-card' + (other ? ' is-on' : '') + '"><span><b>' + esc(curl(def.otherLabel)) + '</b></span>' + (other ? '<p class="bp-k">' + n.mine + '</p>' : '') + '</div>' : '') +
+      (c ? '' : '<p class="bp-m bp-center" id="bp-rule">' + n.state[dec ? 0 : 1] + '</p>'),
+      btn('Next', 'data-bp="next"'), false, back);
+  }
+  function replyformStep(back) {
+    var n = D.REPLY, f = stepOf(n.forms) || {}, p = stepOf(n.privacy) || {};
+    page(backBar() + '<h1>Forms come before the visit.</h1><p class="bp-m">' + esc(curl(f.why || '')) + '</p>' +
+      '<div class="bp-card fl-card"><p class="bp-k">' + esc(curl(f.title || '')) + '</p><p>' + esc(curl(f.how || '')) + '</p>' + todo(asks(n.forms).map(curl)) + '</div>' +
+      (p.title && task(n.privacy) ? '<div class="bp-card fl-card"><p class="bp-k">' + esc(curl(p.title)) + '</p><p>' + esc(curl(p.how || '')) + '</p>' + todo(asks(n.privacy).map(curl)) + '</div>' : ''),
+      btn('Next', 'data-bp="next"'), false, back);
+  }
+  function replysayStep(back) {
+    var n = D.REPLY, dec = mailDec(), c = dec && dec.chosen, text = replyText();
+    page(backBar() + '<h1>Your first reply, in your words.</h1><p class="bp-m">Short and warm. You’ll say it in your challenge.</p>' +
+      '<div class="bp-card fl-card"><p class="bp-k">' + n.writes + '</p><p class="bp-say">' + n.ask + '</p><p class="bp-m">' +
+        (!c ? n.inbox[1] : c.option === 'other' ? n.inbox[2] : n.inbox[0].replace('{label}', function () { return esc(curl(c.label || '')); })) + '</p></div>' +
+      '<div class="bp-card fl-card">' + replyRows().map(function (r) { return scriptRow(r[0], r[1]); }).join('') + '</div>' +
+      '<div class="bp-card fl-card"><h3>' + n.send + '</h3><p class="bp-sign" id="bp-reply">' + text.split('\n').map(esc).join('<br>') + '</p>' +
+        '<button type="button" class="bp-ghost" data-bp="copy-idea" data-val="' + esc(text) + '">Copy my reply</button><p class="bp-m">' + n.add + '</p></div>',
+      btn('Next', 'data-bp="next"'), false, back);
+  }
+  function replyroadStep(back, same) {
+    var n = D.REPLY, ids = [n.rule, n.forms, n.privacy, n.sign].filter(function (id) { return !!task(id); });
+    page(backBar() + '<h1>Policies and forms, on your road.</h1><p class="bp-m">' + n.road[ids.length ? 0 : 1] + '</p>' +
+      (ids.length ? '<div class="bp-card fl-card"><h3>On your road</h3>' + ids.map(function (id) { return id === n.rule ? insRow(id) : roadRow(id); }).join('') + '</div>' : '') +
+      '<div class="bp-card fl-card"><p class="bp-k">Your path uses it here</p>' + n.later.map(pathRow).join('') + '</div>',
+      btn('Now say it', 'data-bp="next"'), false, back, same);
+  }
+
   /* ---------- the confidence challenge: her words, a place to practice, and her own camera ---------- */
   function challengeStep(back) {
     var l = D.LESSONS[cur], title = D.moduleAt(l.n)[1], photo = isPhoto(cur), clips = clipsOf(cur), done = chalDone(cur), name = H().firstName();
@@ -2500,6 +2555,7 @@
       cur === 'gear' ? gearLines() :
       cur === 'reg' ? regLines() :
       cur === 'land' ? landLines() :
+      cur === 'reply' ? replyLines() :
       cur === 'hooks' ? voLines() :
       clips ? clips.map(function (x, k) { return 'Clip ' + (k + 1) + '. ' + x; }) :
       photo ? [] : (draft || (draft = make())).lines;
