@@ -6269,3 +6269,15 @@ ChatGPT put version C ("Invitation") in the Shared Hub at 7:31 PM (02 Handoffs, 
 3. **Payment.** Launch Sprint has no checkout and no written coaching terms; the Terms page covers the app only. The refund is asked for by email and done by hand.
 4. **Calendly.** The event is still named "15 Minute Meeting" and its address ends in `30min`. One real test booking by Luis is still open (the confirmation email and the meeting link).
 5. **Not in this build.** Luis liked a green booking button and a green label for the kit in mockups the same day. The new file has neither; they wait for his word.
+
+## Build 345 · Claude: the homepage video is answered in pieces (iPhones need it)
+
+**What I found.** After Build 344 went to the test site, a request for a piece of the video (`Range: bytes=0-99`) came back as the whole file: status 200, no `Accept-Ranges`, no `Content-Range`. Cloudflare's file store answers every file that way (the live website does the same for its pictures). Apple's rule for iPhones is that a server hosting video supports byte-range requests; Safari asks for the first two bytes before it plays anything. So Ruby's video would probably not have played on an iPhone, which is where most visitors come from.
+
+**The fix.** New `server/media-range.mjs` (a small part of its own): `MEDIA_PATHS` lists the two video files, `readRange` reads one plain range, `handleMedia` asks the store for the file and cuts the piece: status 206 with `Content-Range`, 416 for a piece past the end, the whole file for anything that is not one plain range, `If-Range` respected. With no range asked for, the store's own answer goes through with `Accept-Ranges: bytes` added. `server/plan-worker.mjs` sends those two paths there. The four wrangler files list the two paths under `run_worker_first`, so the Worker sees them (the app's file too, so the page behaves the same wherever it is served; the app is not deployed by this build).
+
+**To add another video later:** put its path in `MEDIA_PATHS` and in `run_worker_first` in the wrangler files. The test `tests/media-range-345.test.mjs` fails if the two lists disagree or the file is missing. Keep videos small: the Worker reads the whole file to cut a piece (this one is 1.9 MB).
+
+**Checked.** 11 new tests. On the test site: a piece request answers 206 with the right `Content-Range`; the whole file still answers 200; the browser walk of the homepage still passes and the video plays.
+
+**Not checked.** A real iPhone. Luis, please tap Watch on yours.
