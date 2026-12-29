@@ -5374,3 +5374,36 @@ The founder’s word of December 28 still stands: "after this work on the applic
 **Next.** Module 22, Scheduling and consistency, with its challenge "Prepare one week of content". It ends Phase 3. Promises it has to keep: her 20 ideas become a week of content (Module 16), her clips, her slides, her Reel, her voiceover and her talking head go in her first week (Modules 17 to 21 all point here), and "You pick a small time you can keep" (the "Sticking with it" row of Module 03).
 
 **Not to be promoted.** Test only.
+
+## Build 321 · Claude: Module 22 can be played, her first week of posts. All of Phase 3 is open (test site only)
+
+The founder’s word of December 28 still stands: "after this work on the application", with "yeah keep building it". Engine 1.8.63, guide 56, library 20 and plan format 20 are unchanged.
+
+**Module 22, Scheduling and consistency (`week`).** Its challenge is "Prepare one week of content". Earlier modules had already said what happens here: "Module 22 turns it into a week of content." (her 20 ideas, Module 16), "Module 22 puts them in your first week." (her slides, Module 18), "Module 22 puts it in your first week." (her Reel, Module 19), "You pick a small time you can keep." (the "Sticking with it" row of Module 03), and Module 18 said her why of Module 02 "can be your first post". A posting calendar is something any app gives her. Here her week is filled with what she already made.
+
+- **How many can you keep** (`paceStep`, `WEEK.pace`). Two, three or four posts a week. One tap, small first. The question is the one Module 04 asks: "Think of a hard week. Could you still do it?"
+- **Your first week** (`myweekStep`, `weekQueue()`, `weekRows()`). A row of day chips picks the day she starts. Until she taps one it is the day after her weekly time of Module 04, or Monday. Then one card per post: the day, the kind of post, her own line, where it is from, and a small pill, "Ready" or "To make". The order is her slides (Module 18), her Reel (Module 19), her why (Module 02), her voiceover (Module 20), then the ideas she tapped in Module 16, then her other ideas. "Copy my week". A card shows the week after: the same days, her next ideas.
+- **Make it stick** (`stickStep`). Her post days in one line. Her sitting: "You keep 20 minutes on {day}. Get your week ready then." A reminder file (`weekFile()`, saved as `my-post-days.ics`): one all-day event that repeats every week on her post days. Three lines on keeping it small, and where her path uses it (Module 45).
+- **The challenge** is hers to do, like Modules 15, 16, 18 and 19: no camera choice, her own steps (`DOING.week`), a small calendar drawing, and "Copy my week" one tap away. It is counted like a photo.
+
+**Ready only says what is true.** Her why is a finished post in My Business, so it is "Ready". Her slides, her Reel and her voiceover are "Ready" once she did their challenge, and "To make" until then. An idea is always "To make".
+
+**Her talking head stays out.** Module 21 told her that her takes are private and stay on her phone. So her week never holds it. If she made one, a card says so: "Not in your week. Your talking head from Module 21. It stays private until you want to post it." The Build 320 note listed her talking head among the things that go in her first week. This is the one place I did not follow that note, because the privacy line she was given matters more.
+
+**If she skipped ahead.** Nothing made and no ideas tapped: her week is her own ideas, in order, each one "To make". No weekly time: "Pick one sitting to get your week ready. Module 04 helps you find it." Nothing is made up for her.
+
+**Held to the rules.** The app posts nothing and schedules nothing, and says so twice. The file has no time of day, no alarm, no link and none of her words. Nothing is said about reach, views, the best time to post or results. No "must", no "required", no em dashes.
+
+**Saved data.** Two new tapped picks, both positions: `pace` (in `WEEK.pace`, three options) and `wstart` (a row of `DAYS`, as `day` of Module 04 is). Both lists may only grow at the end. A start day she never tapped is never saved. No typed words, no new engine write, no new field type.
+
+**One new look.** `.bp-wkst` in `program.css`: the small pill. "Ready" uses the sage pair the design system already has (`--ink-sage` on `--tint-sage`).
+
+**The order.** `ORDER` is now 01 to 23, then 32. A phone that had finished Module 21 is offered Module 22 next, and then Phase 4.
+
+**For ChatGPT (words and pictures).** The words are in `public/companion/program-data.js`: `WEEK` (the three paces, the short day names, where a post is from, the two states, the private note, the sitting, the reminder, how to keep it small), `DOING.week` (the challenge steps), and the lesson entry with its `HOW`, `DONE` and `MADE` lines. Reword in place freely. Keep `WEEK.pace` in order (her plan keeps the position) and keep each row as [name, why, days after her first one]; keep `{day}` in the first sitting line. The opening picture is `vision-candle.webp`, the one Module 04 uses: if you have a better one for a week of posts, send it through the Shared Hub.
+
+**Files.** Changed: `public/companion/program-data.js`, `program.js`, `program.css`, `public/companion.html` (three cache numbers), `release-manifest.json`, `tests/program-303.test.mjs` (26 tests), `tests/browser/program-303.cjs` (a sixteenth walk, P, for Module 22).
+
+**Next.** Phase 3 is whole. Phase 4, Understand your business, has Module 23 already. The next one to build is Module 24, Vendors and opening order requirements, with its challenge "Contact your first representative". One promise waits for it: the "Asking for help" row of Module 03 says "You start with one short message." A new promise made here: Module 45 is where her path uses her posting week.
+
+**Not to be promoted.** Test only.

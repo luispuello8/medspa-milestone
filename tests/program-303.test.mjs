@@ -9,6 +9,8 @@
 // and her web address is saved once, by the app's own web address sheet. Nothing is looked up for her.
 // Build 309 adds Modules 13 and 14: where her email lives is her plan's own decision with her plan's own prices,
 // no password is ever asked for, and her kit and first design are made from the colors already in her plan.
+// Build 321 adds Module 22: her first week of posts. She taps how many a week she can keep and the day she starts;
+// the app lays what she already made, then her own ideas, on those days. It posts and schedules nothing.
 // Build 320 adds Module 21: her first 20 seconds to one person. Every line is built from an answer she already
 // gave; she taps who she talks to and which strength she says. Voice only stays open to her.
 // Build 319 adds Module 20: she picks how she opens and how she closes, and the app lays her own points of
@@ -77,8 +79,8 @@ test('her starting point is the ten areas, and three of them can come from her p
 });
 
 test('every module that can be played has all its screens, and hands her something finished', () => {
-  assert.deepEqual(DATA.ORDER, ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'use', 'ein']);
-  assert.deepEqual(DATA.PLAY, {1: 'intro', 2: 'why', 3: 'self', 4: 'time', 5: 'lic', 6: 'model', 7: 'market', 8: 'client', 9: 'story', 10: 'board', 11: 'name', 12: 'web', 13: 'inbox', 14: 'kit', 15: 'social', 16: 'pillars', 17: 'light', 18: 'teach', 19: 'reel', 20: 'hooks', 21: 'talk', 23: 'use', 32: 'ein'});
+  assert.deepEqual(DATA.ORDER, ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'use', 'ein']);
+  assert.deepEqual(DATA.PLAY, {1: 'intro', 2: 'why', 3: 'self', 4: 'time', 5: 'lic', 6: 'model', 7: 'market', 8: 'client', 9: 'story', 10: 'board', 11: 'name', 12: 'web', 13: 'inbox', 14: 'kit', 15: 'social', 16: 'pillars', 17: 'light', 18: 'teach', 19: 'reel', 20: 'hooks', 21: 'talk', 22: 'week', 23: 'use', 32: 'ein'});
   // A module that writes a post has its two names, and every module has its name on a coaching checkpoint.
   DATA.ORDER.forEach(id => { assert.ok(DATA.MADE[id], id); if (DATA.FLOW[id].includes('post')) assert.equal(DATA.POST[id].length, 2, id + ' names its post'); });
   assert.deepEqual(Object.keys(DATA.POST).sort(), DATA.ORDER.filter(id => DATA.FLOW[id].includes('post')).sort());
@@ -229,6 +231,8 @@ test('a tapped answer is saved as its position, so the lists only grow at the en
   SHIPPED.closer = ['Save it', 'Follow', 'Share it'];
   SHIPPED.talkto = ['My future client', 'A friend', 'Me, a year ago'];
   SHIPPED.bring = ['1', '2', '3'];
+  SHIPPED.pace = ['Two a week', 'Three a week', 'Four a week'];
+  SHIPPED.wstart = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   assert.deepEqual(Object.keys(DATA.PICKS).sort(), Object.keys(SHIPPED).sort());
   Object.keys(SHIPPED).forEach(k => {
     assert.deepEqual(DATA.PICKS[k].slice(0, SHIPPED[k].length), SHIPPED[k], k + ' keeps its first options in place');
@@ -359,8 +363,8 @@ test('Module 10 keeps her look in her plan’s own decision, and builds her boar
   Object.keys(DATA.WHEN).forEach(id => DATA.WHEN[id].forEach(([at]) => { const m = /^Module (\d\d) · (Days \d+ to \d+)$/.exec(at); if (m) assert.equal(DATA.PHASES[DATA.phaseOf(+m[1])].d, m[2], id + ': ' + at); }));
   // Phase 2: all eight of its modules can be played (Build 309).
   assert.ok([7, 8, 9, 10, 11, 12, 13, 14].every(n => !!DATA.PLAY[n]));
-  // Phase 3 opens with Modules 15 (Build 313), 16 (Build 314), 17 (Build 316), 18 (Build 317), 19 (Build 318), 20 (Build 319) and 21 (Build 320). The last one still shows on My Path, closed.
-  assert.ok(DATA.PLAY[15] && DATA.PLAY[16] && DATA.PLAY[17] && DATA.PLAY[18] && DATA.PLAY[19] && DATA.PLAY[20] && DATA.PLAY[21] && !DATA.PLAY[22]);
+  // Phase 3 opens with Modules 15 (Build 313), 16 (Build 314), 17 (Build 316), 18 (Build 317), 19 (Build 318), 20 (Build 319), 21 (Build 320) and 22 (Build 321). All eight of Phase 3 can be played.
+  assert.ok([15, 16, 17, 18, 19, 20, 21, 22].every(n => !!DATA.PLAY[n]));
 });
 
 test('Module 11 keeps her working name in her plan’s own practice name, and never checks a name for her (Build 308)', () => {
@@ -541,7 +545,7 @@ test('Module 14 builds her kit from the colors already in her plan, and draws he
   assert.ok(!/names\.slice|hero\.slice|\.slice\(0, 3\)/.test(mod), 'a long name is wrapped, never cut short');
   // The challenge is a design she makes: counted like a photo, with nothing kept by the app.
   // A profile she sets up (Build 313) and a list of ideas she makes her own (Build 314) are counted the same way.
-  assert.deepEqual(DATA.MAKES, ['kit', 'social', 'pillars', 'teach', 'reel']);
+  assert.deepEqual(DATA.MAKES, ['kit', 'social', 'pillars', 'teach', 'reel', 'week']);
   assert.match(screens, /function isMake\(id\) \{ return D\.MAKES\.indexOf\(id\) >= 0; \}/);
   assert.match(DATA.HOW.kit, /Or keep the one we made\. Both count\./);
   assert.deepEqual(DATA.KIT.later.map(([n, kind]) => DATA.moduleAt(n)[kind === 'c' ? 1 : 0]), ['Complete your public profile', 'Canva carousels and educational content', 'Create a simple landing page']);
@@ -589,7 +593,7 @@ test('Module 15 puts her profile together from what she already made, opens no a
   assert.match(mod, /pathRow\(\[39, 'c'\]\) \+ pathRow\(\[41, 'c'\]\)/);
   assert.deepEqual(DATA.BIO.later.map(([n, kind]) => DATA.moduleAt(n)[kind === 'c' ? 1 : 0]), ['Understanding content pillars', 'Publish your first educational post when ready', 'Create a simple landing page']);
   // The challenge is something she sets up, not a file: its own steps, and the app says it does not see her profile.
-  assert.deepEqual(Object.keys(DATA.DOING), ['social', 'pillars', 'teach', 'reel']);
+  assert.deepEqual(Object.keys(DATA.DOING), ['social', 'pillars', 'teach', 'reel', 'week']);
   assert.equal(DATA.DOING.social.length, 6); assert.equal(DATA.DOING.social[5], 'profile'); assert.match(screens, /m === 'profile' \? '<svg/);
   assert.ok(DATA.MAKES.includes('social'));
   assert.match(DATA.DOING.social[3], /This app doesn’t see it, and it posts nothing for you\./);
@@ -814,7 +818,7 @@ test('Module 21 is her first 20 seconds to one person, built from answers she al
   const said = JSON.stringify([T, DATA.LESSONS.talk, DATA.HOW.talk, DATA.DONE.talk, DATA.MADE.talk]);
   assert.ok(!/followers|algorithm|viral|views|guarantee|trending|\bmust\b|required|have to|\u2014/i.test(said));
   assert.deepEqual(T.later.map(([n, kind]) => DATA.moduleAt(n)[kind === 'c' ? 1 : 0]), ['Prepare one week of content', 'Record your business introduction']);
-  const mod = screens.slice(screens.indexOf('/* ---------- Module 21: her first 20 seconds'), screens.indexOf('/* ---------- the confidence challenge'));
+  const mod = screens.slice(screens.indexOf('/* ---------- Module 21: her first 20 seconds'), screens.indexOf('/* ---------- Module 22: her first week of posts'));
   // It writes nothing to her plan but her program, links nowhere, opens no camera or microphone, asks her to type nothing, posts nothing and shares nothing.
   assert.ok(mod.length > 2000 && !/G\.[a-zA-Z]+\(|href=|fetch\(|navigator\.share|getUserMedia|MediaRecorder|<input|<textarea|<audio|<video/.test(mod));
   // A line she has no answer for yet is left out, not made up: her person only if she met one, her strength only if she named one.
@@ -832,6 +836,60 @@ test('Module 21 is her first 20 seconds to one person, built from answers she al
   assert.match(screens, /run\(D\.TALK\.warm\.map\(function \(x\) \{ return x\[0\]; \}\), end, D\.TALK\.warm\.map\(function \(x\) \{ return x\[1\] \* 4; \}\)\);/);
   // No new look: her script rows are the ones of Module 20, drawn by one shared helper.
   assert.match(screens, /function scriptRow\(label, text\) \{ return '<div class="bp-vo"><small>'/); assert.equal(screens.split('scriptRow(').length, 4, 'defined once, used by Modules 20 and 21');
+});
+test('Module 22 is her first week of posts: what she made, then her own ideas, on days she picked (Build 321)', () => {
+  assert.equal(DATA.PLAY[22], 'week');
+  assert.deepEqual(DATA.moduleAt(22), ['Scheduling and consistency', 'Prepare one week of content']);
+  assert.deepEqual(DATA.FLOW.week, ['hook', 'pace', 'myweek', 'stick', 'chal']);
+  assert.ok(!DATA.POST.week && !DATA.WHEN.week && !DATA.BROLL.week && !DATA.VOICE.includes('week'), 'the app writes no post and records nothing: she gets her own week ready');
+  // It is something she gets ready herself: counted like a photo, with its own steps and its own small drawing.
+  assert.ok(DATA.MAKES.includes('week')); assert.equal(DATA.DOING.week.length, 6); assert.equal(DATA.DOING.week[5], 'week'); assert.match(screens, /m === 'week' \? '<svg/);
+  // Earlier modules said what happens here: her 20 ideas become a week (Module 16), her slides and her Reel go in her
+  // first week (Modules 18 and 19), she picks a small time she can keep (Module 03), and six modules pointed here.
+  assert.match(DATA.DOING.pillars[4], /Module 22 turns it into a week of content\./);
+  assert.match(DATA.DOING.teach[4], /Module 22 puts them in your first week\./); assert.match(DATA.DOING.reel[4], /Module 22 puts it in your first week\./);
+  assert.deepEqual(DATA.HARD.find(h => h[0] === 'Sticking with it').slice(1), [[[4, 'm'], [22, 'm']], 'You pick a small time you can keep.']);
+  ['IDEA', 'FILM', 'TEACH', 'REEL', 'HOOKS', 'TALK'].forEach(k => assert.ok(DATA[k].later.some(r => r[0] === 22), k + ' pointed at Module 22'));
+  assert.match(DATA.TEACH.why[1], /Your why from Module 02 is a carousel too\. It can be your first post\./);
+  const W = DATA.WEEK;
+  // How many a week and the day she starts are tapped answers: positions in lists that only grow at the end.
+  assert.deepEqual(DATA.PICKS.pace, W.pace.map(p => p[0])); assert.deepEqual(DATA.PICKS.pace, ['Two a week', 'Three a week', 'Four a week']); assert.deepEqual(DATA.PICKS.wstart, DATA.DAYS);
+  // Each pace: that many days inside one week, the first on the day she starts, never two posts on one day.
+  W.pace.forEach((p, k) => { assert.equal(p[2].length, k + 2); assert.equal(p[2][0], 0); assert.ok(p[2].every((d, i) => d <= 6 && (i === 0 || d > p[2][i - 1])), p[0]); });
+  assert.equal(W.short.length, 7); W.short.forEach((d, k) => assert.ok(DATA.DAYS[k].startsWith(d)));
+  // What she already made: four things an earlier module made. Her talking head of Module 21 was promised private, so it is not one of them.
+  assert.deepEqual(Object.keys(W.made), ['teach', 'reel', 'why', 'hooks']); assert.match(W.priv[1], /It stays private until you want to post it\./);
+  // Her sitting is the weekly time of Module 04, which is 20 minutes. A founder who has none is not told she has one.
+  assert.match(DATA.LESSONS.time.t, /20 minutes/); assert.match(W.prep[0], /^You keep 20 minutes on \{day\}\./); assert.ok(!W.prep[1].includes('{') && /Module 04/.test(W.prep[1]));
+  // Nothing is promised and nothing is an order. It says plainly that the app posts nothing.
+  const said = JSON.stringify([W, DATA.LESSONS.week, DATA.HOW.week, DATA.DONE.week, DATA.MADE.week, DATA.DOING.week]);
+  assert.ok(!/followers|algorithm|viral|views|guarantee|trending|best time|\bmust\b|required|have to|\u2014/i.test(said));
+  assert.match(W.file[1], /A reminder is only a nudge\. This app posts nothing for you\./); assert.match(DATA.DOING.week[3], /This app posts nothing for you\./);
+  assert.deepEqual(W.later.map(([n, kind]) => DATA.moduleAt(n)[kind === 'c' ? 1 : 0]), ['Prelaunch marketing and waitlists']);
+  const mod = screens.slice(screens.indexOf('/* ---------- Module 22: her first week of posts'), screens.indexOf('/* ---------- the confidence challenge'));
+  // It writes nothing to her plan but her program, links nowhere, asks her to type nothing, and posts, schedules and shares nothing.
+  assert.ok(mod.length > 2000 && !/G\.[a-zA-Z]+\(|href=|fetch\(|navigator\.share|getUserMedia|MediaRecorder|<input|<textarea|<audio|<video/.test(mod));
+  // The order: her slides, her Reel, her why, her voiceover, then the ideas she tapped in Module 16, then her other
+  // ideas. A thing is only put in her week if she finished its module, and an idea is never put in twice.
+  assert.match(mod, /if \(s\.done\.indexOf\('teach'\) >= 0\) \{ made\('teach', topicOf\(\)\.line\); used\[D\.PICKS\.teach\[teachAt\(\)\]\] = 1; \}/);
+  assert.match(mod, /if \(s\.done\.indexOf\('reel'\) >= 0\) made\('reel', sayOf\(\)\);\s+if \(s\.content\.why\) \{ made\('why', all\[0\]\.line\); used\[all\[0\]\.id\] = 1; \}\s+if \(s\.done\.indexOf\('hooks'\) >= 0\) made\('hooks', openers\(\)\[openerAt\(\)\]\);/);
+  assert.match(mod, /many\('top'\)\.forEach\(function \(id\) \{ idea\(all\.find\(function \(x\) \{ return x\.id === id; \}\)\); \}\);\s+all\.filter\(function \(x\) \{ return x\.mine; \}\)\.forEach\(idea\);\s+all\.forEach\(idea\);/);
+  assert.ok(DATA.PICKS.teach.every(t => DATA.IDEAS.some(x => x[0] === t)), 'the thing she taught is one of her 20 ideas, so it is not offered again');
+  // Ready only says what is true: her why is a finished post, the others are ready once she did their challenge, an idea is still to make.
+  assert.match(mod, /ready: id === 'why' \|\| chalDone\(id\)/); assert.match(mod, /from: D\.WEEK\.idea \+ ' · ' \+ D\.PILLARS\[x\.pillar\]\[0\], ready: false/);
+  // Her talking head is never in her week. She is told so only if she made one.
+  assert.ok(!/made\('talk'|talkLines|talkRows/.test(mod)); assert.match(mod, /S\(\)\.done\.indexOf\('talk'\) >= 0 \? '<div class="bp-card fl-card"><p class="bp-k">' \+ D\.WEEK\.priv\[0\]/);
+  // The day she starts: the one she tapped, else the day after her weekly time, else Monday.
+  assert.match(mod, /return n >= 0 \? n : prep >= 0 \? \(prep \+ 1\) % 7 : 1;/);
+  // The reminder is a calendar file made on her device: all day, every week, on her post days. No time of day, no alarm, no place to post.
+  assert.match(mod, /'DTSTART;VALUE=DATE:'/); assert.match(mod, /'RRULE:FREQ=WEEKLY;BYDAY=' \+ days\.slice\(\)\.sort\(/); assert.match(mod, /'SUMMARY:Post day'/); assert.ok(!/'DTSTART:|DURATION|VALARM/.test(mod));
+  assert.match(screens, /'week-file': function \(\) \{ H\(\)\.saveFile\(weekFile\(\), 'text\/calendar', 'my-post-days\.ics'\);/);
+  // A day that is not a day is never saved.
+  assert.match(screens, /var v = b\.dataset\.val; if \(D\.DAYS\.indexOf\(v\) < 0\) return;\s+S\(\)\.ans\.wstart = v; keep\(\); myweekStep\(false, true\);/);
+  // The challenge is hers to do: no camera choice, and her week one tap away.
+  assert.match(screens, /cur === 'week' \? link\('Copy my week', 'data-bp="copy-week"'\)/);
+  // One new look, styled once: the small Ready and To make pill, in colors the design system already has.
+  assert.equal(look.split('.bp-wkst {').length, 2); assert.equal(look.split('.bp-wkst.is-ready {').length, 2); assert.match(look, /\.bp-wkst\.is-ready \{ color: var\(--ink-sage\); background: var\(--tint-sage\); \}/);
 });
 test('Module 06 is her plan’s own decision about her space: asked once, her words nowhere else', () => {
   const dec = K.decisions.find(d => d.id === DATA.SPACE.id);

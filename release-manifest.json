@@ -16,6 +16,45 @@
   },
   "builds": [
     {
+      "build": 321,
+      "date": "2026-12-28",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Module 22 can be played: her first week of posts, on days she picked. All of Phase 3 is open (test site only)",
+      "review": "founder",
+      "whatsNew": [
+        "Module 22 can be played. It is the last module of Phase 3, Become visible.",
+        "How many can you keep: two, three or four posts a week. She taps one.",
+        "Your first week: what she already made goes first, then her own ideas.",
+        "She taps the day she starts. The other days move with it.",
+        "Each post says Ready or To make, so she knows what is left.",
+        "Copy my week puts the week on her phone.",
+        "Make it stick: her post days, her sitting, and a reminder file for her calendar.",
+        "Her challenge is to get one week of content ready, in one sitting."
+      ],
+      "known": [
+        "Test site only. The live app, the website and the sales page demo do not show the program.",
+        "The app posts nothing and schedules nothing. The reminder is a file she opens herself.",
+        "Her talking head of Module 21 stays out of her week. It was promised private.",
+        "A founder who skipped ahead gets a week of her own ideas, each marked To make.",
+        "She types nothing. How many a week and the day she starts are kept as taps.",
+        "One new small look: the Ready and To make pill.",
+        "Twenty-four of 47 modules can be played: 01 to 23, and 32.",
+        "No lesson videos yet."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/ready. On My Path, open Phase 3, then Module 22.",
+        "Tap how many posts a week. Do the three choices feel small enough?",
+        "Look at Your first week. Is it clear what goes on which day?",
+        "Tap a different start day. Do the days move the way you expect?",
+        "Tap Copy my week, then paste it in your notes. Is it easy to read?",
+        "Tap Add my post days to my calendar and open the file. Does it look right in your calendar?",
+        "Open My Business. Is Week · Module 22 in My Content?"
+      ]
+    },
+    {
       "build": 320,
       "date": "2026-12-28",
       "by": "Claude",

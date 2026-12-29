@@ -271,3 +271,6 @@ textarea.bp-input { resize: vertical; }
 .bp-vo { padding: 10px 0; border-top: 1px solid var(--bp-line); } .bp-vo:first-of-type { border-top: 0; padding-top: 2px; }
 .bp-vo small { display: block; font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--bp-rose); }
 .bp-vo p { margin: 2px 0 0 !important; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
+/* Module 22: whether a post of her week is ready, or still to make. */
+.bp-wkst { display: inline-block; margin: 2px 0 0; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; color: var(--bp-rose); background: var(--bp-line); }
+.bp-wkst.is-ready { color: var(--ink-sage); background: var(--tint-sage); }

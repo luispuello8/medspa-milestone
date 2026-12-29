@@ -94,10 +94,11 @@
     reel: { n: 19, t: 'Cut your first Reel', m: 7, img: '/images/candle-01/illustrations/kit.webp', get: 'Your first Reel planned: three clips, ten seconds and your words on top', hook: 'Ten seconds is enough.', sub: 'Three short clips, with your words on top. We’ll plan the cut.', video: '' },
     hooks: { n: 20, t: 'Open with a hook', m: 8, img: '/images/candle-01/illustrations/moisturiser.webp', get: 'A hook, a short script and a caption for your first voiceover', hook: 'The first line does the work.', sub: 'Pick how you open. Then we keep the rest short.', video: '' },
     talk: { n: 21, t: 'Say it to one person', m: 7, img: '/images/candle-01/illustrations/mask.webp', get: 'A 20-second script in your own words, and a warm-up', hook: 'Talk to one person.', sub: 'Not to a camera. To one person. Twenty seconds is plenty.', video: '' },
+    week: { n: 22, t: 'Plan a week you can keep', m: 6, img: '/images/vision-candle.webp', get: 'Your first week of posts, on days you picked', hook: 'A small week you keep beats a big week you miss.', sub: 'Pick how many posts. Pick the day you start. We lay out your week.', video: '' },
     use: { n: 23, t: 'Build your facial, one bottle at a time', m: 8, img: '/images/candle-01/illustrations/cleanser.webp', get: 'How many facials are in each bottle, and what each one costs you', hook: 'A cheaper bottle can cost you more per facial.', sub: 'Keep one or keep several. We count the facials for you.', video: '' },
     ein: { n: 32, t: 'Know what an EIN is before you need one', m: 6, img: '/images/hero-message-scene.webp', get: 'Your EIN sheet, and a voiceover script', hook: 'It’s a tax number for your business. And it’s free.', sub: 'One tap. We’ll tell you what to have ready.', video: '' }
   };
-  var ORDER = ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'use', 'ein'];
+  var ORDER = ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'use', 'ein'];
 
   /* The steps of each module, in order. Every module ends with its confidence challenge. */
   var FLOW = {
@@ -122,6 +123,7 @@
     reel: ['hook', 'trim', 'say', 'cut', 'chal'],
     hooks: ['hook', 'opener', 'short', 'caption', 'chal'],
     talk: ['hook', 'toone', 'say20', 'warm', 'chal'],
+    week: ['hook', 'pace', 'myweek', 'stick', 'chal'],
     use: ['hook', 'find', 'cmp', 'added', 'post', 'chal', 'when'],
     ein: ['hook', 'e1', 'sheet', 'post', 'chal', 'when']
   };
@@ -149,13 +151,14 @@
     reel: 'Edit it on your phone. Post it when you’re ready, not before.',
     hooks: 'Voice only. No face needed. You can lay it over your clips later.',
     talk: 'Three takes. Keep the one that sounds like you.',
+    week: 'One sitting. Get each post ready, then post them one at a time.',
     use: 'Say what surprised you, in your own words.',
     ein: 'Read it like you’re telling a friend. Your voice, no face.'
   };
   /* What the finished-module screen says. */
-  var DONE = { intro: 'Day 1 is done.', why: 'You know your why.', self: 'You named it.', model: 'You can picture it.', market: 'You’ve seen what’s out there.', client: 'You know who you’re for.', story: 'You have your story.', board: 'You can see it now.', name: 'It has a name to try.', web: 'You know what’s yours to own.', inbox: 'You know how to lock it up.', kit: 'It looks like yours now.', social: 'Your profile is ready.', pillars: 'You know what to post.', light: 'You know where to stand.', teach: 'You taught one small thing.', reel: 'You know how to cut a Reel.', hooks: 'You know how to open.', talk: 'You said it to one person.', use: 'You know your number.', lic: 'Your question is ready.', time: 'That time is yours.', ein: 'You know what an EIN is.' };
+  var DONE = { intro: 'Day 1 is done.', why: 'You know your why.', self: 'You named it.', model: 'You can picture it.', market: 'You’ve seen what’s out there.', client: 'You know who you’re for.', story: 'You have your story.', board: 'You can see it now.', name: 'It has a name to try.', web: 'You know what’s yours to own.', inbox: 'You know how to lock it up.', kit: 'It looks like yours now.', social: 'Your profile is ready.', pillars: 'You know what to post.', light: 'You know where to stand.', teach: 'You taught one small thing.', reel: 'You know how to cut a Reel.', hooks: 'You know how to open.', talk: 'You said it to one person.', week: 'Your first week is planned.', use: 'You know your number.', lic: 'Your question is ready.', time: 'That time is yours.', ein: 'You know what an EIN is.' };
   /* What each finished module is called on a coaching checkpoint and in My Content. */
-  var MADE = { intro: 'My private introduction', why: 'My why, in words', self: 'My strengths, and my first small step', model: 'The kind of space I picture', market: 'My market card', client: 'My client card', story: 'My one line and my founder story', board: 'My vision board', name: 'My name ideas', web: 'My web address and handle ideas', inbox: 'My business email and my lock-up steps', kit: 'My brand kit and my first design', social: 'My profile: my name, my handle and my bio', pillars: 'My four pillars and my 20 content ideas', light: 'My first three clips, in good light', teach: 'My first carousel, in my own words', reel: 'My first Reel, planned to the second', hooks: 'My hook, my short script and my caption', talk: 'My 20 seconds, to one person', time: 'My weekly time', lic: 'My question for the board', use: 'My facial and what it costs', ein: 'My EIN voiceover' };
+  var MADE = { intro: 'My private introduction', why: 'My why, in words', self: 'My strengths, and my first small step', model: 'The kind of space I picture', market: 'My market card', client: 'My client card', story: 'My one line and my founder story', board: 'My vision board', name: 'My name ideas', web: 'My web address and handle ideas', inbox: 'My business email and my lock-up steps', kit: 'My brand kit and my first design', social: 'My profile: my name, my handle and my bio', pillars: 'My four pillars and my 20 content ideas', light: 'My first three clips, in good light', teach: 'My first carousel, in my own words', reel: 'My first Reel, planned to the second', hooks: 'My hook, my short script and my caption', talk: 'My 20 seconds, to one person', week: 'My first week of posts, on my days', time: 'My weekly time', lic: 'My question for the board', use: 'My facial and what it costs', ein: 'My EIN voiceover' };
 
   /* Module 02: her why. h: first line, warm then bold. b: the second line when she adds no detail. ph: an example detail. */
   var WHO = ['Teens with breakouts', 'Busy moms', 'Brides', 'People who’ve never had a facial', 'Women over 40'];
@@ -402,7 +405,7 @@
     ['Quiet and elegant', 'italic', 'Your name in a soft serif italic. Everything else in a clean sans.']
   ];
   var FONTS = { serif: 'Cormorant Garamond', sans: 'Plus Jakarta Sans' };
-  var MAKES = ['kit', 'social', 'pillars', 'teach', 'reel'];
+  var MAKES = ['kit', 'social', 'pillars', 'teach', 'reel', 'week'];
 
   /* Module 15: her profile, put together from what she already made. The app opens no account, posts nothing and
      looks nothing up: she pastes each part into the app she picked. No app's own limits are stated here.
@@ -429,7 +432,9 @@
     teach: ['Carousel', 'Open Canva, or any design tool. Pick a tall post.', 'Make one page for each slide, with your words and your colors. Save it.',
       'Post it when you’re ready, not before. This app posts nothing for you.', 'Keep your slides. Module 22 puts them in your first week.', 'slides'],
     reel: ['Reel', 'Open your app’s editor, or any video editor. Add your three clips, in order.', 'Trim each one to its seconds. Put your words on top. Save it.',
-      'Post it when you’re ready, not before. This app posts nothing for you.', 'Keep your Reel. Module 22 puts it in your first week.', 'reel']
+      'Post it when you’re ready, not before. This app posts nothing for you.', 'Keep your Reel. Module 22 puts it in your first week.', 'reel'],
+    week: ['Week', 'In one sitting, get each post ready: its picture or clip, and its caption.', 'Keep them in one album on your phone, in order.',
+      'Post them when you’re ready, not before. This app posts nothing for you.', 'Keep your week. Next week: the same days, the next ideas.', 'week']
   };
 
   /* Module 16: her content pillars, and 20 ideas. Every idea is a sentence built from an answer she already gave
@@ -589,6 +594,28 @@
     later: [[22, 'c'], [45, 'c']]
   };
 
+  /* Module 22: her first week of posts. She taps how many a week she can keep and the day she starts. The app
+     lays what she already made, then her own ideas, on those days. Nothing is typed, posted or scheduled.
+     WEEK  pace: [short name, why, which days after her first one]. Her plan keeps the POSITION (PICKS.pace):
+           add at the end only. Her first day is a row of DAYS (PICKS.wstart). short: the days, short.
+           made: what she made in an earlier module, by module: [the kind of post, where it is from].
+           idea: where an idea is from. state: ready, or still to make. priv: her talking head of Module 21
+           was promised private, so it is never put in her week. prep: her sitting to get the week ready,
+           with and without the weekly time of Module 04. file: the reminder file, made the way Module 04
+           makes one. small: how to keep it. later: where her path uses it. */
+  var WEEK = {
+    pace: [['Two a week', 'Easy to keep. A good place to start.', [0, 3]], ['Three a week', 'A steady rhythm.', [0, 2, 4]], ['Four a week', 'For a week with more room.', [0, 1, 3, 5]]],
+    short: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+    made: { teach: ['Carousel', 'Your slides, from Module 18'], reel: ['Reel', 'Your Reel, from Module 19'], why: ['Carousel', 'Your why, from Module 02'], hooks: ['Voiceover', 'Your voiceover, from Module 20'] },
+    idea: 'One of your 20 ideas',
+    state: ['Ready', 'To make'],
+    priv: ['Not in your week', 'Your talking head from Module 21. It stays private until you want to post it.'],
+    prep: ['You keep 20 minutes on {day}. Get your week ready then.', 'Pick one sitting to get your week ready. Module 04 helps you find it.'],
+    file: ['A reminder on each post day', 'We make the file. You open it once. A reminder is only a nudge. This app posts nothing for you.'],
+    small: ['Get them ready in one sitting. Post them one at a time.', 'Missed a day? Post it the next day. Nothing is lost.', 'Next week: the same days, the next ideas.'],
+    later: [[45, 'm']]
+  };
+
   /* A post a module writes: [the headline over it, its name in My Content]. */
   var POST = { why: ['We wrote your why.', 'My why'], self: ['We made your strengths card.', 'What I bring'], model: ['We wrote your post.', 'Where I’ll work'], market: ['We wrote your research post.', 'Research day'], client: ['We wrote your post.', 'Who I help'], story: ['We wrote your founder story.', 'My founder story'], board: ['We wrote your post.', 'My look'], name: ['We wrote your naming post.', 'Help me pick a name'], web: ['We wrote your first voiceover.', 'My first voiceover'], inbox: ['We wrote your milestone post.', 'My latest milestone'], kit: ['We wrote your post.', 'My first design'], use: ['We made your post.', 'Product post'], ein: ['We wrote your voiceover.', 'EIN voiceover'] };
   var first = function (list) { return list.map(function (x) { return x[0]; }); };
@@ -603,7 +630,8 @@
     teach: first(IDEAS.slice(10, 15)),
     cut1: REEL.secs, cut2: REEL.secs, cut3: REEL.secs, say: REEL.say,
     opener: first(HOOKS.kinds), closer: first(HOOKS.close),
-    talkto: first(TALK.to), bring: TALK.bring };
+    talkto: first(TALK.to), bring: TALK.bring,
+    pace: first(WEEK.pace), wstart: DAYS };
 
   /* Module 23: the facial, in the order she uses it. `ml` is an example amount for one facial, never a rule:
      she sets her own with the slider. `id` is the library's category. */
@@ -654,6 +682,6 @@
     DIFF: DIFF, LEAVE: LEAVE, LOOKS: LOOKS, WORDS: WORDS, PICS: PICS,
     KIND: KIND, TESTS: TESTS, NAME: NAME, WEB: WEB, HELP: HELP, VOICE: VOICE, WAIT: WAIT,
     MAIL: MAIL, SAFE: SAFE, LOCK: LOCK, MILE: MILE, KIT: KIT, TYPE: TYPE, FONTS: FONTS, MAKES: MAKES,
-    APPS: APPS, BIO: BIO, DOING: DOING, PILLARS: PILLARS, FORMATS: FORMATS, IDEAS: IDEAS, IDEA: IDEA, EYE: EYE, FILM: FILM, TEACH: TEACH, REEL: REEL, HOOKS: HOOKS, TALK: TALK,
+    APPS: APPS, BIO: BIO, DOING: DOING, PILLARS: PILLARS, FORMATS: FORMATS, IDEAS: IDEAS, IDEA: IDEA, EYE: EYE, FILM: FILM, TEACH: TEACH, REEL: REEL, HOOKS: HOOKS, TALK: TALK, WEEK: WEEK,
     TOTAL: TOTAL, PLAY: PLAY, PICKS: PICKS, moduleAt: moduleAt, phaseOf: phaseOf };
 });

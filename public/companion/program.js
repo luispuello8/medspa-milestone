@@ -484,6 +484,9 @@
     toone: function (back) { tooneStep(back); },
     say20: function (back) { say20Step(back); },
     warm: function (back) { warmStep(back); },
+    pace: function (back) { paceStep(back); },
+    myweek: function (back) { myweekStep(back); },
+    stick: function (back) { stickStep(back); },
     /* Module 32: the EIN. */
     e1: function (back) { choose('biz', 'Have you set up your business with your state?', 'For example, as an LLC.', D.PICKS.biz, back); },
     sheet: function (back) {
@@ -1649,6 +1652,72 @@
       btn('Now record it', 'data-bp="next"'), false, back);
   }
 
+  /* ---------- Module 22: her first week of posts ----------
+     She taps how many posts a week she can keep, and the day she starts: both are picks (positions). The app lays
+     what she already made on those days first (her slides, her Reel, her why, her voiceover), then the ideas she
+     tapped in Module 16, then her other ideas. Her talking head of Module 21 was promised private, so it is never
+     put in her week. Nothing is typed, posted or scheduled. The reminder is a calendar file made on her device,
+     the way Module 04 makes one. */
+  function paceAt() { var n = D.PICKS.pace.indexOf(S().ans.pace); return n < 0 ? 0 : n; }
+  /* The day she starts: the one she tapped, or the day after her weekly time of Module 04, or Monday. */
+  function startAt() { var a = S().ans, n = D.DAYS.indexOf(a.wstart), prep = D.DAYS.indexOf(a.day); return n >= 0 ? n : prep >= 0 ? (prep + 1) % 7 : 1; }
+  function postDays() { var s = startAt(); return D.WEEK.pace[paceAt()][2].map(function (off) { return (s + off) % 7; }); }
+  /* Everything she could post, in order. */
+  function weekQueue() {
+    var s = S(), all = ideasOf(), out = [], used = {};
+    var made = function (id, line) { var m = D.WEEK.made[id]; out.push({ kind: m[0], line: line, from: m[1], ready: id === 'why' || chalDone(id) }); };
+    var idea = function (x) { if (!x || used[x.id]) return; used[x.id] = 1; out.push({ kind: x.format[0], line: x.line, from: D.WEEK.idea + ' · ' + D.PILLARS[x.pillar][0], ready: false }); };
+    if (s.done.indexOf('teach') >= 0) { made('teach', topicOf().line); used[D.PICKS.teach[teachAt()]] = 1; }
+    if (s.done.indexOf('reel') >= 0) made('reel', sayOf());
+    if (s.content.why) { made('why', all[0].line); used[all[0].id] = 1; }
+    if (s.done.indexOf('hooks') >= 0) made('hooks', openers()[openerAt()]);
+    many('top').forEach(function (id) { idea(all.find(function (x) { return x.id === id; })); });
+    all.filter(function (x) { return x.mine; }).forEach(idea);
+    all.forEach(idea);
+    return out;
+  }
+  function weekRows() { var list = weekQueue(); return postDays().map(function (d, k) { var p = list[k]; return { day: D.DAYS[d], kind: p.kind, line: p.line, from: p.from, ready: p.ready }; }); }
+  function weekText() {
+    return 'MY FIRST WEEK\n\n' + weekRows().map(function (r) { return r.day.toUpperCase() + ' · ' + r.kind + '\n' + r.line + '\n' + r.from + ' · ' + D.WEEK.state[r.ready ? 0 : 1]; }).join('\n\n');
+  }
+  /* A reminder on each of her post days, every week, as an all-day event. */
+  function weekFile() {
+    var days = postDays(), codes = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'], day = new Date(H().today() + 'T12:00:00');
+    for (var i = 0; i < 7 && days.indexOf(day.getDay()) < 0; i++) day.setDate(day.getDate() + 1);
+    var p2 = function (n) { return String(n).padStart(2, '0'); };
+    var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Medspa Milestone//Before You Are Ready//EN', 'BEGIN:VEVENT', 'UID:mm-my-post-days-' + stamp + '@medspamilestone.com', 'DTSTAMP:' + stamp,
+      'DTSTART;VALUE=DATE:' + day.getFullYear() + p2(day.getMonth() + 1) + p2(day.getDate()), 'RRULE:FREQ=WEEKLY;BYDAY=' + days.slice().sort(function (x, y) { return x - y; }).map(function (d) { return codes[d]; }).join(','),
+      'SUMMARY:Post day', 'DESCRIPTION:One post from my week. Small and steady.', 'TRANSP:TRANSPARENT', 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
+  }
+  function paceStep(back) {
+    var at = S().ans.pace ? paceAt() : -1;
+    page(backBar() + '<h1>How many can you keep?</h1><p class="bp-m">Think of a hard week. Could you still do it? Tap one.</p>' + D.WEEK.pace.map(function (p, k) {
+      return '<button type="button" class="bp-opt is-idea" data-bp="pick-answer" data-key="pace" data-val="' + p[0] + '" aria-pressed="' + (at === k) + '"><b>' + p[0] + '</b><small>' + p[1] + '</small></button>';
+    }).join(''), '', false, back);
+  }
+  function myweekStep(back, same) {
+    var rows = weekRows(), n = rows.length, start = startAt(), after = weekQueue().slice(n, n + n);
+    page(backBar() + '<h1>Your first week</h1><p class="bp-m">' + D.WEEK.pace[paceAt()][0] + '. What you already made goes first. Then your own ideas.</p>' +
+      '<div class="bp-card fl-card"><p class="bp-k">The day you start</p><div class="bp-chips is-wrap" role="group" aria-label="The day you start">' + D.DAYS.map(function (d, k) {
+        return '<button type="button" data-bp="wstart" data-val="' + d + '" aria-pressed="' + (start === k) + '" aria-label="' + d + '">' + D.WEEK.short[k] + '</button>';
+      }).join('') + '</div></div>' +
+      rows.map(function (r) { return '<div class="bp-card fl-card"><p class="bp-k">' + r.day + ' · ' + r.kind + '</p><p class="bp-say">' + esc(r.line) + '</p><p class="bp-m">' + r.from + ' <span class="bp-wkst' + (r.ready ? ' is-ready' : '') + '">' + D.WEEK.state[r.ready ? 0 : 1] + '</span></p></div>'; }).join('') +
+      '<button type="button" class="bp-ghost bp-gap" data-bp="copy-week">Copy my week</button>' +
+      (S().done.indexOf('talk') >= 0 ? '<div class="bp-card fl-card"><p class="bp-k">' + D.WEEK.priv[0] + '</p><p class="bp-m">' + D.WEEK.priv[1] + '</p></div>' : '') +
+      '<div class="bp-card fl-card"><p class="bp-k">The week after</p><p class="bp-m">Same days. Your next ideas are waiting.</p>' + after.map(function (p, k) { return '<div class="bp-ln"><span>' + (k + 1) + '</span><p>' + esc(p.line) + '</p></div>'; }).join('') + '</div>',
+      btn('Make it stick', 'data-bp="next"'), false, back, same);
+  }
+  function stickStep(back) {
+    var a = S().ans, days = postDays().map(function (d) { return D.DAYS[d]; }), list = days.slice(0, -1).join(', ') + ' and ' + days[days.length - 1];
+    page(backBar() + '<h1>Make it stick</h1><p class="bp-m">Your post days are ' + list + '.</p>' +
+      '<div class="bp-card fl-card"><p class="bp-k">Your sitting</p><p>' + (D.DAYS.indexOf(a.day) >= 0 ? D.WEEK.prep[0].replace('{day}', a.day) : D.WEEK.prep[1]) + '</p></div>' +
+      '<div class="bp-card fl-card"><p class="bp-k">' + D.WEEK.file[0] + '</p><p class="bp-m">' + D.WEEK.file[1] + '</p><button type="button" class="bp-ghost" data-bp="week-file">Add my post days to my calendar</button></div>' +
+      '<div class="bp-card fl-card"><p class="bp-k">Keep it small</p>' + todo(D.WEEK.small) + '</div>' +
+      '<div class="bp-card fl-card"><p class="bp-k">Your path uses it here</p>' + D.WEEK.later.map(pathRow).join('') + '</div>',
+      btn('Now get it ready', 'data-bp="next"'), false, back);
+  }
+
   /* ---------- the confidence challenge: her words, a place to practice, and her own camera ---------- */
   function challengeStep(back) {
     var l = D.LESSONS[cur], title = D.moduleAt(l.n)[1], photo = isPhoto(cur), clips = clipsOf(cur), done = chalDone(cur), name = H().firstName();
@@ -1675,6 +1744,7 @@
   function toolWord(m) { return m === 'voice' ? 'voice recorder' : 'camera'; }
   function midArt(m) {
     return m === 'voice' ? '<div class="bp-wave">' + new Array(10).join('<i></i>') + '</div>' :
+      m === 'week' ? '<svg class="bp-sil is-photo" width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="12" y="18" width="72" height="64" rx="8"/><path d="M12 36h72M30 10v14M66 10v14"/><circle cx="32" cy="52" r="3"/><circle cx="56" cy="52" r="3"/><circle cx="44" cy="68" r="3"/></svg>' :
       m === 'reel' ? '<svg class="bp-sil is-photo" width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="26" y="8" width="44" height="80" rx="8"/><path d="M35 20h5M45.5 20h5M56 20h5"/><path d="M42 40v18l15-9z"/></svg>' :
       m === 'slides' ? '<svg class="bp-sil is-photo" width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="12" y="14" width="50" height="66" rx="7"/><path d="M72 24h6a6 6 0 0 1 6 6v46a6 6 0 0 1-6 6H42"/><path d="M24 36h26M24 50h18"/></svg>' :
       m === 'list' ? '<svg class="bp-sil is-photo" width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M32 26h44M32 48h44M32 70h44"/><circle cx="17" cy="26" r="3"/><circle cx="17" cy="48" r="3"/><circle cx="17" cy="70" r="3"/></svg>' :
@@ -1689,7 +1759,7 @@
       var priv = q('#bp-priv'); if (priv) priv.textContent = 'Done on ' + niceDate(S().chal[cur].on) + '. ' + (D.DOING[cur] ? D.DOING[cur][4] : 'Keep the file. You’ll want it on Day 90.');
       return foot(btn(last ? 'Finish' : 'Keep going', 'data-bp="next"') + (photo ? '' : link(clips ? 'See the clips again' : 'Practice again', 'data-bp="practice"')));
     }
-    foot(btn('I did it', 'data-bp="chal-done"') + '<div class="bp-two">' + (cur === 'pillars' ? link('Copy my 20 ideas', 'data-bp="copy-ideas"') : cur === 'teach' ? link('Copy my slides', 'data-bp="copy-deck"') : cur === 'reel' ? link('Copy my cut list', 'data-bp="copy-cut"') : photo ? '' : link(clips ? 'Show me the clips' : 'Practice my lines', 'data-bp="practice"')) + link('I’ll do it later', 'data-bp="chal-later"') + '</div>');
+    foot(btn('I did it', 'data-bp="chal-done"') + '<div class="bp-two">' + (cur === 'pillars' ? link('Copy my 20 ideas', 'data-bp="copy-ideas"') : cur === 'teach' ? link('Copy my slides', 'data-bp="copy-deck"') : cur === 'reel' ? link('Copy my cut list', 'data-bp="copy-cut"') : cur === 'week' ? link('Copy my week', 'data-bp="copy-week"') : photo ? '' : link(clips ? 'Show me the clips' : 'Practice my lines', 'data-bp="practice"')) + link('I’ll do it later', 'data-bp="chal-later"') + '</div>');
   }
   function practice() {
     if (!lines.length) return;
@@ -1865,6 +1935,14 @@
       run(D.TALK.warm.map(function (x) { return x[0]; }), end, D.TALK.warm.map(function (x) { return x[1] * 4; }));
     },
     'copy-talk': function () { copy(talkLines().join('\n'), 'Your script is copied'); },
+    /* Module 22: the day she starts. A pick, drawn again where she stands. */
+    wstart: function (b) {
+      var v = b.dataset.val; if (D.DAYS.indexOf(v) < 0) return;
+      S().ans.wstart = v; keep(); myweekStep(false, true);
+      var again = q('[data-bp="wstart"][data-val="' + v + '"]'); if (again) again.focus({ preventScroll: true });
+    },
+    'copy-week': function () { copy(weekText(), 'Your week is copied'); },
+    'week-file': function () { H().saveFile(weekFile(), 'text/calendar', 'my-post-days.ics'); H().toast('Open the file to add it to your calendar.'); },
     /* Module 15: her profile. Her own bio is kept only when she rewrites it. Her picture is drawn here, on her device. */
     'bio-fresh': function () { delete S().ans.bio; keep(); bioStep(false, true); },
     'copy-bio': function () { copy(bioOf(), 'Bio copied'); },
