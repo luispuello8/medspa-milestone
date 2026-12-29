@@ -14,34 +14,35 @@
 <meta property="og:image:alt" content="Luis Puello, founder of Medspa Milestone">
 <meta property="og:url" content="https://medspamilestone.com/luis">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="/luis-files/home.css?v=1">
+<link rel="stylesheet" href="/luis-files/home.css?v=2">
 <script src="/mm-analytics.js?v=3" data-site="0af066f7-8ec1-4a0a-946f-abbe90c6469d" defer></script>
 <script src="/build-info.js?v=1" defer></script>
-<script src="/luis-files/fit-call.js?v=7" defer></script>
+<script src="/luis-files/fit-call.js?v=8" defer></script>
 <script src="/luis-files/home.js?v=1" defer></script>
 </head>
 <body>
 <header class="bar wrap">
 <div class="brand"><svg viewBox="0 0 45 46" aria-hidden="true"><path d="M4 36C0 12 18 4 29 6" stroke="#c29a64"/><path d="M5 38h9v-6h8v-6h8v-6h11" stroke-width="2.5"/><path fill="#b47c45" stroke="none" d="M34 18c-8-4 1-10 2-16 7 9 8 14 1 16 2-3 0-6-1-8-1 3-4 5-2 8Z"/></svg>Medspa Milestone</div>
 
+<nav aria-label="Site"><a href="/guides" data-track="home-blog-top">Blog</a><a href="/start" data-track="home-app-top">The app</a></nav>
 <span class="series">Before You’re Ready</span>
 </header>
 <main>
-<section class="hero" aria-labelledby="headline">
+<section class="hero hero-c" aria-labelledby="headline">
   <figure class="portrait"><img src="/luis-files/luis-profile.webp" width="1122" height="1402" fetchpriority="high" alt="Luis Puello wearing glasses and a navy suit"></figure>
-  <p class="kicker">Estheticians, injectors, RNs &amp; NPs</p>
-  <h1 id="headline">Opening <em>your own spa?</em></h1>
-  <p class="lede">I’m Luis Puello. Bring me a question about rent, pricing or your first post. We’ll pick one step you can take this week.</p>
-  <a class="cta" id="book-call" href="https://calendly.com/medspamilestone-info/30min" aria-expanded="false" aria-controls="fit-call"><span>Book my free 15-minute call</span></a>
+  <p class="kicker">For estheticians, injectors, RNs &amp; NPs</p>
+  <h1 id="headline">Opening a medspa? <em>Let’s talk it through.</em></h1>
+  <p class="lede">I’m Luis Puello. On your free call, we’ll work back from your opening date and pick <strong>one thing to tackle this week.</strong></p>
+  <a class="cta" id="book-call" href="https://calendly.com/medspamilestone-info/30min" aria-expanded="false" aria-haspopup="dialog" aria-controls="fit-call"><span>Book my free 15-minute call</span></a>
   <p class="small">After our call · <a href="#inside" class="peek">16-page PDF kit to keep</a><br>+ 3 free days in the app. No card required.</p>
 </section>
-<div id="fit-call" role="region" aria-labelledby="schedule-heading" hidden>
+<dialog id="fit-call" aria-labelledby="schedule-heading"><div class="book-sheet">
   <div class="calendar-top"><h2 tabindex="-1" id="schedule-heading">Let’s find a time</h2>
   <button type="button" id="hide-schedule" aria-label="Close scheduling">×</button></div>
   <p role="status" id="schedule-status">Send me two times that work for you and your time zone.</p>
   <div hidden id="schedule" data-calendly-url="https://calendly.com/medspamilestone-info/30min"></div>
   <div class="fail-links" hidden><a href="https://calendly.com/medspamilestone-info/30min" target="_blank" rel="noopener">Open Calendly directly ↗</a><a id="request-time" data-track="fit-email" href="mailto:support@medspamilestone.com?subject=Free%2015-minute%20fit%20call&amp;body=Hi%20Luis%2C%20I%27d%20like%20to%20schedule%20a%20fit%20call.%20My%20time%20zone%20is%20____.%20Two%20times%20that%20work%20are%20____%20and%20____.">Email Luis to request a time</a></div>
-</div>
+</div></dialog>
 
 <section id="thanks" class="wrap" aria-labelledby="thanks-heading" hidden>
   <div class="welcome">

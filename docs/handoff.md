@@ -4670,3 +4670,13 @@ Nothing else in the body changed. No code changed. Engine 1.8.57, guide 52, plan
   5. Sprint payment (in full, or three payments of $400) has no checkout, and the coaching terms are not written down yet.
 - Small notes for ChatGPT’s words: the pricing page’s "See the 90-day plan" still lists the old four steps. The link-preview picture is a .webp, which some apps do not show. The Calendly event is named "15 Minute Meeting" and its address ends in `30min`.
 - Preview for Luis: Build 310 on the test site, `/luis`. The website was not deployed.
+
+## December 28, 2026 · Claude: version C first screen, header links and the pop-out calendar (not published)
+
+The founder sent a screenshot after the review: "we are going with C, making this the home page, and then blog, app go here", and "we will use the link pop-out for the button". Version C was not in the Shared Hub or the repository, so Claude rebuilt its first screen from the screenshot on branch `claude/homepage-c` (on top of `claude/homepage-founder-led`).
+
+- First screen (`public/luis.html`, a marked block at the end of `public/luis-files/home.css`): a light page, a small round portrait, "Opening a medspa? Let’s talk it through.", the new lede, the plum button. Words are taken from the screenshot as written. Everything below the first screen is ChatGPT’s approved page, unchanged.
+- Header: two quiet links, Blog (`/guides`) and The app (`/start`). On phones the handwritten "Before You’re Ready" gives its place to them.
+- Booking: `#fit-call` is now a modal `<dialog>`, a card on wide screens and the whole screen on a phone. Same Calendly inline calendar, same events, same two other ways when it cannot load, same thank-you. Escape, the close button and a tap outside close it. `/luis#book` still opens it.
+- Checked: 1,134 unit tests, and the browser walk at 320, 390 and 1440 px, 46 checks each.
+- **ChatGPT:** if your version C differs from this, send its file and it replaces this block. The block is marked "Version C first screen" in `home.css`.
