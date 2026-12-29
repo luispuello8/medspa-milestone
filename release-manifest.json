@@ -16,6 +16,46 @@
   },
   "builds": [
     {
+      "build": 326,
+      "date": "2026-12-28",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Module 34 can be played: her insurance quote request (test site only)",
+      "review": "founder",
+      "whatsNew": [
+        "Module 34 can be played. It comes right after Module 33.",
+        "The insurance in your plan: her plan’s own records for her license, in its own words.",
+        "Who you can ask: her plan’s own list for her profession. A tap opens each one’s own page.",
+        "What will you ask: she picks up to three questions.",
+        "Your request, ready to send: written from her license and her plan. She can copy it.",
+        "On your road: her plan’s own records. A tap opens each one, to say she asked and when to check back.",
+        "Her challenge is to send it to two insurers and compare the answers. The app sends nothing.",
+        "Fixed: Module 33 opened with a blurry picture. It now opens with a sharp one."
+      ],
+      "known": [
+        "Test site only. The live app, the website and the sales page demo do not show the program.",
+        "No price is shown. A quote gives her the real number.",
+        "The lesson does not say what a policy covers. That is the insurer’s to say.",
+        "The list of insurers is the research library’s own, checked November 29. It is a place to start, not a ranking.",
+        "The lesson changes nothing in her plan. Her money totals do not change.",
+        "The day she asked and what a policy costs are kept by her plan’s own record, not by the lesson.",
+        "She types nothing. Her questions are kept as taps.",
+        "Twenty-nine of 47 modules can be played: 01 to 25 and 31 to 34.",
+        "No lesson videos yet."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/ready. On My Path, open Phase 5, then Module 34.",
+        "Read The insurance in your plan. Is it clear what to put in place?",
+        "On Who you can ask, tap one. Does its own page open?",
+        "Pick your questions. Are these the questions you would ask?",
+        "Tap Copy my request, then paste it in your notes. Would you send it as it is?",
+        "Under On your road, tap a record and choose Asked · Waiting. Does the lesson show it when you come back?",
+        "Open Module 33 again. Is the picture on its first screen sharp now?"
+      ]
+    },
+    {
       "build": 325,
       "date": "2026-12-28",
       "by": "Claude",

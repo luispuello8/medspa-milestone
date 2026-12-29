@@ -502,6 +502,10 @@
     bankask: function (back) { bankaskStep(back); },
     nums: function (back) { choose('nums', 'Where will your numbers live?', 'Pick one. You can change it later.', D.PICKS.nums, back); },
     routine: function (back) { routineStep(back); },
+    inswhat: function (back) { inswhatStep(back); },
+    inswho: function (back) { inswhoStep(back); },
+    insqs: function (back) { insqsStep(back); },
+    insask: function (back) { insaskStep(back); },
     /* Module 32: the EIN. */
     e1: function (back) { choose('biz', 'Have you set up your business with your state?', 'For example, as an LLC.', D.PICKS.biz, back); },
     sheet: function (back) {
@@ -983,7 +987,7 @@
     sheetTimer = w.setInterval(function () {
       if (sheet && sheet.isConnected) return;
       w.clearInterval(sheetTimer);
-      var again = alive() ? { ideas: ideasStep, addr: addrStep, lock: lockStep, regsay: regsayStep, bankask: bankaskStep }[flow()[idx]] : null;
+      var again = alive() ? { ideas: ideasStep, addr: addrStep, lock: lockStep, regsay: regsayStep, bankask: bankaskStep, insask: insaskStep }[flow()[idx]] : null;
       if (again) again(false, true);
     }, 300);
   }
@@ -1996,6 +2000,86 @@
       btn('Now start it', 'data-bp="next"'), false, back);
   }
 
+  /* ---------- Module 34: her first insurance quotes ----------
+     What to put in place is her plan's own list for her license: its records marked as insurance, with their
+     own notes. The wait, what comes first and the Money line are the plan's own words. Who she can ask is the
+     plan's own list for her profession, each with its own words, its own page and the day it was checked. Her
+     questions are picks (positions), and her request is made from her license and her plan's records. The day
+     she asked, what the insurer wants and what a policy costs a year are kept by the plan's own record sheet,
+     opened from her road: the lesson keeps no copy. Nothing is priced, nothing is typed, nothing is sent, and
+     the lesson writes nothing to her plan but her picks. */
+  /* Her plan's insurance records, without any she set aside: [{ id, title, note, done }]. */
+  function insList() {
+    var g; try { g = H().guide(); } catch (e) { return []; }
+    return (g.comply || []).filter(function (c) { var t = task(c.id); return !!c.insurance && !(t && t.skipped); }).map(function (c) { return { id: c.id, title: curl(c.title), note: curl(c.note), done: isDone(c.id) }; });
+  }
+  /* Who her plan says she can ask: the insurers for her profession, in the plan's order, with their own pages. */
+  function insWho() {
+    var g; try { g = H().guide(); } catch (e) { return []; }
+    return (g.insurers || []).filter(function (i) { return !!i && !!i.name && /^https:\/\//.test(i.url || ''); });
+  }
+  /* The plan's own words around those records: the wait, what it puts before them, and its Money line. */
+  function insPlan() {
+    var list = insList(), all = H().knowledge.compliance || [], seen = {}, before = [], money = '';
+    var def = all.find(function (c) { return list.length && c.id === list[0].id && c.wait; }) || all.find(function (c) { return c.insurance && c.wait; });
+    list.forEach(function (x) {
+      var t = task(x.id) || {};
+      (t.before || []).forEach(function (b) { if (b && b.title && !seen[b.id]) { seen[b.id] = 1; before.push(b); } });
+      if (!money && t.money && t.money[0]) money = curl(t.money[0].label);
+    });
+    return { wait: curl(def && def.wait ? def.wait.note : ''), before: before, money: money };
+  }
+  function insAsks() { var list = many('iq').filter(function (x) { return D.INS.asks.indexOf(x) >= 0; }); return list.length ? list : D.INS.asks.slice(0, 1); }
+  /* Her first line: her license as her plan has it, and the records her plan lists, in her plan's words. */
+  function insHello() {
+    var n = D.INS, pro = licensed() ? A('pro').toLowerCase() : '', what = insList().map(function (x) { return lower(x.title); });
+    var all = what.length > 2 ? what.slice(0, -1).join(', ') + ' and ' + what[what.length - 1] : what.join(' and ');
+    return (pro ? n.hello[0].replace('{a}', /^[aeiou]/.test(pro) ? 'an' : 'a').replace('{role}', pro) : n.hello[1]) + ' ' + n.want[0].replace('{what}', function () { return all || n.want[1]; });
+  }
+  function insRows() { return [['Your request', insHello()]].concat(insAsks().map(function (x, k) { return [k ? 'And' : 'You ask', x]; }), [['Your last line', D.INS.bye + '.']]); }
+  function insText() { var name = H().firstName(); return insHello() + '\n\n' + insAsks().join('\n') + '\n\n' + D.INS.bye + (name ? ',\n' + name : '.'); }
+  /* One of her plan's insurance records, as a row: where it stands in the plan's own words, and open to tap. */
+  function insRow(id) {
+    var t = task(id), can = planCan(id), lab = function (k) { var s = ((t && t.stand) || []).find(function (x) { return x.id === k; }); return s ? curl(s.label) : ''; };
+    var at = !t ? '' : t.state === 'done' ? '✓ ' + (lab('done') || 'Done') : t.state === 'waiting' && lab('wait') ? lab('wait') + (can ? ' ›' : '') : can ? 'Open ›' : 'On your road';
+    var inner = '<b>' + esc(curl(t ? t.title : '')) + '</b><span>' + esc(at) + '</span>';
+    return can ? '<button type="button" class="bp-idea" data-bp="plan-step" data-id="' + esc(id) + '">' + inner + '</button>' : '<div class="bp-idea">' + inner + '</div>';
+  }
+  function inswhatStep(back) {
+    var n = D.INS, list = insList(), p = insPlan();
+    page(backBar() + '<h1>The insurance in your plan.</h1><p class="bp-m">' + esc(p.wait) + '</p>' +
+      (list.length ? '<div class="bp-card fl-card"><p class="bp-k">' + n.keep + '</p>' + list.map(function (x, k) {
+        return '<div class="bp-ln"><span>' + (x.done ? '✓' : k + 1) + '</span><p><b>' + esc(x.title) + '</b><small>' + esc(x.note) + '</small></p></div>';
+      }).join('') + '</div>' : '<div class="bp-card fl-card"><p class="bp-m">' + n.none + '</p></div>') +
+      (p.before.length ? '<div class="bp-card fl-card"><p class="bp-k">' + n.first + '</p>' + p.before.map(function (x) { return (x.done ? ticks : todo)([curl(x.title)]); }).join('') + '</div>' : '') +
+      (p.money ? '<div class="bp-card fl-card"><p class="bp-k">' + n.goes[0] + '</p><p>' + esc(p.money) + '</p><p class="bp-m">' + n.goes[1] + '</p></div>' : ''),
+      btn('Next', 'data-bp="next"'), false, back);
+  }
+  function inswhoStep(back) {
+    var n = D.INS, who = insWho();
+    page(backBar() + '<h1>Who you can ask.</h1><p class="bp-m">' + (who.length ? n.lead + ' ' + n.two[who.length > 1 ? 0 : 1] : n.nolist) + '</p>' + who.map(function (i) {
+      return '<a class="bp-row fl-card" href="' + esc(i.url) + '" target="_blank" rel="noopener noreferrer"><span><b>' + esc(curl(i.name)) + '</b><small>' + esc(curl(i.statement)) + (i.checkedOn ? ' Checked ' + niceDate(i.checkedOn) + '.' : '') + '</small></span><span aria-hidden="true">›</span></a>';
+    }).join('') + '<p class="bp-m bp-center">' + n.theirs + '</p>', btn('Next', 'data-bp="next"'), false, back);
+  }
+  function insqsStep(back) {
+    var mine = many('iq').filter(function (x) { return D.INS.asks.indexOf(x) >= 0; });
+    page(backBar() + '<h1>What will you ask?</h1><p class="bp-m">Pick up to three. One is enough.</p>' + D.INS.asks.map(function (x) {
+      return '<button type="button" class="bp-opt" data-bp="pick-many" data-key="iq" data-val="' + esc(x) + '" aria-pressed="' + (mine.indexOf(x) >= 0) + '">' + x + '</button>';
+    }).join(''), btn('See my request', 'data-bp="next" id="bp-many"', !mine.length), false, back);
+  }
+  function insaskStep(back, same) {
+    var n = D.INS, a = S().ans, list = insList().filter(function (x) { return !!task(x.id); }), open = list.filter(function (x) { return planCan(x.id); })[0], t = open ? task(open.id) : null;
+    var lab = function (k) { var s = ((t && t.stand) || []).find(function (x) { return x.id === k; }); return s ? esc(curl(s.label)) : ''; };
+    var svc = S().done.indexOf('lic') >= 0 && D.ASK_ABOUT.indexOf(a.svc) >= 0 ? a.svc.replace(/^[A-Z](?![A-Z])/, function (c) { return c.toLowerCase(); }) : '';
+    page(backBar() + '<h1>Your request, ready to send.</h1><p class="bp-m">Send the same words to each one. Then you can compare.</p>' +
+      '<div class="bp-card fl-card">' + insRows().map(function (r) { return scriptRow(r[0], r[1]); }).join('') + '<button type="button" class="bp-ghost bp-gap" data-bp="copy-ins">Copy my request</button></div>' +
+      (svc ? '<div class="bp-card fl-card"><p class="bp-k">' + n.board[0] + '</p><p class="bp-m">' + n.board[1].replace('{svc}', function () { return esc(svc); }) + '</p></div>' : '') +
+      (list.length ? '<div class="bp-card fl-card"><h3>On your road</h3><p class="bp-m">' + n.road[list.length > 1 ? 1 : 0] + '</p>' + list.map(function (x) { return insRow(x.id); }).join('') +
+        (lab('wait') && lab('done') ? '<p class="bp-m bp-gap">' + n.road[2].replace('{wait}', function () { return lab('wait'); }) + ' ' + n.road[3].replace('{done}', function () { return lab('done'); }) + '</p>' : '') + '</div>' : '') +
+      '<div class="bp-card fl-card"><p class="bp-k">Your path uses it here</p>' + n.later.map(pathRow).join('') + '</div>',
+      btn('Now send it', 'data-bp="next"'), false, back, same);
+  }
+
   /* ---------- the confidence challenge: her words, a place to practice, and her own camera ---------- */
   function challengeStep(back) {
     var l = D.LESSONS[cur], title = D.moduleAt(l.n)[1], photo = isPhoto(cur), clips = clipsOf(cur), done = chalDone(cur), name = H().firstName();
@@ -2242,6 +2326,8 @@
     },
     /* Module 33: her questions for the bank, on her own phone. */
     'copy-bank': function () { copy(bankText(), 'Your questions are copied'); },
+    /* Module 34: her quote request, on her own phone. */
+    'copy-ins': function () { copy(insText(), 'Your request is copied'); },
     /* Module 15: her profile. Her own bio is kept only when she rewrites it. Her picture is drawn here, on her device. */
     'bio-fresh': function () { delete S().ans.bio; keep(); bioStep(false, true); },
     'copy-bio': function () { copy(bioOf(), 'Bio copied'); },

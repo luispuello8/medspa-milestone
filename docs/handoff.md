@@ -5561,3 +5561,45 @@ The founder’s word of December 28 still stands: "after this work on the applic
 **Next.** Module 34, Insurance and risk management, with its challenge "Request and compare quotes": the plan’s own insurance steps and its list of insurers are there to build on. Modules 26 to 30 wait for Luis’s word on how a program founder picks her services.
 
 **Not to be promoted.** Test only.
+
+## Build 326 · Claude: Module 34 can be played, her insurance quote request (test site only)
+
+The founder’s word of December 28 still stands: "after this work on the application", with "yeah keep building it". Engine 1.8.63, guide 56, library 20 and plan format 20 are unchanged.
+
+**Why Module 34.** Modules 26 to 30 still wait for a word from Luis (see Builds 323 and 324). Module 34 stands alone, and Build 325 named it as next.
+
+**First, a fix to Build 325.** Module 33 opened with `money/business.webp`, which is a 112 by 62 thumbnail made for the Money door. Stretched across a phone it was blurry, and I shipped it without looking at that one screen. It now opens with `candle-01/illustrations/education.webp` (the open notebook), which is sharp and fits a weekly money routine. A new test reads every lesson picture and holds it to at least 320 px each way, so this cannot ship again.
+
+**Module 34, Insurance and risk management (`ins`).** Its challenge is "Request and compare quotes". A page about insurance would be ours to get right, and it would read like advice. Her plan already holds the true part: the insurance records for her license with their own notes, the wait in the insurer’s hands, the insurers the research found for her profession, and a record sheet that keeps the day she asked and what a policy costs. So the lesson is those, her own questions, and a request she can send.
+
+- **The insurance in your plan** (`inswhatStep`). On top, the plan’s own sentence about the wait: "Insurers quote and approve in their own time. Ask how long when you apply." Then "Your plan keeps these on file": her plan’s own records marked as insurance, each with its own note. A nurse practitioner sees "Malpractice insurance" and "Business liability insurance"; an esthetician sees "Professional liability insurance" and "Business liability insurance". A record she put on file shows a tick. "Your plan puts this first" is what the plan’s own record lists before it ("Register the business"). "Where the cost goes" names the plan’s own Money line ("Business and professional insurance"), with no amount.
+- **Who you can ask** (`inswhoStep`). Her plan’s own list for her profession (`guide.insurers`): each one’s name, its own sentence from the library, the day it was checked, and its own page, which opens apart from the app. The line on top is the app’s own line over the same list ("Places that say they cover your profession."), with the guide’s own "Ask two of these for a quote." Under it: "Their own answer is the one that counts. This list is a place to start, not a ranking."
+- **What will you ask?** (`insqsStep`). Eight questions in her own voice (`INS.asks`). She taps up to three. The first is the plan’s own note, the second is what its record asks her for, the third is what its wait says to ask, the fifth is the plan’s note about a landlord.
+- **Your request, ready to send** (`insaskStep`, `insRows()`, `insText()`). Her first line is made from her license as her plan has it and from the records her plan lists: "Hello, I am a nurse practitioner planning an aesthetic practice. Could you send me a quote for malpractice insurance and business liability insurance?" Then her questions, and "Thank you". "Copy my request" puts it on her own phone’s clipboard, with her first name under it. Then "On your road": the plan’s own records. A tap opens the plan’s own sheet above the lesson, as in Modules 13, 31 and 33. Then where her path uses it (Modules 36 and 38).
+- **The challenge** is something she does, like Modules 24 and 33 (`DOING.ins`): send the request to two insurers, then put the answers side by side. No camera. It shows in My Content as "Quotes · Module 34". Quotes take days, and the screen says she can tap "I’ll do it later".
+
+**She is asked once.** Her license is the one in her plan. A founder who wrote to her board in Module 05 gets one card, "From Module 05": "You wrote to your board about microneedling. If they answered, keep the reply with your request. An insurer may ask about it." Module 05 told her the same thing then. Nobody else sees that card.
+
+**The insurer’s answer lives in her plan, not in the lesson.** The plan’s own record already has "Asked · Waiting" with a day to check back and a note for what they asked for, and "On file" with a renewal date, "Add what it costs a year" (which goes to Money) and a note for the policy number. So the lesson keeps no copy and says where each goes, using the plan’s own words for the two states. A test holds that the record still has those states and that field; the walk does both in a real browser.
+
+**No fact of its own.** The lesson’s own words name no insurer, show no price, promise no cover and rank nothing. It does not explain kinds of policy. The insurers on screen are the library’s entries as they are (name, sentence, page, day checked), the same list the app shows on its insurance records. Tests hold this, with every insurer’s name checked against the lesson’s words.
+
+**One kind of link.** An insurer’s own page from her plan’s list: https only, opened apart from the app, `rel="noopener noreferrer"`. The lesson holds no address of its own (a test holds that).
+
+**It writes nothing to her plan.** No engine call. The guard test that counts every plan write in the program still counts nine. Her money totals and her decisions are as they were (the walk holds that). A record moves only when she moves it in the plan’s own sheet.
+
+**Held to the rules.** Nothing is typed, nothing is sent, no recording by the app. No "must", no "required", no em dashes. Straight apostrophes in the plan’s words are shown curled, nothing else is changed in them.
+
+**Saved data.** Three new tapped picks, all positions: `iq1` to `iq3` (in `INS.asks`). The list may only grow at the end. No typed words, no new field type. The count against the engine’s cap of 96 picks is now 66 pick names plus up to 10 starting answers: 76. The note in Build 325 stands: raising the cap is the founder’s to approve, before it is needed.
+
+**No new look.** The numbered rows are those of Module 33, the link rows those of Module 05, the script rows those of Module 20, the road rows those of Module 31.
+
+**The order.** `ORDER` is now 01 to 25, then 31, 32, 33, 34. A phone that had finished Module 33 is offered Module 34 next.
+
+**For ChatGPT (words, pictures, research).** The words are in `public/companion/program-data.js`: `INS` (the eight questions, her first line, the small lines), `DOING.ins`, and the lesson entry with its `HOW`, `DONE` and `MADE` lines. Reword in place freely. Keep `INS.asks` in order (her plan keeps the position), and keep `{a}`, `{role}`, `{what}`, `{svc}`, `{wait}` and `{done}`. Please keep it free of insurer names, prices and words about what a policy covers: tests hold that. The words about each record and each insurer are not here: they are the library’s. Two pictures are stand-ins from art we already have, chosen by me: the notebook for Module 33 and the cabinet (`items/storage.webp`) for Module 34. If you have one for either lesson, send it through the Shared Hub, 320 px or more each way. Research: the insurer entries say "Checked Nov 29" on this screen; when you check them again, the date follows on its own.
+
+**Files.** Changed: `public/companion/program-data.js`, `program.js`, `public/companion.html` (three cache numbers), `release-manifest.json`, `tests/program-303.test.mjs` (32 tests: Module 34, and the picture floor), `tests/browser/program-303.cjs` (a twenty-first walk, U, for Module 34; walk B marks Module 34 done; walk T now ends with Today offering Module 34).
+
+**Next.** Module 35, Home studios, suites and commercial spaces, with its challenge "Document a room evaluation": the plan’s own space decision and its tour steps are there to build on, and Module 06 already asked her where she pictures working. Modules 26 to 30 wait for Luis’s word on how a program founder picks her services.
+
+**Not to be promoted.** Test only.
