@@ -4682,3 +4682,15 @@ ChatGPT put version C ("Invitation") in the Shared Hub at 7:31 PM (02 Handoffs, 
 - Checked: the page’s words are the same as `Medspa-Homepage-C.html`, line for line. 1,134 unit tests, release, parts and guides checks. The browser walk at 320, 375, 390, 768 and 1440 px, 46 checks each. At 390 the real Calendly calendar loaded inside the page ("15 Minute Meeting", 15 min). No appointment was made.
 - Still missing before the page’s promises are true: the same five items as in the entry above (PDF delivery, the three-day pass, the modules on the app address, the Sprint’s printed checklist and templates, Sprint checkout and written coaching terms).
 - Preview for Luis: Build 312 on the test site, `/luis`. The website was not deployed.
+
+## December 29, 2026 · Claude: the homepage, the top bar and Blogs 009 and 010 go to the website
+
+**Approval.** Luis, December 29, 2026: "approve", to the question "publish to the live website, medspamilestone.com: your page as the home page with Blog, App and Pricing at the top, and the two new blog posts?"
+
+- The homepage: ChatGPT's version C (the two entries above). `/` and `/index.html` go to `/luis` and keep `?src=`. `/start` stays the app page.
+- One top bar (test Build 340): Blog, App and Pricing on the homepage, the app page, the pricing page and the blog. Every logo goes to `/luis`. "Guides" now says "Blog". On a phone only the homepage shows the three links at the top; the other pages keep them in the footer.
+- Blogs 009 `llc-ein-bank-account-which-comes-first` and 010 `how-many-services-on-your-first-menu`, approved (test Build 342). Guide files only, copied from tag `test-build-342`. 009 opens December 29 at 9 PM Eastern, 010 on December 30 at 9 PM Eastern.
+- Not carried: anything else from the test branch. The app, the engine and the 90-day program are not part of this.
+- Checked on this branch: 1,141 unit tests, release, parts and guides checks, the blog walk for all ten posts, the app-page walk at 320, 375, 430, 820 and 1280 px, the pricing walk, and the four top bars at 320, 375, 768 and 1280 px.
+- Still open, and Luis knows: nothing sends the 16-page PDF or opens the three free days by itself; no real test booking has been made; Sprint payment has no checkout and the coaching terms are not written down.
+- One date to watch: Blog 009's line about the IRS online tool is true until January 4, 2027, 6 a.m. Eastern. Take the line out after that.
