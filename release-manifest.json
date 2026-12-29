@@ -16,6 +16,39 @@
   },
   "builds": [
     {
+      "build": 311,
+      "date": "2026-12-28",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Homepage version C for review: the light first screen, Blog and The app in the header, and the call button opens the calendar as a pop-out (test site, the website is not changed)",
+      "review": "founder",
+      "whatsNew": [
+        "The first screen of /luis is version C: a light page, a small round photo, and the plum call button.",
+        "The headline reads: Opening a medspa? Let’s talk it through.",
+        "The header has two links: Blog and The app.",
+        "The call button opens the calendar as a pop-out. On a phone it fills the screen.",
+        "Close it with the X, or tap outside it on a wide screen. The page behind stays where it was."
+      ],
+      "known": [
+        "Preview only. The website was not published.",
+        "Version C was rebuilt from a screenshot. Only its first screen was shown, so the rest of the page is the approved page from Build 310.",
+        "On a phone the handwritten Before You’re Ready in the header gives its place to the two links.",
+        "On a first visit Calendly shows its own cookie box over the lower dates until it is closed.",
+        "The open items from Build 310 stand: the PDF after a call, the three-day pass, the 47 modules, the Sprint checkout and terms.",
+        "No real booking was made.",
+        "The app, its engine and the 90-day program are unchanged. The program’s next build is 312."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/luis. Is the first screen the version C you picked?",
+        "Tap Blog, come back, then tap The app. Do both go where you expect?",
+        "Tap Book my free 15-minute call. Does the calendar pop out over the page? Picking a time makes a real appointment.",
+        "Close it with the X. Are you back where you were?",
+        "Scroll to the bottom and tap the last call button. Does the same pop-out open?"
+      ]
+    },
+    {
       "build": 310,
       "date": "2026-12-28",
       "by": "Claude",

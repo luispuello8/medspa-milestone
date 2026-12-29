@@ -1,5 +1,7 @@
 // Only shown after a confirmed booking in the embedded Calendly frame.
 function showThankYou() {
+  const sheet = document.getElementById('fit-call');
+  if (sheet.open) sheet.close();
   document.querySelectorAll('.hero, #fit-call, #inside, .kitEnd, .tour, .end, .offer, .answers, [data-book], .note').forEach(el => { el.hidden = true; });
   document.getElementById('thanks').hidden = false;
   document.getElementById('preview-label').textContent = 'Before our call';
@@ -85,17 +87,17 @@ function showThankYou() {
   }
   function toggle(open) {
     trigger.setAttribute('aria-expanded', String(open));
-    region.hidden = !open;
-    if (!open) { opener.focus(); return; }
+    // The calendar is a pop-out over the page: a modal dialog, so the page behind it stays still.
+    if (!open) { if (region.open) region.close(); return; }
+    if (!region.open) region.showModal();
     showCalendar();
     heading.focus({preventScroll:true});
-    region.scrollIntoView({block:'start'});
   }
   let opener = trigger;
   function openCalendar(event) {
     event.preventDefault();
     opener = event.currentTarget;
-    if (region.hidden && !confirmed) track('fit-open');
+    if (!region.open && !confirmed) track('fit-open');
     toggle(true);
   }
   document.querySelectorAll('#book-call, [data-book]').forEach(link => {
@@ -106,6 +108,8 @@ function showThankYou() {
     toggle(true);
   }
   close.addEventListener('click', function () { toggle(false); });
+  region.addEventListener('close', function () { trigger.setAttribute('aria-expanded', 'false'); if (!confirmed) opener.focus({preventScroll:true}); });
+  region.addEventListener('click', function (e) { if (e.target === region) toggle(false); });
   region.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle(false); });
 })();
 

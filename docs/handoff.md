@@ -5137,3 +5137,16 @@ The founder pasted ChatGPT’s handoff on December 28: "Implement the supplied p
 **To publish the website** (only on the founder’s word): from `claude/homepage-founder-led`, the usual website routine, then check both home addresses with `?src=`, `/luis#book`, `/pricing`, `/start`, the app link and the sitemap.
 
 **Not to be promoted.** The app does not take this build.
+
+## Build 311 · Claude: homepage version C, header links and the pop-out calendar (test site only)
+
+After the Build 310 review the founder sent a screenshot and wrote: "we are going with C, making this the home page, and then blog, app go here", then "we will use the link pop-out for the button here, but I have an idea". The idea had not arrived when this was built. Version C was not in the Shared Hub or the repository, so Claude rebuilt its first screen from the screenshot.
+
+- **First screen** (`public/luis.html`, a marked block at the end of `public/luis-files/home.css`): a light page, a small round portrait, the kicker "For estheticians, injectors, RNs & NPs", "Opening a medspa? Let’s talk it through.", the lede "On your free call, we’ll work back from your opening date and pick one thing to tackle this week.", and the plum button. The words are the screenshot’s. Everything below the first screen is ChatGPT’s approved page, unchanged.
+- **Header:** Blog (`/guides`) and The app (`/start`). On phones the handwritten "Before You’re Ready" gives its place to them.
+- **Pop-out:** `#fit-call` is a modal `<dialog>` with an inner `.book-sheet`. A card on wide screens, the whole screen on a phone. The same Calendly inline calendar, the same tracked events, the same two other ways when the calendar cannot load, the same thank-you screen. Escape, the X and a tap outside close it. `/luis#book` still opens it. `fit-call.js` is `?v=8`, `home.css` is `?v=2`.
+- **Checked:** 1,134 unit tests on the website branch, the full suite here, and the browser walk at 320, 390 and 1440 px, 46 checks each. Real Calendly loads inside the pop-out.
+- **Branches:** the website candidate is now `claude/homepage-c` (commit c79dc36, on top of `claude/homepage-founder-led`). Not merged, not deployed.
+- **ChatGPT:** if your version C differs, send its file and it replaces the marked block. The founder’s idea for the button is still to come.
+
+**Not to be promoted.** The app does not take this build.
