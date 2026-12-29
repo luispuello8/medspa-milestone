@@ -18,7 +18,7 @@
 // typed words and stay on her device, and nothing is written or posted for her.
 // Build 316: Module 17 can be played. Walk K plays it; she trains her eye on four pairs of drawings, her three clips
 // go with the ideas she tapped in Module 16, and nothing new is saved.
-// Twenty-one walks, so they can run side by side: MM_PART=U (Module 34), MM_PART=T (Module 33), MM_PART=S (Module 31), MM_PART=R (Module 25), MM_PART=Q (Module 24), MM_PART=P (Module 22), MM_PART=O (Module 21), MM_PART=N (Module 20), MM_PART=M (Module 19), MM_PART=L (Module 18), MM_PART=K (Module 17), MM_PART=J (Module 16), MM_PART=I (Module 15), MM_PART=H (Modules 13 and 14), MM_PART=G (Modules 11 and 12), MM_PART=F (Modules 09 and 10), MM_PART=E (Modules 07 and 08), MM_PART=D (Modules 03 and 06), MM_PART=A (welcome, Module 01 and 02, My Path, My Business, the app without
+// Twenty-two walks, so they can run side by side: MM_PART=V (Module 35), MM_PART=U (Module 34), MM_PART=T (Module 33), MM_PART=S (Module 31), MM_PART=R (Module 25), MM_PART=Q (Module 24), MM_PART=P (Module 22), MM_PART=O (Module 21), MM_PART=N (Module 20), MM_PART=M (Module 19), MM_PART=L (Module 18), MM_PART=K (Module 17), MM_PART=J (Module 16), MM_PART=I (Module 15), MM_PART=H (Modules 13 and 14), MM_PART=G (Modules 11 and 12), MM_PART=F (Modules 09 and 10), MM_PART=E (Modules 07 and 08), MM_PART=D (Modules 03 and 06), MM_PART=A (welcome, Module 01 and 02, My Path, My Business, the app without
 // the program), MM_PART=B (Modules 04, 05, 23 and 32, with what Module 23 writes to her plan) and MM_PART=C (her own saved
 // plan, the /ready shortcut, and the live addresses where the program never runs). Without MM_PART all twelve run.
 // MM_WIDTH (375 by default), MM_SHOT_DIR for pictures, PLAYWRIGHT_MODULE, PW_CHANNEL.
@@ -206,8 +206,8 @@ async function walkB(browser) {
   await page.waitForFunction(key => !localStorage.getItem(key), NOTES);
   const moved = (await plan(page)).ext.program;
   assert.deepEqual(moved.done, ['intro', 'why']); assert.equal(moved.startedOn, D); assert.deepEqual(moved.picks, {'q.cam': 0, 'q.time': 1, 'q.learn': 0, 'q.fear': 3});
-  // This walk is about Modules 04, 05, 23 and 32. Modules 03 and 06 (walk D), 07 and 08 (walk E), 09 and 10 (walk F), 11 and 12 (walk G), 13 and 14 (walk H), 15 (walk I), 16 (walk J), 17 (walk K), 18 (walk L), 19 (walk M), 20 (walk N), 21 (walk O), 22 (walk P), 24 (walk Q), 25 (walk R), 31 (walk S), 33 (walk T) and 34 (walk U) have their own, so they are marked done here.
-  await page.evaluate(() => { const h = window.MMCompanionHost, p = h.guide().program; h.change(plan => h.G.setProgram(plan, h.knowledge, {startedOn: p.startedOn, picks: p.picks, done: p.done.concat(['self', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'reps', 'gear', 'reg', 'bank', 'ins'])}), true); });
+  // This walk is about Modules 04, 05, 23 and 32. Modules 03 and 06 (walk D), 07 and 08 (walk E), 09 and 10 (walk F), 11 and 12 (walk G), 13 and 14 (walk H), 15 (walk I), 16 (walk J), 17 (walk K), 18 (walk L), 19 (walk M), 20 (walk N), 21 (walk O), 22 (walk P), 24 (walk Q), 25 (walk R), 31 (walk S), 33 (walk T), 34 (walk U) and 35 (walk V) have their own, so they are marked done here.
+  await page.evaluate(() => { const h = window.MMCompanionHost, p = h.guide().program; h.change(plan => h.G.setProgram(plan, h.knowledge, {startedOn: p.startedOn, picks: p.picks, done: p.done.concat(['self', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'reps', 'gear', 'reg', 'bank', 'ins', 'tour'])}), true); });
   await page.reload(); await stage.waitFor(); assert.match(await stage.innerText(), /Module 04 of 47/);
 
   // Module 04: a day, a time and a real calendar file that repeats every week.
@@ -313,7 +313,7 @@ async function walkB(browser) {
   await dock('Today'); await stage.getByText('You’ve done every module that’s open.').waitFor(); await look('all-done');
   // What Module 23 keeps of hers: how she uses her cleansers, the price she typed, the size of her own bottle.
   const end = (await plan(page)).ext.program, mine23 = Object.keys(end.vals).find(k => k.startsWith('my:'));
-  assert.deepEqual(end.done, ['intro', 'why', 'self', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'reps', 'gear', 'reg', 'bank', 'ins', 'time', 'lic', 'use', 'ein']);
+  assert.deepEqual(end.done, ['intro', 'why', 'self', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'reps', 'gear', 'reg', 'bank', 'ins', 'tour', 'time', 'lic', 'use', 'ein']);
   assert.deepEqual(end.use, {cleanser: {mode: 'one', ml: 5}, exfoliant: {mode: 'one'}}); assert.deepEqual(end.vals[CLEANSER], {p: 33}); assert.deepEqual(end.vals[mine23], {z: 200, u: 'ml'});
   assert.deepEqual(end.chal.time, {state: 'done', mode: 'photo', on: D}); assert.deepEqual(end.chal.lic, {state: 'later'}); assert.equal(end.chal.ein.mode, 'voice');
   assert.equal(end.picks.day, 0); assert.equal(end.picks.hr, 2); assert.equal(end.picks.svc, 1); assert.equal(end.picks.biz, 1); assert.match(end.words.mail, /^Hello,\n\nI am a nurse practitioner/);
@@ -3109,8 +3109,8 @@ async function walkU(browser) {
   const up = await online(); assert.deepEqual([up.picks.iq1, up.picks.iq2], [0, 1]);
   // The lesson changed nothing in her plan: her decisions and her money totals are as they were. The one record she moved, she moved in the plan's own sheet.
   const f9 = await facts(); assert.equal(f9.totals, f0.totals); assert.equal(f9.decisions, f0.decisions); assert.deepEqual(f9.states, ['done', 'open']);
-  // Today has no module left to offer, and My Path shows Module 34 done.
-  await dock('Today'); await stage.getByText('You’ve done every module that’s open.').waitFor();
+  // Today offers the next module (Module 35 has its own walk, V), and My Path shows Module 34 done.
+  await dock('Today'); await stage.getByText('Look at your first real room').waitFor();
   await toPath(); await look('path-phase-5-34');
   assert.match(await stage.innerText(), /33 · Banking and bookkeeping[\s\S]*34 · Insurance and risk management\s+Challenge: request and compare quotes\s+Done\s+35 · Home studios, suites and commercial spaces/);
   // Opened again: the record she put on file shows its tick, and her questions are as she left them.
@@ -3146,6 +3146,159 @@ async function walkU(browser) {
   await page.close();
 }
 
+/* Walk V (Build 327): Module 35. Her kind of space and what matters most are her Module 06 answers: she is not asked
+   again. What to look for is her plan's own room list. What to bring back is what her plan's visit step asks for. The
+   room itself is recorded in the plan's own visit sheet, opened from her road, and read back from her plan. Nothing is
+   typed in the lesson, no tap of its own is saved, and it changes nothing in her plan. A founder still looking and a
+   founder who skipped ahead get the same lesson, in their plan's words. */
+async function walkV(browser) {
+  const {page, errors, seen, stage, now, look, title, tap, closed, dock} = await open(browser);
+  const DATA = require(path.join(folder, 'companion/program-data.js')), N = DATA.TOUR, DO = DATA.DOING.tour;
+  await page.goto(origin + '/companion?sample=1&program=1'); await stage.waitFor();
+  // She has finished Modules 01 to 25 and 31 to 34. In Module 06 she said quiet and private. Her plan says she already has a space.
+  const DONE = ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'use', 'reps', 'gear', 'reg', 'ein', 'bank', 'ins'];
+  const PICKS = {'q.cam': 0, pull: 2, who: 1, day: 0, hr: 2, svc: 0, room: 0, want: 2, stop: 2, where: 0, good1: 0, good2: 1, good3: 2, afraid: 3, belief: 4, diff: 1, leave: 1, word1: 0, word2: 1, word3: 2, gap1: 0, nstyle: 1, letters: 0, app: 0, top1: 5, top2: 7, top3: 13, teach: 1, cut1: 1, cut2: 2, cut3: 1, say: 0, opener: 1, closer: 1, talkto: 0, bring: 1, pace: 1, wstart: 2, rep: 1, rq1: 0, rq2: 2, gear: 12, gw1: 0, again: 0, aq1: 0, aq2: 3, biz: 1, bq1: 0, bq2: 1, nums: 0, iq1: 0, iq2: 1};
+  const seed = (done, picks, name, who) => page.evaluate(([day, done, picks, name, who]) => { const h = window.MMCompanionHost, K = h.knowledge;
+    h.change(plan => { if (name) plan = h.G.setBlank(h.G.choose(plan, K, 'dec:brand-feel', 'luxe', day), K, 'practice_name', name); if (who) plan = h.G.choose(plan, K, 'dec:biz-help', who, day); return h.G.setProgram(plan, K, {startedOn: day, done, picks}); }, true); }, [D, done, picks, name, who]);
+  const looking = () => page.evaluate(key => { const raw = JSON.parse(localStorage.getItem(key)); raw.answers = Object.assign({}, raw.answers, {location: 'looking'}); localStorage.setItem(key, JSON.stringify(raw)); }, PLAN);
+  await seed(DONE, PICKS, 'Glow & Co. Skin', 'cpa');
+  await page.reload(); await stage.waitFor();
+  assert.match(await stage.innerText(), /Phase 5 · Make it real[\s\S]*Module 35 of 47[\s\S]*Look at your first real room[\s\S]*Your challenge: document a room evaluation/);
+  await look('today-35');
+  // What her plan says: the walk reads it, as the screen does.
+  const low = s => s.charAt(0).toLowerCase() + s.slice(1);
+  const facts = () => page.evaluate(key => { const h = window.MMCompanionHost, g = h.guide(), K = h.knowledge, t = g.sheet.tasks, tn = t['step:space-needs'], tv = t['step:space-tour'];
+    let dec = null; g.areas.forEach(a => (a.decisions || []).forEach(x => { if (x.id === 'dec:space-type') dec = x; }));
+    return {kinds: dec.options.map(o => [o.label, o.bestIf || '']), chosen: dec.chosen ? dec.chosen.option : '', status: dec.status,
+      rows: tn.views[''].rows.map(r => r.name), count: tn.views[''].count, why: tn.ember, goes: tn.said.next,
+      asks: K.steps.find(s => s.id === 'step:space-tour').assist.asks, two: tv.ember, title: tv.title, pill: tv.pill, states: [tn.state, tv.state],
+      rooms: tv.suites.filter(s => !s.blank).map(s => tv.views[s.id].line), has: JSON.stringify(g.spaces.items.map(x => [x.id, x.has])),
+      totals: JSON.stringify([g.money.known, g.money.left]), decisions: JSON.stringify(JSON.parse(localStorage.getItem(key)).guide.decisions || {})}; }, PLAN);
+  const next = () => now().locator('.bp-foot .bp-btn').click();
+  const lead = async () => (await now().locator('h1 + .bp-m').innerText()).trim();
+  const flat = async () => (await now().innerText()).replace(/\s+/g, ' ');
+  const program = async () => (await plan(page)).ext.program;
+  const asked = () => now().locator('.bp-opt, .bp-ghost, [data-bp=lean], input, textarea, form, a[href]').count();
+  const sheet = page.locator('.c-layer.is-sheet').last(), noSheet = () => page.locator('.c-layer.is-sheet').waitFor({state: 'detached'});
+  const toPath = async () => { await dock('My Path'); await page.locator('[data-bp-view=path]').waitFor(); if (!await stage.locator('[data-bp=lesson][data-id=tour]').count()) await stage.locator('[data-bp=phase][data-id="4"]').click(); await stage.locator('[data-bp=lesson][data-id=tour]').waitFor(); };
+  const f0 = await facts(), of = ' of ' + f0.rows.length;
+  assert.deepEqual(f0.states, ['done', 'done']); assert.deepEqual([f0.status, f0.chosen], ['settled', '']); assert.deepEqual(f0.rooms, []); assert.ok(f0.rows.length >= 4 && f0.asks.length === 3);
+  const kinds = f0.kinds.concat([[DATA.SPACE.home.label, DATA.SPACE.home.bestIf]]);
+
+  await stage.getByRole('button', {name: 'Start'}).click(); await title(/^You can’t pick a room from a photo\.$/, 'hook-35');
+  assert.match(await now().innerText(), /Module 35 · Home studios, suites and commercial spaces[\s\S]*You leave with: your list for a room visit, and one room on record[\s\S]*Then your challenge: document a room evaluation/);
+  // What she is looking for: the kinds in her plan with the plan's own line for each, and what she said in Module 06. She is not asked again.
+  await tap('Let’s go'); await title(/^What you’re looking for\.$/, 'tourwant');
+  assert.equal(await lead(), N.kind[1], 'her plan says she already has a space');
+  assert.deepEqual(await now().locator('.bp-ln b').allInnerTexts(), kinds.map(k => k[0])); assert.deepEqual(await now().locator('.bp-ln small').allInnerTexts(), kinds.map(k => k[1]));
+  assert.deepEqual(await now().locator('.bp-ln span').allInnerTexts(), ['1', '2', '3', '4']);
+  assert.ok((await flat()).includes(N.want[0] + ' ' + DATA.ROOM[0][0] + ' ' + N.want[1] + ': ' + low(N.see[0])), 'what she said matters most, and a way to see it');
+  assert.equal(await asked(), 0, 'nothing to pick, type or open: she answered in Module 06');
+  // What to look for: her plan's own list, under the plan's own count and sentence.
+  await next(); await title(/^What to look for\.$/, 'tourlook');
+  assert.equal(await lead(), f0.why); assert.deepEqual(await now().locator('.bp-ln.is-todo p').allInnerTexts(), f0.rows);
+  assert.ok((await flat()).includes(f0.count + ' ' + f0.rows.join(' ') + ' ' + f0.goes + ' ' + N.yes)); assert.equal(await asked(), 0);
+  // What to bring back: what her plan's visit step asks for, and where each thing goes.
+  await next(); await title(/^What to bring back\.$/, 'tourback');
+  assert.equal(await lead(), f0.two); assert.deepEqual(await now().locator('.bp-ln.is-todo p').allInnerTexts(), f0.asks);
+  assert.ok((await flat()).includes(N.from + ' ' + f0.asks.join(' ') + ' ' + N.keep[0] + ' ✓ ' + N.keep.slice(1).join(' ✓ '))); assert.equal(await asked(), 0);
+  // Her first room: the plan's own step, open to tap, with the plan's own two labels. No room is on record yet.
+  await next(); await title(/^Your first room, on record\.$/, 'tourroad');
+  assert.equal(await lead(), N.road[0]);
+  assert.deepEqual(await now().locator('.bp-idea b').allInnerTexts(), [f0.title]); assert.deepEqual(await now().locator('.bp-idea span').allInnerTexts(), ['Open ›']);
+  const r0 = await flat();
+  assert.ok(r0.includes('On your road ' + f0.title + ' Open › ' + N.road[1].replace('{off}', f0.pill.off).replace('{on}', f0.pill.on)), 'the plan’s own two labels');
+  assert.ok(r0.includes(N.now + ' ' + N.none));
+  assert.match(r0, /Your path uses it here 36 Practice speaking with a landlord Days 61 to 75 · a confidence challenge 37 Design your future treatment room Days 61 to 75 · a confidence challenge/i);
+  assert.equal(await now().locator('a[href]').count(), 0); assert.equal(await now().locator('input, textarea, form').count(), 0, 'she types nothing in the lesson');
+  // Her visit opens the plan's own sheet above the lesson. Opening it records nothing. She taps what the room has, in the plan's sheet.
+  await now().locator('[data-bp=plan-step]').click(); await sheet.getByText(f0.title).first().waitFor(); await look('sheet-visit');
+  assert.match((await sheet.innerText()).replace(/\s+/g, ' '), /Which space are you in\?[\s\S]*Space 1 · 0 of \d[\s\S]*Space 1 has 0 of \d/i);
+  assert.deepEqual((await facts()).rooms, [], 'opening the sheet records nothing');
+  await sheet.getByRole('button', {name: f0.pill.off}).first().click(); await sheet.getByText('Space 1 has 1' + of).waitFor();
+  await sheet.getByRole('button', {name: f0.pill.off}).last().click(); await sheet.getByText('Space 1 has 2' + of).waitFor(); await look('sheet-visit-two-ticks');
+  await sheet.locator('button').filter({hasText: /^Done$/}).click(); await noSheet();
+  // Back in the lesson, the screen is drawn again from her plan: one room on record, in the plan's own line.
+  await now().locator('.bp-idea').filter({hasText: '1 on record ›'}).waitFor(); await look('tourroad-one-room');
+  const f1 = await facts(); assert.deepEqual(f1.rooms, ['Space 1 has 2' + of]);
+  assert.ok((await flat()).includes(N.now + ' ✓ ' + f1.rooms[0] + ' ' + f0.two), 'her room, read back from her plan');
+  // A second room goes in the same sheet. The lesson counts what her plan holds.
+  await now().locator('[data-bp=plan-step]').click(); await sheet.getByText(f0.title).first().waitFor();
+  await sheet.getByRole('button', {name: 'Space 2'}).click(); await sheet.getByText('Space 2 has 0' + of).waitFor();
+  await sheet.getByRole('button', {name: f0.pill.off}).first().click(); await sheet.getByText('Space 2 has 1' + of).waitFor();
+  await sheet.locator('button').filter({hasText: /^Done$/}).click(); await noSheet();
+  await now().locator('.bp-idea').filter({hasText: '2 on record ›'}).waitFor(); await look('tourroad-two-rooms');
+  const f2 = await facts(); assert.deepEqual(f2.rooms, ['Space 1 has 2' + of, 'Space 2 has 1' + of]);
+  assert.deepEqual(await now().locator('.bp-card').nth(1).locator('.bp-ln p').allInnerTexts(), f2.rooms);
+  assert.equal(f2.totals, f0.totals, 'no amount was typed, so Money is as it was'); assert.equal(f2.decisions, f0.decisions);
+  // The challenge is something she does: two steps of her own, no camera, and the photos stay on her phone.
+  await tap('Now visit one'); await title(/^Document a room evaluation$/, 'challenge-35');
+  assert.equal(await now().locator('#bp-modes').count(), 0, 'no camera and no voice: it is something she does');
+  assert.deepEqual(await now().locator('.bp-how li').allInnerTexts(), [DO[1], DO[2], 'Come back and tap I did it.']);
+  assert.equal((await now().locator('#bp-priv').innerText()).trim(), DO[3]);
+  assert.match(await now().innerText(), /Confidence challenge 35 of 47[\s\S]*One room is enough\. Tap what it has while you stand in it\./);
+  assert.equal(await now().locator('.bp-foot [data-bp=practice]').count(), 0);
+  await tap('I did it'); await now().locator('#bp-priv').filter({hasText: 'Done on Dec 3. ' + DO[4]}).waitFor(); await look('challenge-35-done');
+  await tap('Finish'); await title(/^You know what to look for in a room\.$/, 'finish-35');
+  assert.match(await now().innerText(), /Module 35 of 47[\s\S]*Your challenge is done\./);
+  await tap('See My Business'); await closed(); await page.locator('[data-bp-view=business]').waitFor();
+  assert.match(await stage.innerText(), /Document a room evaluation\s+Room visit · Module 35\s+Done Dec 3\./); await look('business-after-35');
+  const done35 = await program();
+  assert.deepEqual(done35.done, DONE.concat(['tour'])); assert.deepEqual(done35.chal.tour, {state: 'done', mode: 'photo', on: D});
+  assert.deepEqual(Object.keys(done35.picks).sort(), Object.keys(PICKS).sort(), 'the lesson saved no tap of its own'); assert.equal(done35.picks.room, 0, 'her Module 06 answer is as it was');
+  assert.equal(done35.words, undefined, 'nothing typed, nothing kept');
+  // The lesson changed nothing in her plan: her decisions and her money totals are as they were. The rooms she recorded, she recorded in the plan's own sheet.
+  const f9 = await facts(); assert.equal(f9.totals, f0.totals); assert.equal(f9.decisions, f0.decisions); assert.deepEqual(f9.rooms, f2.rooms); assert.deepEqual(f9.states, f0.states);
+  // Today has no module left to offer, and My Path shows Module 35 done.
+  await dock('Today'); await stage.getByText('You’ve done every module that’s open.').waitFor();
+  await toPath(); await look('path-phase-5-35');
+  assert.match(await stage.innerText(), /34 · Insurance and risk management[\s\S]*35 · Home studios, suites and commercial spaces\s+Challenge: document a room evaluation\s+Done\s+36 · Lease considerations and facility requirements/);
+  // Opened again: her two rooms are still read from her plan.
+  await stage.locator('[data-bp=lesson][data-id=tour]').click(); await title(/^You can’t pick a room from a photo\.$/, 'hook-35-again'); await tap('Let’s go'); await title(/^What you’re looking for\.$/, 'tourwant-again');
+  await next(); await title(/^What to look for\.$/, 'tourlook-again'); await next(); await title(/^What to bring back\.$/, 'tourback-again'); await next(); await title(/^Your first room, on record\.$/, 'tourroad-again');
+  assert.deepEqual(await now().locator('.bp-idea span').allInnerTexts(), ['2 on record ›']);
+  await page.locator('.bp-flow .c-x').click(); await closed();
+
+  // A founder still looking, who leaned toward a suite in Module 06 and wanted a window and good light.
+  await page.evaluate(() => localStorage.clear()); await page.goto(origin + '/companion?sample=1&program=1'); await stage.waitFor();
+  await looking(); await page.reload(); await stage.waitFor();
+  await page.evaluate(day => { const h = window.MMCompanionHost, K = h.knowledge; h.change(plan => h.G.setProgram(h.G.choose(plan, K, 'dec:space-type', 'suite', day), K, {startedOn: day, done: ['intro', 'why', 'self', 'time', 'lic', 'model'], picks: {'q.cam': 0, room: 1}}), true); }, D);
+  await page.reload(); await stage.waitFor(); await toPath();
+  const g0 = await facts(); assert.deepEqual(g0.states, ['open', 'open']); assert.equal(g0.chosen, 'suite'); assert.deepEqual(g0.rooms, []);
+  await stage.locator('[data-bp=lesson][data-id=tour]').click(); await title(/^You can’t pick a room from a photo\.$/, 'hook-35-looking'); await tap('Let’s go'); await title(/^What you’re looking for\.$/, 'tourwant-looking');
+  assert.equal(await lead(), N.kind[0].replace('{kind}', low(g0.kinds[0][0])), 'the kind her plan holds, in the plan’s words');
+  assert.deepEqual(await now().locator('.bp-ln span').allInnerTexts(), ['✓', '2', '3', '4']);
+  assert.ok((await flat()).includes(N.want[0] + ' ' + DATA.ROOM[1][0] + ' ' + N.want[1] + ': ' + low(N.see[1]))); assert.equal(await asked(), 0);
+  await next(); await title(/^What to look for\.$/, 'tourlook-looking'); assert.deepEqual(await now().locator('.bp-ln.is-todo p').allInnerTexts(), g0.rows);
+  await next(); await title(/^What to bring back\.$/, 'tourback-looking'); await next(); await title(/^Your first room, on record\.$/, 'tourroad-looking');
+  assert.deepEqual(await now().locator('.bp-idea span').allInnerTexts(), ['Open ›']); assert.ok((await flat()).includes(N.now + ' ' + N.none));
+  // A visit can take days to set up: she can come back to it, and nothing is recorded for her.
+  await tap('Now visit one'); await title(/^Document a room evaluation$/, 'challenge-35-looking');
+  await tap('I’ll do it later'); await title(/^You know what to look for in a room\.$/, 'finish-35-looking');
+  assert.match(await now().innerText(), /Your challenge waits for you\. No rush\./);
+  const later = await program(); assert.deepEqual(later.chal.tour, {state: 'later'}); assert.deepEqual(Object.keys(later.picks).sort(), ['q.cam', 'room']);
+  const g9 = await facts(); assert.deepEqual(g9.rooms, []); assert.deepEqual(g9.states, ['open', 'open'], 'nothing in her plan is moved for her'); assert.equal(g9.decisions, g0.decisions);
+  await page.locator('.bp-flow .c-x').click(); await closed();
+
+  // A founder who skipped ahead and is still looking: no kind picked, nothing said in Module 06. Nothing is put in her past.
+  await page.evaluate(() => localStorage.clear()); await page.goto(origin + '/companion?sample=1&program=1'); await stage.waitFor();
+  await looking(); await page.reload(); await stage.waitFor();
+  await seed(['intro'], {'q.cam': 2}, '', '');
+  await page.reload(); await stage.waitFor(); await toPath();
+  await stage.locator('[data-bp=lesson][data-id=tour]').click(); await title(/^You can’t pick a room from a photo\.$/, 'hook-35-ahead'); await tap('Let’s go'); await title(/^What you’re looking for\.$/, 'tourwant-ahead');
+  assert.equal(await lead(), N.kind[2]); assert.deepEqual(await now().locator('.bp-ln span').allInnerTexts(), ['1', '2', '3', '4']);
+  assert.ok(!(await flat()).includes(N.want[0]), 'an answer she never gave is not shown'); assert.equal(await asked(), 0);
+  await next(); await title(/^What to look for\.$/, 'tourlook-ahead'); assert.ok((await now().locator('.bp-ln.is-todo p').count()) >= 4);
+  await page.locator('.bp-flow .c-x').click(); await closed();
+
+  assert.deepEqual(errors, [], 'no script errors');
+  const words = seen.join('\n');
+  assert(!words.includes('\u2014'), 'no em dashes in the words she reads');
+  assert(!/\bmust\b|\brequired\b/i.test(words), 'a guide, never an order');
+  assert(!/\$\s?\d|guarantee|discount|cheapest/i.test(words), 'no price is shown, and nothing is sold or promised');
+  await page.close();
+}
+
 (async () => {
   const browser = await chromium.launch({channel: process.env.PW_CHANNEL || 'chrome'});
   try {
@@ -3170,6 +3323,7 @@ async function walkU(browser) {
     if (!part || part === 'S') await walkS(browser);
     if (!part || part === 'T') await walkT(browser);
     if (!part || part === 'U') await walkU(browser);
-    console.log('program-303 ' + (part || 'A to U') + ' passed at ' + width + ' px');
+    if (!part || part === 'V') await walkV(browser);
+    console.log('program-303 ' + (part || 'A to V') + ' passed at ' + width + ' px');
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exit(1); });

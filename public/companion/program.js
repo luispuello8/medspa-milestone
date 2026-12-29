@@ -506,6 +506,10 @@
     inswho: function (back) { inswhoStep(back); },
     insqs: function (back) { insqsStep(back); },
     insask: function (back) { insaskStep(back); },
+    tourwant: function (back) { tourwantStep(back); },
+    tourlook: function (back) { tourlookStep(back); },
+    tourback: function (back) { tourbackStep(back); },
+    tourroad: function (back) { tourroadStep(back); },
     /* Module 32: the EIN. */
     e1: function (back) { choose('biz', 'Have you set up your business with your state?', 'For example, as an LLC.', D.PICKS.biz, back); },
     sheet: function (back) {
@@ -987,7 +991,7 @@
     sheetTimer = w.setInterval(function () {
       if (sheet && sheet.isConnected) return;
       w.clearInterval(sheetTimer);
-      var again = alive() ? { ideas: ideasStep, addr: addrStep, lock: lockStep, regsay: regsayStep, bankask: bankaskStep, insask: insaskStep }[flow()[idx]] : null;
+      var again = alive() ? { ideas: ideasStep, addr: addrStep, lock: lockStep, regsay: regsayStep, bankask: bankaskStep, insask: insaskStep, tourroad: tourroadStep }[flow()[idx]] : null;
       if (again) again(false, true);
     }, 300);
   }
@@ -2078,6 +2082,63 @@
         (lab('wait') && lab('done') ? '<p class="bp-m bp-gap">' + n.road[2].replace('{wait}', function () { return lab('wait'); }) + ' ' + n.road[3].replace('{done}', function () { return lab('done'); }) + '</p>' : '') + '</div>' : '') +
       '<div class="bp-card fl-card"><p class="bp-k">Your path uses it here</p>' + n.later.map(pathRow).join('') + '</div>',
       btn('Now send it', 'data-bp="next"'), false, back, same);
+  }
+
+  /* ---------- Module 35: her first real room ----------
+     The kinds of space are her plan's own decision (the one Module 06 saved her pick into), each with the plan's
+     own line. What to look for is her plan's own room list: its rows, its count and its sentence. What to bring
+     back is what her plan's visit step asks for. The room itself is recorded in the plan's own visit sheet,
+     opened from her road: what it has and who shares it. The lesson reads her rooms back from her plan and keeps
+     no copy. Nothing is asked twice, nothing is typed here, and the lesson writes nothing to her plan. */
+  /* Her plan's room list: { count, rows, said, why }. Without that step on her road, the plan's own checks. */
+  function tourList() {
+    var t = task(D.TOUR.needs), v = t && t.views ? t.views[''] : null, st = stepOf(D.TOUR.needs), g = null;
+    if (v && (v.rows || []).length) return { count: curl(v.count || ''), rows: v.rows.map(function (r) { return curl(r.name); }), said: curl((t.said && t.said.next) || ''), why: curl(t.ember || (st && st.why) || '') };
+    try { g = H().guide(); } catch (e) { g = null; }
+    return { count: '', rows: g && g.spaces ? (g.spaces.checks || []).map(function (c) { return curl(c.label); }) : [], said: '', why: curl((st && st.why) || '') };
+  }
+  /* The rooms her plan has on record, each in the plan's own line. The blank place for one more is not a room. */
+  function tourRooms() {
+    var t = task(D.TOUR.visit);
+    return !t ? [] : (t.suites || []).filter(function (s) { return !s.blank; }).map(function (s) { var v = (t.views || {})[s.id]; return curl((v && v.line) || s.label); });
+  }
+  /* Her plan's visit step, as a row: how many rooms it holds, and open to tap. */
+  function tourRow() {
+    var id = D.TOUR.visit, t = task(id), can = planCan(id), n = tourRooms().length;
+    var at = n ? n + ' on record' + (can ? ' ›' : '') : can ? 'Open ›' : t && t.state === 'done' ? '✓ Done' : 'On your road';
+    var inner = '<b>' + esc(curl(t ? t.title : '')) + '</b><span>' + at + '</span>';
+    return can ? '<button type="button" class="bp-idea" data-bp="plan-step" data-id="' + esc(id) + '">' + inner + '</button>' : '<div class="bp-idea">' + inner + '</div>';
+  }
+  function tourwantStep(back) {
+    var n = D.TOUR, dec = spaceDec(), lean = leaning(), has = !!dec && dec.status === 'settled' && !lean, kinds = dec ? spaceKinds() : [], want = row(D.ROOM, S().ans.room), see = want ? n.see[D.ROOM.indexOf(want)] : '';
+    page(backBar() + '<h1>What you’re looking for.</h1><p class="bp-m">' + (lean ? n.kind[0].replace('{kind}', function () { return esc(lower(lean.label)); }) : has ? n.kind[1] : n.kind[2]) + '</p>' +
+      (kinds.length ? '<div class="bp-card fl-card"><p class="bp-k">' + n.kinds + '</p>' + kinds.map(function (k, i) {
+        return '<div class="bp-ln"><span>' + (lean && lean.id === k.id ? '✓' : i + 1) + '</span><p><b>' + esc(k.label) + '</b><small>' + esc(k.bestIf) + '</small></p></div>';
+      }).join('') + '</div>' : '') +
+      (want && see ? '<div class="bp-card fl-card"><p class="bp-k">' + n.want[0] + '</p><p class="bp-say">' + esc(want[0]) + '</p><p class="bp-m">' + n.want[1] + ': ' + lower(see) + '</p></div>' : ''),
+      btn('Next', 'data-bp="next"'), false, back);
+  }
+  function tourlookStep(back) {
+    var n = D.TOUR, l = tourList();
+    page(backBar() + '<h1>What to look for.</h1><p class="bp-m">' + esc(l.why) + '</p>' +
+      '<div class="bp-card fl-card"><p class="bp-k">' + esc(l.count || n.list) + '</p>' + todo(l.rows) + (l.said ? '<p class="bp-m bp-gap">' + esc(l.said) + '</p>' : '') + '</div>' +
+      '<p class="bp-m bp-center">' + n.yes + '</p>', btn('Next', 'data-bp="next"'), false, back);
+  }
+  function tourbackStep(back) {
+    var n = D.TOUR, t = task(n.visit), st = stepOf(n.visit), list = asks(n.visit).map(curl), why = curl((t && t.ember) || (st && st.why) || '');
+    page(backBar() + '<h1>What to bring back.</h1><p class="bp-m">' + esc(why) + '</p>' +
+      (list.length ? '<div class="bp-card fl-card"><p class="bp-k">' + n.from + '</p>' + todo(list) + '</div>' : '') +
+      '<div class="bp-card fl-card"><p class="bp-k">' + n.keep[0] + '</p>' + ticks(n.keep.slice(1)) + '</div>', btn('Next', 'data-bp="next"'), false, back);
+  }
+  function tourroadStep(back, same) {
+    var n = D.TOUR, t = task(n.visit), rooms = tourRooms(), pill = (t && t.pill) || null;
+    page(backBar() + '<h1>Your first room, on record.</h1><p class="bp-m">' + n.road[0] + '</p>' +
+      (t ? '<div class="bp-card fl-card"><h3>On your road</h3>' + tourRow() +
+        (pill && pill.off && pill.on ? '<p class="bp-m bp-gap">' + n.road[1].replace('{off}', function () { return esc(curl(pill.off)); }).replace('{on}', function () { return esc(curl(pill.on)); }) + '</p>' : '') + '</div>' +
+        '<div class="bp-card fl-card"><p class="bp-k">' + n.now + '</p>' + (rooms.length ? ticks(rooms) + (t.ember ? '<p class="bp-m bp-gap">' + esc(curl(t.ember)) + '</p>' : '') : '<p class="bp-m">' + n.none + '</p>') + '</div>' :
+        '<div class="bp-card fl-card"><p class="bp-m">' + n.road[2] + '</p></div>') +
+      '<div class="bp-card fl-card"><p class="bp-k">Your path uses it here</p>' + n.later.map(pathRow).join('') + '</div>',
+      btn('Now visit one', 'data-bp="next"'), false, back, same);
   }
 
   /* ---------- the confidence challenge: her words, a place to practice, and her own camera ---------- */

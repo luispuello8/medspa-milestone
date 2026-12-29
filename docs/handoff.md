@@ -5603,3 +5603,45 @@ The founder’s word of December 28 still stands: "after this work on the applic
 **Next.** Module 35, Home studios, suites and commercial spaces, with its challenge "Document a room evaluation": the plan’s own space decision and its tour steps are there to build on, and Module 06 already asked her where she pictures working. Modules 26 to 30 wait for Luis’s word on how a program founder picks her services.
 
 **Not to be promoted.** Test only.
+
+## Build 327 · Claude: Module 35 can be played, her first real room (test site only)
+
+The founder’s word of December 28 still stands: "after this work on the application", with "yeah keep building it". Engine 1.8.63, guide 56, library 20 and plan format 20 are unchanged.
+
+**Why Module 35.** Modules 26 to 30 still wait for a word from Luis (see Builds 323 and 324). Module 35 stands alone, Build 326 named it as next, and Module 06 promised it: "You look at real rooms, one by one."
+
+**Module 35, Home studios, suites and commercial spaces (`tour`).** Its challenge is "Document a room evaluation". A room checklist typed into a lesson would be a notepad, and a second copy of something her plan already keeps. Her plan has the real thing: a room list made for her, a visit step that says what to bring back, and a visit sheet that records each space, tick by tick, with a note on who shares it. So the lesson is those, opened and read back, plus what she already told us in Module 06.
+
+- **What you’re looking for** (`tourwantStep`). One line on top from her plan: the kind it holds ("Your plan says: a salon suite in a shared building. Visit that kind first."), or "Your plan says you already have a space. Look at it the same way.", or, with neither, "You haven’t picked a kind yet. That’s fine. Visit any room you could work in." Then "The kinds of space in your plan": the plan’s own options with the plan’s own line for each, hers ticked, and Module 06’s own row for a room at home ("Ask your state board and your city before you plan on it"). Then "From Module 06": what she said matters most, with one way to see it for herself on a visit (`TOUR.see`, one per row of `ROOM`): "On your visit: close the door. Stand still for one minute. Listen."
+- **What to look for** (`tourlookStep`, `tourList()`). Her plan’s own room list, read from the plan’s own sheet for that step: its rows, its count ("On your room tour · 4 to look for"), its sentence ("It turns every visit into a quick yes or no.") and its closing line ("Your list goes with you on your visits."). Under it, one line of ours: "A “no” is not the end of a room. It’s a question to ask."
+- **What to bring back** (`tourbackStep`). What her plan’s visit step asks for, as it is: photos of the room, the sink and the entrance; the monthly total, not just the rent; who else shares the space and when. Then "Where it goes": photos stay on her phone, what the room has goes in her plan, and the monthly total is for Module 36.
+- **Your first room, on record** (`tourroadStep`, `tourRow()`, `tourRooms()`). "On your road" is her plan’s own step, "Visit two spaces". A tap opens the plan’s own sheet above the lesson, as in Modules 13, 31, 33 and 34. She picks the space she is in and taps what it has; the line under it uses the plan’s own two labels ("To check", "Has it ✓"). When the sheet closes, the screen is drawn again from her plan: the row says "1 on record ›", and "In your plan now" shows each room in the plan’s own line ("Space 1 has 3 of 4"). Then where her path uses it (Modules 36 and 37).
+- **The challenge** is something she does, like Modules 24, 33 and 34 (`DOING.tour`): stand in one room she could work in, tap what it has in her plan, take three photos. No camera in the app. It shows in My Content as "Room visit · Module 35". A visit can take days to set up, and the screen says she can tap "I’ll do it later".
+
+**She is asked once.** Her kind of space is the plan’s own decision, which Module 06 saved her tap into. What matters most in her room is her Module 06 answer. The lesson shows both and asks neither again. A founder who skipped Module 06 sees the kinds with none ticked and no "From Module 06" card: nothing is put in her past.
+
+**The room lives in her plan, not in the lesson.** What a room has and who shares it are kept by the plan’s own visit sheet (the engine’s own `setSpace`, called by that sheet). The lesson reads her rooms back (`suites` without the blank one, each with its view’s own `line`) and keeps no copy. A test holds that one tick in the plan gives the line the lesson shows; the walk records two rooms in a real browser and reads both back.
+
+**A founder whose plan says she already has a space.** That is the program’s sample founder. Her plan marks the room steps done, and its visit sheet still opens and records her room. The lesson tells her to look at her own room the same way, and its row says "Open ›" until a room is on record.
+
+**One title the lesson does not show.** The plan’s list step is titled "List what the room must have". The program’s rule is no "must", so the lesson reads that step’s rows, count and sentences and never its title (a test holds that). The title itself is the guide’s. On the plan’s own sheet a founder still looking may still read it, as she does today in My Road. Changing it would be a guide release: ChatGPT’s words, Luis’s call. Not touched here.
+
+**No fact of its own.** The lesson’s own words price nothing, promise nothing and rank nothing. They do not say what a room may be used for, what a lease says or what a home studio is allowed to be: that is her board’s and her city’s to say, and Module 06’s row already sends her there. Tests hold this.
+
+**No link, and it writes nothing to her plan.** No engine call, no address. The guard test that counts every plan write in the program still counts nine. Her money totals and her decisions are as they were (the walk holds that).
+
+**Saved data.** None. This lesson saves no tap of its own: 66 pick names, as before, so the count against the engine’s cap of 96 stays at 76. The note in Build 325 stands: raising the cap is the founder’s to approve, before it is needed.
+
+**No new look.** The numbered rows are those of Module 34, the list rows those of Module 12, the road row that of Module 31.
+
+**A promise for Module 36.** This lesson says "The monthly total is for Module 36, when you talk to the landlord." Her plan’s step "Ask what the rent includes" already holds the question for the landlord and sends rent, utilities and the deposit to Money. Module 34 pointed to Module 36 too, for proof of insurance. Module 36 owes both.
+
+**The order.** `ORDER` is now 01 to 25, then 31 to 35. A phone that had finished Module 34 is offered Module 35 next.
+
+**For ChatGPT (words, pictures).** The words are in `public/companion/program-data.js`: `TOUR` (the three first lines, the five ways to look, the small lines), `DOING.tour`, and the lesson entry with its `HOW`, `DONE` and `MADE` lines. Reword in place freely. Keep `TOUR.see` in the order of `ROOM` (one line for each row), and keep `{kind}`, `{off}` and `{on}`. Please keep it free of prices and of words about what a room may be used for: tests hold that. The list, the count and the visit step’s asks are not here: they are the guide’s. The picture is a stand-in from art we already have, chosen by me: the stool in an empty room (`items/stool.webp`). If you have one for this lesson, send it through the Shared Hub, 320 px or more each way.
+
+**Files.** Changed: `public/companion/program-data.js`, `program.js`, `public/companion.html` (three cache numbers), `release-manifest.json`, `tests/program-303.test.mjs` (33 tests: Module 35), `tests/browser/program-303.cjs` (a twenty-second walk, V, for Module 35; walk B marks Module 35 done; walk U now ends with Today offering Module 35).
+
+**Next.** Module 36, Lease considerations and facility requirements, with its challenge "Practice speaking with a landlord": the plan’s own steps "Ask what the rent includes" and "Ask the landlord your questions" are there to build on, each with its own message. Modules 26 to 30 wait for Luis’s word on how a program founder picks her services.
+
+**Not to be promoted.** Test only.

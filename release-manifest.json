@@ -16,6 +16,44 @@
   },
   "builds": [
     {
+      "build": 327,
+      "date": "2026-12-29",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Module 35 can be played: her first real room (test site only)",
+      "review": "founder",
+      "whatsNew": [
+        "Module 35 can be played. It comes right after Module 34.",
+        "What you’re looking for: the kinds of space in her plan, and what she said matters most in Module 06.",
+        "What to look for: her plan’s own list for a room visit.",
+        "What to bring back: what her plan asks for from each room.",
+        "Your first room, on record: a tap opens her plan’s own visit sheet. She taps what the room has.",
+        "Back in the lesson, it shows the rooms her plan holds.",
+        "Her challenge is to visit one room and put it on record."
+      ],
+      "known": [
+        "Test site only. The live app, the website and the sales page demo do not show the program.",
+        "She is not asked her kind of space again. It is her Module 06 answer.",
+        "The lesson does not say what a room may be used for. That is her board’s and her city’s to say.",
+        "No price is shown. The monthly total comes in Module 36.",
+        "Photos stay on her phone. The app keeps none.",
+        "The lesson changes nothing in her plan. Rooms are kept by her plan’s own visit sheet.",
+        "She types nothing in the lesson, and it saves no tap of its own.",
+        "Thirty of 47 modules can be played: 01 to 25 and 31 to 35.",
+        "No lesson videos yet."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/ready. On My Path, open Phase 5, then Module 35.",
+        "Read What you’re looking for. Is it clear what to visit first?",
+        "Read What to look for. Is anything missing from the list?",
+        "On Your first room, on record, tap Visit two spaces. Tap what a room has, then tap Done.",
+        "Back in the lesson, does it show your room?",
+        "Read the challenge. Would you do it this week?"
+      ]
+    },
+    {
       "build": 326,
       "date": "2026-12-28",
       "by": "Claude",
