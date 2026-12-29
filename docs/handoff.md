@@ -6121,3 +6121,24 @@ The founder’s word of December 28 still stands: "after this work on the applic
 **Next.** Only Modules 26 to 30 are left. They wait for Luis’s word on how a program founder picks her services, so no further program build is planned until then.
 
 **Not to be promoted.** Test only.
+
+## Build 340 · Claude: one top bar for the site (Blog, App, Pricing; the logo goes home)
+
+**Why.** Luis, December 29: "blogs go up", then, with a picture of the app page's top bar: "essentially Luis is the home page, blogs, app, Pricing page". So the site is four places, and each one shows the way to the other three.
+
+**What changed, page by page.**
+- `public/luis.html` (the homepage, ChatGPT's version C): a `<nav class="site">` in the top bar, between the name and the handwritten "Before You’re Ready". Three links: Blog (`/guides`), App (`/start`), Pricing (`/pricing`). Its styles are one block at the very end of `public/luis-files/home.css`, marked "Build 340", so nothing of version C above it was edited. On a phone (760 px and under) the three links take the place of the handwriting. The stylesheet stamp went from `?v=2` to `?v=3`.
+- `public/start.html` (the app page): the top links were Guides and Pricing. They are now Blog, App (marked as this page) and Pricing. The logo is a link home (`a.top-home`, to `/luis`). On a phone the bar is still the centered logo and nothing else, as Build 276 decided.
+- `public/pricing.html`: the top links were How it works, Guides, Pricing. They are now Blog, App, Pricing. The logo went to `/start`; it now goes to `/luis`.
+- `server/guides-page.mjs` (every blog page): the same three links. The logo went to the library; it now goes to `/luis`. A post keeps its "Decision Library" breadcrumb, so the way back to the list is still there.
+- Every footer link that said Guides says Blog.
+
+**What did not change.** No address moved. The library page keeps its name, The Decision Library. Tracking names on the old links are the same; the new links have their own (`home-blog-top`, `home-app-top`, `home-pricing-top`, `nav-app`, `nav-home`, `pricing-nav-home`). No prices, no claims, no new pictures. The app itself is untouched.
+
+**For ChatGPT.** The homepage is your design. This is a small addition Luis asked for directly. If you send a new homepage package, please keep the `nav.site` line in the top bar and the "Build 340" block at the end of `home.css`, or tell me and I will put them back. The link's name is Blog now, on all four pages.
+
+**Tests.** New: `tests/site-links-340.test.mjs` (7): same three links in the same order on all four pages, each page marks only itself, the logo goes home, the footers say Blog, the blog's app link keeps its tracking. Updated to the new words: `home-links-276`, `guides`, `pricing-library-275`, and the walks `start-page.cjs` and `pricing-library-275.cjs`.
+
+**Pictures.** Top bars at 320, 375, 768 and 1280 px, all four pages: nothing overlaps, nothing wraps, no sideways scroll.
+
+**Website.** Not published. The same change is ready for the website candidate branch. It goes live only on Luis's word.

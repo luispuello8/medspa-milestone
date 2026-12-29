@@ -38,8 +38,8 @@ function head({ title, description, canonical, robots, og, jsonld, type = 'websi
 /* q is "?preview=1" in a preview and "" otherwise; current is "guides" on the library index. */
 function top(src, q = '', current = '') {
   return '<a class="g-skip" href="#main">Skip to the guide' + (current === 'guides' ? 's' : '') + '</a>\n<header class="g-top"><div class="g-top-in">' +
-    '<a class="g-logo" href="/guides' + q + '" aria-label="Medspa Milestone Decision Library"><img src="/images/medspa-milestone-logo-clear.png" width="230" height="166" alt="Medspa Milestone"></a>' +
-    '<nav class="g-nav" aria-label="Main"><a href="' + startHref(src, 'nav') + '" data-guide-cta="nav">How it works</a><a href="/guides' + q + '"' + (current === 'guides' ? ' aria-current="page"' : '') + '>Guides</a><a href="/pricing" data-guide-cta="pricing">Pricing</a></nav>' +
+    '<a class="g-logo" href="/luis" aria-label="Medspa Milestone home"><img src="/images/medspa-milestone-logo-clear.png" width="230" height="166" alt="Medspa Milestone"></a>' +
+    '<nav class="g-nav" aria-label="Main"><a href="/guides' + q + '"' + (current === 'guides' ? ' aria-current="page"' : '') + '>Blog</a><a href="' + startHref(src, 'nav') + '" data-guide-cta="nav">App</a><a href="/pricing" data-guide-cta="pricing">Pricing</a></nav>' +
     '<a class="g-buy" href="' + startHref(src, 'header') + '" data-guide-cta="header">Get the app · $89</a></div></header>\n';
 }
 
@@ -53,7 +53,7 @@ function finalCta(src, line) {
 
 function foot(q = '') {
   return '<footer class="g-foot"><div class="g-foot-in"><p>Medspa Milestone offers planning guidance, not legal, medical, or tax advice. Always confirm requirements with your state licensing board and qualified professionals.</p>' +
-    '<div class="g-foot-links"><a href="mailto:support@medspamilestone.com">support@medspamilestone.com</a><nav aria-label="Policies"><a href="/guides' + q + '">Guides</a><a href="/pricing">Pricing</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refund">Refunds</a></nav></div></div></footer>\n' +
+    '<div class="g-foot-links"><a href="mailto:support@medspamilestone.com">support@medspamilestone.com</a><nav aria-label="Policies"><a href="/guides' + q + '">Blog</a><a href="/pricing">Pricing</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refund">Refunds</a></nav></div></div></footer>\n' +
     '<script src="/guides.js?v=' + V + '" defer></script>\n<script src="/mm-analytics.js?v=3" data-site="' + UMAMI + '" defer></script>\n';
 }
 

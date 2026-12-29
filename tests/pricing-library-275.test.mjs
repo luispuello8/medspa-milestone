@@ -65,7 +65,7 @@ test('/start wires its buttons through the shared file and still works if that f
   assert.ok(start.indexOf('<script src="/buy-links.js?v=275"></script>') < start.indexOf('function buyRef(src)'), 'the shared file loads first');
   assert.match(start, /if \(window\.MMBuy\) \{ window\.MMBuy\.wire\(src, buyRef\); return; \}/);
   assert.match(start, /document\.querySelectorAll\("\[data-buy\]"\)\.forEach\(function \(a\) \{ a\.href = "\/assessment\?src=" \+ encodeURIComponent\(src\); \}\);/);
-  assert.match(start, /<a href="\/guides" id="lib-foot" data-guides-link>Guides<\/a><a href="\/pricing">Pricing<\/a>/);
+  assert.match(start, /<a href="\/guides" id="lib-foot" data-guides-link>Blog<\/a><a href="\/pricing">Pricing<\/a>/);
 });
 
 test('the pricing page has the tags a search engine needs and one heading', () => {
@@ -151,7 +151,7 @@ test('the pricing page links only to pages that exist, and its pictures are real
     assert.ok(there('public' + i.match(/src="([^"?]+)/)[1]), i);
   }
   // The Guides links wait for a live guide, as on /start.
-  assert.equal((pricing.match(/<a href="\/guides" data-guides-link[^>]*>Guides<\/a>/g) || []).length, 2);
+  assert.equal((pricing.match(/<a href="\/guides" data-guides-link[^>]*>Blog<\/a>/g) || []).length, 2);
   assert.ok(!/data-guides-link[^>]* hidden/.test(pricing), 'Build 276: the Guides links show; the page takes them away only where the library does not answer');
   assert.match(pricing, /fetch\("\/guides\/feed\.json"/);
 });
@@ -180,7 +180,7 @@ test('the library draws the newest guide large, with its topic picture, its demo
   assert.equal((html.match(/Guide on the way/g) || []).length, Object.keys(GUIDES.topics).length - 1);
   assert.match(html, /<li class="g-door" id="topic-your-space"><h3>Suites and leases<\/h3>/);
   // Header and footer: Guides, Pricing, and the buy button still opens the landing page.
-  assert.match(html, /<a href="\/guides\?preview=1" aria-current="page">Guides<\/a><a href="\/pricing"/);
+  assert.match(html, /<a href="\/guides\?preview=1" aria-current="page">Blog<\/a><a href="\/start\?src=guide-library&amp;at=nav" data-guide-cta="nav">App<\/a><a href="\/pricing"/);
   assert.match(html, /class="g-buy" href="\/start\?src=guide-library&amp;at=header"/);
   assert.match(html, /<a href="\/pricing">Pricing<\/a><a href="\/privacy">Privacy<\/a>/);
   assert.match(html, /data-guide-cta="final">Build my opening plan · \$89<\/a>/);

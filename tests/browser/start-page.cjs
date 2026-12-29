@@ -77,9 +77,11 @@ async function check(browser, width) {
     assert(await page.locator('#top-buy').isVisible(), 'header button after scrolling');
     await page.evaluate(() => window.scrollTo(0, 0));
   } else assert(await page.locator('#top-buy').isVisible(), 'header button');
-  // Build 276: Guides and Pricing sit in the top bar from a tablet up; on a phone they are in the footer.
+  // Builds 276 and 340: Blog, App and Pricing sit in the top bar from a tablet up; on a phone they are in the footer. The logo goes home.
   assert.equal(await page.locator('.top-nav').isVisible(), !phone);
-  assert.deepEqual(await page.locator('.top-nav a').evaluateAll(as => as.map(a => a.getAttribute('href'))), ['/guides', '/pricing']);
+  assert.deepEqual(await page.locator('.top-nav a').evaluateAll(as => as.map(a => a.getAttribute('href'))), ['/guides', '/start', '/pricing']);
+  assert.equal(await page.locator('a.top-home').getAttribute('href'), '/luis');
+  assert.equal(await page.locator('a.top-home').isVisible(), true);
   // Build 213: one column at every width, the selling points under the card.
   assert.equal(await page.locator('.pts-top').isVisible(), false);
   assert.equal(await page.locator('.pts-under').isVisible(), true);

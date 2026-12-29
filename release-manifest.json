@@ -16,6 +16,33 @@
   },
   "builds": [
     {
+      "build": 340,
+      "date": "2026-12-29",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "One top bar for the site: Blog, App and Pricing, and the logo goes home",
+      "review": "founder",
+      "whatsNew": [
+        "Luis’s page, the homepage, has Blog, App and Pricing at the top. On a phone too.",
+        "The app page, the pricing page and the blog show the same three links, in the same order.",
+        "On those three pages the logo goes home, to Luis’s page.",
+        "The link that said Guides now says Blog, at the top and in the footers."
+      ],
+      "known": [
+        "On a phone, the app page, the pricing page and the blog keep their short top bar. Their three links are in the footer, and the logo goes home.",
+        "On the test site the home address still opens the app. Luis’s page is at /luis.",
+        "The library is still called The Decision Library on its own page. Only the link changed its name.",
+        "The live website is unchanged until Luis says publish."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/luis. Are Blog, App and Pricing at the top, on one line?",
+        "Tap each one. Then tap the logo. Do you land back on your page?",
+        "On a computer, do all four pages show the same three links?"
+      ]
+    },
+    {
       "build": 339,
       "date": "2026-12-29",
       "by": "Claude",
