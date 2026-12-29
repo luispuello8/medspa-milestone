@@ -69,7 +69,9 @@ function showThankYou() {
       try {
         window.Calendly.initInlineWidget({
           parentElement: slot, resize: true,
-          url: eventUrl + '?primary_color=583146&background_color=fcf8f3&text_color=382630',
+          // Build 343 (Luis, December 29, 2026): Calendly's own cookie notice is hidden here. On a phone it covered the days.
+          // The privacy page names Calendly and says what she types in the calendar goes to Calendly.
+          url: eventUrl + '?primary_color=583146&background_color=fcf8f3&text_color=382630&hide_gdpr_banner=1',
           utm: { utmSource: 'luis', utmMedium: 'fit-call' }
         });
       } catch (_) { fail(); }
