@@ -6237,3 +6237,13 @@ ChatGPT put version C ("Invitation") in the Shared Hub at 7:31 PM (02 Handoffs, 
 **Website.** The same files go to the website the same day (files only, never a merge of test).
 
 **One date to watch.** Blog 009's line about the IRS pause is true until January 4, 2027, 6 a.m. Eastern. Take the line out after that.
+
+## December 29, 2026 · Claude: the calendar without Calendly's cookie notice; Blogs 009 and 010 open now (website)
+
+**Approval.** Luis, December 29, 2026: "publish it all", after the question "Want me to hide Calendly's cookie notice on the calendar on your home page?" and the note that the two posts would open at 9 PM.
+
+- `public/luis-files/fit-call.js`: the embedded calendar's address ends in `&hide_gdpr_banner=1`. On a phone the notice covered the days. The direct link is unchanged. `public/luis.html` asks for `fit-call.js?v=8`. The privacy page already names Calendly.
+- Blogs 009 and 010: `publishAt` is December 29, 10:15 and 10:16 AM Eastern, so both are live. No words changed.
+- Files only, from tag `test-build-343`. Nothing else from the test branch.
+- Checked on this branch: 1,155 unit tests, release and guides checks, the blog walk, and the calendar in a real browser on a phone and a computer.
+- Not done: the app. "All" was read as the website. Moving the test builds to the app address needs its own word from Luis.
