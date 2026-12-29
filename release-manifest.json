@@ -16,6 +16,45 @@
   },
   "builds": [
     {
+      "build": 320,
+      "date": "2026-12-28",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Module 21 can be played: her first 20 seconds to one person, built from her own answers, with a warm-up (test site only)",
+      "review": "founder",
+      "whatsNew": [
+        "Module 21 can be played. It is the seventh module of Phase 3, Become visible.",
+        "Who are you talking to: her future client, a friend, or herself a year ago. She taps one.",
+        "Your 20 seconds: a short script made of her name, her one line and a strength she named.",
+        "She taps which strength she says. The script changes with it.",
+        "Copy my script puts the words on her phone.",
+        "Set up, then warm up: the phone frame plays a 14-second warm-up she can follow.",
+        "If the camera was the fear she named in Module 03, the module says it remembers.",
+        "Her challenge is her first talking head. She practices her lines, then records with her own camera."
+      ],
+      "known": [
+        "Test site only. The live app, the website and the sales page demo do not show the program.",
+        "The app does not record or keep her video or her voice.",
+        "A founder who said she would rather not be on camera gets voice only, with her own set-up tips.",
+        "Every line comes from an answer she already gave. A line she has no answer for is left out.",
+        "She types nothing. Who she talks to and her strength are kept as taps.",
+        "No new look. The script rows are the ones of Module 20.",
+        "Twenty-three of 47 modules can be played: 01 to 21, 23 and 32. Module 22 comes next and ends Phase 3.",
+        "No lesson videos yet."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/ready. On My Path, open Phase 3, then Module 21.",
+        "Tap who you are talking to. Do the three choices feel real?",
+        "Read Your 20 seconds out loud. Does it sound like a person talking?",
+        "Tap a different strength. Does the script change?",
+        "Tap Play my warm-up and follow along. Is the pace calm?",
+        "Tap Now record it. Is it clear that nothing is recorded by the app?",
+        "Open My Business. Is Video · Module 21 in My Content?"
+      ]
+    },
+    {
       "build": 319,
       "date": "2026-12-28",
       "by": "Claude",

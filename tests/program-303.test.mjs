@@ -9,6 +9,8 @@
 // and her web address is saved once, by the app's own web address sheet. Nothing is looked up for her.
 // Build 309 adds Modules 13 and 14: where her email lives is her plan's own decision with her plan's own prices,
 // no password is ever asked for, and her kit and first design are made from the colors already in her plan.
+// Build 320 adds Module 21: her first 20 seconds to one person. Every line is built from an answer she already
+// gave; she taps who she talks to and which strength she says. Voice only stays open to her.
 // Build 319 adds Module 20: she picks how she opens and how she closes, and the app lays her own points of
 // Module 18 between them as a short script and a caption. It writes no fact, and records nothing.
 // Build 318 adds Module 19: she trims her three clips to ten seconds and picks one line for the top. The app
@@ -75,8 +77,8 @@ test('her starting point is the ten areas, and three of them can come from her p
 });
 
 test('every module that can be played has all its screens, and hands her something finished', () => {
-  assert.deepEqual(DATA.ORDER, ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'use', 'ein']);
-  assert.deepEqual(DATA.PLAY, {1: 'intro', 2: 'why', 3: 'self', 4: 'time', 5: 'lic', 6: 'model', 7: 'market', 8: 'client', 9: 'story', 10: 'board', 11: 'name', 12: 'web', 13: 'inbox', 14: 'kit', 15: 'social', 16: 'pillars', 17: 'light', 18: 'teach', 19: 'reel', 20: 'hooks', 23: 'use', 32: 'ein'});
+  assert.deepEqual(DATA.ORDER, ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'use', 'ein']);
+  assert.deepEqual(DATA.PLAY, {1: 'intro', 2: 'why', 3: 'self', 4: 'time', 5: 'lic', 6: 'model', 7: 'market', 8: 'client', 9: 'story', 10: 'board', 11: 'name', 12: 'web', 13: 'inbox', 14: 'kit', 15: 'social', 16: 'pillars', 17: 'light', 18: 'teach', 19: 'reel', 20: 'hooks', 21: 'talk', 23: 'use', 32: 'ein'});
   // A module that writes a post has its two names, and every module has its name on a coaching checkpoint.
   DATA.ORDER.forEach(id => { assert.ok(DATA.MADE[id], id); if (DATA.FLOW[id].includes('post')) assert.equal(DATA.POST[id].length, 2, id + ' names its post'); });
   assert.deepEqual(Object.keys(DATA.POST).sort(), DATA.ORDER.filter(id => DATA.FLOW[id].includes('post')).sort());
@@ -225,6 +227,8 @@ test('a tapped answer is saved as its position, so the lists only grow at the en
   SHIPPED.say = ['My business', 'My first idea', 'My second idea', 'My third idea'];
   SHIPPED.opener = ['Just say it', 'Ask a question', 'Talk to one person'];
   SHIPPED.closer = ['Save it', 'Follow', 'Share it'];
+  SHIPPED.talkto = ['My future client', 'A friend', 'Me, a year ago'];
+  SHIPPED.bring = ['1', '2', '3'];
   assert.deepEqual(Object.keys(DATA.PICKS).sort(), Object.keys(SHIPPED).sort());
   Object.keys(SHIPPED).forEach(k => {
     assert.deepEqual(DATA.PICKS[k].slice(0, SHIPPED[k].length), SHIPPED[k], k + ' keeps its first options in place');
@@ -355,8 +359,8 @@ test('Module 10 keeps her look in her plan’s own decision, and builds her boar
   Object.keys(DATA.WHEN).forEach(id => DATA.WHEN[id].forEach(([at]) => { const m = /^Module (\d\d) · (Days \d+ to \d+)$/.exec(at); if (m) assert.equal(DATA.PHASES[DATA.phaseOf(+m[1])].d, m[2], id + ': ' + at); }));
   // Phase 2: all eight of its modules can be played (Build 309).
   assert.ok([7, 8, 9, 10, 11, 12, 13, 14].every(n => !!DATA.PLAY[n]));
-  // Phase 3 opens with Modules 15 (Build 313), 16 (Build 314), 17 (Build 316), 18 (Build 317), 19 (Build 318) and 20 (Build 319). The rest of it still shows on My Path, closed.
-  assert.ok(DATA.PLAY[15] && DATA.PLAY[16] && DATA.PLAY[17] && DATA.PLAY[18] && DATA.PLAY[19] && DATA.PLAY[20] && !DATA.PLAY[21]);
+  // Phase 3 opens with Modules 15 (Build 313), 16 (Build 314), 17 (Build 316), 18 (Build 317), 19 (Build 318), 20 (Build 319) and 21 (Build 320). The last one still shows on My Path, closed.
+  assert.ok(DATA.PLAY[15] && DATA.PLAY[16] && DATA.PLAY[17] && DATA.PLAY[18] && DATA.PLAY[19] && DATA.PLAY[20] && DATA.PLAY[21] && !DATA.PLAY[22]);
 });
 
 test('Module 11 keeps her working name in her plan’s own practice name, and never checks a name for her (Build 308)', () => {
@@ -769,7 +773,7 @@ test('Module 20 opens her first voiceover: a hook, her own points, a close and a
   const said = JSON.stringify([K, DATA.LESSONS.hooks, DATA.HOW.hooks, DATA.DONE.hooks, DATA.MADE.hooks]);
   assert.ok(!/acne|wrinkle|botox|filler|peel|laser|cure|heal|treats?\b|fix(es)?\b|results?\b|DM me|ask me|trending|followers|algorithm|viral|views|guarantee|\bmust\b|required|\u2014/i.test(said));
   assert.deepEqual(K.later.map(([n, kind]) => DATA.moduleAt(n)[kind === 'c' ? 1 : 0]), ['Record your first talking head', 'Prepare one week of content']);
-  const mod = screens.slice(screens.indexOf('/* ---------- Module 20: a hook, a short script'), screens.indexOf('/* ---------- the confidence challenge'));
+  const mod = screens.slice(screens.indexOf('/* ---------- Module 20: a hook, a short script'), screens.indexOf('/* ---------- Module 21: her first 20 seconds'));
   // It writes nothing to her plan but her program, links nowhere, opens no microphone, asks her to type nothing, posts nothing and shares nothing.
   assert.ok(mod.length > 2000 && !/G\.[a-zA-Z]+\(|href=|fetch\(|navigator\.share|getUserMedia|MediaRecorder|<input|<textarea|<audio|<video/.test(mod));
   // Her script is her hook, then her own points of Module 18 (or its three questions, to answer out loud), then her close.
@@ -784,6 +788,50 @@ test('Module 20 opens her first voiceover: a hook, her own points, a close and a
   assert.match(screens, /\(photo \|\| clips \|\| cur === 'hooks' \? '' : '<div class="bp-tabs fl-segments" id="bp-modes">'/); assert.deepEqual(DATA.VOICE, ['ein', 'web']);
   // Her new class is new: styled once, and it belonged to no other screen.
   assert.equal(look.split('.bp-vo {').length, 2); assert.equal(screens.split('class="bp-vo"').length, 2);
+});
+test('Module 21 is her first 20 seconds to one person, built from answers she already gave (Build 320)', () => {
+  assert.equal(DATA.PLAY[21], 'talk');
+  assert.deepEqual(DATA.moduleAt(21), ['Speaking naturally on camera', 'Record your first talking head']);
+  assert.deepEqual(DATA.FLOW.talk, ['hook', 'toone', 'say20', 'warm', 'chal']);
+  assert.ok(!DATA.POST.talk && !DATA.WHEN.talk && !DATA.BROLL.talk && !DATA.DOING.talk && !DATA.MAKES.includes('talk') && !DATA.VOICE.includes('talk'), 'the app writes no post and films nothing: this challenge is her own camera, or her own voice');
+  // Earlier modules said what happens here: 20 seconds to one person (Module 16), what she brings said on camera (Module 03),
+  // the fear she may have named (Module 03), the ladder on My Path, and Module 20 pointed here.
+  assert.deepEqual(DATA.FORMATS.find(f => f[0] === 'On camera').slice(1), ['You, talking to one person for 20 seconds.', [21, 'c']]);
+  assert.match(JSON.stringify(DATA.WHEN.self), /Module 21 · Days 31 to 45","You say it on camera, when you’re ready\./);
+  assert.deepEqual(DATA.AFRAID[0], ['Show my face on camera', 'Record ten seconds that nobody will see.', 21]);
+  assert.ok(DATA.LADDER.some(x => x[0] === 21 && /talking head/.test(x[1]))); assert.ok(DATA.HARD.find(h => h[0] === 'Being on camera')[1].some(r => r[0] === 21));
+  assert.ok(DATA.HOOKS.later.some(r => r[0] === 21));
+  // A founder who said she would rather not be on camera was told: no face until you want to. That still stands here.
+  assert.equal(DATA.PLAN.cam['I’d rather not'][1], 'No face until you want to.');
+  const T = DATA.TALK;
+  assert.match(T.not[1], /Voice only counts here\./); assert.match(T.fear[1], /ten seconds that nobody would see\. This is twenty\. Nobody sees these either\./);
+  // Who she talks to and which strength she says are tapped answers: positions in lists that only grow at the end.
+  assert.deepEqual(DATA.PICKS.talkto, T.to.map(t => t[0])); assert.equal(T.to.length, 3); assert.deepEqual(DATA.PICKS.bring, ['1', '2', '3']);
+  assert.ok(T.to[0][1].includes('{one}') && !T.to[0][3].includes('{') && T.hi[0].includes('{name}') && !T.hi[1].includes('{'), 'a line without her answer is ready for a founder who skipped ahead');
+  // The warm-up is short: four things to do, well under the 20 seconds she is about to record.
+  assert.equal(T.warm.length, 4); assert.ok(T.warm.reduce((n, x) => n + x[1], 0) <= 20); T.warm.forEach(x => assert.ok(x[1] >= 2 && x[1] <= 5));
+  // Nothing is promised and nothing is an order.
+  const said = JSON.stringify([T, DATA.LESSONS.talk, DATA.HOW.talk, DATA.DONE.talk, DATA.MADE.talk]);
+  assert.ok(!/followers|algorithm|viral|views|guarantee|trending|\bmust\b|required|have to|\u2014/i.test(said));
+  assert.deepEqual(T.later.map(([n, kind]) => DATA.moduleAt(n)[kind === 'c' ? 1 : 0]), ['Prepare one week of content', 'Record your business introduction']);
+  const mod = screens.slice(screens.indexOf('/* ---------- Module 21: her first 20 seconds'), screens.indexOf('/* ---------- the confidence challenge'));
+  // It writes nothing to her plan but her program, links nowhere, opens no camera or microphone, asks her to type nothing, posts nothing and shares nothing.
+  assert.ok(mod.length > 2000 && !/G\.[a-zA-Z]+\(|href=|fetch\(|navigator\.share|getUserMedia|MediaRecorder|<input|<textarea|<audio|<video/.test(mod));
+  // A line she has no answer for yet is left out, not made up: her person only if she met one, her strength only if she named one.
+  assert.match(mod, /var one = S\(\)\.ans\.who \? clientOf\(\)\.one : '';/);
+  assert.match(mod, /\.concat\(g\.length \? \[\['What you bring', g\[bringAt\(\)\]\[1\]\]\] : \[\], \[\['Goodbye', D\.TALK\.bye\]\]\);/);
+  assert.match(mod, /told \? messageOf\(\)\.line : biz \? D\.REEL\.build\[0\]/);
+  // The founder who would rather not be on camera gets her own set-up and her own note; the fear note is for the one who named the camera.
+  assert.match(mod, /var voiceOnly = A\('cam'\) === 'I’d rather not', warm = D\.TALK\.warm, note = voiceOnly \? D\.TALK\.not : S\(\)\.ans\.afraid === D\.AFRAID\[0\]\[0\] \? D\.TALK\.fear : null;/);
+  assert.match(mod, /todo\(voiceOnly \? D\.TALK\.setv : D\.TALK\.set\)/);
+  // The challenge reads her script. It keeps its camera and voice choice, and starts where her answer about the camera says.
+  assert.match(screens, /cur === 'talk' \? talkLines\(\) :/);
+  // A strength that is not on the list is never saved.
+  assert.match(screens, /var v = b\.dataset\.val; if \(D\.TALK\.bring\.indexOf\(v\) < 0\) return;\s+S\(\)\.ans\.bring = v; keep\(\); say20Step\(false, true\);/);
+  // Her warm-up plays on the clock the practice run has: each thing to do stays up for its own seconds.
+  assert.match(screens, /run\(D\.TALK\.warm\.map\(function \(x\) \{ return x\[0\]; \}\), end, D\.TALK\.warm\.map\(function \(x\) \{ return x\[1\] \* 4; \}\)\);/);
+  // No new look: her script rows are the ones of Module 20, drawn by one shared helper.
+  assert.match(screens, /function scriptRow\(label, text\) \{ return '<div class="bp-vo"><small>'/); assert.equal(screens.split('scriptRow(').length, 4, 'defined once, used by Modules 20 and 21');
 });
 test('Module 06 is her plan’s own decision about her space: asked once, her words nowhere else', () => {
   const dec = K.decisions.find(d => d.id === DATA.SPACE.id);

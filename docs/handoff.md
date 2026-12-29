@@ -5343,3 +5343,34 @@ The founder’s word of December 28 still stands: "after this work on the applic
 **Next.** Module 21, Speaking naturally on camera, with its challenge "Record your first talking head". Promises it has to keep: "You say it on camera, when you’re ready" (Module 03), "On camera: you, talking to one person for 20 seconds." (Module 16), and the ladder on My Path ("Your first talking head"). A founder who answered "I’d rather not" about the camera keeps a way through. Then Module 22, Prepare one week of content: her 20 ideas, her slides, her Reel and her voiceover go in her first week.
 
 **Not to be promoted.** Test only.
+
+## Build 320 · Claude: Module 21 can be played, her first 20 seconds to one person (test site only)
+
+The founder’s word of December 28 still stands: "after this work on the application", with "yeah keep building it". Engine 1.8.63, guide 56, library 20 and plan format 20 are unchanged.
+
+**Module 21, Speaking naturally on camera (`talk`).** Its challenge is "Record your first talking head". Earlier modules had already said what happens here: "On camera: you, talking to one person for 20 seconds." (Module 16), "You say it on camera, when you’re ready." (Module 03, about what she brings), the fear row "Show my face on camera" whose first small step was "ten seconds that nobody will see" and whose path "comes back to it in Module 21", the ladder row "Your first talking head" on My Path, and Module 20 pointed here. Tips for the camera are what a blog gives her. Here she leaves with her own 20 seconds, built from what she already told the app.
+
+- **Who are you talking to** (`tooneStep`, `TALK.to`). Three one-tap choices, each shown as the line she would say: her future client (her person of Module 08), a friend, or herself a year ago.
+- **Your 20 seconds** (`say20Step`, `talkRows()`). Her script: "Hi, I’m {first name}.", who it is for, her one line of Module 09 (or "I’m building {name}."), one strength of Module 03, and "That’s me. More soon." Chips pick which of her strengths she says (`gifts()`, pick `bring`). A line says about how many seconds it takes out loud. "Copy my script", and three lines on saying it like she talks.
+- **Set up, then warm up** (`warmStep`, `TALK.warm`). The phone frame plays a 14-second warm-up (four things to do, each for its own seconds) on the clock the practice run already has (`run(list, done, beats)`). Then how to set up, her three takes, and where her path uses it (Modules 22 and 45).
+- **The challenge** reads her script in the practice frame. It keeps the "On camera / Voice only" switch and starts where her answer about the camera says, as every recorded challenge does.
+
+**Two founders it remembers.** If the camera was the fear she named in Module 03 (`afraid` is the first row of `AFRAID`), a card says so: her first small step was ten seconds nobody would see, this is twenty, and nobody sees these either. If she said she would rather not be on camera (`q.cam`), a card says that still stands and voice only counts here; her warm-up frame shows her voice, and her set-up tips are for voice (`TALK.setv`). Her plan said "No face until you want to", and this module keeps that.
+
+**If she skipped ahead.** No person met: "This is for the person I want to help." No strength named: that line is left out, with "Module 03 adds what you bring." No name: "I’m building something of my own." Nothing is made up for her.
+
+**Held to the rules.** The app records nothing and opens no camera or microphone. Nothing is said about reach, views or results. No "must", no "required", no em dashes.
+
+**Saved data.** Two new tapped picks, both positions: `talkto` (in `TALK.to`, three options) and `bring` (in `TALK.bring`: which of her three strengths, 1 to 3). Both lists may only grow at the end. No typed words, no new engine write, no new field type.
+
+**One small share.** `scriptRow(label, text)` in `program.js` now draws a script line for Modules 20 and 21. Module 20 looks the same.
+
+**The order.** `ORDER` is now 01 to 21, then 23, 32. A phone that had finished Module 20 is offered Module 21 next.
+
+**For ChatGPT (words and pictures).** The words are in `public/companion/program-data.js`: `TALK` (the three people and their lines, hello and goodbye, how to say it, how to set up, the warm-up, the three takes, the two notes), and the lesson entry with its `HOW`, `DONE` and `MADE` lines. Reword in place freely. Keep `TALK.to` and `TALK.bring` in order (her plan keeps positions), keep `{one}` and `{name}` where a line uses them, and keep each warm-up row as [words, seconds]. The opening picture is `illustrations/mask.webp`, already in the app: if you have a better one for talking on camera, send it through the Shared Hub. No new CSS.
+
+**Files.** Changed: `public/companion/program-data.js`, `program.js`, `public/companion.html` (three cache numbers), `release-manifest.json`, `tests/program-303.test.mjs` (25 tests), `tests/browser/program-303.cjs` (a fifteenth walk, O, for Module 21).
+
+**Next.** Module 22, Scheduling and consistency, with its challenge "Prepare one week of content". It ends Phase 3. Promises it has to keep: her 20 ideas become a week of content (Module 16), her clips, her slides, her Reel, her voiceover and her talking head go in her first week (Modules 17 to 21 all point here), and "You pick a small time you can keep" (the "Sticking with it" row of Module 03).
+
+**Not to be promoted.** Test only.

@@ -481,6 +481,9 @@
     opener: function (back) { openerStep(back); },
     short: function (back) { shortStep(back); },
     caption: function (back) { captionStep(back); },
+    toone: function (back) { tooneStep(back); },
+    say20: function (back) { say20Step(back); },
+    warm: function (back) { warmStep(back); },
     /* Module 32: the EIN. */
     e1: function (back) { choose('biz', 'Have you set up your business with your state?', 'For example, as an LLC.', D.PICKS.biz, back); },
     sheet: function (back) {
@@ -1566,6 +1569,8 @@
     var name = planName(), pts = pointsOf(), l = voLines();
     return [l[0]].concat(pts.length ? [pts.map(function (p, k) { return (k + 1) + '. ' + p; }).join('\n')] : [], [l[l.length - 1] + (name ? ' ' + D.REEL.build[0].replace('{name}', function () { return name; }) : '')]).join('\n\n');
   }
+  /* One line of a script, under the name of its part. Modules 20 and 21 share it. */
+  function scriptRow(label, text) { return '<div class="bp-vo"><small>' + label + '</small><p>' + esc(text) + '</p></div>'; }
   function openerStep(back) {
     var at = S().ans.opener ? openerAt() : -1;
     page(backBar() + '<h1>How will you open?</h1><p class="bp-m">' + (S().ans.teach ? 'Your topic from Module 18, three ways in.' : 'One topic, three ways in.') + ' Tap the one that sounds like you.</p>' + openers().map(function (x, k) {
@@ -1576,7 +1581,7 @@
     var l = voLines(), pts = pointsOf(), n = l.length, at = closerAt(), story = S().done.indexOf('story') >= 0 || !!S().ans.leave;
     page(backBar() + '<h1>Keep it short</h1><p class="bp-m">' + (pts.length ? 'A hook, your own points, a close. About ' + voSeconds() + ' seconds out loud.' : 'A hook, three answers out loud, a close.') + '</p>' +
       '<div class="bp-card fl-card"><p class="bp-k">Your script</p>' + l.map(function (x, k) {
-        return '<div class="bp-vo"><small>' + (k === 0 ? 'Hook' : k === n - 1 ? 'Close' : pts.length ? 'Point ' + k : 'Answer out loud') + '</small><p>' + esc(x) + '</p></div>';
+        return scriptRow(k === 0 ? 'Hook' : k === n - 1 ? 'Close' : pts.length ? 'Point ' + k : 'Answer out loud', x);
       }).join('') + '<p class="bp-k bp-gap">How you close</p><div class="bp-chips is-wrap" role="group" aria-label="How you close">' + D.HOOKS.close.map(function (c, k) {
         return '<button type="button" data-bp="closer" data-val="' + c[0] + '" aria-pressed="' + (at === k) + '">' + c[1] + '</button>';
       }).join('') + '</div></div>' +
@@ -1596,6 +1601,54 @@
       btn('Now record it', 'data-bp="next"'), false, back);
   }
 
+  /* ---------- Module 21: her first 20 seconds, to one person ----------
+     Every line of her script is built from an answer she already gave. She taps who she talks to and which of her
+     strengths she says: both are picks (positions). Nothing is typed, recorded or kept. A line she has no answer
+     for yet is left out, not made up. A founder who said she would rather not be on camera keeps her way through:
+     the challenge starts on her voice, as it always has. */
+  function talktoAt() { var n = D.PICKS.talkto.indexOf(S().ans.talkto); return n < 0 ? 0 : n; }
+  function gifts() { return many('good').map(function (t) { return row(D.GOOD, t); }).filter(Boolean); }
+  function bringAt() { var n = D.TALK.bring.indexOf(S().ans.bring); return n < 0 || n >= gifts().length ? 0 : n; }
+  function talkTo() { var one = S().ans.who ? clientOf().one : ''; return D.TALK.to.map(function (t, k) { return k ? t[1] : one ? t[1].replace('{one}', function () { return one; }) : t[3]; }); }
+  /* Her script, as [what the line is, the line]. */
+  function talkRows() {
+    var name = H().firstName(), g = gifts(), biz = planName(), told = S().done.indexOf('story') >= 0 || !!S().ans.leave;
+    return [['Hello', name ? D.TALK.hi[0].replace('{name}', function () { return name; }) : D.TALK.hi[1]], ['Who it’s for', talkTo()[talktoAt()]],
+      ['What you’re building', told ? messageOf().line : biz ? D.REEL.build[0].replace('{name}', function () { return biz; }) : D.REEL.build[1]]]
+      .concat(g.length ? [['What you bring', g[bringAt()][1]]] : [], [['Goodbye', D.TALK.bye]]);
+  }
+  function talkLines() { return talkRows().map(function (r) { return r[1]; }); }
+  function talkSeconds() { return Math.max(5, Math.round(talkLines().join(' ').split(/\s+/).length / 2.4)); }
+  function tooneStep(back) {
+    var at = S().ans.talkto ? talktoAt() : -1, met = !!S().ans.who, says = talkTo();
+    page(backBar() + '<h1>Who are you talking to?</h1><p class="bp-m">Not a camera. One person. Tap who.</p>' + D.TALK.to.map(function (t, k) {
+      return '<button type="button" class="bp-opt is-idea" data-bp="pick-answer" data-key="talkto" data-val="' + t[0] + '" aria-pressed="' + (at === k) + '"><b>' + esc(says[k]) + '</b><small>' + t[0] + '. ' + (k || met ? t[2] : t[4]) + '</small></button>';
+    }).join(''), '', false, back);
+  }
+  function say20Step(back, same) {
+    var g = gifts(), at = bringAt(), mine = !!S().ans.who || g.length > 0 || !!planName();
+    page(backBar() + '<h1>Your 20 seconds</h1><p class="bp-m">' + (mine ? 'Built from what you already told us.' : 'A few short lines to start from.') + ' About ' + talkSeconds() + ' seconds out loud, so there’s room to breathe.</p>' +
+      '<div class="bp-card fl-card"><p class="bp-k">Your script</p>' + talkRows().map(function (r) { return scriptRow(r[0], r[1]); }).join('') +
+      (g.length > 1 ? '<p class="bp-k bp-gap">Pick the one you’ll say</p><div class="bp-chips is-wrap" role="group" aria-label="Pick the one you’ll say">' + g.map(function (x, k) {
+        return '<button type="button" data-bp="bring" data-val="' + D.TALK.bring[k] + '" aria-pressed="' + (at === k) + '">' + x[0] + '</button>';
+      }).join('') + '</div>' : g.length ? '' : '<p class="bp-m bp-gap">' + D.TALK.nogift + '</p>') + '</div>' +
+      '<button type="button" class="bp-ghost bp-gap" data-bp="copy-talk">Copy my script</button>' +
+      '<div class="bp-card fl-card"><p class="bp-k">Say it like you talk</p>' + todo(D.TALK.nat) + '</div>',
+      btn('Now warm up', 'data-bp="next"'), false, back, same);
+  }
+  function warmStep(back) {
+    var voiceOnly = A('cam') === 'I’d rather not', warm = D.TALK.warm, note = voiceOnly ? D.TALK.not : S().ans.afraid === D.AFRAID[0][0] ? D.TALK.fear : null;
+    tick = 0;
+    page(backBar() + '<h1>Set up, then warm up</h1><p class="bp-m">A short warm-up, to shake off the nerves. Tap Play and follow along.</p>' +
+      '<div class="bp-phone is-me is-reel" id="bp-frame"><div class="bp-ticks">' + warm.map(function (x, k) { return '<i style="flex-grow:' + x[1] + '"' + (k ? '' : ' class="is-on"') + '></i>'; }).join('') + '</div><div id="bp-mid">' + midArt(voiceOnly ? 'voice' : 'video') + '</div><div class="bp-cp" id="bp-cp" aria-live="polite">' + warm[0][0] + '</div></div>' +
+      '<button type="button" class="bp-ghost bp-playbtn" data-bp="play-warm" id="bp-play">Play my warm-up</button>' +
+      (note ? '<div class="bp-card fl-card"><p class="bp-k">' + note[0] + '</p><p class="bp-m">' + note[1] + '</p></div>' : '') +
+      '<div class="bp-card fl-card"><p class="bp-k">Set up</p>' + todo(voiceOnly ? D.TALK.setv : D.TALK.set) + '</div>' +
+      '<div class="bp-card fl-card"><p class="bp-k">Three takes</p>' + todo(D.TALK.takes) + '</div>' +
+      '<div class="bp-card fl-card"><p class="bp-k">Your path uses it here</p>' + D.TALK.later.map(pathRow).join('') + '</div>',
+      btn('Now record it', 'data-bp="next"'), false, back);
+  }
+
   /* ---------- the confidence challenge: her words, a place to practice, and her own camera ---------- */
   function challengeStep(back) {
     var l = D.LESSONS[cur], title = D.moduleAt(l.n)[1], photo = isPhoto(cur), clips = clipsOf(cur), done = chalDone(cur), name = H().firstName();
@@ -1606,6 +1659,7 @@
       cur === 'self' ? ['Something I’m afraid to do: ' + lower(fear[0]) + '.', 'Saying it out loud makes it smaller.', 'My first small step: ' + lower(fear[1])] :
       cur === 'model' ? [leanNow ? 'My ideal place to work is ' + sayKind(leanNow) + '.' : 'I’m still choosing where I’ll work.'].concat(want ? [want[1]] : [], ['I’m not there yet. I’m learning what it takes.']) :
       cur === 'client' ? ['I want to help ' + person.one + '.', person.want, voice('What I’d tell {them}: ', person.she) + lower(person.stop[2])] :
+      cur === 'talk' ? talkLines() :
       cur === 'hooks' ? voLines() :
       clips ? clips.map(function (x, k) { return 'Clip ' + (k + 1) + '. ' + x; }) :
       photo ? [] : (draft || (draft = make())).lines;
@@ -1796,6 +1850,21 @@
     },
     'copy-vo': function () { copy(voText(), 'Your script is copied'); },
     'copy-capt': function () { copy(capText(), 'Your caption is copied'); },
+    /* Module 21: which of her strengths she says. A pick, drawn again where she stands. */
+    bring: function (b) {
+      var v = b.dataset.val; if (D.TALK.bring.indexOf(v) < 0) return;
+      S().ans.bring = v; keep(); say20Step(false, true);
+      var again = q('[data-bp="bring"][data-val="' + v + '"]'); if (again) again.focus({ preventScroll: true });
+    },
+    /* Her warm-up plays on the clock the practice run has: each thing to do stays up for its own seconds. */
+    'play-warm': function () {
+      var frame = q('#bp-frame'), go = q('#bp-play'); if (!frame || !go) return;
+      var end = function () { frame.classList.remove('is-on'); go.textContent = 'Play it again'; };
+      if (playing) { stopTimer(); return end(); }
+      frame.classList.add('is-on'); go.textContent = 'Stop';
+      run(D.TALK.warm.map(function (x) { return x[0]; }), end, D.TALK.warm.map(function (x) { return x[1] * 4; }));
+    },
+    'copy-talk': function () { copy(talkLines().join('\n'), 'Your script is copied'); },
     /* Module 15: her profile. Her own bio is kept only when she rewrites it. Her picture is drawn here, on her device. */
     'bio-fresh': function () { delete S().ans.bio; keep(); bioStep(false, true); },
     'copy-bio': function () { copy(bioOf(), 'Bio copied'); },
