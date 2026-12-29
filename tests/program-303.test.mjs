@@ -9,6 +9,9 @@
 // and her web address is saved once, by the app's own web address sheet. Nothing is looked up for her.
 // Build 309 adds Modules 13 and 14: where her email lives is her plan's own decision with her plan's own prices,
 // no password is ever asked for, and her kit and first design are made from the colors already in her plan.
+// Build 328 adds Module 36: what her plan asks a landlord, what its rent step asks for in writing and where the answer
+// goes in Money, and the plan's own steps and records before she signs, each opened from her road. Her lines are the
+// plan's asks in her own voice. It saves no tap, reads no amount and writes nothing to her plan.
 // Build 327 adds Module 35: her plan's own room list, what its visit step asks her to bring back, and her plan's own
 // visit sheet, opened from her road and read back. It asks nothing twice, saves no tap and writes nothing to her plan.
 // Build 326 adds Module 34: her plan's own insurance records and who her plan says she can ask, her questions, and a
@@ -93,8 +96,8 @@ test('her starting point is the ten areas, and three of them can come from her p
 });
 
 test('every module that can be played has all its screens, and hands her something finished', () => {
-  assert.deepEqual(DATA.ORDER, ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'use', 'reps', 'gear', 'reg', 'ein', 'bank', 'ins', 'tour']);
-  assert.deepEqual(DATA.PLAY, {1: 'intro', 2: 'why', 3: 'self', 4: 'time', 5: 'lic', 6: 'model', 7: 'market', 8: 'client', 9: 'story', 10: 'board', 11: 'name', 12: 'web', 13: 'inbox', 14: 'kit', 15: 'social', 16: 'pillars', 17: 'light', 18: 'teach', 19: 'reel', 20: 'hooks', 21: 'talk', 22: 'week', 23: 'use', 24: 'reps', 25: 'gear', 31: 'reg', 32: 'ein', 33: 'bank', 34: 'ins', 35: 'tour'});
+  assert.deepEqual(DATA.ORDER, ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'use', 'reps', 'gear', 'reg', 'ein', 'bank', 'ins', 'tour', 'land']);
+  assert.deepEqual(DATA.PLAY, {1: 'intro', 2: 'why', 3: 'self', 4: 'time', 5: 'lic', 6: 'model', 7: 'market', 8: 'client', 9: 'story', 10: 'board', 11: 'name', 12: 'web', 13: 'inbox', 14: 'kit', 15: 'social', 16: 'pillars', 17: 'light', 18: 'teach', 19: 'reel', 20: 'hooks', 21: 'talk', 22: 'week', 23: 'use', 24: 'reps', 25: 'gear', 31: 'reg', 32: 'ein', 33: 'bank', 34: 'ins', 35: 'tour', 36: 'land'});
   // A module that writes a post has its two names, and every module has its name on a coaching checkpoint.
   DATA.ORDER.forEach(id => { assert.ok(DATA.MADE[id], id); if (DATA.FLOW[id].includes('post')) assert.equal(DATA.POST[id].length, 2, id + ' names its post'); });
   assert.deepEqual(Object.keys(DATA.POST).sort(), DATA.ORDER.filter(id => DATA.FLOW[id].includes('post')).sort());
@@ -865,7 +868,7 @@ test('Module 21 is her first 20 seconds to one person, built from answers she al
   // Her warm-up plays on the clock the practice run has: each thing to do stays up for its own seconds.
   assert.match(screens, /run\(D\.TALK\.warm\.map\(function \(x\) \{ return x\[0\]; \}\), end, D\.TALK\.warm\.map\(function \(x\) \{ return x\[1\] \* 4; \}\)\);/);
   // No new look: her script rows are the ones of Module 20, drawn by one shared helper.
-  assert.match(screens, /function scriptRow\(label, text\) \{ return '<div class="bp-vo"><small>'/); assert.equal(screens.split('scriptRow(').length, 13, 'defined once, used by Modules 20, 21, 24 (twice), 25 (four times), 31, 33 and 34');
+  assert.match(screens, /function scriptRow\(label, text\) \{ return '<div class="bp-vo"><small>'/); assert.equal(screens.split('scriptRow(').length, 14, 'defined once, used by Modules 20, 21, 24 (twice), 25 (four times), 31, 33, 34 and 36');
 });
 test('Module 22 is her first week of posts: what she made, then her own ideas, on days she picked (Build 321)', () => {
   assert.equal(DATA.PLAY[22], 'week');
@@ -1276,7 +1279,7 @@ test('Module 35 shows her plan’s own room list and opens her plan’s own visi
   assert.ok(!/zoning|permit|legal|allowed|licen[cs]e|inspect|square f|sq\.? ?ft/i.test(said), 'what a room may be used for is her board’s and her city’s to say');
   assert.ok(!/\{[a-z]+\}/.test(JSON.stringify([N.kind.slice(1), N.kinds, N.want, N.see, N.list, N.yes, N.from, N.keep, N.road[0], N.road[2], N.now, N.none])), 'only her kind and the two labels are blanks');
   assert.deepEqual(N.later.map(([n, kind]) => DATA.moduleAt(n)[kind === 'c' ? 1 : 0]), ['Practice speaking with a landlord', 'Design your future treatment room']);
-  const mod = screens.slice(screens.indexOf('/* ---------- Module 35: her first real room'), screens.indexOf('/* ---------- the confidence challenge'));
+  const mod = screens.slice(screens.indexOf('/* ---------- Module 35: her first real room'), screens.indexOf('/* ---------- Module 36: her questions for a landlord'));
   // The screens of the module write nothing to her plan, send nothing, link nowhere and ask her to type nothing.
   assert.ok(mod.length > 3000 && !/h\.change\(|\.G\.|fetch\(|navigator\.share|sendBeacon|XMLHttpRequest|<input|<textarea|<form|<audio|<video|localStorage|mailto:|href=|http/.test(mod));
   // No price and no sum: it reads no amount from her plan, and no rent.
@@ -1286,9 +1289,68 @@ test('Module 35 shows her plan’s own room list and opens her plan’s own visi
   // The plan's list step is read for its rows and its sentence, never for its title.
   const listFn = mod.slice(mod.indexOf('function tourList'), mod.indexOf('function tourRooms')); assert.ok(listFn.length > 300 && !/\.title/.test(listFn));
   // Her visit opens with the same tap as every other step of her plan, and the screen is drawn again from her plan when the sheet closes.
-  assert.match(mod, /data-bp="plan-step" data-id="' \+ esc\(id\) \+ '"/); assert.match(screens, /insask: insaskStep, tourroad: tourroadStep \}/);
+  assert.match(mod, /data-bp="plan-step" data-id="' \+ esc\(id\) \+ '"/); assert.match(screens, /insask: insaskStep, tourroad: tourroadStep, landsign: landsignStep \}/);
   // No new look: the numbered rows are those of Module 34, the list rows those of Module 12, the road row that of Module 31.
   assert.ok(!/bp-tour|bp-visit/.test(look));
+});
+
+test('Module 36 says only what her plan asks a landlord and opens her plan’s own sheets, with no fact, no tap and no copy of its own (Build 328)', () => {
+  assert.equal(DATA.PLAY[36], 'land');
+  assert.deepEqual(DATA.moduleAt(36), ['Lease considerations and facility requirements', 'Practice speaking with a landlord']);
+  assert.deepEqual(DATA.FLOW.land, ['hook', 'landask', 'landrent', 'landsign', 'landsay', 'chal']);
+  // A speaking challenge, like Module 31: her own lines, and her own camera or voice. Not something she makes or posts.
+  assert.ok(!DATA.MAKES.includes('land') && !DATA.DOING.land && !DATA.POST.land && !DATA.WHEN.land && !DATA.BROLL.land && !DATA.VOICE.includes('land'));
+  assert.match(screens, /cur === 'land' \? landLines\(\) :/);
+  // Modules 34 and 35 said her path uses their work here.
+  assert.ok(DATA.INS.later.some(r => r[0] === 36) && DATA.TOUR.later.some(r => r[0] === 36));
+  const L = DATA.LAND, step = id => K.steps.find(s => s.id === id), ask = step(L.ask), incl = step(L.incl), zone = step(L.zone), review = step(L.review);
+  assert.ok(ask && incl && zone && review);
+  // What the plan says is shown as it is, so those sentences keep the same rules: a guide, no price, no em dash.
+  [ask.title, ask.why, ask.how, incl.title, incl.why, zone.title, review.title, review.why].concat(ask.assist.asks, incl.assist.asks).forEach(x => assert.ok(x && !/\u2014|\bmust\b|\brequired\b|\$|guarantee/i.test(x), String(x)));
+  // Her lines are the plan's asks in her own voice: one for each, in the plan's order, each keeping the plan's own word.
+  assert.equal(L.say.length, ask.assist.asks.length);
+  [[/^Permitted use/, /permitted/], [/rent includes/, /rent include\?/], [/lease length and how you can leave/, /How long is the lease, and how can I leave/], [/^Changes you are allowed to make/, /changes am I allowed to make/]]
+    .forEach(([a, b], k) => { assert.match(ask.assist.asks[k], a); assert.match(L.say[k], b); });
+  L.say.concat([L.close]).forEach(x => assert.ok(/\?$/.test(x) && x.length <= 64, x));
+  // Her last line is what the plan's rent step asks for in writing. It is what Module 35 said waits for this module.
+  assert.match(incl.assist.asks[0], /^The monthly total in writing$/); assert.match(incl.assist.asks[1], /deposit/i); assert.match(L.close, /the monthly total and the deposit in writing\?$/);
+  assert.match(DATA.TOUR.keep[3], /^The monthly total is for Module 36/);
+  // A nurse practitioner still looking for a room: the four steps and the two records are open, each with the plan's own sheet.
+  const g = guide(begin(), { answers: { blocker: 'unsure', stage: 'planning', role: 'np', region: 'Massachusetts', services: ['skin'], foundation: 'new', location: 'looking', owned: [], suppliers: 'new', digital: [] } });
+  const T = g.sheet.tasks, ids = [L.incl, L.ask, L.zone, L.review, L.proof, L.room];
+  assert.deepEqual(ids.map(id => T[id] && T[id].state), ['open', 'open', 'open', 'open', 'open', 'open']);
+  // The headings in the lesson are the headings of the plan's own sheets, and the list is the sheet's own list.
+  assert.equal(T[L.ask].plan.listLabel, L.bring[0]); assert.equal(T[L.incl].plan.listLabel, L.bring[1]); assert.deepEqual(T[L.ask].plan.list, ask.assist.asks);
+  assert.equal(T[L.ask].ember, ask.why); assert.equal(T[L.incl].ember, incl.why); assert.equal(T[L.review].ember, review.why);
+  // Where the rent goes: the rent step's own Money lines. The lesson shows their names, never an amount.
+  assert.ok(T[L.incl].money.length >= 2 && T[L.incl].money.every(m => m.label) && T[L.incl].money.some(m => m.id === 'cost:rent'));
+  // What the lesson says each one does is what it does: it can be marked asked, and it keeps a day to check back.
+  ids.forEach(id => { const t = T[id]; assert.deepEqual(t.stand.map(s => s.id), ['none', 'wait', 'done'], id); assert.ok(t.stand.every(s => s.label) && Object.values(t.views)[0].check.options.length >= 2, id); });
+  assert.match(L.road, /Mark it asked, and your plan keeps the day to check back\./);
+  // The two records are her plan's, with the plan's own note under each. The first is what Module 34 asked an insurer about.
+  const recs = [L.proof, L.room].map(id => g.comply.find(c => c.id === id));
+  assert.ok(recs.every(c => c && c.title && c.note)); assert.equal(recs[0].note, 'Your landlord may ask for proof.'); assert.match(recs[1].note, /Ask your board\.$/);
+  assert.match(DATA.INS.asks[4], /proof of insurance for a landlord/); assert.match(L.may, /may ask$/);
+  // Nothing is tapped: no saved answer of its own.
+  assert.ok(!Object.keys(DATA.PICKS).some(k => /^(land|lease|lq\d)/.test(k)), 'no tap of its own'); assert.equal(Object.keys(DATA.PICKS).length, 66);
+  // No fact of its own: nothing is priced, promised or ranked, and it does not say what a lease or the law allows.
+  const own = JSON.stringify([L.say, L.hello, L.close, L.bring, L.goes, L.road, L.may, L.calm, DATA.LESSONS.land, DATA.HOW.land, DATA.DONE.land, DATA.MADE.land]);
+  assert.ok(!/\$|\d{3}|percent|%|guarantee|cheapest|\bbest\b|recommend|\bmust\b|required|have to|\u2014/i.test(own));
+  assert.ok(!/zoning|legal|\blaw\b|licen[cs]e|inspect|attorney|lawyer|negotiat|typical|usually|average|market rate|months?\b|years?\b/i.test(own), 'what a lease or an address allows is the landlord’s, her city’s and her board’s to say');
+  assert.ok(L.hello[0].includes('{name}') && !/\{[a-z]+\}/.test(JSON.stringify([L.say, L.hello[1], L.close, L.bring, L.goes, L.road, L.may, L.calm])), 'only her first name is a blank');
+  assert.deepEqual(L.later.map(([n, kind]) => DATA.moduleAt(n)[kind === 'c' ? 1 : 0]), ['Design your future treatment room', 'Identify your outstanding requirements']);
+  const mod = screens.slice(screens.indexOf('/* ---------- Module 36: her questions for a landlord'), screens.indexOf('/* ---------- the confidence challenge'));
+  // The screens of the module write nothing to her plan, send nothing, link nowhere and ask her to type nothing.
+  assert.ok(mod.length > 3000 && !/h\.change\(|\.G\.|fetch\(|navigator\.share|sendBeacon|XMLHttpRequest|<input|<textarea|<form|<audio|<video|localStorage|mailto:|href=|http/.test(mod));
+  // No price and no sum: it reads the names of the Money lines, and no amount.
+  assert.ok(!/\.amount|\.est\b|\.price|\.cost\b|\.fee|\.known|\.left|\.rent|upfront/.test(mod)); assert.match(mod, /\(\(t && t\.money\) \|\| \[\]\)\.map\(function \(m\) \{ return curl\(m\.label\); \}\)/);
+  // It reads her plan: the sheet's own list and heading, the step's asks, each step and record where it stands, and the record's own note.
+  assert.match(mod, /\(p\.list \|\| \[\]\)\.length \? p\.list : asks\(D\.LAND\.ask\)/); assert.match(mod, /p\.listLabel \|\| D\.LAND\.bring\[0\]/); assert.match(mod, /asks\(n\.incl\)/);
+  assert.match(mod, /steps\.map\(function \(id\) \{ return insRow\(id\); \}\)/); assert.match(mod, /insRow\(id\) \+ \(c\.note \?/); assert.match(mod, /H\(\)\.firstName\(\)/);
+  // Each one opens with the same tap as every other step of her plan, and the screen is drawn again from her plan when the sheet closes.
+  assert.match(screens, /tourroad: tourroadStep, landsign: landsignStep \}/);
+  // No new look: the list rows are those of Module 12, the road rows those of Module 34, her lines those of Module 20.
+  assert.ok(!/bp-land|bp-lease/.test(look));
 });
 
 test('Module 06 is her plan’s own decision about her space: asked once, her words nowhere else', () => {

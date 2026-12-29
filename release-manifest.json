@@ -16,6 +16,43 @@
   },
   "builds": [
     {
+      "build": 328,
+      "date": "2026-12-29",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Module 36 can be played: her questions for a landlord (test site only)",
+      "review": "founder",
+      "whatsNew": [
+        "Module 36 can be played. It comes right after Module 35.",
+        "What your plan asks a landlord: her plan’s own list for that talk.",
+        "The rent, in writing: what her plan asks for, and where the answer goes in Money.",
+        "Before you sign: her plan’s own steps and records. A tap opens each one.",
+        "She can mark one sent there. Her plan keeps the day to check back.",
+        "Your questions, ready to say: six short lines with her first name.",
+        "Her challenge is to say them out loud, once."
+      ],
+      "known": [
+        "Test site only. The live app, the website and the sales page demo do not show the program.",
+        "The lesson does not say what a lease or an address allows. That is for the landlord, her city and her board.",
+        "No price is shown. The landlord gives the real numbers.",
+        "The lesson changes nothing in her plan. Steps are marked in her plan’s own sheets.",
+        "She types nothing in the lesson, and it saves no tap of its own.",
+        "Her recording stays on her phone. The app keeps none.",
+        "Thirty-one of 47 modules can be played: 01 to 25 and 31 to 36.",
+        "No lesson videos yet."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/ready. On My Path, open Phase 5, then Module 36.",
+        "Read What your plan asks a landlord. Is anything missing?",
+        "On Before you sign, tap Ask the landlord your questions. Tap Sent · Waiting, pick a day, then tap Done.",
+        "Back in the lesson, does that row now say Sent · Waiting?",
+        "Read Your questions, ready to say. Would you say them this way?",
+        "Tap Now say it. Try Practice my lines."
+      ]
+    },
+    {
       "build": 327,
       "date": "2026-12-29",
       "by": "Claude",

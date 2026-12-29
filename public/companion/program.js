@@ -510,6 +510,10 @@
     tourlook: function (back) { tourlookStep(back); },
     tourback: function (back) { tourbackStep(back); },
     tourroad: function (back) { tourroadStep(back); },
+    landask: function (back) { landaskStep(back); },
+    landrent: function (back) { landrentStep(back); },
+    landsign: function (back) { landsignStep(back); },
+    landsay: function (back) { landsayStep(back); },
     /* Module 32: the EIN. */
     e1: function (back) { choose('biz', 'Have you set up your business with your state?', 'For example, as an LLC.', D.PICKS.biz, back); },
     sheet: function (back) {
@@ -991,7 +995,7 @@
     sheetTimer = w.setInterval(function () {
       if (sheet && sheet.isConnected) return;
       w.clearInterval(sheetTimer);
-      var again = alive() ? { ideas: ideasStep, addr: addrStep, lock: lockStep, regsay: regsayStep, bankask: bankaskStep, insask: insaskStep, tourroad: tourroadStep }[flow()[idx]] : null;
+      var again = alive() ? { ideas: ideasStep, addr: addrStep, lock: lockStep, regsay: regsayStep, bankask: bankaskStep, insask: insaskStep, tourroad: tourroadStep, landsign: landsignStep }[flow()[idx]] : null;
       if (again) again(false, true);
     }, 300);
   }
@@ -2141,6 +2145,56 @@
       btn('Now visit one', 'data-bp="next"'), false, back, same);
   }
 
+  /* ---------- Module 36: her questions for a landlord, said out loud ----------
+     What to bring to the conversation is her plan's own list on its landlord step. What to ask about the rent is
+     what her plan's rent step asks for, and where the answer goes is that step's own Money lines, by name. What
+     comes before she signs is her plan's own steps and records, each opening the plan's own sheet from her road.
+     Her lines are the plan's asks in her own voice, with her first name. Nothing is picked, nothing is typed,
+     no amount is read, and the lesson writes nothing to her plan. */
+  /* What her plan says to bring to the landlord: the list on the plan's own sheet, or the step's own asks. */
+  function landList() {
+    var t = task(D.LAND.ask), p = (t && t.plan) || {}, st = stepOf(D.LAND.ask) || {}, list = (p.list || []).length ? p.list : asks(D.LAND.ask);
+    return { label: curl(p.listLabel || D.LAND.bring[0]), list: list.map(curl), why: curl((t && t.ember) || st.why || ''), how: curl(st.how || '') };
+  }
+  /* Her lines: hello, the plan's asks in her own voice, and what her plan asks for in writing. */
+  function landRows() {
+    var n = D.LAND, name = H().firstName(), qs = asks(n.ask).map(function (_, k) { return n.say[k]; }).filter(Boolean);
+    return [['You say hello', name ? n.hello[0].replace('{name}', function () { return name; }) : n.hello[1]]].concat((qs.length ? qs : n.say).map(function (x, k) { return [k ? 'And' : 'You ask', x]; }), [['Your last line', n.close]]);
+  }
+  function landLines() { return landRows().map(function (r) { return r[1]; }); }
+  /* A record of her plan as a row, with the plan's own note under it. Nothing when her plan does not hold it or she set it aside. */
+  function landRec(id) {
+    var c = null, t = task(id);
+    try { c = (H().guide().comply || []).find(function (x) { return x.id === id; }) || null; } catch (e) { c = null; }
+    return !c || !t || t.skipped ? '' : insRow(id) + (c.note ? '<p class="bp-m" style="margin:6px 2px 14px">' + esc(curl(c.note)) + '</p>' : '');
+  }
+  function landaskStep(back) {
+    var l = landList();
+    page(backBar() + '<h1>What your plan asks a landlord.</h1><p class="bp-m">' + esc(l.why) + '</p>' +
+      '<div class="bp-card fl-card"><p class="bp-k">' + esc(l.label) + '</p>' + todo(l.list) + '</div>' +
+      (l.how ? '<p class="bp-m bp-center">' + esc(l.how) + '</p>' : ''), btn('Next', 'data-bp="next"'), false, back);
+  }
+  function landrentStep(back) {
+    var n = D.LAND, t = task(n.incl), st = stepOf(n.incl) || {}, p = (t && t.plan) || {}, list = asks(n.incl).map(curl), lines = ((t && t.money) || []).map(function (m) { return curl(m.label); }).filter(Boolean);
+    page(backBar() + '<h1>The rent, in writing.</h1><p class="bp-m">' + esc(curl((t && t.ember) || st.why || '')) + '</p>' +
+      (list.length ? '<div class="bp-card fl-card"><p class="bp-k">' + esc(curl(p.listLabel || n.bring[1])) + '</p>' + todo(list) + '</div>' : '') +
+      (lines.length ? '<div class="bp-card fl-card"><p class="bp-k">' + n.goes[0] + '</p>' + ticks(lines) + '<p class="bp-m bp-gap">' + n.goes[1] + '</p></div>' : ''),
+      btn('Next', 'data-bp="next"'), false, back);
+  }
+  function landsignStep(back, same) {
+    var n = D.LAND, t = task(n.review), st = stepOf(n.review) || {}, steps = [n.incl, n.ask, n.zone, n.review].filter(function (id) { return !!task(id); }), recs = landRec(n.proof) + landRec(n.room);
+    page(backBar() + '<h1>Before you sign.</h1><p class="bp-m">' + esc(curl((t && t.ember) || st.why || '')) + '</p>' +
+      (steps.length ? '<div class="bp-card fl-card"><h3>On your road</h3><p class="bp-m">' + n.road + '</p>' + steps.map(function (id) { return insRow(id); }).join('') + '</div>' : '') +
+      (recs ? '<div class="bp-card fl-card"><p class="bp-k">' + n.may + '</p>' + recs + '</div>' : '') +
+      '<div class="bp-card fl-card"><p class="bp-k">Your path uses it here</p>' + n.later.map(pathRow).join('') + '</div>',
+      btn('Next', 'data-bp="next"'), false, back, same);
+  }
+  function landsayStep(back) {
+    page(backBar() + '<h1>Your questions, ready to say.</h1><p class="bp-m">Short on purpose. You’ll say them in your challenge.</p>' +
+      '<div class="bp-card fl-card">' + landRows().map(function (r) { return scriptRow(r[0], r[1]); }).join('') + '</div>' +
+      '<p class="bp-m bp-center">' + D.LAND.calm + '</p>', btn('Now say it', 'data-bp="next"'), false, back);
+  }
+
   /* ---------- the confidence challenge: her words, a place to practice, and her own camera ---------- */
   function challengeStep(back) {
     var l = D.LESSONS[cur], title = D.moduleAt(l.n)[1], photo = isPhoto(cur), clips = clipsOf(cur), done = chalDone(cur), name = H().firstName();
@@ -2154,6 +2208,7 @@
       cur === 'talk' ? talkLines() :
       cur === 'gear' ? gearLines() :
       cur === 'reg' ? regLines() :
+      cur === 'land' ? landLines() :
       cur === 'hooks' ? voLines() :
       clips ? clips.map(function (x, k) { return 'Clip ' + (k + 1) + '. ' + x; }) :
       photo ? [] : (draft || (draft = make())).lines;

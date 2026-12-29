@@ -5645,3 +5645,41 @@ The founder’s word of December 28 still stands: "after this work on the applic
 **Next.** Module 36, Lease considerations and facility requirements, with its challenge "Practice speaking with a landlord": the plan’s own steps "Ask what the rent includes" and "Ask the landlord your questions" are there to build on, each with its own message. Modules 26 to 30 wait for Luis’s word on how a program founder picks her services.
 
 **Not to be promoted.** Test only.
+
+## Build 328 · Claude: Module 36 can be played, her questions for a landlord (test site only)
+
+The founder’s word of December 28 still stands: "after this work on the application", with "yeah keep building it". Engine 1.8.63, guide 56, library 20 and plan format 20 are unchanged.
+
+**Why Module 36.** Modules 26 to 30 still wait for a word from Luis (see Builds 323 and 324). Module 36 is the partner of Module 35, and two lessons already promised it: Module 34 (proof of insurance for a landlord) and Module 35 ("The monthly total is for Module 36, when you talk to the landlord.").
+
+**Module 36, Lease considerations and facility requirements (`land`).** Its challenge is "Practice speaking with a landlord". Her plan already holds the whole talk: a step with the questions to bring, a step for what the rent includes that sends the answer to Money, a step to confirm the address, a step to have the lease reviewed, and two records a landlord or her board may ask about. So the lesson is those, shown and opened, and then her own lines to say.
+
+- **What your plan asks a landlord** (`landaskStep`, `landList()`). The list on the plan’s own sheet for "Ask the landlord your questions", under the sheet’s own heading ("Bring to the conversation") and the plan’s own two sentences ("The answers decide what you can do in the room." and "We wrote the questions for you. Send them or bring them along."). When her plan’s list moves on (a founder whose rent step is answered gets "Which parts of the rent quote still need written confirmation?" first), the lesson shows her plan’s list as it is now.
+- **The rent, in writing** (`landrentStep`). What the plan’s step "Ask what the rent includes" asks for: the monthly total in writing, the deposit, utilities, wifi and laundry. Then "Where the answer goes": the names of that step’s own Money lines (deposit, rent, utilities). Names only. No amount is read or shown. One line of ours: "Your plan has a line for each in Money. The landlord gives you the real numbers."
+- **Before you sign** (`landsignStep`, `landRec()`). On top, the plan’s own sentence from its lease review step ("A lease is the largest commitment in your plan."). "On your road" is the plan’s own four steps, each where it stands in the plan’s own words and open to tap: rent, landlord questions, the address, the lease review. A tap opens the plan’s own sheet above the lesson, as in Modules 13, 31, 33, 34 and 35. She can mark it sent and pick a day to check back there; when the sheet closes, the screen is drawn again from her plan ("Sent · Waiting ›"). Then "A landlord or your board may ask": her plan’s own two records, business liability insurance and the establishment or facility license, each with the plan’s own note under it ("Your landlord may ask for proof." and "Your space may need its own. Ask your board."). Then where her path uses it (Modules 37 and 38).
+- **Your questions, ready to say** (`landsayStep`, `landRows()`). Six lines: hello with her first name, the plan’s four asks in her own voice, and a last line that asks for what the plan’s rent step wants in writing. Under them, one line of ours: "Asking is not agreeing. You can ask, and still walk away."
+- **The challenge** is spoken, like Modules 01 and 31: her six lines to practice in the frame, her own camera or voice, private (`landLines()` in `challengeStep`). It shows in My Content as a video or a voice note of Module 36.
+
+**The two promises are kept.** The monthly total and the deposit in writing are her last line, and the rent screen shows where they go. Proof of insurance is her plan’s own record on "Before you sign", with the plan’s own note.
+
+**No fact of its own.** The lesson’s own words price nothing, promise nothing and rank nothing. They do not say what a lease says, how long one runs, what an address allows or what a license needs. Where the module’s title says "facility requirements", the lesson shows the plan’s own record and the plan’s own note, which send her to her board. A test holds that the lesson’s own words have no "zoning", "legal", "license", "typical", "month" or "year" in them.
+
+**Her lines follow the plan.** `LAND.say` has one line for each of the plan’s asks on the landlord step, in the plan’s order, each keeping the plan’s own word (permitted, rent, lease and leave, changes). A test holds the count and the words, so a change to the guide’s asks is caught.
+
+**No link, no typing, and it writes nothing to her plan.** No engine call, no address. The guard test that counts every plan write in the program still counts nine. Her money totals and her decisions are as they were (the walk holds that). What she marks sent, she marks in the plan’s own sheet.
+
+**Saved data.** None. This lesson saves no tap of its own: 66 pick names, as before, so the count against the engine’s cap of 96 stays at 76. The note in Build 325 stands: raising the cap is the founder’s to approve, before it is needed.
+
+**No new look.** The list rows are those of Module 12, the road rows those of Module 34, her lines those of Module 20. No new CSS class. One spacing value is set in place on the note under a record, so each note sits with its own row.
+
+**A founder whose plan says she already has a space.** That is the program’s sample founder. Her four steps read "✓ Answered" and "✓ Reviewed" in the plan’s own words, the two records stay open, and her lines are the same.
+
+**The order.** `ORDER` is now 01 to 25, then 31 to 36. A phone that had finished Module 35 is offered Module 36 next.
+
+**For ChatGPT (words, pictures).** The words are in `public/companion/program-data.js`: `LAND` (her four questions, the two hellos, the last line, the small lines) and the lesson entry with its `HOW`, `DONE` and `MADE` lines. Reword in place freely. Keep `LAND.say` at one line for each ask on the plan’s landlord step, in that order, and keep `{name}`. Please keep it free of prices and of words about what a lease or the law allows: tests hold that. The lists, headings, sentences, step names and notes are not here: they are the guide’s. The picture is a stand-in from art we already have, chosen by me: the lamp in an empty room (`items/task-light.webp`). If you have one for this lesson, send it through the Shared Hub, 320 px or more each way.
+
+**Files.** Changed: `public/companion/program-data.js`, `program.js`, `public/companion.html` (three cache numbers), `release-manifest.json`, `tests/program-303.test.mjs` (34 tests: Module 36), `tests/browser/program-303.cjs` (a twenty-third walk, W, for Module 36; walk B marks Module 36 done; walk V now ends with Today offering Module 36).
+
+**Next.** Module 37, Floor plans, furniture and inventory, with its challenge "Design your future treatment room". Modules 26 to 30 wait for Luis’s word on how a program founder picks her services.
+
+**Not to be promoted.** Test only.
