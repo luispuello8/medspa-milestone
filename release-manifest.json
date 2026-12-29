@@ -16,6 +16,46 @@
   },
   "builds": [
     {
+      "build": 313,
+      "date": "2026-12-28",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Module 15 can be played: her profile, put together from what she already made (test site only)",
+      "review": "founder",
+      "whatsNew": [
+        "Module 15 can be played. It is the first module of Phase 3, Become visible.",
+        "She taps where she will start: Instagram, TikTok, Facebook, or not sure yet.",
+        "Her bio is written for her, from her answers. She can change any word.",
+        "One screen shows her whole profile: her mark, her name, a handle idea and her bio.",
+        "Each part copies with one tap. Her profile picture saves to her phone.",
+        "Her challenge is to set it up in the app she picked, then tap I did it."
+      ],
+      "known": [
+        "Test site only. The live app, the website and the sales page demo do not show the program.",
+        "The app opens no account, posts nothing and never sees her profile.",
+        "Handle ideas are made from her name. Nobody has looked them up, and the screen says so.",
+        "Her title is in her bio only when her plan says she holds a license. The screen sends her to her board for the exact words.",
+        "She is not open yet, so her bio says she is building. It never offers services.",
+        "No app’s own limit is stated. The screen counts her characters and says every app has its own limit.",
+        "Her own bio, once she rewrites it, stays on her device.",
+        "Her link is left empty until her booking page or landing page exists (Modules 39 and 41).",
+        "Module 15 writes no post. Her profile is the finished thing.",
+        "Seventeen of 47 modules can be played: 01 to 15, 23 and 32. Module 16 comes next.",
+        "The app does not record. No lesson videos yet."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/ready. On My Path, open Phase 3, then Module 15.",
+        "Tap where you would start. Read your bio. Does it sound like something you would post?",
+        "Change a few words, then tap Start again from my answers. Did it come back?",
+        "On Your profile, ready to paste, tap Copy on your handle and on your bio. Paste them in Notes.",
+        "Tap Save my picture. Find it in your photos or downloads. Would you use it?",
+        "Tap Now set it up. Are the three steps clear?",
+        "Open My Business. Is Profile · Module 15 in My Content?"
+      ]
+    },
+    {
       "build": 312,
       "date": "2026-12-28",
       "by": "Claude",

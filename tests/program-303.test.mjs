@@ -9,6 +9,8 @@
 // and her web address is saved once, by the app's own web address sheet. Nothing is looked up for her.
 // Build 309 adds Modules 13 and 14: where her email lives is her plan's own decision with her plan's own prices,
 // no password is ever asked for, and her kit and first design are made from the colors already in her plan.
+// Build 313 adds Module 15: her profile is put together from what she already made. The app opens no account,
+// looks nothing up and posts nothing, and her bio is kept only when she rewrites it.
 // The screens themselves are walked in a real browser by tests/browser/program-303.cjs.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -63,8 +65,8 @@ test('her starting point is the ten areas, and three of them can come from her p
 });
 
 test('every module that can be played has all its screens, and hands her something finished', () => {
-  assert.deepEqual(DATA.ORDER, ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'use', 'ein']);
-  assert.deepEqual(DATA.PLAY, {1: 'intro', 2: 'why', 3: 'self', 4: 'time', 5: 'lic', 6: 'model', 7: 'market', 8: 'client', 9: 'story', 10: 'board', 11: 'name', 12: 'web', 13: 'inbox', 14: 'kit', 23: 'use', 32: 'ein'});
+  assert.deepEqual(DATA.ORDER, ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'use', 'ein']);
+  assert.deepEqual(DATA.PLAY, {1: 'intro', 2: 'why', 3: 'self', 4: 'time', 5: 'lic', 6: 'model', 7: 'market', 8: 'client', 9: 'story', 10: 'board', 11: 'name', 12: 'web', 13: 'inbox', 14: 'kit', 15: 'social', 23: 'use', 32: 'ein'});
   // A module that writes a post has its two names, and every module has its name on a coaching checkpoint.
   DATA.ORDER.forEach(id => { assert.ok(DATA.MADE[id], id); if (DATA.FLOW[id].includes('post')) assert.equal(DATA.POST[id].length, 2, id + ' names its post'); });
   assert.deepEqual(Object.keys(DATA.POST).sort(), DATA.ORDER.filter(id => DATA.FLOW[id].includes('post')).sort());
@@ -195,7 +197,9 @@ test('a tapped answer is saved as its position, so the lists only grow at the en
     nstyle: ['My own name', 'A feeling', 'A place', 'Something from my story'],
     // Build 309
     safe: ['A password manager', 'The password keeper on my phone', 'A notebook that stays at home', 'I’m not sure yet'],
-    letters: ['Soft and classic', 'Clean and modern', 'Quiet and elegant']
+    letters: ['Soft and classic', 'Clean and modern', 'Quiet and elegant'],
+    // Build 313
+    app: ['Instagram', 'TikTok', 'Facebook', 'I’m not sure yet']
   };
   SHIPPED.word1 = SHIPPED.word2 = SHIPPED.word3 = ['Calm', 'Warm', 'Clean', 'Soft', 'Bright', 'Bold', 'Natural', 'Elegant', 'Friendly', 'Modern'];
   SHIPPED.pic1 = SHIPPED.pic2 = SHIPPED.pic3 = ['Candlelight', 'Soft towels', 'A quiet room', 'Tools, laid out', 'One golden drop', 'A bowl and a brush', 'Sage and green', 'Warm stone steps', 'Shelves in order'];
@@ -332,7 +336,8 @@ test('Module 10 keeps her look in her plan’s own decision, and builds her boar
   Object.keys(DATA.WHEN).forEach(id => DATA.WHEN[id].forEach(([at]) => { const m = /^Module (\d\d) · (Days \d+ to \d+)$/.exec(at); if (m) assert.equal(DATA.PHASES[DATA.phaseOf(+m[1])].d, m[2], id + ': ' + at); }));
   // Phase 2: all eight of its modules can be played (Build 309).
   assert.ok([7, 8, 9, 10, 11, 12, 13, 14].every(n => !!DATA.PLAY[n]));
-  assert.ok(!DATA.PLAY[15], 'Phase 3 still shows on My Path, closed');
+  // Phase 3 opens with Module 15 (Build 313). The rest of it still shows on My Path, closed.
+  assert.ok(DATA.PLAY[15] && !DATA.PLAY[16]);
 });
 
 test('Module 11 keeps her working name in her plan’s own practice name, and never checks a name for her (Build 308)', () => {
@@ -512,10 +517,61 @@ test('Module 14 builds her kit from the colors already in her plan, and draws he
   assert.match(mod, /k\.words\.length \? 'Your plan has no name yet, so it uses your words\. Module 11 gives it a name\.' : 'Your plan has no name yet\. Module 11 gives it one\.'/);
   assert.ok(!/names\.slice|hero\.slice|\.slice\(0, 3\)/.test(mod), 'a long name is wrapped, never cut short');
   // The challenge is a design she makes: counted like a photo, with nothing kept by the app.
-  assert.deepEqual(DATA.MAKES, ['kit']);
+  // A profile she sets up is counted the same way (Build 313).
+  assert.deepEqual(DATA.MAKES, ['kit', 'social']);
   assert.match(screens, /function isMake\(id\) \{ return D\.MAKES\.indexOf\(id\) >= 0; \}/);
   assert.match(DATA.HOW.kit, /Or keep the one we made\. Both count\./);
   assert.deepEqual(DATA.KIT.later.map(([n, kind]) => DATA.moduleAt(n)[kind === 'c' ? 1 : 0]), ['Complete your public profile', 'Canva carousels and educational content', 'Create a simple landing page']);
+});
+
+test('Module 15 puts her profile together from what she already made, opens no account and looks nothing up (Build 313)', () => {
+  assert.equal(DATA.PLAY[15], 'social');
+  assert.deepEqual(DATA.moduleAt(15), ['Setting up social media profiles', 'Complete your public profile']);
+  assert.deepEqual(DATA.FLOW.social, ['hook', 'app', 'bio', 'prof', 'chal']);
+  assert.ok(!DATA.POST.social && !DATA.WHEN.social, 'it writes no post: her profile is the finished thing');
+  const mod = screens.slice(screens.indexOf('/* ---------- Module 15: her profile'), screens.indexOf('/* ---------- the confidence challenge'));
+  // It writes nothing to her plan but her program, links nowhere and names no color of its own.
+  assert.ok(mod.length > 2500 && !/h\.change\(|\.G\.|https?:|href=|#[0-9A-Fa-f]{6}\b|localStorage/.test(mod));
+  // One tap is kept (the app, as its position). Her own bio is kept only when she rewrites it, as her words.
+  assert.deepEqual(DATA.PICKS.app, DATA.APPS.map(a => a[0]));
+  assert.deepEqual(DATA.APPS.map(a => a[2]), [true, true, true, false], 'a real app is marked as one, so a new one can go at the end');
+  assert.match(mod, /sure = !!app && !!app\[2\],/);
+  assert.ok(!DATA.PICKS.bio, 'her bio is her words: it stays on her device');
+  assert.match(screens, /if \(mine\.trim\(\) && mine !== bioMade\(\)\) s\.ans\.bio = mine; else delete s\.ans\.bio;/);
+  assert.ok(DATA.BIO.max <= 2400, 'it fits what the engine keeps for her words');
+  // Her bio is built from what she already said. Her title is there only with a license, and she is building, not open.
+  assert.match(mod, /if \(licensed\(\)\) out\.push\(A\('pro'\) \+ '\.'\);/);
+  assert.match(mod, /if \(S\(\)\.ans\.leave\) out\.push\(messageOf\(\)\.bio\);/);
+  assert.match(DATA.BIO.open, /^Building \{name\}, /); assert.match(DATA.BIO.none, /^Building /);
+  [DATA.BIO.open, DATA.BIO.none].forEach(x => assert.ok(!/book|open now|appointments|accepting|DM me/i.test(x), x));
+  assert.match(mod, /Use the title your license gives you\. Your board has the exact words\./);
+  assert.match(mod, /Not open yet\? Say you’re building\. Don’t offer services yet\./);
+  // No app's own limit or price is stated, and no number of followers is promised.
+  DATA.APPS.forEach(([name, tip]) => { assert.match(tip, /\.$/, name); assert.ok(!/\d|free|\$|followers|algorithm|viral/i.test(tip), name); });
+  assert.ok(!/followers|algorithm|viral|verified/i.test(mod));
+  // Her handle ideas are Module 12's own, and nobody has looked them up.
+  assert.match(mod, /at = onlineOf\(webName\(\) \|\| me\)\.at/);
+  assert.match(mod, /Nobody has looked these up\. You know for sure when you make the account\./);
+  // Her picture is her mark from Module 14: drawn on her device by the same code, and saved there.
+  assert.match(mod, /designHtml\(k, 1\)/);
+  assert.match(screens, /'face-save': function \(\) \{\r?\n      designAt = 1;\r?\n      designPicture\(function \(blob\) \{/);
+  assert.match(screens, /H\(\)\.saveFile\(blob, 'image\/png', 'my-profile-picture\.png'\); H\(\)\.toast\('Your profile picture is saved\.'\);/);
+  assert.ok(!/toDataURL|FormData|\.upload/.test(screens));
+  // The account is hers: Module 13's own lock-up habits, and no password is asked for.
+  assert.match(mod, /todo\(\['Sign up with your business email\.', D\.LOCK\[0\], D\.LOCK\[1\]\]\)/);
+  assert.match(mod, /This app never asks for a password\. It keeps none\./);
+  assert.ok(!/type=\\?"password/.test(screens));
+  // Her link waits for a real page: the two places on her path that make one.
+  assert.deepEqual([39, 41].map(n => DATA.moduleAt(n)[1]), ['Create a practice booking page', 'Create a simple landing page']);
+  assert.match(mod, /pathRow\(\[39, 'c'\]\) \+ pathRow\(\[41, 'c'\]\)/);
+  assert.deepEqual(DATA.BIO.later.map(([n, kind]) => DATA.moduleAt(n)[kind === 'c' ? 1 : 0]), ['Understanding content pillars', 'Publish your first educational post when ready', 'Create a simple landing page']);
+  // The challenge is something she sets up, not a file: its own steps, and the app says it does not see her profile.
+  assert.deepEqual(Object.keys(DATA.DOING), ['social']);
+  assert.equal(DATA.DOING.social.length, 5);
+  assert.ok(DATA.MAKES.includes('social'));
+  assert.match(DATA.DOING.social[3], /This app doesn’t see it, and it posts nothing for you\./);
+  assert.match(screens, /\(doing \? doing\[1\] : isMake\(cur\)/); assert.match(screens, /\(doing \? doing\[2\] : isMake\(cur\)/);
+  assert.match(look, /\.bp-prof \.bp-design\.is-mark/);
 });
 
 test('Module 06 is her plan’s own decision about her space: asked once, her words nowhere else', () => {

@@ -5164,3 +5164,34 @@ ChatGPT put version C ("Invitation") in the Shared Hub at 7:31 PM (02 Handoffs, 
 - **Still open before the page’s promises are true:** the five items in the Build 310 entry.
 
 **Not to be promoted.** The app does not take this build.
+
+## Build 313 · Claude: Module 15 can be played, the first of Phase 3 (test site only)
+
+The founder’s word of December 28, after the homepage: "after this work on the application", with "yeah keep building it" still standing. Engine 1.8.63, guide 56, library 20 and plan format 20 are unchanged: nothing new is saved.
+
+**Module 15, Setting up social media profiles (`social`).** Its challenge is "Complete your public profile". The module makes nothing new: it puts together what she already made in Phases 1 and 2, so she is asked nothing twice.
+
+- **Where she starts** is one tap (`APPS`, saved as the pick `app`): Instagram, TikTok, Facebook, or "I’m not sure yet". When her client card (Module 08) already said where her people spend time, the screen says so.
+- **Her bio** is built by `bioMade()` from what her plan knows: her title, only when she holds a license (`licensed()`); "For {who} who want to feel {leave}." from Module 09, only when she answered it; and "Building {name}, one step at a time." with her working name, or "Building something of my own" without one. She is not open yet, so it never offers a service. She can rewrite it in the box. Her own words are kept as the word `bio` (the engine’s `words`, which stay on her device) and only while they differ from the built one. "Start again from my answers" lets them go.
+- **"Before you paste it"** has two guide lines and one tip for the app she tapped: "Use the title your license gives you. Your board has the exact words." (shown only with a license) and "Not open yet? Say you’re building. Don’t offer services yet." No app’s own limit is stated: the screen counts her characters and says "Every app has its own limit. If it says too long, cut the last line."
+- **"Your profile, ready to paste."** One card shows it as an app would: her mark from Module 14 in the colors of her look (`designHtml(k, 1)`, made small), her name, her first handle idea and her bio. Under it each part copies with one tap: her name (her working name, or her own first name when her plan has none, and the screen says which), her handle ideas (Module 12’s own `onlineOf()`, with "Nobody has looked these up. You know for sure when you make the account."), and her bio. "Save my picture" draws her profile picture on her device with Module 14’s own `designPicture()` (1080 by 1080) and saves it there. Nothing is uploaded.
+- **Her link** is left empty for now, and the card names the two places on her path that make a real page: Module 39 (booking page) and Module 41 (landing page). When her plan holds a web address the card shows it.
+- **"When you make the account"** lists three checks as open circles: her business email, and Module 13’s first two lock-up habits (`LOCK`). "This app never asks for a password. It keeps none."
+- **The challenge** is something she sets up, not a file she keeps, so it has its own lines (`DOING`): open the app, paste the parts, come back and tap I did it. Under them: "Your profile is yours. This app doesn’t see it, and it posts nothing for you." It is counted like a photo challenge (`MAKES`), so no new value is saved. My Business calls it "Profile".
+- It writes no post and has no "Don’t post this one yet" screen. Her profile is the finished thing.
+
+**A bug the first browser picture caught.** The style for her name beside her mark also styled the letters inside the mark, so her initials were dark on dark. The rule is scoped now, and walk I checks the color and the lettering of her initials.
+
+**Held to the rules.** The app opens no account, looks nothing up, posts nothing and links nowhere in this module. No password is asked for. No handle is said to be free. No follower count, reach or result is promised. No "must", no "required", no em dashes.
+
+**Saved data: nothing new.** One new key in `picks` of the program part (`app`) and one new key in its `words` (`bio`, device only). The program still makes eight engine writes, and Module 15 adds none.
+
+**The order.** `ORDER` is now 01 to 15, then 23, 32. A phone that had finished Module 14 is offered Module 15 next.
+
+**For ChatGPT (words).** Everything she reads is in `public/companion/program-data.js`: `APPS`, `BIO`, `DOING`, and the lesson entry with its `HOW`, `DONE` and `MADE` lines. Reword in place freely. Do not reorder or remove a row of `APPS` (a tap is saved as its position). A new app goes at the end, with `true` as its third item. In `BIO.open` keep `{name}`.
+
+**Files.** Changed: `public/companion/program-data.js`, `program.js`, `program.css`, `public/companion.html` (three cache numbers), `release-manifest.json`, `tests/program-303.test.mjs` (19 tests), `tests/browser/program-303.cjs` (a ninth walk, I, for Module 15).
+
+**Next.** Module 16, Understanding content pillars, with its challenge "Develop 20 content ideas". Her ideas will be built from her own plan and answers, not a blank list.
+
+**Not to be promoted.** Test only.

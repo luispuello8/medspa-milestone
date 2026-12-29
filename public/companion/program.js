@@ -255,7 +255,7 @@
     ];
     var shelf = done.map(function (id) {
       var c = s.chal[id];
-      return '<div class="bp-tile"><div class="bp-thumb is-me"><span>' + D.moduleAt(D.LESSONS[id].n)[1] + '</span></div><b>' + (isMake(id) ? 'Design' : c.m === 'photo' ? 'Photo' : c.m === 'voice' ? 'Voice' : 'Video') + ' · Module ' + pad(D.LESSONS[id].n) + '</b><small>Done ' + niceDate(c.on) + '. It’s on your phone.</small></div>';
+      return '<div class="bp-tile"><div class="bp-thumb is-me"><span>' + D.moduleAt(D.LESSONS[id].n)[1] + '</span></div><b>' + (D.DOING[id] ? D.DOING[id][0] : isMake(id) ? 'Design' : c.m === 'photo' ? 'Photo' : c.m === 'voice' ? 'Voice' : 'Video') + ' · Module ' + pad(D.LESSONS[id].n) + '</b><small>Done ' + niceDate(c.on) + (D.DOING[id] ? '.' : '. It’s on your phone.') + '</small></div>';
     }).join('') + posts.map(function (id) {
       var c = postOf(id);
       return '<button type="button" class="bp-tile" data-bp="open-post" data-id="' + id + '"><div class="bp-thumb" style="background-image:url(' + c.img + ')"><span>' + esc(c.t) + '</span></div><b>' + D.POST[id][1] + '</b><small>' + (id === 'why' ? 'Saved for Module 18' : D.phaseOf(D.LESSONS[id].n) < 2 ? 'Saved for later on your path' : 'Ready when you are') + '</small></button>';
@@ -462,6 +462,10 @@
     kit: function (back) { kitStep(back); },
     ty: function (back) { typeStep(back); },
     design: function (back) { designStep(back); },
+    /* Module 15: her profile. */
+    app: function (back) { appStep(back); },
+    bio: function (back) { bioStep(back); },
+    prof: function (back) { profStep(back); },
     /* Module 32: the EIN. */
     e1: function (back) { choose('biz', 'Have you set up your business with your state?', 'For example, as an LLC.', D.PICKS.biz, back); },
     sheet: function (back) {
@@ -1265,11 +1269,62 @@
   }
   function savePost(soon) { if (draft) { draft.tone = tone; draft.aud = aud; S().content[cur] = draft; keep(soon); } }
 
+  /* ---------- Module 15: her profile, put together from what she already made ----------
+     Her name and her colors are her plan's. Her handle ideas are Module 12's, her bio is built from her answers
+     in Modules 02, 08 and 09, and her picture is her mark from Module 14. She pastes each part into the app she
+     picked: this app opens no account, looks nothing up and posts nothing. The module keeps one tap (the app)
+     and her own bio when she rewrites it. It writes nothing else. */
+  function appOf() { return row(D.APPS, S().ans.app); }
+  /* Her bio, from what she told us. Her title is there only when she holds a license. */
+  function bioMade() {
+    var name = planName(), out = [];
+    if (licensed()) out.push(A('pro') + '.');
+    if (S().ans.leave) out.push(messageOf().bio);
+    out.push(name ? D.BIO.open.replace('{name}', name) : D.BIO.none);
+    return out.join('\n');
+  }
+  function bioOf() { return S().ans.bio || bioMade(); }
+  function bioHtml() { return esc(bioOf()).replace(/\n/g, '<br>'); }
+  function appStep(back) {
+    var where = S().ans.where, seen = !!where && D.APPS.some(function (x) { return where.indexOf(x[0]) === 0; });
+    choose('app', 'Where will you start?', (seen ? 'From your client card: ' + esc(where) + '. ' : '') + 'One profile done well beats three half done.', D.PICKS.app, back);
+  }
+  function bioStep(back, same) {
+    var app = appOf(), bio = bioOf(), told = !!S().ans.leave;
+    page(backBar() + '<h1>Your bio</h1><p class="bp-m">' + (told ? 'Built from your answers. Change any word.' : 'A start. Module 09 adds the line about who you help.') + '</p>' +
+      '<label class="bp-label">Your bio<textarea class="bp-input" id="bp-bio" rows="5" maxlength="' + D.BIO.max + '" autocomplete="off">' + esc(bio) + '</textarea></label>' +
+      '<p class="bp-m"><span id="bp-bio-n">' + bio.length + '</span> characters. Every app has its own limit. If it says too long, cut the last line.</p>' +
+      '<button type="button" class="bp-link" data-bp="bio-fresh" id="bp-bio-fresh"' + (S().ans.bio ? '' : ' hidden') + '>Start again from my answers</button>' +
+      '<div class="bp-card fl-card"><h3>What a good bio says</h3>' + ticks(D.BIO.says) + '</div>' +
+      '<div class="bp-card fl-card"><h3>Before you paste it</h3>' + (licensed() ? '<div class="bp-ln"><span>1</span><p>Use the title your license gives you. Your board has the exact words.</p></div>' : '') +
+      '<div class="bp-ln"><span>' + (licensed() ? 2 : 1) + '</span><p>Not open yet? Say you’re building. Don’t offer services yet.</p></div>' +
+      (app ? '<div class="bp-ln"><span>' + (licensed() ? 3 : 2) + '</span><p>' + app[1] + '</p></div>' : '') + '</div>',
+      btn('See my profile', 'data-bp="next"'), false, back, same);
+  }
+  function profStep(back) {
+    var k = kitOf(), app = appOf(), sure = !!app && !!app[2], me = tidy(H().firstName()), name = k.name || me, at = onlineOf(webName() || me).at, web = myWeb();
+    page(backBar() + '<h1>Your profile, ready to paste.</h1><p class="bp-m">' + (sure ? 'For ' + app[0] + '. It works on any app.' : 'It works on any app.') + ' Tap a part to copy it.</p>' +
+      '<div class="bp-prof fl-card" id="bp-prof"><div class="bp-prof-top">' + designHtml(k, 1) + '<span><b>' + esc(name || 'Your name') + '</b><small>' + esc(at[0] || '@yourname') + '</small></span></div>' +
+      '<p class="bp-prof-bio">' + bioHtml() + '</p><small class="bp-prof-link">Your link goes here later</small></div>' +
+      '<div class="bp-card fl-card"><h3>Your name</h3>' + (name ? idea(name, 'copy-idea', 'Copy') : '') +
+      (k.name ? '' : '<p class="bp-m">' + (name ? 'Your plan has no business name yet, so this is your own name. That works too.' : 'Your plan has no name yet. Module 11 gives it one.') + '</p>') + '</div>' +
+      (at.length ? '<div class="bp-card fl-card"><h3>Your handle</h3>' + at.map(function (x) { return idea(x, 'copy-idea', 'Copy'); }).join('') +
+        '<p class="bp-m">Nobody has looked these up. You know for sure when you make the account.</p></div>' : '') +
+      '<div class="bp-card fl-card"><h3>Your bio</h3><p class="bp-sign" id="bp-bio-out">' + bioHtml() + '</p><button type="button" class="bp-ghost" data-bp="copy-bio">Copy my bio</button></div>' +
+      '<div class="bp-card fl-card"><h3>Your picture</h3><p>' + (k.mark ? 'Your mark, in your colors. Or use a clear photo of your face. Both work.' : 'A clear photo of your face works well. Module 11 gives your business a name, and a mark with it.') + '</p>' +
+      (k.mark ? '<button type="button" class="bp-ghost" data-bp="face-save" id="bp-face">Save my picture</button>' : '') + '</div>' +
+      '<div class="bp-card fl-card"><h3>Your link</h3><p>' + (web ? 'Your web address is ' + esc(web) + '. Add it when your page is up.' : 'Leave it empty for now. Your booking page or your landing page goes here.') + '</p>' + pathRow([39, 'c']) + pathRow([41, 'c']) + '</div>' +
+      '<div class="bp-card fl-card"><h3>When you make the account</h3><p class="bp-m">These are yours to check.</p>' + todo(['Sign up with your business email.', D.LOCK[0], D.LOCK[1]]) +
+      '<p class="bp-m">This app never asks for a password. It keeps none.</p></div>' +
+      '<div class="bp-card fl-card"><p class="bp-k">Your path comes back to it here</p>' + D.BIO.later.map(pathRow).join('') + '</div>',
+      btn('Now set it up', 'data-bp="next"'), false, back);
+  }
+
   /* ---------- the confidence challenge: her words, a place to practice, and her own camera ---------- */
   function challengeStep(back) {
     var l = D.LESSONS[cur], title = D.moduleAt(l.n)[1], photo = isPhoto(cur), clips = D.BROLL[cur] || null, done = chalDone(cur), name = H().firstName();
     var roleLine = { Student: 'I’m still in school.', Esthetician: 'I’m an esthetician.', 'Registered nurse': 'I’m a registered nurse.', 'Nurse practitioner': 'I’m a nurse practitioner.', Injector: 'I’m an injector.', Physician: 'I’m a physician.', 'Physician assistant': 'I’m a physician assistant.' }[A('pro')] || 'I’m just getting started.';
-    var fear = row(D.AFRAID, S().ans.afraid) || D.AFRAID[0], leanNow = cur === 'model' ? leaning() : null, want = row(D.ROOM, S().ans.room), person = cur === 'client' ? clientOf() : null;
+    var doing = D.DOING[cur] || null, fear = row(D.AFRAID, S().ans.afraid) || D.AFRAID[0], leanNow = cur === 'model' ? leaning() : null, want = row(D.ROOM, S().ans.room), person = cur === 'client' ? clientOf() : null;
     lines = cur === 'intro' ? [name ? 'Hi, I’m ' + name + '.' : 'Hi.', roleLine, 'One day I want my own business.', 'Today I’m starting.'] :
       cur === 'lic' ? ['Today I learned something about my license.', 'What I can offer depends on my state.', 'So I’m asking my board, in writing.'] :
       cur === 'self' ? ['Something I’m afraid to do: ' + lower(fear[0]) + '.', 'Saying it out loud makes it smaller.', 'My first small step: ' + lower(fear[1])] :
@@ -1281,14 +1336,15 @@
     tick = 0;
     page(backBar() + '<p class="bp-k">Confidence challenge ' + l.n + ' of ' + D.TOTAL + '</p><h1>' + title + '</h1><p class="bp-m">' + D.HOW[cur] + (cur === 'self' ? ' Your path comes back to it in Module ' + pad(fear[2]) + '.' : '') + '</p>' +
       (photo || clips ? '' : '<div class="bp-tabs fl-segments" id="bp-modes">' + [['video', 'On camera'], ['voice', 'Voice only']].map(function (v) { return '<button type="button" data-bp="chal-mode" data-id="' + v[0] + '" aria-pressed="' + (chalMode === v[0]) + '">' + v[1] + '</button>'; }).join('') + '</div>') +
-      '<div class="bp-phone is-me" id="bp-frame"><div class="bp-ticks">' + lines.map(function (_, k) { return '<i class="' + (k ? '' : 'is-on') + '"></i>'; }).join('') + '</div><div id="bp-mid">' + midArt(isMake(cur) ? 'design' : clips ? 'photo' : chalMode) + '</div><div class="bp-cp" id="bp-cp" aria-live="polite">' + esc(lines[0] || '') + '</div></div>' +
-      '<ol class="bp-how"><li>' + (isMake(cur) ? 'Open Canva, or any design tool.' : photo ? 'Open your phone’s camera.' : clips ? 'See your three clips here.' : 'Practice your lines here, once.') + '</li><li>' + (isMake(cur) ? 'Make one square with your colors and your lettering. Save it to your phone.' : photo ? 'Take the photo. Keep it.' : clips ? 'Film each one with your phone’s own camera. Keep them.' : 'Record it with your phone’s own ' + '<span id="bp-tool">' + toolWord(chalMode) + '</span>. Keep it.') + '</li><li>Come back and tap I did it.</li></ol>' +
-      '<p class="bp-m bp-center" id="bp-priv">Private. It stays on your phone. This app doesn’t record or keep it.</p>', ' ', true, back);
+      '<div class="bp-phone is-me" id="bp-frame"><div class="bp-ticks">' + lines.map(function (_, k) { return '<i class="' + (k ? '' : 'is-on') + '"></i>'; }).join('') + '</div><div id="bp-mid">' + midArt(doing ? 'profile' : isMake(cur) ? 'design' : clips ? 'photo' : chalMode) + '</div><div class="bp-cp" id="bp-cp" aria-live="polite">' + esc(lines[0] || '') + '</div></div>' +
+      '<ol class="bp-how"><li>' + (doing ? doing[1] : isMake(cur) ? 'Open Canva, or any design tool.' : photo ? 'Open your phone’s camera.' : clips ? 'See your three clips here.' : 'Practice your lines here, once.') + '</li><li>' + (doing ? doing[2] : isMake(cur) ? 'Make one square with your colors and your lettering. Save it to your phone.' : photo ? 'Take the photo. Keep it.' : clips ? 'Film each one with your phone’s own camera. Keep them.' : 'Record it with your phone’s own ' + '<span id="bp-tool">' + toolWord(chalMode) + '</span>. Keep it.') + '</li><li>Come back and tap I did it.</li></ol>' +
+      '<p class="bp-m bp-center" id="bp-priv">' + (doing ? doing[3] : 'Private. It stays on your phone. This app doesn’t record or keep it.') + '</p>', ' ', true, back);
     chalFoot();
   }
   function toolWord(m) { return m === 'voice' ? 'voice recorder' : 'camera'; }
   function midArt(m) {
     return m === 'voice' ? '<div class="bp-wave">' + new Array(10).join('<i></i>') + '</div>' :
+      m === 'profile' ? '<svg class="bp-sil is-photo" width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><circle cx="48" cy="28" r="18"/><path d="M20 66h56M32 82h32"/></svg>' :
       m === 'design' ? '<svg class="bp-sil is-photo" width="88" height="88" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="72" height="72" rx="8"/><path d="M26 34h36M34 48h20"/><circle cx="44" cy="62" r="3"/></svg>' :
       m === 'photo' ? '<svg class="bp-sil is-photo" width="96" height="80" viewBox="0 0 96 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path d="M8 22h18l6-10h32l6 10h18v50H8z"/><circle cx="48" cy="45" r="15"/></svg>' :
       '<svg class="bp-sil" width="120" height="130" viewBox="0 0 120 130" aria-hidden="true"><circle cx="60" cy="42" r="26" fill="currentColor"/><path d="M12 130c0-30 22-46 48-46s48 16 48 46z" fill="currentColor"/></svg>';
@@ -1296,7 +1352,7 @@
   function chalFoot() {
     var done = chalDone(cur), photo = isPhoto(cur), clips = !!D.BROLL[cur], last = idx === flow().length - 1;
     if (done) {
-      var priv = q('#bp-priv'); if (priv) priv.textContent = 'Done on ' + niceDate(S().chal[cur].on) + '. Keep the file. You’ll want it on Day 90.';
+      var priv = q('#bp-priv'); if (priv) priv.textContent = 'Done on ' + niceDate(S().chal[cur].on) + '. ' + (D.DOING[cur] ? D.DOING[cur][4] : 'Keep the file. You’ll want it on Day 90.');
       return foot(btn(last ? 'Finish' : 'Keep going', 'data-bp="next"') + (photo ? '' : link(clips ? 'See the clips again' : 'Practice again', 'data-bp="practice"')));
     }
     foot(btn('I did it', 'data-bp="chal-done"') + '<div class="bp-two">' + (photo ? '' : link(clips ? 'Show me the clips' : 'Practice my lines', 'data-bp="practice"')) + link('I’ll do it later', 'data-bp="chal-later"') + '</div>');
@@ -1315,7 +1371,7 @@
     if (s.done.indexOf(cur) < 0) s.done.push(cur);
     var nx = nextLesson(); openPhase = nx ? D.phaseOf(D.LESSONS[nx].n) : phaseOpen(); keep();
     segs(1, 1);
-    page('<div class="bp-finish"><img src="/images/ember/default.svg" alt="" width="130" height="130"><p class="bp-k">Module ' + pad(l.n) + ' of ' + D.TOTAL + '</p><h1>' + D.DONE[cur] + '</h1><p>' + (chalDone(cur) ? 'Your challenge is done. Keep that file safe.' : 'Your challenge waits for you. No rush.') + '</p></div>',
+    page('<div class="bp-finish"><img src="/images/ember/default.svg" alt="" width="130" height="130"><p class="bp-k">Module ' + pad(l.n) + ' of ' + D.TOTAL + '</p><h1>' + D.DONE[cur] + '</h1><p>' + (chalDone(cur) ? 'Your challenge is done.' + (D.DOING[cur] ? '' : ' Keep that file safe.') : 'Your challenge waits for you. No rush.') + '</p></div>',
       btn(first ? 'See my first module' : nx ? 'What’s next' : 'See My Path', 'data-bp="leave" data-id="' + (first || nx ? 'ready' : 'path') + '"') + (first ? '' : link('See My Business', 'data-bp="leave" data-id="business"')), true);
   }
   function coach(k) {
@@ -1430,6 +1486,18 @@
         H().saveFile(blob, 'image/png', mark ? 'my-profile-picture.png' : 'my-first-design.png'); madeFile = true; foot(designFoot()); H().toast(mark ? 'Your profile picture is saved.' : 'Your design is saved as a picture.');
       });
     },
+    /* Module 15: her profile. Her own bio is kept only when she rewrites it. Her picture is drawn here, on her device. */
+    'bio-fresh': function () { delete S().ans.bio; keep(); bioStep(false, true); },
+    'copy-bio': function () { copy(bioOf(), 'Bio copied'); },
+    'face-save': function () {
+      designAt = 1;
+      designPicture(function (blob) {
+        if (!alive()) return;
+        if (!blob) return H().toast('Take a screenshot to keep your picture.');
+        H().saveFile(blob, 'image/png', 'my-profile-picture.png'); H().toast('Your profile picture is saved.');
+        var face = q('#bp-face'); if (face) face.textContent = 'Save it again';
+      });
+    },
     next: function () { if (flow()[idx] === 'post') savePost(); next(); },
     prev: prev,
     leave: function (b) { closeTo(b.dataset.id || ''); },
@@ -1496,6 +1564,12 @@
         var named = q('#bp-named'), online = q('#bp-online');
         if (named) named.disabled = !myNames().length;
         if (online) online.innerHTML = onlineHtml(webName());
+      } else if (t.id === 'bp-bio') {
+        var mine = t.value.slice(0, D.BIO.max), count = q('#bp-bio-n'), again = q('#bp-bio-fresh');
+        if (mine.trim() && mine !== bioMade()) s.ans.bio = mine; else delete s.ans.bio;
+        keep(true);
+        if (count) count.textContent = t.value.length;
+        if (again) again.hidden = !s.ans.bio;
       } else if (t.id === 'bp-det') { s.ans.det = t.value; keep(true); }
       else if (t.id === 'bp-clock') { s.ans.clock = t.value; keep(true); }
       else if (t.id === 'bp-mail') { s.ans.mail = t.value; keep(true); var m = q('#bp-mailto'); if (m) m.href = mailto(); }
