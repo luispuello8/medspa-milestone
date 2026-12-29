@@ -16,6 +16,45 @@
   },
   "builds": [
     {
+      "build": 325,
+      "date": "2026-12-28",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Module 33 can be played: her bank questions and a small money routine (test site only)",
+      "review": "founder",
+      "whatsNew": [
+        "Module 33 can be played. It comes right after Module 32.",
+        "Open a business bank account: her plan’s own step, with its own reason.",
+        "What comes first: register, then the tax ID, then the bank. Her plan’s own order.",
+        "What will you ask the bank: she picks up to three questions, and can copy them.",
+        "On your road: her plan’s own three steps. A tap opens each one.",
+        "Where will your numbers live: one tap.",
+        "Your money routine: once a week, in the 20 minutes she picked in Module 04.",
+        "Her challenge is to set the routine up and do it once. The app sees none of her numbers."
+      ],
+      "known": [
+        "Test site only. The live app, the website and the sales page demo do not show the program.",
+        "No bank and no tool is named. No fee is stated.",
+        "No tax advice. What else to keep is a question for an accountant, and the lesson says so.",
+        "The lesson changes nothing in her plan. Her money totals do not change.",
+        "What the bank tells her is kept by her plan’s own bank step, not by the lesson.",
+        "She types nothing. Her questions and her place are kept as taps.",
+        "Twenty-eight of 47 modules can be played: 01 to 25, 31, 32 and 33.",
+        "No lesson videos yet."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/ready. On My Path, open Phase 5, then Module 33.",
+        "Read What comes first. Is the order clear?",
+        "Pick your questions for the bank. Are these the questions you would ask?",
+        "Tap Copy my questions, then paste them in your notes. Did they come through?",
+        "Tap Open a business bank account under On your road. Does the sheet open?",
+        "Pick where your numbers live. Read Your money routine. Could you keep it?",
+        "Read the challenge. Are the two steps small enough to do this week?"
+      ]
+    },
+    {
       "build": 324,
       "date": "2026-12-28",
       "by": "Claude",

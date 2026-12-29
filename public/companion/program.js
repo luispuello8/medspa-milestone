@@ -497,6 +497,11 @@
     reghelp: function (back) { reghelpStep(back); },
     regqs: function (back) { regqsStep(back); },
     regsay: function (back) { regsayStep(back); },
+    bankopen: function (back) { bankopenStep(back); },
+    bankqs: function (back) { bankqsStep(back); },
+    bankask: function (back) { bankaskStep(back); },
+    nums: function (back) { choose('nums', 'Where will your numbers live?', 'Pick one. You can change it later.', D.PICKS.nums, back); },
+    routine: function (back) { routineStep(back); },
     /* Module 32: the EIN. */
     e1: function (back) { choose('biz', 'Have you set up your business with your state?', 'For example, as an LLC.', D.PICKS.biz, back); },
     sheet: function (back) {
@@ -978,7 +983,7 @@
     sheetTimer = w.setInterval(function () {
       if (sheet && sheet.isConnected) return;
       w.clearInterval(sheetTimer);
-      var again = alive() ? { ideas: ideasStep, addr: addrStep, lock: lockStep, regsay: regsayStep }[flow()[idx]] : null;
+      var again = alive() ? { ideas: ideasStep, addr: addrStep, lock: lockStep, regsay: regsayStep, bankask: bankaskStep }[flow()[idx]] : null;
       if (again) again(false, true);
     }, 300);
   }
@@ -1937,6 +1942,60 @@
       btn('Now say it', 'data-bp="next"'), false, back, same);
   }
 
+  /* ---------- Module 33: her business bank account, and a small weekly money routine ----------
+     Why a business account, what to bring and what comes first are her plan's own steps ("Register the
+     business", "Get your tax ID (EIN)", "Open a business bank account"), read on the screen with their own
+     sentences. Her questions for the bank and where her numbers live are picks (positions). What the bank tells
+     her goes in the plan's own step sheet, opened from her road: the lesson keeps no copy. Her routine sits in
+     the weekly time she picked in Module 04, so she is asked once. What bookkeeping is for is the research
+     library's own sentence. No bank and no tool is named, nothing is priced, nothing is typed, and the lesson
+     writes nothing to her plan but her picks. */
+  function bankRoad(id) { try { return (H().guide().roadmap.items || []).find(function (x) { return x.id === id; }) || null; } catch (e) { return null; } }
+  /* One of the plan's steps as the lesson shows it: its title, and the plan's own sentence about it (key). */
+  function bankFact(id, key) { var st = stepOf(id) || {}, r = bankRoad(id) || {}; return { title: curl(r.title || st.title), say: curl(r[key] || st[key]), done: isDone(id) }; }
+  function bankAsks() { var list = many('bq').filter(function (x) { return D.BANK.asks.indexOf(x) >= 0; }); return list.length ? list : D.BANK.asks.slice(0, 1); }
+  function bankText() { return bankAsks().join('\n'); }
+  function numsOf() { return row(D.BANK.keep, S().ans.nums) || D.BANK.keep[D.BANK.keep.length - 1]; }
+  function bankRows() {
+    var b = D.BANK, day = D.DAYS.indexOf(S().ans.day) >= 0 ? S().ans.day : '';
+    return [['When', day ? b.when[0].replace('{day}', day) : b.when[1]], ['Where', numsOf()[2]]].concat(b.does.map(function (x, k) { return [['One', 'Two', 'Three'][k], x]; }));
+  }
+  function bankopenStep(back) {
+    var b = D.BANK, me = bankFact(b.step, 'why'), how = bankFact(b.step, 'how').say, pay = stepOf(b.pay);
+    var order = b.first.map(function (id) { return bankFact(id, 'why'); }).filter(function (x) { return x.title; }).concat([{ title: me.title, say: how, done: me.done }]);
+    page(backBar() + '<h1>' + esc(me.title) + '</h1><p class="bp-m">' + esc(me.say) + '</p>' +
+      '<div class="bp-card fl-card"><p class="bp-k">What comes first</p>' + order.map(function (x, k) {
+        return '<div class="bp-ln"><span>' + (x.done ? '✓' : k + 1) + '</span><p><b>' + esc(x.title) + '</b><small>' + esc(x.say) + '</small></p></div>';
+      }).join('') + '</div>' +
+      (pay ? '<div class="bp-card fl-card"><p class="bp-k">Where card payments land</p><p>' + esc(curl(pay.title)) + '</p><p class="bp-m">' + esc(curl([pay.how, pay.why].filter(Boolean).join(' '))) + '</p></div>' : ''),
+      btn('Next', 'data-bp="next"'), false, back);
+  }
+  function bankqsStep(back) {
+    var mine = many('bq').filter(function (x) { return D.BANK.asks.indexOf(x) >= 0; });
+    page(backBar() + '<h1>What will you ask the bank?</h1><p class="bp-m">Pick up to three. One is enough.</p>' + D.BANK.asks.map(function (x) {
+      return '<button type="button" class="bp-opt" data-bp="pick-many" data-key="bq" data-val="' + esc(x) + '" aria-pressed="' + (mine.indexOf(x) >= 0) + '">' + x + '</button>';
+    }).join(''), btn('See my questions', 'data-bp="next" id="bp-many"', !mine.length), false, back);
+  }
+  function bankaskStep(back, same) {
+    var b = D.BANK, steps = b.first.concat([b.step]).filter(function (id) { return !!task(id); }), mine = stepOf(b.step);
+    page(backBar() + '<h1>Your questions, ready for the bank.</h1><p class="bp-m">Take them with you, or send them first.</p>' +
+      '<div class="bp-card fl-card">' + todo(bankAsks()) + '<button type="button" class="bp-ghost bp-gap" data-bp="copy-bank">Copy my questions</button></div>' +
+      (steps.length ? '<div class="bp-card fl-card"><h3>On your road</h3><p class="bp-m">Your plan keeps ' + (steps.length > 1 ? 'these steps' : 'this step') + ' for you.</p>' + steps.map(roadRow).join('') +
+        '<p class="bp-m bp-gap">' + b.theirs[0] + (mine && planCan(b.step) ? b.theirs[1].replace('{step}', function () { return esc(curl(mine.title)); }) : '') + '</p></div>' : '<p class="bp-m bp-center">' + b.theirs[0] + '</p>'),
+      btn('Now your routine', 'data-bp="next"'), false, back, same);
+  }
+  function routineStep(back) {
+    var b = D.BANK, a = S().ans, day = D.DAYS.indexOf(a.day) >= 0, need = (H().knowledge.needs || []).find(function (n) { return n.id === b.need; }) || null, who = regWho();
+    page(backBar() + '<h1>Your money routine.</h1><p class="bp-m">Small on purpose. Once a week.</p>' +
+      '<div class="bp-card fl-card">' + bankRows().map(function (r) { return scriptRow(r[0], r[1]); }).join('') + (day ? '' : '<p class="bp-m bp-gap">' + b.find + '</p>') + '</div>' +
+      '<div class="bp-card fl-card"><p class="bp-k">Keep it small</p>' + todo([numsOf()[1]].concat(b.small)) + '</div>' +
+      (need ? '<div class="bp-card fl-card"><p class="bp-k">' + b.says + '</p><p>' + esc(curl(need.title)) + '</p><p class="bp-m">' + esc(curl(need.why)) + '</p></div>' : '') +
+      '<p class="bp-m bp-center">' + b.acct[who && who.id === b.acctId ? 0 : 1] + '</p>' +
+      (a.belief === b.belief[0] ? '<div class="bp-card fl-card"><p class="bp-k">' + b.belief[1] + '</p><p class="bp-m">' + b.belief[2] + '</p></div>' : '') +
+      '<div class="bp-card fl-card"><p class="bp-k">Your path uses it here</p>' + b.later.map(pathRow).join('') + '</div>',
+      btn('Now start it', 'data-bp="next"'), false, back);
+  }
+
   /* ---------- the confidence challenge: her words, a place to practice, and her own camera ---------- */
   function challengeStep(back) {
     var l = D.LESSONS[cur], title = D.moduleAt(l.n)[1], photo = isPhoto(cur), clips = clipsOf(cur), done = chalDone(cur), name = H().firstName();
@@ -2181,6 +2240,8 @@
       var ok = regAsks(); setMany('aq', many('aq').filter(function (x) { return ok.indexOf(x) >= 0; })); keep();
       draft = null; reghelpStep(false, true);
     },
+    /* Module 33: her questions for the bank, on her own phone. */
+    'copy-bank': function () { copy(bankText(), 'Your questions are copied'); },
     /* Module 15: her profile. Her own bio is kept only when she rewrites it. Her picture is drawn here, on her device. */
     'bio-fresh': function () { delete S().ans.bio; keep(); bioStep(false, true); },
     'copy-bio': function () { copy(bioOf(), 'Bio copied'); },

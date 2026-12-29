@@ -5518,3 +5518,46 @@ The founder’s word of December 28 still stands: "after this work on the applic
 **Next.** Module 33, Banking and bookkeeping, with its challenge "Establish a financial organization routine": the plan’s own step "Open a business bank account" is there to build on. Modules 26 to 30 wait for Luis’s word on how a program founder picks her services.
 
 **Not to be promoted.** Test only.
+
+## Build 325 · Claude: Module 33 can be played, her bank questions and a small money routine (test site only)
+
+The founder’s word of December 28 still stands: "after this work on the application", with "yeah keep building it". Engine 1.8.63, guide 56, library 20 and plan format 20 are unchanged.
+
+**Why Module 33.** Modules 26 to 30 still wait for a word from Luis (see Builds 323 and 324). Module 33 stands alone, and Module 31 already told her that her path comes here.
+
+**Module 33, Banking and bookkeeping (`bank`).** Its challenge is "Establish a financial organization routine". A page about bank accounts or bookkeeping would be ours to get right, and it would read like advice. Her plan already holds the true part: a step "Open a business bank account", with its reason, what to bring, the two steps before it, and a place for what the bank says. The library already says what bookkeeping is for. So the lesson is those, her own questions, and a routine small enough to keep.
+
+- **Open a business bank account** (`bankopenStep`). The plan’s own step: its title and its reason on top. "What comes first" is the plan’s own order, each with the plan’s own sentence: "Register the business", "Get your tax ID (EIN)", "Open a business bank account". A step she finished in her plan shows a tick. "Where card payments land" is the plan’s own step "Connect payments", in its own words.
+- **What will you ask the bank?** (`bankqsStep`). Eight questions in her own voice (`BANK.asks`). She taps up to three. The first five are what the plan’s own message to a bank asks; the sixth is what its step asks.
+- **Your questions, ready for the bank** (`bankaskStep`). Her questions, and "Copy my questions" (her own phone’s clipboard, nothing else). Then "On your road": the plan’s own three steps, as in Modules 13 and 31. A tap opens the plan’s own sheet above the lesson. Finished there, it is finished here.
+- **Where will your numbers live?** One tap: a spreadsheet, a notebook, bookkeeping software, or not sure yet.
+- **Your money routine** (`routineStep`, `bankRows()`). When, where, and three small things: receipts in one place, what came in, what went out. "Keep it small". Then "What the research says": the library’s own sentence for the Bookkeeping need, word for word. Then where her path uses it (Modules 29 and 40).
+- **The challenge** is something she does, like Modules 22 and 24 (`DOING.bank`): make one place for her receipts, then do the routine once. No camera. It shows in My Content as "Routine · Module 33".
+
+**She is asked once.** Her routine sits in the weekly time she picked in Module 04 ("Every Sunday, at the start of my 20 minutes."). The lesson does not ask for a day again, and makes no second calendar reminder. A founder with no weekly time yet reads "One sitting a week." and "Module 04 helps you find your time."
+
+**The bank’s answer lives in her plan, not in the lesson.** The plan’s bank step already asks for the fee the bank confirmed, and has a note for the fee and the minimum balance, once she says the account is open. So the lesson keeps no copy and says where it goes: "When your account is open, tap “Open a business bank account” to note the fee." A test holds that the step still has those two fields.
+
+**No fact of its own.** No bank and no tool is named. No fee is stated. Nothing about taxes is explained: the lesson says "What else to keep is a question for an accountant." When her plan says an accountant helps her (Module 31), it says "Your plan says an accountant helps you. Ask them what else to keep." Tests hold all of this, with a list of names that may not appear.
+
+**It writes nothing to her plan.** No engine call. The guard test that counts every plan write in the program still counts nine. Her money totals and her decisions are as they were (the walk holds that).
+
+**Two small ties to earlier modules.** A founder who tapped "I’m not a business person" in Module 03 gets one card, "You named this one". Nobody else sees it. And the accountant line reads the plan’s own answer from Module 31.
+
+**Held to the rules.** Nothing is typed, nothing is sent, no recording by the app, no link. No "must", no "required", no em dashes. Straight apostrophes in the plan’s words are shown curled, nothing else is changed in them.
+
+**Saved data.** Four new tapped picks, all positions: `bq1` to `bq3` (in `BANK.asks`) and `nums` (in `BANK.keep`). The lists may only grow at the end. No typed words, no new field type.
+
+**One thing to plan for, not a problem today.** The engine’s program part keeps at most 96 picks for a founder (`MAX.picks`). The program now has 63 pick names, plus up to 10 from her starting questions: 73. About nineteen modules are still to come. Before they need more than 23 new picks between them, either later modules reuse earlier answers (as this one reuses her day), or the cap is raised. Raising it is an engine change, so it is the founder’s to approve. I will raise it with him before it is needed.
+
+**No new look.** The numbered rows are those of Module 13, the lines the script rows of Module 20, the steps those of Module 31, the tips those of Module 22.
+
+**The order.** `ORDER` is now 01 to 25, then 31, 32, 33. A phone that had finished Module 32 is offered Module 33 next.
+
+**For ChatGPT (words and pictures).** The words are in `public/companion/program-data.js`: `BANK` (the eight questions, the four places, the three things, the small lines), `DOING.bank`, and the lesson entry with its `HOW`, `DONE` and `MADE` lines. Reword in place freely. Keep `BANK.asks` and `BANK.keep` in order (her plan keeps the position), keep three parts in each `keep` row, and keep `{day}` and `{step}`. Please keep it free of bank names, tool names, fees and tax advice: tests hold that. The words about the bank step, the steps before it and card payments are not here: they are the plan’s own steps. The opening picture is `money/business.webp` (the clipboard), also the Money door on My Business: if you have one for this lesson, send it through the Shared Hub.
+
+**Files.** Changed: `public/companion/program-data.js`, `program.js`, `public/companion.html` (three cache numbers), `release-manifest.json`, `tests/program-303.test.mjs` (30 tests), `tests/browser/program-303.cjs` (a twentieth walk, T, for Module 33; walk B marks Module 33 done, as it does for every module with its own walk).
+
+**Next.** Module 34, Insurance and risk management, with its challenge "Request and compare quotes": the plan’s own insurance steps and its list of insurers are there to build on. Modules 26 to 30 wait for Luis’s word on how a program founder picks her services.
+
+**Not to be promoted.** Test only.
