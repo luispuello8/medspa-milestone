@@ -16,6 +16,39 @@
   },
   "builds": [
     {
+      "build": 347,
+      "date": "2026-12-29",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "The Companion: 12 modules, My Path, and a candle for each one",
+      "review": "founder",
+      "whatsNew": [
+        "The 47 lessons are all kept. They now sit inside 12 modules, with a review for Days 85 to 90.",
+        "My Path is new: how many modules are done, a candle for each one, what is up next, and what you have saved.",
+        "Module 2 has its own screen, “Where could you start?”. Pick one room idea, or save both to compare.",
+        "Saving it lights one candle. Then you can pause on My Path or keep going.",
+        "Saving a room idea does not decide your room. That choice stays open in your plan.",
+        "Today names the module you are in. My Business shows what you have saved."
+      ],
+      "known": [
+        "Only Module 2 has its own finish screen so far. The other 11 come next, one at a time.",
+        "Until a module has its own screen, its candle lights when you finish its lessons.",
+        "Module 7, Know your numbers, has no lessons built yet. It says “On the way”.",
+        "ChatGPT’s ZIP of instructions was too big for me to open. I built from the Start Here page, the walkthrough, the picture and the curriculum.",
+        "This is on the test site only. The app people use has not changed."
+      ],
+      "toTest": [
+        "Open test.medspamilestone.com/companion?program=1 on your phone. Tap My Path at the bottom.",
+        "Tap “See all 12 modules”. Tap “Define your business”, then “Choose how to start”.",
+        "Tap “I’m still deciding”, then “Save both to compare”. One candle lights.",
+        "Tap “Pause here · See My Path”. It says 1 of 12 done, 1 candle lit.",
+        "Tap “Room ideas” under What you’ve saved, then “Review or edit”. Change it and save. It still says 1 candle.",
+        "Close the page and open it again. Your candle is still there."
+      ]
+    },
+    {
       "build": 346,
       "date": "2026-12-29",
       "by": "Claude",

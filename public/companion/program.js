@@ -9,20 +9,20 @@
 
    THE PARTS
      program-data.js   the curriculum and every word (no screens)
-     program-math.js   the sums of Module 23 (no screens, tested)
+     program-math.js   the sums of Lesson 23 (no screens, tested)
      program.js        this file: what she sees and taps
      program.css       the look, every class starts with bp-
 
    HOW IT TALKS TO THE APP. Through the companion's host (window.MMCompanionHost), like every other screen file:
      - reads come from host.guide(), host.answers() and host.discover()
-     - it writes to her plan in four ways, all through host.change(): a product she keeps in Module 23, with the
-       engine's own G.collect() (her existing collection); the kind of space she leans toward in Module 06, the
-       look she leans toward in Modules 10 and 14, where her business email lives in Module 13 and who helps her
-       set up the business in Module 31, each with the
+     - it writes to her plan in four ways, all through host.change(): a product she keeps in Lesson 23, with the
+       engine's own G.collect() (her existing collection); the kind of space she leans toward in Lesson 06, the
+       look she leans toward in Lessons 10 and 14, where her business email lives in Lesson 13 and who helps her
+       set up the business in Lesson 31, each with the
        engine's own G.choose() on the plan's own decision (the ones My Foundation, the Branding screen and her
-       road ask, so she is asked once); the email she uses today in Module 13 and her working name in Module 11,
+       road ask, so she is asked once); the email she uses today in Lesson 13 and her working name in Lesson 11,
        each with the engine's own G.setBlank() on the plan's own question; and her
-       program itself, with G.setProgram(). Module 12 writes nothing: it opens the app's own web address
+       program itself, with G.setProgram(). Lesson 12 writes nothing: it opens the app's own web address
        sheet (MMConnected.openTaskSheet) with an idea typed in, as that sheet's own unsent draft
        (host.domainDraft). The sheet saves her address, once.
      - the companion calls MMProgram.view() from render() for the three tabs 'ready', 'path' and 'business'.
@@ -78,7 +78,7 @@
      `st` is the working copy while she taps. It is read from her plan (host.guide().program) and written back
      with G.setProgram() through host.change(), so it is saved, and follows her online copy, like the rest of her
      plan. toPlan() and fromPlan() are the only two places that know both shapes. */
-  var st = null, dirty = false, saveTimer = 0, openPhase = null;
+  var st = null, dirty = false, saveTimer = 0, listOpen = false, openMod = null, wonNow = 0;
   var TONES = ['Warm', 'Bold'], AUDS = ['Future clients', 'People building too'], OLD_KEYS = ['mm-program-v1', 'mm-program-sample-v1'];
   function fresh() { return { A: {}, startedOn: '', done: [], chal: {}, ans: {}, content: {}, mode: {}, ml: {}, vals: {}, checkins: [] }; }
   function question(k) { return D.QUESTIONS.find(function (x) { return x.k === k; }); }
@@ -142,7 +142,7 @@
   }
   function forgetOldNotes() { OLD_KEYS.forEach(function (k) { try { w.localStorage.removeItem(k); } catch (e) { /* nothing to remove */ } }); }
   /* Start over: the app clears her plan, and her program with it. This lets go of the working copy. */
-  function reset() { st = null; dirty = false; openPhase = null; w.clearTimeout(saveTimer); forgetOldNotes(); }
+  function reset() { st = null; dirty = false; listOpen = false; openMod = null; wonNow = 0; w.clearTimeout(saveTimer); forgetOldNotes(); }
   /* A post she saved, whole. After a reload her plan holds its words only, so the picture and the layout are made
      again from her answers and her words are laid over them. */
   function postOf(id) {
@@ -182,7 +182,59 @@
   /* =====================================================================================
      THE THREE TABS (drawn into the app's stage by companion.js render())
      ===================================================================================== */
-  function phaseOpen() { if (openPhase === null) { var nx = nextLesson(); openPhase = nx ? D.phaseOf(D.LESSONS[nx].n) : 0; } return openPhase; }
+
+  /* =====================================================================================
+     THE 12 MODULES (Build 347; the founder's approved Companion design, December 29, 2026)
+     The 47 lessons keep their numbers and everything she saved. Each belongs to one of 12 modules (D.MODULES).
+     A module has one candle.
+       - A module whose own milestone screen is built (made) lights its candle when she saves that milestone.
+         Module 2 is the first: "Where could you start?".
+       - Until a module has its milestone screen, its candle lights when every lesson in it that plays is done.
+     A candle is never counted. It is read from her saved work each time (modDone), so saving twice, changing a
+     result or reloading cannot light a second one. Nothing new is kept in her plan: her tap is a pick (start,
+     or startd while she has set it aside) and her own question is a word (ownerq, on her device).
+     ===================================================================================== */
+  function mod(n) { return D.MODULES[n - 1]; }
+  function modOf(num) { return D.MODULES.find(function (m) { return m.lessons.indexOf(num) >= 0; }) || null; }   // the module a lesson number is in
+  function modPlays(m) { return m.lessons.map(function (x) { return D.PLAY[x]; }).filter(Boolean); }
+  function modLeft(m) { var done = S().done; return modPlays(m).filter(function (id) { return done.indexOf(id) < 0; }); }
+  function msSaved(m) { return m.n === 2 && D.PICKS.start.indexOf(S().ans.start) >= 0; }
+  function msDraft(m) { return m.n === 2 && !msSaved(m) && D.PICKS.startd.indexOf(S().ans.startd) >= 0; }
+  function modDone(m) { return m.made ? msSaved(m) : modPlays(m).length > 0 && !modLeft(m).length; }
+  function modCan(m) { return !!m.made || modPlays(m).length > 0; }
+  function modBegun(m) { return m.made ? msDraft(m) : modLeft(m).length < modPlays(m).length; }
+  function lit() { return D.MODULES.filter(function (m) { return m.n <= 12 && modDone(m); }); }
+  function upNext() { return D.MODULES.find(function (m) { return m.n <= 12 && modCan(m) && !modDone(m); }) || mod(13); }
+  function modOpen() { return openMod === null ? upNext().n : openMod; }
+  function modLabel(m) { return m.n === 13 ? 'Days 85 to 90' : 'Module ' + m.n + ' of 12'; }
+  function modTitle(m) { return m.made ? m.keep : m.name; }
+  function rail(here) { return '<div class="bp-rail" role="img" aria-label="' + lit().length + ' of 12 modules done">' + D.MODULES.slice(0, 12).map(function (m) { return '<i class="' + (modDone(m) ? 'is-done' : m.n === here ? 'is-on' : '') + '"></i>'; }).join('') + '</div>'; }
+  function flame(on, n) {
+    return '<svg viewBox="0 0 22 36" role="img" aria-label="Module ' + n + (on ? ', done' : ', open') + '"><path d="M11 1C10 6 6 8 6 12a5 5 0 0 0 10 0c0-4-4-7-5-11z" fill="' + (on ? '#D39940' : 'none') + '" stroke="' + (on ? '#C68838' : '#D6C5BD') + '" stroke-width="1.35"/>' +
+      '<rect x="4.1" y="20" width="13.8" height="14" rx="2.5" stroke="' + (on ? '#5C1430' : '#D6C5BD') + '" fill="' + (on ? '#5C1430' : 'none') + '" stroke-width="1.35"/>' + (on ? '<path d="M7.2 27l2.5 2.5 5-5" fill="none" stroke="#FFF7EE" stroke-width="1.7"/>' : '') + '</svg>';
+  }
+  /* Module 2: the option that is lit when she opens it. Her own tap first; then what her plan already leans
+     toward; then "still deciding", which decides nothing. */
+  function roomIdea() {
+    var a = S().ans, o = D.PICKS.start, at = o.indexOf(a.startd);
+    if (at < 0) at = o.indexOf(a.start);
+    if (at >= 0) return at;
+    var l = leaning();
+    return !l ? 2 : l.id === 'sublease' ? 0 : l.id === 'suite' || l.id === 'lease' ? 1 : 2;
+  }
+  function ownerQ(at) { var mine = (S().ans.ownerq || '').trim(); return mine || D.START.opts[at][2]; }
+  /* What a finished module saved, as the two lines of its card. */
+  function result(m) {
+    if (m.n === 2) {
+      var at = D.PICKS.start.indexOf(S().ans.start);
+      return [D.START.opts[at][3], at === 2 ? 'You can decide later. Ask each owner, “' + ownerQ(at) + '”' : 'Your question for the owner is “' + ownerQ(at) + '”'];
+    }
+    var ids = modPlays(m);
+    return [ids.length + (ids.length > 1 ? ' lessons done' : ' lesson done'), ids.map(function (id) { return D.MADE[id]; }).filter(Boolean).slice(0, 3).join(' · ')];
+  }
+  function headline(m) { return m.n !== 2 ? 'You finished <em>' + esc(lower(m.name)) + '.</em>' : D.PICKS.start.indexOf(S().ans.start) === 2 ? 'Two options <em>saved.</em>' : 'You picked a <em>starting point.</em>'; }
+  function savedRow(m) { return '<button type="button" class="bp-savedrow" data-bp="saved" data-id="' + m.n + '"><span class="bp-tick" aria-hidden="true">✓</span><span><b>' + esc(modTitle(m)) + '</b><small>' + esc(result(m)[0]) + '</small></span><span aria-hidden="true">›</span></button>'; }
+  function rowBtn(act, n, title, sub) { return '<button type="button" class="bp-row fl-card" data-bp="' + act + '" data-id="' + n + '"><span><b>' + esc(title) + '</b><small>' + esc(sub) + '</small></span><span aria-hidden="true">›</span></button>'; }
   function owns(tab) { return on && (tab === 'ready' || tab === 'path' || tab === 'business'); }
   /* Which dock button is lit: one of ours, or My Business for every screen that lives behind it. */
   function dock(tab) { return tab === 'ready' || tab === 'path' ? tab : 'business'; }
@@ -193,56 +245,83 @@
     if (!s.startedOn) {
       var n = toAsk().length;
       return '<img class="bp-cover" src="/images/vision-candle.webp" alt="" width="640" height="480">' +
-        '<h1>Before you’re ready.</h1><p class="bp-lead">90 days. ' + D.TOTAL + ' small modules. You don’t need a suite, a plan or an opening date.</p>' +
+        '<h1>Before you’re ready.</h1><p class="bp-lead">90 days. 12 modules. ' + D.TOTAL + ' small lessons. You don’t need a suite, a plan or an opening date.</p>' +
         btn('Start', 'data-bp="start"') + '<p class="bp-m bp-center">' + n + ' quick taps, then your first small step</p>';
     }
     var id = nextLesson();
     if (!id) {
       return '<p class="bp-k">Day ' + dayNumber() + '</p><h1>' + greet + '</h1>' +
-        '<div class="bp-card fl-card"><h2>You’ve done every module that’s open.</h2><p>More modules are on the way. Everything you made is in My Business.</p>' +
+        '<div class="bp-card fl-card"><h2>You’ve done every lesson that’s open.</h2><p>More lessons are on the way. Everything you made is in My Business.</p>' +
         btn('See My Business', 'data-act="tab" data-v="business"') + link('See My Path', 'data-act="tab" data-v="path"') + '</div>';
     }
-    var l = D.LESSONS[id], k = D.phaseOf(l.n), p = D.PHASES[k], mod = D.moduleAt(l.n);
-    var doneHere = s.done.filter(function (x) { return D.phaseOf(D.LESSONS[x].n) === k; }).length;
+    var l = D.LESSONS[id], m = modOf(l.n), t = D.moduleAt(l.n);
     var camLine = (D.PLAN.cam[A('cam')] || D.PLAN.cam.Fine).join('. ');
     var line = id === 'intro' ? 'Start with a hello.' : s.done.length > 1 ? 'Here’s your next one.' : camLine;
-    return '<p class="bp-k">Day ' + dayNumber() + ' · Phase ' + (k + 1) + ' · ' + p.n + '</p><h1>' + greet + '</h1><p class="bp-m">' + line + '</p>' +
-      '<div class="bp-hero" style="background-image:url(' + l.img + ')"><p class="bp-k">Module ' + pad(l.n) + ' of ' + D.TOTAL + ' · ' + l.m + ' min</p><h2>' + l.t + '</h2>' +
-      '<p class="bp-get">' + CHECK + '<span>You leave with: ' + lower(l.get) + '</span></p><p class="bp-get">' + MIC + '<span>Your challenge: ' + lower(mod[1]) + '</span></p>' +
-      '<button type="button" class="bp-btn bp-on-dark" data-bp="lesson" data-id="' + id + '">Start</button></div>' +
-      '<div class="bp-card fl-card"><p class="bp-k">' + p.n + ' · ' + p.d + '</p><div class="bp-bar"><i style="width:' + Math.round(doneHere / p.m.length * 100) + '%"></i></div>' +
-      '<p class="bp-m">' + doneHere + ' of ' + p.m.length + ' modules done. A coaching checkpoint waits at the end.</p></div>';
+    return '<p class="bp-k">Day ' + dayNumber() + ' · ' + modLabel(m) + ' · ' + m.name + '</p><h1>' + greet + '</h1><p class="bp-m">' + line + '</p>' +
+      '<div class="bp-hero" style="background-image:url(' + l.img + ')"><p class="bp-k">Lesson ' + pad(l.n) + ' of ' + D.TOTAL + ' · ' + l.m + ' min</p><h2>' + l.t + '</h2>' +
+      '<p class="bp-get">' + CHECK + '<span>You leave with: ' + lower(l.get) + '</span></p><p class="bp-get">' + MIC + '<span>Your challenge: ' + lower(t[1]) + '</span></p>' +
+      '<button type="button" class="bp-btn bp-on-dark" data-bp="lesson" data-id="' + id + '">Start</button></div>' + modCard(m);
+  }
+  /* Under today's lesson: the module it is in, and what lights that module's candle. */
+  function modCard(m) {
+    var plays = modPlays(m), left = modLeft(m), body;
+    if (m.n === 13) body = '<p class="bp-m">The last six days are a review of your plan. It has no candle.</p>';
+    else if (!m.made) body = '<p class="bp-m">' + (plays.length - left.length) + ' of ' + plays.length + ' lessons done. ' + (modDone(m) ? 'Its candle is lit.' : 'Finish them to light its candle.') + '</p>';
+    else if (msSaved(m)) body = '<p class="bp-m">Its candle is lit.</p>' + rowBtn('saved', m.n, m.keep, result(m)[0]);
+    else body = '<p class="bp-m">Save this to light its candle.</p>' + rowBtn('ms', m.n, m.task, msDraft(m) ? 'Saved for later. Pick up where you stopped.' : m.cue);
+    return '<div class="bp-card fl-card bp-modcard"><p class="bp-k">' + modLabel(m) + ' · ' + esc(m.name) + '</p>' + rail(m.n) + body + '</div>';
   }
 
+  var CHECKPOINT = { 2: 0, 4: 1, 5: 2, 7: 3, 10: 4, 13: 5 }, CHECKIN = { 4: 30, 8: 60, 13: 90 };
+  function lessonRow(num) {
+    var id = D.PLAY[num], t = D.moduleAt(num), state = !id ? '' : S().done.indexOf(id) < 0 ? 'Open ›' : chalDone(id) ? 'Done' : 'Challenge waiting';
+    return '<button type="button" ' + (id ? 'data-bp="lesson" data-id="' + id + '"' : 'disabled') + '><span><b>' + pad(num) + ' · ' + t[0] + '</b><small>Challenge: ' + lower(t[1]) + '</small></span>' + (id ? '<i>' + state + '</i>' : '') + '</button>';
+  }
   function pathView() {
-    var s = S(), next = nextLesson(), here = next ? D.phaseOf(D.LESSONS[next].n) : -1, n = 0;
+    var s = S(), nx = upNext(), done = lit(), count = done.length, begun = modBegun(nx), left = modLeft(nx);
     var challenges = Object.keys(s.chal).filter(chalDone).length;
-    var out = '<h1>My Path</h1><p class="bp-m">90 days. Six phases. ' + D.TOTAL + ' small modules. Nothing is locked.</p>' +
-      '<div class="bp-card fl-card"><p class="bp-k">My confidence</p><div class="bp-bar"><i style="width:' + Math.max(2, Math.round(challenges / D.TOTAL * 100)) + '%"></i></div>' +
-      '<p class="bp-m">' + challenges + ' of ' + D.TOTAL + ' challenges done. Private first. Public only when you’re ready.</p></div>';
-    D.PHASES.forEach(function (p, k) {
-      var openNow = phaseOpen() === k;
-      out += '<div class="bp-phase fl-card' + (k === here ? ' is-here' : '') + '"><button type="button" class="bp-phase-top" data-bp="phase" data-id="' + k + '" aria-expanded="' + openNow + '">' +
-        '<span class="bp-num">' + (k + 1) + '</span><span><b>' + p.n + '</b><small>' + (k === here ? 'You’re here · ' : '') + p.d + ' · ' + p.w + '</small></span></button>';
+    var cue = nx.made || nx.n === 13 || !left.length ? esc(nx.cue) : 'Next lesson: ' + D.LESSONS[left[0]].t;
+    var out = '<h1>My <em>path.</em></h1>' +
+      '<div class="bp-card fl-card bp-lit"><p class="bp-lit-top"><b>' + count + ' of 12 done</b><span>' + (count === 12 ? 'All candles lit' : count === 1 ? '1 candle lit' : count + ' candles lit') + '</span></p>' +
+      '<div class="bp-flames">' + D.MODULES.slice(0, 12).map(function (m) { return flame(modDone(m), m.n); }).join('') + '</div></div>' +
+      '<div class="bp-next"><p class="bp-k">' + (nx.n === 13 ? 'Days 85 to 90' : (begun ? 'Pick up here' : 'Up next') + ' / Module ' + pad(nx.n)) + '</p><h2>' + esc(nx.made || nx.n === 13 ? nx.task : nx.name) + '</h2><p>' + cue + '</p>' +
+      '<button type="button" class="bp-btn bp-on-dark" data-bp="mod-go" data-id="' + nx.n + '">' + (nx.n === 13 ? 'Review my plan' : begun ? 'Keep going' : 'Start module ' + nx.n) + ' →</button></div>' +
+      D.MODULES.filter(function (m) { return msDraft(m) && m.n !== nx.n; }).map(function (m) { return rowBtn('ms', m.n, m.task, 'Saved for later. Pick up where you stopped.'); }).join('') +
+      '<div class="bp-saved-top"><p class="bp-k">What you’ve saved</p>' + (count ? '<button type="button" class="bp-link" data-act="tab" data-v="business">View all ›</button>' : '') + '</div>' +
+      '<div class="bp-card fl-card bp-saved">' + (count ? done.slice().reverse().slice(0, 2).map(savedRow).join('') : '<p class="bp-empty">Your first saved plan will show up here.</p>') + '</div>' +
+      '<button type="button" class="bp-all" data-bp="mods" aria-expanded="' + listOpen + '">' + (listOpen ? 'Hide the 12 modules' : 'See all 12 modules') + '<span aria-hidden="true">' + (listOpen ? '⌃' : '⌄') + '</span></button>';
+    if (!listOpen) return out;
+    out += '<p class="bp-m bp-center">Nothing is locked. Open any lesson, in any order.</p>';
+    D.MODULES.forEach(function (m) {
+      var openNow = modOpen() === m.n, isDone = m.n <= 12 && modDone(m), cp = CHECKPOINT[m.n];
+      var state = isDone ? 'Candle lit' : msDraft(m) ? 'Saved for later' : m.n === nx.n ? 'Continue here' : !modCan(m) ? 'On the way' : '';
+      out += '<div class="bp-phase fl-card' + (m.n === nx.n ? ' is-here' : '') + '"><button type="button" class="bp-phase-top" data-bp="mod" data-id="' + m.n + '" aria-expanded="' + openNow + '">' +
+        '<span class="bp-num' + (isDone ? ' is-lit' : '') + '">' + (m.n === 13 ? '★' : m.n) + '</span><span><b>' + esc(m.name) + '</b><small>' + (state ? state + ' · ' : '') + (m.n === 13 ? 'Days 85 to 90' : m.lessons.length + ' lessons') + '</small></span></button>';
       if (openNow) {
-        out += '<div class="bp-mods">' + p.m.map(function (m, j) {
-          var num = n + j + 1, id = D.PLAY[num], state = !id ? '' : s.done.indexOf(id) < 0 ? 'Open ›' : chalDone(id) ? 'Done' : 'Challenge waiting';
-          return '<button type="button" ' + (id ? 'data-bp="lesson" data-id="' + id + '"' : 'disabled') + '><span><b>' + pad(num) + ' · ' + m[0] + '</b><small>Challenge: ' + lower(m[1]) + '</small></span>' + (id ? '<i>' + state + '</i>' : '') + '</button>';
-        }).join('') +
-          '<button type="button" data-bp="coach" data-id="' + k + '"><span><b>Coaching checkpoint</b><small>' + p.cp + '</small></span><i>›</i></button>' +
-          '<p class="bp-m bp-tools">Tools you’ll meet: ' + p.tools + '</p></div>';
+        out += '<div class="bp-mods">' +
+          (m.made ? '<button type="button" class="bp-msrow" data-bp="' + (msSaved(m) ? 'saved' : 'ms') + '" data-id="' + m.n + '"><span><b>Milestone · ' + esc(m.task) + '</b><small>' + esc(m.cue) + '</small></span><i>' + (msSaved(m) ? 'Saved' : msDraft(m) ? 'Keep going ›' : 'Open ›') + '</i></button>' : '') +
+          m.lessons.map(lessonRow).join('') +
+          (cp === undefined ? '' : '<button type="button" data-bp="coach" data-id="' + cp + '"><span><b>Coaching checkpoint</b><small>' + D.PHASES[cp].cp + '</small></span><i>›</i></button><p class="bp-m bp-tools">Tools you’ll meet: ' + D.PHASES[cp].tools + '</p>') + '</div>';
       }
       out += '</div>';
-      n += p.m.length;
-      if (k % 2) {
-        var day = (k + 1) * 15, did = s.checkins.filter(function (c) { return c.day === day; }).pop();
-        out += '<button type="button" class="bp-checkin" data-bp="checkin" data-id="' + day + '"><b>Day ' + day + ' check-in</b><small>' + (did ? 'Done on ' + niceDate(did.on) + '. Tap to do it again.' : 'We ask your starting questions again' + (k === 5 ? ', and you watch your Day 1 video.' : '.')) + '</small></button>';
+      if (CHECKIN[m.n]) {
+        var day = CHECKIN[m.n], did = s.checkins.filter(function (c) { return c.day === day; }).pop();
+        out += '<button type="button" class="bp-checkin" data-bp="checkin" data-id="' + day + '"><b>Day ' + day + ' check-in</b><small>' + (did ? 'Done on ' + niceDate(did.on) + '. Tap to do it again.' : 'We ask your starting questions again' + (day === 90 ? ', and you watch your Day 1 video.' : '.')) + '</small></button>';
       }
     });
-    out += '<h2 class="bp-h2">How your confidence grows</h2><div class="bp-ladder">' + D.LADDER.map(function (x) {
-      return '<div class="' + (chalDone(D.PLAY[x[0]]) ? 'is-on' : '') + '"><b>Module ' + pad(x[0]) + ' · ' + x[1] + '</b><small>' + x[2] + '</small></div>';
-    }).join('') + '</div>';
+    out += '<div class="bp-card fl-card"><p class="bp-k">My confidence</p><div class="bp-bar"><i style="width:' + Math.max(2, Math.round(challenges / D.TOTAL * 100)) + '%"></i></div>' +
+      '<p class="bp-m">' + challenges + ' of ' + D.TOTAL + ' challenges done. Private first. Public only when you’re ready.</p></div>' +
+      '<h2 class="bp-h2">How your confidence grows</h2><div class="bp-ladder">' + D.LADDER.map(function (x) {
+        return '<div class="' + (chalDone(D.PLAY[x[0]]) ? 'is-on' : '') + '"><b>Lesson ' + pad(x[0]) + ' · ' + x[1] + '</b><small>' + x[2] + '</small></div>';
+      }).join('') + '</div>';
     return out;
+  }
+  /* My Business: every finished module's saved work, and what she set aside. */
+  function savedShelf() {
+    var done = lit().reverse(), later = D.MODULES.filter(msDraft);
+    if (!done.length && !later.length) return '';
+    return '<h2 class="bp-h2">What you’ve saved</h2>' + (done.length ? '<p class="bp-m">Tap one to see it or change it.</p><div class="bp-card fl-card bp-saved">' + done.map(savedRow).join('') + '</div>' : '') +
+      later.map(function (m) { return rowBtn('ms', m.n, m.task, 'Saved for later'); }).join('');
   }
 
   function businessView() {
@@ -256,13 +335,13 @@
     ];
     var shelf = done.map(function (id) {
       var c = s.chal[id];
-      return '<div class="bp-tile"><div class="bp-thumb is-me"><span>' + D.moduleAt(D.LESSONS[id].n)[1] + '</span></div><b>' + (D.DOING[id] ? D.DOING[id][0] : isMake(id) ? 'Design' : c.m === 'photo' ? 'Photo' : c.m === 'voice' ? 'Voice' : 'Video') + ' · Module ' + pad(D.LESSONS[id].n) + '</b><small>Done ' + niceDate(c.on) + (D.DOING[id] ? '.' : '. It’s on your phone.') + '</small></div>';
+      return '<div class="bp-tile"><div class="bp-thumb is-me"><span>' + D.moduleAt(D.LESSONS[id].n)[1] + '</span></div><b>' + (D.DOING[id] ? D.DOING[id][0] : isMake(id) ? 'Design' : c.m === 'photo' ? 'Photo' : c.m === 'voice' ? 'Voice' : 'Video') + ' · Lesson ' + pad(D.LESSONS[id].n) + '</b><small>Done ' + niceDate(c.on) + (D.DOING[id] ? '.' : '. It’s on your phone.') + '</small></div>';
     }).join('') + posts.map(function (id) {
       var c = postOf(id);
-      return '<button type="button" class="bp-tile" data-bp="open-post" data-id="' + id + '"><div class="bp-thumb" style="background-image:url(' + c.img + ')"><span>' + esc(c.t) + '</span></div><b>' + D.POST[id][1] + '</b><small>' + (id === 'why' ? (s.done.indexOf('teach') < 0 ? 'Saved for Module 18' : 'Ready when you are') : D.phaseOf(D.LESSONS[id].n) < 2 ? 'Saved for later on your path' : 'Ready when you are') + '</small></button>';
+      return '<button type="button" class="bp-tile" data-bp="open-post" data-id="' + id + '"><div class="bp-thumb" style="background-image:url(' + c.img + ')"><span>' + esc(c.t) + '</span></div><b>' + D.POST[id][1] + '</b><small>' + (id === 'why' ? (s.done.indexOf('teach') < 0 ? 'Saved for Lesson 18' : 'Ready when you are') : D.phaseOf(D.LESSONS[id].n) < 2 ? 'Saved for later on your path' : 'Ready when you are') + '</small></button>';
     }).join('');
-    return '<h1>My Business</h1><p class="bp-m">' + (g.practiceName ? esc(g.practiceName) : s.done.length ? 'Look what your modules already filled in.' : 'Your modules fill this in for you.') + '</p>' +
-      '<h2 class="bp-h2">My Content</h2>' + (shelf ? '<div class="bp-shelf">' + shelf + '</div>' : '<p class="bp-empty">Your challenges and your posts land here.</p>') +
+    return '<h1>My Business</h1><p class="bp-m">' + (g.practiceName ? esc(g.practiceName) : s.done.length ? 'Look what your lessons already filled in.' : 'Your lessons fill this in for you.') + '</p>' +
+      savedShelf() + '<h2 class="bp-h2">My Content</h2>' + (shelf ? '<div class="bp-shelf">' + shelf + '</div>' : '<p class="bp-empty">Your challenges and your posts land here.</p>') +
       '<div class="bp-doors">' + doors.map(function (x) { return '<button type="button" data-act="tab" data-v="' + x[0] + '"><img src="' + x[1] + '" alt="" loading="lazy"><b>' + x[2] + '</b><small>' + x[3] + '</small></button>'; }).join('') + '</div>' +
       '<button type="button" class="bp-row fl-card" data-act="tab" data-v="today"><span><b>My week and My Road</b><small>Your opening plan, step by step</small></span><span aria-hidden="true">›</span></button>';
   }
@@ -301,17 +380,17 @@
   function closeTo(tab) { var h = H(); if (!alive()) return; h.closeThen(layer, function () { if (tab) h.showTab(tab); else h.refresh(); }); }
   function backBar() { return '<button type="button" class="bp-back" data-bp="prev" aria-label="Back">‹</button>'; }
 
-  /* ---------- Module 01, part one: her starting point ---------- */
+  /* ---------- Lesson 01, part one: her starting point ---------- */
   function startQuestions(day) {
     checkinDay = day || 0; qList = toAsk(); qAt = 0; cur = 'ask';
-    open(day ? 'Day ' + day + ' check-in' : 'Module 01');
+    open(day ? 'Day ' + day + ' check-in' : 'Lesson 01');
     if (!qList.length) return afterQuestions();
     ask();
   }
   function ask(back) {
     var q = qList[qAt];
     segs(qList.length, qAt);
-    page(backBar() + '<p class="bp-k">' + (checkinDay ? 'Day ' + checkinDay + ' check-in' : 'Module 01') + ' · ' + q.area + '</p><h1>' + q.q + '</h1>' +
+    page(backBar() + '<p class="bp-k">' + (checkinDay ? 'Day ' + checkinDay + ' check-in' : 'Lesson 01') + ' · ' + q.area + '</p><h1>' + q.q + '</h1>' +
       q.o.map(function (x, j) { return '<button type="button" class="bp-opt" data-bp="answer" data-id="' + j + '" aria-pressed="' + (S().A[q.k] === x) + '">' + x + '</button>'; }).join(''), '', false, back);
   }
   function afterQuestions() {
@@ -330,13 +409,14 @@
   function lesson(id, sameLayer) {
     cur = id; idx = 0; draft = S().content[id] ? JSON.parse(JSON.stringify(postOf(id))) : null; if (draft) { tone = draft.tone || tone; aud = draft.aud || aud; } viewAs = D.VOICE.indexOf(id) >= 0 || D.BROLL[id] ? 'reel' : 'car'; tick = 0; term = ''; reopened = false; madeFile = false; shelfCache = null; nameAt = -1; skipAsk = false; kitLooks = false; designAt = 0; ideaAt = -1; eyes = {};
     if (id === 'use') { cat = keptAll().length && nextCat() ? nextCat() : 'cleanser'; picks = {}; }
-    if (!sameLayer || !alive()) open('Module ' + pad(D.LESSONS[id].n));
+    if (!sameLayer || !alive()) open('Lesson ' + pad(D.LESSONS[id].n));
     step();
   }
   function step(back) { var list = flow(); segs(list.length, idx); STEP[list[idx]](back); }
   function go(name, back) { idx = Math.max(0, flow().indexOf(name)); step(back); }
   function next() { if (idx >= flow().length - 1) return finish(); idx++; step(); }
   function prev() {
+    if (cur === 'ms' || cur === 'won') return H().close();
     if (cur === 'ask') { if (qAt > 0) { qAt--; return ask(true); } return H().close(); }
     if (reopened) return H().close();
     if (cur === 'use' && flow()[idx] === 'find' && keptAll().length) return go('added', true);
@@ -362,19 +442,19 @@
     hook: function (back) {
       var l = D.LESSONS[cur], m = D.moduleAt(l.n);
       page(backBar() + (l.video ? '<video class="bp-video" src="' + esc(l.video) + '" controls playsinline preload="metadata"></video>' : '<div class="bp-hook" style="background-image:url(' + l.img + ')"></div>') +
-        '<p class="bp-k">Module ' + pad(l.n) + ' · ' + m[0] + '</p><h1>' + l.hook + '</h1><p class="bp-lead">' + l.sub + '</p>' +
+        '<p class="bp-k">Lesson ' + pad(l.n) + ' · ' + m[0] + '</p><h1>' + l.hook + '</h1><p class="bp-lead">' + l.sub + '</p>' +
         '<p class="bp-get">' + CHECK + '<span>You leave with: ' + lower(l.get) + '</span></p><p class="bp-get">' + MIC + '<span>Then your challenge: ' + lower(m[1]) + '</span></p>', btn('Let’s go', 'data-bp="next"'), true, back);
     },
-    /* Module 01: what her answers change, then her first challenge. */
+    /* Lesson 01: what her answers change, then her first challenge. */
     plan: function (back) {
       var rows = ['time', 'cam', 'learn', 'fear'].map(function (k) { return D.PLAN[k][A(k)] || D.PLAN[k][Object.keys(D.PLAN[k])[0]]; }), k = known();
       var from = [k.pro, k.when ? 'an opening date' : '', k.money ? 'a budget' : ''].filter(Boolean);
-      page('<p class="bp-k">Module 01 · Built from your answers</p><h1>Here’s how we’ll do your 90 days.</h1>' +
+      page('<p class="bp-k">Lesson 01 · Built from your answers</p><h1>Here’s how we’ll do your 90 days.</h1>' +
         rows.map(function (r) { return '<div class="bp-rc"><i>✓</i><span><b>' + r[0] + '</b><small>' + r[1] + '</small></span></div>'; }).join('') +
         (from.length ? '<p class="bp-m">Already in your plan: ' + esc(from.join(', ')) + '. We didn’t ask again.</p>' : '') +
         '<p class="bp-m">' + (k.when ? '' : 'No opening date needed. ') + 'We ask these again on Day 30, Day 60 and Day 90, so your plan changes as you do.</p>', btn('Do my first challenge', 'data-bp="next"'), true, back);
     },
-    /* Module 02: her why. */
+    /* Lesson 02: her why. */
     w1: function (back) { choose('pull', 'What pulled you into this?', 'Pick the truest one.', Object.keys(D.WHY), back); },
     w2: function (back) { choose('who', 'Who do you picture in your chair?', 'You can change this later.', D.WHO, back); },
     w3: function (back) {
@@ -383,7 +463,7 @@
         '<input class="bp-input" id="bp-det" maxlength="140" aria-label="One real detail" placeholder="' + esc(why.ph) + '" value="' + esc(S().ans.det || '') + '">' +
         '<div class="bp-rc is-block"><b>Good details</b><small>How old you were. What someone said to you. What you did next.</small></div>', btn('Put it into words', 'data-bp="next"') + link('Skip this', 'data-bp="no-detail"'), true, back);
     },
-    /* Module 03: what she brings, what is hard, and the doubt. */
+    /* Lesson 03: what she brings, what is hard, and the doubt. */
     g1: function (back) { pickMany('good', 'What are you already good at?', 'Pick up to three. Nobody is watching.', D.PICKS.good1, back); },
     g2: function (back) { choose('hard', 'What do you put off because it feels hard?', 'Pick the biggest one.', D.PICKS.hard, back); },
     g3: function (back) { choose('belief', 'What does the doubt in your head say?', 'Pick the loudest one.', D.PICKS.belief, back); },
@@ -395,7 +475,7 @@
         '<div class="bp-card fl-card"><h3>When you hear “' + belief[0] + '”</h3><p>' + belief[1] + '</p></div>', btn('Make it a post', 'data-bp="next"'), false, back);
     },
     f1: function (back) { choose('afraid', 'What are you afraid to do?', 'Pick one. Naming it is the challenge.', D.PICKS.afraid, back); },
-    /* Module 04: a weekly time. */
+    /* Lesson 04: a weekly time. */
     t1: function (back) { choose('day', 'Which day is quietest?', 'Just one.', D.DAYS, back); },
     t2: function (back) { choose('hr', 'What time?', 'Think of a hard week. Could you still do it?', D.HOURS.map(function (x) { return x[0]; }), back); },
     held: function (back) {
@@ -406,7 +486,7 @@
         '<div class="bp-rc"><i>✓</i><span><b>A calendar event, every week</b><small>We make the file. You open it once.</small></span></div>' +
         '<div class="bp-rc"><i>✓</i><span><b>Missed a week?</b><small>Nothing gets lost. You start where you stopped.</small></span></div>', heldFoot(), true, back);
     },
-    /* Module 05: the question for her board. */
+    /* Lesson 05: the question for her board. */
     l1: function (back) { choose('lic', 'What’s your license?', 'Or the one you’re working on.', D.LICENSES, back); },
     l2: function (back) { choose('svc', 'Which service are you wondering about?', 'Pick one. You can ask about more later.', D.ASK_ABOUT, back); },
     mail: function (back) {
@@ -421,53 +501,53 @@
         (g.board && g.board.url ? '<a class="bp-row fl-card" href="' + esc(g.board.url) + '" target="_blank" rel="noopener"><span><b>Where to send it</b><small>' + esc(g.board.label || 'Your board') + '</small></span><span aria-hidden="true">›</span></a>' : '') +
         '<div class="bp-card fl-card"><b>When they answer</b><p class="bp-m">Keep their reply. Your insurer may ask about it too.</p></div>', btn('Next', 'data-bp="next"'), false, back);
     },
-    /* Module 06: where she will work. */
+    /* Lesson 06: where she will work. */
     side: function (back) { sideStep(back); },
     r1: function (back) { choose('room', 'What matters most in your room?', 'Pick the one you’d miss most.', D.PICKS.room, back); },
-    /* Module 07: what is already near her. */
+    /* Lesson 07: what is already near her. */
     look: function (back) { lookStep(back); },
     best: function (back) { choose('best', 'What did the best one do well?', 'Pick the one you’d borrow.', D.PICKS.best, back); },
     gap: function (back) { pickMany('gap', 'What didn’t you see anywhere?', 'Pick up to three. This is where you could fit.', D.PICKS.gap1, back); },
     card: function (back) { cardStep(back); },
-    /* Module 08: the one person she is for. The group is the one from Module 02: asked once, changed here if she likes. */
+    /* Lesson 08: the one person she is for. The group is the one from Lesson 02: asked once, changed here if she likes. */
     c1: function (back) {
       var was = S().ans.who;
-      choose('who', 'Who do you most want to help?', !was ? 'Pick one group. You can change it later.' : (S().done.indexOf('why') >= 0 ? 'In Module 02 you pictured ' : 'You picked ') + lower(was) + '. Keep them, or pick another.', D.WHO, back);
+      choose('who', 'Who do you most want to help?', !was ? 'Pick one group. You can change it later.' : (S().done.indexOf('why') >= 0 ? 'In Lesson 02 you pictured ' : 'You picked ') + lower(was) + '. Keep them, or pick another.', D.WHO, back);
     },
     c2: function (back) { choose('want', 'What do they want most?', 'Pick the biggest one.', D.PICKS.want, back); },
     c3: function (back) { choose('stop', 'What stops them from booking?', 'Your best guess is fine.', D.PICKS.stop, back); },
     c4: function (back) { choose('where', 'Where do they spend their time?', 'Your best guess is fine.', D.PICKS.where, back); },
     meet: function (back) { meetStep(back); },
-    /* Module 09: her one line, then her founder story. */
+    /* Lesson 09: her one line, then her founder story. */
     p1: function (back) { var gap = row(D.GAP, many('gap')[0]); choose('diff', 'What will feel different with you?', gap ? 'Near you, you didn’t see ' + lower(gap[0]) + '. Pick what’s true for you.' : 'Pick the truest one.', D.PICKS.diff, back); },
     p2: function (back) { choose('leave', 'How should people feel when they leave?', 'Pick one.', D.PICKS.leave, back); },
     line: function (back) { lineStep(back); },
-    /* Module 10: her look, her words and her pictures on one board. */
+    /* Lesson 10: her look, her words and her pictures on one board. */
     b1: function (back) { feelStep(back); },
     b2: function (back) { pickMany('word', 'Pick three words for your brand.', 'Up to three. How should it feel to walk in?', D.PICKS.word1, back); },
     b3: function (back) { picsStep(back); },
     vis: function (back) { boardStep(back); },
-    /* Module 11: her name. */
+    /* Lesson 11: her name. */
     k1: function (back) { choose('nstyle', 'What kind of name feels like you?', 'Pick one. It shapes the ideas we show.', D.PICKS.nstyle, back); },
     names: function (back) { namesStep(back); },
     tryon: function (back) { tryStep(back); },
-    /* Module 12: her name online. */
+    /* Lesson 12: her name online. */
     ideas: function (back) { ideasStep(back); },
     own: function (back) { ownStep(back); },
-    /* Module 13: her business email, and the steps that lock it up. */
+    /* Lesson 13: her business email, and the steps that lock it up. */
     home: function (back) { mailStep(back); },
     addr: function (back) { addrStep(back); },
     s1: function (back) { choose('safe', 'Where will your passwords live?', 'Pick one. This app never asks for a password.', D.PICKS.safe, back); },
     lock: function (back) { lockStep(back); },
-    /* Module 14: her brand kit and her first design. */
+    /* Lesson 14: her brand kit and her first design. */
     kit: function (back) { kitStep(back); },
     ty: function (back) { typeStep(back); },
     design: function (back) { designStep(back); },
-    /* Module 15: her profile. */
+    /* Lesson 15: her profile. */
     app: function (back) { appStep(back); },
     bio: function (back) { bioStep(back); },
     prof: function (back) { profStep(back); },
-    /* Module 16: her pillars and her 20 ideas. */
+    /* Lesson 16: her pillars and her 20 ideas. */
     four: function (back) { fourStep(back); },
     twenty: function (back) { twentyStep(back); },
     three: function (back) { threeStep(back); },
@@ -551,7 +631,7 @@
     gradsay: function (back) { gradsayStep(back); },
     gradnext: function (back) { gradnextStep(back); },
     gradthen: function (back) { gradthenStep(back); },
-    /* Module 32: the EIN. */
+    /* Lesson 32: the EIN. */
     e1: function (back) { choose('biz', 'Have you set up your business with your state?', 'For example, as an LLC.', D.PICKS.biz, back); },
     sheet: function (back) {
       var yes = S().ans.biz === 'Yes';
@@ -560,7 +640,7 @@
         '<div class="bp-card fl-card"><h3>Have these ready</h3>' + D.EIN.ready.map(function (x, k) { return '<div class="bp-ln"><span>' + (k + 1) + '</span><p>' + x + '</p></div>'; }).join('') + '</div>' +
         '<div class="bp-card fl-card"><h3>Don’t pay for it</h3><p>It’s free on IRS.gov. If a website asks for money, you’re in the wrong place.</p><a class="bp-src" href="' + D.EIN.link + '" target="_blank" rel="noopener">Read it at IRS.gov</a></div>', btn('Now make it a voiceover', 'data-bp="next"'), false, back);
     },
-    /* Module 23: her facial. */
+    /* Lesson 23: her facial. */
     find: function (back) { findStep(back); },
     cmp: function (back) { compareStep(back); },
     added: function (back) { addedStep(back); },
@@ -575,7 +655,7 @@
     }
   };
 
-  /* ---------- Module 04: the calendar file ---------- */
+  /* ---------- Lesson 04: the calendar file ---------- */
   function heldFoot() { return madeFile ? btn('Next', 'data-bp="next"') + link('Make the file again', 'data-bp="calendar"') : btn('Add it to my calendar', 'data-bp="calendar"') + link('Skip the calendar', 'data-bp="next"'); }
   function calendarFile() {
     var a = S().ans, want = D.DAYS.indexOf(a.day), t = /^(\d\d):(\d\d)$/.exec(a.clock || '') || [0, '19', '30'], day = new Date(H().today() + 'T12:00:00');
@@ -588,7 +668,7 @@
   }
   function mailto() { var a = S().ans; return 'mailto:?subject=' + encodeURIComponent(a.subject || '') + '&body=' + encodeURIComponent(a.mail || ''); }
 
-  /* ---------- Module 23: search the real library, count the facials, keep one or several ---------- */
+  /* ---------- Lesson 23: search the real library, count the facials, keep one or several ---------- */
   var CAT = {}; D.FACIAL.forEach(function (c) { CAT[c.id] = c; });
   var CATS = D.FACIAL.map(function (c) { return c.id; });
   /* The skincare shelf from the engine, with her own products first. Read again after every write. */
@@ -737,7 +817,7 @@
     go('find', true);
   }
 
-  /* ---------- Module 06: the kinds of space, from her plan's own decision ----------
+  /* ---------- Lesson 06: the kinds of space, from her plan's own decision ----------
      The decision (D.SPACE.id), its options and their words are the guide's. My Foundation asks the same one, so a
      pick here shows there and a pick made there shows here: she is never asked twice. The drawings are My
      Foundation's own. A room at home is kept as the decision's "Something else". "Still exploring" writes nothing. */
@@ -776,7 +856,7 @@
       lean ? btn('Next', 'data-bp="next"') : link('I’m still exploring', 'data-bp="next"'), false, back, same);
   }
 
-  /* ---------- Module 07: what is already near her ----------
+  /* ---------- Lesson 07: what is already near her ----------
      Every number on her market card is one she typed after looking. The app holds no prices for other businesses
      and names none; what she types stays on her device (her program's `words`). Her own price is read from her
      menu (guide.vision.offerings), never asked again. The card places her price. It never says what to charge. */
@@ -799,7 +879,7 @@
   }
   function cardStep(back) {
     var a = S().ans, mine = myTreatment(), mk = nearby(), best = row(D.BEST, a.best), gaps = many('gap').map(function (t) { return row(D.GAP, t); }).filter(Boolean);
-    var prices = !mk.n ? '<p>No prices yet. Open this module again when you’ve looked, and add them.</p>' :
+    var prices = !mk.n ? '<p>No prices yet. Open this lesson again when you’ve looked, and add them.</p>' :
       '<div class="bp-big">' + (mk.n === 1 ? M.usd(mk.lo) : M.usd(mk.lo) + ' to ' + M.usd(mk.hi)) + '</div><p class="bp-m">' + (mk.n === 1 ? 'One price so far.' : mk.mid !== null ? 'The middle one is ' + M.usd(mk.mid) + '.' : 'Two prices so far.') + ' These are the prices you saw, not a rule.</p>';
     var you = !mine || !mk.n ? '' : '<p>Your ' + esc(mine.name) + ' is ' + M.usd(mine.amount) + ' on your menu. That’s ' +
       (mk.n === 1 ? (mk.at === 'inside' ? 'the same as' : mk.at) + ' the one you saw' : mk.at + ' what you saw') + '.</p>';
@@ -807,11 +887,11 @@
       '<div class="bp-card fl-card"><h3>Prices near you</h3>' + prices + you + '<p class="bp-k bp-gap">Your path sets your price here</p>' + pathRow([D.MARKET.price, 'm']) + '</div>' +
       (best ? '<div class="bp-card fl-card"><h3>Worth borrowing</h3><p>' + best[1] + '</p>' + pathRow(best[2]) + '</div>' : '') +
       (gaps.length ? '<div class="bp-card fl-card"><h3>The gap you could fill</h3>' + gaps.map(function (x) {
-        return '<div class="bp-ln"><span>✓</span><p><b>' + x[0] + '</b><small>' + x[1] + ' Module ' + pad(x[2][0]) + ' · ' + D.moduleAt(x[2][0])[x[2][1] === 'c' ? 1 : 0] + '</small></p></div>';
+        return '<div class="bp-ln"><span>✓</span><p><b>' + x[0] + '</b><small>' + x[1] + ' Lesson ' + pad(x[2][0]) + ' · ' + D.moduleAt(x[2][0])[x[2][1] === 'c' ? 1 : 0] + '</small></p></div>';
       }).join('') + '</div>' : ''), btn('Make it a post', 'data-bp="next"'), false, back);
   }
 
-  /* ---------- Module 08: the one person she is for ----------
+  /* ---------- Lesson 08: the one person she is for ----------
      Four taps become one card. The sentences are in program-data.js; voice() turns "they" into "she" when the
      person on the card is one. Nothing is written to her plan but the taps themselves. */
   function voice(text, she) {
@@ -831,9 +911,9 @@
       '<div class="bp-card fl-card"><p class="bp-k">Your path uses this card here</p>' + pathRow([9, 'm']) + pathRow([16, 'm']) + pathRow(c.where[2]) + '</div>', btn('Make it a post', 'data-bp="next"'), false, back);
   }
 
-  /* ---------- Module 09: her one line, then her founder story ----------
-     Two taps, plus what she already told us: who she is for (Module 02 or 08), her why and her own detail
-     (Module 02) and what she brings (Module 03). Nothing is asked twice and nothing new is typed. She is not
+  /* ---------- Lesson 09: her one line, then her founder story ----------
+     Two taps, plus what she already told us: who she is for (Lesson 02 or 08), her why and her own detail
+     (Lesson 02) and what she brings (Lesson 03). Nothing is asked twice and nothing new is typed. She is not
      open yet, so her line says what she is building, never what she already does. */
   function stageLine() { return A('pro') === 'Student' ? 'I’m still in school. I’m starting now anyway.' : licensed() ? 'I have my license. Now I’m building the rest.' : 'I’m not open yet. I’m building it one step at a time.'; }
   function messageOf() {
@@ -849,7 +929,7 @@
       btn('Now your story', 'data-bp="next"') + link('Copy my line', 'data-bp="copy-line"'), false, back);
   }
 
-  /* ---------- Module 10: her look, her words and her pictures on one board ----------
+  /* ---------- Lesson 10: her look, her words and her pictures on one board ----------
      The looks are her plan's own ("How should your practice feel?", the decision the Branding screen and her
      Treatment Menu already use), so her pick is saved once, with the engine's own G.choose(). "Still exploring"
      writes nothing. The pictures are our own. Her board is drawn on her device and saved as a picture there. */
@@ -879,7 +959,7 @@
   }
   function picsStep(back) {
     var mine = many('pic');
-    page(backBar() + '<h1>Pick three pictures that feel right.</h1><p class="bp-m">Up to three. These are ours. Your own photos come in Module 17.</p><div class="bp-pics">' +
+    page(backBar() + '<h1>Pick three pictures that feel right.</h1><p class="bp-m">Up to three. These are ours. Your own photos come in Lesson 17.</p><div class="bp-pics">' +
       D.PICS.map(function (x) { return '<button type="button" class="bp-pic" data-bp="pick-many" data-key="pic" data-val="' + esc(x[0]) + '" aria-pressed="' + (mine.indexOf(x[0]) >= 0) + '" style="background-image:url(' + x[1] + ')"><span>' + x[0] + '</span></button>'; }).join('') +
       '</div>', btn('Next', 'data-bp="next" id="bp-many"', !mine.length), false, back);
   }
@@ -932,7 +1012,7 @@
     });
   }
 
-  /* ---------- Module 11: her name ----------
+  /* ---------- Lesson 11: her name ----------
      She types up to three names (her program's `words`: they stay on her device). She sees each one on her menu,
      on a profile and on a sign. The one she taps as her working name goes in her plan's own practice name, with
      the engine's own G.setBlank(): My Menu, her Field Kit and her posts already read it, so she types it once.
@@ -946,7 +1026,7 @@
   function ticks(list) { return list.map(function (x) { return '<div class="bp-ln"><span>✓</span><p>' + esc(x) + '</p></div>'; }).join(''); }
   /* A check that is hers to make: an open circle, never a tick, so nothing on the screen looks confirmed. */
   function todo(list) { return list.map(function (x) { return '<div class="bp-ln is-todo"><span aria-hidden="true"></span><p>' + esc(x) + '</p></div>'; }).join(''); }
-  /* Starts for a name, made only from her own first name and the words she picked in Module 10. */
+  /* Starts for a name, made only from her own first name and the words she picked in Lesson 10. */
   function starts() {
     var kind = row(D.KIND, S().ans.nstyle) || D.KIND[0], me = tidy(H().firstName()), words = many('word'), what = skinFirst() ? 'Skin' : 'Aesthetics';
     return kind[2].map(function (t, k) {
@@ -970,7 +1050,7 @@
     var tests = '<div class="bp-card fl-card"><h3>Three quick tests</h3>' + D.TESTS.map(function (x, k) { return '<div class="bp-ln"><span>' + (k + 1) + '</span><p>' + x + '</p></div>'; }).join('') + '</div>';
     var checks = '<div class="bp-card fl-card"><h3>Before you print it</h3><p class="bp-m">This app can’t check a name. These are yours to check.</p>' + todo(asks(D.NAME.step)) +
       '<p class="bp-m">Check the name with your filing office. Ask about trade names and possible conflicts.</p><p class="bp-k bp-gap">Your path comes back to it here</p>' + D.NAME.later.map(pathRow).join('') + '</div>';
-    if (!names.length) return page(backBar() + '<h1>No name yet. That’s fine.</h1><p class="bp-m">Names show up in the car and in the shower. When one does, open this module again.</p>' + tests + checks, btn('Next', 'data-bp="next"'), false, back, same);
+    if (!names.length) return page(backBar() + '<h1>No name yet. That’s fine.</h1><p class="bp-m">Names show up in the car and in the shower. When one does, open this lesson again.</p>' + tests + checks, btn('Next', 'data-bp="next"'), false, back, same);
     if (nameAt < 0 || nameAt >= names.length) nameAt = Math.max(0, names.indexOf(plan));
     var name = names[nameAt], on = name === plan, bio = S().ans.leave ? messageOf().bio : 'Your one line goes here.';
     var paint = b.look ? ' style="background:' + esc(b.colors[0]) + ';color:' + esc(b.colors[b.colors.length - 1]) + '"' : '';
@@ -984,7 +1064,7 @@
       on ? btn('Make it a post', 'data-bp="next"') : btn('Use it as my working name', 'data-bp="name-use"') + link('I’m still deciding', 'data-bp="next"'), false, back, same);
   }
 
-  /* ---------- Module 12: her name online ----------
+  /* ---------- Lesson 12: her name online ----------
      Ideas for a web address and a handle, made from her own name by spelling it in small letters. The app looks
      nothing up and never says one is free: the lookup link and the checks are her road's own (the guide's). An
      address idea opens the app's own web address sheet (My Workspace) with it typed in, so her address is
@@ -1037,7 +1117,7 @@
     }, 300);
   }
 
-  /* ---------- Module 13: her business email, and the steps that lock it up ----------
+  /* ---------- Lesson 13: her business email, and the steps that lock it up ----------
      Where her email lives is her plan's own decision ("Where will your business email live?"). Its options, their
      points, their advertised prices and the day each was checked are read from her plan, and her tap is saved with
      the engine's own G.choose(): the same write the app's decision sheet makes, so her road gets its steps and
@@ -1097,7 +1177,7 @@
   function signature() { var a = addresses(); return [H().firstName(), planName(), a.web ? a.list[0] : ''].filter(Boolean); }
   function addrStep(back, same) {
     var a = addresses(), sign = signature(), steps = mailSteps(), first = steps.length ? asks(steps[0]) : [];
-    page(backBar() + '<h1>Your address, at your own name.</h1><p class="bp-m">' + (a.web ? 'Made from ' + esc(a.web) + ', the web address in your plan.' : a.idea ? 'Made from ' + esc(a.idea) + ', an idea from Module 12. Your plan has no web address yet.' : 'Your plan has no web address yet. Pick one, and your addresses show up here.') + '</p>' +
+    page(backBar() + '<h1>Your address, at your own name.</h1><p class="bp-m">' + (a.web ? 'Made from ' + esc(a.web) + ', the web address in your plan.' : a.idea ? 'Made from ' + esc(a.idea) + ', an idea from Lesson 12. Your plan has no web address yet.' : 'Your plan has no web address yet. Pick one, and your addresses show up here.') + '</p>' +
       (a.list.length ? '<div class="bp-card fl-card"><h3>Address ideas</h3>' + a.list.map(function (x) { return idea(x, 'copy-idea', 'Copy'); }).join('') +
         '<p class="bp-m">One inbox is plenty to start. Pick the one you’d say out loud.</p><p class="bp-m">Nobody has set these up. You make the address when you open your account.</p></div>' : '') +
       (!a.web && webCan() ? '<button type="button" class="bp-row fl-card" data-bp="web-open"><span><b>' + esc((stepOf(D.WEB.pick) || {}).title || 'Pick your web address') + '</b><small>The step in your plan</small></span><span aria-hidden="true">›</span></button>' : '') +
@@ -1121,8 +1201,8 @@
   /* The milestone her post explains: the newest one that is true in her plan. */
   function milestone() { var dec = mailDec(); return dec && dec.chosen ? 'mail' : isDone(D.WEB.pick) ? 'web' : planName() ? 'name' : boardOf().look ? 'look' : 'start'; }
 
-  /* ---------- Module 14: her brand kit, and her first design ----------
-     Her colors are the ones in her plan (the look she tapped in Module 10 or on the Branding screen, or her own
+  /* ---------- Lesson 14: her brand kit, and her first design ----------
+     Her colors are the ones in her plan (the look she tapped in Lesson 10 or on the Branding screen, or her own
      colors): the module keeps none. How her name is written is one tap. Her first design is drawn on her device
      from her name, her line and her words, and saved as a picture there: nothing is uploaded, no copy is kept. */
   function isMake(id) { return D.MAKES.indexOf(id) >= 0; }
@@ -1168,7 +1248,7 @@
   function designFoot() { return madeFile ? btn('Make it a post', 'data-bp="next"') + link('Save it again', 'data-bp="design-save"') : btn('Save it as a picture', 'data-bp="design-save"') + link('Skip this', 'data-bp="next"'); }
   function designStep(back, same) {
     var k = kitOf(), caps = k.type[1] === 'caps';
-    page(backBar() + '<h1>Your first design</h1><p class="bp-m">' + (k.name ? (k.colors.length ? 'Your name, your colors and your lettering.' : 'Your name and your lettering. Your plan has no colors yet.') : k.words.length ? 'Your plan has no name yet, so it uses your words. Module 11 gives it a name.' : 'Your plan has no name yet. Module 11 gives it one.') + '</p>' +
+    page(backBar() + '<h1>Your first design</h1><p class="bp-m">' + (k.name ? (k.colors.length ? 'Your name, your colors and your lettering.' : 'Your name and your lettering. Your plan has no colors yet.') : k.words.length ? 'Your plan has no name yet, so it uses your words. Lesson 11 gives it a name.' : 'Your plan has no name yet. Lesson 11 gives it one.') + '</p>' +
       '<div class="bp-chips">' + ['A post', 'A profile picture'].map(function (x, n) { return '<button type="button" data-bp="design-at" data-id="' + n + '" aria-pressed="' + (designAt === n) + '">' + x + '</button>'; }).join('') + '</div>' +
       designHtml(k, designAt) +
       '<div class="bp-card fl-card"><h3>Your kit, for Canva</h3><div class="bp-ln"><span>A</span><p><b>' + (caps ? D.FONTS.sans : D.FONTS.serif) + '</b><small>Your name. ' + k.type[0] + '.</small></p></div>' +
@@ -1332,7 +1412,7 @@
       '<div class="bp-card fl-card"><h3>What to film</h3>' + x.shots.map(function (s, k) { return '<div class="bp-ln"><span>' + (k + 1) + '</span><p><b>' + s + '</b><small>“' + esc(x.lines[k] || '') + '”</small></p></div>'; }).join('') + '</div>'
       : '<textarea class="bp-input" id="bp-cap" rows="11" aria-label="Caption">' + esc(x.cap) + '</textarea>';
     page((reopened ? '<button type="button" class="bp-back" data-bp="leave" aria-label="Close">‹</button>' : backBar()) + '<h1>' + D.POST[cur][0] + '</h1><p class="bp-m">' +
-      (clients ? 'Your costs and the brand names stay private.' : cur === 'why' ? 'Change any words. It becomes your first post in Module 18.' : 'Built from your answers. Change any words.') + '</p>' + top + body +
+      (clients ? 'Your costs and the brand names stay private.' : cur === 'why' ? 'Change any words. It becomes your first post in Lesson 18.' : 'Built from your answers. Change any words.') + '</p>' + top + body +
       '<p class="bp-k bp-gap">How should it sound?</p><div class="bp-chips">' + ['Warm', 'Bold'].map(function (v) { return '<button type="button" data-bp="tone" data-id="' + v + '" aria-pressed="' + (tone === v) + '">' + v + '</button>'; }).join('') + '</div>',
       btn(reopened ? 'Done' : 'I like it', reopened ? 'data-bp="leave"' : 'data-bp="next"') + link('Copy the words', 'data-bp="copy-post"'), false, back, same);
   }
@@ -1340,7 +1420,7 @@
     return '<div class="bp-phone" style="background-image:url(' + draft.img + ')"><div class="bp-ticks">' + draft.lines.map(function (_, k) { return '<i class="' + (k <= tick ? 'is-on' : '') + '"></i>'; }).join('') + '</div><div class="bp-cp" id="bp-cp" aria-live="polite">' + esc(draft.lines[tick]) + '</div></div>';
   }
   /* Read lines on a clock, one at a time: the Reel preview and the challenge's practice run share it.
-     beats: how long each line stays up, in quarter seconds, when the caller knows (Module 19's cut). */
+     beats: how long each line stays up, in quarter seconds, when the caller knows (Lesson 19's cut). */
   function run(list, done, beats) {
     stopTimer(); playing = true; tick = 0;
     var show = function () { var cp = q('#bp-cp'); if (cp) cp.textContent = list[tick]; now().querySelectorAll('.bp-ticks i').forEach(function (x, k) { x.classList.toggle('is-on', k <= tick); }); };
@@ -1355,9 +1435,9 @@
   }
   function savePost(soon) { if (draft) { draft.tone = tone; draft.aud = aud; S().content[cur] = draft; keep(soon); } }
 
-  /* ---------- Module 15: her profile, put together from what she already made ----------
-     Her name and her colors are her plan's. Her handle ideas are Module 12's, her bio is built from her answers
-     in Modules 02, 08 and 09, and her picture is her mark from Module 14. She pastes each part into the app she
+  /* ---------- Lesson 15: her profile, put together from what she already made ----------
+     Her name and her colors are her plan's. Her handle ideas are Lesson 12's, her bio is built from her answers
+     in Lessons 02, 08 and 09, and her picture is her mark from Lesson 14. She pastes each part into the app she
      picked: this app opens no account, looks nothing up and posts nothing. The module keeps one tap (the app)
      and her own bio when she rewrites it. It writes nothing else. */
   function appOf() { return row(D.APPS, S().ans.app); }
@@ -1377,7 +1457,7 @@
   }
   function bioStep(back, same) {
     var app = appOf(), bio = bioOf(), told = !!S().ans.leave;
-    page(backBar() + '<h1>Your bio</h1><p class="bp-m">' + (told ? 'Built from your answers. Change any word.' : 'A start. Module 09 adds the line about who you help.') + '</p>' +
+    page(backBar() + '<h1>Your bio</h1><p class="bp-m">' + (told ? 'Built from your answers. Change any word.' : 'A start. Lesson 09 adds the line about who you help.') + '</p>' +
       '<label class="bp-label">Your bio<textarea class="bp-input" id="bp-bio" rows="5" maxlength="' + D.BIO.max + '" autocomplete="off">' + esc(bio) + '</textarea></label>' +
       '<p class="bp-m"><span id="bp-bio-n">' + bio.length + '</span> characters. Every app has its own limit. If it says too long, cut the last line.</p>' +
       '<button type="button" class="bp-link" data-bp="bio-fresh" id="bp-bio-fresh"' + (S().ans.bio ? '' : ' hidden') + '>Start again from my answers</button>' +
@@ -1393,11 +1473,11 @@
       '<div class="bp-prof fl-card" id="bp-prof"><div class="bp-prof-top">' + designHtml(k, 1) + '<span><b>' + esc(name || 'Your name') + '</b><small>' + esc(at[0] || '@yourname') + '</small></span></div>' +
       '<p class="bp-prof-bio">' + bioHtml() + '</p><small class="bp-prof-link">Your link goes here later</small></div>' +
       '<div class="bp-card fl-card"><h3>Your name</h3>' + (name ? idea(name, 'copy-idea', 'Copy') : '') +
-      (k.name ? '' : '<p class="bp-m">' + (name ? 'Your plan has no business name yet, so this is your own name. That works too.' : 'Your plan has no name yet. Module 11 gives it one.') + '</p>') + '</div>' +
+      (k.name ? '' : '<p class="bp-m">' + (name ? 'Your plan has no business name yet, so this is your own name. That works too.' : 'Your plan has no name yet. Lesson 11 gives it one.') + '</p>') + '</div>' +
       (at.length ? '<div class="bp-card fl-card"><h3>Your handle</h3>' + at.map(function (x) { return idea(x, 'copy-idea', 'Copy'); }).join('') +
         '<p class="bp-m">Nobody has looked these up. You know for sure when you make the account.</p></div>' : '') +
       '<div class="bp-card fl-card"><h3>Your bio</h3><p class="bp-sign" id="bp-bio-out">' + bioHtml() + '</p><button type="button" class="bp-ghost" data-bp="copy-bio">Copy my bio</button></div>' +
-      '<div class="bp-card fl-card"><h3>Your picture</h3><p>' + (k.mark ? 'Your mark, in your colors. Or use a clear photo of your face. Both work.' : 'A clear photo of your face works well. Module 11 gives your business a name, and a mark with it.') + '</p>' +
+      '<div class="bp-card fl-card"><h3>Your picture</h3><p>' + (k.mark ? 'Your mark, in your colors. Or use a clear photo of your face. Both work.' : 'A clear photo of your face works well. Lesson 11 gives your business a name, and a mark with it.') + '</p>' +
       (k.mark ? '<button type="button" class="bp-ghost" data-bp="face-save" id="bp-face">Save my picture</button>' : '') + '</div>' +
       '<div class="bp-card fl-card"><h3>Your link</h3><p>' + (web ? 'Your web address is ' + esc(web) + '. Add it when your page is up.' : 'Leave it empty for now. Your booking page or your landing page goes here.') + '</p>' + pathRow([39, 'c']) + pathRow([41, 'c']) + '</div>' +
       '<div class="bp-card fl-card"><h3>When you make the account</h3><p class="bp-m">These are yours to check.</p>' + todo(['Sign up with your business email.', D.LOCK[0], D.LOCK[1]]) +
@@ -1406,8 +1486,8 @@
       btn('Now set it up', 'data-bp="next"'), false, back);
   }
 
-  /* ---------- Module 16: her content pillars, and 20 ideas written from her own answers ----------
-     Every idea is a sentence built from something she already told us in Modules 01 to 15. When she skipped that
+  /* ---------- Lesson 16: her content pillars, and 20 ideas written from her own answers ----------
+     Every idea is a sentence built from something she already told us in Lessons 01 to 15. When she skipped that
      answer the idea is its plain line (IDEAS in program-data.js), so nothing is made up for her. Her ideas are
      built again each time, so they follow her answers: the module keeps only the three she taps to make first.
      Her newest small win is the last idea, unless "My name" or "My look" already says it: no idea is said twice.
@@ -1457,10 +1537,10 @@
     var all = ideasOf(), mine = many('top'), from = all.filter(function (x) { return x.mine; }).length;
     var rows = function (k) {
       return all.filter(function (x) { return x.pillar === k; }).map(function (x) {
-        return '<button type="button" class="bp-opt is-idea" data-bp="pick-many" data-key="top" data-val="' + esc(x.id) + '" aria-pressed="' + (mine.indexOf(x.id) >= 0) + '"><b>' + esc(x.line) + '</b><small>' + x.format[0] + ' · Module ' + pad(x.format[2][0]) + '</small></button>';
+        return '<button type="button" class="bp-opt is-idea" data-bp="pick-many" data-key="top" data-val="' + esc(x.id) + '" aria-pressed="' + (mine.indexOf(x.id) >= 0) + '"><b>' + esc(x.line) + '</b><small>' + x.format[0] + ' · Lesson ' + pad(x.format[2][0]) + '</small></button>';
       }).join('');
     };
-    page(backBar() + '<h1>Your 20 ideas</h1><p class="bp-m">' + (from >= 10 ? 'Written from your own answers.' : 'Starters for now. They fill in as you do your modules.') + ' Tap up to three to make first.</p>' +
+    page(backBar() + '<h1>Your 20 ideas</h1><p class="bp-m">' + (from >= 10 ? 'Written from your own answers.' : 'Starters for now. They fill in as you do your lessons.') + ' Tap up to three to make first.</p>' +
       '<div class="bp-chips" role="group" aria-label="Pillars">' + ['All'].concat(D.PILLARS.map(function (p) { return p[0]; })).map(function (x, n) { return '<button type="button" data-bp="idea-at" data-id="' + (n - 1) + '" aria-pressed="' + (ideaAt === n - 1) + '">' + x + '</button>'; }).join('') + '</div>' +
       (ideaAt < 0 ? D.PILLARS.map(function (p, k) { return '<p class="bp-k bp-gap">' + p[0] + '</p>' + rows(k); }).join('') : rows(ideaAt)),
       btn('Next', 'data-bp="next" id="bp-many"', !mine.length), false, back, same);
@@ -1469,14 +1549,14 @@
     var all = ideasOf(), mine = many('top').map(function (id) { return all.find(function (x) { return x.id === id; }); }).filter(Boolean);
     page(backBar() + '<h1>' + (['Your ideas are ready.', 'Start with this one.', 'Start with these two.', 'Start with these three.'][mine.length]) + '</h1><p class="bp-m">You don’t make them today. You know where to start.</p>' +
       mine.map(function (x) { return '<div class="bp-card fl-card"><p class="bp-k">' + D.PILLARS[x.pillar][0] + ' · ' + x.format[0] + '</p><p class="bp-say">' + esc(x.line) + '</p><p>' + x.format[1] + '</p>' + pathRow(x.format[2]) + '</div>'; }).join('') +
-      '<div class="bp-card fl-card"><h3>All 20, to keep</h3><p>They stay here. Open this module again any time from My Path.</p><button type="button" class="bp-ghost" data-bp="copy-ideas">Copy my 20 ideas</button></div>' +
+      '<div class="bp-card fl-card"><h3>All 20, to keep</h3><p>They stay here. Open this lesson again any time from My Path.</p><button type="button" class="bp-ghost" data-bp="copy-ideas">Copy my 20 ideas</button></div>' +
       '<div class="bp-card fl-card"><p class="bp-k">Your path uses your ideas here</p>' + D.IDEA.later.map(pathRow).join('') + '</div>',
       btn('Now make them yours', 'data-bp="next"'), false, back);
   }
 
-  /* ---------- Module 17: light and framing, and her first three clips ----------
+  /* ---------- Lesson 17: light and framing, and her first three clips ----------
      She trains her eye on four pairs of small drawings. A tap on either one shows the rule, so she is never stuck,
-     and nothing is scored or kept. Her three clips go with the ideas she tapped in Module 16 (filled from her
+     and nothing is scored or kept. Her three clips go with the ideas she tapped in Lesson 16 (filled from her
      other ideas when she tapped fewer), so the module asks nothing and saves nothing new. The app does not film. */
   function eyeArt(n, good) {
     var bottle = function (cx, base, s, dark) {
@@ -1523,7 +1603,7 @@
       btn('Now film them', 'data-bp="next"'), false, back);
   }
 
-  /* ---------- Module 18: her first carousel that teaches one small thing ----------
+  /* ---------- Lesson 18: her first carousel that teaches one small thing ----------
      The app gives the frame: a cover, her points and a closing slide, in the colors and lettering of her kit. What
      she teaches is hers. The app writes no fact about skin, a product or a treatment: it asks three short questions
      and she answers in her own words. Her points stay on her device (words). Only her topic is a pick. */
@@ -1539,7 +1619,7 @@
   function topicStep(back) {
     var top = many('top');
     page(backBar() + '<h1>What will you teach?</h1><p class="bp-m">One small thing. Tap the one you could talk about all day.</p>' + ideasOf().slice(10, 15).map(function (x) {
-      return '<button type="button" class="bp-opt is-idea" data-bp="pick-answer" data-key="teach" data-val="' + esc(x.id) + '" aria-pressed="' + (S().ans.teach === x.id) + '"><b>' + esc(x.line) + '</b>' + (top.indexOf(x.id) >= 0 ? '<small>You picked this one in Module 16</small>' : '') + '</button>';
+      return '<button type="button" class="bp-opt is-idea" data-bp="pick-answer" data-key="teach" data-val="' + esc(x.id) + '" aria-pressed="' + (S().ans.teach === x.id) + '"><b>' + esc(x.line) + '</b>' + (top.indexOf(x.id) >= 0 ? '<small>You picked this one in Lesson 16</small>' : '') + '</button>';
     }).join(''), '', false, back);
   }
   function pointsStep(back) {
@@ -1552,7 +1632,7 @@
   }
   function deckStep(back) {
     var k = kitOf(), d = deckOf(), paint = k.four ? ' style="background:' + esc(k.bg) + ';color:' + esc(k.ink) + '"' : '';
-    page(backBar() + '<h1>Your slides</h1><p class="bp-m">' + (k.four ? 'In your colors and your lettering.' : 'In a plain look for now. Module 10 gives you your colors.') + ' Swipe to see all ' + d.length + '.</p>' +
+    page(backBar() + '<h1>Your slides</h1><p class="bp-m">' + (k.four ? 'In your colors and your lettering.' : 'In a plain look for now. Lesson 10 gives you your colors.') + ' Swipe to see all ' + d.length + '.</p>' +
       '<div class="bp-deck" id="bp-deck" tabindex="0" role="group" aria-label="Your slides">' + d.map(function (x, n) {
         var two = x.split('\n');
         return '<div class="bp-tslide is-' + k.type[1] + '"' + paint + '><i' + (k.four ? ' style="background:' + esc(k.accent) + '"' : '') + '></i><b>' + esc(two[0]) + '</b>' + (two[1] ? '<p>' + esc(two[1]) + '</p>' : '') + '<small>' + (n + 1) + ' of ' + d.length + '</small></div>';
@@ -1567,8 +1647,8 @@
       btn('Now make it', 'data-bp="next"'), false, back);
   }
 
-  /* ---------- Module 19: her first Reel, cut from her three clips ----------
-     The app edits nothing. She plans the cut here: each clip comes off her camera at five seconds (Module 17), and
+  /* ---------- Lesson 19: her first Reel, cut from her three clips ----------
+     The app edits nothing. She plans the cut here: each clip comes off her camera at five seconds (Lesson 17), and
      she trims the three to ten. Then one line for the top. Her seconds and her line are picks (positions). The
      preview plays her cut on the same clock the challenge's practice run uses. She makes it in her own editor. */
   function cutsOf() { return [1, 2, 3].map(function (n) { var v = S().ans['cut' + n]; return D.REEL.secs.indexOf(v) >= 0 ? +v : D.REEL.from; }); }
@@ -1620,10 +1700,10 @@
       btn('Now edit it', 'data-bp="next"'), false, back);
   }
 
-  /* ---------- Module 20: a hook, a short script and a caption for her first educational voiceover ----------
-     The app gives the frame: how she opens, then her own points from Module 18, then how she closes. It writes no
+  /* ---------- Lesson 20: a hook, a short script and a caption for her first educational voiceover ----------
+     The app gives the frame: how she opens, then her own points from Lesson 18, then how she closes. It writes no
      fact about skin, a product or a treatment. Her opener and her close are picks (positions). Her points are the
-     words she typed in Module 18, read from her device and saved nowhere new. If she typed none, the three
+     words she typed in Lesson 18, read from her device and saved nowhere new. If she typed none, the three
      questions of her topic stand in, to answer out loud. */
   function openerAt() { var n = D.PICKS.opener.indexOf(S().ans.opener); return n < 0 ? 0 : n; }
   function closerAt() { var n = D.PICKS.closer.indexOf(S().ans.closer); return n < 0 ? 0 : n; }
@@ -1636,11 +1716,11 @@
     var name = planName(), pts = pointsOf(), l = voLines();
     return [l[0]].concat(pts.length ? [pts.map(function (p, k) { return (k + 1) + '. ' + p; }).join('\n')] : [], [l[l.length - 1] + (name ? ' ' + D.REEL.build[0].replace('{name}', function () { return name; }) : '')]).join('\n\n');
   }
-  /* One line of a script, under the name of its part. Modules 20 and 21 share it. */
+  /* One line of a script, under the name of its part. Lessons 20 and 21 share it. */
   function scriptRow(label, text) { return '<div class="bp-vo"><small>' + label + '</small><p>' + esc(text) + '</p></div>'; }
   function openerStep(back) {
     var at = S().ans.opener ? openerAt() : -1;
-    page(backBar() + '<h1>How will you open?</h1><p class="bp-m">' + (S().ans.teach ? 'Your topic from Module 18, three ways in.' : 'One topic, three ways in.') + ' Tap the one that sounds like you.</p>' + openers().map(function (x, k) {
+    page(backBar() + '<h1>How will you open?</h1><p class="bp-m">' + (S().ans.teach ? 'Your topic from Lesson 18, three ways in.' : 'One topic, three ways in.') + ' Tap the one that sounds like you.</p>' + openers().map(function (x, k) {
       return '<button type="button" class="bp-opt is-idea" data-bp="pick-answer" data-key="opener" data-val="' + D.PICKS.opener[k] + '" aria-pressed="' + (at === k) + '"><b>' + esc(x) + '</b><small>' + D.HOOKS.kinds[k][0] + '. ' + D.HOOKS.kinds[k][1] + '</small></button>';
     }).join(''), '', false, back);
   }
@@ -1668,7 +1748,7 @@
       btn('Now record it', 'data-bp="next"'), false, back);
   }
 
-  /* ---------- Module 21: her first 20 seconds, to one person ----------
+  /* ---------- Lesson 21: her first 20 seconds, to one person ----------
      Every line of her script is built from an answer she already gave. She taps who she talks to and which of her
      strengths she says: both are picks (positions). Nothing is typed, recorded or kept. A line she has no answer
      for yet is left out, not made up. A founder who said she would rather not be on camera keeps her way through:
@@ -1716,14 +1796,14 @@
       btn('Now record it', 'data-bp="next"'), false, back);
   }
 
-  /* ---------- Module 22: her first week of posts ----------
+  /* ---------- Lesson 22: her first week of posts ----------
      She taps how many posts a week she can keep, and the day she starts: both are picks (positions). The app lays
      what she already made on those days first (her slides, her Reel, her why, her voiceover), then the ideas she
-     tapped in Module 16, then her other ideas. Her talking head of Module 21 was promised private, so it is never
+     tapped in Lesson 16, then her other ideas. Her talking head of Lesson 21 was promised private, so it is never
      put in her week. Nothing is typed, posted or scheduled. The reminder is a calendar file made on her device,
-     the way Module 04 makes one. */
+     the way Lesson 04 makes one. */
   function paceAt() { var n = D.PICKS.pace.indexOf(S().ans.pace); return n < 0 ? 0 : n; }
-  /* The day she starts: the one she tapped, or the day after her weekly time of Module 04, or Monday. */
+  /* The day she starts: the one she tapped, or the day after her weekly time of Lesson 04, or Monday. */
   function startAt() { var a = S().ans, n = D.DAYS.indexOf(a.wstart), prep = D.DAYS.indexOf(a.day); return n >= 0 ? n : prep >= 0 ? (prep + 1) % 7 : 1; }
   function postDays() { var s = startAt(); return D.WEEK.pace[paceAt()][2].map(function (off) { return (s + off) % 7; }); }
   /* Everything she could post, in order. */
@@ -1782,8 +1862,8 @@
       btn('Now get it ready', 'data-bp="next"'), false, back);
   }
 
-  /* ---------- Module 24: what her brands ask before a first order, and one short message ----------
-     Her brands are those of the products she kept in Module 23, read from her own collection. What each brand asks
+  /* ---------- Lesson 24: what her brands ask before a first order, and one short message ----------
+     Her brands are those of the products she kept in Lesson 23, read from her own collection. What each brand asks
      is the research library's sentence, word for word, with the page it was read on and the day. A brand the
      library has not read says so. She taps the brand she will message first and up to three questions: all picks
      (positions). The message is built from answers she already gave. Nothing is typed, and the app sends nothing:
@@ -1846,7 +1926,7 @@
       btn('Now send it', 'data-bp="next"'), false, back);
   }
 
-  /* ---------- Module 25: what can wait, and her own reason for waiting ----------
+  /* ---------- Lesson 25: what can wait, and her own reason for waiting ----------
      If her plan has an opening list (guide.shop), the lesson shows it: what can wait is the group her plan's own
      purchase queue sets for later, in its order, each with the plan's reason and the research library's sentence.
      If she has not picked her services yet, it shows the library's list for a facial room, by the library's own
@@ -1920,7 +2000,7 @@
       btn('Now say it', 'data-bp="next"'), false, back, same);
   }
 
-  /* ---------- Module 31: who helps her set up the business, her questions, and where her state files it ----------
+  /* ---------- Lesson 31: who helps her set up the business, her questions, and where her state files it ----------
      Who helps is her plan's own decision ("Who will help you set up the business?"): its options, what each is best
      for, the one her plan leans to and why are read from her plan, and her tap is saved with the engine's own
      G.choose(), the same write the app's decision sheet makes, so "Book a first call" lands on her road once.
@@ -1991,12 +2071,12 @@
       btn('Now say it', 'data-bp="next"'), false, back, same);
   }
 
-  /* ---------- Module 33: her business bank account, and a small weekly money routine ----------
+  /* ---------- Lesson 33: her business bank account, and a small weekly money routine ----------
      Why a business account, what to bring and what comes first are her plan's own steps ("Register the
      business", "Get your tax ID (EIN)", "Open a business bank account"), read on the screen with their own
      sentences. Her questions for the bank and where her numbers live are picks (positions). What the bank tells
      her goes in the plan's own step sheet, opened from her road: the lesson keeps no copy. Her routine sits in
-     the weekly time she picked in Module 04, so she is asked once. What bookkeeping is for is the research
+     the weekly time she picked in Lesson 04, so she is asked once. What bookkeeping is for is the research
      library's own sentence. No bank and no tool is named, nothing is priced, nothing is typed, and the lesson
      writes nothing to her plan but her picks. */
   function bankRoad(id) { try { return (H().guide().roadmap.items || []).find(function (x) { return x.id === id; }) || null; } catch (e) { return null; } }
@@ -2045,7 +2125,7 @@
       btn('Now start it', 'data-bp="next"'), false, back);
   }
 
-  /* ---------- Module 34: her first insurance quotes ----------
+  /* ---------- Lesson 34: her first insurance quotes ----------
      What to put in place is her plan's own list for her license: its records marked as insurance, with their
      own notes. The wait, what comes first and the Money line are the plan's own words. Who she can ask is the
      plan's own list for her profession, each with its own words, its own page and the day it was checked. Her
@@ -2084,7 +2164,7 @@
   function insRows() { return [['Your request', insHello()]].concat(insAsks().map(function (x, k) { return [k ? 'And' : 'You ask', x]; }), [['Your last line', D.INS.bye + '.']]); }
   function insText() { var name = H().firstName(); return insHello() + '\n\n' + insAsks().join('\n') + '\n\n' + D.INS.bye + (name ? ',\n' + name : '.'); }
   /* One of her plan's records, as a row: where it stands in the plan's own words, and open to tap. named: before she
-     has asked, the row shows the plan's own first label, not the word Open (Module 38). */
+     has asked, the row shows the plan's own first label, not the word Open (Lesson 38). */
   function insRow(id, named) {
     var t = task(id), can = planCan(id), lab = function (k) { var s = ((t && t.stand) || []).find(function (x) { return x.id === k; }); return s ? curl(s.label) : ''; };
     var at = !t ? '' : t.state === 'done' ? '✓ ' + (lab('done') || 'Done') : t.state === 'waiting' && lab('wait') ? lab('wait') + (can ? ' ›' : '') : named && lab('none') ? lab('none') + (can ? ' ›' : '') : can ? 'Open ›' : 'On your road';
@@ -2126,8 +2206,8 @@
       btn('Now send it', 'data-bp="next"'), false, back, same);
   }
 
-  /* ---------- Module 35: her first real room ----------
-     The kinds of space are her plan's own decision (the one Module 06 saved her pick into), each with the plan's
+  /* ---------- Lesson 35: her first real room ----------
+     The kinds of space are her plan's own decision (the one Lesson 06 saved her pick into), each with the plan's
      own line. What to look for is her plan's own room list: its rows, its count and its sentence. What to bring
      back is what her plan's visit step asks for. The room itself is recorded in the plan's own visit sheet,
      opened from her road: what it has and who shares it. The lesson reads her rooms back from her plan and keeps
@@ -2183,7 +2263,7 @@
       btn('Now visit one', 'data-bp="next"'), false, back, same);
   }
 
-  /* ---------- Module 36: her questions for a landlord, said out loud ----------
+  /* ---------- Lesson 36: her questions for a landlord, said out loud ----------
      What to bring to the conversation is her plan's own list on its landlord step. What to ask about the rent is
      what her plan's rent step asks for, and where the answer goes is that step's own Money lines, by name. What
      comes before she signs is her plan's own steps and records, each opening the plan's own sheet from her road.
@@ -2233,9 +2313,9 @@
       '<p class="bp-m bp-center">' + D.LAND.calm + '</p>', btn('Now say it', 'data-bp="next"'), false, back);
   }
 
-  /* ---------- Module 37: her room on one page ----------
-     How it should feel is what she already said: what matters most in her room (Module 06), what will feel
-     different with her (Module 09), her three words and her colors (Module 10). What goes in it is her plan's own
+  /* ---------- Lesson 37: her room on one page ----------
+     How it should feel is what she already said: what matters most in her room (Lesson 06), what will feel
+     different with her (Lesson 09), her three words and her colors (Lesson 10). What goes in it is her plan's own
      list of room essentials, read from the plan's own sheet. How she will furnish it is the plan's own decision,
      and her tap is saved there, once. Measuring and marking what she owns are the plan's own steps, opened from
      her road. Nothing is typed, and no amount is read. */
@@ -2289,7 +2369,7 @@
       btn('Now draw it', 'data-bp="next"'), false, back, same);
   }
 
-  /* ---------- Module 38: what is still open ----------
+  /* ---------- Lesson 38: what is still open ----------
      Her plan's own practice records, read as they are: the plan's name and note for each, where each one stands, and
      the plan's own count. She says where a record stands in the plan's own sheet, opened from her road, and the
      screen is drawn again from her plan when it closes. The lesson asks nothing twice, saves nothing of its own,
@@ -2340,9 +2420,9 @@
       btn('Now go through them', 'data-bp="next"'), false, back, same);
   }
 
-  /* ---------- Module 39: her booking tool ----------
+  /* ---------- Lesson 39: her booking tool ----------
      Which booking tool she will use is her plan's own decision. Its options, their points, their advertised prices
-     and the day each was checked are read from her plan, in the same words as Module 13 and the app's own decision
+     and the day each was checked are read from her plan, in the same words as Lesson 13 and the app's own decision
      sheet, and her tap is saved with the engine's own G.choose(): the same write the app's decision sheet makes, so
      her road gets its steps and Money counts the price, once. What a booking tool does for her is her plan's own
      stack; what to ask before she pays is the plan's own first step. The lesson writes no price and names no tool
@@ -2355,7 +2435,7 @@
     var g; try { g = H().guide(); } catch (e) { return []; }
     return (g.stack || []).filter(function (s) { return s.need === D.BOOK.need; }).map(function (s) { return { label: curl(s.label), by: (s.by || []).map(function (b) { return curl(b.name); }).join(' and '), today: s.status === 'today' }; });
   }
-  /* What she noticed near her in Module 07 that this lesson answers: that row's own line, or ''. */
+  /* What she noticed near her in Lesson 07 that this lesson answers: that row's own line, or ''. */
   function bookSaw() {
     var here = function (r) { return !!r && !!r[2] && r[2][0] === D.LESSONS.book.n; }, best = row(D.BEST, S().ans.best);
     var gap = many('gap').map(function (t) { return row(D.GAP, t); }).filter(here)[0];
@@ -2367,7 +2447,7 @@
     var c = (n && n.cost) || {};
     return { name: n ? curl(n.name || '') : '', month: c.monthly > 0 ? c.monthly : 0, once: c.value > 0 ? c.value : 0 };
   }
-  /* The steps her choice put on her road, in the guide's own order. Payments and forms are left to Modules 40 and 42. */
+  /* The steps her choice put on her road, in the guide's own order. Payments and forms are left to Lessons 40 and 42. */
   function bookSteps() {
     var dec = bookDec(), def = bookDef(), c = dec && dec.chosen, opt = c && def ? (def.options || []).find(function (o) { return o.id === c.option; }) : null;
     var list = !c || !def ? [] : opt ? opt.steps || [] : def.otherSteps || [];
@@ -2420,7 +2500,7 @@
       btn('Now try it', 'data-bp="next"'), false, back, same);
   }
 
-  /* ---------- Module 40: getting ready to take a card ----------
+  /* ---------- Lesson 40: getting ready to take a card ----------
      Her plan already has the step for payments. Its name, its reason, its how-to, its asks, the steps that come first
      and its note about waiting are read from the guide. Where it stands is said in the plan's own sheet, opened
      from her road, under the plan's own labels. What her tool lists about fees is the library's own record for the
@@ -2465,11 +2545,11 @@
       btn('Now try it', 'data-bp="next"'), false, back, same);
   }
 
-  /* ---------- Module 41: her one page ----------
+  /* ---------- Lesson 41: her one page ----------
      Her plan already has the step for her page. Its name, its reason, its how-to and its asks are read from the
-     guide, and whether a tool covers the job is read from the plan's stack, in the words Module 39 uses. What her
+     guide, and whether a tool covers the job is read from the plan's stack, in the words Lesson 39 uses. What her
      page says is what she already made in earlier lessons, read where each lesson keeps it: her plan's name, her
-     one line, her bio, the web address in her plan, her colors. The preview is the profile card of Module 15. The
+     one line, her bio, the web address in her plan, her colors. The preview is the profile card of Lesson 15. The
      lesson publishes nothing, looks nothing up, saves nothing of its own and writes nothing to her plan. */
   /* The stack job her page answers, as her plan has it: { label, by, today }, or null. */
   function siteJob() {
@@ -2506,7 +2586,7 @@
       btn('Now try it', 'data-bp="next"'), false, back, same);
   }
 
-  /* ---------- Module 42: her first inquiry ----------
+  /* ---------- Lesson 42: her first inquiry ----------
      Her plan already holds the policy question, the forms step, the privacy step for her email and her signature
      step. Their words are read from the guide. Where the policy stands is read from her plan, and so is where her
      business email lives. Her reply is made from her plan's name and her own name. The lesson sends nothing, picks
@@ -2557,10 +2637,10 @@
       btn('Now say it', 'data-bp="next"'), false, back, same);
   }
 
-  /* ---------- Module 43: her hello to a local business ----------
+  /* ---------- Lesson 43: her hello to a local business ----------
      Her plan has no step for meeting a local business, so these screens are the program's own. Her hello is made
-     from answers she already gave: who she is (Module 24's first line), her one line (Module 09) or the person she
-     is for (Module 08), her own name and her plan's name. The web address is the one in her plan. The plan's step
+     from answers she already gave: who she is (Lesson 24's first line), her one line (Lesson 09) or the person she
+     is for (Lesson 08), her own name and her plan's name. The web address is the one in her plan. The plan's step
      for the day she opens is read from the guide and shown as reading. The lesson sends nothing, picks nothing,
      saves nothing of its own and writes nothing to her plan. */
   /* Her hello as rows, [label, line]. */
@@ -2601,17 +2681,17 @@
       btn('Now say hello', 'data-bp="next"'), false, back);
   }
 
-  /* ---------- Module 44: one visit, start to finish ----------
+  /* ---------- Lesson 44: one visit, start to finish ----------
      Her plan already holds the rehearsal step, the test booking step and the step for her first day. Their words
      are read from the guide. The stops of the visit are challenges she met in earlier lessons, named as her path
-     names them, each with whether she did it. What brings people back is what she said in Modules 07 and 09, in
+     names them, each with whether she did it. What brings people back is what she said in Lessons 07 and 09, in
      the words those lessons keep. The lesson picks nothing, saves nothing of its own and writes nothing to her
      plan: the plan's own sheets do the saving. */
   /* One line for a challenge of an earlier lesson: a label, the challenge as her path names it, its module, and
-     whether she did it. A tick only when she did. Modules 44 and 45 show it. */
+     whether she did it. A tick only when she did. Lessons 44 and 45 show it. */
   function metRow(label, id, words) {
     var l = D.LESSONS[id], did = chalDone(id);
-    return '<div class="bp-ln' + (did ? '' : ' is-todo') + '"><span' + (did ? '>✓' : ' aria-hidden="true">') + '</span><p><b>' + label + '</b><small>' + D.moduleAt(l.n)[1] + '&nbsp;· Module&nbsp;' + pad(l.n) + '&nbsp;· ' + words[did ? 0 : 1] + '</small></p></div>';
+    return '<div class="bp-ln' + (did ? '' : ' is-todo') + '"><span' + (did ? '>✓' : ' aria-hidden="true">') + '</span><p><b>' + label + '</b><small>' + D.moduleAt(l.n)[1] + '&nbsp;· Lesson&nbsp;' + pad(l.n) + '&nbsp;· ' + words[did ? 0 : 1] + '</small></p></div>';
   }
   function visitmapStep(back) {
     var n = D.VISIT, st = stepOf(n.test) || {}, ask = asks(n.test).map(curl);
@@ -2638,10 +2718,10 @@
       btn('Now walk it', 'data-bp="next"'), false, back, same);
   }
 
-  /* ---------- Module 45: tell people before she opens ----------
+  /* ---------- Lesson 45: tell people before she opens ----------
      Her plan holds the step for the day she opens and the step for a quiet first day. Their words are read from
      the guide. The plan has no waitlist step, so the list is hers to keep: the app keeps none. Her introduction is
-     the first two rows of her hello from Module 43 (who she is, who she helps) and three short lines of ours. The
+     the first two rows of her hello from Lesson 43 (who she is, who she helps) and three short lines of ours. The
      places she can say it are challenges she met in earlier lessons, each with whether she did it. The lesson
      picks nothing, posts nothing, saves nothing of its own and writes nothing to her plan. */
   /* Her "opening soon" as rows, [label, line]. */
@@ -2676,12 +2756,12 @@
       btn('Now say it', 'data-bp="next"'), false, back, same);
   }
 
-  /* ---------- Module 46: her whole plan in one place ----------
+  /* ---------- Lesson 46: her whole plan in one place ----------
      The plan she presents is My Opening Binder, the one document the app already puts together from her plan. Its
      chapters, their lines, what is still to add, where each one stands and its closing note are the Binder's own,
      read word for word: the lesson counts nothing, totals nothing and calls nothing ready. What comes next is her
      plan's own next step and the plan's own steps before a first client, each opening the plan's own sheet. Her
-     spoken plan is the first two rows of her hello (Module 43), what her Binder says she opens with, and two short
+     spoken plan is the first two rows of her hello (Lesson 43), what her Binder says she opens with, and two short
      lines of ours. The lesson picks nothing, types nothing, saves nothing of its own and writes nothing to her plan. */
   /* Her Opening Binder, drawn the way My Suite draws it (MMConnected.binder, suite-binder.js). As on My Suite and
      Today, that call first lets the engine bring her inventory record up to date, so a chapter says here what it
@@ -2720,7 +2800,7 @@
       btn('Next', 'data-bp="next"'), false, back);
   }
   /* Her plan's own next step, and the card that shows it: the plan's own row when the step has a sheet, its title
-     when it has none. Module 47 shows the same card. */
+     when it has none. Lesson 47 shows the same card. */
   function planNext() { var nx = null; try { nx = H().guide().next || null; } catch (e) { nx = null; } return nx; }
   function nextCard(nx) {
     var n = D.BINDER;
@@ -2743,11 +2823,11 @@
       '<div class="bp-card fl-card">' + binderRows().map(function (r) { return scriptRow(r[0], r[1]); }).join('') + '</div>', btn('Now present it', 'data-bp="next"'), false, back);
   }
 
-  /* ---------- Module 47: graduation ----------
+  /* ---------- Lesson 47: graduation ----------
      What the 90 days were for is the founder's own six sentences, each beside the module that teaches it. A row is
      ticked only when her path shows that module finished: the lesson counts nothing and scores nothing, and
-     nothing has to be open, bought or signed. What comes next is her plan's own next step, in the card Module 46
-     shows. Her Day 1 lines are Module 01's, read back. Today's are her plan out loud (Module 46) down to what she
+     nothing has to be open, bought or signed. What comes next is her plan's own next step, in the card Lesson 46
+     shows. Her Day 1 lines are Lesson 01's, read back. Today's are her plan out loud (Lesson 46) down to what she
      opens with, then two short lines of ours. The lesson picks nothing, types nothing, saves nothing of its own
      and writes nothing to her plan. */
   /* One sentence and the module that teaches it. The tick is her path's own: that module is in her finished list. */
@@ -2781,14 +2861,14 @@
   }
 
   /* ---------- the confidence challenge: her words, a place to practice, and her own camera ---------- */
-  /* Her Day 1 lines (Module 01). Module 47 reads them back beside today's. */
+  /* Her Day 1 lines (Lesson 01). Lesson 47 reads them back beside today's. */
   function introLines() {
     var name = H().firstName();
     var roleLine = { Student: 'I’m still in school.', Esthetician: 'I’m an esthetician.', 'Registered nurse': 'I’m a registered nurse.', 'Nurse practitioner': 'I’m a nurse practitioner.', Injector: 'I’m an injector.', Physician: 'I’m a physician.', 'Physician assistant': 'I’m a physician assistant.' }[A('pro')] || 'I’m just getting started.';
     return [name ? 'Hi, I’m ' + name + '.' : 'Hi.', roleLine, 'One day I want my own business.', 'Today I’m starting.'];
   }
   /* A spoken challenge with steps of its own: [step one, step two, the line about privacy, the line once it is done].
-     Module 47 asks her to play her first recording only when her path shows she made one. */
+     Lesson 47 asks her to play her first recording only when her path shows she made one. */
   function ownHow() { return cur === 'grad' ? D.GRAD[chalDone('intro') ? 'how' : 'solo'] : null; }
   function challengeStep(back) {
     var l = D.LESSONS[cur], title = D.moduleAt(l.n)[1], photo = isPhoto(cur), clips = clipsOf(cur), done = chalDone(cur);
@@ -2811,7 +2891,7 @@
       photo ? [] : (draft || (draft = make())).lines;
     chalMode = done ? S().chal[cur].m : photo ? 'photo' : clips ? 'video' : cur === 'hooks' ? 'voice' : D.VOICE.indexOf(cur) >= 0 || A('cam') === 'I’d rather not' ? 'voice' : 'video';
     tick = 0;
-    page(backBar() + '<p class="bp-k">Confidence challenge ' + l.n + ' of ' + D.TOTAL + '</p><h1>' + title + '</h1><p class="bp-m">' + D.HOW[cur] + (cur === 'self' ? ' Your path comes back to it in Module ' + pad(fear[2]) + '.' : '') + '</p>' +
+    page(backBar() + '<p class="bp-k">Confidence challenge ' + l.n + ' of ' + D.TOTAL + '</p><h1>' + title + '</h1><p class="bp-m">' + D.HOW[cur] + (cur === 'self' ? ' Your path comes back to it in Lesson ' + pad(fear[2]) + '.' : '') + '</p>' +
       (photo || clips || cur === 'hooks' ? '' : '<div class="bp-tabs fl-segments" id="bp-modes">' + [['video', 'On camera'], ['voice', 'Voice only']].map(function (v) { return '<button type="button" data-bp="chal-mode" data-id="' + v[0] + '" aria-pressed="' + (chalMode === v[0]) + '">' + v[1] + '</button>'; }).join('') + '</div>') +
       '<div class="bp-phone is-me" id="bp-frame"><div class="bp-ticks">' + lines.map(function (_, k) { return '<i class="' + (k ? '' : 'is-on') + '"></i>'; }).join('') + '</div><div id="bp-mid">' + midArt(doing ? doing[5] : isMake(cur) ? 'design' : clips ? 'photo' : chalMode) + '</div><div class="bp-cp" id="bp-cp" aria-live="polite">' + esc(lines[0] || '') + '</div></div>' +
       '<ol class="bp-how"><li>' + (doing ? doing[1] : isMake(cur) ? 'Open Canva, or any design tool.' : photo ? 'Open your phone’s camera.' : clips ? 'See your three clips here.' : own ? own[0] : 'Practice your lines here, once.') + '</li><li>' + (doing ? doing[2] : isMake(cur) ? 'Make one square with your colors and your lettering. Save it to your phone.' : photo ? 'Take the photo. Keep it.' : clips ? 'Film each one with your phone’s own camera. Keep them.' : own ? own[1].replace('{tool}', function () { return '<span id="bp-tool">' + toolWord(chalMode) + '</span>'; }) : 'Record it with your phone’s own ' + '<span id="bp-tool">' + toolWord(chalMode) + '</span>. Keep it.') + '</li><li>Come back and tap I did it.</li></ol>' +
@@ -2848,18 +2928,69 @@
 
   /* ---------- a module is finished ---------- */
   function finish() {
-    var s = S(), l = D.LESSONS[cur], first = cur === 'intro';
+    var s = S(), l = D.LESSONS[cur], first = cur === 'intro', m = modOf(l.n), had = !!m && modDone(m);
     savePost();
     if (s.done.indexOf(cur) < 0) s.done.push(cur);
-    var nx = nextLesson(); openPhase = nx ? D.phaseOf(D.LESSONS[nx].n) : phaseOpen(); keep();
+    var nx = nextLesson(); openMod = null; keep();
+    wonNow = m && m.n <= 12 && !had && modDone(m) ? m.n : 0;   // this lesson finished its module: its candle comes next
     segs(1, 1);
-    page('<div class="bp-finish"><img src="/images/ember/default.svg" alt="" width="130" height="130"><p class="bp-k">Module ' + pad(l.n) + ' of ' + D.TOTAL + '</p><h1>' + D.DONE[cur] + '</h1><p>' + (chalDone(cur) ? 'Your challenge is done.' + (D.DOING[cur] ? '' : ' Keep that file safe.') : 'Your challenge waits for you. No rush.') + '</p></div>',
-      btn(first ? 'See my first module' : nx ? 'What’s next' : 'See My Path', 'data-bp="leave" data-id="' + (first || nx ? 'ready' : 'path') + '"') + (first ? '' : link('See My Business', 'data-bp="leave" data-id="business"')), true);
+    page('<div class="bp-finish"><img src="/images/ember/default.svg" alt="" width="130" height="130"><p class="bp-k">Lesson ' + pad(l.n) + ' of ' + D.TOTAL + '</p><h1>' + D.DONE[cur] + '</h1><p>' + (chalDone(cur) ? 'Your challenge is done.' + (D.DOING[cur] ? '' : ' Keep that file safe.') : 'Your challenge waits for you. No rush.') + '</p></div>',
+      btn(first ? 'See my first lesson' : nx ? 'What’s next' : 'See My Path', wonNow ? 'data-bp="won"' : 'data-bp="leave" data-id="' + (first || nx ? 'ready' : 'path') + '"') + (first ? '' : link('See My Business', 'data-bp="leave" data-id="business"')), true);
+  }
+
+  /* ---------- a module's milestone, and its candle (Build 347) ---------- */
+  var msAt = 2, msAsk = false, msWas = false;
+  /* The layer's name for a screen reader, when one layer moves from a lesson to a module's screen. */
+  function retag(text) { var p = layer && layer.querySelector('.c-panel'); if (p) p.setAttribute('aria-label', text); }
+  /* Module 2: where could she start? Three ideas, one question for the owner. Nothing here touches her plan's
+     own room decision. same: redraw where it stands (a tap on an option). */
+  function modMile(n, same) {
+    var m = mod(n);
+    if (!alive()) open('Module ' + pad(n)); else retag('Module ' + pad(n));
+    if (!same) { msAt = roomIdea(); msAsk = false; msWas = msSaved(m); }
+    cur = 'ms'; segs(0, 0);
+    page(backBar() + rail(n) + '<p class="bp-k bp-ms-k"><span>Module ' + n + ' of 12</span><span>' + lit().length + ' done</span></p>' +
+      '<h1>Where could <em>you start?</em></h1><p class="bp-m">Pick an idea to explore. You can change it later.</p>' +
+      D.START.opts.map(function (o, j) { return '<button type="button" class="bp-opt is-idea" data-bp="ms-pick" data-id="' + j + '" aria-pressed="' + (j === msAt) + '"><b>' + o[0] + '</b><small>' + o[1] + '</small></button>'; }).join('') +
+      '<div class="bp-card fl-card bp-ask"><p class="bp-k">Your question for the owner</p>' +
+      (msAsk ? '<input class="bp-input" id="bp-ownerq" type="text" maxlength="' + D.START.max + '" value="' + esc(ownerQ(msAt)) + '" aria-label="Your question for the owner"><p class="bp-m">Your own words stay on this device.</p>'
+        : '<p class="bp-ask-q">“' + esc(ownerQ(msAt)) + '”</p><button type="button" class="bp-link" data-bp="ms-ask">Change my question</button>') + '</div>',
+      btn(msWas ? 'Save my changes' : msAt === 2 ? 'Save both to compare →' : 'Save my starting point →', 'data-bp="ms-save"') +
+      link(msWas ? 'Keep it as it was' : 'Save for later', 'data-bp="' + (msWas ? 'ms-keep' : 'ms-later') + '"'), false, false, same);
+  }
+  /* The candle screen. how: 'new' the module was just finished, 'edit' she changed a saved result, 'view' she
+     opened saved work. Only 'new' glows; the candle itself is read from her saved work, never counted here. */
+  function won(n, how) {
+    var m = mod(n), r = result(m), nx = upNext(), count = lit().length;
+    if (!alive()) open('Module ' + pad(n)); else retag('Module ' + pad(n));
+    cur = 'won'; segs(0, 0);
+    page('<div class="bp-won' + (how === 'new' ? ' is-new' : '') + '">' + rail(0) +
+      '<p class="bp-k">' + (how === 'view' ? 'Saved work' : how === 'edit' ? 'Changes saved' : 'Module ' + pad(n) + ' complete') + '</p>' +
+      '<div class="bp-won-art"><i aria-hidden="true"></i><img src="/images/vision-candle.webp" alt="" width="640" height="480"></div>' +
+      '<h1>' + headline(m) + '</h1>' +
+      '<div class="bp-won-card"><p class="bp-k"><span>My Business / ' + esc(modTitle(m)) + '</span><span aria-hidden="true">✓</span></p><h3>' + esc(r[0]) + '</h3><p>' + esc(r[1]) + '</p>' +
+      '<button type="button" class="bp-won-edit" data-bp="' + (m.made ? 'ms' : 'mod-open') + '" data-id="' + n + '">' + (m.made ? 'Review or edit' : 'See its lessons') + ' ›</button></div>' +
+      '<p class="bp-won-after"><b>' + count + ' of 12 modules done</b>' + (nx.n === 13 ? 'Next, check what’s left before opening.' : 'Up next · ' + esc(nx.made ? nx.task : nx.name)) + '</p></div>',
+      btn((nx.n === 13 ? 'Review my opening plan' : (modBegun(nx) ? 'Resume module ' : 'Start module ') + nx.n) + ' →', 'data-bp="mod-go" data-id="' + nx.n + '"') +
+      link(how === 'view' ? 'Back to My Path' : 'Pause here · See My Path', 'data-bp="leave" data-id="path"'), true);
+  }
+  /* Start a module, or pick it up: its milestone when that screen is built, else its next lesson. */
+  function modGo(n) {
+    var m = mod(n), left = modLeft(m);
+    if (m.made && !msSaved(m)) return modMile(n);
+    if (left.length) {
+      if (left[0] === 'intro' && !S().startedOn) { if (alive()) return H().closeThen(layer, function () { startQuestions(0); }); return startQuestions(0); }
+      if (alive()) retag('Lesson ' + pad(D.LESSONS[left[0]].n));
+      return lesson(left[0], alive());
+    }
+    if (m.made) return won(n, 'view');
+    listOpen = true; openMod = n;
+    if (alive()) closeTo('path'); else H().refresh();
   }
   function coach(k) {
     var p = D.PHASES[k], made = S().done.filter(function (id) { return D.phaseOf(D.LESSONS[id].n) === k; });
-    H().openSheet('Coaching checkpoint', '<div class="bp-sheet"><p class="bp-k">End of phase ' + (k + 1) + ' · With coaching</p><h2>Your coaching checkpoint</h2><p>' + p.cp + '</p>' +
-      '<div class="bp-card fl-card"><h3>What you could bring</h3>' + (made.length ? made.map(function (id) { return '<div class="bp-ln"><span>✓</span><p>' + D.MADE[id] + '</p></div>'; }).join('') : '<p class="bp-m">Finish a module in this phase and it shows up here.</p>') + '</div>' +
+    H().openSheet('Coaching checkpoint', '<div class="bp-sheet"><p class="bp-k">With coaching</p><h2>Your coaching checkpoint</h2><p>' + p.cp + '</p>' +
+      '<div class="bp-card fl-card"><h3>What you could bring</h3>' + (made.length ? made.map(function (id) { return '<div class="bp-ln"><span>✓</span><p>' + D.MADE[id] + '</p></div>'; }).join('') : '<p class="bp-m">Finish a lesson and what you made shows up here.</p>') + '</div>' +
       '<div class="bp-card fl-card"><b>Always private</b><p class="bp-m">Nothing in this app is sent to Luis. You choose what to show on the call.</p></div>' +
       '<a class="bp-btn fl-primary" href="/pricing">See coaching with Luis</a></div>');
   }
@@ -2876,7 +3007,18 @@
     start: function () { startQuestions(0); },
     checkin: function (b) { startQuestions(+b.dataset.id); },
     lesson: function (b) { var id = b.dataset.id; if (id === 'intro' && !S().startedOn) return startQuestions(0); lesson(id, false); },
-    phase: function (b) { var k = +b.dataset.id; openPhase = phaseOpen() === k ? -1 : k; H().refresh(); },
+    mods: function () { listOpen = !listOpen; H().refresh(); },
+    mod: function (b) { var n = +b.dataset.id; openMod = modOpen() === n ? 0 : n; H().refresh(); },
+    'mod-go': function (b) { modGo(+b.dataset.id); },
+    'mod-open': function (b) { listOpen = true; openMod = +b.dataset.id; if (alive()) closeTo('path'); else H().refresh(); },
+    ms: function (b) { modMile(+b.dataset.id); },
+    saved: function (b) { won(+b.dataset.id, 'view'); },
+    won: function () { var n = wonNow; wonNow = 0; if (n) won(n, 'new'); else closeTo('ready'); },
+    'ms-pick': function (b) { msAt = +b.dataset.id; modMile(2, true); },
+    'ms-ask': function () { msAsk = true; modMile(2, true); var i = q('#bp-ownerq'); if (i) i.focus(); },
+    'ms-later': function () { S().ans.startd = D.PICKS.startd[msAt]; keep(); closeTo('path'); },
+    'ms-keep': function () { won(2, 'view'); },
+    'ms-save': function () { var s = S(), was = msWas; s.ans.start = D.PICKS.start[msAt]; delete s.ans.startd; keep(); won(2, was ? 'edit' : 'new'); },
     coach: function (b) { coach(+b.dataset.id); },
     'open-post': function (b) { cur = b.dataset.id; draft = JSON.parse(JSON.stringify(postOf(cur))); tone = draft.tone || tone; aud = draft.aud || aud; viewAs = 'car'; tick = 0; reopened = true; shelfCache = null; open('My Content'); segs(1, 1); postStep(); },
     answer: function (b) {
@@ -2897,14 +3039,14 @@
       b.setAttribute('aria-pressed', at < 0);
       var go = q('#bp-many'); if (go) go.disabled = !list.length;
     },
-    /* Module 06: the kind of space she leans toward goes into her plan's own decision. */
+    /* Lesson 06: the kind of space she leans toward goes into her plan's own decision. */
     lean: function (b) {
       var h = H(), id = b.dataset.id, home = id === 'home';
       if (!h.canWrite()) return;
       h.change(function (plan) { return h.G.choose(plan, h.knowledge, D.SPACE.id, home ? 'other' : id, h.today(), home ? D.SPACE.home.label : ''); }, true);
       draft = null; sideStep(false, true);
     },
-    /* Module 10: the look she leans toward goes into her plan's own decision, the one the Branding screen asks. */
+    /* Lesson 10: the look she leans toward goes into her plan's own decision, the one the Branding screen asks. */
     feel: function (b) {
       var h = H(), id = b.dataset.id;
       if (!h.canWrite()) return;
@@ -2919,7 +3061,7 @@
       });
     },
     'copy-line': function () { var m = messageOf(); copy(m.line + ' ' + m.diff[1], 'Line copied'); },
-    /* Module 11: a start she taps goes in the first empty box. */
+    /* Lesson 11: a start she taps goes in the first empty box. */
     'name-start': function (b) {
       var a = S().ans, k = NAME_KEYS.find(function (x) { return !tidy(a[x]); });
       if (!k) return H().toast('Three is plenty. Clear one to try another.');
@@ -2927,7 +3069,7 @@
       var box = q('[data-bp-n="' + k + '"]'), named = q('#bp-named'); if (box) box.value = a[k]; if (named) named.disabled = false;
     },
     'name-at': function (b) { nameAt = +b.dataset.id; tryStep(false, true); },
-    /* Module 11: her working name goes in her plan's own practice name, the one My Menu shows. */
+    /* Lesson 11: her working name goes in her plan's own practice name, the one My Menu shows. */
     'name-use': function () {
       var h = H(), name = myNames()[nameAt];
       if (!name || !h.canWrite()) return;
@@ -2935,7 +3077,7 @@
       h.change(function (plan) { return h.G.setBlank(plan, h.knowledge, D.NAME.blank, name); }, true);
       draft = null; tryStep(false, true);
     },
-    /* Module 12: an address idea opens the app's own web address sheet with it typed in. That sheet saves it. */
+    /* Lesson 12: an address idea opens the app's own web address sheet with it typed in. That sheet saves it. */
     'web-try': function (b) {
       var h = H(), was = webCan() ? h.domainDraft() : null;
       if (!webCan()) return;
@@ -2945,7 +3087,7 @@
     },
     'web-open': function () { flush(); if (webCan()) openPlanSheet(isDone(D.WEB.pick) && !isDone(D.WEB.buy) ? D.WEB.buy : D.WEB.pick); },
     'copy-idea': function (b) { copy(b.dataset.val, 'Copied'); },
-    /* Module 13: the email she uses today is her plan's own question; where her business email lives is her plan's own decision. */
+    /* Lesson 13: the email she uses today is her plan's own question; where her business email lives is her plan's own decision. */
     'mail-today': function (b) { var h = H(); if (!h.canWrite()) return; h.change(function (plan) { return h.G.setBlank(plan, h.knowledge, D.MAIL.blank, b.dataset.val); }, true); mailStep(false, true); },
     'mail-skip': function () { skipAsk = true; mailStep(false, true); },
     'mail-pick': function (b) {
@@ -2956,7 +3098,7 @@
     },
     'plan-step': function (b) { flush(); if (planCan(b.dataset.id)) openPlanSheet(b.dataset.id); },
     'copy-sign': function () { copy(signature().join('\n'), 'Signature copied'); },
-    /* Module 14: her kit and her first design. */
+    /* Lesson 14: her kit and her first design. */
     'copy-code': function (b) { copy(b.dataset.val, 'Copied ' + b.dataset.val); },
     'kit-looks': function () { kitLooks = true; kitStep(false, true); },
     'design-at': function (b) { designAt = Number(b.dataset.id) ? 1 : 0; designStep(false, true); },
@@ -2968,12 +3110,12 @@
         H().saveFile(blob, 'image/png', mark ? 'my-profile-picture.png' : 'my-first-design.png'); madeFile = true; foot(designFoot()); H().toast(mark ? 'Your profile picture is saved.' : 'Your design is saved as a picture.');
       });
     },
-    /* Module 16: her ideas, one pillar at a time, and all 20 as words to keep. */
+    /* Lesson 16: her ideas, one pillar at a time, and all 20 as words to keep. */
     'idea-at': function (b) { ideaAt = +b.dataset.id; twentyStep(false, true); },
     'copy-ideas': function () { copy(ideasText(), 'Your 20 ideas are copied'); },
     eye: function (b) { eyes[+b.dataset.id] = +b.dataset.val; eyeStep(false, true); },
     'copy-deck': function () { copy(deckText(), 'Your slides are copied'); },
-    /* Module 19: one second off a clip, or back on. Her seconds are picks. */
+    /* Lesson 19: one second off a clip, or back on. Her seconds are picks. */
     trim: function (b) {
       var k = +b.dataset.id, d = +b.dataset.val, v = String(cutsOf()[k] + d);
       if (D.REEL.secs.indexOf(v) < 0) return;
@@ -2990,7 +3132,7 @@
       run(cutLines(), end, cutsOf().map(function (v) { return v * 4; }));
     },
     'copy-cut': function () { copy(cutText(), 'Your cut list is copied'); },
-    /* Module 20: how she closes. A pick, drawn again where she stands. */
+    /* Lesson 20: how she closes. A pick, drawn again where she stands. */
     closer: function (b) {
       var v = b.dataset.val; if (D.PICKS.closer.indexOf(v) < 0) return;
       S().ans.closer = v; keep(); shortStep(false, true);
@@ -2998,7 +3140,7 @@
     },
     'copy-vo': function () { copy(voText(), 'Your script is copied'); },
     'copy-capt': function () { copy(capText(), 'Your caption is copied'); },
-    /* Module 21: which of her strengths she says. A pick, drawn again where she stands. */
+    /* Lesson 21: which of her strengths she says. A pick, drawn again where she stands. */
     bring: function (b) {
       var v = b.dataset.val; if (D.TALK.bring.indexOf(v) < 0) return;
       S().ans.bring = v; keep(); say20Step(false, true);
@@ -3013,7 +3155,7 @@
       run(D.TALK.warm.map(function (x) { return x[0]; }), end, D.TALK.warm.map(function (x) { return x[1] * 4; }));
     },
     'copy-talk': function () { copy(talkLines().join('\n'), 'Your script is copied'); },
-    /* Module 22: the day she starts. A pick, drawn again where she stands. */
+    /* Lesson 22: the day she starts. A pick, drawn again where she stands. */
     wstart: function (b) {
       var v = b.dataset.val; if (D.DAYS.indexOf(v) < 0) return;
       S().ans.wstart = v; keep(); myweekStep(false, true);
@@ -3021,15 +3163,15 @@
     },
     'copy-week': function () { copy(weekText(), 'Your week is copied'); },
     'week-file': function () { H().saveFile(weekFile(), 'text/calendar', 'my-post-days.ics'); H().toast('Open the file to add it to your calendar.'); },
-    /* Module 24: her message, on her own phone. */
+    /* Lesson 24: her message, on her own phone. */
     'copy-rep': function () { copy(repText(), 'Your message is copied'); },
-    /* Module 25: when she will look again. A pick, drawn again where she stands. */
+    /* Lesson 25: when she will look again. A pick, drawn again where she stands. */
     again: function (b) {
       var v = b.dataset.val; if (!row(D.GEAR.again, v)) return;
       S().ans.again = v; keep(); gearsayStep(false, true);
       var same = q('[data-bp="again"][data-val="' + v + '"]'); if (same) same.focus({ preventScroll: true });
     },
-    /* Module 31: who helps her set up the business goes into her plan's own decision. A question that no longer fits is let go. */
+    /* Lesson 31: who helps her set up the business goes into her plan's own decision. A question that no longer fits is let go. */
     'reg-pick': function (b) {
       var h = H(), id = b.dataset.id;
       if (!h.canWrite()) return;
@@ -3037,25 +3179,25 @@
       var ok = regAsks(); setMany('aq', many('aq').filter(function (x) { return ok.indexOf(x) >= 0; })); keep();
       draft = null; reghelpStep(false, true);
     },
-    /* Module 37: how she will furnish the room, kept in her plan's own decision. */
+    /* Lesson 37: how she will furnish the room, kept in her plan's own decision. */
     'room-pick': function (b) {
       var h = H(), id = b.dataset.id;
       if (!h.canWrite()) return;
       h.change(function (plan) { return h.G.choose(plan, h.knowledge, D.DRAW.id, id, h.today()); }, true);
       drawbuyStep(false, true);
     },
-    /* Module 39: her booking tool, kept in her plan's own decision. */
+    /* Lesson 39: her booking tool, kept in her plan's own decision. */
     'book-pick': function (b) {
       var h = H(), id = b.dataset.id;
       if (!h.canWrite()) return;
       h.change(function (plan) { return h.G.choose(plan, h.knowledge, D.BOOK.id, id, h.today()); }, true);
       bookpickStep(false, true);
     },
-    /* Module 33: her questions for the bank, on her own phone. */
+    /* Lesson 33: her questions for the bank, on her own phone. */
     'copy-bank': function () { copy(bankText(), 'Your questions are copied'); },
-    /* Module 34: her quote request, on her own phone. */
+    /* Lesson 34: her quote request, on her own phone. */
     'copy-ins': function () { copy(insText(), 'Your request is copied'); },
-    /* Module 15: her profile. Her own bio is kept only when she rewrites it. Her picture is drawn here, on her device. */
+    /* Lesson 15: her profile. Her own bio is kept only when she rewrites it. Her picture is drawn here, on her device. */
     'bio-fresh': function () { delete S().ans.bio; keep(); bioStep(false, true); },
     'copy-bio': function () { copy(bioOf(), 'Bio copied'); },
     'face-save': function () {
@@ -3143,7 +3285,8 @@
         var pt = t.value.slice(0, D.TEACH.max), go = q('#bp-pts');
         if (pt.trim()) s.ans['pt' + t.dataset.bpPt] = pt; else delete s.ans['pt' + t.dataset.bpPt];
         keep(true); if (go) go.disabled = !pointsOf().length;
-      } else if (t.id === 'bp-det') { s.ans.det = t.value; keep(true); }
+      } else if (t.id === 'bp-ownerq') { var asked = t.value.slice(0, D.START.max); if (asked.trim() && asked.trim() !== D.START.opts[msAt][2]) s.ans.ownerq = asked; else delete s.ans.ownerq; keep(true); }
+      else if (t.id === 'bp-det') { s.ans.det = t.value; keep(true); }
       else if (t.id === 'bp-clock') { s.ans.clock = t.value; keep(true); }
       else if (t.id === 'bp-mail') { s.ans.mail = t.value; keep(true); var m = q('#bp-mailto'); if (m) m.href = mailto(); }
       else if (t.id === 'bp-cap' && draft) { draft.cap = t.value; if (reopened) savePost(true); }

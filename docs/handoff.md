@@ -6331,3 +6331,59 @@ For a `question` post the gate also refuses an app demo, a link to the app, and 
 **Not in this build.** The comment box that asks for an email (next, its own build). A share picture for each post, and videos inside posts. The three series from the content plan: only "next" is built so far.
 
 **For Luis to decide.** Which TikTok goes on the blog. OpusClip posts to `@medspa_milestone` ("Lu Puello | Aesthetics Coach", 1 video). Buffer posts to `@medspa.milestone` ("Medspa Milestone", 59 videos). The icon follows OpusClip, as he said. It is one line to change.
+
+## Build 347 · Claude: the Companion's 12 modules, My Path, and the candle screens (Module 2 first)
+
+**Why.** Luis, 2026-12-29, with the approved Companion package in Drive: "I've approved the new Companion experience. Read the Start Here document. Preserve our 47 lessons, organize them into 12 flexible modules, and implement the candle celebrations and My Path experience. Keep everything intuitive and personalized. Test site first." Start Here says: "Start with Module 2 ... Light one candle. Let her pause on My Path or keep going. Saving this comparison leaves her room decision open."
+
+**What I read.** The Start Here doc, the walkthrough (`Before-Youre-Ready-Milestones.html`), the preview picture and the curriculum PDF. **Not read:** `Before-Youre-Ready-Milestones-Claude.zip` (11.3 MB). The Drive connector stops at 10 MB and the file is not on Luis's computer. ChatGPT: if it holds anything the walkthrough does not (the per-screen instructions for the other 11), please put it in the folder unzipped, or under 10 MB.
+
+**The 47 are lessons now.** Luis's word. Every screen that said "Module 23" says "Lesson 23"; "module" now means one of the 12. Same ids, same numbers, same saved work.
+
+**The map** (`MODULES` in `public/companion/program-data.js`, from page 16 of the PDF, "Where the 47 topics went"):
+
+| Module | Lessons |
+| --- | --- |
+| 1 Discover yourself | 01 to 04 |
+| 2 Define your business | 05, 06, 07 |
+| 3 Build your brand | 08, 09, 10, 11, 14 |
+| 4 Establish your presence | 12, 13, 15 |
+| 5 Find your voice | 16 to 22 |
+| 6 Design your services | 23 to 26 |
+| 7 Know your numbers | 27 to 30 |
+| 8 Make it official | 31 to 34 |
+| 9 Find your space | 35, 36 |
+| 10 Build your suite | 37, 38 |
+| 11 Get ready for clients | 39, 40, 41, 42, 44 |
+| 12 Prepare to launch | 43, 45, 46 |
+| Days 85 to 90, Your milestone | 47 |
+
+Each row also carries `task`, `cue` and `keep` (the walkthrough's task, its line, and its My Business folder).
+
+**The candle rule.** A candle is never counted or stored. It is read from her saved work every time (`modDone` in `program.js`), so the same result saved twice is still one candle.
+
+- A module with its own milestone screen (`made: true`; today only Module 2) is done when that milestone is saved.
+- **My stand-in, for ChatGPT and Luis to confirm:** until a module has its own screen, it is done when every lesson in it that can be played is done. This is so the 12 candles work today. As each milestone screen is built, set `made` and that module moves to the first rule.
+- Module 7 has no lesson built (27 to 30) and no screen, so it says "On the way" and Up next skips it.
+- The review (Days 85 to 90) has no candle. A candle marks a saved deliverable; it says nothing about being ready to open.
+
+**Module 2, "Where could you start?".** Three ideas, the walkthrough's words. A question for the owner follows her tap; she can write her own. "Save both to compare" or "Save my starting point" lights the candle; "Save for later" keeps her tap, lights nothing, and shows on My Path and My Business as "Saved for later". Opening it again offers "Save my changes" and "Keep it as it was".
+
+**No new saved fields.** Nothing was added to `engine/parts/program.js`. Her tap is a pick, `start` (0, 1 or 2), or `startd` while it is set aside; her own question is a word, `ownerq`, which stays on her device like every other word. `done` is still lessons only. The screen never calls `G.choose`: her plan's own room decision (`dec:space-type`) is untouched, and a test holds that.
+
+**The screens.**
+
+- **Today:** the next-lesson card as before; the line above it now reads "Day N · Module M of 12 · name"; under it a small card for the module she is in, with a 12-piece rail.
+- **My Path:** "N of 12 done", "N candles lit", 12 flames, the plum "Up next" card, "What you've saved", then "See all 12 modules". The list opens one module at a time: its milestone row (if built), its lessons, and its coaching checkpoint (after Modules 2, 4, 5, 7, 10 and the review). The Day 30, 60 and 90 check-ins sit after Modules 4, 8 and the review. My confidence and the ladder stay at the foot.
+- **The candle screen:** "Module NN complete", the candle, the saved result, "Review or edit", "N of 12 modules done", "Up next", then "Start module N" and "Pause here · See My Path". It glows once, and not at all for reduced motion. The candle picture is the app's own `/images/vision-candle.webp`.
+- **My Business:** "What you've saved", newest first, above My Content.
+
+**Words that are my stand-ins, for ChatGPT to reword** (all in `program.js`): "You finished <module name>." (the headline when a candle lights from lessons), "N lessons done", "See its lessons", "Save this to light its candle.", "Finish them to light its candle.", "Its candle is lit.", "Nothing is locked. Open any lesson, in any order.", "Change my question", "Your own words stay on this device.", "Save my changes", "Keep it as it was", "Hide the 12 modules", "Saved for later. Pick up where you stopped.", "On the way".
+
+**To build the next milestone screen:** set `made: true` on its row in `MODULES`, add its saved test to `msSaved` and `msDraft`, its screen beside `modMile`, and its result to `result` and `headline`. Taps go in `picks` under a new key; typed words go in `words`.
+
+**Two bugs caught before release, and the guard.** My first names for two helpers, `startAt` and `milestone`, already existed further down `program.js` (lesson 22's week and the "what you made" line), and a third, `ideaAt`, was a value another screen keeps. In JavaScript the later one silently wins, so Module 2 opened on the wrong option and two older screens would have broken. They are `roomIdea` and `modMile` now, and a new test fails if any helper in `program.js` is declared twice or shares a name with a kept value.
+
+**Checked.** 8 new unit tests (`tests/companion-modules-347.test.mjs`), 1,293 in all. A new browser walk (`tests/browser/companion-modules-347.cjs`) at 320, 375 and 1280 px: set aside, come back, her own question, save, candle, pause, reload, edit without a second candle, a candle from lessons, My Business, Start module 3, Today. All 34 parts of `tests/browser/program-303.cjs` pass; that walk now opens a lesson's module before it taps the lesson, and reads rows across modules. `tests/browser/today-final.cjs` fails the same way on the tree before this build ("every block is on the page"); it is an old walk of an older Today and I left it alone.
+
+**Not in this build.** The other 11 milestone screens (schedule, brand, bio, first post, one service, rent check, paperwork, two rooms, layout, booking test, posts, opening review). Today still walks lessons in number order, so after Lesson 11 it shows 12 while Module 3 still holds 14. Modules 6 and 7's screens touch Money, which is frozen: they need Luis's word first.

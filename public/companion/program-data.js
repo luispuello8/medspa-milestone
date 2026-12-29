@@ -46,7 +46,7 @@
       m: [['Choosing booking software', 'Create a practice booking page'], ['POS systems and accepting payments', 'Practice a checkout experience'], ['Websites and local search visibility', 'Create a simple landing page'], ['Policies, forms and client communication', 'Practice answering an inquiry'], ['Client acquisition and relationship building', 'Introduce yourself to a local business'], ['Client experience and retention', 'Rehearse your customer journey'], ['Prelaunch marketing and waitlists', 'Record your business introduction'], ['Opening readiness and next steps', 'Present your business plan'], ['Graduation and personal reflection', 'Compare your first video with today’s']] }
   ];
 
-  /* Module 01, her starting point: one question for each of the ten areas in the curriculum's assessment.
+  /* Lesson 01, her starting point: one question for each of the ten areas in the curriculum's assessment.
      [key, area, question, options]. `plan` on a question names what her plan may already hold, so she is never asked twice
      (program.js reads it): 'role', 'budget' or 'date'. */
   var QUESTIONS = [
@@ -64,9 +64,9 @@
 
   /* What her answers change. Each line is only what the app really does today. */
   var PLAN = {
-    time: { 'About 5 minutes a day': ['Small steps', 'Do one step, then stop. Your answers are kept.'], 'About 30 minutes a week': ['A steady pace', 'One module a sitting is plenty.'], 'A few hours a week': ['Room to go deeper', 'Nothing is locked. Do more when you feel like it.'] },
+    time: { 'About 5 minutes a day': ['Small steps', 'Do one step, then stop. Your answers are kept.'], 'About 30 minutes a week': ['A steady pace', 'One lesson a sitting is plenty.'], 'A few hours a week': ['Room to go deeper', 'Nothing is locked. Do more when you feel like it.'] },
     cam: { 'Fine': ['Challenges on video', 'You’re okay on camera, so we start there.'], 'Nervous, but I’ll try': ['Private challenges first', 'Nobody sees them but you.'], 'I’d rather not': ['Your voice first', 'No face until you want to.'] },
-    learn: { 'Show me an example': ['Examples first', 'When there’s an example, you see it before your turn.'], 'Let me read it': ['Short reading', 'Each step is a few plain lines.'], 'Walk me through it': ['One step at a time', 'Every module walks you through it.'] },
+    learn: { 'Show me an example': ['Examples first', 'When there’s an example, you see it before your turn.'], 'Let me read it': ['Short reading', 'Each step is a few plain lines.'], 'Walk me through it': ['One step at a time', 'Every lesson walks you through it.'] },
     fear: { 'Being judged': ['Nothing is public', 'Unless you choose to post it.'], 'Failing': ['You can’t fail this', 'You only move forward.'], 'It not being perfect': ['Done beats perfect', 'We’ll remind you.'], 'Money': ['Know what can wait', 'So you don’t spend too soon.'] }
   };
 
@@ -88,7 +88,7 @@
     inbox: { n: 13, t: 'Give your business its own inbox', m: 6, img: '/images/items/storage.webp', get: 'Your business email picked, an address and a signature to copy, and the steps that lock it up', hook: 'Your business needs its own inbox.', sub: 'Pick where it lives. Then lock the door behind you.', video: '' },
     kit: { n: 14, t: 'Build your brand kit', m: 7, img: '/images/candle-01/illustrations/education.webp', get: 'Your colors with their codes, your lettering, and your first design as a picture', hook: 'A few colors and two fonts. That’s a brand.', sub: 'We’ll put yours in one place. Then we make your first design.', video: '' },
     social: { n: 15, t: 'Set up your profile', m: 6, img: '/images/ember/welcome-staircase.webp', get: 'Your profile, ready to paste: your name, your handle, your bio and your picture', hook: 'Your profile is your front door.', sub: 'You already made every part of it. We’ll put it together.', video: '' },
-    pillars: { n: 16, t: 'Find your content pillars', m: 7, img: '/images/hero-message-scene.webp', get: 'Your four content pillars, and 20 ideas written from your own answers', hook: 'You already know what to post.', sub: 'You said it in your first modules. We sorted it into four pillars and 20 ideas.', video: '' },
+    pillars: { n: 16, t: 'Find your content pillars', m: 7, img: '/images/hero-message-scene.webp', get: 'Your four content pillars, and 20 ideas written from your own answers', hook: 'You already know what to post.', sub: 'You said it in your first lessons. We sorted it into four pillars and 20 ideas.', video: '' },
     light: { n: 17, t: 'Use the light you have', m: 6, img: '/images/candle-01/illustrations/serum.webp', get: 'An eye for light and framing, and your first three clips planned', hook: 'Good light is free.', sub: 'A window and your phone are enough. First, train your eye.', video: '' },
     teach: { n: 18, t: 'Teach one small thing', m: 8, img: '/images/candle-01/illustrations/education.webp', get: 'Your first carousel, written in your own words and shown in your colors', hook: 'You know things people wish they knew.', sub: 'Pick one small thing. We’ll shape it into slides.', video: '' },
     reel: { n: 19, t: 'Cut your first Reel', m: 7, img: '/images/candle-01/illustrations/kit.webp', get: 'Your first Reel planned: three clips, ten seconds and your words on top', hook: 'Ten seconds is enough.', sub: 'Three short clips, with your words on top. We’ll plan the cut.', video: '' },
@@ -214,7 +214,7 @@
   /* What each finished module is called on a coaching checkpoint and in My Content. */
   var MADE = { intro: 'My private introduction', why: 'My why, in words', self: 'My strengths, and my first small step', model: 'The kind of space I picture', market: 'My market card', client: 'My client card', story: 'My one line and my founder story', board: 'My vision board', name: 'My name ideas', web: 'My web address and handle ideas', inbox: 'My business email and my lock-up steps', kit: 'My brand kit and my first design', social: 'My profile: my name, my handle and my bio', pillars: 'My four pillars and my 20 content ideas', light: 'My first three clips, in good light', teach: 'My first carousel, in my own words', reel: 'My first Reel, planned to the second', hooks: 'My hook, my short script and my caption', talk: 'My 20 seconds, to one person', week: 'My first week of posts, on my days', reps: 'My first message to a brand', gear: 'My reason for waiting on a purchase', reg: 'What I’ve researched about registering my business', time: 'My weekly time', lic: 'My question for the board', use: 'My facial and what it costs', ein: 'My EIN voiceover', bank: 'My questions for the bank, and my money routine', ins: 'My quote request for insurers', tour: 'My first room visit, on record', land: 'My questions for a landlord, said out loud', draw: 'My room, on one page', onfile: 'My open list', book: 'My practice booking page', pay: 'My practice checkout', site: 'My simple landing page', reply: 'My first reply to a client', local: 'My hello to a local business', visit: 'My customer journey rehearsal', soon: 'My business introduction', binder: 'My business plan, out loud', grad: 'My Day 90 hello' };
 
-  /* Module 02: her why. h: first line, warm then bold. b: the second line when she adds no detail. ph: an example detail. */
+  /* Lesson 02: her why. h: first line, warm then bold. b: the second line when she adds no detail. ph: an example detail. */
   var WHO = ['Teens with breakouts', 'Busy moms', 'Brides', 'People who’ve never had a facial', 'Women over 40'];
   var WHY = {
     'I struggled with my own skin': { h: ['I know what it’s like to hide your skin.', 'I used to hide my skin. Now I’m building a place where you don’t have to.'], b: 'I struggled with mine. So I learned everything I could.', ph: 'I was 16 and wore makeup to bed.' },
@@ -223,16 +223,16 @@
     'I want something of my own': { h: ['I’m building something of my own.', 'I stopped waiting to feel ready.'], b: 'I don’t have it all figured out. I’m starting anyway.', ph: 'I wrote the name on a napkin at work.' }
   };
 
-  /* Module 04: a weekly time. The clock time is only a start: she can change it before the calendar event is made. */
+  /* Lesson 04: a weekly time. The clock time is only a start: she can change it before the calendar event is made. */
   var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   var HOURS = [['Early, before everyone is up', '06:00'], ['At lunch', '12:00'], ['After dinner', '19:30'], ['After everyone is in bed', '21:00']];
 
-  /* Module 05: the question for her board. */
+  /* Lesson 05: the question for her board. */
   var LICENSES = ['Esthetician', 'Registered nurse', 'Nurse practitioner', 'Cosmetologist'];
   var ASK_ABOUT = ['Microneedling', 'Chemical peels', 'Dermaplaning', 'LED light therapy'];
   var BIZ = ['Yes', 'Not yet', 'I don’t know what that means'];
 
-  /* Module 03: what she brings, what is hard, and the doubt.
+  /* Lesson 03: what she brings, what is hard, and the doubt.
      GOOD   [what she taps, the line on her card and in her post]. She picks up to three.
      HARD   [what she taps, where her path works on it, one plain line]. A place on her path is [module number, 'm' or 'c']:
             'm' shows what the module teaches, 'c' shows its confidence challenge. Both are read from PHASES, never retyped.
@@ -256,7 +256,7 @@
   ];
   var BELIEF = [
     ['I’m not ready', 'You don’t have to be ready. You only have to do today’s step.'],
-    ['Who would pay me?', 'You haven’t met your clients yet. Module 08 is where you start to picture them.'],
+    ['Who would pay me?', 'You haven’t met your clients yet. Lesson 08 is where you start to picture them.'],
     ['Other people do it better', 'Nobody else has your hands or your story.'],
     ['It’s too late for me', 'You start from where you are. Day 1 was the hard part.'],
     ['I’m not a business person', 'Nobody starts as one. Phases 4 and 5 teach it one small piece at a time.'],
@@ -271,7 +271,7 @@
     ['Leave my job', 'Write down what I’d need each month to feel safe.', 30]
   ];
 
-  /* Module 06: where she will work. The kinds of space, their names and their "best if" lines are her plan's own
+  /* Lesson 06: where she will work. The kinds of space, their names and their "best if" lines are her plan's own
      (the decision `id`), so this module and My Foundation always say the same thing, and her pick is saved once.
      home   one more kind, kept in her plan as "Something else" with this label. Nothing here says a home studio is
             allowed: it points her to her board and her city.
@@ -291,7 +291,7 @@
     ['Other people around me', 'I want other people around me.'],
     ['Easy for clients to find', 'I want it easy to find.']
   ];
-  /* Module 07: what is already near her. Every number on her market card is one she typed after looking: nothing
+  /* Lesson 07: what is already near her. Every number on her market card is one she typed after looking: nothing
      here is a market price, and nothing names another business.
      MARKET  maps: the search she opens in Maps (the words are added by the screen). price: the module where her
              path sets her own price.
@@ -320,7 +320,7 @@
   ];
   var BROLL = { market: ['Your hands, scrolling on your phone.', 'Your notebook, and your pen moving.', 'Your coffee, next to your screen.'] };
 
-  /* Module 08: the one person she is for. The group is the one she tapped in Module 02 (WHO), so she is asked once.
+  /* Lesson 08: the one person she is for. The group is the one she tapped in Lesson 02 (WHO), so she is asked once.
      WHOM   [the group, one person from it, true when that person is a "she"]. A group with no row here still
             works: the card uses the group's own words.
      WANT   [what they want most, the same thing as a sentence]. The words in {braces} turn into she, wants, her
@@ -357,7 +357,7 @@
     ['School and kids’ events', 'Other parents are how word gets around.', [43, 'm']],
     ['At work', 'Word travels fast in an office.', [43, 'm']]
   ];
-  /* Module 09: her one line, then her founder story. Two taps, plus what she already said in Modules 02, 03 and 08.
+  /* Lesson 09: her one line, then her founder story. Two taps, plus what she already said in Lessons 02, 03 and 08.
      She is not open yet, so her line says what she is building, never what she already does.
      DIFF   [what will feel different with her, the same thing as her sentence, how to show it, where her path builds it].
      LEAVE  [how people should feel when they leave, the same words inside her line]. A feeling, never a result. */
@@ -370,7 +370,7 @@
   ];
   var LEAVE = [['Calm', 'calm'], ['Cared for', 'cared for'], ['Confident', 'confident'], ['Seen and heard', 'seen and heard'], ['Like themselves again', 'like themselves again']];
 
-  /* Module 10: her look, her words and her pictures on one board.
+  /* Lesson 10: her look, her words and her pictures on one board.
      LOOKS  id: her plan's own decision ("How should your practice feel?"). Its looks, their names and their colors
             are the guide's, so this module, the Branding screen and her Treatment Menu always agree, and her pick
             is saved once. pins: the search she can open for more ideas (the words are added by the screen: only
@@ -391,11 +391,11 @@
     ['Shelves in order', '/images/industry/supplies/storage-shelves.webp']
   ];
 
-  /* Module 11: her name. She types her own names: what she types stays on her device (her program's `words`). The
+  /* Lesson 11: her name. She types her own names: what she types stays on her device (her program's `words`). The
      one she taps as her working name goes in her plan's own practice name, the one My Menu already shows.
      Nothing here checks a name, and nothing says a name is free.
      KIND   [what she taps, one plain tip, how a name of that kind can start]. A start is made only from words
-            that are already hers: {me} is her first name, {word} a word she picked in Module 10, {do} what she
+            that are already hers: {me} is her first name, {word} a word she picked in Lesson 10, {do} what she
             does. A start that needs a word she does not have is left out. The screen says nobody checked them.
      TESTS  three quick tests for a name.
      NAME   step: the step on her road with the checks for a name (its words are read from the guide, never
@@ -409,7 +409,7 @@
   var TESTS = ['Say it out loud three times.', 'Spell it for a friend. Did they get it right?', 'Picture it on a sign. Would a stranger know what you do?'];
   var NAME = { step: 'step:biz-name', blank: 'practice_name', later: [[12, 'm'], [31, 'm']] };
 
-  /* Module 12: her name online. The app looks nothing up, and nothing here says an address or a handle is free:
+  /* Lesson 12: her name online. The app looks nothing up, and nothing here says an address or a handle is free:
      it makes ideas from her own name and sends her to look.
      WEB    pick and buy: the two steps on her road (their words and their lookup link are read from the guide,
             never retyped). The pick step opens in the app's own web address sheet, so her address is saved
@@ -418,11 +418,11 @@
      VOICE  the modules whose post is a voiceover: the challenge starts on her voice.
      WAIT   a module's own reason to wait before posting: [the question, the answer]. */
   var WEB = { pick: 'step:domain-pick', buy: 'step:domain-buy', end: '.com', ask: 'prompt-2', later: [[13, 'm'], [15, 'm'], [39, 'm'], [41, 'm']] };
-  var HELP = ['They sign in as you. They don’t open the account in their own name.', 'You keep the login. Change the password when the work is done.', 'A password never goes in a text or a note. Module 13 gives it a safe place.'];
+  var HELP = ['They sign in as you. They don’t open the account in their own name.', 'You keep the login. Change the password when the work is done.', 'A password never goes in a text or a note. Lesson 13 gives it a safe place.'];
   var VOICE = ['ein', 'web'];
-  var WAIT = { name: ['Posting names?', 'Do Module 12 first, so the web address and the handle are in your name.'] };
+  var WAIT = { name: ['Posting names?', 'Do Lesson 12 first, so the web address and the handle are in your name.'] };
 
-  /* Module 13: her business email, and the steps that lock it up. Where her email lives is her plan's own decision
+  /* Lesson 13: her business email, and the steps that lock it up. Where her email lives is her plan's own decision
      (`id`): its options, their points, their advertised prices and the day each was checked are read from her plan,
      never typed here. `blank` is the plan's own question about the email she uses today, `need` is the row Money
      counts, `own` is the road's step for any other email. `lead` is what comes before the @ in an address idea (her
@@ -445,7 +445,7 @@
     start: ['I started.', 'It’s a small thing. It’s also the hardest one.']
   };
 
-  /* Module 14: her brand kit and her first design. Her colors are the ones in her plan (the look from Module 10 or the
+  /* Lesson 14: her brand kit and her first design. Her colors are the ones in her plan (the look from Lesson 10 or the
      Branding screen, or her own colors): none is typed here. `roles` name the four colors of a look, in the order
      the app already uses them (the first behind everything, the last for words).
      TYPE: [tap, how her name is set, what to tell a design tool]. The second item is read by the screens and the
@@ -461,7 +461,7 @@
   var FONTS = { serif: 'Cormorant Garamond', sans: 'Plus Jakarta Sans' };
   var MAKES = ['kit', 'social', 'pillars', 'teach', 'reel', 'week', 'reps', 'bank', 'ins', 'tour', 'draw', 'onfile', 'book', 'pay', 'site', 'local', 'visit'];
 
-  /* Module 15: her profile, put together from what she already made. The app opens no account, posts nothing and
+  /* Lesson 15: her profile, put together from what she already made. The app opens no account, posts nothing and
      looks nothing up: she pastes each part into the app she picked. No app's own limits are stated here.
      APPS   [the app she starts with, one plain tip for her bio there, true when it is a real app]. A new app goes
             at the end, like every list she taps from.
@@ -482,17 +482,17 @@
     social: ['Profile', 'Open the app you picked, and go to your profile.', 'Paste your name, your handle and your bio. Add your picture.',
       'Your profile is yours. This app doesn’t see it, and it posts nothing for you.', 'Take a screenshot of it. You’ll want it on Day 90.', 'profile'],
     pillars: ['Ideas', 'Copy your 20 ideas into your notes.', 'Change five so they sound like you. Add one that’s only yours.',
-      'Your notes are yours. This app doesn’t see them.', 'Keep your list. Module 22 turns it into a week of content.', 'list'],
+      'Your notes are yours. This app doesn’t see them.', 'Keep your list. Lesson 22 turns it into a week of content.', 'list'],
     teach: ['Carousel', 'Open Canva, or any design tool. Pick a tall post.', 'Make one page for each slide, with your words and your colors. Save it.',
-      'Post it when you’re ready, not before. This app posts nothing for you.', 'Keep your slides. Module 22 puts them in your first week.', 'slides'],
+      'Post it when you’re ready, not before. This app posts nothing for you.', 'Keep your slides. Lesson 22 puts them in your first week.', 'slides'],
     reel: ['Reel', 'Open your app’s editor, or any video editor. Add your three clips, in order.', 'Trim each one to its seconds. Put your words on top. Save it.',
-      'Post it when you’re ready, not before. This app posts nothing for you.', 'Keep your Reel. Module 22 puts it in your first week.', 'reel'],
+      'Post it when you’re ready, not before. This app posts nothing for you.', 'Keep your Reel. Lesson 22 puts it in your first week.', 'reel'],
     week: ['Week', 'In one sitting, get each post ready: its picture or clip, and its caption.', 'Keep them in one album on your phone, in order.',
       'Post them when you’re ready, not before. This app posts nothing for you.', 'Keep your week. Next week: the same days, the next ideas.', 'week'],
     reps: ['Message', 'Send your message to one brand. Their contact form or their email both count.', 'Save their reply when it comes.',
-      'This app sends nothing. It goes from your own email, or their own form.', 'Their answer is the one that counts. Keep it for your budget in Module 29.', 'mail'],
+      'This app sends nothing. It goes from your own email, or their own form.', 'Their answer is the one that counts. Keep it for your budget in Lesson 29.', 'mail'],
     bank: ['Routine', 'Make one place for your business receipts. A folder, an envelope or an album on your phone.', 'Do your routine once: write down what you’ve spent on your business so far.',
-      'Your numbers are yours. This app doesn’t see your bank or your receipts.', 'Keep your list. You’ll want it for your first budget in Module 29.', 'list'],
+      'Your numbers are yours. This app doesn’t see your bank or your receipts.', 'Keep your list. You’ll want it for your first budget in Lesson 29.', 'list'],
     ins: ['Quotes', 'Send your request to two insurers. Use the same words for each.', 'When they answer, put the answers side by side: what it covers, what it costs a year, how long it takes.',
       'Quotes can take days. You can tap I’ll do it later and come back. This app sends nothing.', 'Keep both answers. The one you choose goes in your plan’s record.', 'mail'],
     tour: ['Room visit', 'Stand in one room you could work in. A suite, a shared room or a room at home.', 'Tap what the room has in your plan. Take three photos: the room, the sink and the entrance.',
@@ -513,7 +513,7 @@
       'It’s a walk-through. Nobody is treated. No room yet? Do it at home.', 'You’ve seen your visit the way a client will.', 'list']
   };
 
-  /* Module 16: her content pillars, and 20 ideas. Every idea is a sentence built from an answer she already gave
+  /* Lesson 16: her content pillars, and 20 ideas. Every idea is a sentence built from an answer she already gave
      (ideasOf() in program.js fills it in). When she skipped that answer, the idea is its plain line here, so
      nothing is made up for her. Nothing is typed, and nothing new is saved but the three she taps to make first.
      PILLARS  [the pillar, what it is, one plain line]. Four of them.
@@ -560,12 +560,12 @@
   ];
   var IDEA = { later: [[18, 'c'], [20, 'm'], [22, 'c']] };
 
-  /* Module 17: light and framing, and her first three clips. She types nothing and nothing new is saved.
+  /* Lesson 17: light and framing, and her first three clips. She types nothing and nothing new is saved.
      EYE   four pairs of small drawings of the same bottle: [what it is about, the rule, why, which drawing is the
            better one (0 the first, 1 the second)]. The drawings are made by the screens (eyeArt in program.js),
            in this order: reword freely, never reorder.
      FILM  rules: her own checks before she films. later: where her path uses her clips.
-     Her three clips go with the ideas she tapped in Module 16. Each row of IDEAS ends with its clip: something
+     Her three clips go with the ideas she tapped in Lesson 16. Each row of IDEAS ends with its clip: something
      she can film at home, with no talking and nobody else in it. */
   var EYE = [
     ['Light', 'Face the window.', 'Light from behind turns a thing dark. Put the window in front of it.', 1],
@@ -578,9 +578,9 @@
     later: [[19, 'c'], [20, 'c'], [22, 'c']]
   };
 
-  /* Module 18: her first carousel that teaches one small thing. The app gives the frame. What she teaches is hers:
+  /* Lesson 18: her first carousel that teaches one small thing. The app gives the frame. What she teaches is hers:
      the app writes no fact about skin, a product or a treatment.
-     Her topic is one of the five "What I know" ideas of Module 16 (IDEAS rows 11 to 15), saved as the pick `teach`.
+     Her topic is one of the five "What I know" ideas of Lesson 16 (IDEAS rows 11 to 15), saved as the pick `teach`.
      TEACH   asks: three short questions for each topic, in the same order as those five ideas. They ask; they never
              answer for her. max: the longest a point can be. save and close: the words of her last slide ({name}
              is her working name; the second line is for a plan with no name). make: how to build it in a design
@@ -598,14 +598,14 @@
     max: 90, save: 'Save this for later.', close: ['I’m building {name}. Follow along.', 'I’m building something of my own. Follow along.'],
     make: ['Open Canva, or any design tool. Pick a tall post.', 'Make one page for each slide. Paste your words.', 'Use your colors and your lettering. Big words, lots of room.'],
     care: ['Keep it to what your license covers. Your board has the rules.', 'Not licensed yet? Share what you’re learning. Don’t give advice.', 'Keep it general. A post can’t see anyone’s skin.', 'Don’t promise a result.', 'Post it when you’re ready, not before.'],
-    why: ['Also ready', 'Your why from Module 02 is a carousel too. It can be your first post. It’s in My Business.'],
+    why: ['Also ready', 'Your why from Lesson 02 is a carousel too. It can be your first post. It’s in My Business.'],
     later: [[20, 'm'], [22, 'c']]
   };
 
-  /* Module 19: her first Reel, cut from the three clips of Module 17. The app edits nothing: she plans the cut
+  /* Lesson 19: her first Reel, cut from the three clips of Lesson 17. The app edits nothing: she plans the cut
      here and makes it in her own editor.
      REEL  secs: the lengths a clip can be trimmed to. Her plan keeps the POSITION (PICKS.cut1 to cut3): add at
-           the end only. from: how long each clip is off her camera (Module 17 asks for five seconds).
+           the end only. from: how long each clip is off her camera (Lesson 17 asks for five seconds).
            goal: how long the Reel is. trim: what to cut. say: the lines she can put on top, by short name (her
            plan keeps the POSITION). The first is about her business (build: with her name, and without); the
            others are the lines of the three ideas her clips go with. words: where her words go.
@@ -620,15 +620,15 @@
     later: [[20, 'c'], [22, 'c']]
   };
 
-  /* Module 20: a hook, a short script and a caption for her first educational voiceover. The app gives the
-     frame: how she opens, her own points from Module 18, how she closes. It writes no fact about skin, a
+  /* Lesson 20: a hook, a short script and a caption for her first educational voiceover. The app gives the
+     frame: how she opens, her own points from Lesson 18, how she closes. It writes no fact about skin, a
      product or a treatment.
      HOOKS  kinds: the three ways to open, [short name, why]. Her plan keeps the POSITION (PICKS.opener): add
             at the end only. The first way is her topic's own line. asks and one: the question, and the
             "this is for you" line, for each of the five "What I know" topics, in the order of IDEAS rows
             11 to 15. close: the last line she can pick, [short name, the line]; her plan keeps the POSITION
             (PICKS.closer). cut: how to keep it short. cap: what a caption does. too: her caption under her
-            carousel of Module 18. story: the same shape for her one line of Module 09.
+            carousel of Lesson 18. story: the same shape for her one line of Lesson 09.
             later: where her path uses it. */
   var HOOKS = {
     kinds: [['Just say it', 'Clear beats clever.'], ['Ask a question', 'It starts a conversation.'], ['Talk to one person', 'One person feels spoken to.']],
@@ -637,63 +637,63 @@
     close: [['Save it', 'Save this for later.'], ['Follow', 'Follow along.'], ['Share it', 'Send this to a friend.']],
     cut: ['One breath for each line.', 'Cut any word you wouldn’t say to a friend.', 'Stop when you’ve said it.'],
     cap: ['First line: your hook, again.', 'Middle: what you said, in a few lines.', 'Last line: one small thing to do.'],
-    too: 'Same topic, same words. Paste it under your slides from Module 18.',
+    too: 'Same topic, same words. Paste it under your slides from Lesson 18.',
     story: 'The same shape tells your story: a hook, your one line, a close.',
     later: [[21, 'c'], [22, 'c']]
   };
 
-  /* Module 21: her first 20 seconds, to one person. Every line is built from an answer she already gave: her
-     name, her person (Module 08), her one line (Module 09) and what she brings (Module 03). Nothing is typed.
+  /* Lesson 21: her first 20 seconds, to one person. Every line is built from an answer she already gave: her
+     name, her person (Lesson 08), her one line (Lesson 09) and what she brings (Lesson 03). Nothing is typed.
      TALK  to: who she talks to, [short name, the line she says, who that is] and, for her future client,
            the line and the note when she has not met her person yet. Her plan keeps the POSITION
            (PICKS.talkto): add at the end only. bring: which of her three strengths she says, by position
            (PICKS.bring). hi and bye: her first and last line. nogift: when she has named no strength yet.
            nat: how to say it like she talks. set and setv: how to set up, on camera and voice only.
            warm: [what to do, for how many seconds], the warm-up the phone frame plays. takes: her three
-           takes. fear: for a founder whose Module 03 fear was the camera. not: for a founder who said she
+           takes. fear: for a founder whose Lesson 03 fear was the camera. not: for a founder who said she
            would rather not be on camera. later: where her path uses it. */
   var TALK = {
-    to: [['My future client', 'This is for {one}.', 'The person you met in Module 08.', 'This is for the person I want to help.', 'Module 08 is where you meet them.'],
+    to: [['My future client', 'This is for {one}.', 'The person you met in Lesson 08.', 'This is for the person I want to help.', 'Lesson 08 is where you meet them.'],
       ['A friend', 'A friend asked what I’m building. So here it is.', 'Someone who already likes you.'],
       ['Me, a year ago', 'A year ago, I wouldn’t have filmed this.', 'The you who wasn’t sure yet.']],
     bring: ['1', '2', '3'],
     hi: ['Hi, I’m {name}.', 'Hi.'],
     bye: 'That’s me. More soon.',
-    nogift: 'Module 03 adds what you bring.',
+    nogift: 'Lesson 03 adds what you bring.',
     nat: ['Say it your way. These lines are a start, not a script to read.', 'Talk a little slower than feels normal.', 'If you trip on a word, keep going.'],
-    set: ['Phone at eye level. Lean it on a shelf.', 'Face the window, like in Module 17.', 'Stand an arm’s length away.', 'Look at the lens, not at yourself.'],
+    set: ['Phone at eye level. Lean it on a shelf.', 'Face the window, like in Lesson 17.', 'Stand an arm’s length away.', 'Look at the lens, not at yourself.'],
     setv: ['A quiet room, with the door closed.', 'Hold the phone a hand away from your mouth.', 'Stand up. It opens your voice.'],
     warm: [['Drop your shoulders.', 3], ['Breathe out, slowly.', 4], ['Say hi out loud, like a friend just walked in.', 4], ['Smile. You’re ready.', 3]],
     takes: ['Take one is only to hear your voice.', 'Take two is for the nerves.', 'Take three is the one you keep.'],
-    fear: ['You named this one', 'In Module 03, this was the thing that scared you. Your first small step was ten seconds that nobody would see. This is twenty. Nobody sees these either.'],
+    fear: ['You named this one', 'In Lesson 03, this was the thing that scared you. Your first small step was ten seconds that nobody would see. This is twenty. Nobody sees these either.'],
     not: ['You said you’d rather not', 'That still stands. Voice only counts here. Your face can wait until you want it.'],
     later: [[22, 'c'], [45, 'c']]
   };
 
-  /* Module 22: her first week of posts. She taps how many a week she can keep and the day she starts. The app
+  /* Lesson 22: her first week of posts. She taps how many a week she can keep and the day she starts. The app
      lays what she already made, then her own ideas, on those days. Nothing is typed, posted or scheduled.
      WEEK  pace: [short name, why, which days after her first one]. Her plan keeps the POSITION (PICKS.pace):
            add at the end only. Her first day is a row of DAYS (PICKS.wstart). short: the days, short.
            made: what she made in an earlier module, by module: [the kind of post, where it is from].
-           idea: where an idea is from. state: ready, or still to make. priv: her talking head of Module 21
+           idea: where an idea is from. state: ready, or still to make. priv: her talking head of Lesson 21
            was promised private, so it is never put in her week. prep: her sitting to get the week ready,
-           with and without the weekly time of Module 04. file: the reminder file, made the way Module 04
+           with and without the weekly time of Lesson 04. file: the reminder file, made the way Lesson 04
            makes one. small: how to keep it. later: where her path uses it. */
   var WEEK = {
     pace: [['Two a week', 'Easy to keep. A good place to start.', [0, 3]], ['Three a week', 'A steady rhythm.', [0, 2, 4]], ['Four a week', 'For a week with more room.', [0, 1, 3, 5]]],
     short: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-    made: { teach: ['Carousel', 'Your slides, from Module 18'], reel: ['Reel', 'Your Reel, from Module 19'], why: ['Carousel', 'Your why, from Module 02'], hooks: ['Voiceover', 'Your voiceover, from Module 20'] },
+    made: { teach: ['Carousel', 'Your slides, from Lesson 18'], reel: ['Reel', 'Your Reel, from Lesson 19'], why: ['Carousel', 'Your why, from Lesson 02'], hooks: ['Voiceover', 'Your voiceover, from Lesson 20'] },
     idea: 'One of your 20 ideas',
     state: ['Ready', 'To make'],
-    priv: ['Not in your week', 'Your talking head from Module 21. It stays private until you want to post it.'],
-    prep: ['You keep 20 minutes on {day}. Get your week ready then.', 'Pick one sitting to get your week ready. Module 04 helps you find it.'],
+    priv: ['Not in your week', 'Your talking head from Lesson 21. It stays private until you want to post it.'],
+    prep: ['You keep 20 minutes on {day}. Get your week ready then.', 'Pick one sitting to get your week ready. Lesson 04 helps you find it.'],
     file: ['A reminder on each post day', 'We make the file. You open it once. A reminder is only a nudge. This app posts nothing for you.'],
     small: ['Get them ready in one sitting. Post them one at a time.', 'Missed a day? Post it the next day. Nothing is lost.', 'Next week: the same days, the next ideas.'],
     later: [[45, 'm']]
   };
 
-  /* Module 24: what her brands ask before a first order, and one short message to a representative. The
-     brands are those of the products she kept in Module 23. What a brand asks is the research library's own
+  /* Lesson 24: what her brands ask before a first order, and one short message to a representative. The
+     brands are those of the products she kept in Lesson 23. What a brand asks is the research library's own
      sentence, with the page it was read on and the day: none of it is written here. Nothing is typed, and the
      app sends nothing.
      REPS  which: the place of a brand in her own list. Her plan keeps the POSITION (PICKS.rep): add at the
@@ -701,7 +701,7 @@
            the POSITION (PICKS.rq1 to rq3): add at the end only. unread: said for a brand the library has not
            read. none: for a founder with no brand yet. any: the line of her message when there is no brand.
            subject: of her email. theirs: said under what we read. words: the words she will hear, each
-           [word, what it means]. fear: for the founder who named this fear in Module 03. send, after: where
+           [word, what it means]. fear: for the founder who named this fear in Lesson 03. send, after: where
            to send it and what to do with the answer. later: where her path uses it. */
   var REPS = {
     which: ['1', '2', '3', '4', '5', '6', '7', '8'],
@@ -713,13 +713,13 @@
     subject: 'A question about opening an account',
     theirs: 'Pages change. Their answer is the one that counts.',
     words: ['Words you’ll hear', [['Opening order', 'Your first order with a brand.'], ['Minimum', 'The least you can order at one time.'], ['Pro account', 'The brand’s account for professionals. Prices often show only after you sign in.'], ['Rep', 'Short for representative. The person at the brand who answers you.']]],
-    fear: ['You named this one', 'In Module 03, this was the thing that scared you. Your first small step was to write down the one question you’d ask. You just did. And nobody is asking you to call. A message counts.'],
+    fear: ['You named this one', 'In Lesson 03, this was the thing that scared you. Your first small step was to write down the one question you’d ask. You just did. And nobody is asking you to call. A message counts.'],
     send: ['Look on their website for Professionals, Wholesale or Contact.', 'A contact form counts. So does an email.', 'One brand is enough for today.'],
     after: ['Save their reply.', 'A minimum or an opening package? Write the number down.', 'Asking is not ordering. Take your time.'],
     later: [[29, 'c']]
   };
 
-  /* Module 25: what can wait, and her own reason for waiting. If her plan has an opening list, the lesson
+  /* Lesson 25: what can wait, and her own reason for waiting. If her plan has an opening list, the lesson
      shows it: what can wait is the group her plan already sets for later, each with the plan's reason. If
      she has not picked her services yet, it shows the research library's list for a facial room, as Module
      23 does with her products. Either way the sentence about an item is the library's, word for word: none
@@ -731,7 +731,7 @@
            founder whose plan sets nothing for later. any: her first line when there is no item. rest: the
            heading over the rest of her list. off: said when her plan does not count the item. close: her
            last line. ask: questions to ask before she buys one. fear: for the founder who named this fear
-           in Module 03, ending [with her own list, with the facial room]. later: where her path uses it.
+           in Lesson 03, ending [with her own list, with the facial room]. later: where her path uses it.
            demo: the facial room, for a founder with no opening list: the service in the knowledge, the
            line over the list ({n} things, {k} can wait), the heading over the rest, the heading over what
            the library says, and the line about her own list. tiers: the names of the tiers, as the engine
@@ -751,11 +751,11 @@
     off: 'It’s not counted in your opening budget.',
     close: 'Waiting is part of my plan.',
     ask: ['Before you buy one', ['What is the full price, with shipping and training?', 'What does each treatment use up, and what does that cost?', 'Who fixes it, and how fast?', 'Does your license cover it in your state? Your state board decides.']],
-    fear: ['You named this one', 'In Module 03, spending money was the thing that scared you. Your first small step was to write down the first thing you’d buy, and what could wait.', 'Here are both, from your own plan.', 'Here are both, for a facial room.'],
+    fear: ['You named this one', 'In Lesson 03, spending money was the thing that scared you. Your first small step was to write down the first thing you’d buy, and what could wait.', 'Here are both, from your own plan.', 'Here are both, for a facial room.'],
     later: [[29, 'c']]
   };
 
-  /* Module 31: who helps her set up the business, her questions, and where her state files it. Nothing here is a
+  /* Lesson 31: who helps her set up the business, her questions, and where her state files it. Nothing here is a
      fact about business structures. Who can help, what each is best for, which one her plan leans to and why, and
      every sentence about registering are her plan's own (the decision "Who will help you set up the business?" and
      the steps "Book a first call" and "Register the business"), read on the screen.
@@ -788,7 +788,7 @@
     later: [[32, 'm'], [33, 'm']]
   };
 
-  /* Module 33: her business bank account, and a small weekly money routine. Nothing here is a fact about banks,
+  /* Lesson 33: her business bank account, and a small weekly money routine. Nothing here is a fact about banks,
      taxes or bookkeeping. Why a business account, what to bring and what comes first are her plan's own steps
      ("Register the business", "Get your tax ID (EIN)", "Open a business bank account"), read on the screen. What
      the bank tells her goes in the plan's own step sheet, which already has a place for it: the lesson keeps no
@@ -796,17 +796,17 @@
      is stated, and what to keep for taxes is a question for an accountant, never answered here.
      step    the plan's bank step. first: the plan's steps that come before it, in order (a test holds the order
              equal to the plan's). pay: the step the account is for later. need: the library's bookkeeping need.
-     acctId  the plan's own answer "an accountant" to "Who will help you set up the business?" (Module 31).
+     acctId  the plan's own answer "an accountant" to "Who will help you set up the business?" (Lesson 31).
      asks    her questions for the bank. She picks up to three, kept as POSITIONS (PICKS.bq1 to bq3): add at the
              end only. The first five are what the plan's own message to a bank asks, the sixth what its step asks.
      keep    where her numbers live: [the place, one plain line, the same place in her own sentence]. Her plan
              keeps the POSITION (PICKS.nums): add at the end only. The last one is for a founder who has not picked.
-     does    the three things her routine holds, in her voice. when: [with her day from Module 04, without one].
+     does    the three things her routine holds, in her voice. when: [with her day from Lesson 04, without one].
      find    said when she has no day yet. small: what keeps it small. says: the heading over the library's
              sentence. theirs: said under her road, [always, when the plan's step can be opened]. That step
              asks for the fee the bank confirmed once she says the account is open (a test holds it).
      acct    [for a founder whose plan says an accountant helps her, for everyone else].
-     belief  for the founder who tapped this belief in Module 03: [the belief, the heading, the line].
+     belief  for the founder who tapped this belief in Lesson 03: [the belief, the heading, the line].
      later   where her path uses it. A place on her path is [module number, 'm' or 'c'], as in HARD. */
   var BANK = {
     step: 'step:bank', first: ['step:biz-register', 'step:ein'], pay: 'step:booking-pay', need: 'books', acctId: 'cpa',
@@ -816,16 +816,16 @@
       ['Bookkeeping software', 'If you already use one, keep using it.', 'In my bookkeeping software.'], ['I’m not sure yet', 'Start with a notebook. You can move it later.', 'In a notebook, for now.']],
     does: ['I put the week’s receipts in one place.', 'I write down what came in.', 'I write down what went out.'],
     when: ['Every {day}, at the start of my 20 minutes.', 'One sitting a week.'],
-    find: 'Module 04 helps you find your time.',
+    find: 'Lesson 04 helps you find your time.',
     small: ['Not open yet? Then nothing came in. Write that down too.', 'Missed a week? Do both next time. Nothing is lost.'],
     says: 'What the research says',
     theirs: ['The bank’s answer is the one that counts.', ' When your account is open, tap “{step}” to note the fee.'],
     acct: ['Your plan says an accountant helps you. Ask them what else to keep.', 'What else to keep is a question for an accountant.'],
-    belief: ['I’m not a business person', 'You named this one', 'In Module 03 you said: “I’m not a business person.” A business person knows what the bank asks and keeps a weekly money routine. That’s you, today.'],
+    belief: ['I’m not a business person', 'You named this one', 'In Lesson 03 you said: “I’m not a business person.” A business person knows what the bank asks and keeps a weekly money routine. That’s you, today.'],
     later: [[29, 'c'], [40, 'm']]
   };
 
-  /* Module 34: her first insurance quotes. Nothing here is a fact about insurance. What to put in place is her
+  /* Lesson 34: her first insurance quotes. Nothing here is a fact about insurance. What to put in place is her
      plan's own list for her license (its records marked as insurance, each with its own note). The wait is the
      plan's own sentence. Who she can ask is the plan's own list for her profession, each with its own words, its
      own page and the day it was checked: the lesson ranks none and adds none. The day she asked, what an insurer
@@ -841,8 +841,8 @@
              lists no insurance]. bye: her last words.
      keep    the heading over her records. none: when her plan has none open. first: the heading over what her
              plan puts before them. goes: [the heading over the plan's Money line, the line under it].
-     board   for the founder who wrote to her board in Module 05: [the heading, the line]. {svc} is the service
-             she asked about. Module 05 told her an insurer may ask for that reply.
+     board   for the founder who wrote to her board in Lesson 05: [the heading, the line]. {svc} is the service
+             she asked about. Lesson 05 told her an insurer may ask for that reply.
      road    said with her records: [for one, for more than one, once she has asked, once a policy is hers].
              {wait} and {done} are the plan's own words for those two states (a test holds what the sheet does).
      later   where her path uses it. A place on her path is [module number, 'm' or 'c'], as in HARD. */
@@ -856,30 +856,30 @@
     want: ['Could you send me a quote for {what}?', 'insurance for my practice'], bye: 'Thank you',
     keep: 'Your plan keeps these on file', none: 'Your plan has no insurance record open right now. Your request still works.',
     first: 'Your plan puts this first', goes: ['Where the cost goes', 'Your plan has a line for it in Money. A quote gives you the real number.'],
-    board: ['From Module 05', 'You wrote to your board about {svc}. If they answered, keep the reply with your request. An insurer may ask about it.'],
+    board: ['From Lesson 05', 'You wrote to your board about {svc}. If they answered, keep the reply with your request. An insurer may ask about it.'],
     road: ['Your plan keeps this record for you.', 'Your plan keeps these records for you.', 'Once you’ve asked, open the record and choose “{wait}”. Your plan keeps the day to check back.',
       'When a policy is yours, choose “{done}” and add what it costs a year. It goes to Money.'],
     later: [[36, 'c'], [38, 'c']]
   };
 
-  /* Module 35: her first real room. Nothing here is a fact about a room, a lease or a law. The kinds of space
-     are her plan's own (the decision Module 06 saved her pick into), each with the plan's own line; a room at
-     home is Module 06's own row, which points her to her board and her city. What to look for is her plan's
+  /* Lesson 35: her first real room. Nothing here is a fact about a room, a lease or a law. The kinds of space
+     are her plan's own (the decision Lesson 06 saved her pick into), each with the plan's own line; a room at
+     home is Lesson 06's own row, which points her to her board and her city. What to look for is her plan's
      own room list for her: its rows, its count and its sentence. What to bring back is what her plan's visit
      step asks for. The room itself is recorded in the plan's own visit sheet, opened from her road: what it
      has, and who shares it. The lesson reads her rooms back from her plan and keeps no copy. It asks nothing
-     twice (her kind of space and what matters most are her Module 06 answers), saves no tap of its own and
+     twice (her kind of space and what matters most are her Lesson 06 answers), saves no tap of its own and
      writes nothing to her plan.
      needs   her plan's step that lists what to look for. visit: her plan's step that records each room.
      kind    said first: [with the kind her plan holds ({kind} is its label), when her plan says she already
              has a space, with neither].
      kinds   the heading over the kinds in her plan.
-     want    for the founder who said what matters most in Module 06: [the heading, the words before the line].
+     want    for the founder who said what matters most in Lesson 06: [the heading, the words before the line].
      see     for each row of ROOM, in the same order: one way to see it for herself on a visit. A way to look,
              never a rule (a test holds one for each row).
      list    the heading over her list when her plan has no count of its own. yes: said under her list.
      from    the heading over what to bring back. keep: [the heading, then where each thing goes]. The monthly
-             total is her plan's own step for the landlord, which Module 36 opens.
+             total is her plan's own step for the landlord, which Lesson 36 opens.
      road    [said first, how the plan's sheet works ({off} and {on} are the plan's own two labels), when her
              plan has no visit step]. now: the heading over the rooms her plan holds. none: with no room yet.
      later   where her path uses it. A place on her path is [module number, 'm' or 'c'], as in HARD. */
@@ -887,18 +887,18 @@
     needs: 'step:space-needs', visit: 'step:space-tour',
     kind: ['Your plan says: {kind}. Visit that kind first.', 'Your plan says you already have a space. Look at it the same way.', 'You haven’t picked a kind yet. That’s fine. Visit any room you could work in.'],
     kinds: 'The kinds of space in your plan',
-    want: ['From Module 06', 'On your visit'],
+    want: ['From Lesson 06', 'On your visit'],
     see: ['Close the door. Stand still for one minute. Listen.', 'Go at the hour you’d work. See where the light falls.', 'Time the trip from your own door.',
       'Go when the building is busy. See who is around.', 'Walk in the way a new client would, from the street to the door.'],
     list: 'On your room tour', yes: 'A “no” is not the end of a room. It’s a question to ask.',
     from: 'From each room',
-    keep: ['Where it goes', 'Photos stay on your phone. This app doesn’t keep them.', 'What the room has goes in your plan, with a note on who shares it.', 'The monthly total is for Module 36, when you talk to the landlord.'],
+    keep: ['Where it goes', 'Photos stay on your phone. This app doesn’t keep them.', 'What the room has goes in your plan, with a note on who shares it.', 'The monthly total is for Lesson 36, when you talk to the landlord.'],
     road: ['Stand in the room. Tap what it has. Your plan keeps it.', 'Tap “{off}” next to each thing the room has. It turns to “{on}”. You can add a note too.', 'Your plan has no room visit open right now. Take your list with you.'],
     now: 'In your plan now', none: 'No room on record yet.',
     later: [[36, 'c'], [37, 'c']]
   };
 
-  /* Module 36: her questions for a landlord, said out loud. Nothing here is a fact about a lease, a rent or a law.
+  /* Lesson 36: her questions for a landlord, said out loud. Nothing here is a fact about a lease, a rent or a law.
      What to bring to the conversation is her plan's own list on its landlord step, under the plan's own sentence.
      What to ask about the rent is what her plan's rent step asks for, and where the answer goes is that step's
      own Money lines, by name: no amount is shown. What comes before she signs is her plan's own steps and
@@ -930,7 +930,7 @@
     later: [[37, 'c'], [38, 'c']]
   };
 
-  /* Module 37: her room on one page. How it should feel is what she already said (Modules 06, 09 and 10). What goes
+  /* Lesson 37: her room on one page. How it should feel is what she already said (Lessons 06, 09 and 10). What goes
      in it is her plan's own list of room essentials. How she will furnish it is the plan's own decision, and her tap
      is saved there. Measuring and marking what she owns are the plan's own steps, opened from her road.
      lead   the first line: [she said something, she said nothing yet]. from: the small headings over what she said.
@@ -939,7 +939,7 @@
   var DRAW = {
     id: 'dec:room-buy', measure: 'step:room-measure', own: 'step:room-own', order: 'step:room-order',
     lead: ['You already said it. Here it is in one place.', 'You haven’t said yet how it should feel. That’s fine. Start with what goes in it.'],
-    from: ['From Module 06', 'From Module 09', 'Your three words', 'Your colors'],
+    from: ['From Lesson 06', 'From Lesson 09', 'Your three words', 'Your colors'],
     use: 'Let these choose the small things: the covers, the light, what’s on the wall.',
     list: 'Room essentials', size: 'What to measure',
     still: 'Tap the one you lean toward. You can change it any time.',
@@ -951,7 +951,7 @@
     later: [[38, 'c'], [44, 'c']]
   };
 
-  /* Module 38: what is still open. Her plan's own practice records: what each one is (the plan's own note), where
+  /* Lesson 38: what is still open. Her plan's own practice records: what each one is (the plan's own note), where
      each one stands (the plan's own three stands, under the plan's own labels), and the plan's own sheet to say so,
      opened from her road. The lesson keeps no copy and writes nothing: the plan's sheet does the saving.
      lead   who confirms a record. ready: who says when she can open. count: the plan's count, {n} of {total}.
@@ -963,8 +963,8 @@
     ready: 'Your plan helps you get ready. Your state and your board say when you can open.',
     count: '{n} of {total} on file',
     none: 'Your plan has no record open right now. Nothing to sort today.',
-    from: { 'comp:license': ['lic', 'You met this one in Module 05.'], 'comp:malpractice': ['ins', 'You met this one in Module 34.'],
-      'comp:business-liability': ['ins', 'You met this one in Module 34.'], 'comp:establishment': ['land', 'You met this one in Module 36.'] },
+    from: { 'comp:license': ['lic', 'You met this one in Lesson 05.'], 'comp:malpractice': ['ins', 'You met this one in Lesson 34.'],
+      'comp:business-liability': ['ins', 'You met this one in Lesson 34.'], 'comp:establishment': ['land', 'You met this one in Lesson 36.'] },
     three: 'Every record in your plan is in one of three places. You say which.',
     means: { none: 'You haven’t asked yet. Every record starts here.', wait: 'You asked. Now it’s their clock, not yours. Your plan keeps the day to check back.',
       done: 'You hold the paper. If it renews, your plan keeps the date.' },
@@ -975,17 +975,17 @@
     later: [[39, 'c'], [46, 'c']]
   };
 
-  /* Module 39: her booking tool. Which tool is her plan's own decision ("Which booking tool will you use?"): its
+  /* Lesson 39: her booking tool. Which tool is her plan's own decision ("Which booking tool will you use?"): its
      options, their points, their advertised prices and the day each was checked are read from her plan, and her tap
-     is saved there, as Module 13 does for her email. What a booking tool does for her is her plan's own stack. What
-     to ask before she pays is the plan's own first step. The plan's privacy record sits beside it (Module 38 said
+     is saved there, as Lesson 13 does for her email. What a booking tool does for her is her plan's own stack. What
+     to ask before she pays is the plan's own first step. The plan's privacy record sits beside it (Lesson 38 said
      so). Her road is the plan's own steps.
-     skip   the steps of her choice that Modules 40 and 42 open: payments and forms. rec: the plan's privacy record.
+     skip   the steps of her choice that Lessons 40 and 42 open: payments and forms. rec: the plan's privacy record.
      covered {name} is the product her plan counts; today and open are the app's own words for a job. counts: {month}, {once} and {name} are read from her plan, never
      written here: [a monthly price, a monthly price and a price to start].
      pick   the two button labels: [an option, the one her plan holds]. later: where her path uses it.
-     saw    the label over what she noticed near her in Module 07, when that row points here (BEST, GAP).
-     mail   Module 13 told her that her booking page signs in with her business email. */
+     saw    the label over what she noticed near her in Lesson 07, when that row points here (BEST, GAP).
+     mail   Lesson 13 told her that her booking page signs in with her business email. */
   var BOOK = {
     id: 'dec:booking', need: 'booking', start: 'step:booking-start', page: 'step:web-page', sign: 'step:brand-signature', rec: 'comp:privacy',
     skip: ['step:booking-pay', 'step:booking-forms'],
@@ -1004,7 +1004,7 @@
     later: [[40, 'c'], [42, 'c']]
   };
 
-  /* Module 40: getting ready to take a card. Her plan already has the step ("Connect payments"): its reason, its
+  /* Lesson 40: getting ready to take a card. Her plan already has the step ("Connect payments"): its reason, its
      how-to, its asks, the steps that come first and its note about waiting are the guide's own. What her tool lists
      about fees is the research library's record for the product her plan counts, said in the app's own words
      ("Also budget for"), with the day it was checked. The lesson types no rate and no fee and names no tool. Where
@@ -1020,25 +1020,25 @@
     step: 'step:booking-pay', test: 'step:booking-test', need: 'booking', from: 'bank',
     lead: ['Your plan has one step for it. Here’s what comes first.', 'Here’s what comes before your first card payment.'],
     first: 'Your plan asks for these first',
-    tool: 'Your booking tool comes first too. You pick it in Module 39.',
-    bank: 'Module 33 gave you the questions for your bank.',
+    tool: 'Your booking tool comes first too. You pick it in Lesson 39.',
+    bank: 'Lesson 33 gave you the questions for your bank.',
     know: 'A fee comes out of each card payment. Know yours before you set your prices.',
     lists: 'What your plan lists for {name}', also: 'Also budget for: ',
     checked: ['Checked {date}. Confirm before you pay.', 'Checked {date}. It needs checking again. Confirm before you pay.'],
     nolist: 'Your plan lists no card rate for {name} yet. Ask for it in writing.',
     own: 'You use your own tool. Ask for its card rate in writing.',
-    pick: 'Pick your tool in Module 39. What it lists about fees shows here.',
+    pick: 'Pick your tool in Lesson 39. What it lists about fees shows here.',
     check: 'Check these when you connect',
     road: 'Each one opens in your plan.',
-    none: ['Pick your tool in Module 39, and these steps land here.', 'Your plan says you already have a booking tool. Tap which one in Module 39, and its steps land here.'],
+    none: ['Pick your tool in Lesson 39, and these steps land here.', 'Your plan says you already have a booking tool. Tap which one in Lesson 39, and its steps land here.'],
     later: [[42, 'm'], [44, 'c']]
   };
 
-  /* Module 41: her one page. Her plan already has the step for it: its name, its reason, its how-to and its asks are
+  /* Lesson 41: her one page. Her plan already has the step for it: its name, its reason, its how-to and its asks are
      the guide's own, and so is the step that puts her look on the page. Whether a tool covers the job is the plan's
-     own stack, said in the words Module 39 uses. What her page says is what she already made: her name (Module 11),
-     her one line (Module 09), her bio (Module 16), her web address (Module 12, read from her plan) and her colors
-     (Modules 10 and 14). Nothing is published, looked up or sent, and the lesson saves nothing.
+     own stack, said in the words Lesson 39 uses. What her page says is what she already made: her name (Lesson 11),
+     her one line (Lesson 09), her bio (Lesson 16), her web address (Lesson 12, read from her plan) and her colors
+     (Lessons 10 and 14). Nothing is published, looked up or sent, and the lesson saves nothing.
      step   the plan's page step. look: the plan's step that puts her look on it. job: the stack job it answers.
      find   three habits of ours for being found nearby. They name no app, no price and no promise.
      words  [she has her name and her one line, she does not yet].
@@ -1048,17 +1048,17 @@
     step: 'step:web-page', look: 'step:brand-apply', job: 'booking page',
     checks: 'Your plan checks these', near: 'So people nearby find you',
     find: ['Use the same name on your page, your profile and your booking tool.', 'Say your town in words on the page.', 'Write how to reach you the same way each time.'],
-    words: ['You already wrote most of it. Tap a part to copy it.', 'Here’s what you have so far. Earlier modules fill in the rest.'],
+    words: ['You already wrote most of it. Tap a part to copy it.', 'Here’s what you have so far. Earlier lessons fill in the rest.'],
     link: 'Your booking link goes here', noweb: 'Your web address',
     parts: { name: 'Your name', line: 'Your one line', bio: 'About you', web: 'Your web address', colors: 'Your colors' },
-    none: { name: ['Your plan has no business name yet, so this is your own name. That works too.', 'Your plan has no name yet. Module 11 gives it one.'],
-      line: 'Module 09 gives you your one line.', web: 'Your plan has no web address yet. Module 12 picks one.', colors: 'Your plan has no colors yet. Module 10 gives it a look.' },
+    none: { name: ['Your plan has no business name yet, so this is your own name. That works too.', 'Your plan has no name yet. Lesson 11 gives it one.'],
+      line: 'Lesson 09 gives you your one line.', web: 'Your plan has no web address yet. Lesson 12 picks one.', colors: 'Your plan has no colors yet. Lesson 10 gives it a look.' },
     from: 'From your plan.',
     road: 'Each one opens in your plan.',
     later: [[43, 'c'], [45, 'm']]
   };
 
-  /* Module 42: her first inquiry. Her plan already has the question about late cancellations (it joins her plan once
+  /* Lesson 42: her first inquiry. Her plan already has the question about late cancellations (it joins her plan once
      she has picked services), the step for intake and consent forms, the step about the health-privacy agreement
      for her email, and the step for her email signature. Their names, reasons, how-tos, options and asks are the
      guide's own. The lesson reads them: it picks nothing for her and writes nothing to her plan. Her reply is made
@@ -1073,7 +1073,7 @@
     rule: 'dec:cancellation', forms: 'step:booking-forms', privacy: 'step:email-baa', sign: 'step:brand-signature',
     title: 'One policy, before clients book.', opts: 'Your plan gives you these to choose from',
     mine: '✓ In your plan', state: ['Your plan is waiting for your pick. It’s on your road.', 'Your plan asks you this once you pick your services.'],
-    inbox: ['Your business email lives at {label}.', 'Module 13 picks where your business email lives.', 'It lands in the business email you set up.'],
+    inbox: ['Your business email lives at {label}.', 'Lesson 13 picks where your business email lives.', 'It lands in the business email you set up.'],
     writes: 'A client writes', ask: 'Hi! I saw your page. How do I book with you?',
     first: 'Say thank you', hi: ['Hi, thank you for writing to ', 'Hi, thank you for writing to me.'],
     rows: [['Answer the question', 'I’d love to see you.'], ['Give the next step', 'The easiest way to book is my booking link. I’ll send it now.'], ['Close warmly', 'Write to me any time before your visit.']],
@@ -1082,19 +1082,19 @@
     later: [[44, 'c'], [45, 'm']]
   };
 
-  /* Module 43: one hello to a local business. Her plan has no step for meeting a local business, so this lesson is
+  /* Lesson 43: one hello to a local business. Her plan has no step for meeting a local business, so this lesson is
      the program's own. It is built from answers she already gave: who she is for and where they spend time
-     (Module 08), her one line (Module 09), who she is (Module 05) and the web address in her plan (Module 12).
+     (Lesson 08), her one line (Lesson 09), who she is (Lesson 05) and the web address in her plan (Lesson 12).
      Nothing is typed, nothing is picked, nothing is saved and nothing is sent: she copies her hello, or says it out
      loud. Her hello asks for two minutes. It never asks for clients, and it offers nothing in return.
      tell   the plan's step for the day she opens. Its name and reason are the guide's own: the lesson only reads them.
-     who    under the title: [her client, as {one}, she skipped Module 08].
-     where  one line for each place of Module 08's WHERE, in its order. Shown only for the place she tapped.
+     who    under the title: [her client, as {one}, she skipped Lesson 08].
+     where  one line for each place of Lesson 08's WHERE, in its order. Shown only for the place she tapped.
      places [a kind of place, why it is a good first hello]. tip: [label, then the lines under it].
      labels the labels of her first two lines. help: her second line when she has no one line yet, [for {one}, she named nobody].
      rows   the rest of her hello, [label, line]. The last one closes it.
      web    [label, her plan has a web address, it has none].
-     fear   shown when what she puts off (Module 03) is the HARD row whose path comes here. */
+     fear   shown when what she puts off (Lesson 03) is the HARD row whose path comes here. */
   var LOCAL = {
     tell: 'step:open-announce',
     who: ['You’re building this for {one}.', 'Think of the person you most want to help.'],
@@ -1108,17 +1108,17 @@
     rows: [['Why them', 'I think we look after some of the same people.'], ['One small ask', 'Could I come by and say hello? Two minutes is plenty.'], ['Close warmly', 'Thank you for your time.']],
     send: 'To send it in writing', hi: 'Hello,', add: 'Add their name at the top. This app sends nothing.',
     web: ['Your web address', 'From your plan. Add it if your page is up.', 'Have a page? Add its link to your hello.'],
-    fear: ['You named this one', 'In Module 03, you said asking for help is something you put off. This is one short message. It asks for two minutes, and nothing more.'],
+    fear: ['You named this one', 'In Lesson 03, you said asking for help is something you put off. This is one short message. It asks for two minutes, and nothing more.'],
     walk: ['If you’d rather walk in', ['Go at a quiet time of day.', 'Say your first two lines. Then listen.']],
     after: ['When they answer', ['Write down their name and what they said.', 'Say thank you the same day.', 'No answer? That’s okay. Try one more place.']],
     open: ['In your plan, for the day you open', 'The people you meet now are among the first you’ll tell.'],
     later: [[45, 'm']]
   };
 
-  /* Module 44: one visit, start to finish. Her plan already has the rehearsal step, the step for a test booking and
+  /* Lesson 44: one visit, start to finish. Her plan already has the rehearsal step, the step for a test booking and
      the step for her first day. Their names, reasons, how-tos and asks are the guide's own: the lesson reads them.
      The stops of the visit are challenges she met in earlier lessons, each shown with its real name and whether
-     she did it. What brings people back is what she already said in Modules 07 and 09, in the words those lessons
+     she did it. What brings people back is what she already said in Lessons 07 and 09, in the words those lessons
      keep. Nothing is typed, nothing is picked, and the lesson writes nothing to her plan.
      test   the plan's rehearsal step. book, soft: the plan's steps beside it.
      stops  [what the client does, the lesson whose challenge practiced it]. did: [she did that challenge, not yet].
@@ -1132,18 +1132,18 @@
     checks: 'Your plan checks these', stopsAt: 'The stops of one visit',
     stops: [['They find you and book', 'book'], ['They ask a question', 'reply'], ['They walk into your room', 'draw'], ['They pay', 'pay']],
     did: ['You practiced it', 'Still open'],
-    lead: ['You already said it. Here it is in one place.', 'Modules 07 and 09 are where you say what brings people back.'],
+    lead: ['You already said it. Here it is in one place.', 'Lessons 07 and 09 are where you say what brings people back.'],
     back: ['You liked this somewhere else', 'You didn’t see this near you', 'What’s different with you', 'Your habit'],
     keep: ['At the end of every visit', ['Say thank you before they leave.', 'Ask if they’d like to book the next one.']],
     road: ['Each one opens in your plan.', 'Your plan adds these steps as you go.'],
     later: [[45, 'm'], [46, 'm']]
   };
 
-  /* Module 45: tell people before you open. Her plan has the step for the day she opens and the step for a quiet
+  /* Lesson 45: tell people before you open. Her plan has the step for the day she opens and the step for a quiet
      first day. Their names, reasons and asks are the guide's own: the lesson reads them. The plan has no waitlist
      step, so the list is the program's own: a note she keeps herself. Her "opening soon" is made from answers she
-     already gave: who she is (Module 24's sentence) and her one line (Module 09), the same two rows as her hello
-     in Module 43. Nothing is typed, nothing is picked, the app keeps no list, and the lesson writes nothing to
+     already gave: who she is (Lesson 24's sentence) and her one line (Lesson 09), the same two rows as her hello
+     in Lesson 43. Nothing is typed, nothing is picked, the app keeps no list, and the lesson writes nothing to
      her plan.
      tell   the plan's step for the day she opens (reading). soft: the plan's step for a quiet first day (a road row).
      first  [a place she can say it, the lesson whose challenge made it]. did: [she did that challenge, not yet].
@@ -1151,7 +1151,7 @@
      rows   the last three lines of her introduction: [label, line].
      post   [heading over the written one, the copy button, the note under it].
      yes    [heading, a reply to someone who wants to be on her list, the note under it].
-     week   [label, her posting week from Module 22 in one line].
+     week   [label, her posting week from Lesson 22 in one line].
      open   [label over the plan's step, the note under it]. road: [her plan has the first-day step, it has not]. */
   var SOON = {
     tell: 'step:open-announce', soft: 'step:open-soft',
@@ -1164,18 +1164,18 @@
     rows: [['Where you are', 'The doors aren’t open yet.'], ['One small ask', 'Want to be first to know? Send me a message.'], ['Goodbye', 'More soon.']],
     post: ['To post it in writing', 'Copy my post', 'Post it where your people already are. This app posts nothing.'],
     yes: ['When someone says yes', 'Thank you! You’re on my list. You’ll hear from me first.', 'Then add their name to your list.'],
-    week: ['Your week, from Module 22', 'You planned {pace}, starting {day}. Let one post be this one.'],
+    week: ['Your week, from Lesson 22', 'You planned {pace}, starting {day}. Let one post be this one.'],
     open: ['In your plan, for the day you open', 'This one waits for the day you open.'],
     road: ['It opens in your plan.', 'Your plan adds this step as you go.'],
     later: [[46, 'm'], [47, 'c']]
   };
 
-  /* Module 46: see your whole plan in one place. The plan she presents is the one the app already keeps: My
+  /* Lesson 46: see your whole plan in one place. The plan she presents is the one the app already keeps: My
      Opening Binder (public/binder.js), nine chapters put together from her plan, each with the lines the engine
      wrote and its own few words for where it stands. The lesson reads it the way My Suite draws it and keeps no
      second count, no total and no percentage. What comes next is her plan's own next step and the plan's own
      opening-week steps, each opening the plan's own sheet. Her spoken plan is who she is and who she helps (the
-     first two rows of her hello, Module 43), what her Binder says she opens with, and two short lines of ours.
+     first two rows of her hello, Lesson 43), what her Binder says she opens with, and two short lines of ours.
      Nothing is typed, nothing is picked, and nothing has to be finished to finish the program.
      ready, test, soft   the plan's steps before a first client (road rows). tell: the step for the day she opens (reading).
      show   the Binder chapters read out line by line. plan: [the line over them, the label over what is still open].
@@ -1199,10 +1199,10 @@
     later: [[47, 'm'], [47, 'c']]
   };
 
-  /* Module 47: graduation. What the 90 days were for is the founder's own six sentences, each beside the module
+  /* Lesson 47: graduation. What the 90 days were for is the founder's own six sentences, each beside the module
      that teaches it. A row is ticked only when her path shows that module finished: nothing is counted, and
      nothing has to be open, bought or signed to finish. What comes next is her plan's own next step, in the card
-     Module 46 shows. Her Day 1 lines are Module 01's, read back. Today's are her plan out loud (Module 46) down to
+     Lesson 46 shows. Her Day 1 lines are Lesson 01's, read back. Today's are her plan out loud (Lesson 46) down to
      what she opens with, then two short lines of ours. Nothing is typed, picked or saved.
      say    [the sentence, the module that teaches it].
      from   the line under a sentence: [she finished that module, it is still open on her path, it is not built
@@ -1214,13 +1214,13 @@
             line about privacy, the line once it is done].
      solo   the same four, for a founder who has no first recording to play. */
   var GRAD = {
-    lead: 'Six things to be able to say. A tick means you finished that module.',
+    lead: 'Six things to be able to say. A tick means you finished that lesson.',
     say: [['I know what I’m building.', 9], ['I know who I’m building it for.', 8], ['I understand my numbers.', 29], ['I know what I need to do next.', 46], ['I know what can wait.', 25], ['I’m finally comfortable telling people about it.', 45]],
-    from: ['Module {n} · {t}', 'Module {n} is still open on your path.', 'Module {n} isn’t open yet.'],
+    from: ['Lesson {n} · {t}', 'Lesson {n} is still open on your path.', 'Lesson {n} isn’t open yet.'],
     free: 'None of them needs a lease, equipment or an opening date.',
     next: 'The program ends here. Your plan keeps going.',
     keepAt: 'Where everything stays',
-    keep: [['My Path', 'Every module stays open. Go back to any of them.'], ['My Business', 'What you made, and the doors to your plan.']],
+    keep: [['My Path', 'Every lesson stays open. Go back to any of them.'], ['My Business', 'What you made, and the doors to your plan.']],
     then: 'Read them out loud, one after the other.',
     first: ['You did this one on {date}. Find it on your phone.', 'No first one yet? Today’s can be your first.'],
     rows: [['Then', 'On Day 1 I said one day.'], ['Now', 'Today I have a plan, and I know my next step.']],
@@ -1231,6 +1231,41 @@
   /* A post a module writes: [the headline over it, its name in My Content]. */
   var POST = { why: ['We wrote your why.', 'My why'], self: ['We made your strengths card.', 'What I bring'], model: ['We wrote your post.', 'Where I’ll work'], market: ['We wrote your research post.', 'Research day'], client: ['We wrote your post.', 'Who I help'], story: ['We wrote your founder story.', 'My founder story'], board: ['We wrote your post.', 'My look'], name: ['We wrote your naming post.', 'Help me pick a name'], web: ['We wrote your first voiceover.', 'My first voiceover'], inbox: ['We wrote your milestone post.', 'My latest milestone'], kit: ['We wrote your post.', 'My first design'], use: ['We made your post.', 'Product post'], ein: ['We wrote your voiceover.', 'EIN voiceover'] };
   var first = function (list) { return list.map(function (x) { return x[0]; }); };
+
+  /* THE 12 MODULES (Build 347; the founder's approved Companion design, December 29, 2026). The 47 lessons keep
+     their numbers. Each belongs to one module, by the curriculum map (page 16 of the 90-day curriculum).
+       n        the module's number. 13 is the review of Days 85 to 90: it has no candle.
+       name     the module's name.
+       task, cue  the words for its milestone on My Path. keep: its folder in My Business.
+       lessons  the lesson numbers inside it.
+       made     true once its own milestone screen is built (program.js). Until then a module is finished when
+                every lesson in it that plays is done.
+     To build the next milestone: set made here and add its screen in program.js. Nothing else changes. */
+  var MODULES = [
+    { n: 1, name: 'Discover yourself', task: 'Plan your week', cue: 'Choose your work days and time off.', keep: 'Schedule', lessons: [1, 2, 3, 4] },
+    { n: 2, name: 'Define your business', task: 'Choose how to start', cue: 'Choose one room idea or save two to compare.', keep: 'Room ideas', lessons: [5, 6, 7], made: true },
+    { n: 3, name: 'Build your brand', task: 'Build your brand', cue: 'Write one sentence about who you want to help.', keep: 'Brand', lessons: [8, 9, 10, 11, 14] },
+    { n: 4, name: 'Establish your presence', task: 'Write your bio', cue: 'Tell people what you’re working on.', keep: 'Bio', lessons: [12, 13, 15] },
+    { n: 5, name: 'Find your voice', task: 'Plan your first post', cue: 'Make a draft with what you have.', keep: 'First post', lessons: [16, 17, 18, 19, 20, 21, 22] },
+    { n: 6, name: 'Design your services', task: 'Plan one service', cue: 'Set the time and cost for one visit.', keep: 'Services', lessons: [23, 24, 25, 26] },
+    { n: 7, name: 'Know your numbers', task: 'Check your rent', cue: 'See how many visits it takes to cover rent.', keep: 'Money', lessons: [27, 28, 29, 30] },
+    { n: 8, name: 'Make it official', task: 'Track your paperwork', cue: 'Pick one question and a day to check back.', keep: 'Setup', lessons: [31, 32, 33, 34] },
+    { n: 9, name: 'Find your space', task: 'Compare two rooms', cue: 'Compare two costs with the hours you have.', keep: 'Room costs', lessons: [35, 36] },
+    { n: 10, name: 'Build your suite', task: 'Plan your layout', cue: 'List what to check before buying anything.', keep: 'Room checklist', lessons: [37, 38] },
+    { n: 11, name: 'Get ready for clients', task: 'Try a booking', cue: 'Walk through a test visit on your phone.', keep: 'Test booking', lessons: [39, 40, 41, 42, 44] },
+    { n: 12, name: 'Prepare to launch', task: 'Plan your posts', cue: 'Pick how often you want to post.', keep: 'Launch plan', lessons: [43, 45, 46] },
+    { n: 13, name: 'Your milestone', task: 'Review your opening plan', cue: 'Look at what still needs an answer.', keep: 'Opening review', lessons: [47] }
+  ];
+  /* Module 2's milestone, "Where could you start?". It is an idea to explore, never a decision: saving it leaves
+     her plan's own room decision (SPACE.id) exactly as it was. Her tap is the pick start (startd while she has
+     set it aside). Her own question, when she writes one, is the word ownerq and stays on her device.
+     opts: [what she taps, the line under it, the question for an owner, what her saved card calls it]. */
+  var START = {
+    opts: [['Share a room', 'Ask about renting by the day.', 'Could I rent just the days I need?', 'Share a room'],
+      ['Rent my own room', 'Compare the full monthly cost.', 'What would I pay each month, including fees?', 'Rent my own room'],
+      ['I’m still deciding', 'Save both to compare.', 'What would each room cost for the same days?', 'Shared room or private suite']],
+    max: 140
+  };
   /* The answers she taps inside a module, by the name the screens save them under. Her plan keeps the POSITION of
      the option she tapped (and the same for QUESTIONS above), so: add new options at the end of a list, and never
      reorder or remove one. Changing an option's words is fine. A new tapped answer needs its list here. */
@@ -1248,9 +1283,10 @@
     gear: GEAR.ids, gw1: GEAR.whys, gw2: GEAR.whys, gw3: GEAR.whys, again: first(GEAR.again),
     aq1: first(REG.asks), aq2: first(REG.asks), aq3: first(REG.asks),
     bq1: BANK.asks, bq2: BANK.asks, bq3: BANK.asks, nums: first(BANK.keep),
-    iq1: INS.asks, iq2: INS.asks, iq3: INS.asks };
+    iq1: INS.asks, iq2: INS.asks, iq3: INS.asks,
+    start: first(START.opts), startd: first(START.opts) };
 
-  /* Module 23: the facial, in the order she uses it. `ml` is an example amount for one facial, never a rule:
+  /* Lesson 23: the facial, in the order she uses it. `ml` is an example amount for one facial, never a rule:
      she sets her own with the slider. `id` is the library's category. */
   var FACIAL = [
     { id: 'cleanser', t: 'Cleanser', s: 'cleanser', p: 'cleansers', ml: 5 },
@@ -1261,7 +1297,7 @@
     { id: 'spf', t: 'Sunscreen', s: 'sunscreen', p: 'sunscreens', ml: 2 }
   ];
 
-  /* Module 32: the EIN sheet. The facts are the ones on the app's own EIN step (knowledge/guide, step:ein, read at IRS.gov). */
+  /* Lesson 32: the EIN sheet. The facts are the ones on the app's own EIN step (knowledge/guide, step:ein, read at IRS.gov). */
   var EIN = {
     link: 'https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number',
     ready: ['Your business’s legal name', 'Your business address', 'Your own Social Security number or tax ID', 'The date your business started'],
@@ -1270,17 +1306,17 @@
 
   /* Where a piece of content comes back on her path. */
   var WHEN = {
-    why: [['Module 09 · Days 15 to 30', 'It becomes your founder story.'], ['Module 18 · Days 31 to 45', 'Your first post, when you’re ready.'], ['Module 45 · Days 76 to 90', 'You use it to introduce your business.']],
-    self: [['Module 09 · Days 15 to 30', 'It goes into your founder story.'], ['Module 21 · Days 31 to 45', 'You say it on camera, when you’re ready.']],
-    model: [['Module 35 · Days 61 to 75', 'You look at real rooms, one by one.'], ['Module 36 · Days 61 to 75', 'You practice your questions for a landlord.'], ['Module 37 · Days 61 to 75', 'You design your treatment room.']],
-    market: [['Module 17 · Days 31 to 45', 'You learn light and framing, and film three more.'], ['Module 19 · Days 31 to 45', 'You edit clips like these into a 10-second Reel.'], ['Module 28 · Days 46 to 60', 'You set your price, with these prices beside you.']],
-    client: [['Module 09 · Days 15 to 30', 'They go into your message and your founder story.'], ['Module 16 · Days 31 to 45', 'Your content ideas are written for them.'], ['Module 43 · Days 76 to 90', 'You go and meet them.']],
-    story: [['Module 15 · Days 31 to 45', 'Your one line goes in your bio.'], ['Module 20 · Days 31 to 45', 'You learn hooks, and tell it shorter.'], ['Module 45 · Days 76 to 90', 'You say it when you introduce your business.']],
-    board: [['Module 14 · Days 15 to 30', 'Your colors and fonts come from this board.'], ['Module 17 · Days 31 to 45', 'You take photos that match it.'], ['Module 37 · Days 61 to 75', 'You design your room from it.']],
-    name: [['Module 12 · Days 15 to 30', 'You look up the web address and the handle.'], ['Module 15 · Days 31 to 45', 'Your name goes on your profile.'], ['Module 45 · Days 76 to 90', 'You say it when you introduce your business.']],
-    web: [['Module 13 · Days 15 to 30', 'Your business email lives at your web address.'], ['Module 15 · Days 31 to 45', 'Your handle goes on your profile.'], ['Module 41 · Days 76 to 90', 'Your website opens at your web address.']],
-    inbox: [['Module 15 · Days 31 to 45', 'Your business email goes on your profile.'], ['Module 39 · Days 76 to 90', 'Your booking page signs in with it.'], ['Module 42 · Days 76 to 90', 'Clients write to you there.']],
-    kit: [['Module 15 · Days 31 to 45', 'Your profile wears your colors.'], ['Module 18 · Days 31 to 45', 'Your carousels use this kit.'], ['Module 41 · Days 76 to 90', 'Your landing page wears it too.']],
+    why: [['Lesson 09 · Days 15 to 30', 'It becomes your founder story.'], ['Lesson 18 · Days 31 to 45', 'Your first post, when you’re ready.'], ['Lesson 45 · Days 76 to 90', 'You use it to introduce your business.']],
+    self: [['Lesson 09 · Days 15 to 30', 'It goes into your founder story.'], ['Lesson 21 · Days 31 to 45', 'You say it on camera, when you’re ready.']],
+    model: [['Lesson 35 · Days 61 to 75', 'You look at real rooms, one by one.'], ['Lesson 36 · Days 61 to 75', 'You practice your questions for a landlord.'], ['Lesson 37 · Days 61 to 75', 'You design your treatment room.']],
+    market: [['Lesson 17 · Days 31 to 45', 'You learn light and framing, and film three more.'], ['Lesson 19 · Days 31 to 45', 'You edit clips like these into a 10-second Reel.'], ['Lesson 28 · Days 46 to 60', 'You set your price, with these prices beside you.']],
+    client: [['Lesson 09 · Days 15 to 30', 'They go into your message and your founder story.'], ['Lesson 16 · Days 31 to 45', 'Your content ideas are written for them.'], ['Lesson 43 · Days 76 to 90', 'You go and meet them.']],
+    story: [['Lesson 15 · Days 31 to 45', 'Your one line goes in your bio.'], ['Lesson 20 · Days 31 to 45', 'You learn hooks, and tell it shorter.'], ['Lesson 45 · Days 76 to 90', 'You say it when you introduce your business.']],
+    board: [['Lesson 14 · Days 15 to 30', 'Your colors and fonts come from this board.'], ['Lesson 17 · Days 31 to 45', 'You take photos that match it.'], ['Lesson 37 · Days 61 to 75', 'You design your room from it.']],
+    name: [['Lesson 12 · Days 15 to 30', 'You look up the web address and the handle.'], ['Lesson 15 · Days 31 to 45', 'Your name goes on your profile.'], ['Lesson 45 · Days 76 to 90', 'You say it when you introduce your business.']],
+    web: [['Lesson 13 · Days 15 to 30', 'Your business email lives at your web address.'], ['Lesson 15 · Days 31 to 45', 'Your handle goes on your profile.'], ['Lesson 41 · Days 76 to 90', 'Your website opens at your web address.']],
+    inbox: [['Lesson 15 · Days 31 to 45', 'Your business email goes on your profile.'], ['Lesson 39 · Days 76 to 90', 'Your booking page signs in with it.'], ['Lesson 42 · Days 76 to 90', 'Clients write to you there.']],
+    kit: [['Lesson 15 · Days 31 to 45', 'Your profile wears your colors.'], ['Lesson 18 · Days 31 to 45', 'Your carousels use this kit.'], ['Lesson 41 · Days 76 to 90', 'Your landing page wears it too.']],
     use: [['This week', 'Post it, if you want to.'], ['Later', 'Use the same idea for your mask or your serum.']],
     ein: [['This week', 'Post the voiceover, if you want to.'], ['Later', 'Do one for your business name.']]
   };
@@ -1300,5 +1336,5 @@
     KIND: KIND, TESTS: TESTS, NAME: NAME, WEB: WEB, HELP: HELP, VOICE: VOICE, WAIT: WAIT,
     MAIL: MAIL, SAFE: SAFE, LOCK: LOCK, MILE: MILE, KIT: KIT, TYPE: TYPE, FONTS: FONTS, MAKES: MAKES,
     APPS: APPS, BIO: BIO, DOING: DOING, PILLARS: PILLARS, FORMATS: FORMATS, IDEAS: IDEAS, IDEA: IDEA, EYE: EYE, FILM: FILM, TEACH: TEACH, REEL: REEL, HOOKS: HOOKS, TALK: TALK, WEEK: WEEK, REPS: REPS, GEAR: GEAR, REG: REG, BANK: BANK, INS: INS, TOUR: TOUR, LAND: LAND, DRAW: DRAW, FILE: FILE, BOOK: BOOK, PAY: PAY, SITE: SITE, REPLY: REPLY, LOCAL: LOCAL, VISIT: VISIT, SOON: SOON, BINDER: BINDER, GRAD: GRAD,
-    TOTAL: TOTAL, PLAY: PLAY, PICKS: PICKS, moduleAt: moduleAt, phaseOf: phaseOf };
+    TOTAL: TOTAL, PLAY: PLAY, PICKS: PICKS, MODULES: MODULES, START: START, moduleAt: moduleAt, phaseOf: phaseOf };
 });
