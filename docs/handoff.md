@@ -5289,3 +5289,30 @@ The founder’s word of December 28 still stands: "after this work on the applic
 **Next.** Module 19, Basic video editing, with its challenge "Edit a 10-second Reel".
 
 **Not to be promoted.** Test only.
+
+## Build 318 · Claude: Module 19 can be played, her first Reel planned to the second (test site only)
+
+The founder’s word of December 28 still stands: "after this work on the application", with "yeah keep building it". Engine 1.8.63, guide 56, library 20 and plan format 20 are unchanged.
+
+**Module 19, Basic video editing (`reel`).** Its challenge is "Edit a 10-second Reel". Earlier modules had already said what happens here: "Three short clips, with your words on top" (Module 16), "You edit clips like these into a 10-second Reel" (Module 07), and Module 17 pointed its clips here. A list of editing tips is what a blog gives her. Here she makes the three decisions an edit is made of, and leaves with a cut list.
+
+- **Trim to ten** (`trimStep`, `REEL.secs`, `cutBar()`). Her three clips are the ones of Module 17 (`myClips()`). Each starts at five seconds, the length Module 17 asked her to film. A bar shows the three against the ten-second mark, and a line under it says where she stands: "15 seconds. Trim 5 more.", "9 seconds. Add 1 back.", "10 seconds. Just right." Each clip has a minus and a plus (two to five seconds, never longer than she filmed). Next waits for ten. A card says what to cut: the start, the end, any part that shakes.
+- **Your words on top** (`sayStep`, `REEL.say`). Four one-tap lines: "I’m building {name}." (or the line without a name), and the lines of the three ideas her clips go with. No typing.
+- **Your cut** (`cutStep`). A phone frame with her line near the top and her clips below, one at a time. "Play my 10 seconds" plays it on the clock the challenge’s practice run already had (`run()` now takes how long each line stays up), so she feels how short ten seconds is. Then her cut list, "Copy my cut list", six steps to edit it on her phone, and where her path uses it (Modules 20 and 22).
+- **The challenge** (`DOING.reel`) is something she does in her own editor, so it uses the "doing" challenge with a small drawing of a phone. "Copy my cut list" is there too. My Business calls it "Reel".
+
+**Held to the rules.** The app edits nothing, films nothing and keeps no video. No editing app is named and none is linked. Nothing is said about music or sound to use, and nothing about reach, views or results. No "must", no "required", no em dashes.
+
+**Saved data.** Four new tapped picks, all positions: `cut1`, `cut2`, `cut3` (in `REEL.secs`: 2, 3, 4, 5) and `say` (in `REEL.say`, four options). A clip she never trimmed keeps nothing and reads as five seconds. Both lists may only grow at the end. No typed words, no new engine write, no new field type.
+
+**One shared helper changed.** `run(list, done, beats)` in `program.js`: the third value is new and optional. Without it the Reel preview of a post and the practice run behave as before.
+
+**The order.** `ORDER` is now 01 to 19, then 23, 32. A phone that had finished Module 18 is offered Module 19 next.
+
+**For ChatGPT (words and pictures).** The words are in `public/companion/program-data.js`: `REEL` (what to cut, the four line names, the two "I’m building" lines, where words go, the six editing steps), `DOING.reel`, and the lesson entry with its `HOW`, `DONE` and `MADE` lines. Reword in place freely. Keep `REEL.secs` and `REEL.say` in order (her plan keeps positions). The opening picture is `illustrations/kit.webp`, already in the app: if you have a better one for editing, send it through the Shared Hub. The bar, the steppers and the phone frame are CSS (`.bp-cutbar`, `.bp-stepper`, `.bp-phone.is-reel` in `program.css`).
+
+**Files.** Changed: `public/companion/program-data.js`, `program.js`, `program.css`, `public/companion.html` (three cache numbers), `release-manifest.json`, `tests/program-303.test.mjs` (23 tests), `tests/browser/program-303.cjs` (a thirteenth walk, M, for Module 19).
+
+**Next.** Module 20, Hooks, captions and storytelling, with its challenge "Record an educational voiceover". Promises it has to keep: "You learn hooks, and tell it shorter" (Module 09), "Voiceover: your voice over a few clips. No face needed." (Module 16).
+
+**Not to be promoted.** Test only.

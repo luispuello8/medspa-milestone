@@ -16,6 +16,45 @@
   },
   "builds": [
     {
+      "build": 318,
+      "date": "2026-12-28",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Module 19 can be played: she trims her three clips to ten seconds and plans her first Reel (test site only)",
+      "review": "founder",
+      "whatsNew": [
+        "Module 19 can be played. It is the fifth module of Phase 3, Become visible.",
+        "Trim to ten: her three clips start at five seconds each. She taps to trim them to ten seconds.",
+        "A small bar shows her three clips against the ten-second mark.",
+        "Your words on top: she taps one line. One is about her business, three come from her own ideas.",
+        "Your cut: a phone frame plays her ten seconds, with her words on top.",
+        "Copy my cut list gives her the plan to keep beside her editor.",
+        "Six short steps to edit it on her phone.",
+        "Her challenge is to edit the Reel in her own editor. She posts it when she is ready."
+      ],
+      "known": [
+        "Test site only. The live app, the website and the sales page demo do not show the program.",
+        "The app does not edit, film or keep any video. The phone frame shows words, not her clips.",
+        "No editing app is named. Her app’s own editor or any video editor works.",
+        "Nothing is said about music, and nothing about reach or views.",
+        "She types nothing. Her seconds and her line are kept as taps.",
+        "A founder who picked no ideas still gets three clips and four lines.",
+        "Twenty-one of 47 modules can be played: 01 to 19, 23 and 32. Module 20 comes next.",
+        "The app does not record. No lesson videos yet."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/ready. On My Path, open Phase 3, then Module 19.",
+        "On Trim to ten, tap the minus signs. Is it clear when you reach ten seconds?",
+        "Pick a line for the top. Do the lines sound like you?",
+        "On Your cut, tap Play. Does ten seconds feel short enough to try?",
+        "Tap Copy my cut list and paste it into Notes. Could you follow it in an editor?",
+        "Tap Now edit it. Are the steps clear?",
+        "Open My Business. Is Reel · Module 19 in My Content?"
+      ]
+    },
+    {
       "build": 317,
       "date": "2026-12-28",
       "by": "Claude",

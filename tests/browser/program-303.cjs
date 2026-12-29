@@ -18,7 +18,7 @@
 // typed words and stay on her device, and nothing is written or posted for her.
 // Build 316: Module 17 can be played. Walk K plays it; she trains her eye on four pairs of drawings, her three clips
 // go with the ideas she tapped in Module 16, and nothing new is saved.
-// Twelve walks, so they can run side by side: MM_PART=L (Module 18), MM_PART=K (Module 17), MM_PART=J (Module 16), MM_PART=I (Module 15), MM_PART=H (Modules 13 and 14), MM_PART=G (Modules 11 and 12), MM_PART=F (Modules 09 and 10), MM_PART=E (Modules 07 and 08), MM_PART=D (Modules 03 and 06), MM_PART=A (welcome, Module 01 and 02, My Path, My Business, the app without
+// Thirteen walks, so they can run side by side: MM_PART=M (Module 19), MM_PART=L (Module 18), MM_PART=K (Module 17), MM_PART=J (Module 16), MM_PART=I (Module 15), MM_PART=H (Modules 13 and 14), MM_PART=G (Modules 11 and 12), MM_PART=F (Modules 09 and 10), MM_PART=E (Modules 07 and 08), MM_PART=D (Modules 03 and 06), MM_PART=A (welcome, Module 01 and 02, My Path, My Business, the app without
 // the program), MM_PART=B (Modules 04, 05, 23 and 32, with what Module 23 writes to her plan) and MM_PART=C (her own saved
 // plan, the /ready shortcut, and the live addresses where the program never runs). Without MM_PART all twelve run.
 // MM_WIDTH (375 by default), MM_SHOT_DIR for pictures, PLAYWRIGHT_MODULE, PW_CHANNEL.
@@ -206,8 +206,8 @@ async function walkB(browser) {
   await page.waitForFunction(key => !localStorage.getItem(key), NOTES);
   const moved = (await plan(page)).ext.program;
   assert.deepEqual(moved.done, ['intro', 'why']); assert.equal(moved.startedOn, D); assert.deepEqual(moved.picks, {'q.cam': 0, 'q.time': 1, 'q.learn': 0, 'q.fear': 3});
-  // This walk is about Modules 04, 05, 23 and 32. Modules 03 and 06 (walk D), 07 and 08 (walk E), 09 and 10 (walk F), 11 and 12 (walk G), 13 and 14 (walk H), 15 (walk I) and 16 (walk J) have their own, so they are marked done here.
-  await page.evaluate(() => { const h = window.MMCompanionHost, p = h.guide().program; h.change(plan => h.G.setProgram(plan, h.knowledge, {startedOn: p.startedOn, picks: p.picks, done: p.done.concat(['self', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach'])}), true); });
+  // This walk is about Modules 04, 05, 23 and 32. Modules 03 and 06 (walk D), 07 and 08 (walk E), 09 and 10 (walk F), 11 and 12 (walk G), 13 and 14 (walk H), 15 (walk I), 16 (walk J), 17 (walk K), 18 (walk L) and 19 (walk M) have their own, so they are marked done here.
+  await page.evaluate(() => { const h = window.MMCompanionHost, p = h.guide().program; h.change(plan => h.G.setProgram(plan, h.knowledge, {startedOn: p.startedOn, picks: p.picks, done: p.done.concat(['self', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel'])}), true); });
   await page.reload(); await stage.waitFor(); assert.match(await stage.innerText(), /Module 04 of 47/);
 
   // Module 04: a day, a time and a real calendar file that repeats every week.
@@ -313,7 +313,7 @@ async function walkB(browser) {
   await dock('Today'); await stage.getByText('You’ve done every module that’s open.').waitFor(); await look('all-done');
   // What Module 23 keeps of hers: how she uses her cleansers, the price she typed, the size of her own bottle.
   const end = (await plan(page)).ext.program, mine23 = Object.keys(end.vals).find(k => k.startsWith('my:'));
-  assert.deepEqual(end.done, ['intro', 'why', 'self', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'time', 'lic', 'use', 'ein']);
+  assert.deepEqual(end.done, ['intro', 'why', 'self', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'time', 'lic', 'use', 'ein']);
   assert.deepEqual(end.use, {cleanser: {mode: 'one', ml: 5}, exfoliant: {mode: 'one'}}); assert.deepEqual(end.vals[CLEANSER], {p: 33}); assert.deepEqual(end.vals[mine23], {z: 200, u: 'ml'});
   assert.deepEqual(end.chal.time, {state: 'done', mode: 'photo', on: D}); assert.deepEqual(end.chal.lic, {state: 'later'}); assert.equal(end.chal.ein.mode, 'voice');
   assert.equal(end.picks.day, 0); assert.equal(end.picks.hr, 2); assert.equal(end.picks.svc, 1); assert.equal(end.picks.biz, 1); assert.match(end.words.mail, /^Hello,\n\nI am a nurse practitioner/);
@@ -1375,7 +1375,7 @@ async function walkI(browser) {
   if (!await stage.locator('[data-bp=lesson][data-id=social]').count()) await stage.locator('[data-bp=phase][data-id="2"]').click();
   await stage.locator('[data-bp=lesson][data-id=social]').waitFor(); await look('path-phase-3');
   assert.match(await stage.innerText(), /15 · Setting up social media profiles\s+Challenge: complete your public profile\s+Done[\s\S]*16 · Understanding content pillars\s+Challenge: develop 20 content ideas/);
-  assert.equal(await stage.locator('[data-bp=lesson]').count(), 4, 'Modules 15 to 18 open in Phase 3');
+  assert.equal(await stage.locator('[data-bp=lesson]').count(), 5, 'Modules 15 to 19 open in Phase 3');
 
   // A founder who skipped ahead: no name, no look, no client card. Nothing is made up for her.
   await page.evaluate(() => localStorage.clear()); await page.goto(origin + '/companion?sample=1&program=1'); await stage.waitFor();
@@ -1513,7 +1513,7 @@ async function walkJ(browser) {
   if (!await stage.locator('[data-bp=lesson][data-id=pillars]').count()) await stage.locator('[data-bp=phase][data-id="2"]').click();
   await stage.locator('[data-bp=lesson][data-id=pillars]').waitFor(); await look('path-phase-3');
   assert.match(await stage.innerText(), /16 · Understanding content pillars\s+Challenge: develop 20 content ideas\s+Done[\s\S]*17 · Photography, lighting and framing\s+Challenge: capture intentional B-roll/);
-  assert.equal(await stage.locator('[data-bp=lesson]').count(), 4);
+  assert.equal(await stage.locator('[data-bp=lesson]').count(), 5);
   // Back in the module her three are still marked.
   await stage.locator('[data-bp=lesson][data-id=pillars]').click(); await title(/^You already know what to post\.$/, 'hook-16-again'); await tap('Let’s go'); await title(/^Your four pillars$/, 'four-again'); await next(); await title(/^Your 20 ideas$/, 'twenty-again');
   assert.deepEqual(await now().locator('.bp-opt.is-idea[aria-pressed=true]').evaluateAll(els => els.map(e => e.dataset.val)), ['Who I’m for', 'What stops them', 'My name']);
@@ -1627,7 +1627,7 @@ async function walkK(browser) {
   if (!await stage.locator('[data-bp=lesson][data-id=light]').count()) await stage.locator('[data-bp=phase][data-id="2"]').click();
   await stage.locator('[data-bp=lesson][data-id=light]').waitFor(); await look('path-phase-3-17');
   assert.match(await stage.innerText(), /17 · Photography, lighting and framing\s+Challenge: capture intentional B-roll\s+Done[\s\S]*18 · Canva carousels and educational content/);
-  assert.equal(await stage.locator('[data-bp=lesson]').count(), 4);
+  assert.equal(await stage.locator('[data-bp=lesson]').count(), 5);
   // Opened again, the pairs start fresh: nothing about them was kept.
   await stage.locator('[data-bp=lesson][data-id=light]').click(); await title(/^Good light is free\.$/, 'hook-17-again'); await tap('Let’s go'); await title(/^Train your eye$/, 'eye-again');
   assert.equal(await now().locator('.bp-eye-rule').count(), 0); assert(await now().locator('.bp-foot .bp-btn').isDisabled());
@@ -1742,13 +1742,13 @@ async function walkL(browser) {
   const eighteen = await program();
   assert.deepEqual(eighteen.done, SEVENTEEN.concat(['teach'])); assert.equal(eighteen.picks.teach, 3); assert.deepEqual(eighteen.chal.teach, {state: 'done', mode: 'photo', on: D});
   assert.deepEqual(Object.keys(eighteen.words), ['pt1', 'pt2']); assert.deepEqual(eighteen.posts, {why: {tone: 0, aud: 0}}, 'Module 18 writes no post of its own');
-  // Today moves on, and My Path shows four of Phase 3 open.
-  await dock('Today'); await stage.getByText('Module 23 of 47').waitFor();
+  // Today moves on to Module 19, and My Path shows five of Phase 3 open.
+  await dock('Today'); await stage.getByText('Module 19 of 47').waitFor();
   await dock('My Path'); await page.locator('[data-bp-view=path]').waitFor();
   if (!await stage.locator('[data-bp=lesson][data-id=teach]').count()) await stage.locator('[data-bp=phase][data-id="2"]').click();
   await stage.locator('[data-bp=lesson][data-id=teach]').waitFor(); await look('path-phase-3-18');
   assert.match(await stage.innerText(), /18 · Canva carousels and educational content\s+Challenge: publish your first educational post when ready\s+Done[\s\S]*19 · Basic video editing/);
-  assert.equal(await stage.locator('[data-bp=lesson]').count(), 4);
+  assert.equal(await stage.locator('[data-bp=lesson]').count(), 5);
   // Opened again, her topic is still marked and her points are still in their boxes.
   await stage.locator('[data-bp=lesson][data-id=teach]').click(); await title(/^You know things people wish they knew\.$/, 'hook-18-again'); await tap('Let’s go'); await title(/^What will you teach\?$/, 'topic-again');
   assert.deepEqual(await now().locator('.bp-opt.is-idea[aria-pressed=true]').evaluateAll(els => els.map(e => e.dataset.val)), ['How I work']);
@@ -1787,6 +1787,147 @@ async function walkL(browser) {
   await page.close();
 }
 
+/* Walk M (Build 318): Module 19. She trims her three clips from fifteen seconds to ten, picks one line for the top,
+   watches her cut play in the phone frame, and edits it in her own editor. */
+async function walkM(browser) {
+  const {page, errors, seen, stage, now, look, title, tap, closed, dock} = await open(browser);
+  const DATA = require(path.join(folder, 'companion/program-data.js'));
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], {origin});
+  await page.goto(origin + '/companion?sample=1&program=1'); await stage.waitFor();
+  const seed = (done, picks, name, feel) => page.evaluate(([day, done, picks, name, feel]) => { const h = window.MMCompanionHost, K = h.knowledge;
+    h.change(plan => { if (feel) plan = h.G.choose(plan, K, 'dec:brand-feel', feel, day); if (name) plan = h.G.setBlank(plan, K, 'practice_name', name); return h.G.setProgram(plan, K, {startedOn: day, done, picks}); }, true); }, [D, done, picks, name, feel]);
+  // She has finished Modules 01 to 18. Her three clips are the ones for the three ideas she tapped in Module 16.
+  const EIGHTEEN = ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach'];
+  await seed(EIGHTEEN, {'q.cam': 0, pull: 2, who: 1, want: 2, stop: 2, where: 0, good1: 0, good2: 1, good3: 2, afraid: 1, belief: 1, diff: 1, leave: 1, word1: 0, word2: 1, word3: 2, gap1: 0, nstyle: 1, letters: 0, app: 0, top1: 5, top2: 7, top3: 13, teach: 3}, 'Glow & Co. Skin', 'luxe');
+  await page.reload(); await stage.waitFor();
+  assert.match(await stage.innerText(), /Phase 3 · Become visible[\s\S]*Module 19 of 47[\s\S]*Cut your first Reel[\s\S]*Your challenge: edit a 10-second Reel/);
+  await look('today-19');
+  const next = () => now().locator('.bp-foot .bp-btn').click();
+  const go = () => now().locator('.bp-foot .bp-btn');
+  const copied = async () => (await page.evaluate(() => navigator.clipboard.readText())).replace(/\r\n/g, '\n');
+  const trim = (k, d) => now().locator('[data-bp=trim][data-id="' + k + '"][data-val="' + d + '"]');
+  const lens = () => now().locator('.bp-stepper b').allInnerTexts();
+  const say = async () => (await now().locator('.bp-cutsay').innerText()).replace(/\s+/g, ' ');
+  const cp = text => now().locator('#bp-cp').filter({hasText: text});
+  const program = async () => (await plan(page)).ext.program;
+  const online = () => page.evaluate(key => window.MMCompanionHost.G.shareable(JSON.parse(localStorage.getItem(key)).guide).ext.program, PLAN);
+  const CLIPS = ['An empty chair, by a window.', 'A mirror, with soft light on it.', 'Your hands, smoothing a clean sheet.'];
+  const LINE = '“Nobody is judging your skin here.”';
+
+  await stage.getByRole('button', {name: 'Start'}).click(); await title(/^Ten seconds is enough\.$/, 'hook-19');
+  assert.match(await now().innerText(), /Module 19 · Basic video editing[\s\S]*You leave with: your first Reel planned: three clips, ten seconds and your words on top[\s\S]*Then your challenge: edit a 10-second Reel/);
+  // Trim to ten: her three clips of Module 17, five seconds each as she filmed them. Next waits for ten.
+  await tap('Let’s go'); await title(/^Trim to ten$/, 'trim');
+  assert.deepEqual(await now().locator('.bp-cut > p').allInnerTexts(), CLIPS);
+  assert.deepEqual(await lens(), ['5 seconds', '5 seconds', '5 seconds']); assert.equal(await say(), '15 seconds. Trim 5 more.');
+  assert.equal(await go().isDisabled(), true); assert.equal(await trim(0, 1).isDisabled(), true, 'a clip is never longer than she filmed it');
+  assert.equal(await now().locator('.bp-cutbar').getAttribute('aria-label'), 'Your Reel is 15 seconds long. The goal is 10.');
+  await trim(0, -1).click(); await trim(0, -1).click(); await trim(0, -1).click();
+  assert.deepEqual(await lens(), ['2 seconds', '5 seconds', '5 seconds']); assert.equal(await trim(0, -1).isDisabled(), true, 'two seconds is the shortest');
+  assert.equal(await say(), '12 seconds. Trim 2 more.'); await look('trim-part');
+  assert.equal(await page.evaluate(() => document.activeElement && document.activeElement.getAttribute('aria-label')), 'Clip 1, one second longer', 'when a button turns off, the other one of that clip takes the focus');
+  await trim(2, -1).click(); await trim(2, -1).click(); await trim(2, -1).click();
+  assert.equal(await say(), '9 seconds. Add 1 back.'); assert.equal(await go().isDisabled(), true, 'under ten waits too');
+  await trim(2, 1).click();
+  assert.deepEqual(await lens(), ['2 seconds', '5 seconds', '3 seconds']); assert.equal(await say(), '10 seconds. Just right.');
+  assert.equal(await now().locator('.bp-cutbar.is-right').count(), 1); assert.equal(await go().isDisabled(), false);
+  // The bar is drawn to scale: her three clips, ending at the ten-second mark.
+  const bar = await now().locator('.bp-cutbar').evaluate(el => { const w = el.querySelector('.bp-cuttrack').getBoundingClientRect(), parts = [...el.querySelectorAll('.bp-cuttrack i')].map(i => i.getBoundingClientRect()), mark = el.querySelector('em').getBoundingClientRect();
+    return {parts: parts.map(r => Math.round(r.width / w.width * 15)), end: Math.round(parts[2].right - mark.left), inside: mark.right <= w.right + 1}; });
+  assert.deepEqual(bar.parts, [2, 5, 3]); assert.ok(Math.abs(bar.end) <= 2, 'her three clips end at the mark'); assert.equal(bar.inside, true, 'the mark’s label stays on the screen');
+  const taps = await now().locator('.bp-stepper button').evaluateAll(els => els.map(e => { const r = e.getBoundingClientRect(); return Math.round(Math.min(r.width, r.height)); }));
+  assert.ok(taps.every(x => x >= 44), 'every − and + is big enough for a thumb');
+  assert.match(await now().innerText(), /What to cut\s+The start, where you press record\.\s+The end, where you reach for the button\.\s+Any part that shakes\./);
+  await look('trim-right');
+  // Her words on top: one line about her business, or the line of one of the ideas her clips go with.
+  await next(); await title(/^Your words on top$/, 'say');
+  assert.deepEqual(await now().locator('.bp-opt.is-idea').evaluateAll(els => els.map(e => e.dataset.val)), DATA.PICKS.say);
+  assert.deepEqual(await now().locator('.bp-opt.is-idea b').allInnerTexts(), ['I’m building Glow & Co. Skin.', 'I’m building this for a mom who takes care of everyone but herself.', LINE, 'I explain every step before I do it. Here’s why.']);
+  assert.deepEqual(await now().locator('.bp-opt.is-idea small').allInnerTexts(), ['Goes with all three', 'Goes with clip 1', 'Goes with clip 2', 'Goes with clip 3']);
+  assert.equal(await now().locator('.bp-opt.is-idea[aria-pressed=true]').count(), 0);
+  assert.match(await now().innerText(), /Where your words go\s+Near the top, where you left room\.\s+Big enough to read on a phone\.\s+Short enough to read in one look\./);
+  await now().locator('.bp-opt.is-idea[data-val="My second idea"]').click(); await title(/^Your cut$/, 'cut');
+  // Her cut: the phone frame shows her line on top and her first clip, and the list has her seconds.
+  assert.equal(await now().locator('#bp-frame .bp-top').innerText(), LINE); assert.equal(await now().locator('#bp-cp').innerText(), 'Clip 1. ' + CLIPS[0]);
+  assert.deepEqual(await now().locator('#bp-frame .bp-ticks i').evaluateAll(els => els.map(e => e.style.flexGrow)), ['2', '5', '3']);
+  const frame = await now().locator('#bp-frame').evaluate(el => { const f = el.getBoundingClientRect(), t = el.querySelector('.bp-top').getBoundingClientRect(), c = el.querySelector('.bp-cp').getBoundingClientRect(); return [t.top - f.top < f.height / 3, t.bottom <= c.top, t.left >= f.left && t.right <= f.right]; });
+  assert.deepEqual(frame, [true, true, true], 'her words sit near the top, above the clip, inside the frame');
+  const cutText = await now().innerText();
+  assert.match(cutText, /Three clips, 10 seconds, one line\./);
+  assert.match(cutText, /Your cut list\s+1\s+An empty chair, by a window\.\s+2 seconds\s+2\s+A mirror, with soft light on it\.\s+5 seconds\s+3\s+Your hands, smoothing a clean sheet\.\s+3 seconds\s+Words on top\s+“Nobody is judging your skin here\.”/);
+  assert.match(cutText, /Edit it on your phone\s+Open your app’s editor, or any video editor\.\s+Add your three clips, in this order\.\s+Trim each one to its seconds\.\s+Add your words\. Keep them near the top\.\s+Watch it with the sound off\. Does it still make sense\?\s+Save it to your phone\./);
+  assert.match(cutText, /Your path uses it here\s+20\s+Record an educational voiceover\s+Days 31 to 45 · a confidence challenge\s+22\s+Prepare one week of content\s+Days 31 to 45 · a confidence challenge/i);
+  assert.equal(await now().locator('a[href]').count(), 0, 'the module links nowhere'); assert.equal(await now().locator('input, textarea, video').count(), 0, 'she types nothing, and the app films nothing');
+  // Play: each clip stays up for its own seconds, and her words stay up the whole time.
+  await tap('Play my 10 seconds'); await now().locator('#bp-play').filter({hasText: /^Stop$/}).waitFor(); assert.equal(await now().locator('#bp-frame.is-on').count(), 1);
+  await cp('Clip 2. ' + CLIPS[1]).waitFor({timeout: 6000}); const two = Date.now();
+  assert.deepEqual(await now().locator('#bp-frame .bp-ticks i').evaluateAll(els => els.map(e => e.classList.contains('is-on'))), [true, true, false]);
+  assert.equal(await now().locator('#bp-frame .bp-top').innerText(), LINE);
+  await cp('Clip 3. ' + CLIPS[2]).waitFor({timeout: 12000}); const held = Date.now() - two;
+  assert.ok(held >= 4300, 'her second clip stays up for its five seconds, not for a reading pause: ' + held + ' ms');
+  await now().locator('#bp-play').filter({hasText: /^Play it again$/}).waitFor({timeout: 8000}); assert.equal(await now().locator('#bp-frame.is-on').count(), 0);
+  await tap('Play it again'); await now().locator('#bp-play').filter({hasText: /^Stop$/}).waitFor(); await cp('Clip 1. ' + CLIPS[0]).waitFor();
+  await tap('Stop'); await now().locator('#bp-play').filter({hasText: /^Play it again$/}).waitFor(); assert.equal(await now().locator('#bp-frame.is-on').count(), 0);
+  await look('cut');
+  await page.evaluate(() => navigator.clipboard.writeText('')); await tap('Copy my cut list'); await page.waitForFunction(() => navigator.clipboard.readText().then(t => t.startsWith('MY 10-SECOND REEL')));
+  assert.equal(await copied(), 'MY 10-SECOND REEL\nWords on top: ' + LINE + '\n\nCLIP 1 · 2 seconds\n' + CLIPS[0] + '\n\nCLIP 2 · 5 seconds\n' + CLIPS[1] + '\n\nCLIP 3 · 3 seconds\n' + CLIPS[2]);
+  // The challenge is hers to make, in her own editor. Posting is her choice.
+  await tap('Now edit it'); await title(/^Edit a 10-second Reel$/, 'challenge-19');
+  assert.equal(await now().locator('#bp-modes').count(), 0, 'editing has no camera or voice choice');
+  assert.match(await now().innerText(), /Confidence challenge 19 of 47[\s\S]*Edit it on your phone\. Post it when you’re ready, not before\.[\s\S]*Open your app’s editor, or any video editor\. Add your three clips, in order\.[\s\S]*Trim each one to its seconds\. Put your words on top\. Save it\.[\s\S]*Come back and tap I did it\.[\s\S]*Post it when you’re ready, not before\. This app posts nothing for you\./);
+  await page.evaluate(() => navigator.clipboard.writeText('')); await now().locator('.bp-foot [data-bp=copy-cut]').click(); await page.waitForFunction(() => navigator.clipboard.readText().then(t => t.startsWith('MY 10-SECOND REEL')));
+  await tap('I did it'); await now().locator('#bp-priv').filter({hasText: /^Done on Dec 3\. Keep your Reel\. Module 22 puts it in your first week\.$/}).waitFor(); await look('challenge-19-done');
+  await tap('Finish'); await title(/^You know how to cut a Reel\.$/, 'finish-19');
+  assert.match(await now().innerText(), /Module 19 of 47[\s\S]*Your challenge is done\./);
+  await tap('See My Business'); await closed(); await page.locator('[data-bp-view=business]').waitFor();
+  assert.match(await stage.innerText(), /Reel · Module 19\s+Done Dec 3\.\s/); await look('business-after-19');
+  const nineteen = await program();
+  assert.deepEqual(nineteen.done, EIGHTEEN.concat(['reel'])); assert.deepEqual(nineteen.chal.reel, {state: 'done', mode: 'photo', on: D});
+  assert.deepEqual([nineteen.picks.cut1, nineteen.picks.cut2, nineteen.picks.cut3, nineteen.picks.say], [0, undefined, 1, 2], 'her seconds and her line are kept as positions; a clip she never trimmed keeps nothing');
+  assert.equal(nineteen.picks.teach, 3); assert.equal(nineteen.words, undefined); assert.equal(nineteen.posts, undefined);
+  const up = await online(); assert.equal(up.picks.say, 2); assert.equal(up.words, undefined);
+  // Today moves on, and My Path shows five of Phase 3 open.
+  await dock('Today'); await stage.getByText('Module 23 of 47').waitFor();
+  await dock('My Path'); await page.locator('[data-bp-view=path]').waitFor();
+  if (!await stage.locator('[data-bp=lesson][data-id=reel]').count()) await stage.locator('[data-bp=phase][data-id="2"]').click();
+  await stage.locator('[data-bp=lesson][data-id=reel]').waitFor(); await look('path-phase-3-19');
+  assert.match(await stage.innerText(), /19 · Basic video editing\s+Challenge: edit a 10-second Reel\s+Done[\s\S]*20 · Hooks, captions and storytelling/);
+  assert.equal(await stage.locator('[data-bp=lesson]').count(), 5);
+  // Opened again, her cut is as she left it.
+  await stage.locator('[data-bp=lesson][data-id=reel]').click(); await title(/^Ten seconds is enough\.$/, 'hook-19-again'); await tap('Let’s go'); await title(/^Trim to ten$/, 'trim-again');
+  assert.deepEqual(await lens(), ['2 seconds', '5 seconds', '3 seconds']); assert.equal(await go().isDisabled(), false);
+  await next(); await title(/^Your words on top$/, 'say-again');
+  assert.deepEqual(await now().locator('.bp-opt.is-idea[aria-pressed=true]').evaluateAll(els => els.map(e => e.dataset.val)), ['My second idea']);
+  await page.locator('.bp-flow .c-x').click(); await closed();
+
+  // A founder who skipped ahead: no ideas tapped, no name. She still gets three clips and four lines, and nothing is made up for her.
+  await page.evaluate(() => localStorage.clear()); await page.goto(origin + '/companion?sample=1&program=1'); await stage.waitFor();
+  await page.evaluate(day => { const h = window.MMCompanionHost; h.change(p => h.G.setProgram(p, h.knowledge, {startedOn: day, done: ['intro'], picks: {'q.cam': 2}}), true); }, D);
+  await page.reload(); await stage.waitFor();
+  await dock('My Path'); await page.locator('[data-bp-view=path]').waitFor();
+  if (!await stage.locator('[data-bp=lesson][data-id=reel]').count()) await stage.locator('[data-bp=phase][data-id="2"]').click();
+  await stage.locator('[data-bp=lesson][data-id=reel]').click(); await title(/^Ten seconds is enough\.$/, 'hook-19-bare'); await tap('Let’s go'); await title(/^Trim to ten$/, 'trim-bare');
+  const bareClips = await now().locator('.bp-cut > p').allInnerTexts();
+  assert.equal(bareClips.length, 3); bareClips.forEach(c => assert.ok(DATA.IDEAS.some(x => x[4] === c), 'a clip from the list: ' + c));
+  for (const [k, d] of [[0, -1], [0, -1], [1, -1], [1, -1], [2, -1]]) await trim(k, d).click();
+  assert.equal(await say(), '10 seconds. Just right.'); await next(); await title(/^Your words on top$/, 'say-bare');
+  assert.equal(await now().locator('.bp-opt.is-idea').count(), 4); assert.equal(await now().locator('.bp-opt.is-idea b').first().innerText(), 'I’m building something of my own.');
+  await now().locator('.bp-opt.is-idea').first().click(); await title(/^Your cut$/, 'cut-bare');
+  assert.equal(await now().locator('#bp-frame .bp-top').innerText(), 'I’m building something of my own.'); assert.equal(await now().locator('#bp-cp').innerText(), 'Clip 1. ' + bareClips[0]);
+  await next(); await title(/^Edit a 10-second Reel$/, 'challenge-19-bare'); await tap('I’ll do it later'); await title(/^You know how to cut a Reel\.$/, 'finish-19-bare');
+  assert.match(await now().innerText(), /Your challenge waits for you\. No rush\./);
+  await page.locator('.bp-flow .c-x').click(); await closed();
+  const skipped = await program();
+  assert.deepEqual(skipped.done, ['intro', 'reel']); assert.deepEqual([skipped.picks.cut1, skipped.picks.cut2, skipped.picks.cut3, skipped.picks.say], [1, 1, 2, 0]); assert.deepEqual(skipped.chal.reel, {state: 'later'});
+
+  assert.deepEqual(errors, [], 'no script errors');
+  const words = seen.join('\n');
+  assert(!words.includes('\u2014'), 'no em dashes in the words she reads');
+  assert(!/\bmust\b|\brequired\b/i.test(words), 'a guide, never an order');
+  assert(!/followers|go viral|algorithm|guarantee|trending/i.test(words), 'it promises no audience and no result');
+  await page.close();
+}
+
 (async () => {
   const browser = await chromium.launch({channel: process.env.PW_CHANNEL || 'chrome'});
   try {
@@ -1802,6 +1943,7 @@ async function walkL(browser) {
     if (!part || part === 'J') await walkJ(browser);
     if (!part || part === 'K') await walkK(browser);
     if (!part || part === 'L') await walkL(browser);
-    console.log('program-303 ' + (part || 'A to L') + ' passed at ' + width + ' px');
+    if (!part || part === 'M') await walkM(browser);
+    console.log('program-303 ' + (part || 'A to M') + ' passed at ' + width + ' px');
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exit(1); });

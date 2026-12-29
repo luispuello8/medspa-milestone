@@ -475,6 +475,9 @@
     topic: function (back) { topicStep(back); },
     points: function (back) { pointsStep(back); },
     deck: function (back) { deckStep(back); },
+    trim: function (back) { trimStep(back); },
+    say: function (back) { sayStep(back); },
+    cut: function (back) { cutStep(back); },
     /* Module 32: the EIN. */
     e1: function (back) { choose('biz', 'Have you set up your business with your state?', 'For example, as an LLC.', D.PICKS.biz, back); },
     sheet: function (back) {
@@ -1263,17 +1266,18 @@
   function reel() {
     return '<div class="bp-phone" style="background-image:url(' + draft.img + ')"><div class="bp-ticks">' + draft.lines.map(function (_, k) { return '<i class="' + (k <= tick ? 'is-on' : '') + '"></i>'; }).join('') + '</div><div class="bp-cp" id="bp-cp" aria-live="polite">' + esc(draft.lines[tick]) + '</div></div>';
   }
-  /* Read lines on a clock, one at a time: the Reel preview and the challenge's practice run share it. */
-  function run(list, done) {
+  /* Read lines on a clock, one at a time: the Reel preview and the challenge's practice run share it.
+     beats: how long each line stays up, in quarter seconds, when the caller knows (Module 19's cut). */
+  function run(list, done, beats) {
     stopTimer(); playing = true; tick = 0;
     var show = function () { var cp = q('#bp-cp'); if (cp) cp.textContent = list[tick]; now().querySelectorAll('.bp-ticks i').forEach(function (x, k) { x.classList.toggle('is-on', k <= tick); }); };
     show();
-    var left = beat(list[tick]);
+    var hold = function () { return beats ? beats[tick] : beat(list[tick]); }, left = hold();
     timer = w.setInterval(function () {
       if (!alive()) return stopTimer();
       if (--left > 0) return;
       if (++tick >= list.length) { tick = list.length - 1; stopTimer(); return done(); }
-      show(); left = beat(list[tick]);
+      show(); left = hold();
     }, 250);
   }
   function savePost(soon) { if (draft) { draft.tone = tone; draft.aud = aud; S().content[cur] = draft; keep(soon); } }
@@ -1490,6 +1494,59 @@
       btn('Now make it', 'data-bp="next"'), false, back);
   }
 
+  /* ---------- Module 19: her first Reel, cut from her three clips ----------
+     The app edits nothing. She plans the cut here: each clip comes off her camera at five seconds (Module 17), and
+     she trims the three to ten. Then one line for the top. Her seconds and her line are picks (positions). The
+     preview plays her cut on the same clock the challenge's practice run uses. She makes it in her own editor. */
+  function cutsOf() { return [1, 2, 3].map(function (n) { var v = S().ans['cut' + n]; return D.REEL.secs.indexOf(v) >= 0 ? +v : D.REEL.from; }); }
+  function cutTotal() { return cutsOf().reduce(function (a, b) { return a + b; }, 0); }
+  function secWord(n) { return n + (n === 1 ? ' second' : ' seconds'); }
+  function sayAt() { var n = D.PICKS.say.indexOf(S().ans.say); return n < 0 ? 0 : n; }
+  function sayLines() { var name = planName(); return [name ? D.REEL.build[0].replace('{name}', function () { return name; }) : D.REEL.build[1]].concat(myClips().map(function (x) { return x.line; })); }
+  function sayOf() { return sayLines()[sayAt()]; }
+  function cutLines() { return myClips().map(function (x, k) { return 'Clip ' + (k + 1) + '. ' + x.clip; }); }
+  function cutText() {
+    var cuts = cutsOf();
+    return 'MY ' + cutTotal() + '-SECOND REEL\nWords on top: ' + sayOf() + '\n\n' + myClips().map(function (x, k) { return 'CLIP ' + (k + 1) + ' · ' + secWord(cuts[k]) + '\n' + x.clip; }).join('\n\n');
+  }
+  /* Her three clips as one bar, against the mark where ten seconds ends. */
+  function cutBar(cuts, total) {
+    var most = 3 * D.REEL.from, goal = D.REEL.goal;
+    return '<div class="bp-cutbar' + (total === goal ? ' is-right' : '') + '" role="img" aria-label="Your Reel is ' + secWord(total) + ' long. The goal is ' + goal + '."><div class="bp-cuttrack">' +
+      cuts.map(function (v, k) { return '<i style="width:' + (v / most * 100).toFixed(2) + '%">' + (k + 1) + '</i>'; }).join('') + '</div><em style="left:' + (goal / most * 100).toFixed(2) + '%">' + secWord(goal) + '</em></div>';
+  }
+  function trimStep(back, same) {
+    var mine = myClips(), cuts = cutsOf(), total = cutTotal(), goal = D.REEL.goal, min = +D.REEL.secs[0], max = +D.REEL.secs[D.REEL.secs.length - 1];
+    page(backBar() + '<h1>Trim to ten</h1><p class="bp-m">Your three clips are five seconds each. A first Reel wants ten. Tap − to trim.</p>' +
+      cutBar(cuts, total) + '<p class="bp-cutsay" role="status"><b>' + secWord(total) + '.</b> ' + (total > goal ? 'Trim ' + (total - goal) + ' more.' : total < goal ? 'Add ' + (goal - total) + ' back.' : 'Just right.') + '</p>' +
+      '<div class="bp-card fl-card"><p class="bp-k">Your three clips</p>' + mine.map(function (x, k) {
+        return '<div class="bp-cut"><span>' + (k + 1) + '</span><p>' + x.clip + '</p><div class="bp-stepper">' +
+          '<button type="button" data-bp="trim" data-id="' + k + '" data-val="-1" aria-label="Clip ' + (k + 1) + ', one second shorter"' + (cuts[k] <= min ? ' disabled' : '') + '>−</button><b>' + secWord(cuts[k]) + '</b>' +
+          '<button type="button" data-bp="trim" data-id="' + k + '" data-val="1" aria-label="Clip ' + (k + 1) + ', one second longer"' + (cuts[k] >= max ? ' disabled' : '') + '>+</button></div></div>';
+      }).join('') + '</div>' +
+      '<div class="bp-card fl-card"><p class="bp-k">What to cut</p>' + todo(D.REEL.trim) + '</div>',
+      btn('Next', 'data-bp="next"', total !== goal), false, back, same);
+  }
+  function sayStep(back) {
+    var at = S().ans.say ? sayAt() : -1;
+    page(backBar() + '<h1>Your words on top</h1><p class="bp-m">One short line. It stays up the whole time. Tap the one that fits.</p>' + sayLines().map(function (x, k) {
+      return '<button type="button" class="bp-opt is-idea" data-bp="pick-answer" data-key="say" data-val="' + D.PICKS.say[k] + '" aria-pressed="' + (at === k) + '"><b>' + esc(x) + '</b><small>' + (k ? 'Goes with clip ' + k : 'Goes with all three') + '</small></button>';
+    }).join('') + '<div class="bp-card fl-card"><p class="bp-k">Where your words go</p>' + todo(D.REEL.words) + '</div>', '', false, back);
+  }
+  function cutStep(back) {
+    var mine = myClips(), cuts = cutsOf(), total = cutTotal(), say = sayOf();
+    tick = 0;
+    page(backBar() + '<h1>Your cut</h1><p class="bp-m">Three clips, ' + secWord(total) + ', one line. Tap Play to feel how long that is.</p>' +
+      '<div class="bp-phone is-me is-reel" id="bp-frame"><div class="bp-ticks">' + cuts.map(function (v, k) { return '<i style="flex-grow:' + v + '"' + (k ? '' : ' class="is-on"') + '></i>'; }).join('') + '</div><p class="bp-top">' + esc(say) + '</p><div class="bp-cp" id="bp-cp" aria-live="polite">' + esc(cutLines()[0]) + '</div></div>' +
+      '<button type="button" class="bp-ghost bp-playbtn" data-bp="play-cut" id="bp-play">Play my ' + secWord(total) + '</button>' +
+      '<div class="bp-card fl-card"><p class="bp-k">Your cut list</p>' + mine.map(function (x, k) { return '<div class="bp-ln"><span>' + (k + 1) + '</span><p><b>' + x.clip + '</b><small>' + secWord(cuts[k]) + '</small></p></div>'; }).join('') +
+      '<p class="bp-k bp-gap">Words on top</p><p class="bp-sign">' + esc(say) + '</p></div>' +
+      '<button type="button" class="bp-ghost bp-gap" data-bp="copy-cut">Copy my cut list</button>' +
+      '<div class="bp-card fl-card"><p class="bp-k">Edit it on your phone</p>' + todo(D.REEL.make) + '</div>' +
+      '<div class="bp-card fl-card"><p class="bp-k">Your path uses it here</p>' + D.REEL.later.map(pathRow).join('') + '</div>',
+      btn('Now edit it', 'data-bp="next"'), false, back);
+  }
+
   /* ---------- the confidence challenge: her words, a place to practice, and her own camera ---------- */
   function challengeStep(back) {
     var l = D.LESSONS[cur], title = D.moduleAt(l.n)[1], photo = isPhoto(cur), clips = clipsOf(cur), done = chalDone(cur), name = H().firstName();
@@ -1514,6 +1571,7 @@
   function toolWord(m) { return m === 'voice' ? 'voice recorder' : 'camera'; }
   function midArt(m) {
     return m === 'voice' ? '<div class="bp-wave">' + new Array(10).join('<i></i>') + '</div>' :
+      m === 'reel' ? '<svg class="bp-sil is-photo" width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="26" y="8" width="44" height="80" rx="8"/><path d="M35 20h5M45.5 20h5M56 20h5"/><path d="M42 40v18l15-9z"/></svg>' :
       m === 'slides' ? '<svg class="bp-sil is-photo" width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="12" y="14" width="50" height="66" rx="7"/><path d="M72 24h6a6 6 0 0 1 6 6v46a6 6 0 0 1-6 6H42"/><path d="M24 36h26M24 50h18"/></svg>' :
       m === 'list' ? '<svg class="bp-sil is-photo" width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M32 26h44M32 48h44M32 70h44"/><circle cx="17" cy="26" r="3"/><circle cx="17" cy="48" r="3"/><circle cx="17" cy="70" r="3"/></svg>' :
       m === 'profile' ? '<svg class="bp-sil is-photo" width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><circle cx="48" cy="28" r="18"/><path d="M20 66h56M32 82h32"/></svg>' :
@@ -1527,7 +1585,7 @@
       var priv = q('#bp-priv'); if (priv) priv.textContent = 'Done on ' + niceDate(S().chal[cur].on) + '. ' + (D.DOING[cur] ? D.DOING[cur][4] : 'Keep the file. You’ll want it on Day 90.');
       return foot(btn(last ? 'Finish' : 'Keep going', 'data-bp="next"') + (photo ? '' : link(clips ? 'See the clips again' : 'Practice again', 'data-bp="practice"')));
     }
-    foot(btn('I did it', 'data-bp="chal-done"') + '<div class="bp-two">' + (cur === 'pillars' ? link('Copy my 20 ideas', 'data-bp="copy-ideas"') : cur === 'teach' ? link('Copy my slides', 'data-bp="copy-deck"') : photo ? '' : link(clips ? 'Show me the clips' : 'Practice my lines', 'data-bp="practice"')) + link('I’ll do it later', 'data-bp="chal-later"') + '</div>');
+    foot(btn('I did it', 'data-bp="chal-done"') + '<div class="bp-two">' + (cur === 'pillars' ? link('Copy my 20 ideas', 'data-bp="copy-ideas"') : cur === 'teach' ? link('Copy my slides', 'data-bp="copy-deck"') : cur === 'reel' ? link('Copy my cut list', 'data-bp="copy-cut"') : photo ? '' : link(clips ? 'Show me the clips' : 'Practice my lines', 'data-bp="practice"')) + link('I’ll do it later', 'data-bp="chal-later"') + '</div>');
   }
   function practice() {
     if (!lines.length) return;
@@ -1663,6 +1721,23 @@
     'copy-ideas': function () { copy(ideasText(), 'Your 20 ideas are copied'); },
     eye: function (b) { eyes[+b.dataset.id] = +b.dataset.val; eyeStep(false, true); },
     'copy-deck': function () { copy(deckText(), 'Your slides are copied'); },
+    /* Module 19: one second off a clip, or back on. Her seconds are picks. */
+    trim: function (b) {
+      var k = +b.dataset.id, d = +b.dataset.val, v = String(cutsOf()[k] + d);
+      if (D.REEL.secs.indexOf(v) < 0) return;
+      S().ans['cut' + (k + 1)] = v; keep(); trimStep(false, true);
+      var again = q('[data-bp="trim"][data-id="' + k + '"][data-val="' + d + '"]'); if (again && again.disabled) again = q('[data-bp="trim"][data-id="' + k + '"]:not([disabled])');
+      if (again) again.focus({ preventScroll: true });
+    },
+    /* Her cut plays in the phone frame: each clip stays up for its own seconds. */
+    'play-cut': function () {
+      var frame = q('#bp-frame'), go = q('#bp-play'); if (!frame || !go) return;
+      var end = function () { frame.classList.remove('is-on'); go.textContent = 'Play it again'; };
+      if (playing) { stopTimer(); return end(); }
+      frame.classList.add('is-on'); go.textContent = 'Stop';
+      run(cutLines(), end, cutsOf().map(function (v) { return v * 4; }));
+    },
+    'copy-cut': function () { copy(cutText(), 'Your cut list is copied'); },
     /* Module 15: her profile. Her own bio is kept only when she rewrites it. Her picture is drawn here, on her device. */
     'bio-fresh': function () { delete S().ans.bio; keep(); bioStep(false, true); },
     'copy-bio': function () { copy(bioOf(), 'Bio copied'); },
