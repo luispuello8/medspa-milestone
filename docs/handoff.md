@@ -5262,3 +5262,30 @@ The founder’s word of December 28 still stands: "after this work on the applic
 **Next.** Module 18, Canva carousels and educational content, with its challenge "Publish your first educational post when ready".
 
 **Not to be promoted.** Test only.
+
+## Build 317 · Claude: Module 18 can be played, her first carousel that teaches one small thing (test site only)
+
+The founder’s word of December 28 still stands: "after this work on the application", with "yeah keep building it". Engine 1.8.63, guide 56, library 20 and plan format 20 are unchanged.
+
+**Module 18, Canva carousels and educational content (`teach`).** Its challenge is "Publish your first educational post when ready". A carousel that teaches is the one place the app could be tempted to write skin facts for her. It does not. She brings what she knows, and the app gives it a shape.
+
+- **Pick your topic** (`topicStep`). The five "What I know" ideas from Module 16 (`IDEAS` rows 11 to 15), as one-tap rows. One she tapped in Module 16 says so. Saved as the pick `teach`, a position.
+- **Three small points** (`pointsStep`, `TEACH.asks`). Each topic has its own three short questions. She answers each in one line, up to 90 letters. Next waits for at least one. The app writes none of the points: no fact about skin, a product or a treatment comes from us.
+- **Your slides** (`deckStep`, `deckOf()`). A cover with her topic, one slide for each point she wrote, and a closing slide ("Save this for later." with "I’m building {name}. Follow along." or the line without a name). They are drawn in the colors and lettering of her kit (`kitOf()`), in a row she swipes. "Copy my slides" copies the words as SLIDE 1, SLIDE 2 and so on. Below: three steps to make it in Canva or any design tool, her color codes as copy buttons, her lettering, and "Before you post".
+- **Before you post** (`TEACH.care`, `careOf()`). It follows her license answer. Licensed: "Keep it to what your license covers. Your board has the rules." Not yet: "Not licensed yet? Share what you’re learning. Don’t give advice." Then for everyone: "Keep it general. A post can’t see anyone’s skin.", "Don’t promise a result.", "Post it when you’re ready, not before." Open circles, a guide and never a rule.
+- **Also ready** (`TEACH.why`). Module 02 told her that her why "becomes your first post in Module 18". When she saved that post, the slides screen keeps that word: "Your why from Module 02 is a carousel too. It can be your first post. It’s in My Business." In My Business its tile read "Saved for Module 18"; once Module 18 is finished it reads "Ready when you are". A founder with no saved why sees nothing about it.
+- **The challenge** (`DOING.teach`) is something she does in her own design tool, so it uses the "doing" challenge the kit, social and pillars modules use, with a small drawing of slides. "Copy my slides" is there too. My Business calls it "Carousel".
+
+**Held to the rules.** No skin facts, device uses or safety guidance are invented. No reach or result is promised. Canva is named as one choice next to "any design tool", with no price and no link. The app posts nothing and opens nothing. No "must", no "required", no em dashes.
+
+**Saved data.** One new tapped pick, `teach` (a position in `PICKS.teach`, five options; the list may only grow at the end). Three typed lines, `pt1` to `pt3`, kept as `words`: they stay on her device and are never in the shareable plan, as with her bio words. The engine’s own limits apply (it swaps `<` and `>` for spaces when saving). No new engine write, no new field type.
+
+**The order.** `ORDER` is now 01 to 18, then 23, 32. A phone that had finished Module 17 is offered Module 18 next.
+
+**For ChatGPT (words and pictures).** The words are in `public/companion/program-data.js`: `TEACH` (the questions, the closing lines, the design-tool steps, the checks), `DOING.teach`, and the lesson entry with its `HOW`, `DONE` and `MADE` lines. Reword in place freely. Keep `TEACH.asks` in the same order as `IDEAS` rows 11 to 15 (each row of questions belongs to one topic), and keep `TEACH.care` in order (the first two lines are the licensed and the not-yet versions). The slides are drawn with CSS (`.bp-slide` in `program.css`) from her kit. If you want a different slide layout, send the design through the Shared Hub and I will apply it.
+
+**Files.** Changed: `public/companion/program-data.js`, `program.js`, `program.css`, `public/companion.html` (three cache numbers), `release-manifest.json`, `tests/program-303.test.mjs` (22 tests), `tests/browser/program-303.cjs` (a twelfth walk, L, for Module 18).
+
+**Next.** Module 19, Basic video editing, with its challenge "Edit a 10-second Reel".
+
+**Not to be promoted.** Test only.

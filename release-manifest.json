@@ -16,6 +16,47 @@
   },
   "builds": [
     {
+      "build": 317,
+      "date": "2026-12-28",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Module 18 can be played: she shapes one small thing she knows into her first carousel (test site only)",
+      "review": "founder",
+      "whatsNew": [
+        "Module 18 can be played. It is the fourth module of Phase 3, Become visible.",
+        "She picks one topic from the five \"What I know\" ideas she got in Module 16.",
+        "She answers three short questions in her own words. One line each.",
+        "The app shows her slides: a cover, her points and a closing slide, in her colors and lettering.",
+        "Copy my slides gives her the words to paste into Canva or any design tool.",
+        "Her color codes can be copied with one tap.",
+        "Before you post: a short list that follows her license.",
+        "Her why from Module 02 is pointed to. It is a carousel that is ready too.",
+        "Her challenge is to make the carousel in her own design tool. She posts it when she is ready."
+      ],
+      "known": [
+        "Test site only. The live app, the website and the sales page demo do not show the program.",
+        "The app writes no fact about skin, a product or a treatment. The points are her own words.",
+        "Her three points stay on her device. They are not sent with her plan.",
+        "The app posts nothing and opens no design tool. It makes no picture file.",
+        "Canva is named as one choice. Any design tool works. No price is given.",
+        "A founder who has no colors yet sees the slides in the app’s soft colors.",
+        "A founder with no business name gets a closing slide without a name.",
+        "Twenty of 47 modules can be played: 01 to 18, 23 and 32. Module 19 comes next.",
+        "The app does not record. No lesson videos yet."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/ready. On My Path, open Phase 3, then Module 18.",
+        "Pick a topic. Are the three questions easy to answer?",
+        "Type one line in each box, then tap See my slides. Swipe through them. Do they look like yours?",
+        "Tap Copy my slides and paste into Notes. Are the words in order?",
+        "Read Before you post. Does it feel like a guide and not a rule?",
+        "Tap Now make it. Are the steps clear?",
+        "Open My Business. Is Carousel · Module 18 in My Content?"
+      ]
+    },
+    {
       "build": 316,
       "date": "2026-12-28",
       "by": "Claude",

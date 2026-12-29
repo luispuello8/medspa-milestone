@@ -241,3 +241,11 @@ textarea.bp-input { resize: vertical; }
 .bp-eye-two button.is-off { opacity: .42; }
 .bp-eye-rule { margin: 12px 0 0 !important; line-height: 1.5; } .bp-eye-rule b { display: block; font: 600 22px/1.25 var(--font-display); color: var(--plum-primary); margin-bottom: 2px; }
 @media (prefers-reduced-motion: reduce) { .bp-eye-two button { transition: none; } }
+/* Module 18: her slides, side by side, in the colors and lettering of her kit. She swipes through them. */
+.bp-deck { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 4px 30px; margin: 6px -4px -12px; -webkit-overflow-scrolling: touch; }
+.bp-tslide { position: relative; flex: 0 0 74%; max-width: 300px; aspect-ratio: 4 / 5; scroll-snap-align: center; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 22px 20px 40px; border-radius: 18px; background: var(--plum-primary); color: #FCF8F3; box-shadow: 0 0 0 1px rgba(84, 30, 50, .1), 0 8px 18px rgba(84, 30, 50, .12); }
+.bp-tslide i { display: block; width: 36px; height: 3px; border-radius: 2px; background: var(--bp-gold); }
+.bp-tslide b { font: 600 25px/1.18 var(--font-display); color: inherit; overflow-wrap: anywhere; }
+.bp-tslide.is-caps b { font: 700 20px/1.3 var(--font-ui); } .bp-tslide.is-italic b { font-style: italic; font-weight: 500; }
+.bp-tslide p { margin: 0 !important; color: inherit !important; opacity: .88; font-size: 15px; line-height: 1.45; overflow-wrap: anywhere; }
+.bp-tslide small { position: absolute; left: 20px; bottom: 16px; font-size: 12px; font-weight: 600; opacity: .7; color: inherit; }

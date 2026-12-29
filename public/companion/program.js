@@ -258,7 +258,7 @@
       return '<div class="bp-tile"><div class="bp-thumb is-me"><span>' + D.moduleAt(D.LESSONS[id].n)[1] + '</span></div><b>' + (D.DOING[id] ? D.DOING[id][0] : isMake(id) ? 'Design' : c.m === 'photo' ? 'Photo' : c.m === 'voice' ? 'Voice' : 'Video') + ' · Module ' + pad(D.LESSONS[id].n) + '</b><small>Done ' + niceDate(c.on) + (D.DOING[id] ? '.' : '. It’s on your phone.') + '</small></div>';
     }).join('') + posts.map(function (id) {
       var c = postOf(id);
-      return '<button type="button" class="bp-tile" data-bp="open-post" data-id="' + id + '"><div class="bp-thumb" style="background-image:url(' + c.img + ')"><span>' + esc(c.t) + '</span></div><b>' + D.POST[id][1] + '</b><small>' + (id === 'why' ? 'Saved for Module 18' : D.phaseOf(D.LESSONS[id].n) < 2 ? 'Saved for later on your path' : 'Ready when you are') + '</small></button>';
+      return '<button type="button" class="bp-tile" data-bp="open-post" data-id="' + id + '"><div class="bp-thumb" style="background-image:url(' + c.img + ')"><span>' + esc(c.t) + '</span></div><b>' + D.POST[id][1] + '</b><small>' + (id === 'why' ? (s.done.indexOf('teach') < 0 ? 'Saved for Module 18' : 'Ready when you are') : D.phaseOf(D.LESSONS[id].n) < 2 ? 'Saved for later on your path' : 'Ready when you are') + '</small></button>';
     }).join('');
     return '<h1>My Business</h1><p class="bp-m">' + (g.practiceName ? esc(g.practiceName) : s.done.length ? 'Look what your modules already filled in.' : 'Your modules fill this in for you.') + '</p>' +
       '<h2 class="bp-h2">My Content</h2>' + (shelf ? '<div class="bp-shelf">' + shelf + '</div>' : '<p class="bp-empty">Your challenges and your posts land here.</p>') +
@@ -472,6 +472,9 @@
     three: function (back) { threeStep(back); },
     eye: function (back) { eyeStep(back); },
     clips: function (back) { clipsStep(back); },
+    topic: function (back) { topicStep(back); },
+    points: function (back) { pointsStep(back); },
+    deck: function (back) { deckStep(back); },
     /* Module 32: the EIN. */
     e1: function (back) { choose('biz', 'Have you set up your business with your state?', 'For example, as an LLC.', D.PICKS.biz, back); },
     sheet: function (back) {
@@ -1443,6 +1446,50 @@
       btn('Now film them', 'data-bp="next"'), false, back);
   }
 
+  /* ---------- Module 18: her first carousel that teaches one small thing ----------
+     The app gives the frame: a cover, her points and a closing slide, in the colors and lettering of her kit. What
+     she teaches is hers. The app writes no fact about skin, a product or a treatment: it asks three short questions
+     and she answers in her own words. Her points stay on her device (words). Only her topic is a pick. */
+  function teachAt() { var n = D.PICKS.teach.indexOf(S().ans.teach); return n < 0 ? 0 : n; }
+  function topicOf() { return ideasOf()[10 + teachAt()]; }
+  function pointsOf() { return [1, 2, 3].map(function (n) { return String(S().ans['pt' + n] || '').trim(); }).filter(Boolean); }
+  function careOf() { return [D.TEACH.care[licensed() ? 0 : 1]].concat(D.TEACH.care.slice(2)); }
+  function deckOf() {
+    var name = planName();
+    return [topicOf().line].concat(pointsOf().map(function (p, k) { return (k + 1) + '. ' + p; }), [D.TEACH.save + '\n' + (name ? D.TEACH.close[0].replace('{name}', name) : D.TEACH.close[1])]);
+  }
+  function deckText() { return deckOf().map(function (x, n) { return 'SLIDE ' + (n + 1) + '\n' + x; }).join('\n\n'); }
+  function topicStep(back) {
+    var top = many('top');
+    page(backBar() + '<h1>What will you teach?</h1><p class="bp-m">One small thing. Tap the one you could talk about all day.</p>' + ideasOf().slice(10, 15).map(function (x) {
+      return '<button type="button" class="bp-opt is-idea" data-bp="pick-answer" data-key="teach" data-val="' + esc(x.id) + '" aria-pressed="' + (S().ans.teach === x.id) + '"><b>' + esc(x.line) + '</b>' + (top.indexOf(x.id) >= 0 ? '<small>You picked this one in Module 16</small>' : '') + '</button>';
+    }).join(''), '', false, back);
+  }
+  function pointsStep(back) {
+    var a = S().ans;
+    page(backBar() + '<h1>Three small points</h1><p class="bp-m">One line each, in your own words. Short is better.</p>' +
+      '<div class="bp-card fl-card"><p class="bp-k">Your topic</p><p class="bp-sign">' + esc(topicOf().line) + '</p></div>' +
+      D.TEACH.asks[teachAt()].map(function (ask, n) { return '<label class="bp-label">' + (n + 1) + '. ' + ask + '<textarea class="bp-input" rows="2" maxlength="' + D.TEACH.max + '" autocomplete="off" data-bp-pt="' + (n + 1) + '">' + esc(a['pt' + (n + 1)] || '') + '</textarea></label>'; }).join('') +
+      '<div class="bp-card fl-card"><p class="bp-k">Before you write</p>' + todo(careOf().slice(0, 2)) + '</div>',
+      btn('See my slides', 'data-bp="next" id="bp-pts"', !pointsOf().length), false, back);
+  }
+  function deckStep(back) {
+    var k = kitOf(), d = deckOf(), paint = k.four ? ' style="background:' + esc(k.bg) + ';color:' + esc(k.ink) + '"' : '';
+    page(backBar() + '<h1>Your slides</h1><p class="bp-m">' + (k.four ? 'In your colors and your lettering.' : 'In a plain look for now. Module 10 gives you your colors.') + ' Swipe to see all ' + d.length + '.</p>' +
+      '<div class="bp-deck" id="bp-deck" tabindex="0" role="group" aria-label="Your slides">' + d.map(function (x, n) {
+        var two = x.split('\n');
+        return '<div class="bp-tslide is-' + k.type[1] + '"' + paint + '><i' + (k.four ? ' style="background:' + esc(k.accent) + '"' : '') + '></i><b>' + esc(two[0]) + '</b>' + (two[1] ? '<p>' + esc(two[1]) + '</p>' : '') + '<small>' + (n + 1) + ' of ' + d.length + '</small></div>';
+      }).join('') + '</div>' +
+      '<button type="button" class="bp-ghost" data-bp="copy-deck">Copy my slides</button>' +
+      '<div class="bp-card fl-card"><p class="bp-k">Make it in a design tool</p>' + todo(D.TEACH.make) +
+      (k.colors.length ? '<div class="bp-codes">' + k.colors.map(function (c, n) { return '<button type="button" class="bp-code" data-bp="copy-code" data-val="' + esc(c) + '"><i style="background:' + esc(c) + '"></i><b>' + esc(c) + '</b><small>' + (k.four ? D.KIT.roles[n] : 'Color ' + (n + 1)) + '</small></button>'; }).join('') + '</div><p class="bp-m">Tap a color to copy its code.</p>' : '') +
+      '<p class="bp-m">' + k.type[2] + '</p></div>' +
+      (S().content.why ? '<div class="bp-card fl-card"><p class="bp-k">' + D.TEACH.why[0] + '</p><p class="bp-m">' + D.TEACH.why[1] + '</p></div>' : '') +
+      '<div class="bp-card fl-card"><p class="bp-k">Before you post</p>' + todo(careOf()) + '</div>' +
+      '<div class="bp-card fl-card"><p class="bp-k">Your path uses it here</p>' + D.TEACH.later.map(pathRow).join('') + '</div>',
+      btn('Now make it', 'data-bp="next"'), false, back);
+  }
+
   /* ---------- the confidence challenge: her words, a place to practice, and her own camera ---------- */
   function challengeStep(back) {
     var l = D.LESSONS[cur], title = D.moduleAt(l.n)[1], photo = isPhoto(cur), clips = clipsOf(cur), done = chalDone(cur), name = H().firstName();
@@ -1467,6 +1514,7 @@
   function toolWord(m) { return m === 'voice' ? 'voice recorder' : 'camera'; }
   function midArt(m) {
     return m === 'voice' ? '<div class="bp-wave">' + new Array(10).join('<i></i>') + '</div>' :
+      m === 'slides' ? '<svg class="bp-sil is-photo" width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="12" y="14" width="50" height="66" rx="7"/><path d="M72 24h6a6 6 0 0 1 6 6v46a6 6 0 0 1-6 6H42"/><path d="M24 36h26M24 50h18"/></svg>' :
       m === 'list' ? '<svg class="bp-sil is-photo" width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M32 26h44M32 48h44M32 70h44"/><circle cx="17" cy="26" r="3"/><circle cx="17" cy="48" r="3"/><circle cx="17" cy="70" r="3"/></svg>' :
       m === 'profile' ? '<svg class="bp-sil is-photo" width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><circle cx="48" cy="28" r="18"/><path d="M20 66h56M32 82h32"/></svg>' :
       m === 'design' ? '<svg class="bp-sil is-photo" width="88" height="88" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="72" height="72" rx="8"/><path d="M26 34h36M34 48h20"/><circle cx="44" cy="62" r="3"/></svg>' :
@@ -1479,7 +1527,7 @@
       var priv = q('#bp-priv'); if (priv) priv.textContent = 'Done on ' + niceDate(S().chal[cur].on) + '. ' + (D.DOING[cur] ? D.DOING[cur][4] : 'Keep the file. You’ll want it on Day 90.');
       return foot(btn(last ? 'Finish' : 'Keep going', 'data-bp="next"') + (photo ? '' : link(clips ? 'See the clips again' : 'Practice again', 'data-bp="practice"')));
     }
-    foot(btn('I did it', 'data-bp="chal-done"') + '<div class="bp-two">' + (cur === 'pillars' ? link('Copy my 20 ideas', 'data-bp="copy-ideas"') : photo ? '' : link(clips ? 'Show me the clips' : 'Practice my lines', 'data-bp="practice"')) + link('I’ll do it later', 'data-bp="chal-later"') + '</div>');
+    foot(btn('I did it', 'data-bp="chal-done"') + '<div class="bp-two">' + (cur === 'pillars' ? link('Copy my 20 ideas', 'data-bp="copy-ideas"') : cur === 'teach' ? link('Copy my slides', 'data-bp="copy-deck"') : photo ? '' : link(clips ? 'Show me the clips' : 'Practice my lines', 'data-bp="practice"')) + link('I’ll do it later', 'data-bp="chal-later"') + '</div>');
   }
   function practice() {
     if (!lines.length) return;
@@ -1614,6 +1662,7 @@
     'idea-at': function (b) { ideaAt = +b.dataset.id; twentyStep(false, true); },
     'copy-ideas': function () { copy(ideasText(), 'Your 20 ideas are copied'); },
     eye: function (b) { eyes[+b.dataset.id] = +b.dataset.val; eyeStep(false, true); },
+    'copy-deck': function () { copy(deckText(), 'Your slides are copied'); },
     /* Module 15: her profile. Her own bio is kept only when she rewrites it. Her picture is drawn here, on her device. */
     'bio-fresh': function () { delete S().ans.bio; keep(); bioStep(false, true); },
     'copy-bio': function () { copy(bioOf(), 'Bio copied'); },
@@ -1698,6 +1747,10 @@
         keep(true);
         if (count) count.textContent = t.value.length;
         if (again) again.hidden = !s.ans.bio;
+      } else if (t.dataset.bpPt) {
+        var pt = t.value.slice(0, D.TEACH.max), go = q('#bp-pts');
+        if (pt.trim()) s.ans['pt' + t.dataset.bpPt] = pt; else delete s.ans['pt' + t.dataset.bpPt];
+        keep(true); if (go) go.disabled = !pointsOf().length;
       } else if (t.id === 'bp-det') { s.ans.det = t.value; keep(true); }
       else if (t.id === 'bp-clock') { s.ans.clock = t.value; keep(true); }
       else if (t.id === 'bp-mail') { s.ans.mail = t.value; keep(true); var m = q('#bp-mailto'); if (m) m.href = mailto(); }
