@@ -15,7 +15,7 @@ The chance is a read of the search results on 2026-12-15, not Google rank or vol
 | 2026-12-19 | 9 PM | How Much Product Does One Facial Really Use Up? | product cost per facial esthetician | Good shot | Two facials, one shelf |  |
 | 2026-12-20 | 9 AM | Does Your Esthetician Suite Need a Sink? | does an esthetician room need a sink | Good shot | Suite questions from the app |  |
 | 2026-12-20 | 9 PM | How to Open Your Suite While Working 9 to 5 | open esthetician suite while working full time | Best shot | App pictures: one step a day | Your own theme |
-| 2026-12-21 | 9 AM | LLC, EIN, Bank Account: Which Comes First? | esthetician llc ein bank account order | Best shot | App pictures: My Milestone | Blog 009. In review, Build 341 (December 29). |
+| 2026-12-21 | 9 AM | LLC, EIN, Bank Account: Which Comes First? | esthetician llc ein bank account order | Best shot | App pictures: My Milestone | Blog 009. In review, Build 341 (December 29). Approved, Build 342; opens December 29, 9 PM ET. |
 | 2026-12-21 | 9 PM | Can You Open a Facial Suite With $5,000? | open esthetician business with 5000 | Good shot | Compare two suites |  |
 | 2026-12-22 | 9 AM | What Does a State Inspector Look For in a Facial Room? | esthetician suite inspection checklist | Best shot | App pictures: Service Safety |  |
 | 2026-12-22 | 9 PM | Your First Facial Room: What You Need and What Can Wait | esthetician room setup checklist | Long shot, worth it | App pictures: what to buy first |  |
@@ -33,7 +33,7 @@ The chance is a read of the search results on 2026-12-15, not Google rank or vol
 | 2026-12-28 | 9 PM | Sola, Phenix or MY SALON Suite: What to Compare Before You Sign | sola vs phenix vs my salon suite | Best shot | Compare two suites |  |
 | 2026-12-29 | 9 AM | How Much Should You Charge for a Facial? | how much should i charge for a facial | Long shot, worth it | App pictures: price a facial |  |
 | 2026-12-29 | 9 PM | GlossGenius, Vagaro or Square: What Each Costs at 10, 40 and 80 Visits | glossgenius vs vagaro vs square esthetician | Long shot, worth it | Booking cost by visits (new, small) |  |
-| 2026-12-30 | 9 AM | How Many Services Should Be on Your First Menu? | how many services should a new esthetician offer | Best shot | App pictures: My Menu | Blog 010. In review, Build 341 (December 29). |
+| 2026-12-30 | 9 AM | How Many Services Should Be on Your First Menu? | how many services should a new esthetician offer | Best shot | App pictures: My Menu | Blog 010. In review, Build 341 (December 29). Approved, Build 342; opens December 30, 9 PM ET. |
 | 2026-12-30 | 9 PM | Nurse Practitioner? What to Know Before Opening a One-Room Suite | nurse practitioner open aesthetic suite | Long shot, worth it | App pictures: medical oversight step | I go slow here. Rules differ by state. |
 | 2026-12-31 | 9 AM | The Bills You Pay Every Month in a One-Room Suite | esthetician suite monthly expenses | Good shot | App pictures: Monthly |  |
 | 2026-12-31 | 9 PM | How to Open Without the Expensive Machines | start esthetician business without machines | Good shot | Two facials, one shelf |  |

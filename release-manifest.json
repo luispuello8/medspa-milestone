@@ -16,6 +16,29 @@
   },
   "builds": [
     {
+      "build": 342,
+      "date": "2026-12-29",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Blogs 009 and 010 approved: they open at 9 PM Eastern, tonight and tomorrow",
+      "review": "founder",
+      "whatsNew": [
+        "Blog 009, LLC, EIN, Bank Account: Which Comes First?, is approved. It opens December 29 at 9 PM Eastern.",
+        "Blog 010, How Many Services Should Be on Your First Menu?, is approved. It opens December 30 at 9 PM Eastern."
+      ],
+      "known": [
+        "Until its time, each post still answers \"not found\" without ?preview=1.",
+        "Blog 009 names the IRS online EIN pause, December 29 to January 4. After January 4 that line is old and comes out.",
+        "No hero photos yet."
+      ],
+      "toTest": [
+        "After 9 PM Eastern tonight, open test.medspamilestone.com/guides and look for Blog 009 at the top.",
+        "After 9 PM Eastern on December 30, look for Blog 010."
+      ]
+    },
+    {
       "build": 341,
       "date": "2026-12-29",
       "by": "Claude",

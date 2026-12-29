@@ -6162,3 +6162,15 @@ The founder’s word of December 28 still stands: "after this work on the applic
 **To publish after Luis says yes.** Status `approved`, `approval` with the date, the next build on test, then guide files only to the website (never a merge of test).
 
 **One date to watch.** Blog 009's line about the IRS pause is true until January 4, 2027, 6 a.m. Eastern. Take the line out after that.
+
+## Build 342 · Claude: Blogs 009 and 010 approved
+
+**Why.** Luis read both on test and answered "approve" on December 29, 2026, to the question that named the two posts and the website.
+
+**What changed.** In `content/guides/llc-ein-bank-account-which-comes-first.md` and `content/guides/how-many-services-on-your-first-menu.md`: status `approved`, `approval` by Luis Puello with the date. No word of either post changed. `server/guides-data.mjs` is recompiled.
+
+**When they open.** 009 on December 29 at 9 PM Eastern, 010 on December 30 at 9 PM Eastern. The time lock does it; nobody has to press anything.
+
+**Website.** The same two guide files go to the website with the homepage publish of the same day (files only, never a merge of test).
+
+**One date to watch.** Blog 009's line about the IRS pause is true until January 4, 2027, 6 a.m. Eastern. Take the line out after that.
