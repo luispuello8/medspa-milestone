@@ -18,7 +18,7 @@
 // typed words and stay on her device, and nothing is written or posted for her.
 // Build 316: Module 17 can be played. Walk K plays it; she trains her eye on four pairs of drawings, her three clips
 // go with the ideas she tapped in Module 16, and nothing new is saved.
-// Twenty-three walks, so they can run side by side: MM_PART=W (Module 36), MM_PART=V (Module 35), MM_PART=U (Module 34), MM_PART=T (Module 33), MM_PART=S (Module 31), MM_PART=R (Module 25), MM_PART=Q (Module 24), MM_PART=P (Module 22), MM_PART=O (Module 21), MM_PART=N (Module 20), MM_PART=M (Module 19), MM_PART=L (Module 18), MM_PART=K (Module 17), MM_PART=J (Module 16), MM_PART=I (Module 15), MM_PART=H (Modules 13 and 14), MM_PART=G (Modules 11 and 12), MM_PART=F (Modules 09 and 10), MM_PART=E (Modules 07 and 08), MM_PART=D (Modules 03 and 06), MM_PART=A (welcome, Module 01 and 02, My Path, My Business, the app without
+// Twenty-four walks, so they can run side by side: MM_PART=X (Module 37), MM_PART=W (Module 36), MM_PART=V (Module 35), MM_PART=U (Module 34), MM_PART=T (Module 33), MM_PART=S (Module 31), MM_PART=R (Module 25), MM_PART=Q (Module 24), MM_PART=P (Module 22), MM_PART=O (Module 21), MM_PART=N (Module 20), MM_PART=M (Module 19), MM_PART=L (Module 18), MM_PART=K (Module 17), MM_PART=J (Module 16), MM_PART=I (Module 15), MM_PART=H (Modules 13 and 14), MM_PART=G (Modules 11 and 12), MM_PART=F (Modules 09 and 10), MM_PART=E (Modules 07 and 08), MM_PART=D (Modules 03 and 06), MM_PART=A (welcome, Module 01 and 02, My Path, My Business, the app without
 // the program), MM_PART=B (Modules 04, 05, 23 and 32, with what Module 23 writes to her plan) and MM_PART=C (her own saved
 // plan, the /ready shortcut, and the live addresses where the program never runs). Without MM_PART all twelve run.
 // MM_WIDTH (375 by default), MM_SHOT_DIR for pictures, PLAYWRIGHT_MODULE, PW_CHANNEL.
@@ -206,8 +206,8 @@ async function walkB(browser) {
   await page.waitForFunction(key => !localStorage.getItem(key), NOTES);
   const moved = (await plan(page)).ext.program;
   assert.deepEqual(moved.done, ['intro', 'why']); assert.equal(moved.startedOn, D); assert.deepEqual(moved.picks, {'q.cam': 0, 'q.time': 1, 'q.learn': 0, 'q.fear': 3});
-  // This walk is about Modules 04, 05, 23 and 32. Modules 03 and 06 (walk D), 07 and 08 (walk E), 09 and 10 (walk F), 11 and 12 (walk G), 13 and 14 (walk H), 15 (walk I), 16 (walk J), 17 (walk K), 18 (walk L), 19 (walk M), 20 (walk N), 21 (walk O), 22 (walk P), 24 (walk Q), 25 (walk R), 31 (walk S), 33 (walk T), 34 (walk U), 35 (walk V) and 36 (walk W) have their own, so they are marked done here.
-  await page.evaluate(() => { const h = window.MMCompanionHost, p = h.guide().program; h.change(plan => h.G.setProgram(plan, h.knowledge, {startedOn: p.startedOn, picks: p.picks, done: p.done.concat(['self', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'reps', 'gear', 'reg', 'bank', 'ins', 'tour', 'land'])}), true); });
+  // This walk is about Modules 04, 05, 23 and 32. Modules 03 and 06 (walk D), 07 and 08 (walk E), 09 and 10 (walk F), 11 and 12 (walk G), 13 and 14 (walk H), 15 (walk I), 16 (walk J), 17 (walk K), 18 (walk L), 19 (walk M), 20 (walk N), 21 (walk O), 22 (walk P), 24 (walk Q), 25 (walk R), 31 (walk S), 33 (walk T), 34 (walk U), 35 (walk V), 36 (walk W) and 37 (walk X) have their own, so they are marked done here.
+  await page.evaluate(() => { const h = window.MMCompanionHost, p = h.guide().program; h.change(plan => h.G.setProgram(plan, h.knowledge, {startedOn: p.startedOn, picks: p.picks, done: p.done.concat(['self', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'reps', 'gear', 'reg', 'bank', 'ins', 'tour', 'land', 'draw'])}), true); });
   await page.reload(); await stage.waitFor(); assert.match(await stage.innerText(), /Module 04 of 47/);
 
   // Module 04: a day, a time and a real calendar file that repeats every week.
@@ -313,7 +313,7 @@ async function walkB(browser) {
   await dock('Today'); await stage.getByText('You’ve done every module that’s open.').waitFor(); await look('all-done');
   // What Module 23 keeps of hers: how she uses her cleansers, the price she typed, the size of her own bottle.
   const end = (await plan(page)).ext.program, mine23 = Object.keys(end.vals).find(k => k.startsWith('my:'));
-  assert.deepEqual(end.done, ['intro', 'why', 'self', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'reps', 'gear', 'reg', 'bank', 'ins', 'tour', 'land', 'time', 'lic', 'use', 'ein']);
+  assert.deepEqual(end.done, ['intro', 'why', 'self', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'reps', 'gear', 'reg', 'bank', 'ins', 'tour', 'land', 'draw', 'time', 'lic', 'use', 'ein']);
   assert.deepEqual(end.use, {cleanser: {mode: 'one', ml: 5}, exfoliant: {mode: 'one'}}); assert.deepEqual(end.vals[CLEANSER], {p: 33}); assert.deepEqual(end.vals[mine23], {z: 200, u: 'ml'});
   assert.deepEqual(end.chal.time, {state: 'done', mode: 'photo', on: D}); assert.deepEqual(end.chal.lic, {state: 'later'}); assert.equal(end.chal.ein.mode, 'voice');
   assert.equal(end.picks.day, 0); assert.equal(end.picks.hr, 2); assert.equal(end.picks.svc, 1); assert.equal(end.picks.biz, 1); assert.match(end.words.mail, /^Hello,\n\nI am a nurse practitioner/);
@@ -3397,8 +3397,8 @@ async function walkW(browser) {
   assert.deepEqual(Object.keys(done36.picks).sort(), Object.keys(PICKS).sort(), 'the lesson saved no tap of its own'); assert.equal(done36.words, undefined, 'nothing typed, nothing kept');
   // The lesson changed nothing in her plan. What she marked sent, she marked in the plan's own sheet.
   const f9 = await facts(); assert.equal(f9.totals, f0.totals); assert.equal(f9.decisions, f0.decisions); assert.deepEqual(f9.states, f1.states);
-  // Today has no module left to offer, and My Path shows Module 36 done.
-  await dock('Today'); await stage.getByText('You’ve done every module that’s open.').waitFor();
+  // Today offers the next module (Module 37 has its own walk, X), and My Path shows Module 36 done.
+  await dock('Today'); await stage.getByText('Draw your room on one page').waitFor();
   await toPath(); await look('path-phase-5-36');
   assert.match(await stage.innerText(), /35 · Home studios, suites and commercial spaces[\s\S]*36 · Lease considerations and facility requirements\s+Challenge: practice speaking with a landlord\s+Done\s+37 · Floor plans, furniture and inventory/);
   // Opened again: where each one stands is still read from her plan.
@@ -3436,6 +3436,157 @@ async function walkW(browser) {
   await page.close();
 }
 
+/* Walk X (Build 329): Module 37. How her room should feel is what she already said in Modules 06, 09 and 10: she is not
+   asked again. What goes in it is her plan's own list. How she will furnish it is the plan's own decision: her tap is
+   saved there, and she can change it. Marking what she owns happens in the plan's own sheet, opened from her road, and
+   the lesson reads her plan's own line back. Nothing is typed in the lesson and it shows no price. A founder who
+   skipped ahead and is still deciding gets the same lesson, and nothing is decided for her. */
+async function walkX(browser) {
+  const {page, errors, seen, stage, now, look, title, tap, closed, dock} = await open(browser);
+  const DATA = require(path.join(folder, 'companion/program-data.js')), N = DATA.DRAW, DO = DATA.DOING.draw;
+  await page.goto(origin + '/companion?sample=1&program=1'); await stage.waitFor();
+  // She has finished Modules 01 to 25 and 31 to 36. Module 06: quiet and private. Module 09: her room is calm and private. Module 10: three words and a look.
+  const DONE = ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'use', 'reps', 'gear', 'reg', 'ein', 'bank', 'ins', 'tour', 'land'];
+  const PICKS = {'q.cam': 0, pull: 2, who: 1, day: 0, hr: 2, svc: 0, room: 0, want: 2, stop: 2, where: 0, good1: 0, good2: 1, good3: 2, afraid: 3, belief: 4, diff: 3, leave: 1, word1: 0, word2: 1, word3: 2, gap1: 0, nstyle: 1, letters: 0, app: 0, top1: 5, top2: 7, top3: 13, teach: 1, cut1: 1, cut2: 2, cut3: 1, say: 0, opener: 1, closer: 1, talkto: 0, bring: 1, pace: 1, wstart: 2, rep: 1, rq1: 0, rq2: 2, gear: 12, gw1: 0, again: 0, aq1: 0, aq2: 3, biz: 1, bq1: 0, bq2: 1, nums: 0, iq1: 0, iq2: 1};
+  const seed = (done, picks, name, who) => page.evaluate(([day, done, picks, name, who]) => { const h = window.MMCompanionHost, K = h.knowledge;
+    h.change(plan => { if (name) plan = h.G.setBlank(h.G.choose(plan, K, 'dec:brand-feel', 'luxe', day), K, 'practice_name', name); if (who) plan = h.G.choose(plan, K, 'dec:biz-help', who, day); return h.G.setProgram(plan, K, {startedOn: day, done, picks}); }, true); }, [D, done, picks, name, who]);
+  await seed(DONE, PICKS, 'Glow & Co. Skin', 'cpa');
+  await page.reload(); await stage.waitFor();
+  assert.match(await stage.innerText(), /Phase 5 · Make it real[\s\S]*Module 37 of 47[\s\S]*Draw your room on one page[\s\S]*Your challenge: design your future treatment room/);
+  await look('today-37');
+  // What her plan says: the walk reads it, as the screen does.
+  const facts = () => page.evaluate(([key, N]) => { const h = window.MMCompanionHost, g = h.guide(), K = h.knowledge, t = g.sheet.tasks, step = id => K.steps.find(s => s.id === id), def = K.decisions.find(d => d.id === N.id), v = Object.values(t[N.own].views)[0];
+    let dec = null; g.areas.forEach(a => (a.decisions || []).forEach(x => { if (x.id === N.id) dec = x; }));
+    const look = ((g.brand && g.brand.palettes) || []).find(p => p.chosen);
+    return {title: dec.title, why: def.why, labels: def.options.map(o => o.label), bestIf: def.options.map(o => o.bestIf), ids: def.options.map(o => o.id), other: def.otherLabel, status: dec.status, chosen: dec.chosen ? [dec.chosen.option, dec.chosen.label] : null,
+      rows: v.rows.map(r => r.name), on: v.rows.filter(r => r.on).length, count: v.count, line: v.line, ownWhy: t[N.own].ember, pill: t[N.own].pill,
+      asks: step(N.measure).assist.asks, measureWhy: step(N.measure).why, measureHow: step(N.measure).how, titles: [t[N.measure].title, t[N.own].title, t[N.order].title], states: [t[N.measure].state, t[N.own].state, t[N.order].state],
+      look: look ? look.label : '', totals: JSON.stringify([g.money.known, g.money.left]), decisions: JSON.parse(localStorage.getItem(key)).guide.decisions || {}}; }, [PLAN, N]);
+  const next = () => now().locator('.bp-foot .bp-btn').click();
+  const lead = async () => (await now().locator('h1 + .bp-m').innerText()).trim();
+  const flat = async () => (await now().innerText()).replace(/\s+/g, ' ');
+  const program = async () => (await plan(page)).ext.program;
+  const asked = () => now().locator('.bp-opt, .bp-ghost, [data-bp=lean], input, textarea, form, a[href]').count();
+  const priced = async () => /\$\s?\d/.test(await now().innerText());
+  const picks = () => now().locator('.bp-ghost').allInnerTexts();
+  const pick = async id => { await now().locator('[data-bp=room-pick][data-id=' + id + ']').click(); await now().locator('[data-bp=room-pick][data-id=' + id + '][aria-pressed=true]').waitFor(); };
+  const sheet = page.locator('.c-layer.is-sheet').last(), noSheet = () => page.locator('.c-layer.is-sheet').waitFor({state: 'detached'});
+  const shut = async () => { await sheet.locator('button').filter({hasText: /^×$/}).first().click(); await noSheet(); };
+  const toPath = async () => { await dock('My Path'); await page.locator('[data-bp-view=path]').waitFor(); if (!await stage.locator('[data-bp=lesson][data-id=draw]').count()) await stage.locator('[data-bp=phase][data-id="4"]').click(); await stage.locator('[data-bp=lesson][data-id=draw]').waitFor(); };
+  const f0 = await facts();
+  assert.deepEqual(f0.states, ['open', 'open', 'open']); assert.equal(f0.status, 'open'); assert.equal(f0.chosen, null); assert.equal(f0.on, 0);
+  assert.ok(f0.rows.length >= 5 && f0.asks.length === 3 && f0.labels.length >= 2 && f0.other && f0.look);
+  const of = f0.rows.length;
+
+  await stage.getByRole('button', {name: 'Start'}).click(); await title(/^Design the room before you buy for it\.$/, 'hook-37');
+  assert.match(await now().innerText(), /Module 37 · Floor plans, furniture and inventory[\s\S]*You leave with: your room on one page, and what goes in it[\s\S]*Then your challenge: design your future treatment room/);
+  // How it should feel: what she said in Modules 06, 09 and 10, and the colors of the look her plan holds. She is not asked again.
+  await tap('Let’s go'); await title(/^How your room should feel\.$/, 'drawfeel');
+  assert.equal(await lead(), N.lead[0]);
+  assert.deepEqual(await now().locator('.bp-card .bp-k').allInnerTexts(), N.from);
+  assert.deepEqual(await now().locator('.bp-card h3').allInnerTexts(), [DATA.ROOM[0][0], DATA.DIFF[3][1], [DATA.WORDS[0], DATA.WORDS[1], DATA.WORDS[2]].join(' · ')]);
+  assert.equal(await now().locator('.bp-sw i').count(), 4); assert.ok((await flat()).includes(N.from[3] + ' ' + f0.look + ' ' + N.use), 'the look her plan holds, by the plan’s own name');
+  assert.equal(await asked(), 0, 'nothing to pick, type or open: she already said it');
+  // What goes in the room: her plan's own list under its own count and sentence, and what its measuring step asks for.
+  await next(); await title(/^What goes in the room\.$/, 'drawlist');
+  assert.equal(await lead(), f0.ownWhy);
+  assert.deepEqual(await now().locator('.bp-card').nth(0).locator('.bp-ln.is-todo p').allInnerTexts(), f0.rows); assert.deepEqual(await now().locator('.bp-card').nth(1).locator('.bp-ln.is-todo p').allInnerTexts(), f0.asks);
+  assert.ok((await flat()).includes(f0.count + ' ' + f0.rows.join(' ') + ' ' + N.size + ' ' + f0.asks.join(' ') + ' ' + f0.measureWhy)); assert.equal(await asked(), 0); assert.equal(await priced(), false);
+  // How she will furnish it: the plan's own decision, with the plan's own options and lines. Nothing is picked for her.
+  await next(); await now().locator('h1').filter({hasText: f0.title}).waitFor(); await look('drawbuy');
+  assert.equal(await lead(), f0.why);
+  assert.deepEqual(await now().locator('.bp-kind b').allInnerTexts(), f0.labels.concat([f0.other])); assert.deepEqual(await now().locator('.bp-kind small').allInnerTexts(), f0.bestIf);
+  assert.deepEqual(await picks(), f0.ids.map(() => N.pick[0]).concat([N.pick[1]]));
+  assert.ok((await flat()).includes(N.still)); assert.equal(await now().locator('.bp-foot .bp-btn').count(), 0); assert.equal(await now().locator('.bp-foot .bp-link').filter({hasText: 'I’m still deciding'}).count(), 1);
+  assert.equal(await now().locator('a[href]').count(), 0); assert.equal(await now().locator('input, textarea, form').count(), 0);
+  // Her tap is saved in her plan's own decision. She can change it, and the plan's own other answer is one of the taps.
+  await pick(f0.ids[0]); await look('drawbuy-picked');
+  let f1 = await facts(); assert.deepEqual(f1.chosen, [f0.ids[0], f0.labels[0]]); assert.deepEqual(await picks(), [N.pick[2]].concat(f0.ids.slice(1).map(() => N.pick[0]), [N.pick[1]]));
+  assert.ok((await flat()).includes(N.said)); assert.equal(await now().locator('.bp-foot .bp-btn').count(), 1);
+  await pick('other'); f1 = await facts(); assert.deepEqual(f1.chosen, ['other', f0.other]);
+  await pick(f0.ids[1]); f1 = await facts(); assert.deepEqual(f1.chosen, [f0.ids[1], f0.labels[1]]);
+  await pick(f0.ids[0]); f1 = await facts(); assert.deepEqual(f1.chosen, [f0.ids[0], f0.labels[0]]);
+  // That is all it changed: her list, her steps and her Money are as they were, and only that one decision is new.
+  assert.equal(f1.line, f0.line); assert.deepEqual(f1.states, f0.states); assert.equal(f1.totals, f0.totals);
+  assert.deepEqual(Object.keys(f1.decisions).sort(), Object.keys(f0.decisions).concat([N.id]).sort()); Object.keys(f0.decisions).forEach(k => assert.deepEqual(f1.decisions[k], f0.decisions[k], k));
+  // Her road: the plan's two steps, open to tap, the name of the step that comes after, and what her plan holds now.
+  await next(); await title(/^Your room, on your road\.$/, 'drawroad');
+  assert.equal(await lead(), N.road);
+  assert.deepEqual(await now().locator('.bp-idea b').allInnerTexts(), f0.titles.slice(0, 2)); assert.deepEqual(await now().locator('.bp-idea span').allInnerTexts(), ['Open ›', 'Open ›']);
+  const r0 = await flat();
+  assert.ok(r0.includes('On your road ' + f0.titles[0] + ' Open › ' + f0.titles[1] + ' Open › ' + N.then.replace('{step}', f0.titles[2])), 'the plan’s own name for what comes after');
+  assert.ok(r0.includes(N.now + ' ✓ ' + f0.labels[0] + ' ✓ ' + f0.line), 'her choice and the plan’s own line');
+  assert.match(r0, /Your path uses it here 38 Identify your outstanding requirements Days 61 to 75 · a confidence challenge 44 Rehearse your customer journey Days 76 to 90 · a confidence challenge/i);
+  assert.equal(await now().locator('a[href]').count(), 0); assert.equal(await now().locator('input, textarea, form').count(), 0, 'she types nothing in the lesson'); assert.equal(await priced(), false);
+  // Her list opens the plan's own sheet above the lesson. Opening it records nothing. She ticks two things she owns there.
+  await now().locator('[data-bp=plan-step][data-id="' + N.own + '"]').click(); await sheet.getByText(f0.titles[1]).first().waitFor();
+  assert.equal((await facts()).on, 0, 'opening the sheet records nothing');
+  await sheet.getByRole('button', {name: f0.pill.off}).first().click(); await sheet.getByText(new RegExp('1 of ' + of + ' yours', 'i')).waitFor();
+  await sheet.getByRole('button', {name: f0.pill.off}).first().click(); await sheet.getByText(new RegExp('2 of ' + of + ' yours', 'i')).waitFor();
+  await shut();
+  // Back in the lesson, the screen is drawn again from her plan: the plan's own line now counts two as hers.
+  const f2 = await facts(); assert.equal(f2.on, 2); assert.equal(f2.line, '2 yours, ' + (of - 2) + ' still to buy');
+  await now().getByText(f2.line).waitFor(); await look('drawroad-two-hers');
+  assert.ok((await flat()).includes(N.now + ' ✓ ' + f0.labels[0] + ' ✓ ' + f2.line)); assert.equal(f2.totals, f0.totals, 'no amount was typed, so Money is as it was');
+  // Measuring opens the plan's own sheet too, with the plan's own words. Closing it records nothing.
+  await now().locator('[data-bp=plan-step][data-id="' + N.measure + '"]').click(); await sheet.getByText(f0.titles[0]).first().waitFor(); await look('sheet-measure');
+  assert.ok((await sheet.innerText()).replace(/\s+/g, ' ').includes(f0.measureHow)); await shut();
+  assert.deepEqual((await facts()).states, f0.states);
+  // The challenge is something she does: two steps of her own, no camera, and her page stays with her.
+  await tap('Now draw it'); await title(/^Design your future treatment room$/, 'challenge-37');
+  assert.equal(await now().locator('#bp-modes').count(), 0, 'no camera and no voice: it is something she does');
+  assert.deepEqual(await now().locator('.bp-how li').allInnerTexts(), [DO[1], DO[2], 'Come back and tap I did it.']);
+  assert.equal((await now().locator('#bp-priv').innerText()).trim(), DO[3]);
+  assert.match(await now().innerText(), /Confidence challenge 37 of 47[\s\S]*One page is enough\. Boxes and labels, not art\./);
+  assert.equal(await now().locator('.bp-foot [data-bp=practice]').count(), 0);
+  await tap('I did it'); await now().locator('#bp-priv').filter({hasText: 'Done on Dec 3. ' + DO[4]}).waitFor(); await look('challenge-37-done');
+  await tap('Finish'); await title(/^You know what goes in your room\.$/, 'finish-37');
+  assert.match(await now().innerText(), /Module 37 of 47[\s\S]*Your challenge is done\./);
+  await tap('See My Business'); await closed(); await page.locator('[data-bp-view=business]').waitFor();
+  assert.match(await stage.innerText(), /Design your future treatment room\s+Room sketch · Module 37\s+Done Dec 3\./); await look('business-after-37');
+  const done37 = await program();
+  assert.deepEqual(done37.done, DONE.concat(['draw'])); assert.deepEqual(done37.chal.draw, {state: 'done', mode: 'photo', on: D});
+  assert.deepEqual(Object.keys(done37.picks).sort(), Object.keys(PICKS).sort(), 'the lesson saved no tap of its own'); assert.equal(done37.words, undefined, 'nothing typed, nothing kept');
+  // Today has no module left to offer, and My Path shows Module 37 done.
+  await dock('Today'); await stage.getByText('You’ve done every module that’s open.').waitFor();
+  await toPath(); await look('path-phase-5-37');
+  assert.match(await stage.innerText(), /36 · Lease considerations and facility requirements[\s\S]*37 · Floor plans, furniture and inventory\s+Challenge: design your future treatment room\s+Done\s+38 · Professional compliance and operational readiness/);
+  // Opened again: her choice and her list are still read from her plan.
+  await stage.locator('[data-bp=lesson][data-id=draw]').click(); await title(/^Design the room before you buy for it\.$/, 'hook-37-again'); await tap('Let’s go'); await title(/^How your room should feel\.$/, 'drawfeel-again');
+  await next(); await title(/^What goes in the room\.$/, 'drawlist-again');
+  assert.equal(await now().locator('.bp-card').nth(0).locator('.bp-ln.is-todo').count(), of - 2, 'what she owns is ticked'); assert.ok((await flat()).includes(f2.count));
+  await next(); await now().locator('h1').filter({hasText: f0.title}).waitFor(); assert.equal((await picks())[0], N.pick[2]);
+  await next(); await title(/^Your room, on your road\.$/, 'drawroad-again'); assert.ok((await flat()).includes(N.now + ' ✓ ' + f0.labels[0] + ' ✓ ' + f2.line));
+  await page.locator('.bp-flow .c-x').click(); await closed();
+
+  // A founder who skipped ahead: nothing said in Modules 06, 09 or 10, and she is still deciding. Nothing is put in her
+  // past, and nothing is decided for her.
+  await page.evaluate(() => localStorage.clear()); await page.goto(origin + '/companion?sample=1&program=1'); await stage.waitFor();
+  await seed(['intro'], {'q.cam': 2}, '', '');
+  await page.reload(); await stage.waitFor(); await toPath();
+  const g0 = await facts(); assert.equal(g0.status, 'open'); assert.equal(g0.look, '');
+  await stage.locator('[data-bp=lesson][data-id=draw]').click(); await title(/^Design the room before you buy for it\.$/, 'hook-37-ahead'); await tap('Let’s go'); await title(/^How your room should feel\.$/, 'drawfeel-ahead');
+  assert.equal(await lead(), N.lead[1]); assert.equal(await now().locator('.bp-card').count(), 0, 'an answer she never gave is not shown'); assert.ok(!(await flat()).includes(N.use));
+  await next(); await title(/^What goes in the room\.$/, 'drawlist-ahead'); assert.deepEqual(await now().locator('.bp-card').nth(0).locator('.bp-ln.is-todo p').allInnerTexts(), g0.rows);
+  await next(); await now().locator('h1').filter({hasText: g0.title}).waitFor(); await look('drawbuy-ahead');
+  await now().locator('.bp-foot .bp-link').filter({hasText: 'I’m still deciding'}).click(); await title(/^Your room, on your road\.$/, 'drawroad-ahead');
+  const r9 = await flat();
+  assert.ok(r9.includes(N.now + ' ✓ ' + g0.line + ' Your path uses it here'), 'no choice is shown, because she made none');
+  await tap('Now draw it'); await title(/^Design your future treatment room$/, 'challenge-37-ahead');
+  await tap('I’ll do it later'); await title(/^You know what goes in your room\.$/, 'finish-37-later');
+  assert.match(await now().innerText(), /Your challenge waits for you\. No rush\./);
+  const later = await program(); assert.deepEqual(later.chal.draw, {state: 'later'}); assert.deepEqual(Object.keys(later.picks).sort(), ['q.cam']);
+  const g9 = await facts(); assert.equal(g9.status, 'open'); assert.equal(g9.chosen, null); assert.deepEqual(g9.decisions, g0.decisions, 'nothing in her plan is decided for her'); assert.deepEqual(g9.states, g0.states); assert.equal(g9.totals, g0.totals);
+  await page.locator('.bp-flow .c-x').click(); await closed();
+
+  assert.deepEqual(errors, [], 'no script errors');
+  const words = seen.join('\n');
+  assert(!words.includes('\u2014'), 'no em dashes in the words she reads');
+  assert(!/\bmust\b|\brequired\b/i.test(words), 'a guide, never an order');
+  assert(!/\$\s?\d|guarantee|discount|cheapest/i.test(words), 'no price is shown, and nothing is sold or promised');
+  await page.close();
+}
+
 (async () => {
   const browser = await chromium.launch({channel: process.env.PW_CHANNEL || 'chrome'});
   try {
@@ -3462,6 +3613,7 @@ async function walkW(browser) {
     if (!part || part === 'U') await walkU(browser);
     if (!part || part === 'V') await walkV(browser);
     if (!part || part === 'W') await walkW(browser);
-    console.log('program-303 ' + (part || 'A to W') + ' passed at ' + width + ' px');
+    if (!part || part === 'X') await walkX(browser);
+    console.log('program-303 ' + (part || 'A to X') + ' passed at ' + width + ' px');
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exit(1); });

@@ -514,6 +514,10 @@
     landrent: function (back) { landrentStep(back); },
     landsign: function (back) { landsignStep(back); },
     landsay: function (back) { landsayStep(back); },
+    drawfeel: function (back) { drawfeelStep(back); },
+    drawlist: function (back) { drawlistStep(back); },
+    drawbuy: function (back) { drawbuyStep(back); },
+    drawroad: function (back) { drawroadStep(back); },
     /* Module 32: the EIN. */
     e1: function (back) { choose('biz', 'Have you set up your business with your state?', 'For example, as an LLC.', D.PICKS.biz, back); },
     sheet: function (back) {
@@ -995,7 +999,7 @@
     sheetTimer = w.setInterval(function () {
       if (sheet && sheet.isConnected) return;
       w.clearInterval(sheetTimer);
-      var again = alive() ? { ideas: ideasStep, addr: addrStep, lock: lockStep, regsay: regsayStep, bankask: bankaskStep, insask: insaskStep, tourroad: tourroadStep, landsign: landsignStep }[flow()[idx]] : null;
+      var again = alive() ? { ideas: ideasStep, addr: addrStep, lock: lockStep, regsay: regsayStep, bankask: bankaskStep, insask: insaskStep, tourroad: tourroadStep, landsign: landsignStep, drawroad: drawroadStep }[flow()[idx]] : null;
       if (again) again(false, true);
     }, 300);
   }
@@ -2195,6 +2199,62 @@
       '<p class="bp-m bp-center">' + D.LAND.calm + '</p>', btn('Now say it', 'data-bp="next"'), false, back);
   }
 
+  /* ---------- Module 37: her room on one page ----------
+     How it should feel is what she already said: what matters most in her room (Module 06), what will feel
+     different with her (Module 09), her three words and her colors (Module 10). What goes in it is her plan's own
+     list of room essentials, read from the plan's own sheet. How she will furnish it is the plan's own decision,
+     and her tap is saved there, once. Measuring and marking what she owns are the plan's own steps, opened from
+     her road. Nothing is typed, and no amount is read. */
+  function drawDec() { return decisionOf(D.DRAW.id); }
+  function drawDef() { return (H().knowledge.decisions || []).find(function (x) { return x.id === D.DRAW.id; }) || null; }
+  /* Her plan's own list of what goes in the room: its rows, which she has, its count and its line. */
+  function drawList() {
+    var t = task(D.DRAW.own), v = t && t.views ? (t.views[t.target] || t.views['']) : null, st = stepOf(D.DRAW.own) || {};
+    return { rows: ((v && v.rows) || []).map(function (r) { return { name: curl(r.name), on: !!r.on }; }), count: curl((v && v.count) || D.DRAW.list), line: curl((v && v.line) || ''), why: curl((t && t.ember) || st.why || '') };
+  }
+  function drawfeelStep(back) {
+    var n = D.DRAW, b = boardOf(), want = row(D.ROOM, S().ans.room), diff = row(D.DIFF, S().ans.diff), mine = diff && diff[3] && diff[3][0] === 37 ? diff[1] : '';
+    var has = !!want || !!mine || b.words.length > 0 || !!b.look;
+    page(backBar() + '<h1>How your room should feel.</h1><p class="bp-m">' + (has ? n.lead[0] : n.lead[1]) + '</p>' +
+      (want ? '<div class="bp-card fl-card"><p class="bp-k">' + n.from[0] + '</p><h3>' + esc(want[0]) + '</h3></div>' : '') +
+      (mine ? '<div class="bp-card fl-card"><p class="bp-k">' + n.from[1] + '</p><h3>' + esc(mine) + '</h3></div>' : '') +
+      (b.words.length ? '<div class="bp-card fl-card"><p class="bp-k">' + n.from[2] + '</p><h3>' + esc(b.words.join(' · ')) + '</h3></div>' : '') +
+      (b.look ? '<div class="bp-card fl-card"><p class="bp-k">' + n.from[3] + '</p>' + swatches(b.colors) + '<p class="bp-m bp-gap">' + esc(curl(b.look.label)) + '</p></div>' : '') +
+      (has ? '<p class="bp-m bp-center">' + n.use + '</p>' : ''), btn('Next', 'data-bp="next"'), false, back);
+  }
+  function drawlistStep(back) {
+    var n = D.DRAW, l = drawList(), m = stepOf(n.measure) || {}, ask = asks(n.measure).map(curl);
+    page(backBar() + '<h1>What goes in the room.</h1><p class="bp-m">' + esc(l.why) + '</p>' +
+      (l.rows.length ? '<div class="bp-card fl-card"><p class="bp-k">' + esc(l.count) + '</p>' + l.rows.map(function (r) { return r.on ? ticks([r.name]) : todo([r.name]); }).join('') + '</div>' : '') +
+      (ask.length ? '<div class="bp-card fl-card"><p class="bp-k">' + n.size + '</p>' + todo(ask) + (m.why ? '<p class="bp-m bp-gap">' + esc(curl(m.why)) + '</p>' : '') + '</div>' : ''),
+      btn('Next', 'data-bp="next"'), false, back);
+  }
+  function drawbuyStep(back, same) {
+    var n = D.DRAW, dec = drawDec(), def = drawDef(), c = dec && dec.chosen, other = !!c && c.option === 'other';
+    if (!dec) return page(backBar() + '<h1>Your plan has your room covered.</h1><p class="bp-m">Nothing to pick here. Next, your road.</p>', btn('Next', 'data-bp="next"'), false, back, same);
+    page(backBar() + '<h1>' + esc(curl(dec.title)) + '</h1><p class="bp-m">' + esc(curl((def && def.why) || n.still)) + '</p>' +
+      dec.options.map(function (o) {
+        var on = !!c && c.option === o.id;
+        return '<div class="bp-kind fl-card' + (on ? ' is-on' : '') + '" data-kind="' + esc(o.id) + '"><span><b>' + esc(curl(o.label)) + '</b><small>' + esc(curl(o.bestIf || '')) + '</small></span>' + ticks((o.points || []).map(curl)) +
+          '<button type="button" class="bp-ghost" data-bp="room-pick" data-id="' + esc(o.id) + '" aria-pressed="' + on + '">' + (on ? n.pick[2] : n.pick[0]) + '</button></div>';
+      }).join('') +
+      (def && def.otherLabel ? '<div class="bp-kind fl-card' + (other ? ' is-on' : '') + '" data-kind="other"><span><b>' + esc(curl(def.otherLabel)) + '</b></span>' +
+        '<button type="button" class="bp-ghost" data-bp="room-pick" data-id="other" aria-pressed="' + other + '">' + (other ? n.pick[2] : n.pick[1]) + '</button></div>' : '') +
+      '<p class="bp-m bp-gap bp-center">' + (c ? n.said : n.still) + '</p>',
+      c ? btn('Next', 'data-bp="next"') : link('I’m still deciding', 'data-bp="next"'), false, back, same);
+  }
+  function drawroadStep(back, same) {
+    var n = D.DRAW, l = drawList(), ids = [n.measure, n.own].filter(function (id) { return !!task(id); }), ord = task(n.order), dec = drawDec(), c = dec && dec.chosen;
+    /* When she says the room is already furnished, the plan's count of what is left to buy is not shown beside it. */
+    var line = c && c.option === 'other' ? '' : l.line;
+    page(backBar() + '<h1>Your room, on your road.</h1><p class="bp-m">' + n.road + '</p>' +
+      (ids.length ? '<div class="bp-card fl-card"><h3>On your road</h3>' + ids.map(function (id) { return roadRow(id); }).join('') +
+        (ord ? '<p class="bp-m bp-gap">' + n.then.replace('{step}', function () { return esc(curl(ord.title)); }) + '</p>' : '') + '</div>' : '') +
+      (c || line ? '<div class="bp-card fl-card"><p class="bp-k">' + n.now + '</p>' + ticks((c ? [curl(c.label)] : []).concat(line ? [line] : [])) + '</div>' : '') +
+      '<div class="bp-card fl-card"><p class="bp-k">Your path uses it here</p>' + n.later.map(pathRow).join('') + '</div>',
+      btn('Now draw it', 'data-bp="next"'), false, back, same);
+  }
+
   /* ---------- the confidence challenge: her words, a place to practice, and her own camera ---------- */
   function challengeStep(back) {
     var l = D.LESSONS[cur], title = D.moduleAt(l.n)[1], photo = isPhoto(cur), clips = clipsOf(cur), done = chalDone(cur), name = H().firstName();
@@ -2439,6 +2499,13 @@
       h.change(function (plan) { return h.G.choose(plan, h.knowledge, D.REG.id, id, h.today()); }, true);
       var ok = regAsks(); setMany('aq', many('aq').filter(function (x) { return ok.indexOf(x) >= 0; })); keep();
       draft = null; reghelpStep(false, true);
+    },
+    /* Module 37: how she will furnish the room, kept in her plan's own decision. */
+    'room-pick': function (b) {
+      var h = H(), id = b.dataset.id;
+      if (!h.canWrite()) return;
+      h.change(function (plan) { return h.G.choose(plan, h.knowledge, D.DRAW.id, id, h.today()); }, true);
+      drawbuyStep(false, true);
     },
     /* Module 33: her questions for the bank, on her own phone. */
     'copy-bank': function () { copy(bankText(), 'Your questions are copied'); },

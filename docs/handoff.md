@@ -5683,3 +5683,41 @@ The founder’s word of December 28 still stands: "after this work on the applic
 **Next.** Module 37, Floor plans, furniture and inventory, with its challenge "Design your future treatment room". Modules 26 to 30 wait for Luis’s word on how a program founder picks her services.
 
 **Not to be promoted.** Test only.
+
+## Build 329 · Claude: Module 37 can be played, her room on one page (test site only)
+
+The founder’s word of December 28 still stands: "after this work on the application", with "yeah keep building it". Engine 1.8.63, guide 56, library 20 and plan format 20 are unchanged.
+
+**Why Module 37.** Modules 26 to 30 still wait for a word from Luis (see Builds 323 and 324). Module 37 was named as next by Build 328, and five lessons point to it: Module 06 ("You design your treatment room"), Module 09 (the answer "My room is calm and private"), Module 10 ("You design your room from it"), Module 35 and Module 36.
+
+**Module 37, Floor plans, furniture and inventory (`draw`).** Its challenge is "Design your future treatment room". A furniture list typed into a lesson would be a notepad, and a second copy of what her plan already keeps. Her plan has the real thing: a list of room essentials she can tick as hers, a step to measure the room, a decision on how to furnish it, and a step to order what is missing. So the lesson is those, shown and opened, plus what she already told us about how the room should feel.
+
+- **How your room should feel** (`drawfeelStep`). Nothing is asked. It shows what she said: what matters most in her room (Module 06), "My room is calm, quiet and private." when that was her Module 09 answer, her three words (Module 10) and the four colors of the look her plan holds, with the plan’s own name for it. One line of ours: "Let these choose the small things: the covers, the light, what’s on the wall." A founder who skipped those lessons sees no card and one line: "You haven’t said yet how it should feel. That’s fine. Start with what goes in it."
+- **What goes in the room** (`drawlistStep`, `drawList()`). Her plan’s own list, read from the plan’s own sheet for "Mark what you already own": its rows (what she already has is ticked), its count ("Room essentials · 0 of 9 yours") and its sentence ("What you already own comes off your list and out of your budget."). Then "What to measure": the three asks of the plan’s step "Measure the room", with that step’s own sentence ("Everything you buy has to fit the room you have.").
+- **How will you furnish the room?** (`drawbuyStep`). The plan’s own decision, with its own title, sentence, options, lines and other answer ("The room is already furnished"). She taps one; the button turns to "✓ In your plan". She can change it, or tap "I’m still deciding" and go on with nothing saved.
+- **Your room, on your road** (`drawroadStep`). "On your road" is the plan’s own two steps, "Measure the room" and "Mark what you already own". A tap opens the plan’s own sheet above the lesson, as in Modules 13, 31 and 33 to 36. She ticks what she owns there; when the sheet closes, the screen is drawn again from her plan ("2 yours, 7 still to buy", the plan’s own line). Under the rows, the plan’s own name for what comes after ("After these, your plan opens “Order what is missing”."). Then "In your plan now": her choice and the plan’s line. Then where her path uses it (Modules 38 and 44).
+- **The challenge** is something she does, like Modules 24 and 33 to 35 (`DOING.draw`): draw the room on one page, mark the door, the sink and the outlets, add what goes in it from her list, then tick what she owns in her plan. No camera in the app. It shows in My Content as "Room sketch · Module 37".
+
+**One tap is saved in her plan (the program’s tenth plan write).** How she will furnish the room is the plan’s own decision `dec:room-buy`. Her tap goes there through the engine’s own `choose`, the same way Modules 06, 10, 13 and 31 keep a tap in a plan decision. It is not a new saved field, and she is asked once: the app’s own decision sheet shows the same answer. A test holds what the tap does: it records her choice and nothing else (her list and her Money totals are as they were). The guard test that counts every plan write in the program now counts ten, and names this one.
+
+**Asked once.** What matters most in her room, what feels different with her, her words and her look are shown and never asked again. The lesson saves no tap of its own: 66 pick names, as before, so the count against the engine’s cap of 96 stays at 76.
+
+**No price in the lesson.** The lesson reads the names of her list and its count. It reads no amount (a test holds that). The plan’s own sheet for "Mark what you already own" shows the plan’s own sourced estimates next to some rows once she starts ticking, labelled "est.", as it does in the app today. That is the plan’s screen and the Money rule already in place. Not touched here.
+
+**No fact of its own.** The lesson gives no size, no clearance and no rule for a room, and does not say what a board or a city asks of one. Its own words are a line about small things, the button labels and the challenge steps. Tests hold this.
+
+**Two things I saw in the plan and did not change (engine, for Luis and ChatGPT to weigh).**
+1. When a founder answers "The room is already furnished", her plan’s list still says "0 yours, 9 still to buy", and "Order what is missing" still lists all nine. The lesson does not show that count beside that answer (a test holds that), but the plan’s own screens do.
+2. The plan’s ordering step shows "Start this now. The vendor decides how long it takes, and that clock is not yours." to a founder who has no room yet. The lesson does not show that sentence and does not open that step: it only names it as what comes after. Ordering before the room is chosen is the kind of early spend the product is meant to prevent.
+
+**No new look.** The cards are those of Module 10, the option cards those of Module 31, the list rows those of Module 12, the road rows those of Module 31. No new CSS.
+
+**The order.** `ORDER` is now 01 to 25, then 31 to 37. A phone that had finished Module 36 is offered Module 37 next.
+
+**For ChatGPT (words, pictures).** The words are in `public/companion/program-data.js`: `DRAW` (the two first lines, the small headings, the line about small things, the button labels, the small lines), `DOING.draw`, and the lesson entry with its `HOW`, `DONE` and `MADE` lines. Reword in place freely. Keep `{step}` in `DRAW.then`. Please keep it free of prices, sizes and rules for a room: tests hold that. A data key may not be named `feel`, `fee`, `cost`, `price` or `rent` (a guard reads those as amounts). The list, its count, the measuring asks and the decision’s words are not here: they are the guide’s. The picture is a stand-in from art we already have, chosen by me: the trolley (`items/trolley.webp`). If you have one for this lesson, send it through the Shared Hub, 320 px or more each way.
+
+**Files.** Changed: `public/companion/program-data.js`, `program.js`, `public/companion.html` (three cache numbers), `release-manifest.json`, `tests/program-303.test.mjs` (35 tests: Module 37; the write guard counts ten), `tests/browser/program-303.cjs` (a twenty-fourth walk, X, for Module 37; walk B marks Module 37 done; walk W now ends with Today offering Module 37).
+
+**Next.** Module 38, Professional compliance and operational readiness, with its challenge "Identify your outstanding requirements": Modules 34, 36 and 37 point to it. Modules 26 to 30 wait for Luis’s word on how a program founder picks her services.
+
+**Not to be promoted.** Test only.

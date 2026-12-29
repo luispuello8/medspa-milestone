@@ -16,6 +16,44 @@
   },
   "builds": [
     {
+      "build": 329,
+      "date": "2026-12-29",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Module 37 can be played: her room on one page (test site only)",
+      "review": "founder",
+      "whatsNew": [
+        "Module 37 can be played. It comes right after Module 36.",
+        "How your room should feel: what she already said in Modules 06, 09 and 10, with her colors.",
+        "What goes in the room: her plan’s own list of room essentials, and what to measure.",
+        "How will you furnish the room: her plan’s own decision. Her tap is saved in her plan.",
+        "Your room, on your road: a tap opens her plan’s own list. She ticks what she owns.",
+        "Back in the lesson, it shows what her plan holds now.",
+        "Her challenge is to draw her room on one page."
+      ],
+      "known": [
+        "Test site only. The live app, the website and the sales page demo do not show the program.",
+        "She is not asked again what she said in Modules 06, 09 and 10.",
+        "One tap is saved in her plan: how she will furnish the room. It is the plan’s own decision, and she can change it.",
+        "That tap does not change her list or her Money.",
+        "The lesson shows no price. Her plan’s own list shows its own estimates, as it does in the app.",
+        "The lesson gives no size and no rule for a room. That is for her board and her city.",
+        "Her page stays with her. The app keeps none.",
+        "Thirty-two of 47 modules can be played: 01 to 25 and 31 to 37.",
+        "No lesson videos yet."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/ready. On My Path, open Phase 5, then Module 37.",
+        "Read How your room should feel. Is it what you said before?",
+        "Read What goes in the room. Is anything missing from the list?",
+        "On How will you furnish the room, tap one. Does it say it is in your plan?",
+        "On Your room, on your road, tap Mark what you already own. Tick two things, then close it.",
+        "Back in the lesson, does it count them as yours?"
+      ]
+    },
+    {
       "build": 328,
       "date": "2026-12-29",
       "by": "Claude",
