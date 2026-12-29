@@ -9,6 +9,9 @@
 // and her web address is saved once, by the app's own web address sheet. Nothing is looked up for her.
 // Build 309 adds Modules 13 and 14: where her email lives is her plan's own decision with her plan's own prices,
 // no password is ever asked for, and her kit and first design are made from the colors already in her plan.
+// Build 333 adds Module 41: her plan's own page step with its asks and the plan's stack job, then the words and
+// colors she already made (name, one line, bio, web address, kit) in Module 15's profile card. Her web address is saved
+// by the plan's own sheet. It asks nothing new, publishes nothing, types no address and writes nothing.
 // Build 332 adds Module 40: her plan's own payments step, what it asks for first and its note about waiting, and what
 // the research library lists about fees for the product her plan counts, in the app's own words with the day it was
 // checked. Where the step stands is said in the plan's own sheet. It types no rate, names no tool and writes nothing.
@@ -109,8 +112,8 @@ test('her starting point is the ten areas, and three of them can come from her p
 });
 
 test('every module that can be played has all its screens, and hands her something finished', () => {
-  assert.deepEqual(DATA.ORDER, ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'use', 'reps', 'gear', 'reg', 'ein', 'bank', 'ins', 'tour', 'land', 'draw', 'onfile', 'book', 'pay']);
-  assert.deepEqual(DATA.PLAY, {1: 'intro', 2: 'why', 3: 'self', 4: 'time', 5: 'lic', 6: 'model', 7: 'market', 8: 'client', 9: 'story', 10: 'board', 11: 'name', 12: 'web', 13: 'inbox', 14: 'kit', 15: 'social', 16: 'pillars', 17: 'light', 18: 'teach', 19: 'reel', 20: 'hooks', 21: 'talk', 22: 'week', 23: 'use', 24: 'reps', 25: 'gear', 31: 'reg', 32: 'ein', 33: 'bank', 34: 'ins', 35: 'tour', 36: 'land', 37: 'draw', 38: 'onfile', 39: 'book', 40: 'pay'});
+  assert.deepEqual(DATA.ORDER, ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'use', 'reps', 'gear', 'reg', 'ein', 'bank', 'ins', 'tour', 'land', 'draw', 'onfile', 'book', 'pay', 'site']);
+  assert.deepEqual(DATA.PLAY, {1: 'intro', 2: 'why', 3: 'self', 4: 'time', 5: 'lic', 6: 'model', 7: 'market', 8: 'client', 9: 'story', 10: 'board', 11: 'name', 12: 'web', 13: 'inbox', 14: 'kit', 15: 'social', 16: 'pillars', 17: 'light', 18: 'teach', 19: 'reel', 20: 'hooks', 21: 'talk', 22: 'week', 23: 'use', 24: 'reps', 25: 'gear', 31: 'reg', 32: 'ein', 33: 'bank', 34: 'ins', 35: 'tour', 36: 'land', 37: 'draw', 38: 'onfile', 39: 'book', 40: 'pay', 41: 'site'});
   // A module that writes a post has its two names, and every module has its name on a coaching checkpoint.
   DATA.ORDER.forEach(id => { assert.ok(DATA.MADE[id], id); if (DATA.FLOW[id].includes('post')) assert.equal(DATA.POST[id].length, 2, id + ' names its post'); });
   assert.deepEqual(Object.keys(DATA.POST).sort(), DATA.ORDER.filter(id => DATA.FLOW[id].includes('post')).sort());
@@ -594,7 +597,7 @@ test('Module 14 builds her kit from the colors already in her plan, and draws he
   assert.ok(!/names\.slice|hero\.slice|\.slice\(0, 3\)/.test(mod), 'a long name is wrapped, never cut short');
   // The challenge is a design she makes: counted like a photo, with nothing kept by the app.
   // A profile she sets up (Build 313) and a list of ideas she makes her own (Build 314) are counted the same way.
-  assert.deepEqual(DATA.MAKES, ['kit', 'social', 'pillars', 'teach', 'reel', 'week', 'reps', 'bank', 'ins', 'tour', 'draw', 'onfile', 'book', 'pay']);
+  assert.deepEqual(DATA.MAKES, ['kit', 'social', 'pillars', 'teach', 'reel', 'week', 'reps', 'bank', 'ins', 'tour', 'draw', 'onfile', 'book', 'pay', 'site']);
   assert.match(screens, /function isMake\(id\) \{ return D\.MAKES\.indexOf\(id\) >= 0; \}/);
   assert.match(DATA.HOW.kit, /Or keep the one we made\. Both count\./);
   assert.deepEqual(DATA.KIT.later.map(([n, kind]) => DATA.moduleAt(n)[kind === 'c' ? 1 : 0]), ['Complete your public profile', 'Canva carousels and educational content', 'Create a simple landing page']);
@@ -642,7 +645,7 @@ test('Module 15 puts her profile together from what she already made, opens no a
   assert.match(mod, /pathRow\(\[39, 'c'\]\) \+ pathRow\(\[41, 'c'\]\)/);
   assert.deepEqual(DATA.BIO.later.map(([n, kind]) => DATA.moduleAt(n)[kind === 'c' ? 1 : 0]), ['Understanding content pillars', 'Publish your first educational post when ready', 'Create a simple landing page']);
   // The challenge is something she sets up, not a file: its own steps, and the app says it does not see her profile.
-  assert.deepEqual(Object.keys(DATA.DOING), ['social', 'pillars', 'teach', 'reel', 'week', 'reps', 'bank', 'ins', 'tour', 'draw', 'onfile', 'book', 'pay']);
+  assert.deepEqual(Object.keys(DATA.DOING), ['social', 'pillars', 'teach', 'reel', 'week', 'reps', 'bank', 'ins', 'tour', 'draw', 'onfile', 'book', 'pay', 'site']);
   assert.equal(DATA.DOING.social.length, 6); assert.equal(DATA.DOING.social[5], 'profile'); assert.match(screens, /m === 'profile' \? '<svg/);
   assert.ok(DATA.MAKES.includes('social'));
   assert.match(DATA.DOING.social[3], /This app doesn’t see it, and it posts nothing for you\./);
@@ -1572,7 +1575,7 @@ test('Module 40 is her plan’s own payments step: what comes first, what her to
   assert.ok(st && st.title && st.why && st.how && st.assist.asks.length >= 3 && st.after.length >= 2 && st.wait && st.wait.party && st.wait.note);
   st.after.forEach(id => assert.ok(K.steps.some(s => s.id === id), id));
   assert.ok(after && after.title && after.after.includes(N.step), 'the test appointment comes after payments');
-  const mod = screens.slice(screens.indexOf('/* ---------- Module 40: getting ready to take a card'), screens.indexOf('/* ---------- the confidence challenge'));
+  const mod = screens.slice(screens.indexOf('/* ---------- Module 40: getting ready to take a card'), screens.indexOf('/* ---------- Module 41: her one page'));
   const said = JSON.stringify([N, DATA.LESSONS.pay, DATA.HOW.pay, DATA.DONE.pay, DATA.MADE.pay, DATA.DOING.pay]), mine = mod + said;
   assert.ok(mod.length > 2500);
   [st.title, st.why, st.how, st.wait.party, st.wait.note, after.title, ...st.assist.asks].forEach(x => assert.ok(x && !mine.includes(x), 'read from the guide: ' + x));
@@ -1609,7 +1612,7 @@ test('Module 40 is her plan’s own payments step: what comes first, what her to
   assert.ok(!/h\.change\(|h\.G\.|S\(\)\.ans\.[a-z]+ =|data-bp="pick|localStorage|fetch\(|navigator\.share|sendBeacon|XMLHttpRequest|<input|<textarea|<form|<audio|<video|window\.open|mailto:/.test(mod));
   assert.ok(!/'pay[a-z-]*': function \(b\)/.test(screens), 'no tap of its own');
   assert.match(mod, /payfirstStep\(back, same\)/); assert.match(mod, /payroadStep\(back, same\)/);
-  assert.match(screens, /bookroad: bookroadStep, payfirst: payfirstStep, payroad: payroadStep \}/, 'both screens with rows are drawn again when her plan’s sheet closes');
+  assert.match(screens, /bookroad: bookroadStep, payfirst: payfirstStep, payroad: payroadStep,/, 'both screens with rows are drawn again when her plan’s sheet closes');
   // It says "your plan has one step" only when the step is on her road, and her road says why it is empty.
   assert.equal(N.lead.length, 2); assert.match(mod, /n\.lead\[task\(n\.step\) \? 0 : 1\]/); assert.match(N.lead[0], /^Your plan has one step for it\./); assert.ok(!/your plan/i.test(N.lead[1]));
   assert.equal(N.none.length, 2); assert.match(mod, /n\.none\[dec && dec\.status === 'settled' \? 1 : 0\]/);
@@ -1623,6 +1626,67 @@ test('Module 40 is her plan’s own payments step: what comes first, what her to
   assert.ok(!/HIPAA|PCI|complian|\blaw\b|legal|secure|\bsafe\b|\btax/i.test(said));
   // No new look: the cards are those of Module 34, the open circles those of Module 36, the rows those of Module 34.
   assert.ok(!/bp-pay/.test(look));
+});
+
+test('Module 41 is her plan’s own page step, with the words and colors she already made: nothing new is asked, nothing is published (Build 333)', () => {
+  assert.equal(DATA.PLAY[41], 'site');
+  assert.deepEqual(DATA.moduleAt(41), ['Websites and local search visibility', 'Create a simple landing page']);
+  assert.deepEqual(DATA.FLOW.site, ['hook', 'sitewhy', 'sitesay', 'siteroad', 'chal']);
+  // A challenge she does herself, like Module 40: two steps of her own, no camera, nothing posted.
+  assert.ok(DATA.MAKES.includes('site') && !DATA.POST.site && !DATA.WHEN.site && !DATA.BROLL.site && !DATA.VOICE.includes('site'));
+  assert.equal(DATA.DOING.site.length, 6); assert.equal(DATA.DOING.site[0], 'Simple landing page'); assert.equal(DATA.DOING.site[5], DATA.DOING.bank[5]);
+  // Earlier lessons said her path comes back here: Module 12 (her web address), Module 14 (her kit) and Module 16 (her bio).
+  assert.ok(DATA.WEB.later.some(r => r[0] === 41) && DATA.KIT.later.some(r => r[0] === 41) && DATA.BIO.later.some(r => r[0] === 41));
+  assert.equal(DATA.WHEN.web[2][1], 'Your website opens at your web address.'); assert.equal(DATA.WHEN.kit[2][1], 'Your landing page wears it too.');
+  const N = DATA.SITE;
+  // The step, its asks and the step that puts her look on the page are the guide's own. Module 39's road shows the same step.
+  const st = K.steps.find(s => s.id === N.step), lk = K.steps.find(s => s.id === N.look);
+  assert.ok(st && st.title && st.why && st.how && st.assist.asks.length >= 3 && lk && lk.title);
+  assert.equal(N.step, DATA.BOOK.page);
+  const mod = screens.slice(screens.indexOf('/* ---------- Module 41: her one page'), screens.indexOf('/* ---------- the confidence challenge'));
+  const said = JSON.stringify([N, DATA.LESSONS.site, DATA.HOW.site, DATA.DONE.site, DATA.MADE.site, DATA.DOING.site]), mine = mod + said;
+  assert.ok(mod.length > 2500);
+  [st.title, st.why, st.how, lk.title, ...st.assist.asks].forEach(x => assert.ok(x && !mine.includes(x), 'read from the guide: ' + x));
+  assert.match(mod, /esc\(curl\(st\.why \|\| ''\)\)/); assert.match(mod, /esc\(curl\(st\.title \|\| ''\)\)/); assert.match(mod, /asks\(n\.step\)\.map\(curl\)/);
+  // Whether a tool covers the job is her plan's own stack, said in the words Module 39 uses (the app's own).
+  assert.match(mod, /\(H\(\)\.guide\(\)\.stack \|\| \[\]\)\.find\(function \(x\) \{ return x\.id === D\.SITE\.job; \}\)/);
+  assert.match(mod, /\(j\.by \? D\.BOOK\.covered\.replace\('\{name\}', function \(\) \{ return esc\(j\.by\); \}\) : j\.today \? D\.BOOK\.today : D\.BOOK\.open\)/);
+  const g0 = guide(begin()), job = g => g.stack.find(s => s.id === N.job);
+  assert.ok(job(g0) && job(g0).need === DATA.BOOK.need, 'the job is one her booking tool answers');
+  assert.ok(g0.sheet.tasks[N.step], 'the page step is on her road from the start');
+  // What her page says is what she already made, read where each lesson keeps it. Nothing new is asked.
+  assert.match(mod, /var n = D\.SITE, k = kitOf\(\), me = tidy\(H\(\)\.firstName\(\)\), name = k\.name \|\| me, web = myWeb\(\), line = k\.line;/);
+  assert.match(mod, /bioHtml\(\)/); assert.match(mod, /designHtml\(k, 1\)/); assert.match(mod, /k\.four \? swatches\(k\.colors\)/);
+  assert.deepEqual([DATA.PLAY[9], DATA.PLAY[10], DATA.PLAY[11], DATA.PLAY[12]], ['story', 'board', 'name', 'web']);
+  assert.ok(DATA.FLOW.story.includes('p2') && /p2: function \(back\) \{ choose\('leave'/.test(screens), 'her one line comes from Module 09');
+  // The preview is the profile card of Module 15. Where she has nothing yet it shows a label, never a made-up detail.
+  assert.match(mod, /'<div class="bp-prof fl-card" id="bp-site"><div class="bp-prof-top">'/);
+  assert.match(mod, /esc\(name \|\| n\.parts\.name\)/); assert.match(mod, /esc\(web \|\| n\.noweb\)/); assert.match(mod, /<small class="bp-prof-link">' \+ n\.link \+ '<\/small>/);
+  assert.ok(!/\.com|\.net|@|https?:|www\.|href=/.test(mine), 'no address, handle or link is written in the module');
+  assert.ok(!/\$\s?\d|\d\s?%/.test(mine), 'no price and no rate');
+  // Copying uses the taps Modules 12 and 15 already have. The module has no tap of its own, saves nothing and writes nothing.
+  assert.match(mod, /idea\(name, 'copy-idea', 'Copy'\)/); assert.match(mod, /idea\(line, 'copy-idea', 'Copy'\)/); assert.match(mod, /idea\(web, 'copy-idea', 'Copy'\)/); assert.match(mod, /data-bp="copy-bio"/);
+  assert.ok(!/h\.change\(|h\.G\.|S\(\)\.ans\.[a-z]+ =|data-bp="pick|localStorage|fetch\(|navigator\.share|sendBeacon|XMLHttpRequest|<input|<textarea|<form|<audio|<video|window\.open|mailto:/.test(mod));
+  assert.ok(!/'site[a-z-]*': function \(b\)/.test(screens), 'no tap of its own');
+  // A part she has not made yet names the module that makes it, and her web address opens the plan's own step.
+  assert.deepEqual(Object.keys(N.parts), ['name', 'line', 'bio', 'web', 'colors']); assert.deepEqual(Object.keys(N.none), ['name', 'line', 'web', 'colors']);
+  assert.match(N.none.name[1], /Module 11/); assert.match(N.none.line, /Module 09/); assert.match(N.none.web, /Module 12/); assert.match(N.none.colors, /Module 10/);
+  assert.match(mod, /\(task\(D\.WEB\.pick\) \? roadRow\(D\.WEB\.pick\) : ''\)/);
+  assert.equal(N.words.length, 2); assert.match(mod, /n\.words\[k\.name && line \? 0 : 1\]/); assert.ok(!/already/.test(N.words[1]));
+  // Her road: her web address steps, the page step and her look on it, as far as they are on her road. Each opens the plan's own sheet.
+  assert.match(mod, /\[D\.WEB\.pick, D\.WEB\.buy, n\.step, n\.look\]\.filter\(function \(id\) \{ return !!task\(id\); \}\)/);
+  assert.match(mod, /sitesayStep\(back, same\)/); assert.match(mod, /siteroadStep\(back, same\)/);
+  assert.match(screens, /payroad: payroadStep, sitesay: sitesayStep, siteroad: siteroadStep \}/, 'both screens with rows are drawn again when her plan’s sheet closes');
+  assert.deepEqual(N.later.map(([n, kind]) => DATA.moduleAt(n)[kind === 'c' ? 1 : 0]), ['Introduce yourself to a local business', 'Prelaunch marketing and waitlists']);
+  // The three habits for being found nearby are ours: plain, with no app, no price and no promise.
+  assert.equal(N.find.length, 3); assert.ok(!/google|yelp|maps|apple|free|rank|first page|seo|address/i.test(JSON.stringify(N.find)));
+  // Asked once, saved once: no tap of the program's own, and no plan write (the count of eleven above stands).
+  assert.equal(Object.keys(DATA.PICKS).length, 66); assert.ok(!Object.keys(DATA.PICKS).some(k => /^(site|page)/.test(k)), 'no tap of its own');
+  // Its own words promise nothing, rank nothing and order nothing.
+  assert.ok(!/guarantee|cheapest|\bbest\b|recommend|\bmust\b|required|have to|\u2014|percent|%/i.test(said));
+  assert.ok(!/HIPAA|complian|\blaw\b|legal|secure|\bsafe\b/i.test(said));
+  // No new look: the preview is Module 15's, the cards and rows are those of Module 34, the open circles those of Module 36.
+  assert.ok(!/bp-site/.test(look));
 });
 
 test('Module 06 is her plan’s own decision about her space: asked once, her words nowhere else', () => {

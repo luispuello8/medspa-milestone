@@ -16,6 +16,41 @@
   },
   "builds": [
     {
+      "build": 333,
+      "date": "2026-12-29",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Module 41 can be played: her one page (test site only)",
+      "review": "founder",
+      "whatsNew": [
+        "Module 41 can be played. It comes right after Module 40.",
+        "What your page is for: her plan’s own page step and its three checks.",
+        "It shows if her booking tool covers a page clients can find.",
+        "Your page, in your words: her name, one line, bio, web address and colors.",
+        "She can copy each part with one tap.",
+        "No web address yet? One tap opens her plan’s own step to pick it.",
+        "Her challenge is a simple landing page."
+      ],
+      "known": [
+        "Test site only. The live app, the website and the sales page demo do not show the program.",
+        "The lesson saves nothing. Her plan’s own sheet saves her web address.",
+        "Nothing is published or looked up. The app opens no account.",
+        "A part she has not made yet shows a label, never a made-up detail.",
+        "Three tips for being found nearby are ours. They name no app and promise nothing.",
+        "Thirty-six of 47 modules can be played: 01 to 25 and 31 to 41.",
+        "No lesson videos yet."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/ready. On My Path, open Phase 6, then Module 41.",
+        "Read What your page is for. Is it clear?",
+        "On Your page, in your words, tap Copy on a part. Did it copy?",
+        "Tap Pick your web address. Does her plan open?",
+        "On Your page, on your road, tap Publish a simple booking page. Does her plan open?"
+      ]
+    },
+    {
       "build": 332,
       "date": "2026-12-29",
       "by": "Claude",

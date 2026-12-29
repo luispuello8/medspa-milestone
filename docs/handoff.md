@@ -5842,3 +5842,39 @@ The founder’s word of December 28 still stands: "after this work on the applic
 **Next.** Module 41, Websites and local search visibility, with its challenge "Create a simple landing page". Modules 12 and 14 promised it: her website opens at her web address and wears her kit. Modules 26 to 30 wait for Luis’s word on how a program founder picks her services.
 
 **Not to be promoted.** Test only.
+
+## Build 333 · Claude: Module 41 can be played, her one page (test site only)
+
+The founder’s word of December 28 still stands: "after this work on the application", with "yeah keep building it". Engine 1.8.63, guide 56, library 20 and plan format 20 are unchanged.
+
+**Why Module 41.** Build 332 named it as next. Three earlier lessons promised it: Module 12 ("Your website opens at your web address."), Module 14 ("Your landing page wears it too.") and Module 16 (her bio comes back here). Modules 26 to 30 still wait for a word from Luis.
+
+**Module 41, Websites and local search visibility (`site`).** Its challenge is "Create a simple landing page". The lesson asks her nothing new. Her plan already has the step "Publish a simple booking page" with its reason, its how-to ("Your booking tool gives you one. A full website can wait.") and its three asks, plus the step that puts her look on that page and the stack job "A booking page clients can find". And she has already made the words: her name, her one line, her bio, her web address, her colors. So the lesson shows the plan’s step, then gathers what is hers in one place.
+
+- **What your page is for** (`sitewhyStep`, `siteJob()`). The step’s own reason as the first line, then its name and how-to, and under them the plan’s stack job as her plan has it: a tick and "Covered by" the product’s name, a tick and "The tool you use today", or an open circle and "Not covered yet" (Module 39’s words, which are the app’s own). Then the step’s three asks as open circles ("Your plan checks these"). Then three habits of ours for being found nearby. Nothing to tap.
+- **Your page, in your words** (`sitesayStep`). The profile card of Module 15, used again: her mark in her colors, her name, her web address, her one line, and "Your booking link goes here". Under it one card for each part, with a Copy tap: her name (her plan’s), her one line (Module 09), her bio (Module 16), her web address (her plan’s own step), her colors (her plan’s look). A part she has not made yet says which module makes it. Where she has no web address, the card shows the plan’s own step as a row; a tap opens the app’s own web address sheet, the sheet saves it, and the page shows it when the sheet closes.
+- **Your page, on your road** (`siteroadStep`). Her web address steps, the page step, and the step that puts her look on it, as far as they are on her road. Each opens the plan’s own sheet. Then where her path uses it (the challenge of Module 43, and Module 45).
+- **The challenge** is something she does, like Modules 39 and 40 (`DOING.site`): open her booking tool’s page (or a blank page), add her name, her one line and how to reach her, and read it on her phone. No camera in the app. It shows in My Content as "Simple landing page · Module 41".
+
+**No plan write, no tap of its own.** The lesson changes nothing in her plan and saves nothing in her program. Copying uses the taps Modules 12 and 15 already have. The walk compares her whole saved plan before and after reading the lesson: it is the same until she saves her web address in the plan’s own sheet. The guard test still counts eleven plan writes. Still 66 pick names, so 76 of the engine’s 96.
+
+**Nothing is made up for her.** The module’s code and words hold no address, no handle and no link (unit test). Where she has no web address the preview says "Your web address", and where her link will go it says "Your booking link goes here". Both are labels. Nothing is published, looked up or sent, and the app opens no account.
+
+**Three things I saw and did not change (for Luis and ChatGPT to weigh).**
+1. **Local search has no step in the plan.** The curriculum calls this module "Websites and local search visibility", but the guide has no step for a map listing or for reviews. So the three habits on the first screen are words of ours, kept plain: same name everywhere, say your town in words, write how to reach you the same way each time. They name no app and no price and promise nothing. If Luis wants a plan step for a business listing, that is new guide content (research and words are ChatGPT’s, the step is mine to wire); the lesson would then show it as a row.
+2. For a founder who picked Aesthetic Record, the step says "Your booking tool gives you one." and the stack job under it says "Not covered yet". Both are the plan’s own words (Build 331 noted the same gap).
+3. The step’s first ask is "Your services and prices are shown". A program founder has no services yet: that waits for Modules 26 to 30.
+
+**No new look.** The preview is Module 15’s profile card, the copy rows those of Module 12, the cards and road rows those of Module 34, the open circles those of Module 36. No new CSS.
+
+**The order.** `ORDER` is now 01 to 25, then 31 to 41. A phone that had finished Module 40 is offered Module 41 next.
+
+**Two promises this lesson makes.** "Your path uses it here" names the challenge of Module 43 (introduce yourself to a local business) and Module 45 (prelaunch marketing and waitlists). Whoever builds them: please let her hand over, and point her waitlist to, the page she put together here.
+
+**For ChatGPT (words, pictures).** The words are in `public/companion/program-data.js`: `SITE`, `DOING.site`, and the lesson entry with its `HOW`, `DONE` and `MADE` lines. Reword in place freely. `SITE.find` (the three habits) most needs your eye. Please keep the words free of app names, prices, rankings and promises, and never "must" or "required": tests hold that. The step’s name, reason and asks are not here: they are the guide’s. The job’s three status lines are `BOOK.covered`, `BOOK.today` and `BOOK.open` (Module 39). The picture is a stand-in from art we already have, chosen by me: the phone and tablet (`hero-message-scene.webp`), which six other lessons also use. If you have one for this lesson, send it through the Shared Hub, 320 px or more each way.
+
+**Files.** Changed: `public/companion/program-data.js`, `program.js`, `public/companion.html` (three cache numbers), `release-manifest.json`, `tests/program-303.test.mjs` (39 tests: Module 41), `tests/browser/program-303.cjs` (a twenty-eighth walk, AB, for Module 41; walk B marks Module 41 done; walk AA now ends with Today offering Module 41).
+
+**Next.** Module 42, Policies, forms and client communication, with its challenge "Practice answering an inquiry". Modules 13, 39 and 40 promised it: her business inbox, the tool’s forms step and the plan’s cancellation decision. Modules 26 to 30 wait for Luis’s word on how a program founder picks her services.
+
+**Not to be promoted.** Test only.

@@ -528,6 +528,9 @@
     payfirst: function (back) { payfirstStep(back); },
     paycost: function (back) { paycostStep(back); },
     payroad: function (back) { payroadStep(back); },
+    sitewhy: function (back) { sitewhyStep(back); },
+    sitesay: function (back) { sitesayStep(back); },
+    siteroad: function (back) { siteroadStep(back); },
     /* Module 32: the EIN. */
     e1: function (back) { choose('biz', 'Have you set up your business with your state?', 'For example, as an LLC.', D.PICKS.biz, back); },
     sheet: function (back) {
@@ -1009,7 +1012,7 @@
     sheetTimer = w.setInterval(function () {
       if (sheet && sheet.isConnected) return;
       w.clearInterval(sheetTimer);
-      var again = alive() ? { ideas: ideasStep, addr: addrStep, lock: lockStep, regsay: regsayStep, bankask: bankaskStep, insask: insaskStep, tourroad: tourroadStep, landsign: landsignStep, drawroad: drawroadStep, fileroad: fileroadStep, bookask: bookaskStep, bookroad: bookroadStep, payfirst: payfirstStep, payroad: payroadStep }[flow()[idx]] : null;
+      var again = alive() ? { ideas: ideasStep, addr: addrStep, lock: lockStep, regsay: regsayStep, bankask: bankaskStep, insask: insaskStep, tourroad: tourroadStep, landsign: landsignStep, drawroad: drawroadStep, fileroad: fileroadStep, bookask: bookaskStep, bookroad: bookroadStep, payfirst: payfirstStep, payroad: payroadStep, sitesay: sitesayStep, siteroad: siteroadStep }[flow()[idx]] : null;
       if (again) again(false, true);
     }, 300);
   }
@@ -2438,6 +2441,47 @@
     var n = D.PAY, dec = bookDec(), ids = [n.step, n.test].filter(function (id) { return !!task(id); });
     page(backBar() + '<h1>Your first payment, on your road.</h1><p class="bp-m">' + (ids.length ? n.road : n.none[dec && dec.status === 'settled' ? 1 : 0]) + '</p>' +
       (ids.length ? '<div class="bp-card fl-card"><h3>On your road</h3>' + ids.map(function (id) { return id === n.step ? insRow(id, true) : roadRow(id); }).join('') + '</div>' : '') +
+      '<div class="bp-card fl-card"><p class="bp-k">Your path uses it here</p>' + n.later.map(pathRow).join('') + '</div>',
+      btn('Now try it', 'data-bp="next"'), false, back, same);
+  }
+
+  /* ---------- Module 41: her one page ----------
+     Her plan already has the step for her page. Its name, its reason, its how-to and its asks are read from the
+     guide, and whether a tool covers the job is read from the plan's stack, in the words Module 39 uses. What her
+     page says is what she already made in earlier lessons, read where each lesson keeps it: her plan's name, her
+     one line, her bio, the web address in her plan, her colors. The preview is the profile card of Module 15. The
+     lesson publishes nothing, looks nothing up, saves nothing of its own and writes nothing to her plan. */
+  /* The stack job her page answers, as her plan has it: { label, by, today }, or null. */
+  function siteJob() {
+    var s = null; try { s = (H().guide().stack || []).find(function (x) { return x.id === D.SITE.job; }); } catch (e) { s = null; }
+    return s ? { label: curl(s.label), by: (s.by || []).map(function (b) { return curl(b.name); }).join(' and '), today: s.status === 'today' } : null;
+  }
+  function sitewhyStep(back) {
+    var n = D.SITE, st = stepOf(n.step) || {}, j = siteJob(), has = !!j && (!!j.by || j.today), ask = asks(n.step).map(curl);
+    page(backBar() + '<h1>What your page is for.</h1><p class="bp-m">' + esc(curl(st.why || '')) + '</p>' +
+      '<div class="bp-card fl-card"><p class="bp-k">' + esc(curl(st.title || '')) + '</p><p>' + esc(curl(st.how || '')) + '</p>' +
+        (j ? '<div class="bp-ln' + (has ? '' : ' is-todo') + '"><span' + (has ? '>✓' : ' aria-hidden="true">') + '</span><p><b>' + esc(j.label) + '</b><small>' +
+          (j.by ? D.BOOK.covered.replace('{name}', function () { return esc(j.by); }) : j.today ? D.BOOK.today : D.BOOK.open) + '</small></p></div>' : '') + '</div>' +
+      (ask.length ? '<div class="bp-card fl-card"><p class="bp-k">' + n.checks + '</p>' + todo(ask) + '</div>' : '') +
+      '<div class="bp-card fl-card"><p class="bp-k">' + n.near + '</p>' + todo(n.find) + '</div>',
+      btn('Next', 'data-bp="next"'), false, back);
+  }
+  function sitesayStep(back, same) {
+    var n = D.SITE, k = kitOf(), me = tidy(H().firstName()), name = k.name || me, web = myWeb(), line = k.line;
+    page(backBar() + '<h1>Your page, in your words.</h1><p class="bp-m">' + n.words[k.name && line ? 0 : 1] + '</p>' +
+      '<div class="bp-prof fl-card" id="bp-site"><div class="bp-prof-top">' + designHtml(k, 1) + '<span><b>' + esc(name || n.parts.name) + '</b><small>' + esc(web || n.noweb) + '</small></span></div>' +
+        '<p class="bp-prof-bio">' + (line ? esc(line) : bioHtml()) + '</p><small class="bp-prof-link">' + n.link + '</small></div>' +
+      '<div class="bp-card fl-card"><h3>' + n.parts.name + '</h3>' + (name ? idea(name, 'copy-idea', 'Copy') : '') + (k.name ? '' : '<p class="bp-m">' + n.none.name[name ? 0 : 1] + '</p>') + '</div>' +
+      '<div class="bp-card fl-card"><h3>' + n.parts.line + '</h3>' + (line ? idea(line, 'copy-idea', 'Copy') : '<p class="bp-m">' + n.none.line + '</p>') + '</div>' +
+      '<div class="bp-card fl-card"><h3>' + n.parts.bio + '</h3><p class="bp-sign" id="bp-bio-out">' + bioHtml() + '</p><button type="button" class="bp-ghost" data-bp="copy-bio">Copy my bio</button></div>' +
+      '<div class="bp-card fl-card"><h3>' + n.parts.web + '</h3>' + (web ? idea(web, 'copy-idea', 'Copy') + '<p class="bp-m">' + n.from + '</p>' : '<p class="bp-m">' + n.none.web + '</p>' + (task(D.WEB.pick) ? roadRow(D.WEB.pick) : '')) + '</div>' +
+      '<div class="bp-card fl-card"><h3>' + n.parts.colors + '</h3>' + (k.four ? swatches(k.colors) + '<p class="bp-m">' + n.from + '</p>' : '<p class="bp-m">' + n.none.colors + '</p>') + '</div>',
+      btn('Next', 'data-bp="next"'), false, back, same);
+  }
+  function siteroadStep(back, same) {
+    var n = D.SITE, ids = [D.WEB.pick, D.WEB.buy, n.step, n.look].filter(function (id) { return !!task(id); });
+    page(backBar() + '<h1>Your page, on your road.</h1>' + (ids.length ? '<p class="bp-m">' + n.road + '</p>' : '') +
+      (ids.length ? '<div class="bp-card fl-card"><h3>On your road</h3>' + ids.map(function (id) { return roadRow(id); }).join('') + '</div>' : '') +
       '<div class="bp-card fl-card"><p class="bp-k">Your path uses it here</p>' + n.later.map(pathRow).join('') + '</div>',
       btn('Now try it', 'data-bp="next"'), false, back, same);
   }
