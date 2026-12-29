@@ -271,7 +271,7 @@
      ===================================================================================== */
   var layer = null, cur = '', idx = 0, qAt = 0, qList = [], checkinDay = 0;
   var draft = null, viewAs = 'car', tone = 'Warm', aud = 'Future clients', tick = 0, timer = 0, playing = false, lines = [], chalMode = 'video', reopened = false;
-  var cat = 'cleanser', term = '', picks = {}, keepSel = [], own = null, shelfCache = null, madeFile = false, nameAt = -1, sheetTimer = 0, skipAsk = false, kitLooks = false, designAt = 0;
+  var cat = 'cleanser', term = '', picks = {}, keepSel = [], own = null, shelfCache = null, madeFile = false, nameAt = -1, sheetTimer = 0, skipAsk = false, kitLooks = false, designAt = 0, ideaAt = -1;
 
   function open(label) {
     var h = H();
@@ -327,7 +327,7 @@
   /* ---------- a module, step by step ---------- */
   function flow() { return D.FLOW[cur].filter(function (name) { return !(name === 'l1' && licensed() && A('pro') !== 'Student'); }); }
   function lesson(id, sameLayer) {
-    cur = id; idx = 0; draft = S().content[id] ? JSON.parse(JSON.stringify(postOf(id))) : null; if (draft) { tone = draft.tone || tone; aud = draft.aud || aud; } viewAs = D.VOICE.indexOf(id) >= 0 || D.BROLL[id] ? 'reel' : 'car'; tick = 0; term = ''; reopened = false; madeFile = false; shelfCache = null; nameAt = -1; skipAsk = false; kitLooks = false; designAt = 0;
+    cur = id; idx = 0; draft = S().content[id] ? JSON.parse(JSON.stringify(postOf(id))) : null; if (draft) { tone = draft.tone || tone; aud = draft.aud || aud; } viewAs = D.VOICE.indexOf(id) >= 0 || D.BROLL[id] ? 'reel' : 'car'; tick = 0; term = ''; reopened = false; madeFile = false; shelfCache = null; nameAt = -1; skipAsk = false; kitLooks = false; designAt = 0; ideaAt = -1;
     if (id === 'use') { cat = keptAll().length && nextCat() ? nextCat() : 'cleanser'; picks = {}; }
     if (!sameLayer || !alive()) open('Module ' + pad(D.LESSONS[id].n));
     step();
@@ -466,6 +466,10 @@
     app: function (back) { appStep(back); },
     bio: function (back) { bioStep(back); },
     prof: function (back) { profStep(back); },
+    /* Module 16: her pillars and her 20 ideas. */
+    four: function (back) { fourStep(back); },
+    twenty: function (back) { twentyStep(back); },
+    three: function (back) { threeStep(back); },
     /* Module 32: the EIN. */
     e1: function (back) { choose('biz', 'Have you set up your business with your state?', 'For example, as an LLC.', D.PICKS.biz, back); },
     sheet: function (back) {
@@ -1320,6 +1324,73 @@
       btn('Now set it up', 'data-bp="next"'), false, back);
   }
 
+  /* ---------- Module 16: her content pillars, and 20 ideas written from her own answers ----------
+     Every idea is a sentence built from something she already told us in Modules 01 to 15. When she skipped that
+     answer the idea is its plain line (IDEAS in program-data.js), so nothing is made up for her. Her ideas are
+     built again each time, so they follow her answers: the module keeps only the three she taps to make first.
+     It writes nothing else, links nowhere and gives no advice about skin: "What I know" is hers to fill. */
+  function ideasOf() {
+    var a = S().ans, c = clientOf(), why = a.pull ? D.WHY[a.pull] : null, gift = many('good').map(function (t) { return row(D.GOOD, t); }).filter(Boolean)[0];
+    var fear = row(D.AFRAID, a.afraid), belief = row(D.BELIEF, a.belief), diff = row(D.DIFF, a.diff), leave = row(D.LEAVE, a.leave), gap = many('gap').map(function (t) { return row(D.GAP, t); }).filter(Boolean)[0];
+    var lean = leaning(), name = planName(), words = boardOf().words.map(lower), mine = myTreatment(), voiceOnly = A('cam') === 'I’d rather not';
+    var said = words.length > 1 ? words.slice(0, -1).join(', ') + ' and ' + words[words.length - 1] : words[0] || '';
+    var made = [
+      why ? why.h[0] : '',
+      gift ? gift[1] + ' Here’s how that shows up in my work.' : '',
+      fear ? 'I’m afraid to ' + lower(fear[0]) + '. Here’s my first small step.' : '',
+      belief ? 'I used to think: “' + belief[0] + (/[.?!]$/.test(belief[0]) ? '' : '.') + '” Here’s what I tell myself now.' : '',
+      stageLine(),
+      a.who ? 'I’m building this for ' + c.one + '.' : '',
+      a.want ? c.want : '',
+      a.stop ? '“' + c.stop[2] + '”' : '',
+      leave ? 'I want you to leave feeling ' + leave[1] + '.' : '',
+      '',
+      mine ? 'What I wish people knew before their first ' + mine.name + '.' : '',
+      '',
+      '',
+      diff ? diff[1] + ' Here’s why.' : '',
+      S().done.indexOf('use') >= 0 && keptAll().length ? 'I counted the facials in a bottle before I picked it. Here’s the math.' : '',
+      name ? 'My business has a working name: ' + name + '.' : '',
+      said ? ['', 'My look in one word', 'My look in two words', 'My look in three words'][words.length] + ': ' + said + '.' : '',
+      gap ? 'One thing I didn’t see near me: ' + lower(gap[0]) + '.' : '',
+      lean ? 'Right now I’m leaning toward ' + sayKind(lean) + '.' : '',
+      D.MILE[milestone()][0]
+    ];
+    return D.IDEAS.map(function (x, k) { return { id: x[0], pillar: x[1], format: D.FORMATS[x[2] === 4 && voiceOnly ? 3 : x[2]], line: made[k] || x[3], mine: !!made[k] }; });
+  }
+  function ideasText() {
+    var all = ideasOf(), n = 0;
+    return D.PILLARS.map(function (p, k) { return p[0].toUpperCase() + '\n' + all.filter(function (x) { return x.pillar === k; }).map(function (x) { return (++n) + '. ' + x.line + ' (' + x.format[0] + ')'; }).join('\n'); }).join('\n\n');
+  }
+  function fourStep(back) {
+    var all = ideasOf();
+    page(backBar() + '<h1>Your four pillars</h1><p class="bp-m">A pillar is one thing you post about. Everything you share fits in one of these four.</p>' +
+      D.PILLARS.map(function (p, k) {
+        var five = all.filter(function (x) { return x.pillar === k; }), lead = five.find(function (x) { return x.mine; }) || five[0];
+        return '<div class="bp-card fl-card"><p class="bp-k">' + p[1] + '</p><h3>' + p[0] + '</h3><p>' + p[2] + '</p><p class="bp-sign">' + esc(lead.line) + '</p></div>';
+      }).join(''), btn('See my 20 ideas', 'data-bp="next"'), false, back);
+  }
+  function twentyStep(back, same) {
+    var all = ideasOf(), mine = many('top'), from = all.filter(function (x) { return x.mine; }).length;
+    var rows = function (k) {
+      return all.filter(function (x) { return x.pillar === k; }).map(function (x) {
+        return '<button type="button" class="bp-opt is-idea" data-bp="pick-many" data-key="top" data-val="' + esc(x.id) + '" aria-pressed="' + (mine.indexOf(x.id) >= 0) + '"><b>' + esc(x.line) + '</b><small>' + x.format[0] + ' · Module ' + pad(x.format[2][0]) + '</small></button>';
+      }).join('');
+    };
+    page(backBar() + '<h1>Your 20 ideas</h1><p class="bp-m">' + (from >= 10 ? 'Written from your own answers.' : 'Starters for now. They fill in as you do your modules.') + ' Tap up to three to make first.</p>' +
+      '<div class="bp-chips" role="group" aria-label="Pillars">' + ['All'].concat(D.PILLARS.map(function (p) { return p[0]; })).map(function (x, n) { return '<button type="button" data-bp="idea-at" data-id="' + (n - 1) + '" aria-pressed="' + (ideaAt === n - 1) + '">' + x + '</button>'; }).join('') + '</div>' +
+      (ideaAt < 0 ? D.PILLARS.map(function (p, k) { return '<p class="bp-k bp-gap">' + p[0] + '</p>' + rows(k); }).join('') : rows(ideaAt)),
+      btn('Next', 'data-bp="next" id="bp-many"', !mine.length), false, back, same);
+  }
+  function threeStep(back) {
+    var all = ideasOf(), mine = many('top').map(function (id) { return all.find(function (x) { return x.id === id; }); }).filter(Boolean);
+    page(backBar() + '<h1>' + (['Your ideas are ready.', 'Start with this one.', 'Start with these two.', 'Start with these three.'][mine.length]) + '</h1><p class="bp-m">You don’t make them today. You know where to start.</p>' +
+      mine.map(function (x) { return '<div class="bp-card fl-card"><p class="bp-k">' + D.PILLARS[x.pillar][0] + ' · ' + x.format[0] + '</p><p class="bp-say">' + esc(x.line) + '</p><p>' + x.format[1] + '</p>' + pathRow(x.format[2]) + '</div>'; }).join('') +
+      '<div class="bp-card fl-card"><h3>All 20, to keep</h3><p>They stay here. Open this module again any time from My Path.</p><button type="button" class="bp-ghost" data-bp="copy-ideas">Copy my 20 ideas</button></div>' +
+      '<div class="bp-card fl-card"><p class="bp-k">Your path uses your ideas here</p>' + D.IDEA.later.map(pathRow).join('') + '</div>',
+      btn('Now make them yours', 'data-bp="next"'), false, back);
+  }
+
   /* ---------- the confidence challenge: her words, a place to practice, and her own camera ---------- */
   function challengeStep(back) {
     var l = D.LESSONS[cur], title = D.moduleAt(l.n)[1], photo = isPhoto(cur), clips = D.BROLL[cur] || null, done = chalDone(cur), name = H().firstName();
@@ -1336,7 +1407,7 @@
     tick = 0;
     page(backBar() + '<p class="bp-k">Confidence challenge ' + l.n + ' of ' + D.TOTAL + '</p><h1>' + title + '</h1><p class="bp-m">' + D.HOW[cur] + (cur === 'self' ? ' Your path comes back to it in Module ' + pad(fear[2]) + '.' : '') + '</p>' +
       (photo || clips ? '' : '<div class="bp-tabs fl-segments" id="bp-modes">' + [['video', 'On camera'], ['voice', 'Voice only']].map(function (v) { return '<button type="button" data-bp="chal-mode" data-id="' + v[0] + '" aria-pressed="' + (chalMode === v[0]) + '">' + v[1] + '</button>'; }).join('') + '</div>') +
-      '<div class="bp-phone is-me" id="bp-frame"><div class="bp-ticks">' + lines.map(function (_, k) { return '<i class="' + (k ? '' : 'is-on') + '"></i>'; }).join('') + '</div><div id="bp-mid">' + midArt(doing ? 'profile' : isMake(cur) ? 'design' : clips ? 'photo' : chalMode) + '</div><div class="bp-cp" id="bp-cp" aria-live="polite">' + esc(lines[0] || '') + '</div></div>' +
+      '<div class="bp-phone is-me" id="bp-frame"><div class="bp-ticks">' + lines.map(function (_, k) { return '<i class="' + (k ? '' : 'is-on') + '"></i>'; }).join('') + '</div><div id="bp-mid">' + midArt(doing ? doing[5] : isMake(cur) ? 'design' : clips ? 'photo' : chalMode) + '</div><div class="bp-cp" id="bp-cp" aria-live="polite">' + esc(lines[0] || '') + '</div></div>' +
       '<ol class="bp-how"><li>' + (doing ? doing[1] : isMake(cur) ? 'Open Canva, or any design tool.' : photo ? 'Open your phone’s camera.' : clips ? 'See your three clips here.' : 'Practice your lines here, once.') + '</li><li>' + (doing ? doing[2] : isMake(cur) ? 'Make one square with your colors and your lettering. Save it to your phone.' : photo ? 'Take the photo. Keep it.' : clips ? 'Film each one with your phone’s own camera. Keep them.' : 'Record it with your phone’s own ' + '<span id="bp-tool">' + toolWord(chalMode) + '</span>. Keep it.') + '</li><li>Come back and tap I did it.</li></ol>' +
       '<p class="bp-m bp-center" id="bp-priv">' + (doing ? doing[3] : 'Private. It stays on your phone. This app doesn’t record or keep it.') + '</p>', ' ', true, back);
     chalFoot();
@@ -1344,6 +1415,7 @@
   function toolWord(m) { return m === 'voice' ? 'voice recorder' : 'camera'; }
   function midArt(m) {
     return m === 'voice' ? '<div class="bp-wave">' + new Array(10).join('<i></i>') + '</div>' :
+      m === 'list' ? '<svg class="bp-sil is-photo" width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M32 26h44M32 48h44M32 70h44"/><circle cx="17" cy="26" r="3"/><circle cx="17" cy="48" r="3"/><circle cx="17" cy="70" r="3"/></svg>' :
       m === 'profile' ? '<svg class="bp-sil is-photo" width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><circle cx="48" cy="28" r="18"/><path d="M20 66h56M32 82h32"/></svg>' :
       m === 'design' ? '<svg class="bp-sil is-photo" width="88" height="88" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="72" height="72" rx="8"/><path d="M26 34h36M34 48h20"/><circle cx="44" cy="62" r="3"/></svg>' :
       m === 'photo' ? '<svg class="bp-sil is-photo" width="96" height="80" viewBox="0 0 96 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path d="M8 22h18l6-10h32l6 10h18v50H8z"/><circle cx="48" cy="45" r="15"/></svg>' :
@@ -1355,7 +1427,7 @@
       var priv = q('#bp-priv'); if (priv) priv.textContent = 'Done on ' + niceDate(S().chal[cur].on) + '. ' + (D.DOING[cur] ? D.DOING[cur][4] : 'Keep the file. You’ll want it on Day 90.');
       return foot(btn(last ? 'Finish' : 'Keep going', 'data-bp="next"') + (photo ? '' : link(clips ? 'See the clips again' : 'Practice again', 'data-bp="practice"')));
     }
-    foot(btn('I did it', 'data-bp="chal-done"') + '<div class="bp-two">' + (photo ? '' : link(clips ? 'Show me the clips' : 'Practice my lines', 'data-bp="practice"')) + link('I’ll do it later', 'data-bp="chal-later"') + '</div>');
+    foot(btn('I did it', 'data-bp="chal-done"') + '<div class="bp-two">' + (cur === 'pillars' ? link('Copy my 20 ideas', 'data-bp="copy-ideas"') : photo ? '' : link(clips ? 'Show me the clips' : 'Practice my lines', 'data-bp="practice"')) + link('I’ll do it later', 'data-bp="chal-later"') + '</div>');
   }
   function practice() {
     if (!lines.length) return;
@@ -1486,6 +1558,9 @@
         H().saveFile(blob, 'image/png', mark ? 'my-profile-picture.png' : 'my-first-design.png'); madeFile = true; foot(designFoot()); H().toast(mark ? 'Your profile picture is saved.' : 'Your design is saved as a picture.');
       });
     },
+    /* Module 16: her ideas, one pillar at a time, and all 20 as words to keep. */
+    'idea-at': function (b) { ideaAt = +b.dataset.id; twentyStep(false, true); },
+    'copy-ideas': function () { copy(ideasText(), 'Your 20 ideas are copied'); },
     /* Module 15: her profile. Her own bio is kept only when she rewrites it. Her picture is drawn here, on her device. */
     'bio-fresh': function () { delete S().ans.bio; keep(); bioStep(false, true); },
     'copy-bio': function () { copy(bioOf(), 'Bio copied'); },

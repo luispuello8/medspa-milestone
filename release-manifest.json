@@ -16,6 +16,47 @@
   },
   "builds": [
     {
+      "build": 314,
+      "date": "2026-12-28",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Module 16 can be played: her four content pillars and 20 ideas, written from her own answers (test site only)",
+      "review": "founder",
+      "whatsNew": [
+        "Module 16 can be played. It is the second module of Phase 3, Become visible.",
+        "She sees her four pillars: My story, Who I help, What I know, Behind the build.",
+        "She gets 20 content ideas. Each one is a sentence built from an answer she already gave.",
+        "Each idea says how to make it: photo, carousel, reel, voiceover or on camera.",
+        "She taps up to three to make first. One tap copies all 20.",
+        "Her challenge is to copy them into her notes and make them sound like her."
+      ],
+      "known": [
+        "Test site only. The live app, the website and the sales page demo do not show the program.",
+        "She types nothing in this module. The ideas come from Modules 01 to 15.",
+        "When she skipped an answer, that idea is a plain starter line. Nothing is made up for her.",
+        "A founder who would rather not be on camera is shown Voiceover instead of On camera.",
+        "The ideas give no skin advice. What I know is hers to fill, and the screen says to keep it to what her license covers.",
+        "No reach, follower count or result is promised.",
+        "The app posts nothing and never sees her notes.",
+        "Only the three she taps are kept. Her 20 ideas are built again each time, so they follow her answers.",
+        "Module 16 writes no post. Her list of ideas is the finished thing.",
+        "Eighteen of 47 modules can be played: 01 to 16, 23 and 32. Module 17 comes next.",
+        "The app does not record. No lesson videos yet."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/ready. On My Path, open Phase 3, then Module 16.",
+        "Read your four pillars. Does each one sound like you?",
+        "Read your 20 ideas. Which ones would you really post?",
+        "Tap a pillar at the top. Does the list get shorter?",
+        "Tap three ideas, then Next. Are they the three you picked?",
+        "Tap Copy my 20 ideas. Paste them in Notes. Is the list easy to read?",
+        "Tap Now make them yours. Are the three steps clear?",
+        "Open My Business. Is Ideas · Module 16 in My Content?"
+      ]
+    },
+    {
       "build": 313,
       "date": "2026-12-28",
       "by": "Claude",

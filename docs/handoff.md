@@ -5195,3 +5195,30 @@ The founder’s word of December 28, after the homepage: "after this work on the
 **Next.** Module 16, Understanding content pillars, with its challenge "Develop 20 content ideas". Her ideas will be built from her own plan and answers, not a blank list.
 
 **Not to be promoted.** Test only.
+
+## Build 314 · Claude: Module 16 can be played, her pillars and 20 ideas (test site only)
+
+The founder’s word of December 28 still stands: "after this work on the application", with "yeah keep building it". Engine 1.8.63, guide 56, library 20 and plan format 20 are unchanged: nothing new is saved beyond three picks.
+
+**Module 16, Understanding content pillars (`pillars`).** Its challenge is "Develop 20 content ideas". A blank list of 20 is what a notepad gives her. Here her ideas are written for her from what she already said, so she is asked nothing twice and types nothing.
+
+- **Your four pillars** (`PILLARS`): My story, Who I help, What I know, Behind the build. Each card says what the pillar is for and shows one of her own ideas under it.
+- **Your 20 ideas** (`IDEAS`, built by `ideasOf()`). Five for each pillar. Each idea is one sentence built from an answer in Modules 01 to 15: her why, what she brings, her fear and the thought she is dropping, where she is today, who she is for, what they want, what stops them, how they will feel, her treatment, how she works, her working name, her look in three words, what she did not see near her, where she leans to work, and this week’s small win. When she skipped that answer the idea is its plain line from `IDEAS`, so nothing is made up. Three ideas are always the plain line ("A question for them", "The first ten minutes", "A question people don’t ask"). The product idea speaks of her own math only when she finished Module 23 and kept a product.
+- **How to make each one** (`FORMATS`): Photo, Carousel, Reel, Voiceover or On camera, each with the module on her path that teaches it (17 to 21). A founder who answered "I’d rather not" about the camera is shown Voiceover in place of On camera.
+- **Tap up to three to make first.** Saved as the picks `top1`, `top2`, `top3` (positions in `IDEAS`). The chips at the top show one pillar at a time. The next screen shows her picks as cards with one line on how to make each, then "Copy my 20 ideas" and the three places on her path that use her ideas (Modules 18, 20 and 22).
+- **The challenge** is something she does, not a file (`DOING.pillars`): copy her 20 ideas into her notes, change five so they sound like her, add one that is only hers, come back and tap I did it. "Copy my 20 ideas" is on the challenge screen too. Under the steps: "Your notes are yours. This app doesn’t see them." My Business calls it "Ideas".
+- **`DOING` rows now have six items.** The sixth names the small drawing on the challenge screen (`profile` for Module 15, `list` for Module 16).
+
+**Held to the rules.** The ideas give no skin advice and name no product, price or result. "What I know" is hers to fill, with "Keep it to what your license covers." No reach or follower count is promised. The app posts nothing, links nowhere in this module and sees none of her notes. No "must", no "required", no em dashes.
+
+**Saved data: nothing new beyond three picks.** Three new keys in `picks` of the program part (`top1`, `top2`, `top3`). No new words, no post, no new engine write. Her 20 ideas are never saved: they are built again each time from her answers.
+
+**The order.** `ORDER` is now 01 to 16, then 23, 32. A phone that had finished Module 15 is offered Module 16 next.
+
+**For ChatGPT (words).** Everything she reads is in `public/companion/program-data.js`: `PILLARS`, `FORMATS`, `IDEAS`, `IDEA`, `DOING.pillars`, and the lesson entry with its `HOW`, `DONE` and `MADE` lines. Reword in place freely. Do not reorder or remove a row of `IDEAS` (a tap is saved as its position, and the sentences in `ideasOf()` follow the same order). The sentences built from her answers are in `ideasOf()` in `program.js`: send me new wording and I will place it.
+
+**Files.** Changed: `public/companion/program-data.js`, `program.js`, `program.css`, `public/companion.html` (three cache numbers), `release-manifest.json`, `tests/program-303.test.mjs` (20 tests), `tests/browser/program-303.cjs` (a tenth walk, J, for Module 16).
+
+**Next.** Module 17, Photography, lighting and framing, with its challenge "Capture intentional B-roll".
+
+**Not to be promoted.** Test only.

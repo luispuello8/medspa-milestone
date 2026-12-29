@@ -229,3 +229,6 @@ textarea.bp-input { resize: vertical; }
 .bp-prof .bp-design.is-mark { flex: none; width: 76px; margin: 0; padding: 0; gap: 0; box-shadow: 0 6px 16px rgba(84, 30, 50, .16); } .bp-prof .bp-design.is-mark b { font-size: 30px; } .bp-prof .bp-design.is-mark.is-caps b { font-size: 20px; }
 .bp-prof-bio { margin: 0; line-height: 1.5; } .bp-prof-link { color: var(--bp-rose); font-weight: 600; }
 #bp-bio-fresh[hidden] { display: none; }
+/* Module 16: one of her 20 ideas. A tap marks it as one to make first. */
+.bp-opt.is-idea b { display: block; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; } .bp-opt.is-idea small { display: block; margin-top: 5px; color: var(--ink-muted); font-weight: 600; }
+.bp-opt.is-idea[aria-pressed=true] small { color: #E6CDD0; }

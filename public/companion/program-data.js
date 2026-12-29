@@ -88,10 +88,11 @@
     inbox: { n: 13, t: 'Give your business its own inbox', m: 6, img: '/images/items/storage.webp', get: 'Your business email picked, an address and a signature to copy, and the steps that lock it up', hook: 'Your business needs its own inbox.', sub: 'Pick where it lives. Then lock the door behind you.', video: '' },
     kit: { n: 14, t: 'Build your brand kit', m: 7, img: '/images/candle-01/illustrations/education.webp', get: 'Your colors with their codes, your lettering, and your first design as a picture', hook: 'A few colors and two fonts. That’s a brand.', sub: 'We’ll put yours in one place. Then we make your first design.', video: '' },
     social: { n: 15, t: 'Set up your profile', m: 6, img: '/images/ember/welcome-staircase.webp', get: 'Your profile, ready to paste: your name, your handle, your bio and your picture', hook: 'Your profile is your front door.', sub: 'You already made every part of it. We’ll put it together.', video: '' },
+    pillars: { n: 16, t: 'Find your content pillars', m: 7, img: '/images/hero-message-scene.webp', get: 'Your four content pillars, and 20 ideas written from your own answers', hook: 'You already know what to post.', sub: 'You said it in your first modules. We sorted it into four pillars and 20 ideas.', video: '' },
     use: { n: 23, t: 'Build your facial, one bottle at a time', m: 8, img: '/images/candle-01/illustrations/cleanser.webp', get: 'How many facials are in each bottle, and what each one costs you', hook: 'A cheaper bottle can cost you more per facial.', sub: 'Keep one or keep several. We count the facials for you.', video: '' },
     ein: { n: 32, t: 'Know what an EIN is before you need one', m: 6, img: '/images/hero-message-scene.webp', get: 'Your EIN sheet, and a voiceover script', hook: 'It’s a tax number for your business. And it’s free.', sub: 'One tap. We’ll tell you what to have ready.', video: '' }
   };
-  var ORDER = ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'use', 'ein'];
+  var ORDER = ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'use', 'ein'];
 
   /* The steps of each module, in order. Every module ends with its confidence challenge. */
   var FLOW = {
@@ -110,6 +111,7 @@
     inbox: ['hook', 'home', 'addr', 's1', 'lock', 'post', 'chal', 'when'],
     kit: ['hook', 'kit', 'ty', 'design', 'post', 'chal', 'when'],
     social: ['hook', 'app', 'bio', 'prof', 'chal'],
+    pillars: ['hook', 'four', 'twenty', 'three', 'chal'],
     use: ['hook', 'find', 'cmp', 'added', 'post', 'chal', 'when'],
     ein: ['hook', 'e1', 'sheet', 'post', 'chal', 'when']
   };
@@ -131,13 +133,14 @@
     inbox: 'One milestone, in your own words. What you did, and why it matters to you.',
     kit: 'Make one yourself, with your codes and your lettering. Or keep the one we made. Both count.',
     social: 'It doesn’t need to be perfect. You can change every part of it later.',
+    pillars: 'They’re a start, not a script. Change any of them until they sound like you.',
     use: 'Say what surprised you, in your own words.',
     ein: 'Read it like you’re telling a friend. Your voice, no face.'
   };
   /* What the finished-module screen says. */
-  var DONE = { intro: 'Day 1 is done.', why: 'You know your why.', self: 'You named it.', model: 'You can picture it.', market: 'You’ve seen what’s out there.', client: 'You know who you’re for.', story: 'You have your story.', board: 'You can see it now.', name: 'It has a name to try.', web: 'You know what’s yours to own.', inbox: 'You know how to lock it up.', kit: 'It looks like yours now.', social: 'Your profile is ready.', use: 'You know your number.', lic: 'Your question is ready.', time: 'That time is yours.', ein: 'You know what an EIN is.' };
+  var DONE = { intro: 'Day 1 is done.', why: 'You know your why.', self: 'You named it.', model: 'You can picture it.', market: 'You’ve seen what’s out there.', client: 'You know who you’re for.', story: 'You have your story.', board: 'You can see it now.', name: 'It has a name to try.', web: 'You know what’s yours to own.', inbox: 'You know how to lock it up.', kit: 'It looks like yours now.', social: 'Your profile is ready.', pillars: 'You know what to post.', use: 'You know your number.', lic: 'Your question is ready.', time: 'That time is yours.', ein: 'You know what an EIN is.' };
   /* What each finished module is called on a coaching checkpoint and in My Content. */
-  var MADE = { intro: 'My private introduction', why: 'My why, in words', self: 'My strengths, and my first small step', model: 'The kind of space I picture', market: 'My market card', client: 'My client card', story: 'My one line and my founder story', board: 'My vision board', name: 'My name ideas', web: 'My web address and handle ideas', inbox: 'My business email and my lock-up steps', kit: 'My brand kit and my first design', social: 'My profile: my name, my handle and my bio', time: 'My weekly time', lic: 'My question for the board', use: 'My facial and what it costs', ein: 'My EIN voiceover' };
+  var MADE = { intro: 'My private introduction', why: 'My why, in words', self: 'My strengths, and my first small step', model: 'The kind of space I picture', market: 'My market card', client: 'My client card', story: 'My one line and my founder story', board: 'My vision board', name: 'My name ideas', web: 'My web address and handle ideas', inbox: 'My business email and my lock-up steps', kit: 'My brand kit and my first design', social: 'My profile: my name, my handle and my bio', pillars: 'My four pillars and my 20 content ideas', time: 'My weekly time', lic: 'My question for the board', use: 'My facial and what it costs', ein: 'My EIN voiceover' };
 
   /* Module 02: her why. h: first line, warm then bold. b: the second line when she adds no detail. ph: an example detail. */
   var WHO = ['Teens with breakouts', 'Busy moms', 'Brides', 'People who’ve never had a facial', 'Women over 40'];
@@ -384,7 +387,7 @@
     ['Quiet and elegant', 'italic', 'Your name in a soft serif italic. Everything else in a clean sans.']
   ];
   var FONTS = { serif: 'Cormorant Garamond', sans: 'Plus Jakarta Sans' };
-  var MAKES = ['kit', 'social'];
+  var MAKES = ['kit', 'social', 'pillars'];
 
   /* Module 15: her profile, put together from what she already made. The app opens no account, posts nothing and
      looks nothing up: she pastes each part into the app she picked. No app's own limits are stated here.
@@ -393,8 +396,8 @@
      BIO    max: the longest bio this app keeps. open and none: her last line, with and without a name in her
             plan. She is not open yet, so it says what she is building, never what she already offers.
             says: what a good bio says. later: where her path uses her profile.
-     DOING  a challenge that is something she sets up, not a file she keeps:
-            [its name in My Content, step one, step two, the line under them, the line once it is done]. */
+     DOING  a challenge that is something she does, not a file she keeps:
+            [its name in My Content, step one, step two, the line under them, the line once it is done, its drawing]. */
   var APPS = [
     ['Instagram', 'Your bio sits right under your name. Short lines read best.', true],
     ['TikTok', 'Short videos come first there. Keep your bio to a line or two.', true],
@@ -403,8 +406,59 @@
   ];
   var BIO = { max: 240, open: 'Building {name}, one step at a time.', none: 'Building something of my own, one step at a time.',
     says: ['Who you help', 'How they’ll feel', 'That you’re building it now'], later: [[16, 'm'], [18, 'c'], [41, 'c']] };
-  var DOING = { social: ['Profile', 'Open the app you picked, and go to your profile.', 'Paste your name, your handle and your bio. Add your picture.',
-    'Your profile is yours. This app doesn’t see it, and it posts nothing for you.', 'Take a screenshot of it. You’ll want it on Day 90.'] };
+  var DOING = {
+    social: ['Profile', 'Open the app you picked, and go to your profile.', 'Paste your name, your handle and your bio. Add your picture.',
+      'Your profile is yours. This app doesn’t see it, and it posts nothing for you.', 'Take a screenshot of it. You’ll want it on Day 90.', 'profile'],
+    pillars: ['Ideas', 'Copy your 20 ideas into your notes.', 'Change five so they sound like you. Add one that’s only yours.',
+      'Your notes are yours. This app doesn’t see them.', 'Keep your list. Module 22 turns it into a week of content.', 'list']
+  };
+
+  /* Module 16: her content pillars, and 20 ideas. Every idea is a sentence built from an answer she already gave
+     (ideasOf() in program.js fills it in). When she skipped that answer, the idea is its plain line here, so
+     nothing is made up for her. Nothing is typed, and nothing new is saved but the three she taps to make first.
+     PILLARS  [the pillar, what it is, one plain line]. Four of them.
+     FORMATS  [the kind of post, how to make it in one line, where her path teaches it]. A founder who would
+              rather not be on camera is shown the voiceover in place of the last one.
+     IDEAS    twenty, five for each pillar: [its short name, its pillar (0 to 3), its format (a row of FORMATS,
+              by position), its plain line]. Her tap is saved as the POSITION of its short name: add new ones at
+              the end, never reorder or remove one. "What I know" gives no advice about skin: it is hers to fill.
+     IDEA     later: where her path uses her ideas. */
+  var PILLARS = [
+    ['My story', 'Why you’re doing this', 'People follow a person before they book a business.'],
+    ['Who I help', 'The one person you’re for', 'When you talk to one person, the right people feel seen.'],
+    ['What I know', 'One small thing you can teach', 'Teaching shows you know your craft. Keep it to what your license covers.'],
+    ['Behind the build', 'The work of getting ready', 'Showing the work builds trust before day one.']
+  ];
+  var FORMATS = [
+    ['Photo', 'One clear photo, and two lines under it.', [17, 'm']],
+    ['Carousel', 'One idea on each slide. Five slides are plenty.', [18, 'm']],
+    ['Reel', 'Three short clips, with your words on top.', [19, 'm']],
+    ['Voiceover', 'Your voice over a few clips. No face needed.', [20, 'c']],
+    ['On camera', 'You, talking to one person for 20 seconds.', [21, 'c']]
+  ];
+  var IDEAS = [
+    ['Why I started', 0, 4, 'Why I want my own place.'],
+    ['What I bring', 0, 1, 'Three things I bring to my treatment room.'],
+    ['What scares me', 0, 3, 'Something I’m afraid to do, and my first small step.'],
+    ['The thought I’m dropping', 0, 1, 'A thought that held me back, and what I tell myself now.'],
+    ['Where I am today', 0, 0, 'Where I am today, honestly.'],
+    ['Who I’m for', 1, 4, 'This is who I’m building it for.'],
+    ['What they want', 1, 2, 'What the people I help want most.'],
+    ['What stops them', 1, 2, 'What stops people from booking, and what I’d tell them.'],
+    ['How they’ll feel', 1, 0, 'How I want people to feel when they leave.'],
+    ['A question for them', 1, 3, 'What would you want me to know before your first visit?'],
+    ['Before a first visit', 2, 1, 'What I wish people knew before their first visit.'],
+    ['The first ten minutes', 2, 2, 'What happens in the first ten minutes with me.'],
+    ['A question people don’t ask', 2, 3, 'A question people are afraid to ask, answered.'],
+    ['How I work', 2, 4, 'One thing I do my own way, and why.'],
+    ['How I choose products', 2, 0, 'How I choose what goes in my treatment room.'],
+    ['My name', 3, 0, 'Help me pick a name.'],
+    ['My look', 3, 1, 'I’m finding the look of my business.'],
+    ['What I saw near me', 3, 2, 'Research day: what’s already near me.'],
+    ['Where I’ll work', 3, 3, 'I’m picturing where my business will live.'],
+    ['This week’s small win', 3, 4, 'One small thing I finished this week.']
+  ];
+  var IDEA = { later: [[18, 'c'], [20, 'm'], [22, 'c']] };
 
   /* A post a module writes: [the headline over it, its name in My Content]. */
   var POST = { why: ['We wrote your why.', 'My why'], self: ['We made your strengths card.', 'What I bring'], model: ['We wrote your post.', 'Where I’ll work'], market: ['We wrote your research post.', 'Research day'], client: ['We wrote your post.', 'Who I help'], story: ['We wrote your founder story.', 'My founder story'], board: ['We wrote your post.', 'My look'], name: ['We wrote your naming post.', 'Help me pick a name'], web: ['We wrote your first voiceover.', 'My first voiceover'], inbox: ['We wrote your milestone post.', 'My latest milestone'], kit: ['We wrote your post.', 'My first design'], use: ['We made your post.', 'Product post'], ein: ['We wrote your voiceover.', 'EIN voiceover'] };
@@ -415,7 +469,8 @@
   var PICKS = { pull: Object.keys(WHY), who: WHO, day: DAYS, hr: HOURS.map(function (x) { return x[0]; }), lic: LICENSES, svc: ASK_ABOUT, biz: BIZ,
     good1: first(GOOD), good2: first(GOOD), good3: first(GOOD), hard: first(HARD), belief: first(BELIEF), afraid: first(AFRAID), room: first(ROOM),
     best: first(BEST), gap1: first(GAP), gap2: first(GAP), gap3: first(GAP), want: first(WANT), stop: first(STOP), where: first(WHERE),
-    diff: first(DIFF), leave: first(LEAVE), word1: WORDS, word2: WORDS, word3: WORDS, pic1: first(PICS), pic2: first(PICS), pic3: first(PICS), nstyle: first(KIND), safe: first(SAFE), letters: first(TYPE), app: first(APPS) };
+    diff: first(DIFF), leave: first(LEAVE), word1: WORDS, word2: WORDS, word3: WORDS, pic1: first(PICS), pic2: first(PICS), pic3: first(PICS), nstyle: first(KIND), safe: first(SAFE), letters: first(TYPE), app: first(APPS),
+    top1: first(IDEAS), top2: first(IDEAS), top3: first(IDEAS) };
 
   /* Module 23: the facial, in the order she uses it. `ml` is an example amount for one facial, never a rule:
      she sets her own with the slider. `id` is the library's category. */
@@ -466,6 +521,6 @@
     DIFF: DIFF, LEAVE: LEAVE, LOOKS: LOOKS, WORDS: WORDS, PICS: PICS,
     KIND: KIND, TESTS: TESTS, NAME: NAME, WEB: WEB, HELP: HELP, VOICE: VOICE, WAIT: WAIT,
     MAIL: MAIL, SAFE: SAFE, LOCK: LOCK, MILE: MILE, KIT: KIT, TYPE: TYPE, FONTS: FONTS, MAKES: MAKES,
-    APPS: APPS, BIO: BIO, DOING: DOING,
+    APPS: APPS, BIO: BIO, DOING: DOING, PILLARS: PILLARS, FORMATS: FORMATS, IDEAS: IDEAS, IDEA: IDEA,
     TOTAL: TOTAL, PLAY: PLAY, PICKS: PICKS, moduleAt: moduleAt, phaseOf: phaseOf };
 });
