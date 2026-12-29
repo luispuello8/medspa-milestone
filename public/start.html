@@ -330,6 +330,7 @@
     html{scroll-behavior:smooth}
     #profits-card-root{scroll-margin-top:16px}
     .top-nav{display:none}
+    .top-home{display:block;flex:none}
     .ey-short{display:none}
     .h1-plum,.h2-plum{font-style:italic;color:#541E32}
     .hero-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
@@ -359,6 +360,7 @@
       .top-nav{display:flex;align-items:center;gap:26px;margin-left:auto;margin-right:10px;font-size:14px;font-weight:600;line-height:1.3}
       .top-nav a{display:inline-flex;align-items:center;min-height:40px;color:#5F585B;text-decoration:none}
       .top-nav a:hover{color:#541E32}
+      .top-nav a[aria-current]{color:#541E32;box-shadow:0 2px 0 #C6A16B}
       .top-nav a[hidden]{display:none}
     }
     @media (max-width:639px){
@@ -749,11 +751,11 @@
        ======================================================================= -->
   <div id="page-frame" class="mode-desktop">
 
-    <!-- HEADER: no exits. Logo and one quiet button (Build 216). -->
+    <!-- HEADER: the logo goes home, to Luis’s page. Blog, App and Pricing from tablet size up. One quiet button (Builds 216, 276, 340). -->
     <header class="fs-head bg-[#FCFBF9] border-b border-[#E8E3DE]">
       <div class="top-bar max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-3">
-        <img src="/images/medspa-milestone-logo-clear.png" width="230" height="166" alt="Medspa Milestone" class="top-logo" style="display:block;height:46px;width:auto" />
-        <nav class="top-nav" aria-label="Main"><a href="/guides" data-guides-link data-track="nav-guides">Guides</a><a href="/pricing" data-track="nav-pricing">Pricing</a></nav>
+        <a href="/luis" class="top-home" aria-label="Medspa Milestone home" data-track="nav-home"><img src="/images/medspa-milestone-logo-clear.png" width="230" height="166" alt="Medspa Milestone" class="top-logo" style="display:block;height:46px;width:auto" /></a>
+        <nav class="top-nav" aria-label="Main"><a href="/guides" data-guides-link data-track="nav-guides">Blog</a><a href="/start" aria-current="page" data-track="nav-app">App</a><a href="/pricing" data-track="nav-pricing">Pricing</a></nav>
         <a href="/assessment?src=start" data-buy data-track="buy-header" id="top-buy" class="fs-top-buy">Get Medspa Milestone · $89</a>
       </div>
     </header>
@@ -1281,7 +1283,7 @@
             support@medspamilestone.com
           </a>
           <nav class="legal-links" aria-label="Policies">
-            <a href="/guides" id="lib-foot" data-guides-link>Guides</a><a href="/pricing">Pricing</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refund">Refunds</a>
+            <a href="/guides" id="lib-foot" data-guides-link>Blog</a><a href="/pricing">Pricing</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refund">Refunds</a>
           </nav>
         </div>
       </div>

@@ -84,8 +84,8 @@ const facts = page => page.evaluate(async () => {
       if (width > 960) assert.ok(cards[0].y === cards[1].y && cards[1].y === cards[2].y && cards[0].bottom === cards[2].bottom && cards[0].x < cards[1].x && cards[1].x < cards[2].x, width + ': three plans side by side, the same height');
       else assert.ok(cards[0].bottom <= cards[1].y && cards[1].bottom <= cards[2].y, width + ': the plans stack');
       assert.equal(await page.locator('.mm-jump').isVisible(), width <= 960, width + ': the jump row');
-      assert.match(await page.locator('[data-mm-book]').textContent(), /Request a call by email/);
-      assert.equal(await page.locator('[data-mm-book]').getAttribute('href'), 'mailto:support@medspamilestone.com?subject=Medspa%20Milestone%20call%20request');
+      assert.match(await page.locator('a[data-track=pricing-book]').textContent(), /Book a free call/);
+      assert.equal(await page.locator('a[data-track=pricing-book]').getAttribute('href'), '/luis#book');
       const weeks = page.locator('#sprint details');
       await weeks.locator('summary').click();
       assert.notEqual(await weeks.getAttribute('open'), null);
@@ -119,12 +119,12 @@ const facts = page => page.evaluate(async () => {
       const nav = page.locator('.top-nav');
       assert.equal(await nav.isVisible(), width >= 640, width + ': top bar links');
       if (width >= 640) {
-        assert.deepEqual(await nav.locator('a').evaluateAll(as => as.map(a => [a.textContent, a.getAttribute('href')])), [['Guides', '/guides'], ['Pricing', '/pricing']]);
+        assert.deepEqual(await nav.locator('a').evaluateAll(as => as.map(a => [a.textContent, a.getAttribute('href')])), [['Blog', '/guides'], ['App', '/start'], ['Pricing', '/pricing']]);
         for (const box of await nav.locator('a').evaluateAll(as => as.map(a => a.getBoundingClientRect().height))) assert.ok(box >= 40, 'a top bar link is at least 40px tall');
         const bar = await page.evaluate(() => { const r = s => document.querySelector(s).getBoundingClientRect(); return { nav: r('.top-nav'), buy: r('#top-buy'), logo: r('.top-logo') }; });
         assert.ok(bar.logo.right < bar.nav.left && bar.nav.right < bar.buy.left, width + ': logo, links, button, with no overlap');
       }
-      assert.equal(await page.locator('#lib-foot').isVisible(), true, 'Guides in the footer');
+      assert.equal(await page.locator('#lib-foot').isVisible(), true, 'Blog in the footer');
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, width + ': no sideways scroll on the landing page');
 
       assert.deepEqual(errors, [], width + ': page errors');

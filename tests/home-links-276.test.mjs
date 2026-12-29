@@ -12,9 +12,9 @@ const WEBSITE = { PLAN_ORIGIN: 'https://medspamilestone.com', ASSETS: { fetch: a
 const none = { ...GUIDES, articles: [] };
 const get = (path, data = none) => handleGuides(new Request('https://medspamilestone.com' + path), WEBSITE, new URL('https://medspamilestone.com' + path), data);
 
-test('the landing page top bar has Guides and Pricing between the logo and the button', () => {
+test('the landing page top bar has Blog, App and Pricing between the logo and the button (Build 340)', () => {
   const bar = start.slice(start.indexOf('<header class="fs-head'), start.indexOf('</header>', start.indexOf('<header class="fs-head')));
-  assert.match(bar, /class="top-logo"[^>]*\/>\s*<nav class="top-nav" aria-label="Main"><a href="\/guides" data-guides-link data-track="nav-guides">Guides<\/a><a href="\/pricing" data-track="nav-pricing">Pricing<\/a><\/nav>\s*<a href="\/assessment\?src=start" data-buy/);
+  assert.match(bar, /class="top-logo"[^>]*\/><\/a>\s*<nav class="top-nav" aria-label="Main"><a href="\/guides" data-guides-link data-track="nav-guides">Blog<\/a><a href="\/start" aria-current="page" data-track="nav-app">App<\/a><a href="\/pricing" data-track="nav-pricing">Pricing<\/a><\/nav>\s*<a href="\/assessment\?src=start" data-buy/);
 });
 
 test('the links show from tablet size up, and a phone keeps its centered logo', () => {
@@ -26,7 +26,7 @@ test('the links show from tablet size up, and a phone keeps its centered logo', 
 });
 
 test('the footer keeps both links, so a phone has them too', () => {
-  assert.match(start, /<a href="\/guides" id="lib-foot" data-guides-link>Guides<\/a><a href="\/pricing">Pricing<\/a>/);
+  assert.match(start, /<a href="\/guides" id="lib-foot" data-guides-link>Blog<\/a><a href="\/pricing">Pricing<\/a>/);
 });
 
 test('the Guides links go away only on a host without the library', () => {

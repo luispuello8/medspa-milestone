@@ -265,7 +265,7 @@ test('the compiled library has no error that blocks an approved guide', () => {
 test('/start shows live guides only, as text, linking only into /guides', () => {
   const start = readFileSync(new URL('../public/start.html', import.meta.url), 'utf8');
   assert.match(start, /<section id="library" class="lib" hidden/);
-  assert.match(start, /<a href="\/guides" id="lib-foot" data-guides-link>Guides<\/a>/);
+  assert.match(start, /<a href="\/guides" id="lib-foot" data-guides-link>Blog<\/a>/);
   assert.match(start, /\/\^\\\/guides\\\/\[a-z0-9-\]\+\$\/\.test\(g\.url\)/);
   assert.ok(!/innerHTML/.test(start.slice(start.indexOf('Build 207: show up to three'))), 'cards are built with textContent');
 });
