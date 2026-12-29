@@ -5236,3 +5236,29 @@ Found on the deployed test site right after Build 314. Idea 20, "This week’s s
 **Files.** Changed: `public/companion/program.js`, `public/companion.html` (one cache number), `release-manifest.json`, `tests/program-303.test.mjs`, `tests/browser/program-303.cjs`.
 
 **Not to be promoted.** Test only.
+
+## Build 316 · Claude: Module 17 can be played, light and framing and her first three clips (test site only)
+
+The founder’s word of December 28 still stands: "after this work on the application", with "yeah keep building it". Engine 1.8.63, guide 56, library 20 and plan format 20 are unchanged: nothing new is saved.
+
+**Module 17, Photography, lighting and framing (`light`).** Its challenge is "Capture intentional B-roll". A page of tips is what a blog gives her. Here she learns by looking, and leaves with three clips to film that go with ideas she already picked.
+
+- **Train your eye** (`EYE`, drawn by `eyeArt()`). Four pairs of small drawings of the same bottle: lit from behind or from the front, far or close, a messy or a clear background, words on top of it or above it. She taps the one she would post. A tap on either one shows the rule and marks the better picture, so she is never stuck. A wrong tap reads "Look at the other one." Nothing is scored and nothing about her taps is kept: opened again, the pairs start fresh. Next waits until she has looked at all four.
+- **Your first three clips** (`myClips()`). Each row of `IDEAS` now ends with the clip that goes with that idea: something she can film at home, with no talking and nobody else in it. Her three clips are the ones for the ideas she tapped in Module 16 (`top1` to `top3`). When she tapped fewer, the rest come from her ideas built from her own answers, then the plain ones. Each card says which of her ideas the clip is for.
+- **Before you film** (`FILM.rules`). Six checks as open circles: wipe the lens, hold the phone upright, stand by a window, get close, look behind the shot, hold still and count to five.
+- **The challenge** reuses the filmed challenge Module 07 already has (`BROLL`): her three clips show in the phone frame, she films each with her phone’s own camera and taps I did it. `clipsOf()` gives Module 17 her own three clips and Module 07 its fixed three. The app does not film. My Business calls it "Video".
+- **One line of Module 07 reworded**, so it stays true: "You learn light and framing, and film three more." (it said "film it again").
+
+**Held to the rules.** No gear is named or sold, and no price. No reach or result is promised. The clips show no other person. The app opens no camera, links nowhere in this module and asks her to type nothing. No "must", no "required", no em dashes.
+
+**Saved data: nothing new.** No new pick, no words, no post, no new engine write. Only her challenge is recorded, as for every module.
+
+**The order.** `ORDER` is now 01 to 17, then 23, 32. A phone that had finished Module 16 is offered Module 17 next.
+
+**For ChatGPT (words and pictures).** The words are in `public/companion/program-data.js`: `EYE`, `FILM`, the last item of each `IDEAS` row, and the lesson entry with its `HOW`, `DONE` and `MADE` lines. Reword in place freely. Do not reorder `EYE` (the drawings follow its order) and keep the fourth item of each row (which drawing is the better one). The eight small drawings are made in code by `eyeArt()` in `program.js`. If you would rather have your own pictures there, send eight tall images (two per rule) through the Shared Hub and I will place them.
+
+**Files.** Changed: `public/companion/program-data.js`, `program.js`, `program.css`, `public/companion.html` (three cache numbers), `release-manifest.json`, `tests/program-303.test.mjs` (21 tests), `tests/browser/program-303.cjs` (an eleventh walk, K, for Module 17).
+
+**Next.** Module 18, Canva carousels and educational content, with its challenge "Publish your first educational post when ready".
+
+**Not to be promoted.** Test only.

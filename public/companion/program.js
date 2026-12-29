@@ -271,7 +271,7 @@
      ===================================================================================== */
   var layer = null, cur = '', idx = 0, qAt = 0, qList = [], checkinDay = 0;
   var draft = null, viewAs = 'car', tone = 'Warm', aud = 'Future clients', tick = 0, timer = 0, playing = false, lines = [], chalMode = 'video', reopened = false;
-  var cat = 'cleanser', term = '', picks = {}, keepSel = [], own = null, shelfCache = null, madeFile = false, nameAt = -1, sheetTimer = 0, skipAsk = false, kitLooks = false, designAt = 0, ideaAt = -1;
+  var cat = 'cleanser', term = '', picks = {}, keepSel = [], own = null, shelfCache = null, madeFile = false, nameAt = -1, sheetTimer = 0, skipAsk = false, kitLooks = false, designAt = 0, ideaAt = -1, eyes = {};
 
   function open(label) {
     var h = H();
@@ -327,7 +327,7 @@
   /* ---------- a module, step by step ---------- */
   function flow() { return D.FLOW[cur].filter(function (name) { return !(name === 'l1' && licensed() && A('pro') !== 'Student'); }); }
   function lesson(id, sameLayer) {
-    cur = id; idx = 0; draft = S().content[id] ? JSON.parse(JSON.stringify(postOf(id))) : null; if (draft) { tone = draft.tone || tone; aud = draft.aud || aud; } viewAs = D.VOICE.indexOf(id) >= 0 || D.BROLL[id] ? 'reel' : 'car'; tick = 0; term = ''; reopened = false; madeFile = false; shelfCache = null; nameAt = -1; skipAsk = false; kitLooks = false; designAt = 0; ideaAt = -1;
+    cur = id; idx = 0; draft = S().content[id] ? JSON.parse(JSON.stringify(postOf(id))) : null; if (draft) { tone = draft.tone || tone; aud = draft.aud || aud; } viewAs = D.VOICE.indexOf(id) >= 0 || D.BROLL[id] ? 'reel' : 'car'; tick = 0; term = ''; reopened = false; madeFile = false; shelfCache = null; nameAt = -1; skipAsk = false; kitLooks = false; designAt = 0; ideaAt = -1; eyes = {};
     if (id === 'use') { cat = keptAll().length && nextCat() ? nextCat() : 'cleanser'; picks = {}; }
     if (!sameLayer || !alive()) open('Module ' + pad(D.LESSONS[id].n));
     step();
@@ -470,6 +470,8 @@
     four: function (back) { fourStep(back); },
     twenty: function (back) { twentyStep(back); },
     three: function (back) { threeStep(back); },
+    eye: function (back) { eyeStep(back); },
+    clips: function (back) { clipsStep(back); },
     /* Module 32: the EIN. */
     e1: function (back) { choose('biz', 'Have you set up your business with your state?', 'For example, as an LLC.', D.PICKS.biz, back); },
     sheet: function (back) {
@@ -1357,7 +1359,7 @@
       lean ? 'Right now I’m leaning toward ' + sayKind(lean) + '.' : '',
       (win === 'name' && name) || (win === 'look' && said) ? '' : 'A small win: ' + D.MILE[win][0]
     ];
-    return D.IDEAS.map(function (x, k) { return { id: x[0], pillar: x[1], format: D.FORMATS[x[2] === 4 && voiceOnly ? 3 : x[2]], line: made[k] || x[3], mine: !!made[k] }; });
+    return D.IDEAS.map(function (x, k) { return { id: x[0], pillar: x[1], format: D.FORMATS[x[2] === 4 && voiceOnly ? 3 : x[2]], line: made[k] || x[3], mine: !!made[k], clip: x[4] }; });
   }
   function ideasText() {
     var all = ideasOf(), n = 0;
@@ -1392,9 +1394,58 @@
       btn('Now make them yours', 'data-bp="next"'), false, back);
   }
 
+  /* ---------- Module 17: light and framing, and her first three clips ----------
+     She trains her eye on four pairs of small drawings. A tap on either one shows the rule, so she is never stuck,
+     and nothing is scored or kept. Her three clips go with the ideas she tapped in Module 16 (filled from her
+     other ideas when she tapped fewer), so the module asks nothing and saves nothing new. The app does not film. */
+  function eyeArt(n, good) {
+    var bottle = function (cx, base, s, dark) {
+      var w = 22 * s, h = 38 * s, nw = 9 * s, nh = 7 * s, cw = 13 * s, ch = 8 * s, x = cx - w / 2, y = base - h;
+      return '<ellipse cx="' + (cx + 5 * s) + '" cy="' + (base + 1) + '" rx="' + 15 * s + '" ry="' + 3 * s + '" fill="#541E32" opacity="' + (dark ? '.3' : '.13') + '"/>' +
+        '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + 4 * s + '" fill="' + (dark ? '#2E1A22' : '#B9788A') + '"/>' +
+        '<rect x="' + (cx - nw / 2) + '" y="' + (y - nh) + '" width="' + nw + '" height="' + (nh + 1) + '" fill="' + (dark ? '#2E1A22' : '#A5687A') + '"/>' +
+        '<rect x="' + (cx - cw / 2) + '" y="' + (y - nh - ch) + '" width="' + cw + '" height="' + ch + '" rx="' + 2 * s + '" fill="' + (dark ? '#2E1A22' : '#C9A05F') + '"/>' +
+        (dark ? '' : '<rect x="' + (x + 4 * s) + '" y="' + (y + 13 * s) + '" width="' + (w - 8 * s) + '" height="' + 13 * s + '" rx="' + 1.5 * s + '" fill="#FCF8F3"/><rect x="' + (x + 2.5 * s) + '" y="' + (y + 4 * s) + '" width="' + 2.4 * s + '" height="' + (h - 8 * s) + '" rx="' + 1.2 * s + '" fill="#fff" opacity=".4"/>');
+    };
+    var wall = '<rect width="90" height="150" fill="#F4E9DF"/><path d="M0 0h50L14 112H0z" fill="#fff" opacity=".5"/>', table = '<rect y="112" width="90" height="38" fill="#E3CFBB"/>';
+    var words = '<rect x="13" y="15" width="64" height="10" rx="5" fill="#541E32"/><rect x="22" y="29" width="46" height="10" rx="5" fill="#541E32"/>';
+    var mess = '<rect x="56" y="20" width="26" height="34" fill="#D2BBAA" transform="rotate(7 69 37)"/><path d="M30 0q-8 34 6 52t-4 60" fill="none" stroke="#6E5F58" stroke-width="2.2"/><rect x="3" y="82" width="27" height="30" fill="#B5A294"/><rect x="6" y="73" width="22" height="9" fill="#DCCFC3" transform="rotate(-9 17 77)"/><rect x="63" y="91" width="17" height="21" rx="3" fill="#8FA39A"/><path d="M80 96q7 0 7 6t-7 6" fill="none" stroke="#8FA39A" stroke-width="3"/>';
+    var art =
+      n === 0 ? (good ? wall + table + bottle(45, 116, 1.3) : '<rect width="90" height="150" fill="#B9A99F"/><rect x="13" y="9" width="64" height="90" fill="#FFFDF7"/><path d="M45 9v90M13 54h64" stroke="#B9A99F" stroke-width="3"/><rect y="112" width="90" height="38" fill="#85736A"/>' + bottle(45, 116, 1.3, true)) :
+      n === 1 ? wall + table + (good ? bottle(45, 124, 1.8) : bottle(45, 114, .5)) :
+      n === 2 ? '<rect width="90" height="150" fill="#F4E9DF"/>' + (good ? '<path d="M0 0h50L14 112H0z" fill="#fff" opacity=".5"/>' : mess) + table + bottle(45, 116, 1.3) :
+      wall + table + (good ? bottle(45, 124, 1.25) + words : bottle(45, 128, 1.9) + words);
+    return '<svg viewBox="0 0 90 150" aria-hidden="true" focusable="false">' + art + '</svg>';
+  }
+  function eyeStep(back, same) {
+    var seen = D.EYE.filter(function (_, k) { return eyes[k] != null; }).length;
+    page(backBar() + '<h1>Train your eye</h1><p class="bp-m">Two pictures of the same bottle. Tap the one you’d post.</p>' +
+      D.EYE.map(function (e, k) {
+        var tapped = eyes[k], open = tapped != null;
+        return '<div class="bp-card fl-card bp-eye"><p class="bp-k">' + (k + 1) + ' of ' + D.EYE.length + ' · ' + e[0] + '</p><div class="bp-eye-two">' + [0, 1].map(function (side) {
+          return '<button type="button" data-bp="eye" data-id="' + k + '" data-val="' + side + '" aria-pressed="' + (tapped === side) + '" aria-label="' + e[0] + ', picture ' + (side ? 'two' : 'one') + (open && side === e[3] ? ', the better one' : '') + '"' + (open ? ' class="' + (side === e[3] ? 'is-good' : 'is-off') + '"' : '') + '>' + eyeArt(k, side === e[3]) + '</button>';
+        }).join('') + '</div>' + (open ? '<p class="bp-eye-rule" role="status"><b>' + e[1] + '</b>' + (tapped === e[3] ? 'Yes. ' : 'Look at the other one. ') + e[2] + '</p>' : '') + '</div>';
+      }).join(''), btn('Next', 'data-bp="next"', seen < D.EYE.length), false, back, same);
+  }
+  function myClips() {
+    var all = ideasOf(), mine = many('top').map(function (id) { return all.find(function (x) { return x.id === id; }); }).filter(Boolean);
+    all.forEach(function (x) { if (mine.length < 3 && x.mine && mine.indexOf(x) < 0) mine.push(x); });
+    all.forEach(function (x) { if (mine.length < 3 && mine.indexOf(x) < 0) mine.push(x); });
+    return mine.slice(0, 3);
+  }
+  function clipsOf(id) { return id === 'light' ? myClips().map(function (x) { return x.clip; }) : D.BROLL[id] || null; }
+  function clipsStep(back) {
+    var mine = myClips(), picked = many('top').length;
+    page(backBar() + '<h1>Your first three clips</h1><p class="bp-m">B-roll is a short clip with no talking. ' + (picked >= 3 ? 'These go with the three ideas you picked.' : 'These go with your ideas.') + '</p>' +
+      mine.map(function (x, k) { return '<div class="bp-card fl-card"><p class="bp-k">Clip ' + (k + 1) + ' · 5 seconds</p><p class="bp-say">' + x.clip + '</p><p class="bp-m">For your idea: ' + esc(x.line) + '</p></div>'; }).join('') +
+      '<div class="bp-card fl-card"><p class="bp-k">Before you film</p>' + todo(D.FILM.rules) + '</div>' +
+      '<div class="bp-card fl-card"><p class="bp-k">Your path uses your clips here</p>' + D.FILM.later.map(pathRow).join('') + '</div>',
+      btn('Now film them', 'data-bp="next"'), false, back);
+  }
+
   /* ---------- the confidence challenge: her words, a place to practice, and her own camera ---------- */
   function challengeStep(back) {
-    var l = D.LESSONS[cur], title = D.moduleAt(l.n)[1], photo = isPhoto(cur), clips = D.BROLL[cur] || null, done = chalDone(cur), name = H().firstName();
+    var l = D.LESSONS[cur], title = D.moduleAt(l.n)[1], photo = isPhoto(cur), clips = clipsOf(cur), done = chalDone(cur), name = H().firstName();
     var roleLine = { Student: 'I’m still in school.', Esthetician: 'I’m an esthetician.', 'Registered nurse': 'I’m a registered nurse.', 'Nurse practitioner': 'I’m a nurse practitioner.', Injector: 'I’m an injector.', Physician: 'I’m a physician.', 'Physician assistant': 'I’m a physician assistant.' }[A('pro')] || 'I’m just getting started.';
     var doing = D.DOING[cur] || null, fear = row(D.AFRAID, S().ans.afraid) || D.AFRAID[0], leanNow = cur === 'model' ? leaning() : null, want = row(D.ROOM, S().ans.room), person = cur === 'client' ? clientOf() : null;
     lines = cur === 'intro' ? [name ? 'Hi, I’m ' + name + '.' : 'Hi.', roleLine, 'One day I want my own business.', 'Today I’m starting.'] :
@@ -1423,7 +1474,7 @@
       '<svg class="bp-sil" width="120" height="130" viewBox="0 0 120 130" aria-hidden="true"><circle cx="60" cy="42" r="26" fill="currentColor"/><path d="M12 130c0-30 22-46 48-46s48 16 48 46z" fill="currentColor"/></svg>';
   }
   function chalFoot() {
-    var done = chalDone(cur), photo = isPhoto(cur), clips = !!D.BROLL[cur], last = idx === flow().length - 1;
+    var done = chalDone(cur), photo = isPhoto(cur), clips = !!clipsOf(cur), last = idx === flow().length - 1;
     if (done) {
       var priv = q('#bp-priv'); if (priv) priv.textContent = 'Done on ' + niceDate(S().chal[cur].on) + '. ' + (D.DOING[cur] ? D.DOING[cur][4] : 'Keep the file. You’ll want it on Day 90.');
       return foot(btn(last ? 'Finish' : 'Keep going', 'data-bp="next"') + (photo ? '' : link(clips ? 'See the clips again' : 'Practice again', 'data-bp="practice"')));
@@ -1562,6 +1613,7 @@
     /* Module 16: her ideas, one pillar at a time, and all 20 as words to keep. */
     'idea-at': function (b) { ideaAt = +b.dataset.id; twentyStep(false, true); },
     'copy-ideas': function () { copy(ideasText(), 'Your 20 ideas are copied'); },
+    eye: function (b) { eyes[+b.dataset.id] = +b.dataset.val; eyeStep(false, true); },
     /* Module 15: her profile. Her own bio is kept only when she rewrites it. Her picture is drawn here, on her device. */
     'bio-fresh': function () { delete S().ans.bio; keep(); bioStep(false, true); },
     'copy-bio': function () { copy(bioOf(), 'Bio copied'); },

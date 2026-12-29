@@ -16,6 +16,44 @@
   },
   "builds": [
     {
+      "build": 316,
+      "date": "2026-12-28",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Module 17 can be played: she trains her eye for light and framing, and plans her first three clips (test site only)",
+      "review": "founder",
+      "whatsNew": [
+        "Module 17 can be played. It is the third module of Phase 3, Become visible.",
+        "Train your eye: four pairs of small pictures. She taps the one she would post.",
+        "Each tap shows a rule: face the window, get closer, clear the background, leave room for words.",
+        "Her first three clips go with the three ideas she picked in Module 16.",
+        "A short list of checks before she films.",
+        "Her challenge is to film the three clips with her own camera, five seconds each."
+      ],
+      "known": [
+        "Test site only. The live app, the website and the sales page demo do not show the program.",
+        "The app does not film and keeps no clip. She uses her phone’s own camera.",
+        "Nothing is scored. A wrong tap is told kindly and shows the same rule.",
+        "She types nothing, and nothing new is saved.",
+        "The small pictures are drawn by the app. They are drawings, not photos.",
+        "No gear is named or sold. A window and a phone are enough.",
+        "A founder who picked fewer than three ideas gets clips from her other ideas.",
+        "Module 17 writes no post. Her clips are the finished thing.",
+        "Nineteen of 47 modules can be played: 01 to 17, 23 and 32. Module 18 comes next.",
+        "The app does not record. No lesson videos yet."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/ready. On My Path, open Phase 3, then Module 17.",
+        "On Train your eye, tap one picture in each pair. Is the better one easy to tell?",
+        "Tap a wrong one on purpose. Is the message kind?",
+        "Read your three clips. Could you film each one at home today?",
+        "Tap Now film them, then Show me the clips. Are the three steps clear?",
+        "Open My Business. Is Video · Module 17 in My Content?"
+      ]
+    },
+    {
       "build": 315,
       "date": "2026-12-28",
       "by": "Claude",

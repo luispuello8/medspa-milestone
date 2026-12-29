@@ -232,3 +232,12 @@ textarea.bp-input { resize: vertical; }
 /* Module 16: one of her 20 ideas. A tap marks it as one to make first. */
 .bp-opt.is-idea b { display: block; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; } .bp-opt.is-idea small { display: block; margin-top: 5px; color: var(--ink-muted); font-weight: 600; }
 .bp-opt.is-idea[aria-pressed=true] small { color: #E6CDD0; }
+/* Module 17: two small drawings of the same bottle. A tap on either one shows the rule under them. */
+.bp-eye-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0 2px; }
+.bp-eye-two button { position: relative; padding: 0; border: 0; border-radius: 16px; overflow: hidden; background: none; line-height: 0; cursor: pointer; box-shadow: 0 0 0 1px var(--bp-line); transition: opacity .2s ease, box-shadow .2s ease; }
+.bp-eye-two svg { display: block; width: 100%; height: auto; }
+.bp-eye-two button.is-good { box-shadow: 0 0 0 3px var(--ink-sage); }
+.bp-eye-two button.is-good::after { content: '✓'; position: absolute; right: 8px; bottom: 8px; width: 26px; height: 26px; border-radius: 50%; background: var(--ink-sage); color: #fff; font: 700 15px/26px var(--font-ui); text-align: center; }
+.bp-eye-two button.is-off { opacity: .42; }
+.bp-eye-rule { margin: 12px 0 0 !important; line-height: 1.5; } .bp-eye-rule b { display: block; font: 600 22px/1.25 var(--font-display); color: var(--plum-primary); margin-bottom: 2px; }
+@media (prefers-reduced-motion: reduce) { .bp-eye-two button { transition: none; } }

@@ -89,10 +89,11 @@
     kit: { n: 14, t: 'Build your brand kit', m: 7, img: '/images/candle-01/illustrations/education.webp', get: 'Your colors with their codes, your lettering, and your first design as a picture', hook: 'A few colors and two fonts. That’s a brand.', sub: 'We’ll put yours in one place. Then we make your first design.', video: '' },
     social: { n: 15, t: 'Set up your profile', m: 6, img: '/images/ember/welcome-staircase.webp', get: 'Your profile, ready to paste: your name, your handle, your bio and your picture', hook: 'Your profile is your front door.', sub: 'You already made every part of it. We’ll put it together.', video: '' },
     pillars: { n: 16, t: 'Find your content pillars', m: 7, img: '/images/hero-message-scene.webp', get: 'Your four content pillars, and 20 ideas written from your own answers', hook: 'You already know what to post.', sub: 'You said it in your first modules. We sorted it into four pillars and 20 ideas.', video: '' },
+    light: { n: 17, t: 'Use the light you have', m: 6, img: '/images/candle-01/illustrations/serum.webp', get: 'An eye for light and framing, and your first three clips planned', hook: 'Good light is free.', sub: 'A window and your phone are enough. First, train your eye.', video: '' },
     use: { n: 23, t: 'Build your facial, one bottle at a time', m: 8, img: '/images/candle-01/illustrations/cleanser.webp', get: 'How many facials are in each bottle, and what each one costs you', hook: 'A cheaper bottle can cost you more per facial.', sub: 'Keep one or keep several. We count the facials for you.', video: '' },
     ein: { n: 32, t: 'Know what an EIN is before you need one', m: 6, img: '/images/hero-message-scene.webp', get: 'Your EIN sheet, and a voiceover script', hook: 'It’s a tax number for your business. And it’s free.', sub: 'One tap. We’ll tell you what to have ready.', video: '' }
   };
-  var ORDER = ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'use', 'ein'];
+  var ORDER = ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'use', 'ein'];
 
   /* The steps of each module, in order. Every module ends with its confidence challenge. */
   var FLOW = {
@@ -112,6 +113,7 @@
     kit: ['hook', 'kit', 'ty', 'design', 'post', 'chal', 'when'],
     social: ['hook', 'app', 'bio', 'prof', 'chal'],
     pillars: ['hook', 'four', 'twenty', 'three', 'chal'],
+    light: ['hook', 'eye', 'clips', 'chal'],
     use: ['hook', 'find', 'cmp', 'added', 'post', 'chal', 'when'],
     ein: ['hook', 'e1', 'sheet', 'post', 'chal', 'when']
   };
@@ -134,13 +136,14 @@
     kit: 'Make one yourself, with your codes and your lettering. Or keep the one we made. Both count.',
     social: 'It doesn’t need to be perfect. You can change every part of it later.',
     pillars: 'They’re a start, not a script. Change any of them until they sound like you.',
+    light: 'Five seconds each. No talking. Stand by a window and hold still.',
     use: 'Say what surprised you, in your own words.',
     ein: 'Read it like you’re telling a friend. Your voice, no face.'
   };
   /* What the finished-module screen says. */
-  var DONE = { intro: 'Day 1 is done.', why: 'You know your why.', self: 'You named it.', model: 'You can picture it.', market: 'You’ve seen what’s out there.', client: 'You know who you’re for.', story: 'You have your story.', board: 'You can see it now.', name: 'It has a name to try.', web: 'You know what’s yours to own.', inbox: 'You know how to lock it up.', kit: 'It looks like yours now.', social: 'Your profile is ready.', pillars: 'You know what to post.', use: 'You know your number.', lic: 'Your question is ready.', time: 'That time is yours.', ein: 'You know what an EIN is.' };
+  var DONE = { intro: 'Day 1 is done.', why: 'You know your why.', self: 'You named it.', model: 'You can picture it.', market: 'You’ve seen what’s out there.', client: 'You know who you’re for.', story: 'You have your story.', board: 'You can see it now.', name: 'It has a name to try.', web: 'You know what’s yours to own.', inbox: 'You know how to lock it up.', kit: 'It looks like yours now.', social: 'Your profile is ready.', pillars: 'You know what to post.', light: 'You know where to stand.', use: 'You know your number.', lic: 'Your question is ready.', time: 'That time is yours.', ein: 'You know what an EIN is.' };
   /* What each finished module is called on a coaching checkpoint and in My Content. */
-  var MADE = { intro: 'My private introduction', why: 'My why, in words', self: 'My strengths, and my first small step', model: 'The kind of space I picture', market: 'My market card', client: 'My client card', story: 'My one line and my founder story', board: 'My vision board', name: 'My name ideas', web: 'My web address and handle ideas', inbox: 'My business email and my lock-up steps', kit: 'My brand kit and my first design', social: 'My profile: my name, my handle and my bio', pillars: 'My four pillars and my 20 content ideas', time: 'My weekly time', lic: 'My question for the board', use: 'My facial and what it costs', ein: 'My EIN voiceover' };
+  var MADE = { intro: 'My private introduction', why: 'My why, in words', self: 'My strengths, and my first small step', model: 'The kind of space I picture', market: 'My market card', client: 'My client card', story: 'My one line and my founder story', board: 'My vision board', name: 'My name ideas', web: 'My web address and handle ideas', inbox: 'My business email and my lock-up steps', kit: 'My brand kit and my first design', social: 'My profile: my name, my handle and my bio', pillars: 'My four pillars and my 20 content ideas', light: 'My first three clips, in good light', time: 'My weekly time', lic: 'My question for the board', use: 'My facial and what it costs', ein: 'My EIN voiceover' };
 
   /* Module 02: her why. h: first line, warm then bold. b: the second line when she adds no detail. ph: an example detail. */
   var WHO = ['Teens with breakouts', 'Busy moms', 'Brides', 'People who’ve never had a facial', 'Women over 40'];
@@ -437,28 +440,46 @@
     ['On camera', 'You, talking to one person for 20 seconds.', [21, 'c']]
   ];
   var IDEAS = [
-    ['Why I started', 0, 4, 'Why I want my own place.'],
-    ['What I bring', 0, 1, 'Three things I bring to my treatment room.'],
-    ['What scares me', 0, 3, 'Something I’m afraid to do, and my first small step.'],
-    ['The thought I’m dropping', 0, 1, 'A thought that held me back, and what I tell myself now.'],
-    ['Where I am today', 0, 0, 'Where I am today, honestly.'],
-    ['Who I’m for', 1, 4, 'This is who I’m building it for.'],
-    ['What they want', 1, 2, 'What the people I help want most.'],
-    ['What stops them', 1, 2, 'What stops people from booking, and what I’d tell them.'],
-    ['How they’ll feel', 1, 0, 'How I want people to feel when they leave.'],
-    ['A question for them', 1, 3, 'What would you want me to know before your first visit?'],
-    ['Before a first visit', 2, 1, 'What I wish people knew before their first visit.'],
-    ['The first ten minutes', 2, 2, 'What happens in the first ten minutes with me.'],
-    ['A question people don’t ask', 2, 3, 'A question people are afraid to ask, answered.'],
-    ['How I work', 2, 4, 'One thing I do my own way, and why.'],
-    ['How I choose products', 2, 0, 'How I choose what goes in my treatment room.'],
-    ['My name', 3, 0, 'Help me pick a name.'],
-    ['My look', 3, 1, 'I’m finding the look of my business.'],
-    ['What I saw near me', 3, 2, 'Research day: what’s already near me.'],
-    ['Where I’ll work', 3, 3, 'I’m picturing where my business will live.'],
-    ['This week’s small win', 3, 4, 'One small thing I finished this week.']
+    ['Why I started', 0, 4, 'Why I want my own place.', 'Your hands around a warm cup, by a window.'],
+    ['What I bring', 0, 1, 'Three things I bring to my treatment room.', 'Your hands, folding a clean towel.'],
+    ['What scares me', 0, 3, 'Something I’m afraid to do, and my first small step.', 'Your phone, face down on the table. Then your hand picks it up.'],
+    ['The thought I’m dropping', 0, 1, 'A thought that held me back, and what I tell myself now.', 'Your pen, crossing out one line in your notebook.'],
+    ['Where I am today', 0, 0, 'Where I am today, honestly.', 'Your desk, with your notes open.'],
+    ['Who I’m for', 1, 4, 'This is who I’m building it for.', 'An empty chair, by a window.'],
+    ['What they want', 1, 2, 'What the people I help want most.', 'One cup of tea, and nothing else on the table.'],
+    ['What stops them', 1, 2, 'What stops people from booking, and what I’d tell them.', 'A mirror, with soft light on it.'],
+    ['How they’ll feel', 1, 0, 'How I want people to feel when they leave.', 'A folded towel, in soft light.'],
+    ['A question for them', 1, 3, 'What would you want me to know before your first visit?', 'Your thumbs, typing a question on your phone.'],
+    ['Before a first visit', 2, 1, 'What I wish people knew before their first visit.', 'A door, opening slowly.'],
+    ['The first ten minutes', 2, 2, 'What happens in the first ten minutes with me.', 'Your hands, washing up.'],
+    ['A question people don’t ask', 2, 3, 'A question people are afraid to ask, answered.', 'Your notebook, with one question on the page.'],
+    ['How I work', 2, 4, 'One thing I do my own way, and why.', 'Your hands, smoothing a clean sheet.'],
+    ['How I choose products', 2, 0, 'How I choose what goes in my treatment room.', 'One product you own, turned slowly in your hand.'],
+    ['My name', 3, 0, 'Help me pick a name.', 'Your name, written by hand on paper.'],
+    ['My look', 3, 1, 'I’m finding the look of my business.', 'Three things at home in your colors, side by side.'],
+    ['What I saw near me', 3, 2, 'Research day: what’s already near me.', 'Your hands, scrolling on your phone.'],
+    ['Where I’ll work', 3, 3, 'I’m picturing where my business will live.', 'A window with good light, and nothing in front of it.'],
+    ['This week’s small win', 3, 4, 'One small thing I finished this week.', 'Your hand, checking one box in your notebook.']
   ];
   var IDEA = { later: [[18, 'c'], [20, 'm'], [22, 'c']] };
+
+  /* Module 17: light and framing, and her first three clips. She types nothing and nothing new is saved.
+     EYE   four pairs of small drawings of the same bottle: [what it is about, the rule, why, which drawing is the
+           better one (0 the first, 1 the second)]. The drawings are made by the screens (eyeArt in program.js),
+           in this order: reword freely, never reorder.
+     FILM  rules: her own checks before she films. later: where her path uses her clips.
+     Her three clips go with the ideas she tapped in Module 16. Each row of IDEAS ends with its clip: something
+     she can film at home, with no talking and nobody else in it. */
+  var EYE = [
+    ['Light', 'Face the window.', 'Light from behind turns a thing dark. Put the window in front of it.', 1],
+    ['Distance', 'Get closer than feels right.', 'One thing, filling the frame. Small things get lost on a phone.', 0],
+    ['Background', 'Clear what’s behind it.', 'Move the mail and the cords. It takes ten seconds.', 1],
+    ['Words', 'Leave room for your words.', 'Keep the top of the frame clear. Your words go there later.', 0]
+  ];
+  var FILM = {
+    rules: ['Wipe your lens.', 'Hold your phone upright.', 'Stand by a window. Turn off the ceiling light.', 'Get close. One thing in the frame.', 'Look behind it. Move the mail. Nobody else in the shot.', 'Hold still and count to five.'],
+    later: [[19, 'c'], [20, 'c'], [22, 'c']]
+  };
 
   /* A post a module writes: [the headline over it, its name in My Content]. */
   var POST = { why: ['We wrote your why.', 'My why'], self: ['We made your strengths card.', 'What I bring'], model: ['We wrote your post.', 'Where I’ll work'], market: ['We wrote your research post.', 'Research day'], client: ['We wrote your post.', 'Who I help'], story: ['We wrote your founder story.', 'My founder story'], board: ['We wrote your post.', 'My look'], name: ['We wrote your naming post.', 'Help me pick a name'], web: ['We wrote your first voiceover.', 'My first voiceover'], inbox: ['We wrote your milestone post.', 'My latest milestone'], kit: ['We wrote your post.', 'My first design'], use: ['We made your post.', 'Product post'], ein: ['We wrote your voiceover.', 'EIN voiceover'] };
@@ -495,7 +516,7 @@
     why: [['Module 09 · Days 15 to 30', 'It becomes your founder story.'], ['Module 18 · Days 31 to 45', 'Your first post, when you’re ready.'], ['Module 45 · Days 76 to 90', 'You use it to introduce your business.']],
     self: [['Module 09 · Days 15 to 30', 'It goes into your founder story.'], ['Module 21 · Days 31 to 45', 'You say it on camera, when you’re ready.']],
     model: [['Module 35 · Days 61 to 75', 'You look at real rooms, one by one.'], ['Module 36 · Days 61 to 75', 'You practice your questions for a landlord.'], ['Module 37 · Days 61 to 75', 'You design your treatment room.']],
-    market: [['Module 17 · Days 31 to 45', 'You learn light and framing, and film it again.'], ['Module 19 · Days 31 to 45', 'You edit clips like these into a 10-second Reel.'], ['Module 28 · Days 46 to 60', 'You set your price, with these prices beside you.']],
+    market: [['Module 17 · Days 31 to 45', 'You learn light and framing, and film three more.'], ['Module 19 · Days 31 to 45', 'You edit clips like these into a 10-second Reel.'], ['Module 28 · Days 46 to 60', 'You set your price, with these prices beside you.']],
     client: [['Module 09 · Days 15 to 30', 'They go into your message and your founder story.'], ['Module 16 · Days 31 to 45', 'Your content ideas are written for them.'], ['Module 43 · Days 76 to 90', 'You go and meet them.']],
     story: [['Module 15 · Days 31 to 45', 'Your one line goes in your bio.'], ['Module 20 · Days 31 to 45', 'You learn hooks, and tell it shorter.'], ['Module 45 · Days 76 to 90', 'You say it when you introduce your business.']],
     board: [['Module 14 · Days 15 to 30', 'Your colors and fonts come from this board.'], ['Module 17 · Days 31 to 45', 'You take photos that match it.'], ['Module 37 · Days 61 to 75', 'You design your room from it.']],
@@ -521,6 +542,6 @@
     DIFF: DIFF, LEAVE: LEAVE, LOOKS: LOOKS, WORDS: WORDS, PICS: PICS,
     KIND: KIND, TESTS: TESTS, NAME: NAME, WEB: WEB, HELP: HELP, VOICE: VOICE, WAIT: WAIT,
     MAIL: MAIL, SAFE: SAFE, LOCK: LOCK, MILE: MILE, KIT: KIT, TYPE: TYPE, FONTS: FONTS, MAKES: MAKES,
-    APPS: APPS, BIO: BIO, DOING: DOING, PILLARS: PILLARS, FORMATS: FORMATS, IDEAS: IDEAS, IDEA: IDEA,
+    APPS: APPS, BIO: BIO, DOING: DOING, PILLARS: PILLARS, FORMATS: FORMATS, IDEAS: IDEAS, IDEA: IDEA, EYE: EYE, FILM: FILM,
     TOTAL: TOTAL, PLAY: PLAY, PICKS: PICKS, moduleAt: moduleAt, phaseOf: phaseOf };
 });

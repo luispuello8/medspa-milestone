@@ -9,6 +9,8 @@
 // and her web address is saved once, by the app's own web address sheet. Nothing is looked up for her.
 // Build 309 adds Modules 13 and 14: where her email lives is her plan's own decision with her plan's own prices,
 // no password is ever asked for, and her kit and first design are made from the colors already in her plan.
+// Build 316 adds Module 17: she trains her eye on four pairs of drawings, and her three clips go with the ideas
+// she tapped in Module 16. Nothing is scored, nothing new is saved, and the app does not film.
 // Build 313 adds Module 15: her profile is put together from what she already made. The app opens no account,
 // looks nothing up and posts nothing, and her bio is kept only when she rewrites it.
 // Build 314 adds Module 16: her four pillars and her 20 ideas are written from what she already said. A skipped
@@ -67,8 +69,8 @@ test('her starting point is the ten areas, and three of them can come from her p
 });
 
 test('every module that can be played has all its screens, and hands her something finished', () => {
-  assert.deepEqual(DATA.ORDER, ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'use', 'ein']);
-  assert.deepEqual(DATA.PLAY, {1: 'intro', 2: 'why', 3: 'self', 4: 'time', 5: 'lic', 6: 'model', 7: 'market', 8: 'client', 9: 'story', 10: 'board', 11: 'name', 12: 'web', 13: 'inbox', 14: 'kit', 15: 'social', 16: 'pillars', 23: 'use', 32: 'ein'});
+  assert.deepEqual(DATA.ORDER, ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'use', 'ein']);
+  assert.deepEqual(DATA.PLAY, {1: 'intro', 2: 'why', 3: 'self', 4: 'time', 5: 'lic', 6: 'model', 7: 'market', 8: 'client', 9: 'story', 10: 'board', 11: 'name', 12: 'web', 13: 'inbox', 14: 'kit', 15: 'social', 16: 'pillars', 17: 'light', 23: 'use', 32: 'ein'});
   // A module that writes a post has its two names, and every module has its name on a coaching checkpoint.
   DATA.ORDER.forEach(id => { assert.ok(DATA.MADE[id], id); if (DATA.FLOW[id].includes('post')) assert.equal(DATA.POST[id].length, 2, id + ' names its post'); });
   assert.deepEqual(Object.keys(DATA.POST).sort(), DATA.ORDER.filter(id => DATA.FLOW[id].includes('post')).sort());
@@ -341,8 +343,8 @@ test('Module 10 keeps her look in her plan’s own decision, and builds her boar
   Object.keys(DATA.WHEN).forEach(id => DATA.WHEN[id].forEach(([at]) => { const m = /^Module (\d\d) · (Days \d+ to \d+)$/.exec(at); if (m) assert.equal(DATA.PHASES[DATA.phaseOf(+m[1])].d, m[2], id + ': ' + at); }));
   // Phase 2: all eight of its modules can be played (Build 309).
   assert.ok([7, 8, 9, 10, 11, 12, 13, 14].every(n => !!DATA.PLAY[n]));
-  // Phase 3 opens with Modules 15 (Build 313) and 16 (Build 314). The rest of it still shows on My Path, closed.
-  assert.ok(DATA.PLAY[15] && DATA.PLAY[16] && !DATA.PLAY[17]);
+  // Phase 3 opens with Modules 15 (Build 313), 16 (Build 314) and 17 (Build 316). The rest of it still shows on My Path, closed.
+  assert.ok(DATA.PLAY[15] && DATA.PLAY[16] && DATA.PLAY[17] && !DATA.PLAY[18]);
 });
 
 test('Module 11 keeps her working name in her plan’s own practice name, and never checks a name for her (Build 308)', () => {
@@ -596,7 +598,7 @@ test('Module 16 writes her 20 ideas from what she already said, in four pillars,
   // Each format names the real place on her path that teaches it.
   assert.deepEqual(DATA.FORMATS.map(f => DATA.moduleAt(f[2][0])[f[2][1] === 'c' ? 1 : 0]), ['Photography, lighting and framing', 'Canva carousels and educational content', 'Basic video editing', 'Record an educational voiceover', 'Record your first talking head']);
   assert.deepEqual(DATA.IDEA.later.map(([n, kind]) => DATA.moduleAt(n)[kind === 'c' ? 1 : 0]), ['Publish your first educational post when ready', 'Hooks, captions and storytelling', 'Prepare one week of content']);
-  const mod = screens.slice(screens.indexOf('/* ---------- Module 16: her content pillars'), screens.indexOf('/* ---------- the confidence challenge'));
+  const mod = screens.slice(screens.indexOf('/* ---------- Module 16: her content pillars'), screens.indexOf('/* ---------- Module 17: light and framing'));
   // It writes nothing to her plan but her program, links nowhere, and asks her to type nothing.
   assert.ok(mod.length > 3000 && !/h\.change\(|\.G\.|https?:|href=|localStorage|<input|<textarea/.test(mod));
   // One function builds the ideas from her answers, one line for each, and falls back to the plain line.
@@ -622,6 +624,39 @@ test('Module 16 writes her 20 ideas from what she already said, in four pillars,
   assert.match(look, /\.bp-opt\.is-idea/);
 });
 
+test('Module 17 trains her eye, plans her three clips from the ideas she tapped, and saves nothing new (Build 316)', () => {
+  assert.equal(DATA.PLAY[17], 'light');
+  assert.deepEqual(DATA.moduleAt(17), ['Photography, lighting and framing', 'Capture intentional B-roll']);
+  assert.deepEqual(DATA.FLOW.light, ['hook', 'eye', 'clips', 'chal']);
+  assert.ok(!DATA.POST.light && !DATA.WHEN.light, 'it writes no post: her clips are the finished thing');
+  assert.ok(existsSync(new URL('../public' + DATA.LESSONS.light.img, import.meta.url)), 'its picture is one the app already has');
+  // Four pairs, each with a rule, a reason and which drawing is the better one. The better one is not always on the same side.
+  assert.equal(DATA.EYE.length, 4);
+  DATA.EYE.forEach(e => { assert.equal(e.length, 4); assert.match(e[1], /\.$/); assert.match(e[2], /\.$/); assert.ok(e[3] === 0 || e[3] === 1, e[0]); });
+  assert.equal(new Set(DATA.EYE.map(e => e[3])).size, 2, 'she cannot learn to always tap the same side');
+  // Every idea from Module 16 ends with its clip: something at home, with nobody else in it.
+  DATA.IDEAS.forEach(x => { assert.equal(x.length, 5, x[0]); assert.match(x[4], /^(Your|An|A|One|Three) .+\.$/, x[0]); assert.ok(!/client|patient|friend|someone|people|your face/i.test(x[4]), x[0]); });
+  assert.equal(new Set(DATA.IDEAS.map(x => x[4])).size, 20, 'each idea has its own clip');
+  assert.equal(DATA.FILM.rules.length, 6);
+  assert.deepEqual(DATA.FILM.later.map(([n, kind]) => DATA.moduleAt(n)[kind === 'c' ? 1 : 0]), ['Edit a 10-second Reel', 'Record an educational voiceover', 'Prepare one week of content']);
+  const mod = screens.slice(screens.indexOf('/* ---------- Module 17: light and framing'), screens.indexOf('/* ---------- the confidence challenge'));
+  // It writes nothing to her plan, saves no answer, links nowhere, asks her to type nothing and never opens a camera.
+  assert.ok(!/G\.[a-zA-Z]+\(|setMany\(|S\(\)\.ans\.[a-z]+ = |href=|<input|<textarea|getUserMedia|capture=/.test(mod));
+  assert.ok(!Object.keys(DATA.PICKS).some(k => /eye|clip|shot/.test(k)), 'no new pick is saved');
+  // A tap on either drawing shows the rule, so she is never stuck. Next waits until she has looked at all four.
+  assert.match(screens, /eye: function \(b\) \{ eyes\[\+b\.dataset\.id\] = \+b\.dataset\.val; eyeStep\(false, true\); \}/);
+  assert.match(mod, /btn\('Next', 'data-bp="next"', seen < D\.EYE\.length\)/);
+  assert.match(mod, /tapped === e\[3\] \? 'Yes\. ' : 'Look at the other one\. '/);
+  // Her clips: the ideas she tapped first, then her own answers, then the rest. Always three.
+  assert.match(mod, /mine = many\('top'\)\.map\(/); assert.match(mod, /return mine\.slice\(0, 3\);/);
+  assert.match(mod, /function clipsOf\(id\) \{ return id === 'light' \? myClips\(\)\.map\(function \(x\) \{ return x\.clip; \}\) : D\.BROLL\[id\] \|\| null; \}/);
+  // Her own words (her idea) are escaped on the screen.
+  assert.match(mod, /For your idea: ' \+ esc\(x\.line\)/);
+  // No promise, no gear to buy, no advice about skin.
+  const said = JSON.stringify([DATA.EYE, DATA.FILM, DATA.IDEAS.map(x => x[4]), DATA.LESSONS.light, DATA.HOW.light]);
+  assert.ok(!/followers|algorithm|viral|ring light|tripod|buy|\$|clears|cures|results/i.test(said));
+  assert.match(look, /\.bp-eye-two button\.is-good/);
+});
 test('Module 06 is her plan’s own decision about her space: asked once, her words nowhere else', () => {
   const dec = K.decisions.find(d => d.id === DATA.SPACE.id);
   assert.ok(dec, 'the decision exists in the guide');
