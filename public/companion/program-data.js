@@ -111,9 +111,10 @@
     site: { n: 41, t: 'Put your one page together', m: 7, img: '/images/hero-message-scene.webp', get: 'What your page needs, and your own words for it', hook: 'You don’t need a website yet. You need one page.', sub: 'See what your plan asks of your page. Gather the words you already wrote. Then put a simple page together.', video: '' },
     reply: { n: 42, t: 'Answer your first inquiry', m: 7, img: '/images/ember/welcome-staircase.webp', get: 'The policy your plan asks for, what it says about forms, and a reply in your words', hook: 'One day soon, someone will ask how to book.', sub: 'See the policy your plan asks you to set. See what it says about forms. Then practice one reply.', video: '' },
     local: { n: 43, t: 'Say hello to one local business', m: 6, img: '/images/vision-candle.webp', get: 'Where to start, a hello in your words, and what to do after', hook: 'Someone near you already sees your client every week.', sub: 'Pick one business near your client. Get a short hello ready, in your words. Then go say it.', video: '' },
-    visit: { n: 44, t: 'Walk one visit, start to finish', m: 7, img: '/images/candle-01/illustrations/facial.webp', get: 'Every stop of one visit, what brings people back, and the rehearsal step in your plan', hook: 'A client’s visit starts long before your door.', sub: 'See one visit from the first tap to the goodbye. See what you said brings people back. Then walk it once with a friend.', video: '' }
+    visit: { n: 44, t: 'Walk one visit, start to finish', m: 7, img: '/images/candle-01/illustrations/facial.webp', get: 'Every stop of one visit, what brings people back, and the rehearsal step in your plan', hook: 'A client’s visit starts long before your door.', sub: 'See one visit from the first tap to the goodbye. See what you said brings people back. Then walk it once with a friend.', video: '' },
+    soon: { n: 45, t: 'Tell people before you open', m: 7, img: '/images/ember/welcome-staircase.webp', get: 'Places to say it, your opening soon in your words, and a waitlist you keep yourself', hook: 'People can only wait for you if they know you’re coming.', sub: 'See where you can already say it. Get a short opening soon, in your words. Keep a small list of who wants to hear first.', video: '' }
   };
-  var ORDER = ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'use', 'reps', 'gear', 'reg', 'ein', 'bank', 'ins', 'tour', 'land', 'draw', 'onfile', 'book', 'pay', 'site', 'reply', 'local', 'visit'];
+  var ORDER = ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'use', 'reps', 'gear', 'reg', 'ein', 'bank', 'ins', 'tour', 'land', 'draw', 'onfile', 'book', 'pay', 'site', 'reply', 'local', 'visit', 'soon'];
 
   /* The steps of each module, in order. Every module ends with its confidence challenge. */
   var FLOW = {
@@ -155,7 +156,8 @@
     site: ['hook', 'sitewhy', 'sitesay', 'siteroad', 'chal'],
     reply: ['hook', 'replyrule', 'replyform', 'replysay', 'replyroad', 'chal'],
     local: ['hook', 'localwho', 'localsay', 'localway', 'chal'],
-    visit: ['hook', 'visitmap', 'visitback', 'visitroad', 'chal']
+    visit: ['hook', 'visitmap', 'visitback', 'visitroad', 'chal'],
+    soon: ['hook', 'soonwho', 'soonsay', 'soonroad', 'chal']
   };
 
   /* One plain line under each challenge. */
@@ -198,12 +200,13 @@
     site: 'A plain page that works is enough for today.',
     reply: 'Say your reply out loud, the way you’d say it on the phone.',
     local: 'One business. One short hello.',
-    visit: 'One friend. One visit, start to finish.'
+    visit: 'One friend. One visit, start to finish.',
+    soon: 'Say it like you’re telling a friend.'
   };
   /* What the finished-module screen says. */
-  var DONE = { intro: 'Day 1 is done.', why: 'You know your why.', self: 'You named it.', model: 'You can picture it.', market: 'You’ve seen what’s out there.', client: 'You know who you’re for.', story: 'You have your story.', board: 'You can see it now.', name: 'It has a name to try.', web: 'You know what’s yours to own.', inbox: 'You know how to lock it up.', kit: 'It looks like yours now.', social: 'Your profile is ready.', pillars: 'You know what to post.', light: 'You know where to stand.', teach: 'You taught one small thing.', reel: 'You know how to cut a Reel.', hooks: 'You know how to open.', talk: 'You said it to one person.', week: 'Your first week is planned.', reps: 'You asked.', gear: 'You chose to wait.', reg: 'You know who to ask.', use: 'You know your number.', lic: 'Your question is ready.', time: 'That time is yours.', ein: 'You know what an EIN is.', bank: 'Your money has a routine.', ins: 'You know what to ask an insurer.', tour: 'You know what to look for in a room.', land: 'You know what to ask a landlord.', draw: 'You know what goes in your room.', onfile: 'You know what’s still open.', book: 'You know how clients will book you.', pay: 'You know what paying you feels like.', site: 'You know what your page says.', reply: 'You know what you’ll say.', local: 'You know how to say hello.', visit: 'You know every stop of the visit.' };
+  var DONE = { intro: 'Day 1 is done.', why: 'You know your why.', self: 'You named it.', model: 'You can picture it.', market: 'You’ve seen what’s out there.', client: 'You know who you’re for.', story: 'You have your story.', board: 'You can see it now.', name: 'It has a name to try.', web: 'You know what’s yours to own.', inbox: 'You know how to lock it up.', kit: 'It looks like yours now.', social: 'Your profile is ready.', pillars: 'You know what to post.', light: 'You know where to stand.', teach: 'You taught one small thing.', reel: 'You know how to cut a Reel.', hooks: 'You know how to open.', talk: 'You said it to one person.', week: 'Your first week is planned.', reps: 'You asked.', gear: 'You chose to wait.', reg: 'You know who to ask.', use: 'You know your number.', lic: 'Your question is ready.', time: 'That time is yours.', ein: 'You know what an EIN is.', bank: 'Your money has a routine.', ins: 'You know what to ask an insurer.', tour: 'You know what to look for in a room.', land: 'You know what to ask a landlord.', draw: 'You know what goes in your room.', onfile: 'You know what’s still open.', book: 'You know how clients will book you.', pay: 'You know what paying you feels like.', site: 'You know what your page says.', reply: 'You know what you’ll say.', local: 'You know how to say hello.', visit: 'You know every stop of the visit.', soon: 'You know how to say you’re coming.' };
   /* What each finished module is called on a coaching checkpoint and in My Content. */
-  var MADE = { intro: 'My private introduction', why: 'My why, in words', self: 'My strengths, and my first small step', model: 'The kind of space I picture', market: 'My market card', client: 'My client card', story: 'My one line and my founder story', board: 'My vision board', name: 'My name ideas', web: 'My web address and handle ideas', inbox: 'My business email and my lock-up steps', kit: 'My brand kit and my first design', social: 'My profile: my name, my handle and my bio', pillars: 'My four pillars and my 20 content ideas', light: 'My first three clips, in good light', teach: 'My first carousel, in my own words', reel: 'My first Reel, planned to the second', hooks: 'My hook, my short script and my caption', talk: 'My 20 seconds, to one person', week: 'My first week of posts, on my days', reps: 'My first message to a brand', gear: 'My reason for waiting on a purchase', reg: 'What I’ve researched about registering my business', time: 'My weekly time', lic: 'My question for the board', use: 'My facial and what it costs', ein: 'My EIN voiceover', bank: 'My questions for the bank, and my money routine', ins: 'My quote request for insurers', tour: 'My first room visit, on record', land: 'My questions for a landlord, said out loud', draw: 'My room, on one page', onfile: 'My open list', book: 'My practice booking page', pay: 'My practice checkout', site: 'My simple landing page', reply: 'My first reply to a client', local: 'My hello to a local business', visit: 'My customer journey rehearsal' };
+  var MADE = { intro: 'My private introduction', why: 'My why, in words', self: 'My strengths, and my first small step', model: 'The kind of space I picture', market: 'My market card', client: 'My client card', story: 'My one line and my founder story', board: 'My vision board', name: 'My name ideas', web: 'My web address and handle ideas', inbox: 'My business email and my lock-up steps', kit: 'My brand kit and my first design', social: 'My profile: my name, my handle and my bio', pillars: 'My four pillars and my 20 content ideas', light: 'My first three clips, in good light', teach: 'My first carousel, in my own words', reel: 'My first Reel, planned to the second', hooks: 'My hook, my short script and my caption', talk: 'My 20 seconds, to one person', week: 'My first week of posts, on my days', reps: 'My first message to a brand', gear: 'My reason for waiting on a purchase', reg: 'What I’ve researched about registering my business', time: 'My weekly time', lic: 'My question for the board', use: 'My facial and what it costs', ein: 'My EIN voiceover', bank: 'My questions for the bank, and my money routine', ins: 'My quote request for insurers', tour: 'My first room visit, on record', land: 'My questions for a landlord, said out loud', draw: 'My room, on one page', onfile: 'My open list', book: 'My practice booking page', pay: 'My practice checkout', site: 'My simple landing page', reply: 'My first reply to a client', local: 'My hello to a local business', visit: 'My customer journey rehearsal', soon: 'My business introduction' };
 
   /* Module 02: her why. h: first line, warm then bold. b: the second line when she adds no detail. ph: an example detail. */
   var WHO = ['Teens with breakouts', 'Busy moms', 'Brides', 'People who’ve never had a facial', 'Women over 40'];
@@ -1130,6 +1133,37 @@
     later: [[45, 'm'], [46, 'm']]
   };
 
+  /* Module 45: tell people before you open. Her plan has the step for the day she opens and the step for a quiet
+     first day. Their names, reasons and asks are the guide's own: the lesson reads them. The plan has no waitlist
+     step, so the list is the program's own: a note she keeps herself. Her "opening soon" is made from answers she
+     already gave: who she is (Module 24's sentence) and her one line (Module 09), the same two rows as her hello
+     in Module 43. Nothing is typed, nothing is picked, the app keeps no list, and the lesson writes nothing to
+     her plan.
+     tell   the plan's step for the day she opens (reading). soft: the plan's step for a quiet first day (a road row).
+     first  [a place she can say it, the lesson whose challenge made it]. did: [she did that challenge, not yet].
+     list   [label, three small habits of ours for a waitlist]. mine: the app keeps no list.
+     rows   the last three lines of her introduction: [label, line].
+     post   [heading over the written one, the copy button, the note under it].
+     yes    [heading, a reply to someone who wants to be on her list, the note under it].
+     week   [label, her posting week from Module 22 in one line].
+     open   [label over the plan's step, the note under it]. road: [her plan has the first-day step, it has not]. */
+  var SOON = {
+    tell: 'step:open-announce', soft: 'step:open-soft',
+    lead: 'You don’t need a crowd. You need a few people who want to know.',
+    firstAt: 'Your places',
+    first: [['Your profile', 'social'], ['Your posts', 'week'], ['Your page', 'site'], ['The business you said hello to', 'local']],
+    did: ['Done', 'Still open'],
+    list: ['A waitlist can be this small', ['A note on your phone is enough.', 'Ask before you add someone.', 'Write a name and how to reach them. Nothing about their health.']],
+    mine: 'This app keeps no list. It’s yours.',
+    rows: [['Where you are', 'The doors aren’t open yet.'], ['One small ask', 'Want to be first to know? Send me a message.'], ['Goodbye', 'More soon.']],
+    post: ['To post it in writing', 'Copy my post', 'Post it where your people already are. This app posts nothing.'],
+    yes: ['When someone says yes', 'Thank you! You’re on my list. You’ll hear from me first.', 'Then add their name to your list.'],
+    week: ['Your week, from Module 22', 'You planned {pace}, starting {day}. Let one post be this one.'],
+    open: ['In your plan, for the day you open', 'This one waits for the day you open.'],
+    road: ['It opens in your plan.', 'Your plan adds this step as you go.'],
+    later: [[46, 'm'], [47, 'c']]
+  };
+
   /* A post a module writes: [the headline over it, its name in My Content]. */
   var POST = { why: ['We wrote your why.', 'My why'], self: ['We made your strengths card.', 'What I bring'], model: ['We wrote your post.', 'Where I’ll work'], market: ['We wrote your research post.', 'Research day'], client: ['We wrote your post.', 'Who I help'], story: ['We wrote your founder story.', 'My founder story'], board: ['We wrote your post.', 'My look'], name: ['We wrote your naming post.', 'Help me pick a name'], web: ['We wrote your first voiceover.', 'My first voiceover'], inbox: ['We wrote your milestone post.', 'My latest milestone'], kit: ['We wrote your post.', 'My first design'], use: ['We made your post.', 'Product post'], ein: ['We wrote your voiceover.', 'EIN voiceover'] };
   var first = function (list) { return list.map(function (x) { return x[0]; }); };
@@ -1201,6 +1235,6 @@
     DIFF: DIFF, LEAVE: LEAVE, LOOKS: LOOKS, WORDS: WORDS, PICS: PICS,
     KIND: KIND, TESTS: TESTS, NAME: NAME, WEB: WEB, HELP: HELP, VOICE: VOICE, WAIT: WAIT,
     MAIL: MAIL, SAFE: SAFE, LOCK: LOCK, MILE: MILE, KIT: KIT, TYPE: TYPE, FONTS: FONTS, MAKES: MAKES,
-    APPS: APPS, BIO: BIO, DOING: DOING, PILLARS: PILLARS, FORMATS: FORMATS, IDEAS: IDEAS, IDEA: IDEA, EYE: EYE, FILM: FILM, TEACH: TEACH, REEL: REEL, HOOKS: HOOKS, TALK: TALK, WEEK: WEEK, REPS: REPS, GEAR: GEAR, REG: REG, BANK: BANK, INS: INS, TOUR: TOUR, LAND: LAND, DRAW: DRAW, FILE: FILE, BOOK: BOOK, PAY: PAY, SITE: SITE, REPLY: REPLY, LOCAL: LOCAL, VISIT: VISIT,
+    APPS: APPS, BIO: BIO, DOING: DOING, PILLARS: PILLARS, FORMATS: FORMATS, IDEAS: IDEAS, IDEA: IDEA, EYE: EYE, FILM: FILM, TEACH: TEACH, REEL: REEL, HOOKS: HOOKS, TALK: TALK, WEEK: WEEK, REPS: REPS, GEAR: GEAR, REG: REG, BANK: BANK, INS: INS, TOUR: TOUR, LAND: LAND, DRAW: DRAW, FILE: FILE, BOOK: BOOK, PAY: PAY, SITE: SITE, REPLY: REPLY, LOCAL: LOCAL, VISIT: VISIT, SOON: SOON,
     TOTAL: TOTAL, PLAY: PLAY, PICKS: PICKS, moduleAt: moduleAt, phaseOf: phaseOf };
 });

@@ -5993,3 +5993,45 @@ The founder’s word of December 28 still stands: "after this work on the applic
 **Next.** Module 45, Prelaunch marketing and waitlists, with its challenge "Record your business introduction". Earlier lessons promised it: her posting week (Module 22), her page link (Module 41), the reply she practiced for a waitlist (Module 42), the people she said hello to (Module 43) and this rehearsal. Modules 26 to 30 wait for Luis’s word on how a program founder picks her services.
 
 **Not to be promoted.** Test only.
+
+## Build 337 · Claude: Module 45 can be played, tell people before you open (test site only)
+
+The founder’s word of December 28 still stands: "after this work on the application", with "yeah keep building it". Engine 1.8.63, guide 56, library 20 and plan format 20 are unchanged.
+
+**Why Module 45.** Build 336 named it as next. Six earlier lessons said her path comes back here: Module 21 (her 20 seconds to camera), Module 22 (her posting week), Module 41 (her page), Module 42 (her reply), Module 43 (her hello) and Module 44 (her rehearsal).
+
+**Module 45, Prelaunch marketing and waitlists (`soon`).** Its challenge is "Record your business introduction". Her plan has two steps for opening: one for a quiet first day (`step:open-soft`) and one for the day she opens (`step:open-announce`). It has no waitlist step, so the list is the program’s own and it is hers to keep. The lesson asks her nothing new.
+
+- **You already have places to say it** (`soonwhoStep`). Four places, each a lesson she can play: her profile (Module 15), her posts (Module 22), her page (Module 41) and the business she said hello to (Module 43). Each names that lesson’s challenge and says "Done" or "Still open". A tick shows only when she did that challenge. Then "A waitlist can be this small": a note on her phone, ask before you add someone, a name and how to reach them and nothing about their health. Under it: "This app keeps no list. It’s yours." Nothing to tap.
+- **Opening soon, in your words** (`soonsayStep`, `soonRows()`, `soonText()`). Five lines as Module 20’s script rows. The first two are the first two rows of her hello in Module 43, taken from the same function (`localRows()`): who she is (Module 24’s sentence, where a license is said only if she said she has one) and who she helps (her one line from Module 09, or the person she is for, or a plain line). Then three lines of ours: "The doors aren’t open yet.", "Want to be first to know? Send me a message.", "More soon." Under them the same words as a post, with one Copy tap. Then a reply to copy when someone says yes. Then her web address when her plan has one, in Module 43’s words. The lesson does not put her address in her post: only she knows if her page is up.
+- **Your opening, on your road** (`soonroadStep`). One row, her plan’s own step "Pick a quiet first day", opening the plan’s own sheet. Then her plan’s step for the day she opens, read from the guide: its name, its reason and its two checks, one of which is "Claims about treatments match what your license allows". It is reading, with no row to tap, so it cannot be ticked weeks early from here. Then her posting week from Module 22 in one line, only when she planned one. Then where her path uses it (Modules 46 and 47).
+- **The challenge** is hers to say, like Module 21’s: the same five lines to practice, then her own camera or her own voice recorder. The app records nothing. It shows in My Business as "Video · Module 45" or "Voice · Module 45".
+
+**What the lesson never does.** It keeps no list, posts nothing and sends nothing. It names no treatment, no price, no offer, no prize, no countdown and no "only a few spots". Unit tests hold those words out. Her introduction says she is planning, and that the doors are not open yet.
+
+**Two safety choices I made (for Luis to weigh).**
+1. **"Ask before you add someone."** Messaging people who did not ask can be a rules question (texts and email both). The lesson says one plain habit and stops there. It does not say what counts as permission. If it should say more, that sentence is Luis’s, or it points her to her own adviser.
+2. **"Nothing about their health."** A waitlist on a phone note is not a client record. The lesson keeps it to a name and a way to reach them.
+
+**No plan write, no tap of its own.** The lesson changes nothing in her plan and saves nothing in her program. The walk shows it: copying saves nothing, the plan’s own sheet ticks her first day, the step for the day she opens stays open, Money stays as it was, and finishing the lesson and its challenge leaves her saved plan the same. The guard test still counts eleven plan writes. Still 66 pick names, so 76 of the engine’s 96.
+
+**One small tidy-up in Module 44.** Its stops and this lesson’s places are the same kind of line, so both now call one function, `metRow(label, id, words)`. Module 44 looks and reads exactly as before (walk AE passes unchanged).
+
+**Three things I saw and did not change (for Luis and ChatGPT to weigh).**
+1. **Her plan has no waitlist step and nowhere to keep names.** A list kept by the app would be new saved data about other people. That is Luis’s decision, so the lesson keeps none.
+2. **The three closing lines, the reply and the waitlist habits are my stand-in words** (`SOON.rows`, `SOON.yes`, `SOON.list`). They are ChatGPT’s to reword.
+3. **The places are not sorted by what she has.** A founder with no page still sees "Your page · Still open". That is honest, and it may nudge her back to Module 41. If it should hide instead, say so.
+
+**No new look.** The places are Module 44’s lines, the five lines Module 20’s rows, the post is Module 13’s signature block, the copy rows Module 12’s. No new CSS.
+
+**The order.** `ORDER` is now 01 to 25, then 31 to 45. A phone that had finished Module 44 is offered Module 45 next.
+
+**Two promises this lesson makes.** "Your path uses it here" names Module 46 (opening readiness and next steps) and Module 47’s challenge, "Compare your first video with today’s". Whoever builds Module 47: the introduction she records here is the natural "today" to set beside her first video from Module 01. The done screen already tells her "Keep the file. You’ll want it on Day 90."
+
+**For ChatGPT (words, pictures).** The words are in `public/companion/program-data.js`: `SOON` and the lesson entry with its `HOW`, `DONE` and `MADE` lines. Reword in place freely. Keep `SOON.first` at rows that each name a lesson, and keep "keeps no list", "Ask before you add" and "Nothing about their health" in the words: a test holds them. Please keep the words free of amounts, offers, prizes, countdowns, "limited" and any treatment name, and never "must" or "required". The picture is a stand-in from art we already have, chosen by me: the staircase (`ember/welcome-staircase.webp`), which four other lessons also use. The pictures no lesson uses yet all show a device or a treatment, and I did not want one on a marketing lesson. If you have one for this lesson, send it through the Shared Hub, 320 px or more each way.
+
+**Files.** Changed: `public/companion/program-data.js`, `program.js`, `public/companion.html` (three cache numbers), `release-manifest.json`, `tests/program-303.test.mjs` (43 tests: Module 45), `tests/browser/program-303.cjs` (a thirty-second walk, AF, for Module 45; walk B marks Module 45 done; walk AE now ends with Today offering Module 45).
+
+**Next.** Module 46, Opening readiness and next steps, with its challenge "Present your business plan". Earlier lessons promised it: the on-file count from Module 38, the rehearsal and her first day from Module 44, and this lesson. Modules 26 to 30 wait for Luis’s word on how a program founder picks her services.
+
+**Not to be promoted.** Test only.

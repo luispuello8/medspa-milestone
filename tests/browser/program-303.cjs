@@ -18,7 +18,7 @@
 // typed words and stay on her device, and nothing is written or posted for her.
 // Build 316: Module 17 can be played. Walk K plays it; she trains her eye on four pairs of drawings, her three clips
 // go with the ideas she tapped in Module 16, and nothing new is saved.
-// Thirty-one walks, so they can run side by side: MM_PART=AE (Module 44), MM_PART=AD (Module 43), MM_PART=AC (Module 42), MM_PART=AB (Module 41), MM_PART=AA (Module 40), MM_PART=Z (Module 39), MM_PART=Y (Module 38), MM_PART=X (Module 37), MM_PART=W (Module 36), MM_PART=V (Module 35), MM_PART=U (Module 34), MM_PART=T (Module 33), MM_PART=S (Module 31), MM_PART=R (Module 25), MM_PART=Q (Module 24), MM_PART=P (Module 22), MM_PART=O (Module 21), MM_PART=N (Module 20), MM_PART=M (Module 19), MM_PART=L (Module 18), MM_PART=K (Module 17), MM_PART=J (Module 16), MM_PART=I (Module 15), MM_PART=H (Modules 13 and 14), MM_PART=G (Modules 11 and 12), MM_PART=F (Modules 09 and 10), MM_PART=E (Modules 07 and 08), MM_PART=D (Modules 03 and 06), MM_PART=A (welcome, Module 01 and 02, My Path, My Business, the app without
+// Thirty-two walks, so they can run side by side: MM_PART=AF (Module 45), MM_PART=AE (Module 44), MM_PART=AD (Module 43), MM_PART=AC (Module 42), MM_PART=AB (Module 41), MM_PART=AA (Module 40), MM_PART=Z (Module 39), MM_PART=Y (Module 38), MM_PART=X (Module 37), MM_PART=W (Module 36), MM_PART=V (Module 35), MM_PART=U (Module 34), MM_PART=T (Module 33), MM_PART=S (Module 31), MM_PART=R (Module 25), MM_PART=Q (Module 24), MM_PART=P (Module 22), MM_PART=O (Module 21), MM_PART=N (Module 20), MM_PART=M (Module 19), MM_PART=L (Module 18), MM_PART=K (Module 17), MM_PART=J (Module 16), MM_PART=I (Module 15), MM_PART=H (Modules 13 and 14), MM_PART=G (Modules 11 and 12), MM_PART=F (Modules 09 and 10), MM_PART=E (Modules 07 and 08), MM_PART=D (Modules 03 and 06), MM_PART=A (welcome, Module 01 and 02, My Path, My Business, the app without
 // the program), MM_PART=B (Modules 04, 05, 23 and 32, with what Module 23 writes to her plan) and MM_PART=C (her own saved
 // plan, the /ready shortcut, and the live addresses where the program never runs). Without MM_PART all twelve run.
 // MM_WIDTH (375 by default), MM_SHOT_DIR for pictures, PLAYWRIGHT_MODULE, PW_CHANNEL.
@@ -206,8 +206,8 @@ async function walkB(browser) {
   await page.waitForFunction(key => !localStorage.getItem(key), NOTES);
   const moved = (await plan(page)).ext.program;
   assert.deepEqual(moved.done, ['intro', 'why']); assert.equal(moved.startedOn, D); assert.deepEqual(moved.picks, {'q.cam': 0, 'q.time': 1, 'q.learn': 0, 'q.fear': 3});
-  // This walk is about Modules 04, 05, 23 and 32. Modules 03 and 06 (walk D), 07 and 08 (walk E), 09 and 10 (walk F), 11 and 12 (walk G), 13 and 14 (walk H), 15 (walk I), 16 (walk J), 17 (walk K), 18 (walk L), 19 (walk M), 20 (walk N), 21 (walk O), 22 (walk P), 24 (walk Q), 25 (walk R), 31 (walk S), 33 (walk T), 34 (walk U), 35 (walk V), 36 (walk W), 37 (walk X), 38 (walk Y), 39 (walk Z), 40 (walk AA), 41 (walk AB), 42 (walk AC), 43 (walk AD) and 44 (walk AE) have their own, so they are marked done here.
-  await page.evaluate(() => { const h = window.MMCompanionHost, p = h.guide().program; h.change(plan => h.G.setProgram(plan, h.knowledge, {startedOn: p.startedOn, picks: p.picks, done: p.done.concat(['self', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'reps', 'gear', 'reg', 'bank', 'ins', 'tour', 'land', 'draw', 'onfile', 'book', 'pay', 'site', 'reply', 'local', 'visit'])}), true); });
+  // This walk is about Modules 04, 05, 23 and 32. Modules 03 and 06 (walk D), 07 and 08 (walk E), 09 and 10 (walk F), 11 and 12 (walk G), 13 and 14 (walk H), 15 (walk I), 16 (walk J), 17 (walk K), 18 (walk L), 19 (walk M), 20 (walk N), 21 (walk O), 22 (walk P), 24 (walk Q), 25 (walk R), 31 (walk S), 33 (walk T), 34 (walk U), 35 (walk V), 36 (walk W), 37 (walk X), 38 (walk Y), 39 (walk Z), 40 (walk AA), 41 (walk AB), 42 (walk AC), 43 (walk AD), 44 (walk AE) and 45 (walk AF) have their own, so they are marked done here.
+  await page.evaluate(() => { const h = window.MMCompanionHost, p = h.guide().program; h.change(plan => h.G.setProgram(plan, h.knowledge, {startedOn: p.startedOn, picks: p.picks, done: p.done.concat(['self', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'reps', 'gear', 'reg', 'bank', 'ins', 'tour', 'land', 'draw', 'onfile', 'book', 'pay', 'site', 'reply', 'local', 'visit', 'soon'])}), true); });
   await page.reload(); await stage.waitFor(); assert.match(await stage.innerText(), /Module 04 of 47/);
 
   // Module 04: a day, a time and a real calendar file that repeats every week.
@@ -313,7 +313,7 @@ async function walkB(browser) {
   await dock('Today'); await stage.getByText('You’ve done every module that’s open.').waitFor(); await look('all-done');
   // What Module 23 keeps of hers: how she uses her cleansers, the price she typed, the size of her own bottle.
   const end = (await plan(page)).ext.program, mine23 = Object.keys(end.vals).find(k => k.startsWith('my:'));
-  assert.deepEqual(end.done, ['intro', 'why', 'self', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'reps', 'gear', 'reg', 'bank', 'ins', 'tour', 'land', 'draw', 'onfile', 'book', 'pay', 'site', 'reply', 'local', 'visit', 'time', 'lic', 'use', 'ein']);
+  assert.deepEqual(end.done, ['intro', 'why', 'self', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'reps', 'gear', 'reg', 'bank', 'ins', 'tour', 'land', 'draw', 'onfile', 'book', 'pay', 'site', 'reply', 'local', 'visit', 'soon', 'time', 'lic', 'use', 'ein']);
   assert.deepEqual(end.use, {cleanser: {mode: 'one', ml: 5}, exfoliant: {mode: 'one'}}); assert.deepEqual(end.vals[CLEANSER], {p: 33}); assert.deepEqual(end.vals[mine23], {z: 200, u: 'ml'});
   assert.deepEqual(end.chal.time, {state: 'done', mode: 'photo', on: D}); assert.deepEqual(end.chal.lic, {state: 'later'}); assert.equal(end.chal.ein.mode, 'voice');
   assert.equal(end.picks.day, 0); assert.equal(end.picks.hr, 2); assert.equal(end.picks.svc, 1); assert.equal(end.picks.biz, 1); assert.match(end.words.mail, /^Hello,\n\nI am a nurse practitioner/);
@@ -4637,8 +4637,8 @@ async function walkAE(browser) {
   assert.deepEqual(Object.keys(done44.picks).sort(), Object.keys(PICKS).sort(), 'no tap of the lesson’s is saved');
   assert.equal((await facts()).saved, f2.saved, 'the lesson and its challenge change nothing in her plan: only the plan’s own sheets did');
   await tap('See My Business'); await stage.getByText('Rehearsal · Module 44').waitFor(); await look('business-44');
-  // Today has no module left to offer, and My Path shows Module 44 done.
-  await dock('Today'); await stage.getByText('You’ve done every module that’s open.').waitFor();
+  // Today offers Module 45 (walk AF), and My Path shows Module 44 done.
+  await dock('Today'); await stage.getByText('Tell people before you open').waitFor();
   await toPath(); await look('path-phase-6-44');
   assert.match(await stage.locator('[data-bp=lesson][data-id=visit]').innerText(), /44 · Client experience and retention[\s\S]*Challenge: rehearse your customer journey[\s\S]*Done/);
 
@@ -4664,6 +4664,149 @@ async function walkAE(browser) {
   assert(!/\bmust\b|\brequired\b/i.test(words), 'a guide, never an order');
   assert(!/\$\s?\d|\d\s?%/.test(words), 'no amount and no rate anywhere in this lesson');
   assert(!/guarantee|discount|cheapest/i.test(words), 'nothing is sold or promised');
+  await page.close();
+}
+
+// Walk AF (Build 337): Module 45, tell people before you open. The places she already made, her "opening soon" in her
+// words, her plan's own step for a quiet first day, and an introduction she records herself. The app keeps no list.
+async function walkAF(browser) {
+  const {page, errors, seen, stage, now, look, title, tap, closed, dock} = await open(browser);
+  const DATA = require(path.join(folder, 'companion/program-data.js')), N = DATA.SOON, L = DATA.LOCAL, BOOK = DATA.BOOK, WEB = DATA.WEB;
+  await page.goto(origin + '/companion?sample=1&program=1'); await stage.waitFor();
+  // She has finished Modules 01 to 25 and 31 to 44. Her profile, her week and her hello are done; her page is still open.
+  const DONE = ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'use', 'reps', 'gear', 'reg', 'ein', 'bank', 'ins', 'tour', 'land', 'draw', 'onfile', 'book', 'pay', 'site', 'reply', 'local', 'visit'];
+  const PICKS = {'q.cam': 0, pull: 2, who: 1, day: 0, hr: 2, svc: 0, room: 0, want: 2, stop: 2, where: 0, good1: 0, good2: 1, good3: 2, afraid: 3, belief: 4, diff: 3, leave: 1, word1: 0, word2: 1, word3: 2, gap1: 1, nstyle: 1, letters: 0, app: 0, top1: 5, top2: 7, top3: 13, teach: 1, cut1: 1, cut2: 2, cut3: 1, say: 0, opener: 1, closer: 1, talkto: 0, bring: 1, pace: 1, wstart: 2, rep: 1, rq1: 0, rq2: 2, gear: 12, gw1: 0, again: 0, aq1: 0, aq2: 3, biz: 1, bq1: 0, bq2: 1, nums: 0, iq1: 0, iq2: 1};
+  const made = {state: 'done', mode: 'photo', on: D}, CHAL = {social: made, week: made, local: made}, DID = ['social', 'week', 'local'];
+  const NAME = 'Glow & Co. Skin', ADDRESS = 'glowandcoskin.com';
+  const seed = (done, picks, name, who, chal) => page.evaluate(([day, done, picks, name, who, chal]) => { const h = window.MMCompanionHost, K = h.knowledge;
+    h.change(plan => { if (name) plan = h.G.setBlank(h.G.choose(plan, K, 'dec:brand-feel', 'luxe', day), K, 'practice_name', name); if (who) plan = h.G.choose(plan, K, 'dec:biz-help', who, day); return h.G.setProgram(plan, K, {startedOn: day, done, picks, chal}); }, true); }, [D, done, picks, name, who, chal]);
+  const choose = (dec, id) => page.evaluate(([dec, id, day]) => { const h = window.MMCompanionHost; h.change(plan => h.G.choose(plan, h.knowledge, dec, id, day), true); }, [dec, id, D]);
+  // What her plan says: the walk reads it, as the screen does. "saved" is her whole plan without her program.
+  const facts = () => page.evaluate(([key, tell, pick, ask]) => { const h = window.MMCompanionHost, g = h.guide(), t = g.sheet.tasks, K = h.knowledge, raw = JSON.parse(localStorage.getItem(key)).guide;
+    const s = K.steps.find(x => x.id === tell), kept = JSON.parse(JSON.stringify(raw)); if (kept.ext) delete kept.ext.program;
+    let web = ''; try { const a = h.G.milestoneAnswers(g, pick).questions.find(q => q.id === ask); web = t[pick] && t[pick].state === 'done' && a && a.answer ? String(a.answer) : ''; } catch (e) { web = ''; }
+    return {tell: {title: s.title, why: s.why, asks: s.assist.asks}, name: g.practiceName || '', first: h.firstName(), web,
+      titles: Object.fromEntries(Object.keys(t).map(k => [k, t[k].title])), states: Object.fromEntries(Object.keys(t).map(k => [k, t[k].state])),
+      money: [g.money.known, g.money.monthly.total], saved: JSON.stringify(kept)}; }, [PLAN, N.tell, WEB.pick, WEB.ask]);
+  const next = () => now().locator('.bp-foot .bp-btn').click();
+  const plain = x => String(x).replace(/[‘’]/g, "'").replace(/\s+/g, ' ').trim();
+  const lead = async () => plain(await now().locator('h1 + .bp-m').innerText());
+  const flat = async () => plain(await now().innerText());
+  const program = async () => (await plan(page)).ext.program;
+  const asked = () => now().locator('.bp-opt, .bp-ghost, .bp-idea, [data-bp=plan-step], [data-bp=lean], input, textarea, form, a[href]').count();
+  const texts = async sel => (await now().locator(sel).allInnerTexts()).map(plain);
+  const rowIds = () => now().locator('[data-bp=plan-step]').evaluateAll(l => l.map(e => e.dataset.id)), rows = () => texts('[data-bp=plan-step]');
+  const copies = () => now().locator('[data-bp=copy-idea]').evaluateAll(l => l.map(b => b.dataset.val));
+  const sheet = page.locator('.c-layer.is-sheet').last(), noSheet = () => page.locator('.c-layer.is-sheet').waitFor({state: 'detached'});
+  const shut = async () => { await sheet.locator('[data-act=close]').filter({hasText: 'Done'}).click(); await noSheet(); };
+  const toPath = async id => { await dock('My Path'); await page.locator('[data-bp-view=path]').waitFor(); if (!await stage.locator('[data-bp=lesson][data-id=' + id + ']').count()) await stage.locator('[data-bp=phase][data-id="5"]').click(); await stage.locator('[data-bp=lesson][data-id=' + id + ']').waitFor(); };
+  const HOOK = /^People can only wait for you if they know you’re coming\.$/, WHO = /^You already have places to say it\.$/, SAY = /^Opening soon, in your words\.$/, ROAD = /^Your opening, on your road\.$/, TRY = /^Record your business introduction$/, END = /^You know how to say you’re coming\.$/;
+  const toWho = async name => { await toPath('soon'); await stage.locator('[data-bp=lesson][data-id=soon]').click(); await title(HOOK, 'hook-45-' + name); await tap('Let’s go'); await title(WHO, 'soonwho-' + name); };
+  const leave = async () => { await page.locator('.bp-flow .c-x').click(); await closed(); };
+  // What the screens say, from her program and her plan.
+  const LINE = 'I’m building a place where ' + DATA.WHO[1].toLowerCase() + ' feel ' + DATA.LEAVE[1][1] + '.';
+  const placesOf = did => N.first.map(x => plain(x[0] + ' ' + DATA.moduleAt(DATA.LESSONS[x[1]].n)[1] + ' · Module ' + String(DATA.LESSONS[x[1]].n).padStart(2, '0') + ' · ' + N.did[did.includes(x[1]) ? 0 : 1]));
+  const helloOf = async () => (await now().locator('.bp-vo p').first().innerText()).replace(/\s+/g, ' ').trim();
+  const rowsOf = (hello, second) => [[L.labels[0], hello], [L.labels[1], second]].concat(N.rows);
+  const textOf = r => r[0][1] + ' ' + r[1][1] + '\n\n' + r.slice(2, -1).map(x => x[1]).join(' ');
+  const rowOf = (f, id) => plain(f.titles[id] + ' ' + (f.states[id] === 'done' ? '✓ Done' : 'Open ›'));
+
+  await seed(DONE, PICKS, NAME, 'cpa', CHAL); await choose(BOOK.id, 'square'); await page.reload(); await stage.waitFor();
+  // Her web address is picked in her plan's own sheet, from Module 41.
+  await toPath('site'); await stage.locator('[data-bp=lesson][data-id=site]').click(); await now().locator('h1').first().waitFor(); await tap('Let’s go'); await now().locator('h1').filter({hasText: /^What your page is for\.$/}).waitFor();
+  await next(); await now().locator('h1').filter({hasText: /^Your page, in your words\.$/}).waitFor();
+  await now().locator('[data-bp=plan-step][data-id="' + WEB.pick + '"]').click(); await sheet.locator('input[name=address]').waitFor();
+  await sheet.locator('input[name=address]').fill(ADDRESS); await sheet.locator('[data-domain=check]').click(); await sheet.locator('[data-domain=choose]').click();
+  await sheet.locator('h3').filter({hasText: 'Do you control this domain?'}).waitFor(); await sheet.locator('[data-domain=later]').click(); await noSheet();
+  await now().getByText(ADDRESS).first().waitFor(); await leave();
+  const f0 = await facts(); assert.equal(f0.name, NAME); assert.equal(f0.web, ADDRESS); assert.ok(f0.titles[N.soft] && f0.titles[N.tell], 'both opening steps are on her road');
+  await dock('Today');
+  assert.match(await stage.innerText(), /Phase 6 · Prepare to launch[\s\S]*Module 45 of 47[\s\S]*Tell people before you open[\s\S]*Your challenge: record your business introduction/);
+  await look('today-45');
+  await stage.getByRole('button', {name: 'Start'}).click(); await title(HOOK, 'hook-45');
+  assert.match(await now().innerText(), /Module 45 · Prelaunch marketing and waitlists[\s\S]*You leave with: places to say it, your opening soon in your words, and a waitlist you keep yourself[\s\S]*Then your challenge: record your business introduction/);
+  await tap('Let’s go'); await title(WHO, 'soonwho');
+
+  // Her places: four earlier challenges, a tick only for the ones she did. Then a waitlist she keeps herself. Nothing to tap.
+  assert.equal(await lead(), plain(N.lead));
+  assert.deepEqual(await texts('.bp-ln p'), placesOf(DID).concat(N.list[1].map(plain)));
+  assert.equal(await now().locator('.bp-ln:not(.is-todo)').count(), 3, 'a tick only for a challenge she did'); assert.equal(await now().locator('.bp-ln.is-todo').count(), 1 + N.list[1].length);
+  assert.ok((await flat()).includes(plain(N.list[0])) && (await flat()).includes(plain(N.mine)), 'the app keeps no list, and says so'); assert.equal(await asked(), 0, 'reading only');
+  await next(); await title(SAY, 'soonsay');
+
+  // Her "opening soon": who she is and her one line (the first two rows of her hello in Module 43), then three lines of the lesson.
+  const hello = await helloOf(); assert.match(hello, new RegExp('^I’m ' + f0.first + '\\. .*I’m planning my own practice, ' + NAME.replace(/[.&]/g, '\\$&') + '\\.$'));
+  const said = rowsOf(hello, LINE);
+  assert.deepEqual(await texts('.bp-vo small'), said.map(r => plain(r[0]))); assert.deepEqual(await texts('.bp-vo p'), said.map(r => plain(r[1])));
+  assert.equal(plain(await now().locator('#bp-soon').innerText()), plain(textOf(said)));
+  // One tap copies each: her post, a reply for someone who says yes, and the web address in her plan. The lesson does not put the address in her post.
+  assert.deepEqual(await copies(), [textOf(said), N.yes[1], ADDRESS]); assert.ok(!textOf(said).includes(ADDRESS), 'her address is hers to add');
+  const say0 = await flat();
+  assert.ok(say0.includes(plain(N.post[0])) && say0.includes(plain(N.post[1] + ' ' + N.post[2])), 'the app posts nothing, and says so');
+  assert.ok(say0.includes(plain(N.yes[0] + ' ' + N.yes[1] + ' Copy ' + N.yes[2]))); assert.ok(say0.includes(plain(L.web[0] + ' ' + ADDRESS + ' Copy ' + L.web[1])), 'her web address is the one in her plan');
+  await now().locator('.bp-ghost[data-bp=copy-idea]').click(); await page.locator('.c-toast').filter({hasText: 'Copied'}).first().waitFor(); await look('soonsay-copied');
+  assert.equal((await facts()).saved, f0.saved, 'copying saves nothing');
+  await next(); await title(ROAD, 'soonroad');
+
+  // Her road: her first day opens the plan's own sheet. The step for the day she opens is reading, with no row to tap.
+  assert.equal(await lead(), plain(N.road[0])); assert.deepEqual(await rowIds(), [N.soft]); assert.deepEqual(await rows(), [rowOf(f0, N.soft)]);
+  const road0 = await flat();
+  assert.ok(road0.includes(plain([N.open[0], f0.tell.title, f0.tell.why].concat(f0.tell.asks, [N.open[1]]).join(' '))), 'the plan’s step for the day she opens, word for word');
+  assert.ok(road0.includes(plain(N.week[0] + ' ' + N.week[1].replace('{pace}', 'three a week').replace('{day}', 'Tuesday'))), 'her posting week from Module 22');
+  assert.ok(road0.includes('Opening readiness and next steps') && road0.includes(plain('Compare your first video with today’s')));
+  await now().locator('[data-bp=plan-step][data-id="' + N.soft + '"]').click(); await sheet.locator('[data-ts=answer][data-value=yes]').waitFor(); await look('soonroad-soft-sheet');
+  assert.ok(plain(await sheet.innerText()).includes(plain(f0.titles[N.soft])));
+  await sheet.locator('[data-ts=answer][data-value=yes]').click(); await sheet.getByText('Step complete.').waitFor(); await shut();
+  await now().locator('[data-bp=plan-step][data-id="' + N.soft + '"]').filter({hasText: '✓ Done'}).waitFor(); await look('soonroad-day-picked');
+  const f1 = await facts(); assert.equal(f1.states[N.soft], 'done'); assert.equal(f1.states[N.tell], 'open', 'the day she opens is not ticked from this lesson'); assert.deepEqual(f1.money, f0.money, 'Money as it was');
+  assert.deepEqual(Object.keys((await program()).picks).sort(), Object.keys(PICKS).sort(), 'the program saved no tap');
+  await tap('Now say it'); await title(TRY, 'chal-45');
+
+  // The challenge is hers to say: the same lines to practice, her own camera or her own voice. The app records nothing.
+  assert.equal(await now().locator('#bp-modes').count(), 1); assert.equal(await now().locator('#bp-modes [aria-pressed=true]').innerText(), 'On camera');
+  assert.equal(await now().locator('.bp-ticks i').count(), said.length); assert.equal(plain(await now().locator('#bp-cp').innerText()), plain(said[0][1]));
+  assert.deepEqual(await now().locator('.bp-how li').allInnerTexts(), ['Practice your lines here, once.', 'Record it with your phone’s own camera. Keep it.', 'Come back and tap I did it.']);
+  assert.match(await now().innerText(), /Confidence challenge 45 of 47[\s\S]*Say it like you’re telling a friend\.[\s\S]*Private\. It stays on your phone\. This app doesn’t record or keep it\./);
+  await now().locator('#bp-modes button').filter({hasText: 'Voice only'}).click(); await now().locator('#bp-tool').filter({hasText: 'voice recorder'}).waitFor();
+  await tap('I did it'); await now().locator('#bp-priv').filter({hasText: 'Done on Dec 3. Keep the file.'}).waitFor(); await look('chal-45-done');
+  await tap('Finish'); await title(END, 'finish-45');
+  assert.match(await now().innerText(), /Module 45 of 47[\s\S]*Your challenge is done\./);
+  await tap('See My Business'); await closed(); await page.locator('[data-bp-view=business]').waitFor();
+  assert.match(await stage.innerText(), /Record your business introduction\s+Voice · Module 45\s+Done Dec 3\./); await look('business-45');
+  const done45 = await program(); assert.deepEqual(done45.done, DONE.concat(['soon'])); assert.deepEqual(done45.chal.soon, {state: 'done', mode: 'voice', on: D});
+  assert.deepEqual(Object.keys(done45.picks).sort(), Object.keys(PICKS).sort(), 'no tap of the lesson’s is saved');
+  assert.equal((await facts()).saved, f1.saved, 'the lesson and its challenge change nothing in her plan: only the plan’s own sheet did');
+  // Today has no module left to offer, and My Path shows Module 45 done.
+  await dock('Today'); await stage.getByText('You’ve done every module that’s open.').waitFor();
+  await toPath('soon'); await look('path-phase-6-45');
+  assert.match(await stage.locator('[data-bp=lesson][data-id=soon]').innerText(), /45 · Prelaunch marketing and waitlists[\s\S]*Challenge: record your business introduction[\s\S]*Done/);
+
+  // A founder who skipped ahead: no answers, no plan name, no challenge done, no web address. She'd rather not be on camera.
+  await page.evaluate(() => localStorage.clear()); await page.goto(origin + '/companion?sample=1&program=1'); await stage.waitFor();
+  await seed(['intro'], {'q.cam': 2}, '', '', {}); await page.reload(); await stage.waitFor();
+  const h0 = await facts(); assert.equal(h0.name, ''); assert.equal(h0.web, '');
+  await toWho('ahead'); assert.deepEqual(await texts('.bp-ln p'), placesOf([]).concat(N.list[1].map(plain))); assert.equal(await now().locator('.bp-ln:not(.is-todo)').count(), 0, 'nothing is ticked for her');
+  await next(); await title(SAY, 'soonsay-ahead');
+  const hello2 = await helloOf(); assert.match(hello2, /I’m planning my own practice\.$/);
+  const said2 = rowsOf(hello2, L.help[1]);
+  assert.deepEqual(await texts('.bp-vo p'), said2.map(r => plain(r[1]))); assert.deepEqual(await copies(), [textOf(said2), N.yes[1]]);
+  assert.ok(!(await flat()).includes(plain(L.web[0])) && !/\.com\b|@/.test(await flat()), 'no address and no handle is made up for her');
+  await next(); await title(ROAD, 'soonroad-ahead');
+  assert.deepEqual(await rowIds(), [N.soft]); assert.ok(!(await flat()).includes(plain(N.week[0])), 'no posting week is made up for her');
+  await tap('Now say it'); await title(TRY, 'chal-45-ahead');
+  assert.equal(await now().locator('#bp-modes [aria-pressed=true]').innerText(), 'Voice only', 'she said she’d rather not be on camera');
+  await tap('I’ll do it later'); await title(END, 'finish-45-later');
+  assert.match(await now().innerText(), /Your challenge waits for you\./);
+  const later = await program(); assert.deepEqual(later.chal.soon, {state: 'later'}); assert.deepEqual(Object.keys(later.picks).sort(), ['q.cam']);
+  assert.equal((await facts()).saved, h0.saved, 'nothing in her plan is decided for her');
+  await leave();
+
+  assert.deepEqual(errors, [], 'no script errors');
+  const words = seen.join('\n');
+  assert(!words.includes('\u2014'), 'no em dashes in the words she reads');
+  assert(!/\bmust\b|\brequired\b/i.test(words), 'a guide, never an order');
+  assert(!/\$\s?\d|\d\s?%/.test(words), 'no amount and no rate anywhere in this lesson');
+  assert(!/guarantee|discount|cheapest|giveaway|limited/i.test(words), 'nothing is sold or promised');
   await page.close();
 }
 
@@ -4701,6 +4844,7 @@ async function walkAE(browser) {
     if (!part || part === 'AC') await walkAC(browser);
     if (!part || part === 'AD') await walkAD(browser);
     if (!part || part === 'AE') await walkAE(browser);
-    console.log('program-303 ' + (part || 'A to AE') + ' passed at ' + width + ' px');
+    if (!part || part === 'AF') await walkAF(browser);
+    console.log('program-303 ' + (part || 'A to AF') + ' passed at ' + width + ' px');
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exit(1); });

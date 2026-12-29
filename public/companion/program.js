@@ -541,6 +541,9 @@
     visitmap: function (back) { visitmapStep(back); },
     visitback: function (back) { visitbackStep(back); },
     visitroad: function (back) { visitroadStep(back); },
+    soonwho: function (back) { soonwhoStep(back); },
+    soonsay: function (back) { soonsayStep(back); },
+    soonroad: function (back) { soonroadStep(back); },
     /* Module 32: the EIN. */
     e1: function (back) { choose('biz', 'Have you set up your business with your state?', 'For example, as an LLC.', D.PICKS.biz, back); },
     sheet: function (back) {
@@ -1022,7 +1025,7 @@
     sheetTimer = w.setInterval(function () {
       if (sheet && sheet.isConnected) return;
       w.clearInterval(sheetTimer);
-      var again = alive() ? { ideas: ideasStep, addr: addrStep, lock: lockStep, regsay: regsayStep, bankask: bankaskStep, insask: insaskStep, tourroad: tourroadStep, landsign: landsignStep, drawroad: drawroadStep, fileroad: fileroadStep, bookask: bookaskStep, bookroad: bookroadStep, payfirst: payfirstStep, payroad: payroadStep, sitesay: sitesayStep, siteroad: siteroadStep, replyroad: replyroadStep, visitroad: visitroadStep }[flow()[idx]] : null;
+      var again = alive() ? { ideas: ideasStep, addr: addrStep, lock: lockStep, regsay: regsayStep, bankask: bankaskStep, insask: insaskStep, tourroad: tourroadStep, landsign: landsignStep, drawroad: drawroadStep, fileroad: fileroadStep, bookask: bookaskStep, bookroad: bookroadStep, payfirst: payfirstStep, payroad: payroadStep, sitesay: sitesayStep, siteroad: siteroadStep, replyroad: replyroadStep, visitroad: visitroadStep, soonroad: soonroadStep }[flow()[idx]] : null;
       if (again) again(false, true);
     }, 300);
   }
@@ -2597,14 +2600,17 @@
      names them, each with whether she did it. What brings people back is what she said in Modules 07 and 09, in
      the words those lessons keep. The lesson picks nothing, saves nothing of its own and writes nothing to her
      plan: the plan's own sheets do the saving. */
+  /* One line for a challenge of an earlier lesson: a label, the challenge as her path names it, its module, and
+     whether she did it. A tick only when she did. Modules 44 and 45 show it. */
+  function metRow(label, id, words) {
+    var l = D.LESSONS[id], did = chalDone(id);
+    return '<div class="bp-ln' + (did ? '' : ' is-todo') + '"><span' + (did ? '>✓' : ' aria-hidden="true">') + '</span><p><b>' + label + '</b><small>' + D.moduleAt(l.n)[1] + '&nbsp;· Module&nbsp;' + pad(l.n) + '&nbsp;· ' + words[did ? 0 : 1] + '</small></p></div>';
+  }
   function visitmapStep(back) {
     var n = D.VISIT, st = stepOf(n.test) || {}, ask = asks(n.test).map(curl);
     page(backBar() + '<h1>One visit, start to finish.</h1><p class="bp-m">' + esc(curl(st.why || '')) + '</p>' +
       '<div class="bp-card fl-card"><p class="bp-k">' + esc(curl(st.title || '')) + '</p><p>' + esc(curl(st.how || '')) + '</p></div>' +
-      '<div class="bp-card fl-card"><h3>' + n.stopsAt + '</h3>' + n.stops.map(function (x) {
-        var l = D.LESSONS[x[1]], did = chalDone(x[1]);
-        return '<div class="bp-ln' + (did ? '' : ' is-todo') + '"><span' + (did ? '>✓' : ' aria-hidden="true">') + '</span><p><b>' + x[0] + '</b><small>' + D.moduleAt(l.n)[1] + '&nbsp;· Module&nbsp;' + pad(l.n) + '&nbsp;· ' + n.did[did ? 0 : 1] + '</small></p></div>';
-      }).join('') + '</div>' +
+      '<div class="bp-card fl-card"><h3>' + n.stopsAt + '</h3>' + n.stops.map(function (x) { return metRow(x[0], x[1], n.did); }).join('') + '</div>' +
       (ask.length ? '<div class="bp-card fl-card"><p class="bp-k">' + n.checks + '</p>' + todo(ask) + '</div>' : ''),
       btn('Next', 'data-bp="next"'), false, back);
   }
@@ -2625,6 +2631,44 @@
       btn('Now walk it', 'data-bp="next"'), false, back, same);
   }
 
+  /* ---------- Module 45: tell people before she opens ----------
+     Her plan holds the step for the day she opens and the step for a quiet first day. Their words are read from
+     the guide. The plan has no waitlist step, so the list is hers to keep: the app keeps none. Her introduction is
+     the first two rows of her hello from Module 43 (who she is, who she helps) and three short lines of ours. The
+     places she can say it are challenges she met in earlier lessons, each with whether she did it. The lesson
+     picks nothing, posts nothing, saves nothing of its own and writes nothing to her plan. */
+  /* Her "opening soon" as rows, [label, line]. */
+  function soonRows() { return localRows().slice(0, 2).concat(D.SOON.rows); }
+  function soonLines() { return soonRows().map(function (r) { return r[1]; }); }
+  /* The same words to post in writing. No goodbye and no signature: a post already carries her name. */
+  function soonText() { var r = soonLines(); return r[0] + ' ' + r[1] + '\n\n' + r.slice(2, -1).join(' '); }
+  function soonwhoStep(back) {
+    var n = D.SOON;
+    page(backBar() + '<h1>You already have places to say it.</h1><p class="bp-m">' + n.lead + '</p>' +
+      '<div class="bp-card fl-card"><h3>' + n.firstAt + '</h3>' + n.first.map(function (x) { return metRow(x[0], x[1], n.did); }).join('') + '</div>' +
+      '<div class="bp-card fl-card"><p class="bp-k">' + n.list[0] + '</p>' + todo(n.list[1]) + '<p class="bp-m">' + n.mine + '</p></div>',
+      btn('Next', 'data-bp="next"'), false, back);
+  }
+  function soonsayStep(back) {
+    var n = D.SOON, text = soonText(), web = myWeb();
+    page(backBar() + '<h1>Opening soon, in your words.</h1><p class="bp-m">Short on purpose. Post it, or say it out loud.</p>' +
+      '<div class="bp-card fl-card">' + soonRows().map(function (r) { return scriptRow(r[0], r[1]); }).join('') + '</div>' +
+      '<div class="bp-card fl-card"><h3>' + n.post[0] + '</h3><p class="bp-sign" id="bp-soon">' + text.split('\n').map(esc).join('<br>') + '</p>' +
+        '<button type="button" class="bp-ghost" data-bp="copy-idea" data-val="' + esc(text) + '">' + n.post[1] + '</button><p class="bp-m">' + n.post[2] + '</p></div>' +
+      '<div class="bp-card fl-card"><h3>' + n.yes[0] + '</h3>' + idea(n.yes[1], 'copy-idea', 'Copy') + '<p class="bp-m">' + n.yes[2] + '</p></div>' +
+      (web ? '<div class="bp-card fl-card"><h3>' + D.LOCAL.web[0] + '</h3>' + idea(web, 'copy-idea', 'Copy') + '<p class="bp-m">' + D.LOCAL.web[1] + '</p></div>' : ''),
+      btn('Next', 'data-bp="next"'), false, back);
+  }
+  function soonroadStep(back, same) {
+    var n = D.SOON, a = S().ans, st = stepOf(n.tell), ask = asks(n.tell).map(curl), on = !!task(n.soft);
+    page(backBar() + '<h1>Your opening, on your road.</h1><p class="bp-m">' + n.road[on ? 0 : 1] + '</p>' +
+      (on ? '<div class="bp-card fl-card"><h3>On your road</h3>' + roadRow(n.soft) + '</div>' : '') +
+      (st && task(n.tell) ? '<div class="bp-card fl-card"><p class="bp-k">' + n.open[0] + '</p><h3>' + esc(curl(st.title || '')) + '</h3><p>' + esc(curl(st.why || '')) + '</p>' + todo(ask) + '<p class="bp-m">' + n.open[1] + '</p></div>' : '') +
+      (a.pace && a.wstart ? '<div class="bp-card fl-card"><p class="bp-k">' + n.week[0] + '</p><p>' + n.week[1].replace('{pace}', function () { return lower(a.pace); }).replace('{day}', function () { return a.wstart; }) + '</p></div>' : '') +
+      '<div class="bp-card fl-card"><p class="bp-k">Your path uses it here</p>' + n.later.map(pathRow).join('') + '</div>',
+      btn('Now say it', 'data-bp="next"'), false, back, same);
+  }
+
   /* ---------- the confidence challenge: her words, a place to practice, and her own camera ---------- */
   function challengeStep(back) {
     var l = D.LESSONS[cur], title = D.moduleAt(l.n)[1], photo = isPhoto(cur), clips = clipsOf(cur), done = chalDone(cur), name = H().firstName();
@@ -2640,6 +2684,7 @@
       cur === 'reg' ? regLines() :
       cur === 'land' ? landLines() :
       cur === 'reply' ? replyLines() :
+      cur === 'soon' ? soonLines() :
       cur === 'hooks' ? voLines() :
       clips ? clips.map(function (x, k) { return 'Clip ' + (k + 1) + '. ' + x; }) :
       photo ? [] : (draft || (draft = make())).lines;

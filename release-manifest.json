@@ -16,6 +16,40 @@
   },
   "builds": [
     {
+      "build": 337,
+      "date": "2026-12-29",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Module 45 can be played: tell people before you open (test site only)",
+      "review": "founder",
+      "whatsNew": [
+        "Module 45 can be played. It comes right after Module 44.",
+        "Places to say it: her profile, her posts, her page and the business she said hello to.",
+        "Each place shows if she already did that challenge.",
+        "A waitlist she keeps herself: a note on her phone.",
+        "Opening soon, in her words: five short lines, and a post she can copy with one tap.",
+        "A reply to copy when someone wants to be on her list.",
+        "Her challenge is to record her business introduction."
+      ],
+      "known": [
+        "Test site only. The live app, the website and the sales page demo do not show the program.",
+        "The app keeps no waitlist and posts nothing. The list is hers.",
+        "The lesson saves nothing of its own. Her plan’s own sheet does the saving.",
+        "The step for the day she opens shows as reading. She ticks it in her plan on that day.",
+        "Forty of 47 modules can be played: 01 to 25 and 31 to 45.",
+        "No lesson videos yet."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/ready. On My Path, open Phase 6, then Module 45.",
+        "On Your places, do the four places make sense?",
+        "On Opening soon, read the five lines out loud. Do they sound like a real person?",
+        "Tap Copy my post. Did it copy?",
+        "Is the waitlist simple enough: a note, a name, ask first?"
+      ]
+    },
+    {
       "build": 336,
       "date": "2026-12-29",
       "by": "Claude",
