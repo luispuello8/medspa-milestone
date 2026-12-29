@@ -6035,3 +6035,45 @@ The founder’s word of December 28 still stands: "after this work on the applic
 **Next.** Module 46, Opening readiness and next steps, with its challenge "Present your business plan". Earlier lessons promised it: the on-file count from Module 38, the rehearsal and her first day from Module 44, and this lesson. Modules 26 to 30 wait for Luis’s word on how a program founder picks her services.
 
 **Not to be promoted.** Test only.
+
+## Build 338 · Claude: Module 46 can be played, see your whole plan in one place (test site only)
+
+The founder’s word of December 28 still stands: "after this work on the application", with "yeah keep building it". Engine 1.8.63, guide 56, library 20 and plan format 20 are unchanged.
+
+**Why Module 46.** Build 337 named it as next. Three earlier lessons said her path comes back here: Module 38 (what is on file), Module 44 (her rehearsal and her first day) and Module 45 (her opening soon).
+
+**Module 46, Opening readiness and next steps (`binder`).** Its challenge is "Present your business plan". The app already puts her plan together in one document: My Opening Binder (`public/binder.js`, drawn by My Suite). So the plan she presents is that one. The lesson reads it and builds nothing beside it: no second tracker, no score, no total, no percentage.
+
+- **Where your plan stands today** (`binderwhereStep`). The Binder’s nine chapters, each with its number, its name and the Binder’s own few words for where it stands ("1 to add", "10 still needed", "0 of 6 on file", "11 of 41 steps done"). A chapter with no such words shows the Binder’s own line about it. A finished chapter keeps the Binder’s own words, "Ready ✓". Service Safety is never called ready: that is the Binder’s rule and the lesson adds nothing to it. Under the list: "Nothing here is a grade. You finish this program whether or not you’ve opened." Nothing to tap.
+- **Your plan, in a few lines** (`binderplanStep`). Two chapters read line for line: My Business (practice, license, state, opening day, what she opens with) and My Financial Plan (cost to open, paid so far, still to fund, monthly costs). Under each, "Still to add" with the Binder’s own list. Then the Binder’s own note ("These figures are your own and have not been audited..."). Then where the whole Binder is: "Tap My Business, then My Suite. Export PDF is there." Nothing to tap.
+- **What comes next** (`bindernextStep`). Her plan’s own next step (`guide.next`), as a row that opens the plan’s own sheet when it has one, with the plan’s own reason. Then "Before your first client": the plan’s steps `step:open-comply`, `step:open-test` and `step:open-soft`, each a row that opens the plan’s own sheet. The step for the day she opens (`step:open-announce`) is named in one line and has no row, as in Module 45. Then Module 38’s line: "Your plan helps you get ready. Your state and your board say when you can open." The screen is drawn again from her plan when a sheet closes.
+- **Your plan, out loud** (`bindersayStep`, `binderRows()`). Who she is and who she helps: the first two rows of her hello in Module 43, from the same function (`localRows()`). Then "I’ll open with facials." only when her Binder has an "Opening with" line. Then two lines of ours: "My plan is in one place. I know what’s done and what’s still open." and "I’m not open yet. I know my next step."
+- **The challenge** is hers to say: the same lines to practice, then her own camera or her own voice recorder. The app records nothing. It shows in My Business as "Video · Module 46" or "Voice · Module 46".
+
+**Readiness is shown, never demanded.** The founder’s rule is that opening is never a graduation requirement. The lesson says so twice in plain words, has no gate, and the challenge can be done with an empty plan.
+
+**How it reads the Binder (one thing to know).** It calls the screen’s own function, `MMConnected.binder(guide)` in `suite-binder.js`, so a chapter says here exactly what it says on My Suite. That function first runs the precheck My Suite and Today already run on every draw (`host.openInventory`): the engine brings her inventory record up to date and saves it if it changed. So the first time a program founder opens this lesson, her stored plan can gain the engine’s own inventory record and its save counter goes up. Nothing she said changes. Walk AG checks that on two founders. I chose this over a read-only copy because without the precheck three chapters said something different from My Suite ("6 to add" against "5 to add", and no words for My Space).
+
+**This is the first lesson since Module 23 that shows amounts.** Every figure is a line the Binder wrote, with the Binder’s own "At least" and "est." and its own note under them. The lesson’s own words hold no amount (unit test), and walk AG checks that every dollar figure on the screen is one of the Binder’s lines.
+
+**No plan write, no tap of its own.** The lesson picks nothing and types nothing. The walk shows it: looking at a sheet saves nothing, the plan’s own sheet ticks her first day, her Binder then counts that step, the step for the day she opens stays open, Money stays as it was, and finishing the lesson and its challenge leaves her saved plan the same. The guard test still counts eleven plan writes. Still 66 pick names, so 76 of the engine’s 96.
+
+**Four things I saw and did not change (for Luis and ChatGPT to weigh).**
+1. **A program founder has no menu yet.** Modules 26 to 30 are not built, so her Binder says "1 to add" for her menu and lists most of her money as still to add. The lesson shows it as it is. When those modules exist, this page fills in by itself.
+2. **There is no door to the Binder from inside the lesson.** A door would take her out of the lesson halfway. The lesson names the buttons instead. If Luis wants a door, the finished screen is the place for it.
+3. **The four lines of ours are stand-in words** (`BINDER.rows`, `BINDER.not`, `BINDER.road`). They are ChatGPT’s to reword.
+4. **Whether her numbers belong on this page is a product question.** I showed them because a plan without numbers is not a plan, and they are the Binder’s own lines. If Luis would rather keep Money out of a lesson, removing `'money'` from `BINDER.show` is the whole change.
+
+**No new look.** The chapters are path rows, the lines are Module 20’s script rows, what is still to add is the open-circle list, and the road rows are Module 31’s. No new CSS.
+
+**The order.** `ORDER` is now 01 to 25, then 31 to 46. A phone that had finished Module 45 is offered Module 46 next.
+
+**One promise this lesson makes.** "Your path uses it here" names Module 47 and its challenge, "Compare your first video with today’s".
+
+**For ChatGPT (words, pictures).** The words are in `public/companion/program-data.js`: `BINDER` and the lesson entry with its `HOW`, `DONE` and `MADE` lines. Reword in place freely. Keep "whether or not you’ve opened" and "not a finish line" in the words: a test holds them. Please keep the lesson’s own words free of amounts, scores, "ready to open", "approved", "compliant", any treatment name, and never "must" or "required". The picture is a stand-in from art we already have, chosen by me: the storage cabinet (`items/storage.webp`), which Module 34 also uses. If you have one for this lesson, send it through the Shared Hub, 320 px or more each way.
+
+**Files.** Changed: `public/companion/program-data.js`, `program.js`, `public/companion.html` (three cache numbers), `release-manifest.json`, `tests/program-303.test.mjs` (44 tests: Module 46), `tests/browser/program-303.cjs` (a thirty-third walk, AG, for Module 46; walk B marks Module 46 done; walk AF now ends with Today offering Module 46). Not changed: `binder.js`, `suite-binder.js`, the engine.
+
+**Next.** Module 47, Graduation and personal reflection, with its challenge "Compare your first video with today’s". Modules 26 to 30 wait for Luis’s word on how a program founder picks her services.
+
+**Not to be promoted.** Test only.

@@ -9,6 +9,9 @@
 // and her web address is saved once, by the app's own web address sheet. Nothing is looked up for her.
 // Build 309 adds Modules 13 and 14: where her email lives is her plan's own decision with her plan's own prices,
 // no password is ever asked for, and her kit and first design are made from the colors already in her plan.
+// Build 338 adds Module 46: her Opening Binder read the way My Suite draws it (chapters, lines, what is still to add,
+// where each stands), her plan's own next step and steps before a first client, and her plan said out loud. The lesson
+// counts nothing, demands nothing and writes nothing.
 // Build 337 adds Module 45: her plan's own steps for her first day and the day she opens, the places she already made,
 // and her hello rows from Module 43 said again as an introduction she records. The lesson writes nothing.
 // Build 336 adds Module 44: her plan's own rehearsal step with its asks, the challenges of earlier lessons as the stops
@@ -122,8 +125,8 @@ test('her starting point is the ten areas, and three of them can come from her p
 });
 
 test('every module that can be played has all its screens, and hands her something finished', () => {
-  assert.deepEqual(DATA.ORDER, ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'use', 'reps', 'gear', 'reg', 'ein', 'bank', 'ins', 'tour', 'land', 'draw', 'onfile', 'book', 'pay', 'site', 'reply', 'local', 'visit', 'soon']);
-  assert.deepEqual(DATA.PLAY, {1: 'intro', 2: 'why', 3: 'self', 4: 'time', 5: 'lic', 6: 'model', 7: 'market', 8: 'client', 9: 'story', 10: 'board', 11: 'name', 12: 'web', 13: 'inbox', 14: 'kit', 15: 'social', 16: 'pillars', 17: 'light', 18: 'teach', 19: 'reel', 20: 'hooks', 21: 'talk', 22: 'week', 23: 'use', 24: 'reps', 25: 'gear', 31: 'reg', 32: 'ein', 33: 'bank', 34: 'ins', 35: 'tour', 36: 'land', 37: 'draw', 38: 'onfile', 39: 'book', 40: 'pay', 41: 'site', 42: 'reply', 43: 'local', 44: 'visit', 45: 'soon'});
+  assert.deepEqual(DATA.ORDER, ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'use', 'reps', 'gear', 'reg', 'ein', 'bank', 'ins', 'tour', 'land', 'draw', 'onfile', 'book', 'pay', 'site', 'reply', 'local', 'visit', 'soon', 'binder']);
+  assert.deepEqual(DATA.PLAY, {1: 'intro', 2: 'why', 3: 'self', 4: 'time', 5: 'lic', 6: 'model', 7: 'market', 8: 'client', 9: 'story', 10: 'board', 11: 'name', 12: 'web', 13: 'inbox', 14: 'kit', 15: 'social', 16: 'pillars', 17: 'light', 18: 'teach', 19: 'reel', 20: 'hooks', 21: 'talk', 22: 'week', 23: 'use', 24: 'reps', 25: 'gear', 31: 'reg', 32: 'ein', 33: 'bank', 34: 'ins', 35: 'tour', 36: 'land', 37: 'draw', 38: 'onfile', 39: 'book', 40: 'pay', 41: 'site', 42: 'reply', 43: 'local', 44: 'visit', 45: 'soon', 46: 'binder'});
   // A module that writes a post has its two names, and every module has its name on a coaching checkpoint.
   DATA.ORDER.forEach(id => { assert.ok(DATA.MADE[id], id); if (DATA.FLOW[id].includes('post')) assert.equal(DATA.POST[id].length, 2, id + ' names its post'); });
   assert.deepEqual(Object.keys(DATA.POST).sort(), DATA.ORDER.filter(id => DATA.FLOW[id].includes('post')).sort());
@@ -897,7 +900,7 @@ test('Module 21 is her first 20 seconds to one person, built from answers she al
   // Her warm-up plays on the clock the practice run has: each thing to do stays up for its own seconds.
   assert.match(screens, /run\(D\.TALK\.warm\.map\(function \(x\) \{ return x\[0\]; \}\), end, D\.TALK\.warm\.map\(function \(x\) \{ return x\[1\] \* 4; \}\)\);/);
   // No new look: her script rows are the ones of Module 20, drawn by one shared helper.
-  assert.match(screens, /function scriptRow\(label, text\) \{ return '<div class="bp-vo"><small>'/); assert.equal(screens.split('scriptRow(').length, 17, 'defined once, used by Modules 20, 21, 24 (twice), 25 (four times), 31, 33, 34, 36, 42, 43 and 45');
+  assert.match(screens, /function scriptRow\(label, text\) \{ return '<div class="bp-vo"><small>'/); assert.equal(screens.split('scriptRow(').length, 19, 'defined once, used by Modules 20, 21, 24 (twice), 25 (four times), 31, 33, 34, 36, 42, 43, 45 and 46 (twice)');
 });
 test('Module 22 is her first week of posts: what she made, then her own ideas, on days she picked (Build 321)', () => {
   assert.equal(DATA.PLAY[22], 'week');
@@ -1896,7 +1899,7 @@ test('Module 45 is her plan’s own opening steps, the places she already made a
   // The step for the day she opens and the step for her first day are the guide's own.
   const tell = K.steps.find(s => s.id === N.tell), soft = K.steps.find(s => s.id === N.soft);
   assert.ok(tell && tell.title && tell.why && tell.assist.asks.length >= 2 && soft && soft.title && soft.why);
-  const mod = screens.slice(screens.indexOf('/* ---------- Module 45: tell people before she opens'), screens.indexOf('/* ---------- the confidence challenge'));
+  const mod = screens.slice(screens.indexOf('/* ---------- Module 45: tell people before she opens'), screens.indexOf('/* ---------- Module 46: her whole plan in one place'));
   const said = JSON.stringify([N, DATA.LESSONS.soon, DATA.HOW.soon, DATA.DONE.soon, DATA.MADE.soon]), mine = mod + said;
   assert.ok(mod.length > 2500);
   [tell.title, tell.why, tell.how, soft.title, soft.why, soft.how, ...tell.assist.asks, ...soft.assist.asks].forEach(x => assert.ok(x && !mine.includes(x), 'read from the guide: ' + x));
@@ -1904,7 +1907,7 @@ test('Module 45 is her plan’s own opening steps, the places she already made a
   // The step for the day she opens is reading. It has no row to tap here, so it cannot be ticked weeks early. Her first day is a row that opens the plan's own sheet.
   assert.match(mod, /on = !!task\(n\.soft\)/); assert.match(mod, /roadRow\(n\.soft\)/); assert.ok(!/roadRow\(n\.tell\)/.test(mod)); assert.match(mod, /st && task\(n\.tell\) \?/);
   assert.match(mod, /soonroadStep\(back, same\)/);
-  assert.match(screens, /visitroad: visitroadStep, soonroad: soonroadStep \}/, 'the road is drawn again when her plan’s sheet closes');
+  assert.match(screens, /visitroad: visitroadStep, soonroad: soonroadStep,/, 'the road is drawn again when her plan’s sheet closes');
   const t0 = guide(begin()).sheet.tasks; assert.ok(t0[N.soft] && t0[N.soft].full && t0[N.tell] && t0[N.tell].full);
   // The places are lessons she can play, shown with the row Module 44 has: a tick only when she did that challenge.
   assert.deepEqual(N.first.map(x => DATA.LESSONS[x[1]].n), [15, 22, 41, 43]); assert.ok(N.first.every(x => DATA.ORDER.includes(x[1]) && x[0])); assert.equal(N.did.length, 2);
@@ -1936,6 +1939,76 @@ test('Module 45 is her plan’s own opening steps, the places she already made a
   assert.ok(!/facial|peel|botox|filler|laser|inject|treatment/i.test(said), 'no treatment is named in her introduction');
   // No new look.
   assert.ok(!/bp-soon[a-z-]|bp-wait|bp-list/.test(look));
+});
+
+test('Module 46 is her Opening Binder read as it stands, her plan’s own next steps and her plan said out loud: nothing is counted twice and nothing is demanded (Build 338)', async () => {
+  assert.equal(DATA.PLAY[46], 'binder');
+  assert.deepEqual(DATA.moduleAt(46), ['Opening readiness and next steps', 'Present your business plan']);
+  assert.deepEqual(DATA.FLOW.binder, ['hook', 'binderwhere', 'binderplan', 'bindernext', 'bindersay', 'chal']);
+  // A challenge she says herself, like Module 45's: her own camera or her own voice. Not one she makes or does.
+  assert.ok(!DATA.MAKES.includes('binder') && !DATA.DOING.binder && !DATA.POST.binder && !DATA.WHEN.binder && !DATA.BROLL.binder && !DATA.VOICE.includes('binder'));
+  // Earlier lessons said her path comes back here: Modules 38, 44 and 45.
+  ['FILE', 'VISIT', 'SOON'].forEach(k => assert.ok(DATA[k].later.some(r => r[0] === 46), k));
+  const N = DATA.BINDER;
+  // The steps before a first client and the step for the day she opens are the guide's own.
+  const steps = [N.ready, N.test, N.soft, N.tell].map(id => K.steps.find(s => s.id === id)); assert.ok(steps.every(s => s && s.title && s.why));
+  const mod = screens.slice(screens.indexOf('/* ---------- Module 46: her whole plan in one place'), screens.indexOf('/* ---------- the confidence challenge'));
+  const said = JSON.stringify([N, DATA.LESSONS.binder, DATA.HOW.binder, DATA.DONE.binder, DATA.MADE.binder]), mine = mod + said;
+  assert.ok(mod.length > 2500);
+  steps.forEach(s => [s.title, s.why, s.how].concat(s.assist.asks).filter(Boolean).forEach(x => assert.ok(!mine.includes(x), 'read from the guide: ' + x)));
+  // The plan she presents is My Opening Binder, drawn by the screen's own call, the way My Suite draws it. The lesson builds no model of its own.
+  assert.match(mod, /function binderOf\(\) \{ var ui = w\.MMConnected; try \{ return ui && ui\.binder \? ui\.binder\(H\(\)\.guide\(\)\) : null; \} catch \(e\) \{ return null; \} \}/);
+  assert.ok(!/MMBinder|selectInventorySummary|openInventory/.test(mod), 'not a second way to build it');
+  const suite = read('companion/suite-binder.js'), binder = read('binder.js');
+  assert.match(suite, /ui\.binder=g=>\{/); assert.match(suite, /window\.MMBinder\.model\(fresh,/); assert.match(suite, />Export PDF/);
+  const B = (await import('../public/binder.js')).default, m = B.model(guide(begin()), {});
+  assert.equal(m.parts.length, 9); assert.ok(N.show.every(id => B.parts.includes(id))); assert.deepEqual(N.show, ['business', 'money']);
+  // Chapters, their lines, what is still to add, the words for where each stands and the closing note are the Binder's own. None of them is retyped here.
+  m.parts.forEach(p => { assert.ok(p.no && p.title && p.about); assert.ok(!mine.includes(p.about), 'read from the Binder: ' + p.about); if (p.id !== 'business') assert.ok(!mine.includes(p.title), 'read from the Binder: ' + p.title); });
+  assert.ok(m.disclaimer && !mine.includes(m.disclaimer)); assert.match(mod, /esc\(curl\(m\.title\)\)/);
+  assert.match(mod, /'<div class="bp-ln"><span>' \+ esc\(p\.no\) \+ '<\/span><p><b>' \+ esc\(curl\(p\.title\)\) \+ '<\/b><small>' \+ esc\(curl\(p\.state \|\| p\.about\)\) \+ '<\/small><\/p><\/div>'/);
+  assert.match(mod, /scriptRow\(esc\(curl\(l\.label\)\), curl\(l\.value\)\)/); assert.match(mod, /open = \(p\.open \|\| \[\]\)\.map\(curl\)/); assert.match(mod, /todo\(open\)/);
+  assert.match(mod, /m && m\.disclaimer \? '<p class="bp-m bp-center">' \+ esc\(curl\(m\.disclaimer\)\) \+ '<\/p>'/);
+  // No count, no total and no percentage of the lesson's own. A finished chapter keeps the Binder's own words, tick included.
+  assert.ok(!/percent|%|\.reduce\(|\.length \+ ' of '|Math\.|p\.ok/.test(mod), 'the lesson counts nothing and calls nothing ready');
+  assert.match(binder, /p\.state = 'Ready ✓'; p\.ok = true;/);
+  // What she opens with is the Binder's own line, found by the label the Binder itself goes by.
+  assert.ok(binder.includes("['Opening with', 'Considering', 'For later']")); assert.match(mod, /x\.label === 'Opening with'/);
+  const v = B.model(guide(vision()), {}).parts[0].lines.find(l => l.label === 'Opening with'); assert.ok(v && v.value);
+  assert.match(mod, /return l \? String\(l\.value\)\.split\('; '\)/); assert.match(mod, /\.filter\(Boolean\) : \[\];/, 'a plan that has not said gives no line to say');
+  assert.match(mod, /svc\.length \? \[\[n\.rows\[0\]\[0\], n\.rows\[0\]\[1\]\.replace\('\{svc\}', function \(\) \{ return said; \}\)\]\] : \[\]/);
+  // What comes next is her plan's own next step, as a row that opens the plan's own sheet when it has one.
+  assert.match(mod, /try \{ nx = H\(\)\.guide\(\)\.next \|\| null; \} catch \(e\) \{ nx = null; \}/); assert.match(mod, /task\(nx\.id\) \? insRow\(nx\.id\) : '<p><b>' \+ esc\(curl\(nx\.title\)\) \+ '<\/b><\/p>'/);
+  assert.ok(guide(begin()).next && guide(begin()).next.title);
+  // Three steps before a first client open the plan's own sheets. The step for the day she opens is reading: it has no row to tap here.
+  assert.match(mod, /var ids = \[n\.ready, n\.test, n\.soft\]\.filter\(function \(id\) \{ return !!task\(id\) && !\(nx && nx\.id === id\); \}\);/);
+  assert.match(mod, /ids\.map\(function \(id\) \{ return roadRow\(id\); \}\)/); assert.ok(!/roadRow\(n\.tell\)|insRow\(n\.tell\)/.test(mod)); assert.match(mod, /tell && task\(n\.tell\) \?/);
+  assert.match(mod, /bindernextStep\(back, same\)/);
+  assert.match(screens, /soonroad: soonroadStep, bindernext: bindernextStep \}/, 'the screen is drawn again when her plan’s sheet closes');
+  const t0 = guide(begin()).sheet.tasks; [N.ready, N.test, N.soft, N.tell].forEach(id => assert.ok(t0[id] && t0[id].full, id));
+  // Readiness is shown, never demanded: opening is never a graduation requirement. Who says she can open is her state and her board, in Module 38's words.
+  assert.match(N.not, /whether or not you’ve opened/); assert.match(N.road, /not a finish line/); assert.match(mod, /'<p class="bp-m bp-center">' \+ D\.FILE\.ready \+ '<\/p>'/);
+  // Her plan out loud: the first two rows of her hello from Module 43 (who she is, who she helps), what her Binder says she opens with, and two lines of ours.
+  assert.match(mod, /return localRows\(\)\.slice\(0, 2\)\.concat\(svc\.length \?/); assert.match(mod, /, n\.rows\.slice\(1\)\);/);
+  assert.match(mod, /function binderLines\(\) \{ return binderRows\(\)\.map\(function \(r\) \{ return r\[1\]; \}\); \}/);
+  assert.match(mod, /binderRows\(\)\.map\(function \(r\) \{ return scriptRow\(r\[0\], r\[1\]\); \}\)/);
+  assert.match(screens, /cur === 'binder' \? binderLines\(\) :/, 'the challenge practices the same lines');
+  assert.equal(N.rows.length, 3); assert.ok(N.rows[0][1].includes('{svc}')); assert.equal(N.plan.length, 2); assert.equal(N.where.length, 2); assert.equal(N.next.length, 2); assert.equal(N.week.length, 3); assert.ok(N.week[2].includes('{step}'));
+  assert.deepEqual(N.later.map(([n, kind]) => DATA.moduleAt(n)[kind === 'c' ? 1 : 0]), ['Graduation and personal reflection', 'Compare your first video with today’s']);
+  // Where the whole Binder lives is said by the buttons she taps. The lesson has no door of its own out of the lesson.
+  assert.match(N.where[1], /My Business, then My Suite\. Export PDF is there\./); assert.match(screens, /\['suite', '\/images\/location\.jpg', 'My Suite',/);
+  // Asked once, saved once: no tap of the program's own, and no plan write (the count of eleven above stands).
+  assert.ok(!/h\.change\(|h\.G\.|S\(\)\.ans\.[a-z]+ =(?!=)|data-bp="pick|data-bp="copy|data-act=|localStorage|fetch\(|navigator\.share|sendBeacon|XMLHttpRequest|<input|<textarea|<form|<audio|<video|window\.open|mailto:|href=|saveFile/.test(mod));
+  assert.ok(!/'binder[a-z-]*': function \(b\)/.test(screens), 'no tap of its own');
+  assert.equal(Object.keys(DATA.PICKS).length, 66); assert.ok(!Object.keys(DATA.PICKS).some(k => /^(binder|ready|plan|chap)/.test(k)), 'no tap of its own');
+  // Every figure on the screen is a line the Binder wrote. The lesson's own words hold no amount.
+  assert.ok(!/\$\s?\d|\d\s?%/.test(mine), 'no amount and no rate of its own');
+  // Its own words promise nothing, order nothing and call nothing ready, approved or compliant.
+  assert.ok(!/guarantee|cheapest|\bbest\b|recommend|\bmust\b|required|have to|\u2014|percent|%/i.test(said));
+  assert.ok(!/approved|certified|compliant|ready to open|you are ready|you’re ready to|all set|\bscore\b|\bgrade/i.test(said.replace('Nothing here is a grade.', '')));
+  assert.ok(!/facial|peel|botox|filler|laser|inject|treatment/i.test(said), 'no treatment is named by the lesson: what she opens with comes from her plan');
+  // No new look.
+  assert.ok(!/bp-binder|bp-chapter|bp-ready/.test(look));
 });
 
 test('Module 06 is her plan’s own decision about her space: asked once, her words nowhere else', () => {

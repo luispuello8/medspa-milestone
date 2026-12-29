@@ -544,6 +544,10 @@
     soonwho: function (back) { soonwhoStep(back); },
     soonsay: function (back) { soonsayStep(back); },
     soonroad: function (back) { soonroadStep(back); },
+    binderwhere: function (back) { binderwhereStep(back); },
+    binderplan: function (back) { binderplanStep(back); },
+    bindernext: function (back) { bindernextStep(back); },
+    bindersay: function (back) { bindersayStep(back); },
     /* Module 32: the EIN. */
     e1: function (back) { choose('biz', 'Have you set up your business with your state?', 'For example, as an LLC.', D.PICKS.biz, back); },
     sheet: function (back) {
@@ -1025,7 +1029,7 @@
     sheetTimer = w.setInterval(function () {
       if (sheet && sheet.isConnected) return;
       w.clearInterval(sheetTimer);
-      var again = alive() ? { ideas: ideasStep, addr: addrStep, lock: lockStep, regsay: regsayStep, bankask: bankaskStep, insask: insaskStep, tourroad: tourroadStep, landsign: landsignStep, drawroad: drawroadStep, fileroad: fileroadStep, bookask: bookaskStep, bookroad: bookroadStep, payfirst: payfirstStep, payroad: payroadStep, sitesay: sitesayStep, siteroad: siteroadStep, replyroad: replyroadStep, visitroad: visitroadStep, soonroad: soonroadStep }[flow()[idx]] : null;
+      var again = alive() ? { ideas: ideasStep, addr: addrStep, lock: lockStep, regsay: regsayStep, bankask: bankaskStep, insask: insaskStep, tourroad: tourroadStep, landsign: landsignStep, drawroad: drawroadStep, fileroad: fileroadStep, bookask: bookaskStep, bookroad: bookroadStep, payfirst: payfirstStep, payroad: payroadStep, sitesay: sitesayStep, siteroad: siteroadStep, replyroad: replyroadStep, visitroad: visitroadStep, soonroad: soonroadStep, bindernext: bindernextStep }[flow()[idx]] : null;
       if (again) again(false, true);
     }, 300);
   }
@@ -2669,6 +2673,67 @@
       btn('Now say it', 'data-bp="next"'), false, back, same);
   }
 
+  /* ---------- Module 46: her whole plan in one place ----------
+     The plan she presents is My Opening Binder, the one document the app already puts together from her plan. Its
+     chapters, their lines, what is still to add, where each one stands and its closing note are the Binder's own,
+     read word for word: the lesson counts nothing, totals nothing and calls nothing ready. What comes next is her
+     plan's own next step and the plan's own steps before a first client, each opening the plan's own sheet. Her
+     spoken plan is the first two rows of her hello (Module 43), what her Binder says she opens with, and two short
+     lines of ours. The lesson picks nothing, types nothing, saves nothing of its own and writes nothing to her plan. */
+  /* Her Opening Binder, drawn the way My Suite draws it (MMConnected.binder, suite-binder.js). As on My Suite and
+     Today, that call first lets the engine bring her inventory record up to date, so a chapter says here what it
+     says there. */
+  function binderOf() { var ui = w.MMConnected; try { return ui && ui.binder ? ui.binder(H().guide()) : null; } catch (e) { return null; } }
+  function binderPart(m, id) { return m ? (m.parts || []).find(function (x) { return x.id === id; }) || null : null; }
+  /* What her Binder says she opens with, one name each. Nothing when her plan has not said. */
+  function binderWith() {
+    var p = binderPart(binderOf(), 'business'), l = p ? (p.lines || []).find(function (x) { return x.label === 'Opening with'; }) : null;
+    return l ? String(l.value).split('; ').map(function (x) { return curl(x.trim()).replace(/^[A-Z](?![A-Z])/, function (c) { return c.toLowerCase(); }); }).filter(Boolean) : [];
+  }
+  /* Her plan out loud, as rows, [label, line]. */
+  function binderRows() {
+    var n = D.BINDER, svc = binderWith(), said = svc.length > 1 ? svc.slice(0, -1).join(', ') + ' and ' + svc[svc.length - 1] : svc[0];
+    return localRows().slice(0, 2).concat(svc.length ? [[n.rows[0][0], n.rows[0][1].replace('{svc}', function () { return said; })]] : [], n.rows.slice(1));
+  }
+  function binderLines() { return binderRows().map(function (r) { return r[1]; }); }
+  function binderwhereStep(back) {
+    var n = D.BINDER, m = binderOf();
+    page(backBar() + '<h1>Where your plan stands today.</h1><p class="bp-m">' + (m ? n.lead : n.none) + '</p>' +
+      (m ? '<div class="bp-card fl-card"><p class="bp-k">' + esc(curl(m.title)) + '</p>' + (m.parts || []).map(function (p) {
+        return '<div class="bp-ln"><span>' + esc(p.no) + '</span><p><b>' + esc(curl(p.title)) + '</b><small>' + esc(curl(p.state || p.about)) + '</small></p></div>';
+      }).join('') + '</div>' : '') +
+      '<p class="bp-m bp-center">' + n.not + '</p>', btn('Next', 'data-bp="next"'), false, back);
+  }
+  function binderplanStep(back) {
+    var n = D.BINDER, m = binderOf(), parts = n.show.map(function (id) { return binderPart(m, id); }).filter(Boolean);
+    page(backBar() + '<h1>Your plan, in a few lines.</h1><p class="bp-m">' + (parts.length ? n.plan[0] : n.none) + '</p>' +
+      parts.map(function (p) {
+        var open = (p.open || []).map(curl);
+        return '<div class="bp-card fl-card"><h3>' + esc(curl(p.title)) + '</h3>' + (p.lines || []).map(function (l) { return scriptRow(esc(curl(l.label)), curl(l.value)); }).join('') +
+          (open.length ? '<p class="bp-k bp-gap">' + n.plan[1] + '</p>' + todo(open) : '') + '</div>';
+      }).join('') +
+      (m && m.disclaimer ? '<p class="bp-m bp-center">' + esc(curl(m.disclaimer)) + '</p>' : '') +
+      '<div class="bp-card fl-card"><p class="bp-k">' + n.where[0] + '</p><p class="bp-m">' + n.where[1] + '</p></div>',
+      btn('Next', 'data-bp="next"'), false, back);
+  }
+  function bindernextStep(back, same) {
+    var n = D.BINDER, nx = null, tell = stepOf(n.tell);
+    try { nx = H().guide().next || null; } catch (e) { nx = null; }
+    var ids = [n.ready, n.test, n.soft].filter(function (id) { return !!task(id) && !(nx && nx.id === id); });
+    page(backBar() + '<h1>What comes next.</h1><p class="bp-m">' + n.road + '</p>' +
+      (nx && nx.title ? '<div class="bp-card fl-card"><h3>' + n.next[0] + '</h3>' + (task(nx.id) ? insRow(nx.id) : '<p><b>' + esc(curl(nx.title)) + '</b></p>') +
+        '<p class="bp-m bp-gap">' + (nx.why ? esc(curl(nx.why)) + ' ' : '') + n.next[1] + '</p></div>' : '') +
+      (ids.length ? '<div class="bp-card fl-card"><h3>' + n.week[0] + '</h3><p class="bp-m">' + n.week[1] + '</p>' + ids.map(function (id) { return roadRow(id); }).join('') +
+        (tell && task(n.tell) ? '<p class="bp-m bp-gap">' + n.week[2].replace('{step}', function () { return esc(curl(tell.title || '')); }) + '</p>' : '') + '</div>' : '') +
+      '<p class="bp-m bp-center">' + D.FILE.ready + '</p>' +
+      '<div class="bp-card fl-card"><p class="bp-k">Your path uses it here</p>' + n.later.map(pathRow).join('') + '</div>',
+      btn('Next', 'data-bp="next"'), false, back, same);
+  }
+  function bindersayStep(back) {
+    page(backBar() + '<h1>Your plan, out loud.</h1><p class="bp-m">' + D.BINDER.say + '</p>' +
+      '<div class="bp-card fl-card">' + binderRows().map(function (r) { return scriptRow(r[0], r[1]); }).join('') + '</div>', btn('Now present it', 'data-bp="next"'), false, back);
+  }
+
   /* ---------- the confidence challenge: her words, a place to practice, and her own camera ---------- */
   function challengeStep(back) {
     var l = D.LESSONS[cur], title = D.moduleAt(l.n)[1], photo = isPhoto(cur), clips = clipsOf(cur), done = chalDone(cur), name = H().firstName();
@@ -2685,6 +2750,7 @@
       cur === 'land' ? landLines() :
       cur === 'reply' ? replyLines() :
       cur === 'soon' ? soonLines() :
+      cur === 'binder' ? binderLines() :
       cur === 'hooks' ? voLines() :
       clips ? clips.map(function (x, k) { return 'Clip ' + (k + 1) + '. ' + x; }) :
       photo ? [] : (draft || (draft = make())).lines;
