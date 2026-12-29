@@ -5758,3 +5758,46 @@ The founder’s word of December 28 still stands: "after this work on the applic
 **Next.** Phase 6, Prepare to launch: Module 39, Choosing booking software, with its challenge "Create a practice booking page". Modules 26 to 30 wait for Luis’s word on how a program founder picks her services.
 
 **Not to be promoted.** Test only.
+
+## Build 331 · Claude: Module 39 can be played, her booking tool (test site only)
+
+The founder’s word of December 28 still stands: "after this work on the application", with "yeah keep building it". Engine 1.8.63, guide 56, library 20 and plan format 20 are unchanged.
+
+**Why Module 39.** Modules 26 to 30 still wait for a word from Luis (see Builds 323 and 324). Module 39 was named as next by Build 330. It is the first module of Phase 6, "Prepare to launch".
+
+**Module 39, Choosing booking software (`book`).** Its challenge is "Create a practice booking page". A list of booking tools typed into a lesson would be ours to keep true, with prices that go stale. Her plan already has all of it: the decision "Which booking tool will you use?", the tools the guide shows for her role and services, each with its points, its advertised price, the day that price was checked and its link, plus the steps a choice puts on her road and the row Money counts. So the lesson is that decision, shown as it is, the same way Module 13 shows where her email lives.
+
+- **What a booking tool does for you** (`bookjobsStep`, `bookJobs()`). The decision’s own reason, then the jobs her plan’s stack looks for from a booking tool (online booking, card payments, a booking page clients can find), each as the plan has it: an open circle and "Not covered yet", a tick and "Covered by" the product’s name once she has picked, or a tick and "The tool you use today" when her answers say she has one. The last two are the app’s own words for a job (a test ties them to `companion.js`). If she said in Module 07 that easy booking stood out near her, one small card says so in that row’s own words ("You saw it near you"). Nothing to tap.
+- **Which booking tool will you use?** (`bookpickStep`, tap `book-pick`). The plan’s options, in Module 13’s card: name, who it suits, points, the advertised price with "Advertised price, checked November 29. Confirm before you pay." (and "It needs checking again." when the plan says the price is old), the plan’s own link, and one button, "I’ll use this one". Then the plan’s own other answer, "I use something else". "I’m still deciding" moves on and picks nothing.
+- **Before you sign up** (`bookaskStep`). The plan’s own first step, "Start a trial or book a demo": its reason, its four asks as open circles, its how-to line. Under it the plan’s own privacy record, as a row that opens the plan’s own record sheet (Module 38 said her path uses that record here). One line of ours keeps Module 13’s promise: "Sign up with your business email. It keeps your business in one inbox."
+- **Your booking page, on your road** (`bookroadStep`, `bookSteps()`). The steps her choice put on her road, each opening the plan’s own task sheet, then the plan’s booking page step and its email signature step (Modules 12 and 13 said her path comes back to them here). Two steps of her tool are left off on purpose: connecting payments and setting up forms. They belong to Modules 40 and 42, and one line says so. Then what her plan holds now, and where her path uses it (Modules 40 and 42). While she is still deciding, the road shows only the two plan steps and says where a tool’s steps will land.
+- **The challenge** is something she does, like Modules 33 to 35, 37 and 38 (`DOING.book`): start a trial or book a demo (or open the tool she has), add one practice service and book herself on her phone. No camera in the app. It shows in My Content as "Practice booking page · Module 39".
+
+**One plan write: the program’s eleventh.** Her tap on a tool calls the engine’s own `G.choose(plan, knowledge, 'dec:booking', id, today)` through the host, exactly as Modules 06, 10, 13, 31 and 37 do for their decisions. It is the same write the app’s own decision sheet makes, so there is one answer, asked once. The guard test now counts eleven writes and names this one. What the choice then does is the engine’s, unchanged: the decision is made, the tool’s steps appear on her road, her stack names the product, and Money counts its advertised price once.
+
+**Money: what a tap does, for Luis to know.** After her tap the lesson says what Money now counts, in the plan’s own product name and amounts, for example "Money counts $28 a month for GlossGenius Standard, at the advertised price." For the sample founder a tap makes Money count $28 a month (GlossGenius Standard), $49 a month (Square Plus), or $15 a month and $399 to start (Aesthetic Record Essentials). "I use something else" counts nothing until she gives a price in her plan. This is what the same tap does in the app today; the lesson adds no rule and no sum. Tapping another tool replaces the first: it is never counted twice (unit test and walk).
+
+**No price of ours, no tool of ours.** Every tool name, point, price, date and link on the screen is read from her plan. The module’s code and words hold no amount, no link and no tool name (unit test), and the walk checks that every amount she reads is one of her plan’s. The app opens no account, looks nothing up and signs her up for nothing: a link opens the tool’s own site in a new tab, as in the app.
+
+**Three things I saw in the plan and did not change (for Luis and ChatGPT to weigh).**
+1. The card and Money do not say the same number for two tools. GlossGenius reads "Beauty plans from $24 a month" on the card, and Money counts $28 (GlossGenius Standard). Square reads "A free plan, or Plus at $49 a month", and Money counts Plus at $49. The lesson’s line names the product Money counts, so she can see which plan it is. The same gap is in the app’s own decision sheet.
+2. For Aesthetic Record the plan’s stack leaves "A booking page clients can find" open. The lesson shows that as it is ("Not covered yet").
+3. The booking prices were checked on November 29 and 30 and December 1. When the plan flags them as old, each card will add "It needs checking again." by itself. The ask to re-check them is already in the log for ChatGPT.
+
+**A founder who already has a booking tool.** When her answers say she has one, the plan’s decision is settled. The lesson then reads "Your plan says you already have a booking tool. Tap the one it is, or keep going.", shows that job as "The tool you use today", and does not nudge her to pick.
+
+**Nothing else is saved.** No tap of the program’s own (66 pick names, as before, so 76 of the engine’s 96), no typed word.
+
+**No new look.** The cards, the price line and the link are those of Module 13, the rows those of Module 34. No new CSS.
+
+**The order.** `ORDER` is now 01 to 25, then 31 to 39. A phone that had finished Module 38 is offered Module 39 next.
+
+**Two promises this lesson makes.** "Your path uses it here" names Module 40 (card payments: the tool’s "Connect payments" step, which Module 33 also pointed to) and Module 42 (forms and client messages: the tool’s forms step). Whoever builds those modules: please open those plan steps there.
+
+**For ChatGPT (words, pictures).** The words are in `public/companion/program-data.js`: `BOOK`, `DOING.book`, and the lesson entry with its `HOW`, `DONE` and `MADE` lines. Reword in place freely. Keep `{name}`, `{month}` and `{once}` in `BOOK.counts` and `{name}` in `BOOK.covered`. `BOOK.today` and `BOOK.open` are the app’s own words for a job; a test keeps them the same as the app’s, so change them in both places or not at all. Please keep the words free of prices, tool names, rankings and promises, and never "must" or "required": tests hold that. Tool names, points, prices, dates and links are not here: they are the guide’s. The picture is a stand-in from art we already have, chosen by me: the phone and tablet (`hero-message-scene.webp`), which five other lessons also use. If you have one for this lesson, send it through the Shared Hub, 320 px or more each way.
+
+**Files.** Changed: `public/companion/program-data.js`, `program.js`, `public/companion.html` (three cache numbers), `release-manifest.json`, `tests/program-303.test.mjs` (37 tests: Module 39), `tests/browser/program-303.cjs` (a twenty-sixth walk, Z, for Module 39; walk B marks Module 39 done; walk Y now ends with Today offering Module 39).
+
+**Next.** Module 40, POS systems and accepting payments, with its challenge "Practice a checkout experience". Modules 26 to 30 wait for Luis’s word on how a program founder picks her services.
+
+**Not to be promoted.** Test only.

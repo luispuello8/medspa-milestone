@@ -521,6 +521,10 @@
     filewhat: function (back) { filewhatStep(back); },
     filestand: function (back) { filestandStep(back); },
     fileroad: function (back) { fileroadStep(back); },
+    bookjobs: function (back) { bookjobsStep(back); },
+    bookpick: function (back) { bookpickStep(back); },
+    bookask: function (back) { bookaskStep(back); },
+    bookroad: function (back) { bookroadStep(back); },
     /* Module 32: the EIN. */
     e1: function (back) { choose('biz', 'Have you set up your business with your state?', 'For example, as an LLC.', D.PICKS.biz, back); },
     sheet: function (back) {
@@ -1002,7 +1006,7 @@
     sheetTimer = w.setInterval(function () {
       if (sheet && sheet.isConnected) return;
       w.clearInterval(sheetTimer);
-      var again = alive() ? { ideas: ideasStep, addr: addrStep, lock: lockStep, regsay: regsayStep, bankask: bankaskStep, insask: insaskStep, tourroad: tourroadStep, landsign: landsignStep, drawroad: drawroadStep, fileroad: fileroadStep }[flow()[idx]] : null;
+      var again = alive() ? { ideas: ideasStep, addr: addrStep, lock: lockStep, regsay: regsayStep, bankask: bankaskStep, insask: insaskStep, tourroad: tourroadStep, landsign: landsignStep, drawroad: drawroadStep, fileroad: fileroadStep, bookask: bookaskStep, bookroad: bookroadStep }[flow()[idx]] : null;
       if (again) again(false, true);
     }, 300);
   }
@@ -2310,6 +2314,86 @@
       btn('Now go through them', 'data-bp="next"'), false, back, same);
   }
 
+  /* ---------- Module 39: her booking tool ----------
+     Which booking tool she will use is her plan's own decision. Its options, their points, their advertised prices
+     and the day each was checked are read from her plan, in the same words as Module 13 and the app's own decision
+     sheet, and her tap is saved with the engine's own G.choose(): the same write the app's decision sheet makes, so
+     her road gets its steps and Money counts the price, once. What a booking tool does for her is her plan's own
+     stack; what to ask before she pays is the plan's own first step. The lesson writes no price and names no tool
+     of its own. The app opens no account and signs her up for nothing. */
+  function bookDec() { return decisionOf(D.BOOK.id); }
+  function bookDef() { return (H().knowledge.decisions || []).find(function (x) { return x.id === D.BOOK.id; }) || null; }
+  /* What her plan's stack looks for from a booking tool: [{ label, by, today }]. by is the product that covers it, '' while it is open;
+     today is the plan saying the tool she uses today already does it. */
+  function bookJobs() {
+    var g; try { g = H().guide(); } catch (e) { return []; }
+    return (g.stack || []).filter(function (s) { return s.need === D.BOOK.need; }).map(function (s) { return { label: curl(s.label), by: (s.by || []).map(function (b) { return curl(b.name); }).join(' and '), today: s.status === 'today' }; });
+  }
+  /* What she noticed near her in Module 07 that this lesson answers: that row's own line, or ''. */
+  function bookSaw() {
+    var here = function (r) { return !!r && !!r[2] && r[2][0] === D.LESSONS.book.n; }, best = row(D.BEST, S().ans.best);
+    var gap = many('gap').map(function (t) { return row(D.GAP, t); }).filter(here)[0];
+    return gap ? gap[1] : here(best) ? best[1] : '';
+  }
+  /* What Money counts for her booking tool, once she has picked: the product's name, a month, and to start. Read from her plan, never typed here. */
+  function bookCost() {
+    var n = null; try { n = (H().guide().shop.needs || []).find(function (x) { return x.id === D.BOOK.need; }); } catch (e) { n = null; }
+    var c = (n && n.cost) || {};
+    return { name: n ? curl(n.name || '') : '', month: c.monthly > 0 ? c.monthly : 0, once: c.value > 0 ? c.value : 0 };
+  }
+  /* The steps her choice put on her road, in the guide's own order. Payments and forms are left to Modules 40 and 42. */
+  function bookSteps() {
+    var dec = bookDec(), def = bookDef(), c = dec && dec.chosen, opt = c && def ? (def.options || []).find(function (o) { return o.id === c.option; }) : null;
+    var list = !c || !def ? [] : opt ? opt.steps || [] : def.otherSteps || [];
+    return list.filter(function (id) { return D.BOOK.skip.indexOf(id) < 0 && !!task(id); });
+  }
+  function bookjobsStep(back) {
+    var n = D.BOOK, def = bookDef(), jobs = bookJobs(), saw = bookSaw();
+    page(backBar() + '<h1>What a booking tool does for you.</h1><p class="bp-m">' + esc(curl((def && def.why) || '')) + '</p>' +
+      (saw ? '<div class="bp-card fl-card"><p class="bp-k">' + n.saw + '</p><p>' + esc(saw) + '</p></div>' : '') +
+      (jobs.length ? '<div class="bp-card fl-card"><p class="bp-k">' + n.jobs + '</p>' + jobs.map(function (j) {
+        var has = !!j.by || j.today;
+        return '<div class="bp-ln' + (has ? '' : ' is-todo') + '"><span' + (has ? '>✓' : ' aria-hidden="true">') + '</span><p><b>' + esc(j.label) + '</b><small>' + (j.by ? n.covered.replace('{name}', function () { return esc(j.by); }) : j.today ? n.today : n.open) + '</small></p></div>';
+      }).join('') + '</div>' : '') +
+      '<p class="bp-m bp-center">' + n.does + '</p>', btn('Next', 'data-bp="next"'), false, back);
+  }
+  function bookpickStep(back, same) {
+    var h = H(), n = D.BOOK, dec = bookDec(), def = bookDef(), c = dec && dec.chosen, cost = bookCost(), other = !!c && c.option === 'other';
+    if (!dec) return page(backBar() + '<h1>Your plan already has your booking tool.</h1><p class="bp-m">Nothing to pick here. Next, what to ask.</p>', btn('Next', 'data-bp="next"'), false, back, same);
+    var counts = !c || !cost.month || !cost.name ? '' : n.counts[cost.once ? 1 : 0].replace('{month}', function () { return esc(h.money(cost.month)); }).replace('{once}', function () { return esc(h.money(cost.once)); }).replace('{name}', function () { return esc(cost.name); });
+    page(backBar() + '<h1>' + esc(curl(dec.title)) + '</h1><p class="bp-m">' + (c ? 'Your plan says: ' + esc(curl(c.label)) + '. Keep it, or tap another.' : dec.status === 'settled' ? n.have : n.still) + '</p>' +
+      dec.options.map(function (o) {
+        var on = !!c && c.option === o.id;
+        return '<div class="bp-kind fl-card' + (on ? ' is-on' : '') + '" data-kind="' + esc(o.id) + '"><span><b>' + esc(curl(o.label)) + '</b><small>' + esc(curl(o.bestIf || '')) + '</small></span>' +
+          (o.pick && dec.pickWhy ? '<p class="bp-k">' + esc(curl(dec.pickWhy)) + '</p>' : '') + ticks((o.points || []).map(curl)) +
+          (o.price ? '<p class="bp-price"><b>' + esc(o.price) + '</b><small>Advertised price, checked ' + esc(h.fmt(o.priceCheckedOn, 'long')) + '. ' + (o.priceStale ? 'It needs checking again. ' : '') + 'Confirm before you pay.</small></p>' : '<p class="bp-m">Check today’s price on their site.</p>') +
+          (o.link ? '<a class="bp-src" href="' + esc(o.link) + '" target="_blank" rel="noopener">' + esc(curl(o.linkLabel || 'See it')) + '</a>' : '') +
+          '<button type="button" class="bp-ghost" data-bp="book-pick" data-id="' + esc(o.id) + '" aria-pressed="' + on + '">' + (on ? n.pick[1] : n.pick[0]) + '</button></div>';
+      }).join('') +
+      (def && def.otherLabel ? '<div class="bp-kind fl-card' + (other ? ' is-on' : '') + '" data-kind="other"><span><b>' + esc(curl(def.otherLabel)) + '</b></span>' +
+        '<button type="button" class="bp-ghost" data-bp="book-pick" data-id="other" aria-pressed="' + other + '">' + (other ? n.pick[1] : n.pick[0]) + '</button></div>' : '') +
+      (c ? '<p class="bp-m bp-gap" id="bp-book-said">' + n.said + counts + '</p>' : ''),
+      c || dec.status === 'settled' ? btn('Next', 'data-bp="next"') : link('I’m still deciding', 'data-bp="next"'), false, back, same);
+  }
+  function bookaskStep(back, same) {
+    var n = D.BOOK, st = stepOf(n.start) || {}, ask = asks(n.start).map(curl), rec = landRec(n.rec);
+    page(backBar() + '<h1>Before you sign up.</h1><p class="bp-m">' + esc(curl(st.why || '')) + '</p>' +
+      (ask.length ? '<div class="bp-card fl-card"><p class="bp-k">' + n.ask + '</p>' + todo(ask) + (st.how ? '<p class="bp-m bp-gap">' + esc(curl(st.how)) + '</p>' : '') + '</div>' : '') +
+      (rec ? '<div class="bp-card fl-card"><p class="bp-k">' + n.keeps + '</p>' + rec + '</div>' : '') +
+      '<p class="bp-m bp-center">' + n.mail + '</p>',
+      btn('Next', 'data-bp="next"'), false, back, same);
+  }
+  function bookroadStep(back, same) {
+    var n = D.BOOK, dec = bookDec(), c = dec && dec.chosen, mine = bookSteps(), ids = mine.concat([n.page, n.sign].filter(function (id) { return mine.indexOf(id) < 0 && !!task(id); }));
+    var got = bookJobs().filter(function (j) { return !!j.by; }).map(function (j) { return j.label; }), line = c ? n.rest : dec && dec.status !== 'settled' ? n.none : '';
+    page(backBar() + '<h1>Your booking page, on your road.</h1><p class="bp-m">' + n.road + '</p>' +
+      (ids.length ? '<div class="bp-card fl-card"><h3>On your road</h3>' + ids.map(function (id) { return roadRow(id); }).join('') +
+        (line ? '<p class="bp-m bp-gap">' + line + '</p>' : '') + '</div>' : '') +
+      (c ? '<div class="bp-card fl-card"><p class="bp-k">' + n.now + '</p>' + ticks([curl(c.label)].concat(got)) + '</div>' : '') +
+      '<div class="bp-card fl-card"><p class="bp-k">Your path uses it here</p>' + n.later.map(pathRow).join('') + '</div>',
+      btn('Now try it', 'data-bp="next"'), false, back, same);
+  }
+
   /* ---------- the confidence challenge: her words, a place to practice, and her own camera ---------- */
   function challengeStep(back) {
     var l = D.LESSONS[cur], title = D.moduleAt(l.n)[1], photo = isPhoto(cur), clips = clipsOf(cur), done = chalDone(cur), name = H().firstName();
@@ -2561,6 +2645,13 @@
       if (!h.canWrite()) return;
       h.change(function (plan) { return h.G.choose(plan, h.knowledge, D.DRAW.id, id, h.today()); }, true);
       drawbuyStep(false, true);
+    },
+    /* Module 39: her booking tool, kept in her plan's own decision. */
+    'book-pick': function (b) {
+      var h = H(), id = b.dataset.id;
+      if (!h.canWrite()) return;
+      h.change(function (plan) { return h.G.choose(plan, h.knowledge, D.BOOK.id, id, h.today()); }, true);
+      bookpickStep(false, true);
     },
     /* Module 33: her questions for the bank, on her own phone. */
     'copy-bank': function () { copy(bankText(), 'Your questions are copied'); },

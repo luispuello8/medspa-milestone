@@ -16,6 +16,42 @@
   },
   "builds": [
     {
+      "build": 331,
+      "date": "2026-12-29",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Module 39 can be played: her booking tool (test site only)",
+      "review": "founder",
+      "whatsNew": [
+        "Module 39 can be played. It comes right after Module 38, and it opens Phase 6.",
+        "What a booking tool does for you: the three jobs her plan looks for.",
+        "Which booking tool will you use? Her plan’s own tools, with checked prices.",
+        "One tap saves her tool in her plan. Its steps land on her road.",
+        "The lesson says what Money now counts for it, by name.",
+        "Before you sign up: what to ask before she pays.",
+        "Her challenge is a practice booking page."
+      ],
+      "known": [
+        "Test site only. The live app, the website and the sales page demo do not show the program.",
+        "Her tap is saved in her plan’s own decision, the one the app’s decision sheet saves.",
+        "Prices are advertised prices from her plan, with the day each was checked.",
+        "The lesson types no price and names no tool of its own.",
+        "The app opens no account and signs her up for nothing.",
+        "Payments and forms wait for Modules 40 and 42.",
+        "Thirty-four of 47 modules can be played: 01 to 25 and 31 to 39.",
+        "No lesson videos yet."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/ready. On My Path, open Phase 6, then Module 39.",
+        "Read What a booking tool does for you. Is it clear?",
+        "On Which booking tool will you use, tap I’ll use this one on any tool.",
+        "Read the line under the list. Does the Money amount make sense?",
+        "On Your booking page, on your road, tap the first step. Does her plan open?"
+      ]
+    },
+    {
       "build": 330,
       "date": "2026-12-29",
       "by": "Claude",
