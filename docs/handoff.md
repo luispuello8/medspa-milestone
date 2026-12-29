@@ -6281,3 +6281,14 @@ ChatGPT put version C ("Invitation") in the Shared Hub at 7:31 PM (02 Handoffs, 
 **Checked.** 11 new tests. On the test site: a piece request answers 206 with the right `Content-Range`; the whole file still answers 200; the browser walk of the homepage still passes and the video plays.
 
 **Not checked.** A real iPhone. Luis, please tap Watch on yours.
+
+## December 29, 2026 · Claude: the family-time homepage and the video in pieces go to the website
+
+**Approval.** Luis, December 29, 2026: "publish", after the question "Want me to publish the new home page, with Ruby's video and name, to the live website, medspamilestone.com?" The report before it named what is unfinished, Ruby's approval first.
+
+- The files of test Builds 344 and 345, copied from tag `test-build-345` (never a merge of test): `public/luis.html`, `public/luis-files/home.css`, `home.js`, `fit-call.js`, `ruby-video.js`, `ruby-suite.mp4`, `ruby-suite.webm`, `ruby-suite-poster.jpg`, and the tests `home-family-344`, `home-calendar-343`, `media-range-345`.
+- `server/media-range.mjs` is new, and `server/plan-worker.mjs` and the wrangler files got the same small change as on test (applied by the same script, because the test branch's Worker file carries test-only work): the two video files reach the Worker first and are answered in pieces, which iPhones need.
+- The page is ChatGPT's Shared Hub file `Homepage-C-Family-Time.html`, applied as given. The site keeps its top bar, the calendar without Calendly's notice, analytics and its own links.
+- Checked on this branch before the publish: 1,174 unit tests, release and guides checks, a real browser at 375, 1280 and 320 wide (138 checks), a practice deploy.
+- Still open, as reported to Luis: the Starter Kit and the three app days go out by hand; Launch Sprint has no checkout and no written coaching terms; Calendly names the event "15 Minute Meeting"; the video has not been seen on a real iPhone; the green button and kit label from the mockups are not in this version.
+- Not done: the app. It stays at Build 269.
