@@ -16,6 +16,36 @@
   },
   "builds": [
     {
+      "build": 344,
+      "date": "2026-12-29",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "The family-time home page: Ruby’s video, your family story and the fit call",
+      "review": "founder",
+      "whatsNew": [
+        "Your page has the new version from the Shared Hub: Ruby’s 13-second video, \"My first client was my wife\", your note about time with your kids and the first-month page.",
+        "The free call is now a fit call: she tells you what she wants and what is in the way, and you both see if coaching fits. Nothing to prepare.",
+        "Five new questions she can pick, each with the question you would ask back.",
+        "The Starter Kit and the three app days are free after the call, even if she does not join coaching. The kit has its own booking button.",
+        "The 14-day money-back guarantee has its own panel, and a link to it at the top of the coaching part."
+      ],
+      "known": [
+        "Ruby’s video and name are on the test site only. The Shared Hub note says her approval is still needed before the live website.",
+        "The Starter Kit and the three free app days are still sent by hand after each call.",
+        "Launch Sprint has no checkout and no written coaching terms yet. A refund is asked for by email and done by hand.",
+        "Calendly still names the event \"15 Minute Meeting\" and its address ends in 30min.",
+        "The green button and the green kit label Luis liked in the mockups are not in this build."
+      ],
+      "toTest": [
+        "On a phone, open test.medspamilestone.com/luis. Tap Watch on Ruby’s video. It plays 13 seconds with no sound.",
+        "Tap each of the five questions. The card shows a different question back each time.",
+        "Tap Book my free 15-minute call. The calendar opens in the page.",
+        "Tap \"14-day money-back guarantee\" at the top of the coaching part. It jumps to the guarantee."
+      ]
+    },
+    {
       "build": 343,
       "date": "2026-12-29",
       "by": "Claude",

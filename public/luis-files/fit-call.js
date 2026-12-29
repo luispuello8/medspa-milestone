@@ -1,9 +1,9 @@
 // Only shown after a confirmed booking in the embedded Calendly frame.
 function showThankYou() {
-  document.querySelectorAll('.hero, #fit-call, #inside, .kitEnd, .tour, .end, .offer, .answers, [data-book], .note').forEach(el => { el.hidden = true; });
+  document.querySelectorAll('.hero, #fit-call, #ruby, #real-life, #inside, .kitEnd, .tour, .end, .offer, .answers, [data-book], .note').forEach(el => { el.hidden = true; });
   document.getElementById('thanks').hidden = false;
   document.getElementById('preview-label').textContent = 'Before our call';
-  document.getElementById('question').textContent = 'Which question will you bring?';
+  document.getElementById('question').textContent = 'What’s on your mind?';
   document.getElementById('print').hidden = false;
   document.title = 'Your call with Luis | Medspa Milestone';
   document.getElementById('thanks-heading').focus({preventScroll:true});
@@ -40,7 +40,7 @@ function showThankYou() {
       track('fit-unconfigured');
       return;
     }
-    heading.textContent = 'Choose a time with me';
+    heading.textContent = 'Your free 15-minute call';
     slot.hidden = false;
     fallback.hidden = true;
     status.textContent = 'Loading available times from Calendly…';
@@ -55,7 +55,7 @@ function showThankYou() {
         slot.hidden = false;
         status.textContent = '';
         fallback.hidden = true;
-        frame.title = 'Schedule a free 15-minute consultation with Luis';
+        frame.title = 'Schedule a free 15-minute fit call with Luis';
         track('fit-calendar-ready');
       }
       if (name === 'calendly.date_and_time_selected') track('fit-time-selected');
@@ -115,35 +115,42 @@ function showThankYou() {
 (function () {
   const choices = document.getElementById('choices');
   if (!choices) return;
-  const title = document.querySelector('#plan h3');
   const steps = Array.from(document.querySelectorAll('#plan p span'));
   const versions = {
-    rent: [title.textContent, ...steps.map(span => span.textContent)],
-    post: [
-      'This week, make one draft.',
-      'Film your own hands setting up a practice tray. Add one sentence about what you learned today. Save it as a draft.',
-      'Buying lights or talking on camera. Start with a clip you’re comfortable watching back.',
-      'Bring the draft. We’ll work on the first line together and pick a way to share it that feels like you.'
+    "life": [
+        "“What would you want your own business to give you more time for?”",
+        "Maybe it’s picking up your kids from school or being home for dinner. What’s one part of your week you’d love to have back?"
     ],
-    cost: [
-      'This week, price one service.',
-      'Choose one service. List everything you use for one visit, what each item costs per use and how long the whole visit takes.',
-      'Designing a full menu. Mark any unknown costs so you know which quotes to ask for.',
-      'Bring the list and a price you’re considering. We’ll see what’s left after supplies and what that still needs to cover.'
+    "own": [
+        "“What’s one decision you wish you could make for yourself at work?”",
+        "Maybe you’d give a nervous first-time client an extra 15 minutes, choose the products you use or stop booking people back to back. Which choice would make the biggest difference to you?"
+    ],
+    "rent": [
+        "“What would you need to feel safe taking that first step?”",
+        "You might be comfortable seeing clients one Saturday a month while you keep your job. Or even one slow month of rent might feel like too much. Where’s that line for you?"
+    ],
+    "post": [
+        "“Who do you picture seeing your first post?”",
+        "It might be a classmate, a coworker or someone you’d love to have as a client. I’d like to hear what you wish you could tell them about your work."
+    ],
+    "cost": [
+        "“What would you love your business to pay for first?”",
+        "Maybe it’s groceries for the week. Maybe it’s enough to give up one shift at your job. I want to know what earning your own income would change for you."
     ]
-  };
+};
   const coaching = document.getElementById('week-example');
   const examples = {
-    rent: coaching.textContent,
-    cost: 'You bring a facial you’d like to offer. We’ll price the products you use per visit and account for setup and cleanup time. You’ll leave with a draft price and a list of costs to double-check.',
-    post: 'You bring a video you’ve been too nervous to post. We’ll write a first line in your own words and practice a voiceover together. You decide when to share it.'
-  };
+    "life": "You bring your weekly schedule. We’ll mark the time you want to keep for family, map out appointment hours around it and check whether the numbers work. We’ll revisit it at your next check-in.",
+    "own": "We’ll build a sample day around the way you want to care for clients. If you want more time between visits, we’ll see what that changes for your booking settings, prices and take-home pay.",
+    "rent": "We’ll compare the cost of renting by the day with a monthly suite. Then we’ll look at how many visits each option would take and whether they fit around your job.",
+    "post": "You bring one thing you learned in class or at work. We’ll turn it into a short voiceover, practice it together and talk about how it felt at our next check-in. You decide when to share it.",
+    "cost": "You choose a take-home goal. We’ll look at your service price, product costs and monthly expenses, then estimate how many appointments you’d need and compare that with your available hours."
+};
   choices.hidden = false;
   const buttons = choices.querySelectorAll('button');
   buttons.forEach(button => button.addEventListener('click', () => {
     for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
-    const [heading, ...text] = versions[button.dataset.plan];
-    title.textContent = heading;
+    const text = versions[button.dataset.plan];
     coaching.textContent = examples[button.dataset.plan];
     steps.forEach((step, i) => { step.textContent = text[i]; });
     if (matchMedia('(max-width:760px)').matches) {

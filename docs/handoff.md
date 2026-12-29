@@ -6247,3 +6247,25 @@ ChatGPT put version C ("Invitation") in the Shared Hub at 7:31 PM (02 Handoffs, 
 - Files only, from tag `test-build-343`. Nothing else from the test branch.
 - Checked on this branch: 1,155 unit tests, release and guides checks, the blog walk, and the calendar in a real browser on a phone and a computer.
 - Not done: the app. "All" was read as the website. Moving the test builds to the app address needs its own word from Luis.
+
+## Build 344 · Claude: the family-time homepage (Ruby's video, the family story, the fit call)
+
+**Why.** Luis, December 29, 2026, with the Shared Hub file `Homepage-C-Family-Time.html` (Approved Homepage folder, saved 12:44 PM Eastern) and ChatGPT's note: "This is the latest approved Medspa Milestone homepage. It supersedes all previous versions of C. Preserve the design, animations, Ruby's video, family story, discovery call, free Starter Kit, pricing and 14-day money-back guarantee. Integrate it into the website and verify everything before requesting approval to publish." The central message from the same note: "Build a business that makes room for the life you want."
+
+**How it was applied.** The file is one page with everything inside it. It was split into its parts and compared with the last single file (`Medspa-Homepage-C.html`) and with the site: the first style block is the site's `home.css` unchanged, all sixteen old embedded files are byte-identical to the site's, and three files are new (Ruby's video as mp4 and webm, and its poster). Nothing was redrawn or reworded.
+
+- `public/luis.html`: the new body as given. New: `#ruby` (the video and "My first client was my wife"), `#real-life` (the note about time with the kids, the first-month page, "A business that makes room for your life"), five questions (`life`, `own`, `rent`, `post`, `cost`) with "I'd ask you this…", the kit's own booking button, the guarantee panel `#guarantee`, new answers under "Before we talk". New title, description and link-preview words.
+- `public/luis-files/home.css`: the file's three new style blocks, placed before the Build 340 block.
+- `public/luis-files/fit-call.js`, `home.js`: the file's scripts. `public/luis-files/ruby-video.js` is new (the play button; it sat inline in the file).
+- `public/luis-files/ruby-suite.mp4` (1.9 MB, 13 seconds, no sound track), `ruby-suite.webm`, `ruby-suite-poster.jpg`. The video has `preload="none"`, so nothing downloads until she taps.
+
+**What the site keeps on top of the file** (ChatGPT: please keep these in any new package): the Blog · App · Pricing bar `nav.site` and its "Build 340" style block; `&hide_gdpr_banner=1` on the calendar (Build 343); the analytics and build-info scripts; the favicon; the link-preview picture; no `noindex`; site-relative links; "Blog" in the footer; file addresses under `/luis-files/`. Stamps now: `home.css?v=4`, `fit-call.js?v=9`, `home.js?v=3`, `ruby-video.js?v=1`.
+
+**Checked.** New `tests/home-family-344.test.mjs` (8 tests): the offer ($1,200 or 3 payments of $400, 12 check-ins, 47 modules, 12 months of the app, the 14 calendar days, "Booking the free call won't enroll you."), the video and its files, the site's own bar and links, the stamps, the wiring of the five questions in both scripts, no long dashes, every named file present. A real browser at 375, 1280 and 320 wide (138 checks): the video plays on one tap and is 13 seconds, each question shows its own reply and coaching example, the kit examples and the full-page reader work, the guarantee link jumps, all seven booking buttons open the calendar in the page with no cookie notice, the thank-you hides the new sections too, no page errors, no missing files, nothing called outside the site but Calendly.
+
+**Unfinished, flagged for Luis** (the note asked for this list):
+1. **Ruby.** The note says: "We still need her recorded testimonial and approval." Her video and name are on the test site only until Luis says yes to the website.
+2. **Starter Kit delivery and the three app days.** Both are still sent by hand after a call. Nothing checks attendance.
+3. **Payment.** Launch Sprint has no checkout and no written coaching terms; the Terms page covers the app only. The refund is asked for by email and done by hand.
+4. **Calendly.** The event is still named "15 Minute Meeting" and its address ends in `30min`. One real test booking by Luis is still open (the confirmation email and the meeting link).
+5. **Not in this build.** Luis liked a green booking button and a green label for the kit in mockups the same day. The new file has neither; they wait for his word.

@@ -17,7 +17,8 @@ test('the direct link on the page stays the plain public address of the event', 
 });
 
 test('the homepage asks for the new calendar script, so no phone keeps the old one', () => {
-  assert.match(read('public/luis.html'), /<script src="\/luis-files\/fit-call\.js\?v=8" defer><\/script>/);
+  // Build 344 changed the script again (new questions), so the stamp is 9 or higher.
+  assert.match(read('public/luis.html'), /<script src="\/luis-files\/fit-call\.js\?v=(?:9|[1-9]\d+)" defer><\/script>/);
 });
 
 test('the privacy page still says the calendar is Calendly’s', () => {
