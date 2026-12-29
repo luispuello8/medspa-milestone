@@ -4670,3 +4670,15 @@ Nothing else in the body changed. No code changed. Engine 1.8.57, guide 52, plan
   5. Sprint payment (in full, or three payments of $400) has no checkout, and the coaching terms are not written down yet.
 - Small notes for ChatGPT’s words: the pricing page’s "See the 90-day plan" still lists the old four steps. The link-preview picture is a .webp, which some apps do not show. The Calendly event is named "15 Minute Meeting" and its address ends in `30min`.
 - Preview for Luis: Build 310 on the test site, `/luis`. The website was not deployed.
+
+
+## December 28, 2026 · Claude: ChatGPT’s version C applied as the homepage (not published)
+
+ChatGPT put version C ("Invitation") in the Shared Hub at 7:31 PM (02 Handoffs, `Medspa-Homepage-C-Claude.zip`) and updated the START HERE note. The founder: "implement Version C as our main homepage. All the files and instructions are there. No redesign needed."
+
+- Applied `from-A-only.patch` on top of the earlier release, on branch `claude/homepage-c-approved` (from `claude/homepage-founder-led`). It changes the first screen only: `public/luis.html`, `public/luis-files/home.css`, `public/luis-files/home.js`.
+- Cross-check: `homepage.patch` on clean master (19853f3) gives the same files, one for one. The only difference between the two routes is this log.
+- This replaces Claude’s own rebuild of version C (branch `claude/homepage-c`, Build 311 on test), made from a screenshot before the file arrived. Its two extras are not in ChatGPT’s version and are not carried over: the Blog and The app links in the header, and the calendar as a pop-out dialog. They stay on that branch in case the founder asks for them.
+- Checked: the page’s words are the same as `Medspa-Homepage-C.html`, line for line. 1,134 unit tests, release, parts and guides checks. The browser walk at 320, 375, 390, 768 and 1440 px, 46 checks each. At 390 the real Calendly calendar loaded inside the page ("15 Minute Meeting", 15 min). No appointment was made.
+- Still missing before the page’s promises are true: the same five items as in the entry above (PDF delivery, the three-day pass, the modules on the app address, the Sprint’s printed checklist and templates, Sprint checkout and written coaching terms).
+- Preview for Luis: Build 312 on the test site, `/luis`. The website was not deployed.
