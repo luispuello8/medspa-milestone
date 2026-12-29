@@ -16,6 +16,30 @@
   },
   "builds": [
     {
+      "build": 343,
+      "date": "2026-12-29",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "The calendar without Calendly’s cookie notice, and Blogs 009 and 010 open now",
+      "review": "founder",
+      "whatsNew": [
+        "On your page, the booking calendar no longer shows Calendly’s cookie notice. On a phone it covered the days.",
+        "Blog 009, LLC, EIN, Bank Account: Which Comes First?, is open now.",
+        "Blog 010, How Many Services Should Be on Your First Menu?, is open now."
+      ],
+      "known": [
+        "The privacy page already says the calendar is Calendly’s and that what she types there goes to Calendly.",
+        "Blog 009 names the IRS online EIN pause, December 29 to January 4. After January 4 that line is old and comes out.",
+        "No hero photos yet."
+      ],
+      "toTest": [
+        "On a phone, open test.medspamilestone.com/luis and tap Book my free 15-minute call. The days show with nothing on top.",
+        "Open test.medspamilestone.com/guides. Blogs 010 and 009 are at the top."
+      ]
+    },
+    {
       "build": 342,
       "date": "2026-12-29",
       "by": "Claude",

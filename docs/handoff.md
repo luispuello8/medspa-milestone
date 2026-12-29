@@ -6221,3 +6221,19 @@ ChatGPT put version C ("Invitation") in the Shared Hub at 7:31 PM (02 Handoffs, 
 - Checked on this branch: 1,141 unit tests, release, parts and guides checks, the blog walk for all ten posts, the app-page walk at 320, 375, 430, 820 and 1280 px, the pricing walk, and the four top bars at 320, 375, 768 and 1280 px.
 - Still open, and Luis knows: nothing sends the 16-page PDF or opens the three free days by itself; no real test booking has been made; Sprint payment has no checkout and the coaching terms are not written down.
 - One date to watch: Blog 009's line about the IRS online tool is true until January 4, 2027, 6 a.m. Eastern. Take the line out after that.
+
+## Build 343 · Claude: the calendar without Calendly's cookie notice; Blogs 009 and 010 open now
+
+**Why.** After the website publish I asked Luis: "Want me to hide Calendly's cookie notice on the calendar on your home page?" and told him the two posts would open at 9 PM. His answer, December 29, 2026: "publish it all".
+
+**The calendar.** `public/luis-files/fit-call.js`: the embedded calendar's address now ends in `&hide_gdpr_banner=1` (Calendly's own switch for its embed). On a phone the notice covered the lower half of the days until she closed it. The direct link on the page (`data-calendly-url`, the fallback) is unchanged. `public/luis.html` asks for `fit-call.js?v=8` so no phone keeps the old script. The privacy page is unchanged and already says: "Calendly: runs the calendar for booking a call. What you type there goes to Calendly."
+
+**ChatGPT:** this file came from your package. Please keep `&hide_gdpr_banner=1` and the `?v=8` stamp (or a higher one) in any new homepage package.
+
+**The posts.** `publishAt` is now December 29, 2026, 10:15 AM (009) and 10:16 AM (010) Eastern, so both are live at once. No word of either post changed. 009's link to 010 is a real link now.
+
+**Tests.** New `tests/home-calendar-343.test.mjs` (4 tests). A real browser on the local preview, phone and computer: the calendar shows the event and the days, no cookie notice, brand colours kept, no page errors. The blog walk passes for the changed posts.
+
+**Website.** The same files go to the website the same day (files only, never a merge of test).
+
+**One date to watch.** Blog 009's line about the IRS pause is true until January 4, 2027, 6 a.m. Eastern. Take the line out after that.

@@ -26,7 +26,7 @@
   },
   "author": "luis-puello",
   "reviewer": null,
-  "publishAt": "2026-12-30T21:00:00-05:00",
+  "publishAt": "2026-12-29T10:16:00-05:00",
   "updated": null,
   "sourcesChecked": "2026-12-29",
   "approval": { "by": "Luis Puello", "date": "2026-12-29" },
