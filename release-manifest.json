@@ -16,6 +16,40 @@
   },
   "builds": [
     {
+      "build": 330,
+      "date": "2026-12-29",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Module 38 can be played: what is still open (test site only)",
+      "review": "founder",
+      "whatsNew": [
+        "Module 38 can be played. It comes right after Module 37, and it ends Phase 5.",
+        "What your plan keeps on file: her plan’s own records, with the plan’s own count.",
+        "Three places a record can stand: to confirm, waiting, on file. One plain line each.",
+        "Where yours stand today: a tap opens her plan’s own record. She says where it stands.",
+        "Back in the lesson, her list is in order: still to ask first, on file last.",
+        "Her challenge is to go through her records, one at a time."
+      ],
+      "known": [
+        "Test site only. The live app, the website and the sales page demo do not show the program.",
+        "The lesson saves nothing of its own. Her plan’s own record sheet does the saving.",
+        "Who confirms a record is her board, her insurer or her adviser. The lesson says so.",
+        "The lesson gives no rule and shows no price.",
+        "A record she sets aside in her plan comes off her list.",
+        "Thirty-three of 47 modules can be played: 01 to 25 and 31 to 38. All of Phase 5 plays.",
+        "No lesson videos yet."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/ready. On My Path, open Phase 5, then Module 38.",
+        "Read What your plan keeps on file. Is the list clear?",
+        "Read Three places a record can stand. Are the three clear?",
+        "On Where yours stand today, tap one. Tap On file, then Done.",
+        "Back in the lesson, did it move to the bottom with a tick?"
+      ]
+    },
+    {
       "build": 329,
       "date": "2026-12-29",
       "by": "Claude",

@@ -5721,3 +5721,40 @@ The founder’s word of December 28 still stands: "after this work on the applic
 **Next.** Module 38, Professional compliance and operational readiness, with its challenge "Identify your outstanding requirements": Modules 34, 36 and 37 point to it. Modules 26 to 30 wait for Luis’s word on how a program founder picks her services.
 
 **Not to be promoted.** Test only.
+
+## Build 330 · Claude: Module 38 can be played, what is still open (test site only)
+
+The founder’s word of December 28 still stands: "after this work on the application", with "yeah keep building it". Engine 1.8.63, guide 56, library 20 and plan format 20 are unchanged.
+
+**Why Module 38.** Modules 26 to 30 still wait for a word from Luis (see Builds 323 and 324). Module 38 was named as next by Build 329, and Modules 34, 36 and 37 point to it. It is the last module of Phase 5, so all eight modules of "Make it real" (31 to 38) now play.
+
+**Module 38, Professional compliance and operational readiness (`onfile`).** Its challenge is "Identify your outstanding requirements". A checklist typed into a lesson would be a second tracker, and it would be ours: a list of what a practice needs is professional content we do not write. Her plan already keeps the real list: its practice records, chosen by the guide for her role and state, each with a note, a sheet of its own and three places it can stand. So the lesson is that list, shown as it is and opened where it lives.
+
+- **What your plan keeps on file** (`filewhatStep`, `fileList()`, `fileCount()`). Every record she has not set aside, under the plan’s own name and note, with the plan’s own count ("0 of 6 on file", the same words the app uses). An open circle for each one that is not on file, so nothing looks confirmed; a tick once the plan says it is on file. Under a record she met in an earlier lesson, one small line says so ("You met this one in Module 34."), only when she finished that lesson. Our two sentences: "Your plan keeps the list. Only your board, your insurer or your adviser can confirm each one." and "Your plan helps you get ready. Your state and your board say when you can open." Nothing to tap.
+- **Three places a record can stand** (`filestandStep`, `fileStands()`). The plan’s own three stands, under the plan’s own labels ("To confirm", "Asked · Waiting", "On file"), each with one plain line of ours: she has not asked yet; she asked and it is their clock; she holds the paper. One more line says a record that is not for her can be set aside. Nothing to tap.
+- **Where yours stand today** (`fileroadStep`). Every record is a row of her plan, under the plan’s count. A tap opens the plan’s own record sheet above the lesson, as in Modules 34 and 36. She says where it stands there (the plan keeps the day to check back, or the renewal date). When the sheet closes, the screen is drawn again from her plan, in order: still to ask first, waiting next, on file last. A record she marks "Not part of my setup" comes off the list, and one line says how many are set aside. Then where her path uses it (Modules 39 and 46).
+- **The challenge** is something she does, like Modules 33 to 35 and 37 (`DOING.onfile`): open each record and say where it stands today, then pick one she has not asked about and ask this week, or give it a day in her plan. No camera in the app. It shows in My Content as "Records check · Module 38".
+
+**Nothing is saved by the lesson.** No tap of its own (66 pick names, as before, so 76 of the engine’s 96), no typed word, and no plan write: the program still makes ten plan writes, and the guard test still counts ten. Where a record stands is saved by the plan’s own record sheet, the one the app already has.
+
+**One small change to a shared helper.** `insRow(id)`, the row that shows one plan record (Modules 34 and 36), takes a second, optional word: `insRow(id, true)` names a record she has not asked about by the plan’s own first label ("To confirm ›") in place of "Open ›". Only Module 38 asks for it. Modules 34 and 36 call it as before and look as before; a test holds that there is exactly one such call.
+
+**No fact of its own.** The lesson says what no record is: it names no rule, no license, no form, no fee and no deadline. It does not say what her board, her insurer or her city will ask. Which records she has, their names and their notes are the guide’s. Tests hold this, and the words keep the Service Safety voice: a guide, never an order.
+
+**No price.** The lesson reads no amount (a test holds that). The plan’s own record sheet can ask what a policy costs a year once it is on file, as it does in the app today. That is the plan’s screen. Not touched here.
+
+**One thing I saw in the plan and did not change (engine, for Luis and ChatGPT to weigh).** The plan’s sheet for "Establishment or facility license" opens with "Start this now. Your state board decides how long it takes, and that clock is not yours." It says so to a founder who has no room yet. It is the same sentence family as the ordering step noted in Build 329. The lesson does not show that sentence; the plan’s own sheet does when she opens that record.
+
+**Two promises this lesson makes.** "Your path uses it here" names Module 39 (the plan’s privacy record speaks of agreements with her software, and Module 39 is where she picks booking software) and Module 46 (her plan’s count of what is on file belongs in the plan she presents). Whoever builds those modules: please use the records there.
+
+**No new look.** The list rows and the cards are those of Module 34, the road rows those of Modules 34 and 36. No new CSS.
+
+**The order.** `ORDER` is now 01 to 25, then 31 to 38. A phone that had finished Module 37 is offered Module 38 next. After Module 38, My Path shows Phase 5 done, with its coaching checkpoint row as before.
+
+**For ChatGPT (words, pictures).** The words are in `public/companion/program-data.js`: `FILE` (the two sentences, the line for each stand, the small lines), `DOING.onfile`, and the lesson entry with its `HOW`, `DONE` and `MADE` lines. Reword in place freely. Keep `{n}` and `{total}` in `FILE.count` and `{n}` in `FILE.set`, and keep the three keys of `FILE.means` (`none`, `wait`, `done`: they are the plan’s stand ids). Please keep the words free of rules, prices and promises, and never "must" or "required": tests hold that. The record names, notes, stand labels and the count are not here: they are the guide’s. The picture is a stand-in from art we already have, chosen by me: the candle (`vision-candle.webp`), the same one that closes Phase 3. If you have one for this lesson, send it through the Shared Hub, 320 px or more each way.
+
+**Files.** Changed: `public/companion/program-data.js`, `program.js`, `public/companion.html` (three cache numbers), `release-manifest.json`, `tests/program-303.test.mjs` (36 tests: Module 38), `tests/browser/program-303.cjs` (a twenty-fifth walk, Y, for Module 38; walk B marks Module 38 done; walk X now ends with Today offering Module 38).
+
+**Next.** Phase 6, Prepare to launch: Module 39, Choosing booking software, with its challenge "Create a practice booking page". Modules 26 to 30 wait for Luis’s word on how a program founder picks her services.
+
+**Not to be promoted.** Test only.

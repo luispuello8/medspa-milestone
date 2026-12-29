@@ -518,6 +518,9 @@
     drawlist: function (back) { drawlistStep(back); },
     drawbuy: function (back) { drawbuyStep(back); },
     drawroad: function (back) { drawroadStep(back); },
+    filewhat: function (back) { filewhatStep(back); },
+    filestand: function (back) { filestandStep(back); },
+    fileroad: function (back) { fileroadStep(back); },
     /* Module 32: the EIN. */
     e1: function (back) { choose('biz', 'Have you set up your business with your state?', 'For example, as an LLC.', D.PICKS.biz, back); },
     sheet: function (back) {
@@ -999,7 +1002,7 @@
     sheetTimer = w.setInterval(function () {
       if (sheet && sheet.isConnected) return;
       w.clearInterval(sheetTimer);
-      var again = alive() ? { ideas: ideasStep, addr: addrStep, lock: lockStep, regsay: regsayStep, bankask: bankaskStep, insask: insaskStep, tourroad: tourroadStep, landsign: landsignStep, drawroad: drawroadStep }[flow()[idx]] : null;
+      var again = alive() ? { ideas: ideasStep, addr: addrStep, lock: lockStep, regsay: regsayStep, bankask: bankaskStep, insask: insaskStep, tourroad: tourroadStep, landsign: landsignStep, drawroad: drawroadStep, fileroad: fileroadStep }[flow()[idx]] : null;
       if (again) again(false, true);
     }, 300);
   }
@@ -2050,10 +2053,11 @@
   }
   function insRows() { return [['Your request', insHello()]].concat(insAsks().map(function (x, k) { return [k ? 'And' : 'You ask', x]; }), [['Your last line', D.INS.bye + '.']]); }
   function insText() { var name = H().firstName(); return insHello() + '\n\n' + insAsks().join('\n') + '\n\n' + D.INS.bye + (name ? ',\n' + name : '.'); }
-  /* One of her plan's insurance records, as a row: where it stands in the plan's own words, and open to tap. */
-  function insRow(id) {
+  /* One of her plan's records, as a row: where it stands in the plan's own words, and open to tap. named: before she
+     has asked, the row shows the plan's own first label, not the word Open (Module 38). */
+  function insRow(id, named) {
     var t = task(id), can = planCan(id), lab = function (k) { var s = ((t && t.stand) || []).find(function (x) { return x.id === k; }); return s ? curl(s.label) : ''; };
-    var at = !t ? '' : t.state === 'done' ? '✓ ' + (lab('done') || 'Done') : t.state === 'waiting' && lab('wait') ? lab('wait') + (can ? ' ›' : '') : can ? 'Open ›' : 'On your road';
+    var at = !t ? '' : t.state === 'done' ? '✓ ' + (lab('done') || 'Done') : t.state === 'waiting' && lab('wait') ? lab('wait') + (can ? ' ›' : '') : named && lab('none') ? lab('none') + (can ? ' ›' : '') : can ? 'Open ›' : 'On your road';
     var inner = '<b>' + esc(curl(t ? t.title : '')) + '</b><span>' + esc(at) + '</span>';
     return can ? '<button type="button" class="bp-idea" data-bp="plan-step" data-id="' + esc(id) + '">' + inner + '</button>' : '<div class="bp-idea">' + inner + '</div>';
   }
@@ -2253,6 +2257,57 @@
       (c || line ? '<div class="bp-card fl-card"><p class="bp-k">' + n.now + '</p>' + ticks((c ? [curl(c.label)] : []).concat(line ? [line] : [])) + '</div>' : '') +
       '<div class="bp-card fl-card"><p class="bp-k">Your path uses it here</p>' + n.later.map(pathRow).join('') + '</div>',
       btn('Now draw it', 'data-bp="next"'), false, back, same);
+  }
+
+  /* ---------- Module 38: what is still open ----------
+     Her plan's own practice records, read as they are: the plan's name and note for each, where each one stands, and
+     the plan's own count. She says where a record stands in the plan's own sheet, opened from her road, and the
+     screen is drawn again from her plan when it closes. The lesson asks nothing twice, saves nothing of its own,
+     links nowhere and reads no amount. Who confirms a record is her board, her insurer or her adviser: never us. */
+  /* Her plan's records that are hers to keep, in the plan's order: [{ id, title, note, at }]. at is the plan's own stand id. */
+  function fileList() {
+    var g; try { g = H().guide(); } catch (e) { return []; }
+    return (g.comply || []).filter(function (c) { var t = task(c.id); return !!t && !t.skipped && c.status !== 'na'; }).map(function (c) {
+      var t = task(c.id); return { id: c.id, title: curl(c.title), note: curl(c.note), at: t.state === 'done' ? 'done' : t.state === 'waiting' ? 'wait' : 'none' };
+    });
+  }
+  /* The plan's own count, in the app's own words: how many are on file, of how many. */
+  function fileCount() {
+    var s; try { s = H().guide().complySummary || {}; } catch (e) { s = {}; }
+    return D.FILE.count.replace('{n}', s.onFile || 0).replace('{total}', s.total || 0);
+  }
+  /* How many records she set aside in her plan as not part of her setup. */
+  function fileAside() { try { return (H().guide().comply || []).filter(function (c) { return c.status === 'na'; }).length; } catch (e) { return 0; } }
+  /* The plan's own stands, under the plan's own labels, from the first record on her list: [{ id, label }]. */
+  function fileStands() {
+    var t = task((fileList()[0] || {}).id);
+    return ((t && t.stand) || []).filter(function (s) { return !!s && !!s.label && !!D.FILE.means[s.id]; }).map(function (s) { return { id: s.id, label: curl(s.label) }; });
+  }
+  function filewhatStep(back) {
+    var n = D.FILE, list = fileList(), done = S().done;
+    page(backBar() + '<h1>What your plan keeps on file.</h1><p class="bp-m">' + n.lead + '</p>' +
+      (list.length ? '<div class="bp-card fl-card"><p class="bp-k">' + esc(fileCount()) + '</p>' + list.map(function (x) {
+        var f = n.from[x.id], was = f && done.indexOf(f[0]) >= 0 ? f[1] : '', on = x.at === 'done';
+        return '<div class="bp-ln' + (on ? '' : ' is-todo') + '"><span' + (on ? '>✓' : ' aria-hidden="true">') + '</span><p><b>' + esc(x.title) + '</b><small>' + esc(x.note) + '</small>' + (was ? '<small>' + was + '</small>' : '') + '</p></div>';
+      }).join('') + '</div>' : '<div class="bp-card fl-card"><p class="bp-m">' + n.none + '</p></div>') +
+      '<p class="bp-m bp-center">' + n.ready + '</p>', btn('Next', 'data-bp="next"'), false, back);
+  }
+  function filestandStep(back) {
+    var n = D.FILE, st = fileStands();
+    page(backBar() + '<h1>' + (st.length === 3 ? 'Three places a record can stand.' : 'Where a record can stand.') + '</h1><p class="bp-m">' + (st.length ? n.three : n.none) + '</p>' +
+      st.map(function (s) { return '<div class="bp-card fl-card"><p class="bp-k">' + esc(s.label) + '</p><p>' + n.means[s.id] + '</p></div>'; }).join('') +
+      '<p class="bp-m bp-center">' + n.aside + '</p>', btn('Next', 'data-bp="next"'), false, back);
+  }
+  function fileroadStep(back, same) {
+    var n = D.FILE, list = fileList(), rank = { none: 0, wait: 1, done: 2 }, aside = fileAside();
+    var rows = list.map(function (x, k) { return [x, k]; }).sort(function (a, b) { return rank[a[0].at] - rank[b[0].at] || a[1] - b[1]; }).map(function (r) { return r[0]; });
+    var all = list.length > 0 && list.every(function (x) { return x.at === 'done'; });
+    page(backBar() + '<h1>Where yours stand today.</h1><p class="bp-m">' + (list.length ? n.road : n.none) + '</p>' +
+      (list.length ? '<div class="bp-card fl-card"><p class="bp-k">' + esc(fileCount()) + '</p>' + rows.map(function (x) { return insRow(x.id, true); }).join('') +
+        (all ? '<p class="bp-m bp-gap">' + n.all + '</p>' : '') + '</div>' : '') +
+      (aside ? '<p class="bp-m bp-center">' + n.set[aside > 1 ? 1 : 0].replace('{n}', aside) + '</p>' : '') +
+      '<div class="bp-card fl-card"><p class="bp-k">Your path uses it here</p>' + n.later.map(pathRow).join('') + '</div>',
+      btn('Now go through them', 'data-bp="next"'), false, back, same);
   }
 
   /* ---------- the confidence challenge: her words, a place to practice, and her own camera ---------- */
