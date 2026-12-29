@@ -5479,3 +5479,42 @@ The founder’s word of December 28 still stands: "after this work on the applic
 **Next.** Module 26, Building a service menu, with its challenge "Describe your proposed signature service". It is where a program founder would first pick her services, so it touches her plan: worth a word with Luis before it is built. Two fears of Module 03 still point ahead: "Say my price out loud" at Module 28 and "Leave my job" at Module 30. Promises waiting: Module 29 uses the brand’s answer (Build 322) and builds her budget from a plan where this item already waits; Module 45 uses her posting week (Build 321).
 
 **Not to be promoted.** Test only.
+
+## Build 324 · Claude: Module 31 can be played, who helps her register and her questions (test site only)
+
+The founder’s word of December 28 still stands: "after this work on the application", with "yeah keep building it". Engine 1.8.63, guide 56, library 20 and plan format 20 are unchanged.
+
+**Why Module 31, and not 26.** Module 26 (Building a service menu) is where a program founder would first pick her services, so it waits for a word from Luis (see Build 323). Modules 27 to 30 build on her services and her money, so they wait with it. Module 31 stands alone, next to Module 32, which already plays.
+
+**Module 31, Business structures and registration (`reg`).** Its challenge is "Explain what you’ve researched". One earlier line had already said the path comes back here: Module 11 tells her that her business name is used in Module 31. A page that explains the kinds of company is something a search gives her, and it would be ours to get right. Her plan already holds the better answer: she does not pick alone. So the lesson is her plan’s own question, her own questions, and where her state files it.
+
+- **Who will help you set up the business?** (`reghelpStep`). The plan’s own decision `dec:biz-help`: its title, its reason, its options ("A health-care attorney", "An accountant"), what each is best for, its points, the one her plan leans to and why, and "I’m handling it myself". All read from her plan. Nothing is picked for her. "I’m still deciding" moves on and chooses nothing.
+- **What will you ask?** (`regqsStep`). Eight questions in her own voice (`REG.asks`). She taps up to three. The first four are what the plan’s own message to an adviser asks. When she handles it herself, the three about a fee are not offered, and one she had picked is let go.
+- **What you’ve researched, ready to say** (`regsayStep`, `regRows()`). Her lines: what she is doing (with her business name), who helps her, what she learned, her questions, her last line. Then "Where it gets filed", "The name you’d register", "On your road" and where her path uses it (Modules 32 and 33).
+- **The challenge** is the usual private one, like Module 01: her lines to practice (`regLines()`), on camera or voice only, with her own phone.
+
+**One write, of a kind the program already makes.** Her tap on who helps is saved with the engine’s own `G.choose()` on the plan’s own decision, the same write the app’s decision sheet makes and the same kind Modules 06, 10 and 13 make. So she is asked once, and "Book a first call" lands on her road once. Her money totals stay as they were (a test holds that); handling it herself puts no call on her road; she can change her mind. The guard test that counts every plan write in the program moved from eight to nine on purpose, with a line for this one.
+
+**Every sentence about registering is her plan’s.** "Where it gets filed" shows the plan’s own step "Register the business": how it is filed, why it matters, the wait, and the link her plan gives that step (her state’s own page when her plan knows her state, else "Find your state’s site"). The name card shows the plan’s own line about her name. Her line "The right structure depends on my license and my state." is the plan’s reason for the decision, in her voice; a test holds the two together. No kind of company is named anywhere in the program words or the screens (a test holds that), nothing is priced, and no web address is written in the screens.
+
+**On your road.** The plan’s own steps, as in Module 13: "Book a first call" (when she picked an adviser) and "Register the business". A tap opens the plan’s own sheet above the lesson. Finished there, it is finished here. No second list.
+
+**For ChatGPT (research), one thing I noticed and did not change.** For Massachusetts the plan’s link for registering is labelled "Start an LLC in Massachusetts". The decision beside it says the right structure depends on her license and her state, and the sample founder is a nurse practitioner. The lesson shows the label as her plan gives it. A label that names no kind of company may fit better; that is yours to decide.
+
+**Module 32 is as it was.** It still asks "Have you set up your business with your state?" (`biz`). Module 31 does not ask it and does not read it.
+
+**Held to the rules.** Nothing is typed, nothing is sent, no recording by the app. No "must", no "required", no em dashes. Straight apostrophes in the plan’s words are shown curled, nothing else is changed in them.
+
+**Saved data.** Three new tapped picks, all positions in `REG.asks`: `aq1` to `aq3`. The list may only grow at the end. Who helps her is not kept in her program: it lives in her plan’s decision. No typed words, no new field type.
+
+**No new look.** The cards are those of Module 13, the lines the script rows of Module 20, the steps those of Module 13.
+
+**The order.** `ORDER` is now 01 to 25, then 31, then 32. A phone that had finished Module 25 is offered Module 31 next.
+
+**For ChatGPT (words and pictures).** The words are in `public/companion/program-data.js`: `REG` (the eight questions, her lines, the two small lines after her tap), and the lesson entry with its `HOW`, `DONE` and `MADE` lines. Reword in place freely. Keep `REG.asks` in order (her plan keeps the position), keep the true or false beside each question, keep `{who}` and `{step}`, and keep `REG.learned` saying what the plan’s reason says. The words about who can help and about registering are not here: they are the plan’s own decision and steps. The opening picture is `ember/welcome-staircase.webp`, also used by Modules 09 and 15: if you have one for this lesson, send it through the Shared Hub.
+
+**Files.** Changed: `public/companion/program-data.js`, `program.js`, `public/companion.html` (three cache numbers), `release-manifest.json`, `tests/program-303.test.mjs` (29 tests), `tests/browser/program-303.cjs` (a nineteenth walk, S, for Module 31; walk R now expects Module 31 after Module 25).
+
+**Next.** Module 33, Banking and bookkeeping, with its challenge "Establish a financial organization routine": the plan’s own step "Open a business bank account" is there to build on. Modules 26 to 30 wait for Luis’s word on how a program founder picks her services.
+
+**Not to be promoted.** Test only.

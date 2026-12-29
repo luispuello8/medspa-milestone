@@ -9,6 +9,8 @@
 // and her web address is saved once, by the app's own web address sheet. Nothing is looked up for her.
 // Build 309 adds Modules 13 and 14: where her email lives is her plan's own decision with her plan's own prices,
 // no password is ever asked for, and her kit and first design are made from the colors already in her plan.
+// Build 324 adds Module 31: who helps her set up the business (her plan's own decision, saved once with the engine's
+// own G.choose()), her questions, and where her state files it, in her plan's own words.
 // Build 323 adds Module 25: what can wait, from her plan's own list or from the library's facial room, and her own
 // reason for waiting. It reads her plan and changes nothing in it.
 // Build 322 adds Module 24: what her brands ask before a first order, in the research library's own words, and one
@@ -83,8 +85,8 @@ test('her starting point is the ten areas, and three of them can come from her p
 });
 
 test('every module that can be played has all its screens, and hands her something finished', () => {
-  assert.deepEqual(DATA.ORDER, ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'use', 'reps', 'gear', 'ein']);
-  assert.deepEqual(DATA.PLAY, {1: 'intro', 2: 'why', 3: 'self', 4: 'time', 5: 'lic', 6: 'model', 7: 'market', 8: 'client', 9: 'story', 10: 'board', 11: 'name', 12: 'web', 13: 'inbox', 14: 'kit', 15: 'social', 16: 'pillars', 17: 'light', 18: 'teach', 19: 'reel', 20: 'hooks', 21: 'talk', 22: 'week', 23: 'use', 24: 'reps', 25: 'gear', 32: 'ein'});
+  assert.deepEqual(DATA.ORDER, ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'use', 'reps', 'gear', 'reg', 'ein']);
+  assert.deepEqual(DATA.PLAY, {1: 'intro', 2: 'why', 3: 'self', 4: 'time', 5: 'lic', 6: 'model', 7: 'market', 8: 'client', 9: 'story', 10: 'board', 11: 'name', 12: 'web', 13: 'inbox', 14: 'kit', 15: 'social', 16: 'pillars', 17: 'light', 18: 'teach', 19: 'reel', 20: 'hooks', 21: 'talk', 22: 'week', 23: 'use', 24: 'reps', 25: 'gear', 31: 'reg', 32: 'ein'});
   // A module that writes a post has its two names, and every module has its name on a coaching checkpoint.
   DATA.ORDER.forEach(id => { assert.ok(DATA.MADE[id], id); if (DATA.FLOW[id].includes('post')) assert.equal(DATA.POST[id].length, 2, id + ' names its post'); });
   assert.deepEqual(Object.keys(DATA.POST).sort(), DATA.ORDER.filter(id => DATA.FLOW[id].includes('post')).sort());
@@ -146,18 +148,19 @@ test('the program is kept in her plan by one engine write, changes nothing else 
   assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon|WebSocket|navigator\.share/.test(screens), 'nothing is sent anywhere');
   assert.ok(!/getUserMedia|MediaRecorder/.test(screens), 'the app does not record');
   assert.ok(!/mm-launch-preview|mm-companion-sample|mm-companion-ui/.test(screens), 'it never opens the plan’s own storage');
-  // Eight engine calls change a plan, all through the host: the two collection writes of Module 23, her program
+  // Nine engine calls change a plan, all through the host: the two collection writes of Module 23, her program
   // (Build 304), the kind of space she leans toward in Module 06 (Build 305), the look she leans toward in
   // Module 10 (Build 307), her working name in Module 11 (Build 308), and in Module 13 (Build 309) the email she
-  // uses today and where her business email will live. The last five are the plan's own decisions and its own
-  // questions, so she is asked once.
+  // uses today and where her business email will live, and in Module 31 (Build 324) who helps her set up the
+  // business. The last six are the plan's own decisions and its own questions, so she is asked once.
   const writes = screens.match(/h\.change\(function \(plan\) \{[^\n]*/g) || [];
-  assert.equal(writes.length, 8);
+  assert.equal(writes.length, 9);
   assert.equal(writes.filter(wr => /h\.G\.setBlank\(plan, h\.knowledge, D\.MAIL\.blank, b\.dataset\.val\); \}, true\)/.test(wr)).length, 1);
   assert.equal(writes.filter(wr => /h\.G\.choose\(plan, h\.knowledge, D\.MAIL\.id, id, h\.today\(\)\); \}, true\)/.test(wr)).length, 1);
   assert.equal(writes.filter(wr => /h\.G\.setBlank\(plan, h\.knowledge, D\.NAME\.blank, name\); \}, true\)/.test(wr)).length, 1);
   assert.equal(writes.filter(wr => /h\.G\.choose\(plan, h\.knowledge, D\.SPACE\.id, /.test(wr)).length, 1);
   assert.equal(writes.filter(wr => /h\.G\.choose\(plan, h\.knowledge, D\.LOOKS\.id, id, h\.today\(\)\); \}, true\)/.test(wr)).length, 1);
+  assert.equal(writes.filter(wr => /h\.G\.choose\(plan, h\.knowledge, D\.REG\.id, id, h\.today\(\)\); \}, true\)/.test(wr)).length, 1);
   assert.equal(writes.filter(wr => /h\.G\.collect\(plan, h\.knowledge/.test(wr)).length, 2);
   assert.equal(writes.filter(wr => /h\.G\.setProgram\(plan, h\.knowledge, next\); \}, true\)/.test(wr)).length, 1, 'her program is saved quietly, by the program part');
   // The one other engine call reads: the web address she already answered on her plan's own step (Module 13).
@@ -245,6 +248,8 @@ test('a tapped answer is saved as its position, so the lists only grow at the en
   SHIPPED.gw1 = SHIPPED.gw2 = SHIPPED.gw3 = ['I don’t need this to open.', 'I want steady bookings first.', 'I don’t know the full cost yet.', 'I want to try before I buy.',
     'My money goes to what opens my doors.', 'I want to compare a few first.', 'I can start with what I have.', 'I’m checking what my license covers first.'];
   SHIPPED.again = ['Booked most weeks', 'Clients keep asking', 'Three months open', 'Money saved for it'];
+  SHIPPED.aq1 = SHIPPED.aq2 = SHIPPED.aq3 = ['Which business structure fits my license?', 'Do my services need a medical director or supervising provider?', 'Which registrations apply to me?', 'What would your help cost?',
+    'Can I have your fee in writing?', 'What do you need from me before we talk?', 'Who can answer scope questions for my license?', 'How long does my state take to review a filing?'];
   assert.deepEqual(Object.keys(DATA.PICKS).sort(), Object.keys(SHIPPED).sort());
   Object.keys(SHIPPED).forEach(k => {
     assert.deepEqual(DATA.PICKS[k].slice(0, SHIPPED[k].length), SHIPPED[k], k + ' keeps its first options in place');
@@ -847,7 +852,7 @@ test('Module 21 is her first 20 seconds to one person, built from answers she al
   // Her warm-up plays on the clock the practice run has: each thing to do stays up for its own seconds.
   assert.match(screens, /run\(D\.TALK\.warm\.map\(function \(x\) \{ return x\[0\]; \}\), end, D\.TALK\.warm\.map\(function \(x\) \{ return x\[1\] \* 4; \}\)\);/);
   // No new look: her script rows are the ones of Module 20, drawn by one shared helper.
-  assert.match(screens, /function scriptRow\(label, text\) \{ return '<div class="bp-vo"><small>'/); assert.equal(screens.split('scriptRow(').length, 10, 'defined once, used by Modules 20, 21, 24 (twice) and 25 (four times)');
+  assert.match(screens, /function scriptRow\(label, text\) \{ return '<div class="bp-vo"><small>'/); assert.equal(screens.split('scriptRow(').length, 11, 'defined once, used by Modules 20, 21, 24 (twice), 25 (four times) and 31');
 });
 test('Module 22 is her first week of posts: what she made, then her own ideas, on days she picked (Build 321)', () => {
   assert.equal(DATA.PLAY[22], 'week');
@@ -991,7 +996,7 @@ test('Module 25 shows what can wait, from her plan or from the library’s facia
   // What the library says about a need is shown as it is: so those sentences keep the same rules, and name no price.
   K.needs.forEach(n => assert.ok(n.why && !/\u2014|\bmust\b|\brequired\b|\$/i.test(n.why), n.id));
   assert.deepEqual(R.later.map(([n, kind]) => DATA.moduleAt(n)[kind === 'c' ? 1 : 0]), ['Build your first business budget']);
-  const mod = screens.slice(screens.indexOf('/* ---------- Module 25: what can wait'), screens.indexOf('/* ---------- the confidence challenge'));
+  const mod = screens.slice(screens.indexOf('/* ---------- Module 25: what can wait'), screens.indexOf('/* ---------- Module 31: who helps her'));
   // It reads her plan and changes nothing in it: no engine write, nothing typed, nothing sent, no link, no sheet of the app.
   assert.ok(mod.length > 2000 && !/G\.[a-zA-Z]+\(|setBuy|H\(\)\.change|fetch\(|navigator\.share|sendBeacon|XMLHttpRequest|<input|<textarea|<form|<audio|<video|href=|openNeed|openSheet/.test(mod));
   // No price: it never reads a product, a price or a cost.
@@ -1013,6 +1018,70 @@ test('Module 25 shows what can wait, from her plan or from the library’s facia
   assert.match(screens, /again: function \(b\) \{\s+var v = b\.dataset\.val; if \(!row\(D\.GEAR\.again, v\)\) return;\s+S\(\)\.ans\.again = v; keep\(\); gearsayStep\(false, true\);/);
   // No new look: the rows are the script rows of Module 20, the cards the idea buttons of Module 16, the chips those of Module 22.
   assert.ok(!/bp-gear|bp-wait/.test(look));
+});
+test('Module 31 keeps who helps her set up the business in her plan’s own decision, and says about registering only what her plan says (Build 324)', () => {
+  assert.equal(DATA.PLAY[31], 'reg');
+  assert.deepEqual(DATA.moduleAt(31), ['Business structures and registration', 'Explain what you’ve researched']);
+  assert.deepEqual(DATA.FLOW.reg, ['hook', 'reghelp', 'regqs', 'regsay', 'chal']);
+  // A speaking challenge, like Module 01: her own lines, and her own camera or voice. Not something she makes or posts.
+  assert.ok(!DATA.MAKES.includes('reg') && !DATA.DOING.reg && !DATA.POST.reg && !DATA.WHEN.reg && !DATA.BROLL.reg && !DATA.VOICE.includes('reg'));
+  assert.match(screens, /cur === 'reg' \? regLines\(\) :/);
+  // Module 11 said her path uses her business name here.
+  assert.ok(DATA.NAME.later.some(r => r[0] === 31));
+  const R = DATA.REG;
+  // The decision, its options and the two steps are the plan's own.
+  const dec = K.decisions.find(d => d.id === R.id), call = K.steps.find(s => s.id === R.call), file = K.steps.find(s => s.id === R.file), nameStep = K.steps.find(s => s.id === DATA.NAME.step);
+  assert.ok(dec && call && file && nameStep);
+  assert.ok(dec.options.length >= 2 && dec.options.every(o => o.label && o.bestIf && o.points.length && o.steps.includes(R.call)) && dec.otherLabel);
+  assert.ok(file.how && file.why && file.wait && file.wait.note && /^https:\/\//.test(file.link) && file.linkLabel && file.stateLink === 'business');
+  // What the plan says is shown as it is, so those sentences keep the same rules: a guide, no price, no em dash.
+  [dec.title, dec.why, dec.otherLabel, file.how, file.why, file.wait.note, file.linkLabel, call.title, nameStep.why].concat(dec.options.flatMap(o => [o.label, o.bestIf, o.pickWhy].concat(o.points)))
+    .forEach(x => assert.ok(x && !/\u2014|\bmust\b|\brequired\b|\$/i.test(x), String(x)));
+  Object.values(K.states).forEach(st => st.links.filter(l => l.kind === 'business').forEach(l => assert.ok(/^https:\/\//.test(l.url) && l.label && !/\u2014|\bmust\b|\brequired\b|\$/i.test(l.label), l.label)));
+  // Her line for what she learned is the plan's own reason for the decision, in her voice.
+  assert.ok(dec.why.startsWith('The right structure depends on your license and your state.'));
+  assert.equal(R.learned, 'The right structure depends on my license and my state.');
+  // Her questions are tapped answers: positions in a list that only grows at the end.
+  ['aq1', 'aq2', 'aq3'].forEach(k => assert.deepEqual(DATA.PICKS[k], R.asks.map(x => x[0])));
+  assert.equal(R.asks.length, 8); R.asks.forEach(x => assert.ok(/\?$/.test(x[0]) && x[0].length <= 64 && typeof x[1] === 'boolean', x[0]));
+  // The first four are what the plan's own message to an adviser asks.
+  const msg = call.assist.message;
+  ['business structure fits my license', 'medical director or supervising provider', 'registrations apply to me', 'what your help would cost'].forEach(x => assert.ok(msg.includes(x), x));
+  ['business structure fits my license', 'medical director or supervising provider', 'registrations apply to me'].forEach((x, k) => assert.ok(R.asks[k][0].toLowerCase().includes(x), x));
+  assert.equal(R.asks[3][0], 'What would your help cost?');
+  // A question about a fee fits only someone she hires.
+  assert.deepEqual(R.asks.filter(x => x[1]).map(x => x[0]), ['What would your help cost?', 'Can I have your fee in writing?', 'What do you need from me before we talk?']);
+  // No fact about a structure is written in the program: no kind of company is named, nothing is priced or promised.
+  const said = JSON.stringify([R, DATA.LESSONS.reg, DATA.HOW.reg, DATA.DONE.reg, DATA.MADE.reg]);
+  assert.ok(!/\bLLC\b|PLLC|corporation|sole prop|partnership|S corp|\bInc\b/i.test(said), 'no kind of company is named');
+  assert.ok(!/\$|\d{3}|percent|%|guarantee|cheapest|\bmust\b|required|have to|\u2014/i.test(said));
+  assert.deepEqual(R.later.map(([n, kind]) => DATA.moduleAt(n)[kind === 'c' ? 1 : 0]), ['EIN and tax registration', 'Banking and bookkeeping']);
+  const mod = screens.slice(screens.indexOf('/* ---------- Module 31: who helps her'), screens.indexOf('/* ---------- the confidence challenge'));
+  // The screens of the module write nothing: its one write is its one tap, the engine's own G.choose() on the plan's own decision.
+  assert.ok(mod.length > 3000 && !/h\.change\(|\.G\.|fetch\(|navigator\.share|sendBeacon|XMLHttpRequest|<input|<textarea|<form|<audio|<video|localStorage/.test(mod));
+  assert.match(screens, /'reg-pick': function \(b\) \{\s+var h = H\(\), id = b\.dataset\.id;\s+if \(!h\.canWrite\(\)\) return;\s+h\.change\(function \(plan\) \{ return h\.G\.choose\(plan, h\.knowledge, D\.REG\.id, id, h\.today\(\)\); \}, true\);/);
+  // No web address and no kind of company is written in the screens. The one link is the one her plan gives the step, and only https.
+  assert.ok(!/https?:\/\/[a-z]/i.test(mod) && !/\bLLC\b|PLLC|corporation|sole prop/i.test(mod));
+  assert.ok(mod.includes("href: /^https:\\/\\//.test(href) ? href : ''"));
+  assert.equal(mod.split('href="').length, 2, 'one link'); assert.match(mod, /target="_blank" rel="noopener"/);
+  // No price and no sum: it never reads a price or her money.
+  assert.ok(!/\.price|\.cost|\.money|upfront/.test(mod));
+  // In the engine: an adviser puts "Book a first call" on her road, handling it herself does not, she can change
+  // her mind, and her money totals stay as they were.
+  const find = g => { let f = null; g.areas.forEach(a => (a.decisions || []).forEach(x => { if (x.id === R.id) f = x; })); return f; };
+  const fresh = begin(), g0 = guide(fresh);
+  assert.equal(find(g0).status, 'open'); assert.ok(!g0.sheet.tasks[R.call] && g0.sheet.tasks[R.file]);
+  const cpa = G.choose(fresh, K, R.id, 'cpa', TODAY), g1 = guide(cpa);
+  assert.equal(find(g1).chosen.option, 'cpa'); assert.ok(g1.sheet.tasks[R.call] && g1.roadmap.items.some(x => x.id === R.call));
+  assert.deepEqual([g1.money.known, g1.money.left], [g0.money.known, g0.money.left], 'her totals are as they were');
+  assert.equal(JSON.stringify(G.choose(cpa, K, R.id, 'cpa', TODAY).decisions), JSON.stringify(cpa.decisions), 'tapping twice keeps one answer');
+  const self = guide(G.choose(cpa, K, R.id, 'other', TODAY));
+  assert.equal(find(self).chosen.option, 'other'); assert.ok(!self.sheet.tasks[R.call], 'and she can change her mind');
+  // The registration step her plan gives her carries the words the screen shows, and an https link.
+  const road = g0.roadmap.items.find(x => x.id === R.file);
+  assert.ok(road && road.how === file.how && road.why === file.why && road.wait.note === file.wait.note && /^https:\/\//.test(road.link) && road.linkLabel);
+  // No new look: the cards are those of Module 13, the rows the script rows of Module 20, the steps those of Module 13.
+  assert.ok(!/bp-reg/.test(look));
 });
 test('Module 06 is her plan’s own decision about her space: asked once, her words nowhere else', () => {
   const dec = K.decisions.find(d => d.id === DATA.SPACE.id);

@@ -16,6 +16,45 @@
   },
   "builds": [
     {
+      "build": 324,
+      "date": "2026-12-28",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Module 31 can be played: who helps her register, and her questions (test site only)",
+      "review": "founder",
+      "whatsNew": [
+        "Module 31 can be played. It is the first module of Phase 5, Make it real.",
+        "Who will help you set up the business: the same question her plan asks, with the same choices.",
+        "She taps a health-care attorney, an accountant, or handling it herself. Her plan keeps it.",
+        "With an adviser, Book a first call lands on her road.",
+        "What will you ask: she picks up to three questions.",
+        "What you’ve researched, ready to say: short lines, with her business name.",
+        "Where it gets filed: her plan’s own words, and the link to her state’s page.",
+        "Her challenge is to explain what she has researched. Private, on her own phone."
+      ],
+      "known": [
+        "Test site only. The live app, the website and the sales page demo do not show the program.",
+        "The lesson never says which business type to pick. Her adviser and her state do.",
+        "Her tap is saved in her plan, where the app’s own question keeps it. She is asked once.",
+        "Her money totals do not change.",
+        "She can tap I’m still deciding. Then nothing is chosen for her.",
+        "She types nothing. Her questions are kept as taps.",
+        "Twenty-seven of 47 modules can be played: 01 to 25, 31 and 32.",
+        "No lesson videos yet."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/ready. On My Path, open Phase 5, then Module 31.",
+        "Read Who will help you set up the business. Are the choices clear?",
+        "Tap one. Does it say it is in your plan?",
+        "Pick your questions. Are these the questions you would ask?",
+        "Read What you’ve researched, ready to say. Would you say it this way?",
+        "Scroll to On your road and tap Book a first call. Does the sheet open?",
+        "Do the challenge. Do the lines to practice feel right?"
+      ]
+    },
+    {
       "build": 323,
       "date": "2026-12-28",
       "by": "Claude",

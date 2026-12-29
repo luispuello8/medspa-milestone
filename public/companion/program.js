@@ -17,7 +17,8 @@
      - reads come from host.guide(), host.answers() and host.discover()
      - it writes to her plan in four ways, all through host.change(): a product she keeps in Module 23, with the
        engine's own G.collect() (her existing collection); the kind of space she leans toward in Module 06, the
-       look she leans toward in Modules 10 and 14 and where her business email lives in Module 13, each with the
+       look she leans toward in Modules 10 and 14, where her business email lives in Module 13 and who helps her
+       set up the business in Module 31, each with the
        engine's own G.choose() on the plan's own decision (the ones My Foundation, the Branding screen and her
        road ask, so she is asked once); the email she uses today in Module 13 and her working name in Module 11,
        each with the engine's own G.setBlank() on the plan's own question; and her
@@ -493,6 +494,9 @@
     canwait: function (back) { canwaitStep(back); },
     gearwhy: function (back) { gearwhyStep(back); },
     gearsay: function (back) { gearsayStep(back); },
+    reghelp: function (back) { reghelpStep(back); },
+    regqs: function (back) { regqsStep(back); },
+    regsay: function (back) { regsayStep(back); },
     /* Module 32: the EIN. */
     e1: function (back) { choose('biz', 'Have you set up your business with your state?', 'For example, as an LLC.', D.PICKS.biz, back); },
     sheet: function (back) {
@@ -974,7 +978,7 @@
     sheetTimer = w.setInterval(function () {
       if (sheet && sheet.isConnected) return;
       w.clearInterval(sheetTimer);
-      var again = alive() ? { ideas: ideasStep, addr: addrStep, lock: lockStep }[flow()[idx]] : null;
+      var again = alive() ? { ideas: ideasStep, addr: addrStep, lock: lockStep, regsay: regsayStep }[flow()[idx]] : null;
       if (again) again(false, true);
     }, 300);
   }
@@ -1862,6 +1866,77 @@
       btn('Now say it', 'data-bp="next"'), false, back, same);
   }
 
+  /* ---------- Module 31: who helps her set up the business, her questions, and where her state files it ----------
+     Who helps is her plan's own decision ("Who will help you set up the business?"): its options, what each is best
+     for, the one her plan leans to and why are read from her plan, and her tap is saved with the engine's own
+     G.choose(), the same write the app's decision sheet makes, so "Book a first call" lands on her road once.
+     Every sentence about registering is the plan's own step "Register the business", and the link is the one her
+     plan gives that step (her state's own page when her plan knows her state). Her questions are picks
+     (positions). Nothing here says which structure is right: her adviser and her state do. Nothing is typed. */
+  function curl(s) { return String(s || '').replace(/'/g, '’'); }
+  function regDec() { return decisionOf(D.REG.id); }
+  function regDef() { return (H().knowledge.decisions || []).find(function (x) { return x.id === D.REG.id; }) || null; }
+  /* Who her plan says helps her: { id, label, adviser }, or null while the question is open. */
+  function regWho() {
+    var dec = regDec(), def = regDef(), c = dec && dec.chosen, o = c ? dec.options.find(function (x) { return x.id === c.option; }) : null;
+    return !c ? null : o ? { id: o.id, label: o.label, adviser: true } : { id: 'other', label: curl((def && def.otherLabel) || ''), adviser: false };
+  }
+  /* The registration step as her plan gives it: its words, its wait and its link. */
+  function regFile() {
+    var st = stepOf(D.REG.file) || {}, r = null;
+    try { r = (H().guide().roadmap.items || []).find(function (x) { return x.id === D.REG.file; }) || null; } catch (e) { r = null; }
+    var href = (r && r.link) || st.link || '';
+    return { how: curl((r && r.how) || st.how), why: curl((r && r.why) || st.why), wait: curl(((r && r.wait) || st.wait || {}).note), href: /^https:\/\//.test(href) ? href : '', label: curl((r && r.linkLabel) || st.linkLabel) };
+  }
+  /* The questions that fit: one about a fee is not asked of nobody. */
+  function regAsks() { var who = regWho(), self = !!who && !who.adviser; return D.REG.asks.filter(function (x) { return !(self && x[1]); }).map(function (x) { return x[0]; }); }
+  function regMine() { var ok = regAsks(), list = many('aq').filter(function (x) { return ok.indexOf(x) >= 0; }); return list.length ? list : ok.slice(0, 1); }
+  function regRows() {
+    var who = regWho(), name = planName();
+    return [['What you’re doing', name ? D.REG.doing[0] + name + (/[.!?]$/.test(name) ? '' : '.') : D.REG.doing[1]],
+      ['Who helps you', !who ? D.REG.who.open : who.adviser ? D.REG.who.adviser.replace('{who}', function () { return who.label; }) : who.label + '.'],
+      ['What you learned', D.REG.learned]].concat(regMine().map(function (x, k) { return [k ? 'And' : 'Your first question', x]; }), [['Your last line', D.REG.close]]);
+  }
+  function regLines() { return regRows().map(function (r) { return r[1]; }); }
+  /* One of her plan's own steps, as a row: done, open to tap, or simply on her road. */
+  function roadRow(id) {
+    var st = stepOf(id), done = isDone(id), can = planCan(id), inner = '<b>' + esc(st ? st.title : '') + '</b><span>' + (done ? '✓ Done' : can ? 'Open ›' : 'On your road') + '</span>';
+    return can ? '<button type="button" class="bp-idea" data-bp="plan-step" data-id="' + esc(id) + '">' + inner + '</button>' : '<div class="bp-idea">' + inner + '</div>';
+  }
+  function reghelpStep(back, same) {
+    var dec = regDec(), def = regDef(), c = dec && dec.chosen, who = regWho(), call = stepOf(D.REG.call), other = !!c && c.option === 'other';
+    if (!dec) return page(backBar() + '<h1>Your plan has this one covered.</h1><p class="bp-m">Nothing to pick here. Next, your questions.</p>', btn('Next', 'data-bp="next"'), false, back, same);
+    page(backBar() + '<h1>' + esc(dec.title) + '</h1><p class="bp-m">' + (who ? 'Your plan says: ' + esc(who.adviser ? lower(who.label) : who.label) + '. Keep it, or tap another.' : esc(curl((def && def.why) || 'Tap the one you lean toward. You can change it any time.'))) + '</p>' +
+      dec.options.map(function (o) {
+        var on = !!c && c.option === o.id;
+        return '<div class="bp-kind fl-card' + (on ? ' is-on' : '') + '" data-kind="' + esc(o.id) + '"><span><b>' + esc(o.label) + '</b><small>' + esc(o.bestIf || '') + '</small></span>' +
+          (o.pick && dec.pickWhy ? '<p class="bp-k">' + esc(curl(dec.pickWhy)) + '</p>' : '') + ticks(o.points || []) +
+          '<button type="button" class="bp-ghost" data-bp="reg-pick" data-id="' + esc(o.id) + '" aria-pressed="' + on + '">' + (on ? '✓ In your plan' : 'I’ll ask one') + '</button></div>';
+      }).join('') +
+      (def && def.otherLabel ? '<div class="bp-kind fl-card' + (other ? ' is-on' : '') + '" data-kind="other"><span><b>' + esc(curl(def.otherLabel)) + '</b></span>' +
+        '<button type="button" class="bp-ghost" data-bp="reg-pick" data-id="other" aria-pressed="' + other + '">' + (other ? '✓ In your plan' : 'That’s me') + '</button></div>' : '') +
+      (who ? '<p class="bp-m bp-gap" id="bp-reg-said">' + D.REG.said + (who.adviser && call && task(D.REG.call) ? D.REG.road.replace('{step}', esc(call.title)) : '') + '</p>' : ''),
+      who || dec.status === 'settled' ? btn('Next', 'data-bp="next"') : link('I’m still deciding', 'data-bp="next"'), false, back, same);
+  }
+  function regqsStep(back) {
+    var who = regWho(), ok = regAsks(), mine = many('aq').filter(function (x) { return ok.indexOf(x) >= 0; });
+    page(backBar() + '<h1>What will you ask?</h1><p class="bp-m">' + (who && who.adviser ? esc(who.label) + '. ' : who ? D.REG.self + ' ' : '') + 'Pick up to three. One is enough.</p>' + ok.map(function (x) {
+      return '<button type="button" class="bp-opt" data-bp="pick-many" data-key="aq" data-val="' + esc(x) + '" aria-pressed="' + (mine.indexOf(x) >= 0) + '">' + x + '</button>';
+    }).join(''), btn('Write my lines', 'data-bp="next" id="bp-many"', !mine.length), false, back);
+  }
+  function regsayStep(back, same) {
+    var f = regFile(), name = planName(), nameWhy = curl((stepOf(D.NAME.step) || {}).why), who = regWho();
+    var steps = (who && who.adviser && task(D.REG.call) ? [D.REG.call] : []).concat(task(D.REG.file) ? [D.REG.file] : []);
+    page(backBar() + '<h1>What you’ve researched, ready to say.</h1><p class="bp-m">Short on purpose. You’ll say it in your challenge.</p>' +
+      '<div class="bp-card fl-card">' + regRows().map(function (r) { return scriptRow(r[0], r[1]); }).join('') + '</div>' +
+      (f.how || f.why ? '<div class="bp-card fl-card"><p class="bp-k">Where it gets filed</p>' + (f.how ? '<p>' + esc(f.how) + '</p>' : '') + (f.why ? '<p class="bp-m">' + esc(f.why) + '</p>' : '') + (f.wait ? '<p class="bp-m">' + esc(f.wait) + '</p>' : '') +
+        (f.href && f.label ? '<a class="bp-src" href="' + esc(f.href) + '" target="_blank" rel="noopener">' + esc(f.label) + '</a>' : '') + '</div>' : '') +
+      (name ? '<div class="bp-card fl-card"><p class="bp-k">The name you’d register</p><p>' + esc(name) + '</p>' + (nameWhy ? '<p class="bp-m">' + esc(nameWhy) + '</p>' : '') + '</div>' : '') +
+      (steps.length ? '<div class="bp-card fl-card"><h3>On your road</h3><p class="bp-m">Your plan keeps ' + (steps.length > 1 ? 'these steps' : 'this step') + ' for you.</p>' + steps.map(roadRow).join('') + '</div>' : '') +
+      '<div class="bp-card fl-card"><p class="bp-k">Your path uses it here</p>' + D.REG.later.map(pathRow).join('') + '</div>',
+      btn('Now say it', 'data-bp="next"'), false, back, same);
+  }
+
   /* ---------- the confidence challenge: her words, a place to practice, and her own camera ---------- */
   function challengeStep(back) {
     var l = D.LESSONS[cur], title = D.moduleAt(l.n)[1], photo = isPhoto(cur), clips = clipsOf(cur), done = chalDone(cur), name = H().firstName();
@@ -1874,6 +1949,7 @@
       cur === 'client' ? ['I want to help ' + person.one + '.', person.want, voice('What I’d tell {them}: ', person.she) + lower(person.stop[2])] :
       cur === 'talk' ? talkLines() :
       cur === 'gear' ? gearLines() :
+      cur === 'reg' ? regLines() :
       cur === 'hooks' ? voLines() :
       clips ? clips.map(function (x, k) { return 'Clip ' + (k + 1) + '. ' + x; }) :
       photo ? [] : (draft || (draft = make())).lines;
@@ -2096,6 +2172,14 @@
       var v = b.dataset.val; if (!row(D.GEAR.again, v)) return;
       S().ans.again = v; keep(); gearsayStep(false, true);
       var same = q('[data-bp="again"][data-val="' + v + '"]'); if (same) same.focus({ preventScroll: true });
+    },
+    /* Module 31: who helps her set up the business goes into her plan's own decision. A question that no longer fits is let go. */
+    'reg-pick': function (b) {
+      var h = H(), id = b.dataset.id;
+      if (!h.canWrite()) return;
+      h.change(function (plan) { return h.G.choose(plan, h.knowledge, D.REG.id, id, h.today()); }, true);
+      var ok = regAsks(); setMany('aq', many('aq').filter(function (x) { return ok.indexOf(x) >= 0; })); keep();
+      draft = null; reghelpStep(false, true);
     },
     /* Module 15: her profile. Her own bio is kept only when she rewrites it. Her picture is drawn here, on her device. */
     'bio-fresh': function () { delete S().ans.bio; keep(); bioStep(false, true); },
