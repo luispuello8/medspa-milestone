@@ -12,6 +12,7 @@
   "kicker": "Before you're ready",
   "socialTitle": "Start with three.",
   "category": "treatment-pricing",
+  "pillar": "how-to",
   "tags": ["before you're ready", "treatment menu", "first services", "esthetician menu"],
   "brands": [],
   "services": ["facials"],

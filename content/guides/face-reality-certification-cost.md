@@ -12,6 +12,7 @@
   "kicker": "Before you train",
   "socialTitle": "Face Reality certification: the real number",
   "category": "professional-skincare",
+  "pillar": "money",
   "tags": ["Face Reality", "acne training", "certification cost", "opening order", "solo esthetician"],
   "brands": ["Face Reality"],
   "services": ["acne", "facials"],

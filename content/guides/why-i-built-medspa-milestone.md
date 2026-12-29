@@ -12,6 +12,7 @@
   "kicker": "A founder's story",
   "socialTitle": "You don't have to stay a dreamer.",
   "category": "opening-milestones",
+  "pillar": "real-life",
   "tags": ["founder story", "nurse practitioner", "solo esthetician", "opening a med spa"],
   "brands": [],
   "services": [],

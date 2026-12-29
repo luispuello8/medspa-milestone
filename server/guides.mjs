@@ -44,7 +44,9 @@ export async function handleGuides(req, env, url, data = GUIDES, now = Date.now(
   }
   if (!preview && !isLive(a, now)) return notFound(req, env);
   const pool = data.articles.filter(x => x !== a && (preview || isLive(x, now)));
-  const related = (data.links.related[a.slug] || []).map(s => pool.find(x => x.slug === s)).filter(Boolean).slice(0, 3);
+  // Build 346: a story can name the chapter that follows it ("next"). Once that chapter is open it leads the cards.
+  const next = a.next ? pool.find(x => x.slug === a.next) : null;
+  const related = [next, ...(data.links.related[a.slug] || []).map(s => pool.find(x => x.slug === s)).filter(x => x && x !== next)].filter(Boolean).slice(0, 3);
   const text = openLinks(a.html, s => pool.some(x => x.slug === s), preview);
-  return html(articlePage({ ...a, html: text }, data, { preview, related, now }), preview ? NO_STORE : LIVE_CACHE);
+  return html(articlePage({ ...a, html: text }, data, { preview, related, now, next: !!next }), preview ? NO_STORE : LIVE_CACHE);
 }

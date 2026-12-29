@@ -12,6 +12,7 @@
   "kicker": "Before you sign",
   "socialTitle": "Leaving a lease cost us around $6,000.",
   "category": "your-space",
+  "pillar": "money",
   "tags": ["suite lease", "leaving a lease early", "solo esthetician", "opening costs"],
   "brands": [],
   "services": [],

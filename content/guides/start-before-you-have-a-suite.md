@@ -12,6 +12,7 @@
   "kicker": "Before you're ready",
   "socialTitle": "No suite? Start anyway.",
   "category": "opening-milestones",
+  "pillar": "how-to",
   "tags": ["before you're ready", "esthetician student", "opening a med spa", "first steps"],
   "brands": [],
   "services": ["facials"],

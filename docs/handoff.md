@@ -6292,3 +6292,42 @@ ChatGPT put version C ("Invitation") in the Shared Hub at 7:31 PM (02 Handoffs, 
 - Checked on this branch before the publish: 1,174 unit tests, release and guides checks, a real browser at 375, 1280 and 320 wide (138 checks), a practice deploy.
 - Still open, as reported to Luis: the Starter Kit and the three app days go out by hand; Launch Sprint has no checkout and no written coaching terms; Calendly names the event "15 Minute Meeting"; the video has not been seen on a real iPhone; the green button and kit label from the mockups are not in this version.
 - Not done: the app. It stays at Build 269.
+
+## Build 346 · Claude: the blog's five kinds of guides, the free call, and where Luis posts
+
+**Why.** Luis, 2026-12-29: the five content pillars go into the blog, "very direct and intentional"; "for blog make sure you add the button to my free call"; "every blog at the top should have an IG icon pointing to my Youtube short, Tiktok, IG"; and he loves the format of the mockup (the shelves). The same day he pasted ChatGPT's content plan: titles for the three thin pillars, how each kind of post ends, three series, and the first story.
+
+**The five kinds.** New `content/guides/pillars.json`, in Luis's order: `transformation`, `sacrifice` (shown as "The Part Nobody Talks About"), `real-life`, `how-to`, `money`. Each has a name, a line, a dot colour, the words for an empty shelf (`soon`), `story: true` for the three story kinds, and `end`, which decides how the page ends. Every post now carries `"pillar"` in its front matter, and the gate (`checkArticle` in `server/guides-core.mjs`) refuses a post without one. The ten live posts: six How-to (001, 002, 007, 008, 009, 010), three Money (004, 005, 006), one Real life (003). The eight topics (`category`) are unchanged and still sit at the foot of the library.
+
+**The ending, by kind** (`finalCta` in `server/guides-page.mjs`):
+
+| `end` | Kinds | What the reader sees |
+| --- | --- | --- |
+| `plan` | How-to, Money | The free call (filled), then "Build my opening plan · $89" (outlined) |
+| `call` | Transformation, Real life | The free call only. No price |
+| `question` | The Part Nobody Talks About | One question (`cta.line`). No button in the ending and none in the top bar |
+
+For a `question` post the gate also refuses an app demo, a link to the app, and a `cta.line` that does not end in a question mark. "Don't sell anything" is now a check, not a memory.
+
+**The free call.** The one filled button in the blog's top bar is "Book my free call". It goes to `/luis?src=<the guide's src>&at=header#book`; the homepage opens its calendar when the address ends in `#book` (`public/luis-files/fit-call.js`, unchanged). The App link stays in the bar and the app keeps its plum band on the library page. Clicks are counted as `guide_cta_click` with place `call-header` or `call-final`.
+
+**Where Luis posts.** `SOCIAL` in `server/guides-page.mjs` is the one list: Instagram `medspa_milestone`, TikTok `@medspa_milestone`, YouTube Shorts (the channel's Shorts tab). They are the accounts OpusClip posts to, as Luis asked. Three round icons sit beside his name at the top of every post (their own row on a phone) and in the blog's footer. The Organization data names the same three (`sameAs`), his name on a post leads to `/luis`, and a tap is counted as `guide_social_click` with the network and the place only.
+
+**Stories.** A story (`story: true`) may be short and run without `##` headings. It then has no "In this guide" box and its words sit in one centred column. A story can name the chapter after it with `"next": "<slug>"`; once that chapter is live it leads the cards and their heading says "Read next". Without it a story's cards say "Keep reading".
+
+**The first story is a draft.** `content/guides/my-first-client-was-my-wife.md` holds ChatGPT's text as Luis pasted it (the sign-off line left out, since the page shows his name). Status `draft`, no approval, a placeholder date. It shows only at `/guides/my-first-client-was-my-wife?preview=1` on the test site. It needs Luis's yes and Ruby's before I set it to approved.
+
+**ChatGPT, to write a post of each kind:**
+
+- Set `"pillar"` to one of the five ids above.
+- The Part Nobody Talks About: put the one closing question in `cta.line`. Leave out the app demo and any link to `/start`. Headings are optional.
+- Real life and Transformation: `cta.line` is the headline over the call button (empty uses a stand-in). Set `"next"` to the slug of the following chapter when there is one.
+- How-to and Money: as before. `cta.line` is the headline over the two buttons.
+
+**Words that are my stand-ins, for you to reword** (all in `server/guides-page.mjs` or `pillars.json`): the Real life line "Family, work and building your own business."; the shelf heading "Five kinds of guides" and its line "The dream, the truth about it, and what to do next."; the empty-shelf words; "One question to think about" (from your note); the call ending's fallback headline "Stuck putting the pieces together?" (its sentence under it is yours, word for word); the plan ending's sentence "Talk it through with Luis for 15 minutes, free. Or bring your services, your menu and what opening really costs together in the app."; "Free · 15 minutes · With Luis"; the header button "Book my free call".
+
+**Checked.** 12 new tests (`tests/blog-pillars-346.test.mjs`), 1,285 in all. A browser walk at 320, 375 and 1280 px: the library, a How-to guide, the live Real life story, the draft, and the header button opening the calendar. No sideways scroll, every icon 40 px, the buttons at the end 58 px tall.
+
+**Not in this build.** The comment box that asks for an email (next, its own build). A share picture for each post, and videos inside posts. The three series from the content plan: only "next" is built so far.
+
+**For Luis to decide.** Which TikTok goes on the blog. OpusClip posts to `@medspa_milestone` ("Lu Puello | Aesthetics Coach", 1 video). Buffer posts to `@medspa.milestone` ("Medspa Milestone", 59 videos). The icon follows OpusClip, as he said. It is one line to change.

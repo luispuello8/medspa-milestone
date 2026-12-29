@@ -245,7 +245,7 @@ export function picture(a, cls = '', eager = false) {
 }
 
 /* ---------- the publishing gate ---------- */
-const REQUIRED = ['id', 'slug', 'status', 'headline', 'seoTitle', 'description', 'dek', 'category', 'author', 'publishAt', 'searchIntent', 'cta', 'sources'];
+const REQUIRED = ['id', 'slug', 'status', 'headline', 'seoTitle', 'description', 'dek', 'category', 'pillar', 'author', 'publishAt', 'searchIntent', 'cta', 'sources'];
 
 export function checkArticle(a, lib) {
   const errors = [], warnings = [], live = a.status === 'approved';
@@ -262,6 +262,12 @@ export function checkArticle(a, lib) {
   if (live && !(a.approval && a.approval.by && DAY.test(a.approval.date || ''))) err('approval', 'An approved guide needs approval.by and approval.date from the founder.');
   if (!live && a.approval) warn('approval', 'Approval is filled in but status is "' + a.status + '".');
   if (a.category && !lib.topics[a.category]) err('record', 'Category "' + a.category + '" is not in content/guides/topics.json.');
+  // Build 346: every guide is one of the five kinds (content/guides/pillars.json). The kind decides how the page ends:
+  // "plan" offers the free call and the app, "call" offers the free call, "question" leaves one question and sells nothing.
+  const pillar = (lib.pillars || {})[a.pillar] || {};
+  if (a.pillar && !(lib.pillars || {})[a.pillar]) err('record', 'Pillar "' + a.pillar + '" is not in content/guides/pillars.json.');
+  if (a.next && (a.next === a.slug || !lib.articles.some(x => x.slug === a.next))) err('links', 'next "' + a.next + '" is not another guide.');
+  if (pillar.end === 'question' && !/\?$/.test(String((a.cta && a.cta.line) || '').trim())) err('conversion', 'A post in "' + pillar.name + '" ends with one question. Put it in cta.line.');
   if (a.author && !lib.authors[a.author]) err('record', 'Author "' + a.author + '" is not in content/guides/authors.json.');
   if (a.reviewer && !lib.authors[a.reviewer]) err('record', 'Reviewer "' + a.reviewer + '" is not in content/guides/authors.json.');
   // Search fields
@@ -297,8 +303,9 @@ export function checkArticle(a, lib) {
   if (r) {
     for (const p of r.problems) err('body', p);
     for (const s of sources) if (!r.cites.includes(s.id) && !s.listOnly) warn('sources', 'Source "' + s.id + '" is never cited in the body.');
-    if (!r.toc.length) err('body', 'The body needs at least one ## heading.');
-    if (r.words < 600) warn('body', 'Only ' + r.words + ' words. A guide should fully answer the question.');
+    // A story (pillars.json, "story") may be short and run without headings. A guide may not.
+    if (!r.toc.length && !pillar.story) err('body', 'The body needs at least one ## heading.');
+    if (r.words < 600 && !pillar.story) warn('body', 'Only ' + r.words + ' words. A guide should fully answer the question.');
     for (const slug of r.links) {
       const t = lib.articles.find(x => x.slug === slug);
       if (!t) err('links', 'Links to guide "' + slug + '", which does not exist.');
@@ -307,6 +314,7 @@ export function checkArticle(a, lib) {
     for (const href of r.locals) if (!lib.localOk(href)) err('links', 'Link "' + href + '" is not a page on this site.');
     if (a.demo && !r.demos.includes(a.demo)) warn('demo', 'Record names demo "' + a.demo + '" but the body has no :::demo ' + a.demo + ' block.');
     for (const d of r.demos) if (!DEMOS.includes(d)) err('demo', 'Unknown demo "' + d + '".');
+    if (pillar.end === 'question' && (a.demo || r.demos.length || /data-guide-cta=/.test(r.html))) err('conversion', 'A post in "' + pillar.name + '" sells nothing: take out the app demo and the links to the app.');
   }
   // Images
   const imgs = [a.heroImage, a.socialImage, ...(r ? r.figures : [])].filter(Boolean);

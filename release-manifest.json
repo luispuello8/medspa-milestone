@@ -16,6 +16,36 @@
   },
   "builds": [
     {
+      "build": 346,
+      "date": "2026-12-29",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "The blog: five kinds of guides, the free call, and where Luis posts",
+      "review": "founder",
+      "whatsNew": [
+        "Every guide is now one of five kinds: Transformation, The Part Nobody Talks About, Real life, How-to, Money. The blog page has a shelf for each.",
+        "The filled button on the blog is your free call. It opens your calendar on the homepage.",
+        "Every guide has your Instagram, TikTok and YouTube Shorts icons at the top, beside your name.",
+        "Each kind ends its own way. How-to and Money offer the call, then the app. A story offers the call. The Part Nobody Talks About ends with one question and no button.",
+        "ChatGPT’s first Real life story, “My First Client Was My Wife”, is loaded as a draft. Only the test preview shows it."
+      ],
+      "known": [
+        "Two shelves are empty and say “First story on the way”: Transformation and The Part Nobody Talks About.",
+        "The TikTok icon goes to @medspa_milestone, the account OpusClip posts to. It has 1 video. The account Buffer posts to, @medspa.milestone, has 59.",
+        "The comment box that asks for an email is not in this build.",
+        "The draft story needs Luis’s yes, and Ruby’s, before it can go live."
+      ],
+      "toTest": [
+        "Open test.medspamilestone.com/guides. Tap a chip, like Money. The page jumps to that shelf.",
+        "Tap “Book my free call” at the top. Your calendar opens.",
+        "Open a guide. Tap each of the three icons under your name. Each opens your own page.",
+        "Scroll to the end of a guide. The call button is first and the app button is under it.",
+        "Open test.medspamilestone.com/guides/my-first-client-was-my-wife?preview=1 and read the story."
+      ]
+    },
+    {
       "build": 345,
       "date": "2026-12-29",
       "by": "Claude",

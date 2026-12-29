@@ -28,13 +28,14 @@ export function build({ today = new Date().toISOString().slice(0, 10), now = Dat
   const files = existsSync(dir) ? readdirSync(dir).filter(f => f.endsWith('.md')).sort() : [];
   const articles = files.map(f => parseArticle(readFileSync(path.join(dir, f), 'utf8'), 'content/guides/' + f));
   const topics = readJson(path.join(dir, 'topics.json'), {}), authors = readJson(path.join(dir, 'authors.json'), {});
+  const pillars = readJson(path.join(dir, 'pillars.json'), {});
   const media = readJson(at('content', 'media', 'manifest.json'), {}), qa = readJson(path.join(dir, 'qa.json'), {});
   const sourceStatus = readJson(path.join(dir, 'source-status.json'), {});
   const rendered = {};
   for (const a of articles) if (!a.error) rendered[a.slug] = renderBody(a, { media, demos });
   const slugs = new Set(articles.map(a => a.slug));
   const lib = {
-    articles, topics, authors, media, rendered, today,
+    articles, topics, pillars, authors, media, rendered, today,
     fileOk: f => !!f && existsSync(at('public', f)),
     localOk: href => { const p = href.split(/[?#]/)[0]; return ROUTES.includes(p) || (p.startsWith('/guides/') && slugs.has(p.slice(8))) || existsSync(at('public', p)); }
   };
@@ -53,7 +54,7 @@ export function build({ today = new Date().toISOString().slice(0, 10), now = Dat
   for (const slug of links.orphans) if (good.length > 1 && report[slug]) report[slug].warnings.push({ area: 'orphan', msg: 'No other guide links here yet. See the suggestions below.' });
   const data = {
     builtAt: new Date(now).toISOString(),
-    topics, authors,
+    topics, pillars, authors,
     media: Object.fromEntries(Object.entries(media).map(([id, m]) => [id, { file: m.file, width: m.width, height: m.height, variants: m.variants || [], alt: m.alt, caption: m.caption, decorative: !!m.decorative }])),
     articles: good.map(a => {
       const r = rendered[a.slug];

@@ -12,6 +12,7 @@
   "kicker": "Before you sign",
   "socialTitle": "The cheaper suite isn't always cheaper to open.",
   "category": "your-space",
+  "pillar": "how-to",
   "tags": ["suite rental", "startup costs", "solo esthetician", "business planning"],
   "brands": [],
   "services": ["facials", "hydro facial"],

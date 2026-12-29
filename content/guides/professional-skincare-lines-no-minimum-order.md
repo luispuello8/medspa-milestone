@@ -12,6 +12,7 @@
   "kicker": "Before you order",
   "socialTitle": "No minimum order? Ask one more question first.",
   "category": "professional-skincare",
+  "pillar": "how-to",
   "tags": ["professional skincare", "backbar", "opening order", "solo esthetician", "startup costs"],
   "brands": ["Circadia", "Skin Script", "GlyMed+", "ID Skin", "Orska Rituals", "FACTORFIVE", "Face Reality", "Renée Rouleau", "Le Mieux"],
   "services": ["facials", "hydration facial"],
