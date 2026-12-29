@@ -5916,3 +5916,41 @@ The founder’s word of December 28 still stands: "after this work on the applic
 **Next.** Module 43, Client acquisition and relationship building, with its challenge "Introduce yourself to a local business". Module 08 promised it ("You go and meet them") and so did Module 41. Modules 26 to 30 wait for Luis’s word on how a program founder picks her services.
 
 **Not to be promoted.** Test only.
+
+## Build 335 · Claude: Module 43 can be played, her hello to a local business (test site only)
+
+The founder’s word of December 28 still stands: "after this work on the application", with "yeah keep building it". Engine 1.8.63, guide 56, library 20 and plan format 20 are unchanged.
+
+**Why Module 43.** Build 334 named it as next. Three earlier lessons promised it: Module 08 ("You go and meet them.", and four of its six places point here), Module 03 (the founder who puts off asking for help: "You start with one short message.") and Module 41 (she can hand over her page).
+
+**Module 43, Client acquisition and relationship building (`local`).** Its challenge is "Introduce yourself to a local business". Her plan has no step for meeting a local business, so this lesson is the program’s own. It is made from answers she already gave. It asks her nothing new.
+
+- **Who already sees her client** (`localwhoStep`). The first line is her client from Module 08 ("You’re building this for a mom who takes care of everyone but herself."), then one line for the place she tapped there (`LOCAL.where`, one for each of Module 08’s six places, in its order). Under it five kinds of place as reading cards, and "Pick one". Nothing to tap. A founder who skipped Module 08 is given no client and no place.
+- **Her hello** (`localsayStep`, `localRows()`, `localText()`). Five lines as Module 20’s script rows: who she is (Module 24’s own sentence, `repHello()`: a license is said only if she said she has one), who she helps (her one line from Module 09; or the person she is for; or a plain line when she named nobody), why them, one small ask, a warm close. Under them the same hello in writing, signed with her own name and her plan’s name, with one Copy tap (the tap Module 12 has). Then her web address when her plan has one, with "From your plan. Add it if your page is up." The lesson does not say her page is up: only she knows. For the founder who named asking for help in Module 03, a card says so.
+- **Say it your way** (`localwayStep`). Two short lists of hers to do: if she would rather walk in, and when they answer. Then her plan’s own step for the day she opens (`step:open-announce`), read from the guide: its name and its reason, with "The people you meet now are among the first you’ll tell." It is reading, with no row to tap, so the step cannot be marked done weeks early from here. Then where her path uses it (Module 45).
+- **The challenge** is hers to do, like Module 24’s message: say hello to one business, by message or by a visit, and write down their name. The app sends nothing. It shows in My Content as "Hello · Module 43".
+
+**What her hello asks for, and what it never does.** It asks for two minutes. It does not ask for clients, and it offers nothing in return: no referral, no fee, no discount, no trade. A unit test holds those words out of the lesson. Paying or rewarding someone for sending clients can be a legal question for a licensed professional, so the lesson stays far from it.
+
+**No plan write, no tap of its own.** The lesson changes nothing in her plan and saves nothing in her program. The walk compares her whole saved plan before and after: it is the same. The guard test still counts eleven plan writes. Still 66 pick names, so 76 of the engine’s 96.
+
+**Nothing is sent, and nothing is made up.** The module’s code and words hold no address, no link, no amount and no rate (unit test). The only address shown is the one in her plan.
+
+**Three things I saw and did not change (for Luis and ChatGPT to weigh).**
+1. **Her plan has no step for local introductions or for being found nearby.** Module 41 said the same about local listings. If the plan should hold one, that is a guide change and Luis decides. Until then this lesson stands on the program’s own words.
+2. **The places are my stand-in words** (`LOCAL.places`): a gym or a studio, a hair or nail salon, a boutique or a bridal shop, a café, someone she already knows. They are not sorted by her client. A list tailored to who she treats would be better, and it is ChatGPT’s to write.
+3. The plan’s announce step asks "Claims about treatments match what your license allows". Her hello makes no claim about any treatment, on purpose. If her hello should ever name a service, that check belongs in front of it.
+
+**No new look.** The place cards are Module 31’s, the lines Module 20’s, the written hello is Module 13’s signature block, the challenge picture Module 24’s envelope. No new CSS.
+
+**The order.** `ORDER` is now 01 to 25, then 31 to 43. A phone that had finished Module 42 is offered Module 43 next.
+
+**One promise this lesson makes.** "Your path uses it here" names Module 45 (prelaunch marketing and waitlists). Whoever builds it: the people she said hello to are among the first she tells, and her plan’s announce step is the place where that is ticked off.
+
+**For ChatGPT (words, pictures).** The words are in `public/companion/program-data.js`: `LOCAL`, the `DOING.local` row, and the lesson entry with its `HOW`, `DONE` and `MADE` lines. Reword in place freely. `LOCAL.rows` (the hello she sends), `LOCAL.places` and `LOCAL.where` most need your eye. Keep `LOCAL.where` at six lines in Module 08’s order. Please keep the words free of amounts, of any referral, fee, discount or trade, and never "must" or "required": tests hold that. The picture is a stand-in from art we already have, chosen by me: the candle (`vision-candle.webp`), which four other lessons also use. If you have one for this lesson, send it through the Shared Hub, 320 px or more each way.
+
+**Files.** Changed: `public/companion/program-data.js`, `program.js`, `public/companion.html` (three cache numbers), `release-manifest.json`, `tests/program-303.test.mjs` (41 tests: Module 43), `tests/browser/program-303.cjs` (a thirtieth walk, AD, for Module 43; walk B marks Module 43 done; walk AC now ends with Today offering Module 43).
+
+**Next.** Module 44, Client experience and retention, with its challenge "Rehearse your customer journey". Modules 37, 39, 40 and 42 promised it: her rehearsal passes through her room, her booking page, her forms, the reply she practiced and the checkout she practiced. Modules 26 to 30 wait for Luis’s word on how a program founder picks her services.
+
+**Not to be promoted.** Test only.

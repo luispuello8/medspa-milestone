@@ -535,6 +535,9 @@
     replyform: function (back) { replyformStep(back); },
     replysay: function (back) { replysayStep(back); },
     replyroad: function (back) { replyroadStep(back); },
+    localwho: function (back) { localwhoStep(back); },
+    localsay: function (back) { localsayStep(back); },
+    localway: function (back) { localwayStep(back); },
     /* Module 32: the EIN. */
     e1: function (back) { choose('biz', 'Have you set up your business with your state?', 'For example, as an LLC.', D.PICKS.biz, back); },
     sheet: function (back) {
@@ -2539,6 +2542,50 @@
       (ids.length ? '<div class="bp-card fl-card"><h3>On your road</h3>' + ids.map(function (id) { return id === n.rule ? insRow(id) : roadRow(id); }).join('') + '</div>' : '') +
       '<div class="bp-card fl-card"><p class="bp-k">Your path uses it here</p>' + n.later.map(pathRow).join('') + '</div>',
       btn('Now say it', 'data-bp="next"'), false, back, same);
+  }
+
+  /* ---------- Module 43: her hello to a local business ----------
+     Her plan has no step for meeting a local business, so these screens are the program's own. Her hello is made
+     from answers she already gave: who she is (Module 24's first line), her one line (Module 09) or the person she
+     is for (Module 08), her own name and her plan's name. The web address is the one in her plan. The plan's step
+     for the day she opens is read from the guide and shown as reading. The lesson sends nothing, picks nothing,
+     saves nothing of its own and writes nothing to her plan. */
+  /* Her hello as rows, [label, line]. */
+  function localRows() {
+    var n = D.LOCAL, line = kitOf().line;
+    return [[n.labels[0], repHello()], [n.labels[1], line || (S().ans.who ? n.help[0].replace('{one}', function () { return clientOf().one; }) : n.help[1])]].concat(n.rows);
+  }
+  /* The same hello to send in writing, signed with only what her plan knows: her own name and her plan's name. */
+  function localText() {
+    var r = localRows().map(function (x) { return x[1]; }), sign = [tidy(H().firstName()), planName()].filter(Boolean);
+    return D.LOCAL.hi + '\n\n' + r[0] + ' ' + r[1] + '\n\n' + r.slice(2, -1).join(' ') + '\n\n' + r[r.length - 1] + (sign.length ? '\n\n' + sign.join('\n') : '');
+  }
+  function localwhoStep(back) {
+    var n = D.LOCAL, a = S().ans, at = a.where ? D.PICKS.where.indexOf(a.where) : -1;
+    page(backBar() + '<h1>Who already sees your client?</h1><p class="bp-m">' + (a.who ? n.who[0].replace('{one}', function () { return esc(clientOf().one); }) : n.who[1]) + (n.where[at] ? ' ' + n.where[at] : '') + '</p>' +
+      '<p class="bp-k">' + n.kinds + '</p>' +
+      n.places.map(function (x) { return '<div class="bp-kind fl-card"><span><b>' + x[0] + '</b><small>' + x[1] + '</small></span></div>'; }).join('') +
+      '<div class="bp-card fl-card"><p class="bp-k">' + n.tip[0] + '</p>' + todo(n.tip.slice(1)) + '</div>',
+      btn('Next', 'data-bp="next"'), false, back);
+  }
+  function localsayStep(back) {
+    var n = D.LOCAL, text = localText(), web = myWeb(), hard = D.HARD.find(function (r) { return r[1].some(function (p) { return p[0] === 43; }); });
+    page(backBar() + '<h1>Your hello, in your words.</h1><p class="bp-m">Short on purpose. Send it, or say it out loud.</p>' +
+      '<div class="bp-card fl-card">' + localRows().map(function (r) { return scriptRow(r[0], r[1]); }).join('') + '</div>' +
+      '<div class="bp-card fl-card"><h3>' + n.send + '</h3><p class="bp-sign" id="bp-hello">' + text.split('\n').map(esc).join('<br>') + '</p>' +
+        '<button type="button" class="bp-ghost" data-bp="copy-idea" data-val="' + esc(text) + '">Copy my hello</button><p class="bp-m">' + n.add + '</p></div>' +
+      '<div class="bp-card fl-card"><h3>' + n.web[0] + '</h3>' + (web ? idea(web, 'copy-idea', 'Copy') + '<p class="bp-m">' + n.web[1] + '</p>' : '<p class="bp-m">' + n.web[2] + '</p>') + '</div>' +
+      (hard && S().ans.hard === hard[0] ? '<div class="bp-card fl-card"><p class="bp-k">' + n.fear[0] + '</p><p class="bp-m">' + n.fear[1] + '</p></div>' : ''),
+      btn('Next', 'data-bp="next"'), false, back);
+  }
+  function localwayStep(back) {
+    var n = D.LOCAL, st = stepOf(n.tell);
+    page(backBar() + '<h1>Say it your way.</h1><p class="bp-m">A message or a visit. Both count.</p>' +
+      '<div class="bp-card fl-card"><p class="bp-k">' + n.walk[0] + '</p>' + todo(n.walk[1]) + '</div>' +
+      '<div class="bp-card fl-card"><p class="bp-k">' + n.after[0] + '</p>' + todo(n.after[1]) + '</div>' +
+      (st && task(n.tell) ? '<div class="bp-card fl-card"><p class="bp-k">' + n.open[0] + '</p><h3>' + esc(curl(st.title || '')) + '</h3><p>' + esc(curl(st.why || '')) + '</p><p class="bp-m">' + n.open[1] + '</p></div>' : '') +
+      '<div class="bp-card fl-card"><p class="bp-k">Your path uses it here</p>' + n.later.map(pathRow).join('') + '</div>',
+      btn('Now say hello', 'data-bp="next"'), false, back);
   }
 
   /* ---------- the confidence challenge: her words, a place to practice, and her own camera ---------- */
