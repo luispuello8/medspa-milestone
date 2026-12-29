@@ -478,6 +478,9 @@
     trim: function (back) { trimStep(back); },
     say: function (back) { sayStep(back); },
     cut: function (back) { cutStep(back); },
+    opener: function (back) { openerStep(back); },
+    short: function (back) { shortStep(back); },
+    caption: function (back) { captionStep(back); },
     /* Module 32: the EIN. */
     e1: function (back) { choose('biz', 'Have you set up your business with your state?', 'For example, as an LLC.', D.PICKS.biz, back); },
     sheet: function (back) {
@@ -1547,6 +1550,52 @@
       btn('Now edit it', 'data-bp="next"'), false, back);
   }
 
+  /* ---------- Module 20: a hook, a short script and a caption for her first educational voiceover ----------
+     The app gives the frame: how she opens, then her own points from Module 18, then how she closes. It writes no
+     fact about skin, a product or a treatment. Her opener and her close are picks (positions). Her points are the
+     words she typed in Module 18, read from her device and saved nowhere new. If she typed none, the three
+     questions of her topic stand in, to answer out loud. */
+  function openerAt() { var n = D.PICKS.opener.indexOf(S().ans.opener); return n < 0 ? 0 : n; }
+  function closerAt() { var n = D.PICKS.closer.indexOf(S().ans.closer); return n < 0 ? 0 : n; }
+  function openers() { var t = teachAt(); return [topicOf().line, D.HOOKS.asks[t], D.HOOKS.one[t]]; }
+  function voLines() { var pts = pointsOf(); return [openers()[openerAt()]].concat(pts.length ? pts : D.TEACH.asks[teachAt()], [D.HOOKS.close[closerAt()][1]]); }
+  function voSeconds() { return Math.max(5, Math.round(voLines().join(' ').split(/\s+/).length / 2.4)); }
+  function voText() { return voLines().join('\n'); }
+  /* Her caption: her hook, her points as a short list, her close, and her business when her plan has its name. */
+  function capText() {
+    var name = planName(), pts = pointsOf(), l = voLines();
+    return [l[0]].concat(pts.length ? [pts.map(function (p, k) { return (k + 1) + '. ' + p; }).join('\n')] : [], [l[l.length - 1] + (name ? ' ' + D.REEL.build[0].replace('{name}', function () { return name; }) : '')]).join('\n\n');
+  }
+  function openerStep(back) {
+    var at = S().ans.opener ? openerAt() : -1;
+    page(backBar() + '<h1>How will you open?</h1><p class="bp-m">' + (S().ans.teach ? 'Your topic from Module 18, three ways in.' : 'One topic, three ways in.') + ' Tap the one that sounds like you.</p>' + openers().map(function (x, k) {
+      return '<button type="button" class="bp-opt is-idea" data-bp="pick-answer" data-key="opener" data-val="' + D.PICKS.opener[k] + '" aria-pressed="' + (at === k) + '"><b>' + esc(x) + '</b><small>' + D.HOOKS.kinds[k][0] + '. ' + D.HOOKS.kinds[k][1] + '</small></button>';
+    }).join(''), '', false, back);
+  }
+  function shortStep(back, same) {
+    var l = voLines(), pts = pointsOf(), n = l.length, at = closerAt(), story = S().done.indexOf('story') >= 0 || !!S().ans.leave;
+    page(backBar() + '<h1>Keep it short</h1><p class="bp-m">' + (pts.length ? 'A hook, your own points, a close. About ' + voSeconds() + ' seconds out loud.' : 'A hook, three answers out loud, a close.') + '</p>' +
+      '<div class="bp-card fl-card"><p class="bp-k">Your script</p>' + l.map(function (x, k) {
+        return '<div class="bp-vo"><small>' + (k === 0 ? 'Hook' : k === n - 1 ? 'Close' : pts.length ? 'Point ' + k : 'Answer out loud') + '</small><p>' + esc(x) + '</p></div>';
+      }).join('') + '<p class="bp-k bp-gap">How you close</p><div class="bp-chips is-wrap" role="group" aria-label="How you close">' + D.HOOKS.close.map(function (c, k) {
+        return '<button type="button" data-bp="closer" data-val="' + c[0] + '" aria-pressed="' + (at === k) + '">' + c[1] + '</button>';
+      }).join('') + '</div></div>' +
+      '<button type="button" class="bp-ghost bp-gap" data-bp="copy-vo">Copy my script</button>' +
+      '<div class="bp-card fl-card"><p class="bp-k">Make it shorter</p>' + todo(D.HOOKS.cut) + '</div>' +
+      (story ? '<div class="bp-card fl-card"><p class="bp-k">Your story, shorter</p><p class="bp-m">' + D.HOOKS.story + '</p><p class="bp-sign">' + esc(messageOf().line) + '</p></div>' : ''),
+      btn('Now my caption', 'data-bp="next"'), false, back, same);
+  }
+  function captionStep(back) {
+    page(backBar() + '<h1>Your caption</h1><p class="bp-m">The words under your post. Built from your hook, your points and your close.</p>' +
+      '<div class="bp-card fl-card"><p class="bp-k">Your caption</p><p class="bp-sign" id="bp-capt">' + esc(capText()).replace(/\n/g, '<br>') + '</p></div>' +
+      '<button type="button" class="bp-ghost bp-gap" data-bp="copy-capt">Copy my caption</button>' +
+      '<div class="bp-card fl-card"><p class="bp-k">What a caption does</p>' + todo(D.HOOKS.cap) + '</div>' +
+      (S().done.indexOf('teach') >= 0 ? '<div class="bp-card fl-card"><p class="bp-k">It fits your carousel too</p><p class="bp-m">' + D.HOOKS.too + '</p></div>' : '') +
+      '<div class="bp-card fl-card"><p class="bp-k">Before you post</p>' + todo(careOf()) + '</div>' +
+      '<div class="bp-card fl-card"><p class="bp-k">Your path uses it here</p>' + D.HOOKS.later.map(pathRow).join('') + '</div>',
+      btn('Now record it', 'data-bp="next"'), false, back);
+  }
+
   /* ---------- the confidence challenge: her words, a place to practice, and her own camera ---------- */
   function challengeStep(back) {
     var l = D.LESSONS[cur], title = D.moduleAt(l.n)[1], photo = isPhoto(cur), clips = clipsOf(cur), done = chalDone(cur), name = H().firstName();
@@ -1557,12 +1606,13 @@
       cur === 'self' ? ['Something I’m afraid to do: ' + lower(fear[0]) + '.', 'Saying it out loud makes it smaller.', 'My first small step: ' + lower(fear[1])] :
       cur === 'model' ? [leanNow ? 'My ideal place to work is ' + sayKind(leanNow) + '.' : 'I’m still choosing where I’ll work.'].concat(want ? [want[1]] : [], ['I’m not there yet. I’m learning what it takes.']) :
       cur === 'client' ? ['I want to help ' + person.one + '.', person.want, voice('What I’d tell {them}: ', person.she) + lower(person.stop[2])] :
+      cur === 'hooks' ? voLines() :
       clips ? clips.map(function (x, k) { return 'Clip ' + (k + 1) + '. ' + x; }) :
       photo ? [] : (draft || (draft = make())).lines;
-    chalMode = done ? S().chal[cur].m : photo ? 'photo' : clips ? 'video' : D.VOICE.indexOf(cur) >= 0 || A('cam') === 'I’d rather not' ? 'voice' : 'video';
+    chalMode = done ? S().chal[cur].m : photo ? 'photo' : clips ? 'video' : cur === 'hooks' ? 'voice' : D.VOICE.indexOf(cur) >= 0 || A('cam') === 'I’d rather not' ? 'voice' : 'video';
     tick = 0;
     page(backBar() + '<p class="bp-k">Confidence challenge ' + l.n + ' of ' + D.TOTAL + '</p><h1>' + title + '</h1><p class="bp-m">' + D.HOW[cur] + (cur === 'self' ? ' Your path comes back to it in Module ' + pad(fear[2]) + '.' : '') + '</p>' +
-      (photo || clips ? '' : '<div class="bp-tabs fl-segments" id="bp-modes">' + [['video', 'On camera'], ['voice', 'Voice only']].map(function (v) { return '<button type="button" data-bp="chal-mode" data-id="' + v[0] + '" aria-pressed="' + (chalMode === v[0]) + '">' + v[1] + '</button>'; }).join('') + '</div>') +
+      (photo || clips || cur === 'hooks' ? '' : '<div class="bp-tabs fl-segments" id="bp-modes">' + [['video', 'On camera'], ['voice', 'Voice only']].map(function (v) { return '<button type="button" data-bp="chal-mode" data-id="' + v[0] + '" aria-pressed="' + (chalMode === v[0]) + '">' + v[1] + '</button>'; }).join('') + '</div>') +
       '<div class="bp-phone is-me" id="bp-frame"><div class="bp-ticks">' + lines.map(function (_, k) { return '<i class="' + (k ? '' : 'is-on') + '"></i>'; }).join('') + '</div><div id="bp-mid">' + midArt(doing ? doing[5] : isMake(cur) ? 'design' : clips ? 'photo' : chalMode) + '</div><div class="bp-cp" id="bp-cp" aria-live="polite">' + esc(lines[0] || '') + '</div></div>' +
       '<ol class="bp-how"><li>' + (doing ? doing[1] : isMake(cur) ? 'Open Canva, or any design tool.' : photo ? 'Open your phone’s camera.' : clips ? 'See your three clips here.' : 'Practice your lines here, once.') + '</li><li>' + (doing ? doing[2] : isMake(cur) ? 'Make one square with your colors and your lettering. Save it to your phone.' : photo ? 'Take the photo. Keep it.' : clips ? 'Film each one with your phone’s own camera. Keep them.' : 'Record it with your phone’s own ' + '<span id="bp-tool">' + toolWord(chalMode) + '</span>. Keep it.') + '</li><li>Come back and tap I did it.</li></ol>' +
       '<p class="bp-m bp-center" id="bp-priv">' + (doing ? doing[3] : 'Private. It stays on your phone. This app doesn’t record or keep it.') + '</p>', ' ', true, back);
@@ -1738,6 +1788,14 @@
       run(cutLines(), end, cutsOf().map(function (v) { return v * 4; }));
     },
     'copy-cut': function () { copy(cutText(), 'Your cut list is copied'); },
+    /* Module 20: how she closes. A pick, drawn again where she stands. */
+    closer: function (b) {
+      var v = b.dataset.val; if (D.PICKS.closer.indexOf(v) < 0) return;
+      S().ans.closer = v; keep(); shortStep(false, true);
+      var again = q('[data-bp="closer"][data-val="' + v + '"]'); if (again) again.focus({ preventScroll: true });
+    },
+    'copy-vo': function () { copy(voText(), 'Your script is copied'); },
+    'copy-capt': function () { copy(capText(), 'Your caption is copied'); },
     /* Module 15: her profile. Her own bio is kept only when she rewrites it. Her picture is drawn here, on her device. */
     'bio-fresh': function () { delete S().ans.bio; keep(); bioStep(false, true); },
     'copy-bio': function () { copy(bioOf(), 'Bio copied'); },

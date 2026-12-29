@@ -9,6 +9,8 @@
 // and her web address is saved once, by the app's own web address sheet. Nothing is looked up for her.
 // Build 309 adds Modules 13 and 14: where her email lives is her plan's own decision with her plan's own prices,
 // no password is ever asked for, and her kit and first design are made from the colors already in her plan.
+// Build 319 adds Module 20: she picks how she opens and how she closes, and the app lays her own points of
+// Module 18 between them as a short script and a caption. It writes no fact, and records nothing.
 // Build 318 adds Module 19: she trims her three clips to ten seconds and picks one line for the top. The app
 // edits nothing, films nothing and names no editor. Her seconds and her line are picks.
 // Build 317 adds Module 18: the app frames her first carousel, and what she teaches is hers. It writes no fact
@@ -73,8 +75,8 @@ test('her starting point is the ten areas, and three of them can come from her p
 });
 
 test('every module that can be played has all its screens, and hands her something finished', () => {
-  assert.deepEqual(DATA.ORDER, ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'use', 'ein']);
-  assert.deepEqual(DATA.PLAY, {1: 'intro', 2: 'why', 3: 'self', 4: 'time', 5: 'lic', 6: 'model', 7: 'market', 8: 'client', 9: 'story', 10: 'board', 11: 'name', 12: 'web', 13: 'inbox', 14: 'kit', 15: 'social', 16: 'pillars', 17: 'light', 18: 'teach', 19: 'reel', 23: 'use', 32: 'ein'});
+  assert.deepEqual(DATA.ORDER, ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'use', 'ein']);
+  assert.deepEqual(DATA.PLAY, {1: 'intro', 2: 'why', 3: 'self', 4: 'time', 5: 'lic', 6: 'model', 7: 'market', 8: 'client', 9: 'story', 10: 'board', 11: 'name', 12: 'web', 13: 'inbox', 14: 'kit', 15: 'social', 16: 'pillars', 17: 'light', 18: 'teach', 19: 'reel', 20: 'hooks', 23: 'use', 32: 'ein'});
   // A module that writes a post has its two names, and every module has its name on a coaching checkpoint.
   DATA.ORDER.forEach(id => { assert.ok(DATA.MADE[id], id); if (DATA.FLOW[id].includes('post')) assert.equal(DATA.POST[id].length, 2, id + ' names its post'); });
   assert.deepEqual(Object.keys(DATA.POST).sort(), DATA.ORDER.filter(id => DATA.FLOW[id].includes('post')).sort());
@@ -221,6 +223,8 @@ test('a tapped answer is saved as its position, so the lists only grow at the en
   SHIPPED.teach = ['Before a first visit', 'The first ten minutes', 'A question people don’t ask', 'How I work', 'How I choose products'];
   SHIPPED.cut1 = SHIPPED.cut2 = SHIPPED.cut3 = ['2', '3', '4', '5'];
   SHIPPED.say = ['My business', 'My first idea', 'My second idea', 'My third idea'];
+  SHIPPED.opener = ['Just say it', 'Ask a question', 'Talk to one person'];
+  SHIPPED.closer = ['Save it', 'Follow', 'Share it'];
   assert.deepEqual(Object.keys(DATA.PICKS).sort(), Object.keys(SHIPPED).sort());
   Object.keys(SHIPPED).forEach(k => {
     assert.deepEqual(DATA.PICKS[k].slice(0, SHIPPED[k].length), SHIPPED[k], k + ' keeps its first options in place');
@@ -351,8 +355,8 @@ test('Module 10 keeps her look in her plan’s own decision, and builds her boar
   Object.keys(DATA.WHEN).forEach(id => DATA.WHEN[id].forEach(([at]) => { const m = /^Module (\d\d) · (Days \d+ to \d+)$/.exec(at); if (m) assert.equal(DATA.PHASES[DATA.phaseOf(+m[1])].d, m[2], id + ': ' + at); }));
   // Phase 2: all eight of its modules can be played (Build 309).
   assert.ok([7, 8, 9, 10, 11, 12, 13, 14].every(n => !!DATA.PLAY[n]));
-  // Phase 3 opens with Modules 15 (Build 313), 16 (Build 314), 17 (Build 316), 18 (Build 317) and 19 (Build 318). The rest of it still shows on My Path, closed.
-  assert.ok(DATA.PLAY[15] && DATA.PLAY[16] && DATA.PLAY[17] && DATA.PLAY[18] && DATA.PLAY[19] && !DATA.PLAY[20]);
+  // Phase 3 opens with Modules 15 (Build 313), 16 (Build 314), 17 (Build 316), 18 (Build 317), 19 (Build 318) and 20 (Build 319). The rest of it still shows on My Path, closed.
+  assert.ok(DATA.PLAY[15] && DATA.PLAY[16] && DATA.PLAY[17] && DATA.PLAY[18] && DATA.PLAY[19] && DATA.PLAY[20] && !DATA.PLAY[21]);
 });
 
 test('Module 11 keeps her working name in her plan’s own practice name, and never checks a name for her (Build 308)', () => {
@@ -731,7 +735,7 @@ test('Module 19 plans her first Reel: three clips trimmed to ten seconds, and on
   assert.deepEqual(R.later.map(([n, kind]) => DATA.moduleAt(n)[kind === 'c' ? 1 : 0]), ['Record an educational voiceover', 'Prepare one week of content']);
   assert.equal(DATA.DOING.reel.length, 6); assert.equal(DATA.DOING.reel[5], 'reel'); assert.match(screens, /m === 'reel' \? '<svg/);
   assert.match(DATA.DOING.reel[3], /This app posts nothing for you\./); assert.ok(DATA.MAKES.includes('reel'));
-  const mod = screens.slice(screens.indexOf('/* ---------- Module 19: her first Reel'), screens.indexOf('/* ---------- the confidence challenge'));
+  const mod = screens.slice(screens.indexOf('/* ---------- Module 19: her first Reel'), screens.indexOf('/* ---------- Module 20: a hook, a short script'));
   // It writes nothing to her plan but her program, links nowhere, opens no camera, asks her to type nothing, posts nothing and shares nothing.
   assert.ok(mod.length > 2000 && !/G\.[a-zA-Z]+\(|href=|fetch\(|navigator\.share|getUserMedia|<input|<textarea|<video/.test(mod));
   // Her clips are the three of Module 17, and Next waits until her three add up to the goal.
@@ -743,6 +747,43 @@ test('Module 19 plans her first Reel: three clips trimmed to ten seconds, and on
   assert.match(screens, /var hold = function \(\) \{ return beats \? beats\[tick\] : beat\(list\[tick\]\); \}, left = hold\(\);/);
   // Her new classes are new: each is styled once, and none belonged to another screen.
   ['.bp-cutbar ', '.bp-cuttrack ', '.bp-cut ', '.bp-stepper ', '.bp-phone .bp-top ', '.bp-playbtn '].forEach(c => assert.equal(look.split(c + '{').length, 2, c + 'is styled once'));
+});
+test('Module 20 opens her first voiceover: a hook, her own points, a close and a caption (Build 319)', () => {
+  assert.equal(DATA.PLAY[20], 'hooks');
+  assert.deepEqual(DATA.moduleAt(20), ['Hooks, captions and storytelling', 'Record an educational voiceover']);
+  assert.deepEqual(DATA.FLOW.hooks, ['hook', 'opener', 'short', 'caption', 'chal']);
+  assert.ok(!DATA.POST.hooks && !DATA.WHEN.hooks && !DATA.BROLL.hooks && !DATA.DOING.hooks && !DATA.MAKES.includes('hooks'), 'the app writes no post and films nothing: this challenge is her own voice');
+  // Earlier modules said what happens here: her voice over a few clips (Module 16), hooks and a shorter story (Module 09), and Modules 16 to 19 pointed here.
+  assert.deepEqual(DATA.FORMATS.find(f => f[0] === 'Voiceover').slice(1), ['Your voice over a few clips. No face needed.', [20, 'c']]);
+  assert.match(JSON.stringify(DATA.WHEN.story), /Module 20 · Days 31 to 45","You learn hooks, and tell it shorter\./);
+  ['IDEA', 'FILM', 'TEACH', 'REEL'].forEach(k => assert.ok(DATA[k].later.some(r => r[0] === 20), k + ' points here'));
+  assert.match(DATA.HOW.hooks, /^Voice only\. No face needed\./);
+  // Three ways to open and three ways to close. Both are tapped answers: positions in lists that only grow at the end.
+  const K = DATA.HOOKS;
+  assert.deepEqual(DATA.PICKS.opener, K.kinds.map(k => k[0])); assert.deepEqual(DATA.PICKS.closer, K.close.map(c => c[0]));
+  assert.equal(K.kinds.length, 3); assert.equal(K.close.length, 3);
+  // A question and a "this is for you" line for each of the five topics of Module 18, in their order.
+  assert.equal(K.asks.length, DATA.PICKS.teach.length); assert.equal(K.one.length, DATA.PICKS.teach.length);
+  K.asks.forEach(a => assert.match(a, /\?$/)); K.one.forEach(o => assert.match(o, /^If you.*, this is for you\.$/));
+  // The app gives the frame and none of the facts: no skin, product or treatment claim, no promise, nothing that asks a stranger to describe their skin.
+  const said = JSON.stringify([K, DATA.LESSONS.hooks, DATA.HOW.hooks, DATA.DONE.hooks, DATA.MADE.hooks]);
+  assert.ok(!/acne|wrinkle|botox|filler|peel|laser|cure|heal|treats?\b|fix(es)?\b|results?\b|DM me|ask me|trending|followers|algorithm|viral|views|guarantee|\bmust\b|required|\u2014/i.test(said));
+  assert.deepEqual(K.later.map(([n, kind]) => DATA.moduleAt(n)[kind === 'c' ? 1 : 0]), ['Record your first talking head', 'Prepare one week of content']);
+  const mod = screens.slice(screens.indexOf('/* ---------- Module 20: a hook, a short script'), screens.indexOf('/* ---------- the confidence challenge'));
+  // It writes nothing to her plan but her program, links nowhere, opens no microphone, asks her to type nothing, posts nothing and shares nothing.
+  assert.ok(mod.length > 2000 && !/G\.[a-zA-Z]+\(|href=|fetch\(|navigator\.share|getUserMedia|MediaRecorder|<input|<textarea|<audio|<video/.test(mod));
+  // Her script is her hook, then her own points of Module 18 (or its three questions, to answer out loud), then her close.
+  assert.match(mod, /function voLines\(\) \{ var pts = pointsOf\(\); return \[openers\(\)\[openerAt\(\)\]\]\.concat\(pts\.length \? pts : D\.TEACH\.asks\[teachAt\(\)\], \[D\.HOOKS\.close\[closerAt\(\)\]\[1\]\]\); \}/);
+  assert.match(mod, /function openers\(\) \{ var t = teachAt\(\); return \[topicOf\(\)\.line, D\.HOOKS\.asks\[t\], D\.HOOKS\.one\[t\]\]; \}/);
+  // The same care lines as her carousel stand before she posts.
+  assert.match(mod, /<p class="bp-k">Before you post<\/p>' \+ todo\(careOf\(\)\)/);
+  // A close that is not on the list is never saved.
+  assert.match(screens, /var v = b\.dataset\.val; if \(D\.PICKS\.closer\.indexOf\(v\) < 0\) return;\s+S\(\)\.ans\.closer = v; keep\(\); shortStep\(false, true\);/);
+  // The challenge is her voice: it reads her script, starts on voice, and shows no camera switch. The list of first voiceovers is unchanged.
+  assert.match(screens, /cur === 'hooks' \? voLines\(\) :/); assert.match(screens, /clips \? 'video' : cur === 'hooks' \? 'voice' : D\.VOICE/);
+  assert.match(screens, /\(photo \|\| clips \|\| cur === 'hooks' \? '' : '<div class="bp-tabs fl-segments" id="bp-modes">'/); assert.deepEqual(DATA.VOICE, ['ein', 'web']);
+  // Her new class is new: styled once, and it belonged to no other screen.
+  assert.equal(look.split('.bp-vo {').length, 2); assert.equal(screens.split('class="bp-vo"').length, 2);
 });
 test('Module 06 is her plan’s own decision about her space: asked once, her words nowhere else', () => {
   const dec = K.decisions.find(d => d.id === DATA.SPACE.id);

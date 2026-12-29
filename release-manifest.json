@@ -16,6 +16,45 @@
   },
   "builds": [
     {
+      "build": 319,
+      "date": "2026-12-28",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Module 20 can be played: she picks a hook and a close, and gets a short script and a caption for her first voiceover (test site only)",
+      "review": "founder",
+      "whatsNew": [
+        "Module 20 can be played. It is the sixth module of Phase 3, Become visible.",
+        "How will you open: her topic from Module 18, three ways in. She taps one.",
+        "Keep it short: her hook, her own three points and a close, as a script. It says about how many seconds it takes out loud.",
+        "She taps how she closes: save it, follow, or send it to a friend.",
+        "Your caption: the same words, as a caption she can copy.",
+        "Copy my script and Copy my caption put the words on her phone.",
+        "Her challenge is a voiceover. She practices her lines, then records with her own voice recorder."
+      ],
+      "known": [
+        "Test site only. The live app, the website and the sales page demo do not show the program.",
+        "The app does not record or keep her voice.",
+        "The app writes the hook and the close. The points between are the ones she typed in Module 18.",
+        "If she typed no points, the script shows three questions to answer out loud.",
+        "The app writes no fact about skin, a product or a treatment.",
+        "A voiceover has no camera choice. It is voice only.",
+        "She types nothing new. How she opens and how she closes are kept as taps.",
+        "Twenty-two of 47 modules can be played: 01 to 20, 23 and 32. Module 21 comes next.",
+        "No lesson videos yet."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/ready. On My Path, open Phase 3, then Module 20.",
+        "Look at the three ways to open. Does one sound like you?",
+        "On Keep it short, tap a different close. Does the script change?",
+        "Read the script out loud. Does it feel short enough to record?",
+        "Tap Copy my caption and paste it into Notes. Would you post it?",
+        "Tap Now record it, then Practice my lines. Is the pace right?",
+        "Open My Business. Is Voice · Module 20 in My Content?"
+      ]
+    },
+    {
       "build": 318,
       "date": "2026-12-28",
       "by": "Claude",

@@ -5316,3 +5316,30 @@ The founder’s word of December 28 still stands: "after this work on the applic
 **Next.** Module 20, Hooks, captions and storytelling, with its challenge "Record an educational voiceover". Promises it has to keep: "You learn hooks, and tell it shorter" (Module 09), "Voiceover: your voice over a few clips. No face needed." (Module 16).
 
 **Not to be promoted.** Test only.
+
+## Build 319 · Claude: Module 20 can be played, a hook, a short script and a caption for her first voiceover (test site only)
+
+The founder’s word of December 28 still stands: "after this work on the application", with "yeah keep building it". Engine 1.8.63, guide 56, library 20 and plan format 20 are unchanged.
+
+**Module 20, Hooks, captions and storytelling (`hooks`).** Its challenge is "Record an educational voiceover". Earlier modules had already said what happens here: "You learn hooks, and tell it shorter" (Module 09), "Voiceover: your voice over a few clips. No face needed." (Module 16), and Modules 16 to 19 pointed here. A list of hook formulas is what a blog gives her. Here she picks one, and leaves with a script and a caption made of her own words.
+
+- **How will you open** (`openerStep`, `HOOKS.kinds`, `openers()`). Her topic of Module 18, three ways in: its own line ("Just say it"), a question (`HOOKS.asks`), and a line to one person (`HOOKS.one`). One tap. If she picked no topic, the first topic stands in.
+- **Keep it short** (`shortStep`, `voLines()`). Her script: her hook, the three points she typed in Module 18 (`pointsOf()`), and a close. A line says about how many seconds it takes out loud. Three chips pick how she closes (`HOOKS.close`: save it, follow, send it to a friend). "Copy my script", three ways to make it shorter, and, once she has done Module 09, a card that shows the same shape around her one line.
+- **Your caption** (`captionStep`, `capText()`). The same words as a caption: hook, her points as a short list, her close, and "I’m building {name}." when her plan has a name. "Copy my caption", what a caption does, a note that it fits her carousel of Module 18, the same "Before you post" lines as Module 18 (`careOf()`), and where her path uses it (Modules 21 and 22).
+- **The challenge** is her voice. It reads her script in the practice frame, starts on voice, and shows no "On camera" switch (`cur === 'hooks'` in `challengeStep`). `VOICE` is unchanged. My Business calls it "Voice".
+
+**If she typed no points.** The script shows the three questions of her topic (`TEACH.asks`), each marked "Answer out loud", and her caption is her hook and her close. Nothing is written for her.
+
+**Held to the rules.** The app writes no fact about skin, a product or a treatment. A close that invites strangers to ask her about their skin was left out on purpose: it could push a founder who is not licensed yet toward giving advice. The app records nothing and opens no microphone. Nothing is said about reach, views or results. No "must", no "required", no em dashes.
+
+**Saved data.** Two new tapped picks, both positions: `opener` (in `HOOKS.kinds`, three options) and `closer` (in `HOOKS.close`, three options). Both lists may only grow at the end. No typed words, no new engine write, no new field type. Her points are read from the words Module 18 already keeps on her device.
+
+**The order.** `ORDER` is now 01 to 20, then 23, 32. A phone that had finished Module 19 is offered Module 20 next.
+
+**For ChatGPT (words and pictures).** The words are in `public/companion/program-data.js`: `HOOKS` (the three ways to open, the five questions, the five "this is for you" lines, the three closes, how to make it shorter, what a caption does), and the lesson entry with its `HOW`, `DONE` and `MADE` lines. Reword in place freely. Keep `HOOKS.kinds` and `HOOKS.close` in order (her plan keeps positions), and keep `HOOKS.asks` and `HOOKS.one` in the order of the five topics of Module 18. The opening picture is `illustrations/moisturiser.webp`, already in the app: if you have a better one for hooks, send it through the Shared Hub. The script rows are CSS (`.bp-vo` in `program.css`).
+
+**Files.** Changed: `public/companion/program-data.js`, `program.js`, `program.css`, `public/companion.html` (three cache numbers), `release-manifest.json`, `tests/program-303.test.mjs` (24 tests), `tests/browser/program-303.cjs` (a fourteenth walk, N, for Module 20).
+
+**Next.** Module 21, Speaking naturally on camera, with its challenge "Record your first talking head". Promises it has to keep: "You say it on camera, when you’re ready" (Module 03), "On camera: you, talking to one person for 20 seconds." (Module 16), and the ladder on My Path ("Your first talking head"). A founder who answered "I’d rather not" about the camera keeps a way through. Then Module 22, Prepare one week of content: her 20 ideas, her slides, her Reel and her voiceover go in her first week.
+
+**Not to be promoted.** Test only.
