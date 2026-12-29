@@ -16,6 +16,38 @@
   },
   "builds": [
     {
+      "build": 339,
+      "date": "2026-12-29",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Module 47 can be played: graduation (test site only)",
+      "review": "founder",
+      "whatsNew": [
+        "Module 47 can be played. It is the last module, right after Module 46.",
+        "What the 90 days were for: six things to be able to say, each beside the module that teaches it.",
+        "After Day 90: her plan’s next step, and where everything stays.",
+        "Then and now: her Day 1 words next to today’s.",
+        "Her challenge is to record one more hello and play it after her first one."
+      ],
+      "known": [
+        "Test site only. The live app, the website and the sales page demo do not show the program.",
+        "The lesson gives no score, no count and no certificate. Nothing has to be open, bought or signed.",
+        "“I understand my numbers” points to Module 29, which is not built yet. Its row says so and stays open.",
+        "The lesson saves nothing of its own. Her plan’s own sheets do the saving.",
+        "Forty-two of 47 modules can be played: 01 to 25 and 31 to 47. Modules 26 to 30 are not built.",
+        "No lesson videos yet."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/ready. On My Path, open Phase 6, then Module 47.",
+        "On What the 90 days were for, are these the six sentences you want her to be able to say?",
+        "Is one open circle (her numbers) all right until Modules 26 to 30 exist?",
+        "On Then and now, read both cards out loud. Does it feel like a real ending?",
+        "After the last screen, is anything missing? A keepsake, a bigger moment, a next offer?"
+      ]
+    },
+    {
       "build": 338,
       "date": "2026-12-29",
       "by": "Claude",

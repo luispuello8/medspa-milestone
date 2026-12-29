@@ -548,6 +548,9 @@
     binderplan: function (back) { binderplanStep(back); },
     bindernext: function (back) { bindernextStep(back); },
     bindersay: function (back) { bindersayStep(back); },
+    gradsay: function (back) { gradsayStep(back); },
+    gradnext: function (back) { gradnextStep(back); },
+    gradthen: function (back) { gradthenStep(back); },
     /* Module 32: the EIN. */
     e1: function (back) { choose('biz', 'Have you set up your business with your state?', 'For example, as an LLC.', D.PICKS.biz, back); },
     sheet: function (back) {
@@ -1029,7 +1032,7 @@
     sheetTimer = w.setInterval(function () {
       if (sheet && sheet.isConnected) return;
       w.clearInterval(sheetTimer);
-      var again = alive() ? { ideas: ideasStep, addr: addrStep, lock: lockStep, regsay: regsayStep, bankask: bankaskStep, insask: insaskStep, tourroad: tourroadStep, landsign: landsignStep, drawroad: drawroadStep, fileroad: fileroadStep, bookask: bookaskStep, bookroad: bookroadStep, payfirst: payfirstStep, payroad: payroadStep, sitesay: sitesayStep, siteroad: siteroadStep, replyroad: replyroadStep, visitroad: visitroadStep, soonroad: soonroadStep, bindernext: bindernextStep }[flow()[idx]] : null;
+      var again = alive() ? { ideas: ideasStep, addr: addrStep, lock: lockStep, regsay: regsayStep, bankask: bankaskStep, insask: insaskStep, tourroad: tourroadStep, landsign: landsignStep, drawroad: drawroadStep, fileroad: fileroadStep, bookask: bookaskStep, bookroad: bookroadStep, payfirst: payfirstStep, payroad: payroadStep, sitesay: sitesayStep, siteroad: siteroadStep, replyroad: replyroadStep, visitroad: visitroadStep, soonroad: soonroadStep, bindernext: bindernextStep, gradnext: gradnextStep }[flow()[idx]] : null;
       if (again) again(false, true);
     }, 300);
   }
@@ -2716,13 +2719,19 @@
       '<div class="bp-card fl-card"><p class="bp-k">' + n.where[0] + '</p><p class="bp-m">' + n.where[1] + '</p></div>',
       btn('Next', 'data-bp="next"'), false, back);
   }
+  /* Her plan's own next step, and the card that shows it: the plan's own row when the step has a sheet, its title
+     when it has none. Module 47 shows the same card. */
+  function planNext() { var nx = null; try { nx = H().guide().next || null; } catch (e) { nx = null; } return nx; }
+  function nextCard(nx) {
+    var n = D.BINDER;
+    return nx && nx.title ? '<div class="bp-card fl-card"><h3>' + n.next[0] + '</h3>' + (task(nx.id) ? insRow(nx.id) : '<p><b>' + esc(curl(nx.title)) + '</b></p>') +
+      '<p class="bp-m bp-gap">' + (nx.why ? esc(curl(nx.why)) + ' ' : '') + n.next[1] + '</p></div>' : '';
+  }
   function bindernextStep(back, same) {
-    var n = D.BINDER, nx = null, tell = stepOf(n.tell);
-    try { nx = H().guide().next || null; } catch (e) { nx = null; }
+    var n = D.BINDER, nx = planNext(), tell = stepOf(n.tell);
     var ids = [n.ready, n.test, n.soft].filter(function (id) { return !!task(id) && !(nx && nx.id === id); });
     page(backBar() + '<h1>What comes next.</h1><p class="bp-m">' + n.road + '</p>' +
-      (nx && nx.title ? '<div class="bp-card fl-card"><h3>' + n.next[0] + '</h3>' + (task(nx.id) ? insRow(nx.id) : '<p><b>' + esc(curl(nx.title)) + '</b></p>') +
-        '<p class="bp-m bp-gap">' + (nx.why ? esc(curl(nx.why)) + ' ' : '') + n.next[1] + '</p></div>' : '') +
+      nextCard(nx) +
       (ids.length ? '<div class="bp-card fl-card"><h3>' + n.week[0] + '</h3><p class="bp-m">' + n.week[1] + '</p>' + ids.map(function (id) { return roadRow(id); }).join('') +
         (tell && task(n.tell) ? '<p class="bp-m bp-gap">' + n.week[2].replace('{step}', function () { return esc(curl(tell.title || '')); }) + '</p>' : '') + '</div>' : '') +
       '<p class="bp-m bp-center">' + D.FILE.ready + '</p>' +
@@ -2734,12 +2743,57 @@
       '<div class="bp-card fl-card">' + binderRows().map(function (r) { return scriptRow(r[0], r[1]); }).join('') + '</div>', btn('Now present it', 'data-bp="next"'), false, back);
   }
 
+  /* ---------- Module 47: graduation ----------
+     What the 90 days were for is the founder's own six sentences, each beside the module that teaches it. A row is
+     ticked only when her path shows that module finished: the lesson counts nothing and scores nothing, and
+     nothing has to be open, bought or signed. What comes next is her plan's own next step, in the card Module 46
+     shows. Her Day 1 lines are Module 01's, read back. Today's are her plan out loud (Module 46) down to what she
+     opens with, then two short lines of ours. The lesson picks nothing, types nothing, saves nothing of its own
+     and writes nothing to her plan. */
+  /* One sentence and the module that teaches it. The tick is her path's own: that module is in her finished list. */
+  function gradRow(r) {
+    var n = D.GRAD, id = D.PLAY[r[1]], did = !!id && S().done.indexOf(id) >= 0;
+    return '<div class="bp-ln' + (did ? '' : ' is-todo') + '"><span' + (did ? '>✓' : ' aria-hidden="true">') + '</span><p><b>' + r[0] + '</b><small>' +
+      n.from[did ? 0 : id ? 1 : 2].replace('{n}', pad(r[1])).replace('{t}', function () { return id ? D.LESSONS[id].t : ''; }) + '</small></p></div>';
+  }
+  /* Today's hello, as rows, [label, line]: her plan out loud without its two closing rows, then ours. */
+  function gradRows() { return binderRows().slice(0, 1 - D.BINDER.rows.length).concat(D.GRAD.rows); }
+  function gradLines() { return gradRows().map(function (r) { return r[1]; }); }
+  function gradsayStep(back) {
+    var n = D.GRAD;
+    page(backBar() + '<h1>What the 90 days were for.</h1><p class="bp-m">' + n.lead + '</p>' +
+      '<div class="bp-card fl-card">' + n.say.map(gradRow).join('') + '</div>' +
+      '<p class="bp-m bp-center">' + n.free + '</p>', btn('Next', 'data-bp="next"'), false, back);
+  }
+  function gradnextStep(back, same) {
+    var n = D.GRAD;
+    page(backBar() + '<h1>After Day 90.</h1><p class="bp-m">' + n.next + '</p>' + nextCard(planNext()) +
+      '<div class="bp-card fl-card"><p class="bp-k">' + n.keepAt + '</p>' + n.keep.map(function (r) { return scriptRow(r[0], r[1]); }).join('') + '</div>' +
+      '<p class="bp-m bp-center">' + D.BINDER.not + '</p>', btn('Next', 'data-bp="next"'), false, back, same);
+  }
+  function gradthenStep(back) {
+    var n = D.GRAD, s = S(), did = chalDone('intro'), day = dayNumber();
+    page(backBar() + '<h1>Then and now.</h1><p class="bp-m">' + n.then + '</p>' +
+      '<div class="bp-card fl-card"><p class="bp-k">Day 1' + (s.startedOn ? ' · ' + niceDate(s.startedOn) : '') + '</p><p>' + esc(introLines().join(' ')) + '</p>' +
+      '<p class="bp-m">' + (did ? n.first[0].replace('{date}', function () { return niceDate(s.chal.intro.on); }) : n.first[1]) + '</p></div>' +
+      '<div class="bp-card fl-card"><p class="bp-k">Today' + (day ? ' · Day ' + day : '') + '</p>' + gradRows().map(function (r) { return scriptRow(r[0], r[1]); }).join('') + '</div>',
+      btn('Now record today’s', 'data-bp="next"'), false, back);
+  }
+
   /* ---------- the confidence challenge: her words, a place to practice, and her own camera ---------- */
-  function challengeStep(back) {
-    var l = D.LESSONS[cur], title = D.moduleAt(l.n)[1], photo = isPhoto(cur), clips = clipsOf(cur), done = chalDone(cur), name = H().firstName();
+  /* Her Day 1 lines (Module 01). Module 47 reads them back beside today's. */
+  function introLines() {
+    var name = H().firstName();
     var roleLine = { Student: 'I’m still in school.', Esthetician: 'I’m an esthetician.', 'Registered nurse': 'I’m a registered nurse.', 'Nurse practitioner': 'I’m a nurse practitioner.', Injector: 'I’m an injector.', Physician: 'I’m a physician.', 'Physician assistant': 'I’m a physician assistant.' }[A('pro')] || 'I’m just getting started.';
-    var doing = D.DOING[cur] || null, fear = row(D.AFRAID, S().ans.afraid) || D.AFRAID[0], leanNow = cur === 'model' ? leaning() : null, want = row(D.ROOM, S().ans.room), person = cur === 'client' ? clientOf() : null;
-    lines = cur === 'intro' ? [name ? 'Hi, I’m ' + name + '.' : 'Hi.', roleLine, 'One day I want my own business.', 'Today I’m starting.'] :
+    return [name ? 'Hi, I’m ' + name + '.' : 'Hi.', roleLine, 'One day I want my own business.', 'Today I’m starting.'];
+  }
+  /* A spoken challenge with steps of its own: [step one, step two, the line about privacy, the line once it is done].
+     Module 47 asks her to play her first recording only when her path shows she made one. */
+  function ownHow() { return cur === 'grad' ? D.GRAD[chalDone('intro') ? 'how' : 'solo'] : null; }
+  function challengeStep(back) {
+    var l = D.LESSONS[cur], title = D.moduleAt(l.n)[1], photo = isPhoto(cur), clips = clipsOf(cur), done = chalDone(cur);
+    var doing = D.DOING[cur] || null, own = ownHow(), fear = row(D.AFRAID, S().ans.afraid) || D.AFRAID[0], leanNow = cur === 'model' ? leaning() : null, want = row(D.ROOM, S().ans.room), person = cur === 'client' ? clientOf() : null;
+    lines = cur === 'intro' ? introLines() :
       cur === 'lic' ? ['Today I learned something about my license.', 'What I can offer depends on my state.', 'So I’m asking my board, in writing.'] :
       cur === 'self' ? ['Something I’m afraid to do: ' + lower(fear[0]) + '.', 'Saying it out loud makes it smaller.', 'My first small step: ' + lower(fear[1])] :
       cur === 'model' ? [leanNow ? 'My ideal place to work is ' + sayKind(leanNow) + '.' : 'I’m still choosing where I’ll work.'].concat(want ? [want[1]] : [], ['I’m not there yet. I’m learning what it takes.']) :
@@ -2751,6 +2805,7 @@
       cur === 'reply' ? replyLines() :
       cur === 'soon' ? soonLines() :
       cur === 'binder' ? binderLines() :
+      cur === 'grad' ? gradLines() :
       cur === 'hooks' ? voLines() :
       clips ? clips.map(function (x, k) { return 'Clip ' + (k + 1) + '. ' + x; }) :
       photo ? [] : (draft || (draft = make())).lines;
@@ -2759,8 +2814,8 @@
     page(backBar() + '<p class="bp-k">Confidence challenge ' + l.n + ' of ' + D.TOTAL + '</p><h1>' + title + '</h1><p class="bp-m">' + D.HOW[cur] + (cur === 'self' ? ' Your path comes back to it in Module ' + pad(fear[2]) + '.' : '') + '</p>' +
       (photo || clips || cur === 'hooks' ? '' : '<div class="bp-tabs fl-segments" id="bp-modes">' + [['video', 'On camera'], ['voice', 'Voice only']].map(function (v) { return '<button type="button" data-bp="chal-mode" data-id="' + v[0] + '" aria-pressed="' + (chalMode === v[0]) + '">' + v[1] + '</button>'; }).join('') + '</div>') +
       '<div class="bp-phone is-me" id="bp-frame"><div class="bp-ticks">' + lines.map(function (_, k) { return '<i class="' + (k ? '' : 'is-on') + '"></i>'; }).join('') + '</div><div id="bp-mid">' + midArt(doing ? doing[5] : isMake(cur) ? 'design' : clips ? 'photo' : chalMode) + '</div><div class="bp-cp" id="bp-cp" aria-live="polite">' + esc(lines[0] || '') + '</div></div>' +
-      '<ol class="bp-how"><li>' + (doing ? doing[1] : isMake(cur) ? 'Open Canva, or any design tool.' : photo ? 'Open your phone’s camera.' : clips ? 'See your three clips here.' : 'Practice your lines here, once.') + '</li><li>' + (doing ? doing[2] : isMake(cur) ? 'Make one square with your colors and your lettering. Save it to your phone.' : photo ? 'Take the photo. Keep it.' : clips ? 'Film each one with your phone’s own camera. Keep them.' : 'Record it with your phone’s own ' + '<span id="bp-tool">' + toolWord(chalMode) + '</span>. Keep it.') + '</li><li>Come back and tap I did it.</li></ol>' +
-      '<p class="bp-m bp-center" id="bp-priv">' + (doing ? doing[3] : 'Private. It stays on your phone. This app doesn’t record or keep it.') + '</p>', ' ', true, back);
+      '<ol class="bp-how"><li>' + (doing ? doing[1] : isMake(cur) ? 'Open Canva, or any design tool.' : photo ? 'Open your phone’s camera.' : clips ? 'See your three clips here.' : own ? own[0] : 'Practice your lines here, once.') + '</li><li>' + (doing ? doing[2] : isMake(cur) ? 'Make one square with your colors and your lettering. Save it to your phone.' : photo ? 'Take the photo. Keep it.' : clips ? 'Film each one with your phone’s own camera. Keep them.' : own ? own[1].replace('{tool}', function () { return '<span id="bp-tool">' + toolWord(chalMode) + '</span>'; }) : 'Record it with your phone’s own ' + '<span id="bp-tool">' + toolWord(chalMode) + '</span>. Keep it.') + '</li><li>Come back and tap I did it.</li></ol>' +
+      '<p class="bp-m bp-center" id="bp-priv">' + (doing ? doing[3] : own ? own[2] : 'Private. It stays on your phone. This app doesn’t record or keep it.') + '</p>', ' ', true, back);
     chalFoot();
   }
   function toolWord(m) { return m === 'voice' ? 'voice recorder' : 'camera'; }
@@ -2779,7 +2834,7 @@
   function chalFoot() {
     var done = chalDone(cur), photo = isPhoto(cur), clips = !!clipsOf(cur), last = idx === flow().length - 1;
     if (done) {
-      var priv = q('#bp-priv'); if (priv) priv.textContent = 'Done on ' + niceDate(S().chal[cur].on) + '. ' + (D.DOING[cur] ? D.DOING[cur][4] : 'Keep the file. You’ll want it on Day 90.');
+      var priv = q('#bp-priv'); if (priv) priv.textContent = 'Done on ' + niceDate(S().chal[cur].on) + '. ' + (D.DOING[cur] ? D.DOING[cur][4] : ownHow() ? ownHow()[3] : 'Keep the file. You’ll want it on Day 90.');
       return foot(btn(last ? 'Finish' : 'Keep going', 'data-bp="next"') + (photo ? '' : link(clips ? 'See the clips again' : 'Practice again', 'data-bp="practice"')));
     }
     foot(btn('I did it', 'data-bp="chal-done"') + '<div class="bp-two">' + (cur === 'pillars' ? link('Copy my 20 ideas', 'data-bp="copy-ideas"') : cur === 'teach' ? link('Copy my slides', 'data-bp="copy-deck"') : cur === 'reel' ? link('Copy my cut list', 'data-bp="copy-cut"') : cur === 'week' ? link('Copy my week', 'data-bp="copy-week"') : cur === 'reps' ? link('Copy my message', 'data-bp="copy-rep"') : photo ? '' : link(clips ? 'Show me the clips' : 'Practice my lines', 'data-bp="practice"')) + link('I’ll do it later', 'data-bp="chal-later"') + '</div>');

@@ -6077,3 +6077,47 @@ The founder’s word of December 28 still stands: "after this work on the applic
 **Next.** Module 47, Graduation and personal reflection, with its challenge "Compare your first video with today’s". Modules 26 to 30 wait for Luis’s word on how a program founder picks her services.
 
 **Not to be promoted.** Test only.
+
+## Build 339 · Claude: Module 47 can be played, graduation (test site only)
+
+The founder’s word of December 28 still stands: "after this work on the application", with "yeah keep building it". Engine 1.8.63, guide 56, library 20 and plan format 20 are unchanged.
+
+**Why Module 47.** Build 338 named it as next, and two lessons said her path comes back here: Module 45 and Module 46.
+
+**Where its words come from.** The founder’s own description of graduation, from the program he gave us on December 28: "She shouldn’t feel pressured to sign a lease, purchase equipment or open a business prematurely to graduate from your program. She should be able to say: I know what I’m building. I know who I’m building it for. I understand my numbers. I know what I need to do next. I know what can wait. And I’m finally comfortable telling people about it." The lesson is built on those six sentences, word for word.
+
+**Module 47, Graduation and personal reflection (`grad`).** Its challenge is "Compare your first video with today’s".
+
+- **What the 90 days were for** (`gradsayStep`, `gradRow()`). The six sentences, each beside one module: building → 09, who for → 08, numbers → 29, what to do next → 46, what can wait → 25, telling people → 45. A row is ticked only when that module is in her finished list, and then it names the module. A module she has not finished says "Module 09 is still open on your path." Module 29 is not built, so its row says "Module 29 isn’t open yet." and stays an open circle. Nothing is counted: no "5 of 6", no score. Under the list: "None of them needs a lease, equipment or an opening date." Nothing to tap.
+- **After Day 90** (`gradnextStep`). Her plan’s own next step, in the same card Module 46 shows, opening the plan’s own sheet. Then "Where everything stays": My Path and My Business, one line each. Then Module 46’s line: "Nothing here is a grade. You finish this program whether or not you’ve opened." The screen is drawn again from her plan when a sheet closes.
+- **Then and now** (`gradthenStep`). A Day 1 card: the day she started, the four lines Module 01 gave her, and the day she did that challenge ("You did this one on Sep 5. Find it on your phone."). A founder who never recorded it reads "No first one yet? Today’s can be your first." Then a Today card with her real day number ("Today · Day 90"): who she is and who she helps (her hello from Module 43), "I’ll open with facials." only when her Binder says what she opens with, and two lines of ours: "On Day 1 I said one day." and "Today I have a plan, and I know my next step."
+- **The challenge** is hers to say: the same lines to practice, then her own camera or her own voice recorder, then she plays her first one and this one. A founder with no first recording is not asked to play one. The app records nothing. It shows in My Business as "Video · Module 47" or "Voice · Module 47".
+
+**Three small changes outside the module, each with the same result on screen as before.**
+1. Module 46’s next-step card is now two helpers, `planNext()` and `nextCard()`, so Modules 46 and 47 show one card, not two copies. Walk AG passes unchanged.
+2. Module 01’s four lines are now a function, `introLines()`, so Module 47 reads back the same lines Module 01 shows.
+3. The challenge screen lets a spoken challenge bring its own steps (`ownHow()`). Only Module 47 uses it.
+
+**Reading the Binder.** As in Module 46, today’s hello asks her Binder what she opens with, through the screen’s own call (`MMConnected.binder`). That runs the precheck My Suite already runs, so her stored plan can gain the engine’s own inventory record the first time. Nothing she said changes. Walk AH checks it.
+
+**No plan write, no tap of its own.** The lesson picks nothing and types nothing. The guard test still counts eleven plan writes. Still 66 pick names, so 76 of the engine’s 96. The walk shows it: the first two pages store nothing at all, looking at a sheet saves nothing, and finishing the lesson and its challenge leaves her saved plan the same.
+
+**Six things I saw and did not change (for Luis and ChatGPT to weigh).**
+1. **Her numbers stay an open circle for now.** "I understand my numbers" points to Module 29 (Startup costs and monthly overhead), which is not built. A founder who finishes everything that is open sees five ticks and one open circle. That is honest, and it fills in by itself when the module exists. If Luis would rather point that sentence at Module 27, 28 or 30, it is one number in `GRAD.say`.
+2. **Which module teaches each sentence is my choice** (09, 08, 29, 46, 25, 45). Luis may see it differently.
+3. **She can graduate while five modules are missing.** After Module 47, Today still says "You’ve done every module that’s open. More modules are on the way."
+4. **The ending is quiet.** No certificate, no congratulations screen, no coaching offer and nothing to share. The last screen is the standard finished screen. The Phase 6 coaching checkpoint on My Path is as it was. If Luis wants a bigger moment at the end, that is a design decision for Luis and ChatGPT.
+5. **"Day 90" is how the program speaks** (Module 01 is "Say hello to your Day 90 self"). The Today card shows her real day number, which may not be 90.
+6. **The words of ours are stand-ins:** the lesson title "Meet your Day 90 self", its opening line, `GRAD.rows`, `GRAD.keep`, `GRAD.how` and `GRAD.solo`. They are ChatGPT’s to reword.
+
+**No new look.** The six sentences are the tick and open-circle rows Module 45 uses, the lines are Module 20’s script rows, and the next-step row is Module 31’s. No new CSS.
+
+**The order.** `ORDER` is now 01 to 25, then 31 to 47. A phone that had finished Module 46 is offered Module 47 next. Forty-two of 47 modules can be played.
+
+**For ChatGPT (words, pictures).** The words are in `public/companion/program-data.js`: `GRAD` and the lesson entry with its `HOW`, `DONE` and `MADE` lines. Reword in place freely, with two exceptions that a test holds: the six sentences in `GRAD.say` are the founder’s own and stay word for word, and `GRAD.free` keeps "lease, equipment or an opening date". Please keep the lesson’s own words free of amounts, scores, certificates, "congratulations", coaching offers, any treatment name, and never "must" or "required". The picture is Module 01’s (`vision-candle.webp`), on purpose: the path ends on the picture it began with. If you have one for this lesson, send it through the Shared Hub, 320 px or more each way.
+
+**Files.** Changed: `public/companion/program-data.js`, `program.js`, `public/companion.html` (three cache numbers), `release-manifest.json`, `tests/program-303.test.mjs` (45 tests: Module 47), `tests/browser/program-303.cjs` (a thirty-fourth walk, AH, for Module 47; walk B marks Module 47 done; walk AG now ends with Today offering Module 47). Not changed: `binder.js`, `suite-binder.js`, the engine.
+
+**Next.** Only Modules 26 to 30 are left. They wait for Luis’s word on how a program founder picks her services, so no further program build is planned until then.
+
+**Not to be promoted.** Test only.
