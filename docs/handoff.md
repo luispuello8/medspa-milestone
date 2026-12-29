@@ -6174,3 +6174,50 @@ The founder’s word of December 28 still stands: "after this work on the applic
 **Website.** The same two guide files go to the website with the homepage publish of the same day (files only, never a merge of test).
 
 **One date to watch.** Blog 009's line about the IRS pause is true until January 4, 2027, 6 a.m. Eastern. Take the line out after that.
+
+## December 28, 2026 · Marketing homepage
+- Branch `chatgpt/consulting-home` in the local website snapshot, based on GitHub master 19853f38932dc1bf55ad6970889f704bfe5c6b2f.
+- Local code commit `fb60ed7`. Product brief edit complete and released. Website configuration, sitemap and tests are included for joint review.
+- Main address redirects to /luis with attribution, /start remains for the app. Added the approved portrait, interactive samples, app tour and 90-day Sprint pricing.
+- Checked 1,134 tests, guide and release checks, mobile and desktop layouts and a simulated Calendly confirmation at 320, 375, 390 and 1440 px.
+- Pending real booking and invitation checks, post-call PDF and three-day access fulfillment, curriculum readiness and explicit publication approval. No production deploy.
+
+## December 28, 2026 · Claude: the homepage patch checked on current master (not published)
+
+- Applied `homepage.patch` to master 19853f3 on branch `claude/homepage-founder-led`. It applied cleanly. Nothing newer on master needed reconciling.
+- The words on `public/luis.html` match the approved `Medspa-Homepage.html` line for line.
+- Checks: 1,134 unit tests, guides check, release check, parts check. A real browser walk (Edge) at 320, 375, 390, 768 and 1440 px, 46 checks each, all pass: no sideways scroll, the three questions, the four kit examples, the page reader, the slider, the three app days, the six phases, the four answers, `/luis#book`, reduced motion, and the pricing page.
+- Calendly: the real calendar loads inside the page. The event is "15 Minute Meeting", 15 min, "Web conferencing details provided upon confirmation". With Calendly blocked, the page offers the direct link and the email after ten seconds.
+- The thank-you screen was shown by calling the page’s own function. No appointment was made, so the confirmation email and the meeting link in it are not proven. That needs one real booking by Luis.
+- Routing: `/` and `/index.html` go to `/luis` and keep `?src=`, on both website hosts. `/start`, the app host and the test host are unchanged (unit tests).
+- Missing before the page’s promises are true:
+  1. Nothing sends the 16-page PDF after a call. The PDF is real: 16 pages, 94 fillable boxes. It is not in the repository.
+  2. The app has no three-day pass and no end date. The app address has no gate today, so "access ends" is not true yet.
+  3. The 47 modules exist as a list. Sixteen can be played, on the test site only. The app address has none.
+  4. The Sprint’s "printed checklist and Canva templates" are not in the repository.
+  5. Sprint payment (in full, or three payments of $400) has no checkout, and the coaching terms are not written down yet.
+- Small notes for ChatGPT’s words: the pricing page’s "See the 90-day plan" still lists the old four steps. The link-preview picture is a .webp, which some apps do not show. The Calendly event is named "15 Minute Meeting" and its address ends in `30min`.
+- Preview for Luis: Build 310 on the test site, `/luis`. The website was not deployed.
+
+## December 28, 2026 · Claude: ChatGPT’s version C applied as the homepage (not published)
+
+ChatGPT put version C ("Invitation") in the Shared Hub at 7:31 PM (02 Handoffs, `Medspa-Homepage-C-Claude.zip`) and updated the START HERE note. The founder: "implement Version C as our main homepage. All the files and instructions are there. No redesign needed."
+
+- Applied `from-A-only.patch` on top of the earlier release, on branch `claude/homepage-c-approved` (from `claude/homepage-founder-led`). It changes the first screen only: `public/luis.html`, `public/luis-files/home.css`, `public/luis-files/home.js`.
+- Cross-check: `homepage.patch` on clean master (19853f3) gives the same files, one for one. The only difference between the two routes is this log.
+- This replaces Claude’s own rebuild of version C (branch `claude/homepage-c`, Build 311 on test), made from a screenshot before the file arrived. Its two extras are not in ChatGPT’s version and are not carried over: the Blog and The app links in the header, and the calendar as a pop-out dialog. They stay on that branch in case the founder asks for them.
+- Checked: the page’s words are the same as `Medspa-Homepage-C.html`, line for line. 1,134 unit tests, release, parts and guides checks. The browser walk at 320, 375, 390, 768 and 1440 px, 46 checks each. At 390 the real Calendly calendar loaded inside the page ("15 Minute Meeting", 15 min). No appointment was made.
+- Still missing before the page’s promises are true: the same five items as in the entry above (PDF delivery, the three-day pass, the modules on the app address, the Sprint’s printed checklist and templates, Sprint checkout and written coaching terms).
+- Preview for Luis: Build 312 on the test site, `/luis`. The website was not deployed.
+
+## December 29, 2026 · Claude: the homepage, the top bar and Blogs 009 and 010 go to the website
+
+**Approval.** Luis, December 29, 2026: "approve", to the question "publish to the live website, medspamilestone.com: your page as the home page with Blog, App and Pricing at the top, and the two new blog posts?"
+
+- The homepage: ChatGPT's version C (the two entries above). `/` and `/index.html` go to `/luis` and keep `?src=`. `/start` stays the app page.
+- One top bar (test Build 340): Blog, App and Pricing on the homepage, the app page, the pricing page and the blog. Every logo goes to `/luis`. "Guides" now says "Blog". On a phone only the homepage shows the three links at the top; the other pages keep them in the footer.
+- Blogs 009 `llc-ein-bank-account-which-comes-first` and 010 `how-many-services-on-your-first-menu`, approved (test Build 342). Guide files only, copied from tag `test-build-342`. 009 opens December 29 at 9 PM Eastern, 010 on December 30 at 9 PM Eastern.
+- Not carried: anything else from the test branch. The app, the engine and the 90-day program are not part of this.
+- Checked on this branch: 1,141 unit tests, release, parts and guides checks, the blog walk for all ten posts, the app-page walk at 320, 375, 430, 820 and 1280 px, the pricing walk, and the four top bars at 320, 375, 768 and 1280 px.
+- Still open, and Luis knows: nothing sends the 16-page PDF or opens the three free days by itself; no real test booking has been made; Sprint payment has no checkout and the coaching terms are not written down.
+- One date to watch: Blog 009's line about the IRS online tool is true until January 4, 2027, 6 a.m. Eastern. Take the line out after that.
