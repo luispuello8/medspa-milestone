@@ -1328,11 +1328,12 @@
      Every idea is a sentence built from something she already told us in Modules 01 to 15. When she skipped that
      answer the idea is its plain line (IDEAS in program-data.js), so nothing is made up for her. Her ideas are
      built again each time, so they follow her answers: the module keeps only the three she taps to make first.
+     Her newest small win is the last idea, unless "My name" or "My look" already says it: no idea is said twice.
      It writes nothing else, links nowhere and gives no advice about skin: "What I know" is hers to fill. */
   function ideasOf() {
     var a = S().ans, c = clientOf(), why = a.pull ? D.WHY[a.pull] : null, gift = many('good').map(function (t) { return row(D.GOOD, t); }).filter(Boolean)[0];
     var fear = row(D.AFRAID, a.afraid), belief = row(D.BELIEF, a.belief), diff = row(D.DIFF, a.diff), leave = row(D.LEAVE, a.leave), gap = many('gap').map(function (t) { return row(D.GAP, t); }).filter(Boolean)[0];
-    var lean = leaning(), name = planName(), words = boardOf().words.map(lower), mine = myTreatment(), voiceOnly = A('cam') === 'I’d rather not';
+    var lean = leaning(), name = planName(), words = boardOf().words.map(lower), mine = myTreatment(), voiceOnly = A('cam') === 'I’d rather not', win = milestone();
     var said = words.length > 1 ? words.slice(0, -1).join(', ') + ' and ' + words[words.length - 1] : words[0] || '';
     var made = [
       why ? why.h[0] : '',
@@ -1354,7 +1355,7 @@
       said ? ['', 'My look in one word', 'My look in two words', 'My look in three words'][words.length] + ': ' + said + '.' : '',
       gap ? 'One thing I didn’t see near me: ' + lower(gap[0]) + '.' : '',
       lean ? 'Right now I’m leaning toward ' + sayKind(lean) + '.' : '',
-      D.MILE[milestone()][0]
+      (win === 'name' && name) || (win === 'look' && said) ? '' : 'A small win: ' + D.MILE[win][0]
     ];
     return D.IDEAS.map(function (x, k) { return { id: x[0], pillar: x[1], format: D.FORMATS[x[2] === 4 && voiceOnly ? 3 : x[2]], line: made[k] || x[3], mine: !!made[k] }; });
   }

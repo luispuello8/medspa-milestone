@@ -607,6 +607,8 @@ test('Module 16 writes her 20 ideas from what she already said, in four pillars,
   assert.match(mod, /voiceOnly = A\('cam'\) === 'I’d rather not'/); assert.match(mod, /D\.FORMATS\[x\[2\] === 4 && voiceOnly \? 3 : x\[2\]\]/);
   // It says she counted the facials only when she did Module 23 and kept a bottle.
   assert.match(mod, /S\(\)\.done\.indexOf\('use'\) >= 0 && keptAll\(\)\.length \? /);
+  // Her newest small win is not said twice: when it is her name or her look, "My name" or "My look" already says it (Build 315).
+  assert.match(mod, /\(win === 'name' && name\) \|\| \(win === 'look' && said\) \? '' : 'A small win: ' \+ D\.MILE\[win\]\[0\]/);
   // No advice about skin, no promise of an audience and no result.
   const said = JSON.stringify([DATA.PILLARS, DATA.FORMATS, DATA.IDEAS]) + mod;
   assert.ok(!/followers|algorithm|viral|clears|cures|heals|acne|anti-aging|wrinkle|results/i.test(said));

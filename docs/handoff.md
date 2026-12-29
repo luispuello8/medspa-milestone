@@ -5222,3 +5222,17 @@ The founder’s word of December 28 still stands: "after this work on the applic
 **Next.** Module 17, Photography, lighting and framing, with its challenge "Capture intentional B-roll".
 
 **Not to be promoted.** Test only.
+
+## Build 315 · Claude: Module 16 fix, no idea is said twice (test site only)
+
+Found on the deployed test site right after Build 314. Idea 20, "This week’s small win", used her newest small win as it stood. For a founder whose newest win is her working name it read "My business has a working name.", and idea 16 already said "My business has a working name: Glow & Co. Skin." The same could happen with her look and idea 17.
+
+- **The fix** is in `ideasOf()` in `program.js`. Her small win is the last idea only when no other idea already says it. When her newest win is her name (and "My name" says it) or her look (and "My look" says it), the last idea is its plain line from `IDEAS`: "One small thing I finished this week."
+- **It now opens with "A small win: "**, then the line from `MILE`, so it reads as an update: "A small win: I picked my web address."
+- Walk J now checks that no two of her 20 ideas open with the same words.
+
+**Saved data: nothing.** No new key, no new engine write. Engine 1.8.63, guide 56, library 20 and plan format 20 are unchanged.
+
+**Files.** Changed: `public/companion/program.js`, `public/companion.html` (one cache number), `release-manifest.json`, `tests/program-303.test.mjs`, `tests/browser/program-303.cjs`.
+
+**Not to be promoted.** Test only.

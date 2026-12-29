@@ -16,6 +16,31 @@
   },
   "builds": [
     {
+      "build": 315,
+      "date": "2026-12-28",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Module 16 fix: no two of her 20 ideas say the same thing (test site only)",
+      "review": "founder",
+      "whatsNew": [
+        "Fix: two of her 20 ideas could say the same thing, her working name.",
+        "Her small win is now the last idea only when no other idea already says it.",
+        "It reads: A small win: I picked my web address."
+      ],
+      "known": [
+        "Test site only. The live app, the website and the sales page demo do not show the program.",
+        "When her newest small win is her name or her look, the last idea is a plain starter line.",
+        "Eighteen of 47 modules can be played: 01 to 16, 23 and 32. Module 17 comes next.",
+        "The app does not record. No lesson videos yet."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/ready. On My Path, open Phase 3, then Module 16.",
+        "Read your 20 ideas. Do any two say the same thing?"
+      ]
+    },
+    {
       "build": 314,
       "date": "2026-12-28",
       "by": "Claude",

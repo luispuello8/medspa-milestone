@@ -13,6 +13,7 @@
 // the app opens no account, looks nothing up and posts nothing.
 // Build 314: Module 16 can be played. Walk J plays it; her 20 ideas are written from what she already said, and a
 // founder who skipped ahead gets plain starters, never made-up ones.
+// Build 315: her small-win idea never repeats her name idea or her look idea.
 // Ten walks, so they can run side by side: MM_PART=J (Module 16), MM_PART=I (Module 15), MM_PART=H (Modules 13 and 14), MM_PART=G (Modules 11 and 12), MM_PART=F (Modules 09 and 10), MM_PART=E (Modules 07 and 08), MM_PART=D (Modules 03 and 06), MM_PART=A (welcome, Module 01 and 02, My Path, My Business, the app without
 // the program), MM_PART=B (Modules 04, 05, 23 and 32, with what Module 23 writes to her plan) and MM_PART=C (her own saved
 // plan, the /ready shortcut, and the live addresses where the program never runs). Without MM_PART all ten run.
@@ -1456,7 +1457,9 @@ async function walkJ(browser) {
   assert.equal(await line('My name'), 'My business has a working name: Glow & Co. Skin.');
   assert.equal(await line('My look'), 'My look in three words: calm, warm and clean.');
   assert.equal(await line('What I saw near me'), 'One thing I didn’t see near me: prices shown up front.');
-  assert(Object.values(DATA.MILE).map(m => m[0]).includes(await line('This week’s small win')), 'her small win is the newest thing that is true in her plan');
+  // Build 315: her newest small win is her name, and "My name" already says it, so the last idea is its plain line.
+  assert.equal(await line('This week’s small win'), 'One small thing I finished this week.');
+  assert.equal(new Set((await now().locator('.bp-opt.is-idea b').allInnerTexts()).map(x => x.replace(/[:.].*$/, ''))).size, 20, 'no two ideas open with the same words');
   assert.equal(await idea('Why I started').locator('small').innerText(), 'On camera · Module 21'); assert.equal(await idea('My look').locator('small').innerText(), 'Carousel · Module 18');
   // One pillar at a time, or all of them.
   await now().locator('[data-bp=idea-at]').filter({hasText: 'Who I help'}).click(); await page.waitForFunction(() => [...document.querySelectorAll('.bp-flow .c-page')].pop().querySelectorAll('.bp-opt.is-idea').length === 5);
@@ -1525,6 +1528,7 @@ async function walkJ(browser) {
   assert.match(await now().innerText(), /Starters for now\. They fill in as you do your modules\. Tap up to three to make first\./);
   assert.equal(await line('Why I started'), 'Why I want my own place.'); assert.equal(await line('Who I’m for'), 'This is who I’m building it for.'); assert.equal(await line('My name'), 'Help me pick a name.'); assert.equal(await line('My look'), 'I’m finding the look of my business.');
   assert.equal(await idea('Why I started').locator('small').innerText(), 'Voiceover · Module 20', 'she said she would rather not be on camera');
+  assert.equal(await line('This week’s small win'), 'A small win: I started.', 'the one thing that is true of her');
   assert(!/On camera/.test(await now().innerText()));
   await idea('Where I am today').click(); await next(); await title(/^Start with this one\.$/, 'three-bare');
   assert.deepEqual(await now().locator('.bp-say').allInnerTexts(), ['I have my license. Now I’m building the rest.']);
