@@ -487,6 +487,9 @@
     pace: function (back) { paceStep(back); },
     myweek: function (back) { myweekStep(back); },
     stick: function (back) { stickStep(back); },
+    vendor: function (back) { vendorStep(back); },
+    repqs: function (back) { repqsStep(back); },
+    repnote: function (back) { repnoteStep(back); },
     /* Module 32: the EIN. */
     e1: function (back) { choose('biz', 'Have you set up your business with your state?', 'For example, as an LLC.', D.PICKS.biz, back); },
     sheet: function (back) {
@@ -1718,6 +1721,70 @@
       btn('Now get it ready', 'data-bp="next"'), false, back);
   }
 
+  /* ---------- Module 24: what her brands ask before a first order, and one short message ----------
+     Her brands are those of the products she kept in Module 23, read from her own collection. What each brand asks
+     is the research library's sentence, word for word, with the page it was read on and the day. A brand the
+     library has not read says so. She taps the brand she will message first and up to three questions: all picks
+     (positions). The message is built from answers she already gave. Nothing is typed, and the app sends nothing:
+     she copies it, or opens it in her own email. */
+  function myBrands() {
+    var known = H().knowledge.brands || [], seen = {}, out = [];
+    keptAll().forEach(function (i) {
+      var name = tidy(i.brandName), key = i.custom ? 'own:' + name.toLowerCase() : i.brand;
+      if (!name || !key) return;
+      if (seen[key]) { seen[key].n++; return; }
+      var b = i.custom ? null : known.find(function (x) { return x.id === i.brand; });
+      out.push(seen[key] = { name: name, n: 1, says: b && b.account ? b.account : '', page: b && /^https:\/\//.test(b.source || '') ? b.source : '', on: b && b.checkedOn ? b.checkedOn : '' });
+    });
+    return out.slice(0, D.REPS.which.length);
+  }
+  function repAt() { var n = D.REPS.which.indexOf(S().ans.rep); return n >= 0 && n < myBrands().length ? n : 0; }
+  function repBrand() { return myBrands()[repAt()] || null; }
+  function repAsks() { var list = many('rq').filter(function (x) { return D.REPS.asks.indexOf(x) >= 0; }); return list.length ? list : D.REPS.asks.slice(0, 2); }
+  /* Who she is, in her own answers. A license is only said if she said she has one. */
+  function repHello() {
+    var name = H().firstName(), biz = planName(), pro = A('pro');
+    var who = pro === 'Student' ? 'I’m studying for my license.' : licensed() ? 'I’m a licensed ' + lower(pro) + '.' : '';
+    return (name ? 'I’m ' + name + '. ' : '') + (who ? who + ' ' : '') + 'I’m planning my own practice' + (biz ? ', ' + biz : '') + '.';
+  }
+  function repWhy() { var b = repBrand(); return b ? 'I’d like to learn about carrying ' + b.name + '.' : D.REPS.any; }
+  function repRows() {
+    var name = H().firstName();
+    return [['Who you are', repHello()], ['Why you’re writing', repWhy()]].concat(repAsks().map(function (x, k) { return ['Question ' + (k + 1), x]; }), [['Thank you', 'Thank you' + (name ? ', ' + name : '') + '.']]);
+  }
+  function repText() {
+    var name = H().firstName();
+    return 'Hello,\n\n' + repHello() + ' ' + repWhy() + '\n\n' + repAsks().map(function (x, k) { return (k + 1) + '. ' + x; }).join('\n') + '\n\nThank you' + (name ? ',\n' + name : '.');
+  }
+  function repWords() { return '<div class="bp-card fl-card"><p class="bp-k">' + D.REPS.words[0] + '</p>' + D.REPS.words[1].map(function (x) { return scriptRow(x[0], x[1]); }).join('') + '</div>'; }
+  function vendorStep(back) {
+    var list = myBrands(), at = S().ans.rep ? repAt() : -1;
+    if (!list.length) return page(backBar() + '<h1>' + D.REPS.none[0] + '</h1><p class="bp-m">' + D.REPS.none[1] + '</p>' +
+      '<div class="bp-card fl-card"><p class="bp-k">Where you pick them</p>' + pathRow([23, 'm']) + '</div>' + repWords(), btn('Pick my questions', 'data-bp="next"'), false, back);
+    page(backBar() + '<h1>What your brands ask</h1><p class="bp-m">From each brand’s own page, in plain words. Tap the one you’ll message first.</p>' + list.map(function (b, k) {
+      return '<button type="button" class="bp-opt is-idea" data-bp="pick-answer" data-key="rep" data-val="' + D.REPS.which[k] + '" aria-pressed="' + (at === k) + '"><b>' + esc(b.name) + '</b><small>' + esc(b.says || D.REPS.unread) + (b.says && b.on ? ' Checked ' + niceDate(b.on) + '.' : '') + '</small></button>';
+    }).join('') + repWords(), '', false, back);
+  }
+  function repqsStep(back) {
+    var mine = many('rq');
+    page(backBar() + '<h1>What do you want to know?</h1><p class="bp-m">Pick up to three. One is enough.</p>' + D.REPS.asks.map(function (x) {
+      return '<button type="button" class="bp-opt" data-bp="pick-many" data-key="rq" data-val="' + esc(x) + '" aria-pressed="' + (mine.indexOf(x) >= 0) + '">' + x + '</button>';
+    }).join(''), btn('Write my message', 'data-bp="next" id="bp-many"', !mine.length), false, back);
+  }
+  function repnoteStep(back) {
+    var b = repBrand(), fear = D.AFRAID.find(function (r) { return r[2] === 24; });
+    page(backBar() + '<h1>Your message is ready.</h1><p class="bp-m">' + (b ? 'For ' + esc(b.name) + '. ' : '') + 'Short on purpose.</p>' +
+      '<div class="bp-card fl-card">' + repRows().map(function (r) { return scriptRow(r[0], r[1]); }).join('') + '</div>' +
+      '<div class="bp-two"><button type="button" class="bp-ghost" data-bp="copy-rep">Copy it</button><a class="bp-ghost" href="mailto:?subject=' + encodeURIComponent(D.REPS.subject) + '&amp;body=' + encodeURIComponent(repText()) + '">Open my email</a></div>' +
+      (b && b.says ? '<div class="bp-card fl-card"><p class="bp-k">What their page says</p><p>' + esc(b.says) + '</p><p class="bp-m">' + (b.on ? 'Checked ' + niceDate(b.on) + '. ' : '') + D.REPS.theirs + '</p>' +
+        (b.page ? '<a class="bp-src" href="' + esc(b.page) + '" target="_blank" rel="noopener">Read it on their page</a>' : '') + '</div>' : '') +
+      (fear && S().ans.afraid === fear[0] ? '<div class="bp-card fl-card"><p class="bp-k">' + D.REPS.fear[0] + '</p><p class="bp-m">' + D.REPS.fear[1] + '</p></div>' : '') +
+      '<div class="bp-card fl-card"><p class="bp-k">Where to send it</p>' + todo(D.REPS.send) + '</div>' +
+      '<div class="bp-card fl-card"><p class="bp-k">When they answer</p>' + todo(D.REPS.after) + '</div>' +
+      '<div class="bp-card fl-card"><p class="bp-k">Your path uses it here</p>' + D.REPS.later.map(pathRow).join('') + '</div>',
+      btn('Now send it', 'data-bp="next"'), false, back);
+  }
+
   /* ---------- the confidence challenge: her words, a place to practice, and her own camera ---------- */
   function challengeStep(back) {
     var l = D.LESSONS[cur], title = D.moduleAt(l.n)[1], photo = isPhoto(cur), clips = clipsOf(cur), done = chalDone(cur), name = H().firstName();
@@ -1744,6 +1811,7 @@
   function toolWord(m) { return m === 'voice' ? 'voice recorder' : 'camera'; }
   function midArt(m) {
     return m === 'voice' ? '<div class="bp-wave">' + new Array(10).join('<i></i>') + '</div>' :
+      m === 'mail' ? '<svg class="bp-sil is-photo" width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="12" y="24" width="72" height="50" rx="8"/><path d="M14 31l34 24 34-24"/></svg>' :
       m === 'week' ? '<svg class="bp-sil is-photo" width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="12" y="18" width="72" height="64" rx="8"/><path d="M12 36h72M30 10v14M66 10v14"/><circle cx="32" cy="52" r="3"/><circle cx="56" cy="52" r="3"/><circle cx="44" cy="68" r="3"/></svg>' :
       m === 'reel' ? '<svg class="bp-sil is-photo" width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="26" y="8" width="44" height="80" rx="8"/><path d="M35 20h5M45.5 20h5M56 20h5"/><path d="M42 40v18l15-9z"/></svg>' :
       m === 'slides' ? '<svg class="bp-sil is-photo" width="96" height="96" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="12" y="14" width="50" height="66" rx="7"/><path d="M72 24h6a6 6 0 0 1 6 6v46a6 6 0 0 1-6 6H42"/><path d="M24 36h26M24 50h18"/></svg>' :
@@ -1759,7 +1827,7 @@
       var priv = q('#bp-priv'); if (priv) priv.textContent = 'Done on ' + niceDate(S().chal[cur].on) + '. ' + (D.DOING[cur] ? D.DOING[cur][4] : 'Keep the file. You’ll want it on Day 90.');
       return foot(btn(last ? 'Finish' : 'Keep going', 'data-bp="next"') + (photo ? '' : link(clips ? 'See the clips again' : 'Practice again', 'data-bp="practice"')));
     }
-    foot(btn('I did it', 'data-bp="chal-done"') + '<div class="bp-two">' + (cur === 'pillars' ? link('Copy my 20 ideas', 'data-bp="copy-ideas"') : cur === 'teach' ? link('Copy my slides', 'data-bp="copy-deck"') : cur === 'reel' ? link('Copy my cut list', 'data-bp="copy-cut"') : cur === 'week' ? link('Copy my week', 'data-bp="copy-week"') : photo ? '' : link(clips ? 'Show me the clips' : 'Practice my lines', 'data-bp="practice"')) + link('I’ll do it later', 'data-bp="chal-later"') + '</div>');
+    foot(btn('I did it', 'data-bp="chal-done"') + '<div class="bp-two">' + (cur === 'pillars' ? link('Copy my 20 ideas', 'data-bp="copy-ideas"') : cur === 'teach' ? link('Copy my slides', 'data-bp="copy-deck"') : cur === 'reel' ? link('Copy my cut list', 'data-bp="copy-cut"') : cur === 'week' ? link('Copy my week', 'data-bp="copy-week"') : cur === 'reps' ? link('Copy my message', 'data-bp="copy-rep"') : photo ? '' : link(clips ? 'Show me the clips' : 'Practice my lines', 'data-bp="practice"')) + link('I’ll do it later', 'data-bp="chal-later"') + '</div>');
   }
   function practice() {
     if (!lines.length) return;
@@ -1943,6 +2011,8 @@
     },
     'copy-week': function () { copy(weekText(), 'Your week is copied'); },
     'week-file': function () { H().saveFile(weekFile(), 'text/calendar', 'my-post-days.ics'); H().toast('Open the file to add it to your calendar.'); },
+    /* Module 24: her message, on her own phone. */
+    'copy-rep': function () { copy(repText(), 'Your message is copied'); },
     /* Module 15: her profile. Her own bio is kept only when she rewrites it. Her picture is drawn here, on her device. */
     'bio-fresh': function () { delete S().ans.bio; keep(); bioStep(false, true); },
     'copy-bio': function () { copy(bioOf(), 'Bio copied'); },

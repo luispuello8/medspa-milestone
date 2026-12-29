@@ -96,9 +96,10 @@
     talk: { n: 21, t: 'Say it to one person', m: 7, img: '/images/candle-01/illustrations/mask.webp', get: 'A 20-second script in your own words, and a warm-up', hook: 'Talk to one person.', sub: 'Not to a camera. To one person. Twenty seconds is plenty.', video: '' },
     week: { n: 22, t: 'Plan a week you can keep', m: 6, img: '/images/vision-candle.webp', get: 'Your first week of posts, on days you picked', hook: 'A small week you keep beats a big week you miss.', sub: 'Pick how many posts. Pick the day you start. We lay out your week.', video: '' },
     use: { n: 23, t: 'Build your facial, one bottle at a time', m: 8, img: '/images/candle-01/illustrations/cleanser.webp', get: 'How many facials are in each bottle, and what each one costs you', hook: 'A cheaper bottle can cost you more per facial.', sub: 'Keep one or keep several. We count the facials for you.', video: '' },
+    reps: { n: 24, t: 'Send one short message', m: 6, img: '/images/candle-01/illustrations/supply.webp', get: 'What your brands ask before a first order, and one message ready to send', hook: 'It starts with one short message.', sub: 'See what your brands ask before a first order. Pick your questions. We write the message.', video: '' },
     ein: { n: 32, t: 'Know what an EIN is before you need one', m: 6, img: '/images/hero-message-scene.webp', get: 'Your EIN sheet, and a voiceover script', hook: 'It’s a tax number for your business. And it’s free.', sub: 'One tap. We’ll tell you what to have ready.', video: '' }
   };
-  var ORDER = ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'use', 'ein'];
+  var ORDER = ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'use', 'reps', 'ein'];
 
   /* The steps of each module, in order. Every module ends with its confidence challenge. */
   var FLOW = {
@@ -125,6 +126,7 @@
     talk: ['hook', 'toone', 'say20', 'warm', 'chal'],
     week: ['hook', 'pace', 'myweek', 'stick', 'chal'],
     use: ['hook', 'find', 'cmp', 'added', 'post', 'chal', 'when'],
+    reps: ['hook', 'vendor', 'repqs', 'repnote', 'chal'],
     ein: ['hook', 'e1', 'sheet', 'post', 'chal', 'when']
   };
 
@@ -153,12 +155,13 @@
     talk: 'Three takes. Keep the one that sounds like you.',
     week: 'One sitting. Get each post ready, then post them one at a time.',
     use: 'Say what surprised you, in your own words.',
+    reps: 'One brand. One message. Their contact form or their email.',
     ein: 'Read it like you’re telling a friend. Your voice, no face.'
   };
   /* What the finished-module screen says. */
-  var DONE = { intro: 'Day 1 is done.', why: 'You know your why.', self: 'You named it.', model: 'You can picture it.', market: 'You’ve seen what’s out there.', client: 'You know who you’re for.', story: 'You have your story.', board: 'You can see it now.', name: 'It has a name to try.', web: 'You know what’s yours to own.', inbox: 'You know how to lock it up.', kit: 'It looks like yours now.', social: 'Your profile is ready.', pillars: 'You know what to post.', light: 'You know where to stand.', teach: 'You taught one small thing.', reel: 'You know how to cut a Reel.', hooks: 'You know how to open.', talk: 'You said it to one person.', week: 'Your first week is planned.', use: 'You know your number.', lic: 'Your question is ready.', time: 'That time is yours.', ein: 'You know what an EIN is.' };
+  var DONE = { intro: 'Day 1 is done.', why: 'You know your why.', self: 'You named it.', model: 'You can picture it.', market: 'You’ve seen what’s out there.', client: 'You know who you’re for.', story: 'You have your story.', board: 'You can see it now.', name: 'It has a name to try.', web: 'You know what’s yours to own.', inbox: 'You know how to lock it up.', kit: 'It looks like yours now.', social: 'Your profile is ready.', pillars: 'You know what to post.', light: 'You know where to stand.', teach: 'You taught one small thing.', reel: 'You know how to cut a Reel.', hooks: 'You know how to open.', talk: 'You said it to one person.', week: 'Your first week is planned.', reps: 'You asked.', use: 'You know your number.', lic: 'Your question is ready.', time: 'That time is yours.', ein: 'You know what an EIN is.' };
   /* What each finished module is called on a coaching checkpoint and in My Content. */
-  var MADE = { intro: 'My private introduction', why: 'My why, in words', self: 'My strengths, and my first small step', model: 'The kind of space I picture', market: 'My market card', client: 'My client card', story: 'My one line and my founder story', board: 'My vision board', name: 'My name ideas', web: 'My web address and handle ideas', inbox: 'My business email and my lock-up steps', kit: 'My brand kit and my first design', social: 'My profile: my name, my handle and my bio', pillars: 'My four pillars and my 20 content ideas', light: 'My first three clips, in good light', teach: 'My first carousel, in my own words', reel: 'My first Reel, planned to the second', hooks: 'My hook, my short script and my caption', talk: 'My 20 seconds, to one person', week: 'My first week of posts, on my days', time: 'My weekly time', lic: 'My question for the board', use: 'My facial and what it costs', ein: 'My EIN voiceover' };
+  var MADE = { intro: 'My private introduction', why: 'My why, in words', self: 'My strengths, and my first small step', model: 'The kind of space I picture', market: 'My market card', client: 'My client card', story: 'My one line and my founder story', board: 'My vision board', name: 'My name ideas', web: 'My web address and handle ideas', inbox: 'My business email and my lock-up steps', kit: 'My brand kit and my first design', social: 'My profile: my name, my handle and my bio', pillars: 'My four pillars and my 20 content ideas', light: 'My first three clips, in good light', teach: 'My first carousel, in my own words', reel: 'My first Reel, planned to the second', hooks: 'My hook, my short script and my caption', talk: 'My 20 seconds, to one person', week: 'My first week of posts, on my days', reps: 'My first message to a brand', time: 'My weekly time', lic: 'My question for the board', use: 'My facial and what it costs', ein: 'My EIN voiceover' };
 
   /* Module 02: her why. h: first line, warm then bold. b: the second line when she adds no detail. ph: an example detail. */
   var WHO = ['Teens with breakouts', 'Busy moms', 'Brides', 'People who’ve never had a facial', 'Women over 40'];
@@ -405,7 +408,7 @@
     ['Quiet and elegant', 'italic', 'Your name in a soft serif italic. Everything else in a clean sans.']
   ];
   var FONTS = { serif: 'Cormorant Garamond', sans: 'Plus Jakarta Sans' };
-  var MAKES = ['kit', 'social', 'pillars', 'teach', 'reel', 'week'];
+  var MAKES = ['kit', 'social', 'pillars', 'teach', 'reel', 'week', 'reps'];
 
   /* Module 15: her profile, put together from what she already made. The app opens no account, posts nothing and
      looks nothing up: she pastes each part into the app she picked. No app's own limits are stated here.
@@ -434,7 +437,9 @@
     reel: ['Reel', 'Open your app’s editor, or any video editor. Add your three clips, in order.', 'Trim each one to its seconds. Put your words on top. Save it.',
       'Post it when you’re ready, not before. This app posts nothing for you.', 'Keep your Reel. Module 22 puts it in your first week.', 'reel'],
     week: ['Week', 'In one sitting, get each post ready: its picture or clip, and its caption.', 'Keep them in one album on your phone, in order.',
-      'Post them when you’re ready, not before. This app posts nothing for you.', 'Keep your week. Next week: the same days, the next ideas.', 'week']
+      'Post them when you’re ready, not before. This app posts nothing for you.', 'Keep your week. Next week: the same days, the next ideas.', 'week'],
+    reps: ['Message', 'Send your message to one brand. Their contact form or their email both count.', 'Save their reply when it comes.',
+      'This app sends nothing. It goes from your own email, or their own form.', 'Their answer is the one that counts. Keep it for your budget in Module 29.', 'mail']
   };
 
   /* Module 16: her content pillars, and 20 ideas. Every idea is a sentence built from an answer she already gave
@@ -616,6 +621,33 @@
     later: [[45, 'm']]
   };
 
+  /* Module 24: what her brands ask before a first order, and one short message to a representative. The
+     brands are those of the products she kept in Module 23. What a brand asks is the research library's own
+     sentence, with the page it was read on and the day: none of it is written here. Nothing is typed, and the
+     app sends nothing.
+     REPS  which: the place of a brand in her own list. Her plan keeps the POSITION (PICKS.rep): add at the
+           end only. asks: the questions she can put in her message, as they are written in it. Her plan keeps
+           the POSITION (PICKS.rq1 to rq3): add at the end only. unread: said for a brand the library has not
+           read. none: for a founder with no brand yet. any: the line of her message when there is no brand.
+           subject: of her email. theirs: said under what we read. words: the words she will hear, each
+           [word, what it means]. fear: for the founder who named this fear in Module 03. send, after: where
+           to send it and what to do with the answer. later: where her path uses it. */
+  var REPS = {
+    which: ['1', '2', '3', '4', '5', '6', '7', '8'],
+    asks: ['Is there a minimum for a first order?', 'Do you have an opening package for a new solo practice?', 'What do you need from me to open an account?', 'Could you send me your professional price list?',
+      'Do you offer training on your products?', 'Can I try the products before I order?', 'Is there a minimum when I reorder?', 'How long does shipping take?'],
+    unread: 'We haven’t read this brand’s page. Your message asks them.',
+    none: ['No brands picked yet', 'Your message still works. It asks any brand the same things.'],
+    any: 'I’d like to learn about carrying your line.',
+    subject: 'A question about opening an account',
+    theirs: 'Pages change. Their answer is the one that counts.',
+    words: ['Words you’ll hear', [['Opening order', 'Your first order with a brand.'], ['Minimum', 'The least you can order at one time.'], ['Pro account', 'The brand’s account for professionals. Prices often show only after you sign in.'], ['Rep', 'Short for representative. The person at the brand who answers you.']]],
+    fear: ['You named this one', 'In Module 03, this was the thing that scared you. Your first small step was to write down the one question you’d ask. You just did. And nobody is asking you to call. A message counts.'],
+    send: ['Look on their website for Professionals, Wholesale or Contact.', 'A contact form counts. So does an email.', 'One brand is enough for today.'],
+    after: ['Save their reply.', 'A minimum or an opening package? Write the number down.', 'Asking is not ordering. Take your time.'],
+    later: [[29, 'c']]
+  };
+
   /* A post a module writes: [the headline over it, its name in My Content]. */
   var POST = { why: ['We wrote your why.', 'My why'], self: ['We made your strengths card.', 'What I bring'], model: ['We wrote your post.', 'Where I’ll work'], market: ['We wrote your research post.', 'Research day'], client: ['We wrote your post.', 'Who I help'], story: ['We wrote your founder story.', 'My founder story'], board: ['We wrote your post.', 'My look'], name: ['We wrote your naming post.', 'Help me pick a name'], web: ['We wrote your first voiceover.', 'My first voiceover'], inbox: ['We wrote your milestone post.', 'My latest milestone'], kit: ['We wrote your post.', 'My first design'], use: ['We made your post.', 'Product post'], ein: ['We wrote your voiceover.', 'EIN voiceover'] };
   var first = function (list) { return list.map(function (x) { return x[0]; }); };
@@ -631,7 +663,8 @@
     cut1: REEL.secs, cut2: REEL.secs, cut3: REEL.secs, say: REEL.say,
     opener: first(HOOKS.kinds), closer: first(HOOKS.close),
     talkto: first(TALK.to), bring: TALK.bring,
-    pace: first(WEEK.pace), wstart: DAYS };
+    pace: first(WEEK.pace), wstart: DAYS,
+    rep: REPS.which, rq1: REPS.asks, rq2: REPS.asks, rq3: REPS.asks };
 
   /* Module 23: the facial, in the order she uses it. `ml` is an example amount for one facial, never a rule:
      she sets her own with the slider. `id` is the library's category. */
@@ -682,6 +715,6 @@
     DIFF: DIFF, LEAVE: LEAVE, LOOKS: LOOKS, WORDS: WORDS, PICS: PICS,
     KIND: KIND, TESTS: TESTS, NAME: NAME, WEB: WEB, HELP: HELP, VOICE: VOICE, WAIT: WAIT,
     MAIL: MAIL, SAFE: SAFE, LOCK: LOCK, MILE: MILE, KIT: KIT, TYPE: TYPE, FONTS: FONTS, MAKES: MAKES,
-    APPS: APPS, BIO: BIO, DOING: DOING, PILLARS: PILLARS, FORMATS: FORMATS, IDEAS: IDEAS, IDEA: IDEA, EYE: EYE, FILM: FILM, TEACH: TEACH, REEL: REEL, HOOKS: HOOKS, TALK: TALK, WEEK: WEEK,
+    APPS: APPS, BIO: BIO, DOING: DOING, PILLARS: PILLARS, FORMATS: FORMATS, IDEAS: IDEAS, IDEA: IDEA, EYE: EYE, FILM: FILM, TEACH: TEACH, REEL: REEL, HOOKS: HOOKS, TALK: TALK, WEEK: WEEK, REPS: REPS,
     TOTAL: TOTAL, PLAY: PLAY, PICKS: PICKS, moduleAt: moduleAt, phaseOf: phaseOf };
 });

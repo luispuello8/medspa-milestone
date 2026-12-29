@@ -16,6 +16,45 @@
   },
   "builds": [
     {
+      "build": 322,
+      "date": "2026-12-28",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Module 24 can be played: what her brands ask before a first order, and one short message to send (test site only)",
+      "review": "founder",
+      "whatsNew": [
+        "Module 24 can be played. It is the second module of Phase 4, Understand your business.",
+        "What your brands ask: the brands of the products she kept in Module 23.",
+        "Each brand shows what its own page says about a first order, and the day we read it.",
+        "She taps the brand she will message first.",
+        "What do you want to know: she picks up to three questions.",
+        "Your message is ready: who she is, why she writes, her questions, thank you.",
+        "Copy it, or Open my email. A link goes to the brand’s own page.",
+        "Her challenge is to contact her first representative. A message counts."
+      ],
+      "known": [
+        "Test site only. The live app, the website and the sales page demo do not show the program.",
+        "The app sends nothing. The message goes from her own email, or the brand’s own form.",
+        "No address is filled in for her. She finds the brand’s contact page herself.",
+        "A brand she typed herself says we have not read its page.",
+        "A founder with no brands yet gets a message that asks any brand the same things.",
+        "She types nothing. The brand and her questions are kept as taps.",
+        "Twenty-five of 47 modules can be played: 01 to 24, and 32.",
+        "No lesson videos yet."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/ready. On My Path, open Phase 4, then Module 24.",
+        "Look at What your brands ask. Is each brand’s line easy to understand?",
+        "Tap a brand, then pick your questions. Are these the questions you would ask?",
+        "Read Your message is ready. Would you send it as it is?",
+        "Tap Copy it, then paste it in your notes. Does it read well?",
+        "Tap Open my email. Does your email open with the message in it?",
+        "Open My Business. Is Message · Module 24 in My Content?"
+      ]
+    },
+    {
       "build": 321,
       "date": "2026-12-28",
       "by": "Claude",

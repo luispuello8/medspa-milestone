@@ -18,7 +18,7 @@
 // typed words and stay on her device, and nothing is written or posted for her.
 // Build 316: Module 17 can be played. Walk K plays it; she trains her eye on four pairs of drawings, her three clips
 // go with the ideas she tapped in Module 16, and nothing new is saved.
-// Sixteen walks, so they can run side by side: MM_PART=P (Module 22), MM_PART=O (Module 21), MM_PART=N (Module 20), MM_PART=M (Module 19), MM_PART=L (Module 18), MM_PART=K (Module 17), MM_PART=J (Module 16), MM_PART=I (Module 15), MM_PART=H (Modules 13 and 14), MM_PART=G (Modules 11 and 12), MM_PART=F (Modules 09 and 10), MM_PART=E (Modules 07 and 08), MM_PART=D (Modules 03 and 06), MM_PART=A (welcome, Module 01 and 02, My Path, My Business, the app without
+// Seventeen walks, so they can run side by side: MM_PART=Q (Module 24), MM_PART=P (Module 22), MM_PART=O (Module 21), MM_PART=N (Module 20), MM_PART=M (Module 19), MM_PART=L (Module 18), MM_PART=K (Module 17), MM_PART=J (Module 16), MM_PART=I (Module 15), MM_PART=H (Modules 13 and 14), MM_PART=G (Modules 11 and 12), MM_PART=F (Modules 09 and 10), MM_PART=E (Modules 07 and 08), MM_PART=D (Modules 03 and 06), MM_PART=A (welcome, Module 01 and 02, My Path, My Business, the app without
 // the program), MM_PART=B (Modules 04, 05, 23 and 32, with what Module 23 writes to her plan) and MM_PART=C (her own saved
 // plan, the /ready shortcut, and the live addresses where the program never runs). Without MM_PART all twelve run.
 // MM_WIDTH (375 by default), MM_SHOT_DIR for pictures, PLAYWRIGHT_MODULE, PW_CHANNEL.
@@ -206,8 +206,8 @@ async function walkB(browser) {
   await page.waitForFunction(key => !localStorage.getItem(key), NOTES);
   const moved = (await plan(page)).ext.program;
   assert.deepEqual(moved.done, ['intro', 'why']); assert.equal(moved.startedOn, D); assert.deepEqual(moved.picks, {'q.cam': 0, 'q.time': 1, 'q.learn': 0, 'q.fear': 3});
-  // This walk is about Modules 04, 05, 23 and 32. Modules 03 and 06 (walk D), 07 and 08 (walk E), 09 and 10 (walk F), 11 and 12 (walk G), 13 and 14 (walk H), 15 (walk I), 16 (walk J), 17 (walk K), 18 (walk L), 19 (walk M), 20 (walk N), 21 (walk O) and 22 (walk P) have their own, so they are marked done here.
-  await page.evaluate(() => { const h = window.MMCompanionHost, p = h.guide().program; h.change(plan => h.G.setProgram(plan, h.knowledge, {startedOn: p.startedOn, picks: p.picks, done: p.done.concat(['self', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week'])}), true); });
+  // This walk is about Modules 04, 05, 23 and 32. Modules 03 and 06 (walk D), 07 and 08 (walk E), 09 and 10 (walk F), 11 and 12 (walk G), 13 and 14 (walk H), 15 (walk I), 16 (walk J), 17 (walk K), 18 (walk L), 19 (walk M), 20 (walk N), 21 (walk O), 22 (walk P) and 24 (walk Q) have their own, so they are marked done here.
+  await page.evaluate(() => { const h = window.MMCompanionHost, p = h.guide().program; h.change(plan => h.G.setProgram(plan, h.knowledge, {startedOn: p.startedOn, picks: p.picks, done: p.done.concat(['self', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'reps'])}), true); });
   await page.reload(); await stage.waitFor(); assert.match(await stage.innerText(), /Module 04 of 47/);
 
   // Module 04: a day, a time and a real calendar file that repeats every week.
@@ -313,7 +313,7 @@ async function walkB(browser) {
   await dock('Today'); await stage.getByText('You’ve done every module that’s open.').waitFor(); await look('all-done');
   // What Module 23 keeps of hers: how she uses her cleansers, the price she typed, the size of her own bottle.
   const end = (await plan(page)).ext.program, mine23 = Object.keys(end.vals).find(k => k.startsWith('my:'));
-  assert.deepEqual(end.done, ['intro', 'why', 'self', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'time', 'lic', 'use', 'ein']);
+  assert.deepEqual(end.done, ['intro', 'why', 'self', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'reps', 'time', 'lic', 'use', 'ein']);
   assert.deepEqual(end.use, {cleanser: {mode: 'one', ml: 5}, exfoliant: {mode: 'one'}}); assert.deepEqual(end.vals[CLEANSER], {p: 33}); assert.deepEqual(end.vals[mine23], {z: 200, u: 'ml'});
   assert.deepEqual(end.chal.time, {state: 'done', mode: 'photo', on: D}); assert.deepEqual(end.chal.lic, {state: 'later'}); assert.equal(end.chal.ein.mode, 'voice');
   assert.equal(end.picks.day, 0); assert.equal(end.picks.hr, 2); assert.equal(end.picks.svc, 1); assert.equal(end.picks.biz, 1); assert.match(end.words.mail, /^Hello,\n\nI am a nurse practitioner/);
@@ -2364,6 +2364,157 @@ async function walkP(browser) {
   await page.close();
 }
 
+/* Walk Q (Build 322): Module 24. Her brands are those of the products she kept in Module 23. Each one shows what its own
+   page says about a first order, as the research library read it. She taps the brand she will message first and up to
+   three questions, and gets one short message to copy or to open in her own email. The app sends nothing. A founder
+   with no brands yet gets the same message for any brand. */
+async function walkQ(browser) {
+  const {page, errors, seen, stage, now, look, title, tap, closed, dock} = await open(browser);
+  const DATA = require(path.join(folder, 'companion/program-data.js'));
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], {origin});
+  await page.goto(origin + '/companion?sample=1&program=1'); await stage.waitFor();
+  // She has finished Modules 01 to 23. In Module 23 she kept a product of three brands and added one of her own.
+  // In Module 03 the thing that scared her was calling a vendor or a rep.
+  const DONE = ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'use'];
+  const BRANDS = ['Skin Script', 'IMAGE Skincare', 'Dermalogica'];
+  await page.evaluate(([day, done, picks, brands]) => { const h = window.MMCompanionHost, K = h.knowledge, cats = window.MMProgramData.FACIAL.map(c => c.id);
+    const shelf = h.discover({service: 'skin', approaches: ['hands-on']}).items.filter(i => i.kind === 'product' && !i.custom && cats.includes(i.category));
+    const ids = brands.map(b => shelf.find(i => i.brandName === b).id);
+    h.change(plan => { plan = h.G.setProgram(h.G.setBlank(h.G.choose(plan, K, 'dec:brand-feel', 'luxe', day), K, 'practice_name', 'Glow & Co. Skin'), K, {startedOn: day, done, picks});
+      ids.forEach(id => { plan = h.G.collect(plan, K, id, {service: 'skin', state: 'interested'}, day); });
+      return h.G.collect(plan, K, 'my:', {name: 'Calm Cleanser', brandName: 'Rosewater Lab', service: 'skin', category: cats[0], state: 'interested'}, day); }, true); },
+    [D, DONE, {'q.cam': 0, pull: 2, who: 1, day: 0, hr: 2, want: 2, stop: 2, where: 0, good1: 0, good2: 1, good3: 2, afraid: 3, belief: 1, diff: 1, leave: 1, word1: 0, word2: 1, word3: 2, gap1: 0, nstyle: 1, letters: 0, app: 0, top1: 5, top2: 7, top3: 13, teach: 1, cut1: 1, cut2: 2, cut3: 1, say: 0, opener: 1, closer: 1, talkto: 0, bring: 1, pace: 1, wstart: 2}, BRANDS]);
+  await page.reload(); await stage.waitFor();
+  assert.match(await stage.innerText(), /Phase 4 · Understand your business[\s\S]*Module 24 of 47[\s\S]*Send one short message[\s\S]*Your challenge: contact your first representative/);
+  await look('today-24');
+  // What the research library says about her three brands: the walk reads it, as the screen does.
+  const lib = await page.evaluate(names => names.map(n => { const b = window.MMCompanionHost.knowledge.brands.find(x => x.name === n); return {name: n, says: b.account, page: b.source, on: b.checkedOn}; }), BRANDS);
+  const nice = iso => new Date(iso + 'T12:00:00').toLocaleDateString('en-US', {month: 'short', day: 'numeric'});
+  lib.forEach(b => { assert.ok(b.says && b.says.length > 20, b.name + ' has a sentence'); assert.match(b.page, /^https:\/\//); assert.match(b.on, /^\d{4}-\d\d-\d\d$/); });
+  const UNREAD = 'We haven’t read this brand’s page. Your message asks them.';
+  const next = () => now().locator('.bp-foot .bp-btn').click();
+  const copied = async () => (await page.evaluate(() => navigator.clipboard.readText())).replace(/\r\n/g, '\n');
+  const copyNote = async label => { await page.evaluate(() => navigator.clipboard.writeText('')); await tap(label); await page.waitForFunction(() => navigator.clipboard.readText().then(t => t.startsWith('Hello,'))); return copied(); };
+  const parts = () => now().locator('.bp-vo small').allInnerTexts(), said = () => now().locator('.bp-vo p').allInnerTexts();
+  const pressed = sel => now().locator(sel + '[aria-pressed=true]').evaluateAll(els => els.map(e => e.dataset.val));
+  const program = async () => (await plan(page)).ext.program;
+  const online = () => page.evaluate(key => window.MMCompanionHost.G.shareable(JSON.parse(localStorage.getItem(key)).guide).ext.program, PLAN);
+  const Q = DATA.REPS.asks;
+
+  await stage.getByRole('button', {name: 'Start'}).click(); await title(/^It starts with one short message\.$/, 'hook-24');
+  assert.match(await now().innerText(), /Module 24 · Vendors and opening order requirements[\s\S]*You leave with: what your brands ask before a first order, and one message ready to send[\s\S]*Then your challenge: contact your first representative/);
+  // Her brands: her own first, then the three she kept. Each says what its own page says, and the day it was read.
+  await tap('Let’s go'); await title(/^What your brands ask$/, 'vendor');
+  assert.deepEqual(await now().locator('.bp-opt.is-idea b').allInnerTexts(), ['Rosewater Lab'].concat(BRANDS));
+  assert.deepEqual(await now().locator('.bp-opt.is-idea small').allInnerTexts(), [UNREAD].concat(lib.map(b => b.says + ' Checked ' + nice(b.on) + '.')));
+  assert.deepEqual(await now().locator('.bp-opt.is-idea').evaluateAll(els => els.map(e => e.dataset.val)), ['1', '2', '3', '4']);
+  assert.deepEqual(await pressed('.bp-opt.is-idea'), [], 'no brand is picked for her');
+  assert.deepEqual(await parts(), ['Opening order', 'Minimum', 'Pro account', 'Rep']);
+  assert.equal(await now().locator('a[href]').count(), 0); assert.equal(await now().locator('input, textarea').count(), 0);
+  await look('vendor');
+  await now().locator('.bp-opt.is-idea[data-val="3"]').click(); await title(/^What do you want to know\?$/, 'repqs');
+  // Her questions: up to three. The button waits for the first one.
+  assert.deepEqual(await now().locator('.bp-opt').allInnerTexts(), Q); assert.deepEqual(await pressed('.bp-opt'), []);
+  assert.equal(await now().locator('#bp-many').isDisabled(), true);
+  await now().locator('.bp-opt').nth(0).click(); assert.equal(await now().locator('#bp-many').isDisabled(), false);
+  await now().locator('.bp-opt').nth(2).click(); await now().locator('.bp-opt').nth(4).click();
+  await now().locator('.bp-opt').nth(5).click(); await page.locator('.c-toast').filter({hasText: 'Three is plenty. Tap one to take it off.'}).waitFor();
+  assert.deepEqual(await pressed('.bp-opt'), [Q[0], Q[2], Q[4]]);
+  await now().locator('.bp-opt').nth(4).click(); assert.deepEqual(await pressed('.bp-opt'), [Q[0], Q[2]]);
+  await look('repqs');
+  // Her message: who she is, why she writes, her two questions and thank you. Every part is from an answer she gave.
+  await next(); await title(/^Your message is ready\.$/, 'repnote');
+  const image = lib[1];
+  assert.match(await now().innerText(), /For IMAGE Skincare\. Short on purpose\./);
+  assert.deepEqual(await parts(), ['Who you are', 'Why you’re writing', 'Question 1', 'Question 2', 'Thank you']);
+  const lines = await said();
+  assert.match(lines[0], /^I’m Emma\. I’m a licensed [a-z ]+\. I’m planning my own practice, Glow & Co\. Skin\.$/);
+  assert.deepEqual(lines.slice(1), ['I’d like to learn about carrying IMAGE Skincare.', Q[0], Q[2], 'Thank you, Emma.']);
+  const NOTE = 'Hello,\n\n' + lines[0] + ' I’d like to learn about carrying IMAGE Skincare.\n\n1. ' + Q[0] + '\n2. ' + Q[2] + '\n\nThank you,\nEmma';
+  assert.deepEqual(await now().locator('.bp-two > *').allInnerTexts(), ['Copy it', 'Open my email']);
+  assert.equal(await copyNote('Copy it'), NOTE); await page.locator('.c-toast').filter({hasText: 'Your message is copied'}).waitFor();
+  // Two links, and only two: her own email app with nobody filled in, and the brand's own page.
+  const hrefs = await now().locator('a[href]').evaluateAll(els => els.map(e => [e.getAttribute('href'), e.innerText.trim(), e.target, e.rel]));
+  assert.equal(hrefs.length, 2);
+  assert.ok(hrefs[0][0].startsWith('mailto:?subject=A%20question%20about%20opening%20an%20account&body='), 'no address is filled in for her'); assert.equal(hrefs[0][1], 'Open my email');
+  assert.equal(decodeURIComponent(hrefs[0][0].split('&body=')[1]), NOTE, 'her email is the message she read');
+  assert.deepEqual(hrefs[1], [image.page, 'Read it on their page', '_blank', 'noopener']);
+  assert.equal(await now().locator('input, textarea, form').count(), 0, 'she types nothing');
+  const note = await now().innerText();
+  assert.ok(note.includes('What their page says\n\n' + image.says) || note.replace(/\s+/g, ' ').includes('What their page says ' + image.says), 'the library’s sentence, as it is');
+  assert.match(note, new RegExp('Checked ' + nice(image.on) + '\\. Pages change\\. Their answer is the one that counts\\.'));
+  // Calling a rep was the fear she named in Module 03, so the module says it remembers.
+  assert.match(note, /You named this one\s+In Module 03, this was the thing that scared you\. Your first small step was to write down the one question you’d ask\. You just did\. And nobody is asking you to call\. A message counts\./);
+  assert.match(note, /Where to send it\s+Look on their website for Professionals, Wholesale or Contact\.\s+A contact form counts\. So does an email\.\s+One brand is enough for today\./);
+  assert.match(note, /When they answer\s+Save their reply\.\s+A minimum or an opening package\? Write the number down\.\s+Asking is not ordering\. Take your time\./);
+  assert.match(note, /Your path uses it here\s+29\s+Build your first business budget\s+Days 46 to 60 · a confidence challenge/i);
+  await look('repnote');
+  // The challenge is hers to do: no camera choice, her own steps, and her message one tap away.
+  await tap('Now send it'); await title(/^Contact your first representative$/, 'challenge-24');
+  assert.equal(await now().locator('#bp-modes').count(), 0, 'no camera choice'); assert.equal(await now().locator('#bp-mid svg').count(), 1);
+  assert.match(await now().innerText(), /Confidence challenge 24 of 47[\s\S]*One brand\. One message\. Their contact form or their email\.[\s\S]*Send your message to one brand\. Their contact form or their email both count\.[\s\S]*Save their reply when it comes\.[\s\S]*Come back and tap I did it\.[\s\S]*This app sends nothing\. It goes from your own email, or their own form\./);
+  assert.equal(await copyNote('Copy my message'), NOTE);
+  await tap('I did it'); await now().locator('#bp-priv').filter({hasText: /^Done on Dec 3\. Their answer is the one that counts\. Keep it for your budget in Module 29\.$/}).waitFor(); await look('challenge-24-done');
+  await tap('Finish'); await title(/^You asked\.$/, 'finish-24');
+  assert.match(await now().innerText(), /Module 24 of 47[\s\S]*Your challenge is done\./);
+  await tap('See My Business'); await closed(); await page.locator('[data-bp-view=business]').waitFor();
+  assert.match(await stage.innerText(), /Message · Module 24\s+Done Dec 3\./); await look('business-after-24');
+  const done24 = await program();
+  assert.deepEqual(done24.done, DONE.concat(['reps'])); assert.deepEqual(done24.chal.reps, {state: 'done', mode: 'photo', on: D});
+  assert.deepEqual([done24.picks.rep, done24.picks.rq1, done24.picks.rq2, done24.picks.rq3], [2, 0, 2, undefined], 'the brand and her questions are kept as positions');
+  assert.equal(done24.words, undefined, 'nothing typed, nothing kept'); assert.ok(!JSON.stringify(done24).includes('IMAGE'), 'no brand is written into her program');
+  const up = await online(); assert.deepEqual([up.picks.rep, up.picks.rq1, up.picks.rq2], [2, 0, 2]); assert.equal(up.words, undefined);
+  // Today moves on, and My Path shows two of Phase 4 open.
+  await dock('Today'); await stage.getByText('Module 32 of 47').waitFor();
+  await dock('My Path'); await page.locator('[data-bp-view=path]').waitFor();
+  if (!await stage.locator('[data-bp=lesson][data-id=reps]').count()) await stage.locator('[data-bp=phase][data-id="3"]').click();
+  await stage.locator('[data-bp=lesson][data-id=reps]').waitFor(); await look('path-phase-4-24');
+  assert.match(await stage.innerText(), /24 · Vendors and opening order requirements\s+Challenge: contact your first representative\s+Done\s+25 · Equipment research and purchasing decisions/);
+  // Opened again, her brand and her questions are as she left them. Another brand, another page.
+  await stage.locator('[data-bp=lesson][data-id=reps]').click(); await title(/^It starts with one short message\.$/, 'hook-24-again'); await tap('Let’s go'); await title(/^What your brands ask$/, 'vendor-again');
+  assert.deepEqual(await pressed('.bp-opt.is-idea'), ['3']);
+  await now().locator('.bp-opt.is-idea[data-val="1"]').click(); await title(/^What do you want to know\?$/, 'repqs-again'); assert.deepEqual(await pressed('.bp-opt'), [Q[0], Q[2]]);
+  await next(); await title(/^Your message is ready\.$/, 'repnote-own');
+  // Her own brand: the library has not read its page, so nothing is said about it and no page is linked.
+  assert.match(await now().innerText(), /For Rosewater Lab\. Short on purpose\./); assert.equal((await said())[1], 'I’d like to learn about carrying Rosewater Lab.');
+  assert.ok(!/What their page says/.test(await now().innerText())); assert.equal(await now().locator('a[href]').count(), 1); assert.equal(await now().locator('a.bp-src').count(), 0);
+  await page.locator('.bp-flow .c-x').click(); await closed();
+
+  // A founder who skipped ahead: no products kept, so no brand. Nothing is made up for her: her message asks any brand.
+  await page.evaluate(() => localStorage.clear()); await page.goto(origin + '/companion?sample=1&program=1'); await stage.waitFor();
+  await page.evaluate(day => { const h = window.MMCompanionHost; h.change(p => h.G.setProgram(p, h.knowledge, {startedOn: day, done: ['intro'], picks: {'q.cam': 2}}), true); }, D);
+  await page.reload(); await stage.waitFor();
+  await dock('My Path'); await page.locator('[data-bp-view=path]').waitFor();
+  if (!await stage.locator('[data-bp=lesson][data-id=reps]').count()) await stage.locator('[data-bp=phase][data-id="3"]').click();
+  await stage.locator('[data-bp=lesson][data-id=reps]').click(); await title(/^It starts with one short message\.$/, 'hook-24-bare'); await tap('Let’s go'); await title(/^No brands picked yet$/, 'vendor-bare');
+  assert.match(await now().innerText(), /Your message still works\. It asks any brand the same things\.\s+Where you pick them\s+23\s+Product knowledge and professional brands\s+Days 46 to 60/i);
+  assert.equal(await now().locator('.bp-opt').count(), 0, 'no brand is offered that she did not pick'); assert.deepEqual(await parts(), ['Opening order', 'Minimum', 'Pro account', 'Rep']);
+  await look('vendor-bare');
+  await next(); await title(/^What do you want to know\?$/, 'repqs-bare'); await now().locator('.bp-opt').nth(1).click();
+  await next(); await title(/^Your message is ready\.$/, 'repnote-bare');
+  assert.deepEqual(await parts(), ['Who you are', 'Why you’re writing', 'Question 1', 'Thank you']);
+  const bare = await said();
+  assert.match(bare[0], /^I’m Emma\. I’m a licensed [a-z ]+\. I’m planning my own practice\.$/); assert.deepEqual(bare.slice(1), ['I’d like to learn about carrying your line.', Q[1], 'Thank you, Emma.']);
+  const bareNote = await now().innerText();
+  assert.match(bareNote, /^[\s\S]*Your message is ready\.\s+Short on purpose\./); assert.ok(!/What their page says|You named this one|For .*\. Short on purpose/.test(bareNote), 'no brand, no page, no fear she did not name');
+  assert.equal(await now().locator('a[href]').count(), 1, 'only her own email');
+  await look('repnote-bare');
+  await next(); await title(/^Contact your first representative$/, 'challenge-24-bare');
+  await tap('I did it'); await now().locator('#bp-priv').filter({hasText: /^Done on Dec 3\./}).waitFor();
+  await tap('Finish'); await title(/^You asked\.$/, 'finish-24-bare');
+  await tap('See My Business'); await closed(); await page.locator('[data-bp-view=business]').waitFor();
+  assert.match(await stage.innerText(), /Message · Module 24\s+Done Dec 3\./);
+  const skipped = await program();
+  assert.deepEqual(skipped.done, ['intro', 'reps']); assert.deepEqual([skipped.picks.rep, skipped.picks.rq1, skipped.picks.rq2], [undefined, 1, undefined]); assert.deepEqual(skipped.chal.reps, {state: 'done', mode: 'photo', on: D});
+
+  assert.deepEqual(errors, [], 'no script errors');
+  const words = seen.join('\n');
+  assert(!words.includes('\u2014'), 'no em dashes in the words she reads');
+  assert(!/\bmust\b|\brequired\b/i.test(words), 'a guide, never an order');
+  assert(!/guarantee|discount|cheapest|best brand/i.test(words), 'it sells nothing and promises nothing');
+  await page.close();
+}
+
 (async () => {
   const browser = await chromium.launch({channel: process.env.PW_CHANNEL || 'chrome'});
   try {
@@ -2383,6 +2534,7 @@ async function walkP(browser) {
     if (!part || part === 'N') await walkN(browser);
     if (!part || part === 'O') await walkO(browser);
     if (!part || part === 'P') await walkP(browser);
-    console.log('program-303 ' + (part || 'A to P') + ' passed at ' + width + ' px');
+    if (!part || part === 'Q') await walkQ(browser);
+    console.log('program-303 ' + (part || 'A to Q') + ' passed at ' + width + ' px');
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exit(1); });

@@ -5407,3 +5407,38 @@ The founder’s word of December 28 still stands: "after this work on the applic
 **Next.** Phase 3 is whole. Phase 4, Understand your business, has Module 23 already. The next one to build is Module 24, Vendors and opening order requirements, with its challenge "Contact your first representative". One promise waits for it: the "Asking for help" row of Module 03 says "You start with one short message." A new promise made here: Module 45 is where her path uses her posting week.
 
 **Not to be promoted.** Test only.
+
+## Build 322 · Claude: Module 24 can be played, what her brands ask and one short message (test site only)
+
+The founder’s word of December 28 still stands: "after this work on the application", with "yeah keep building it". Engine 1.8.63, guide 56, library 20 and plan format 20 are unchanged.
+
+**Module 24, Vendors and opening order requirements (`reps`).** Its challenge is "Contact your first representative". Two earlier lines had already said what happens here. The "Asking for help" row of Module 03: "You start with one short message." And the fear "Call a vendor or a rep", whose first small step was "Write down the one question I’d ask." A list of tips on talking to vendors is something a notepad gives her. Here she sees what the brands she already picked say about a first order, and leaves with a message written from her own answers.
+
+- **What your brands ask** (`vendorStep`, `myBrands()`). Her brands are the brands of the products she kept in Module 23, in the order of her shelf, each one once, eight at most. Under each name is the brand’s `account` sentence from the app’s knowledge, word for word, and "Checked {day}." from `checkedOn`. She taps the one she will message first. A small card, "Words you’ll hear", explains opening order, minimum, pro account and rep.
+- **What do you want to know** (`repqsStep`). Eight plain questions (`REPS.asks`). She taps up to three. One is enough.
+- **Your message is ready** (`repnoteStep`, `repRows()`, `repText()`). Who she is, why she writes, her questions, thank you. Two buttons, worded as Module 13 words them: "Copy it" and "Open my email". Then "What their page says" with the same sentence, the day, "Pages change. Their answer is the one that counts." and a link to the page the library read. Then where to send it, what to do when they answer, and where her path uses it (Module 29).
+- **The challenge** is hers to do, like Modules 15, 16, 18, 19 and 22: no camera choice, her own steps (`DOING.reps`), a small envelope drawing, and "Copy my message" one tap away. It is counted like a photo.
+
+**The fear she named.** If "Call a vendor or a rep" was her answer in Module 03, a card says so: "You named this one", and that nobody is asking her to call. A message counts. A founder who named another fear never sees it.
+
+**Only what the library read.** No fact about a brand is written in the program files: no brand name, no amount, no price. A test holds that. The sentence, its page and its day come from `H().knowledge.brands`, which carries published entries only (the two draft brands of the library are not in it). A brand she added herself in Module 23 is never matched to the library by its name: it says "We haven’t read this brand’s page. Your message asks them." and no page is linked. The engine’s `openingOrders` was not used: it only lists brands in her opening vision, and a product kept as "interested" is not there yet.
+
+**Who she is.** The first line is built from answers she already gave: her first name, her practice name if she has one, and her license. A license is only said if she said she has one ("I’m a licensed nurse practitioner."). A student says "I’m studying for my license." Anyone else says neither.
+
+**If she skipped ahead.** No products kept: "No brands picked yet. Your message still works. It asks any brand the same things." Her message says "I’d like to learn about carrying your line." No brand is offered that she did not pick. Nothing is made up for her.
+
+**Held to the rules.** The app sends nothing and says so. The email link has no address, only a subject and her message. The other link is the brand’s own https page, opened in a new tab. No form, no typing, no recording. Nothing is said about the best brand, a discount or a result, and asking is never called ordering: "Asking is not ordering. Take your time." No "must", no "required", no em dashes.
+
+**Saved data.** Four new tapped picks, all positions: `rep` (the row of her own brand list, `REPS.which`) and `rq1` to `rq3` (in `REPS.asks`). `REPS.asks` may only grow at the end. One thing to know about `rep`: it is a row of her shelf’s brands as they are that day. If she later changes her shelf, the same row can be another brand; her message always names the brand the screen shows, and she can tap again. No brand is written into her program. No typed words, no new engine write, no new field type.
+
+**No new look.** The rows of the message are the script rows of Module 20 (`scriptRow`). The brand cards are the idea buttons of Module 16.
+
+**The order.** `ORDER` is now 01 to 24, then 32. A phone that had finished Module 23 is offered Module 24 next.
+
+**For ChatGPT (words and pictures).** The words are in `public/companion/program-data.js`: `REPS` (the eight questions, the line for a brand we have not read, the no-brand page, the subject line, "Words you’ll hear", the fear card, where to send it, when they answer), `DOING.reps` (the challenge steps), and the lesson entry with its `HOW`, `DONE` and `MADE` lines. Reword in place freely. Keep `REPS.asks` in order (her plan keeps the position) and each question short. The sentences about a brand are not here: they are the `account` lines of the research library, so a change to one goes through research intake. The opening picture is `candle-01/illustrations/supply.webp`: if you have a better one for a first message to a brand, send it through the Shared Hub.
+
+**Files.** Changed: `public/companion/program-data.js`, `program.js`, `public/companion.html` (three cache numbers), `release-manifest.json`, `tests/program-303.test.mjs` (27 tests), `tests/browser/program-303.cjs` (a seventeenth walk, Q, for Module 24).
+
+**Next.** Module 25, Equipment research and purchasing decisions. A promise made here waits for Module 29, "Build your first business budget": her budget uses the brand’s answer. The promise of Build 321 still waits for Module 45.
+
+**Not to be promoted.** Test only.
