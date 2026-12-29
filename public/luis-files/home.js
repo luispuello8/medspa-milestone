@@ -14,7 +14,7 @@ function measure(){
  set(tour,'--stage-h',screenH+'px');set(tour,'--track-h',len+'px');set(tour,'--bar',bar+'px');
  tour.classList.toggle('scrub',len>0);
  topY=tour.getBoundingClientRect().top+scrollY-bar;
- const targets=all('.hero > :not(.portrait),.opening,.index,.sampleArt,.outcome,#preview-label,#question,.note,.choice,.sheet,.benefits > :not(.inclusions),.inclusions li,.sprint-card,.terms > :not(.small),.example,.answers h2,.answers details,.end h2,.end a,.gift-head,.sequence');
+ const targets=all('.hero > :not(.portrait),#ruby .film,#ruby .ruby-copy,.letter,.weekend-example,.future,.opening,.index,.sampleArt,.outcome,#preview-label,#question,.note,.choice,.sheet,.benefits > :not(.inclusions),.inclusions li,.sprint-card,.terms > :not(.small),.example,.answers h2,.answers details,.end h2,.end a,.gift-head,.sequence');
  items=targets.map((el,i)=>{
   el.classList.add('scene');
   const bounds=el.getBoundingClientRect(),dy=Number(el.dataset.dy||0);
@@ -72,6 +72,7 @@ function paint(){
   const leave=enabled?ease((b-bar)/Math.min(145,Math.max(75,o.h*.82))):1;
   let alpha=enter*leave,dy=(1-enter)*42-(1-leave)*20,dx=0;
   if(o.first){dy+=progress*16;alpha*=1-.2*progress}
+  if(el.matches('.weekend-example'))set(el,'--circle',String(enabled?ease((h-a-o.h*.57)/Math.min(195,h*.25)):1));
   if(el.matches('.choice')){set(el,'--rule',String(enter));dx=(1-enter)*24}
   if(el.matches('.inclusions li'))dx=(1-enter)*-24;
   if(el.matches('#plan,.sprint-card')){
@@ -136,7 +137,13 @@ function select(next,motion=true){
  cases[current].animate([{transform:'translateY(9px)',opacity:0},{transform:'none',opacity:1}],{duration:450});
 }
 keys.forEach((b,i)=>b.onclick=()=>select(i));
-all('[data-plan]').forEach(b=>b.addEventListener('click',()=>select({rent:1,cost:0,post:2}[b.dataset.plan],false)));
+all('[data-plan]').forEach(b=>b.addEventListener('click',()=>select({
+    "life": 3,
+    "own": 0,
+    "rent": 1,
+    "post": 2,
+    "cost": 0
+}[b.dataset.plan],false)));
 $('.paperPile').onclick=()=>{read();d.showModal()};
 $('.dismiss').onclick=()=>d.close();$('.magnify').onclick=()=>zoom(!pane.classList.contains('large'));
 d.onclick=e=>{if(e.target===d)d.close()};
