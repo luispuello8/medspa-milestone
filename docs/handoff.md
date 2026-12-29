@@ -6142,3 +6142,23 @@ The founder’s word of December 28 still stands: "after this work on the applic
 **Pictures.** Top bars at 320, 375, 768 and 1280 px, all four pages: nothing overlaps, nothing wraps, no sideways scroll.
 
 **Website.** Not published. The same change is ready for the website candidate branch. It goes live only on Luis's word.
+
+## Build 341 · Claude: Blogs 009 and 010, in review
+
+**Why.** Luis, December 29: "blogs go up", and then "i also meant the blogs as well". Nothing was waiting behind Blog 008, so these are the next two. Both are status `review`, not approved, not on the website.
+
+**Blog 009** `llc-ein-bank-account-which-comes-first`, "LLC, EIN, Bank Account: Which Comes First?" (opening milestones; proposed December 29, 9 PM ET). Fits Modules 31 to 33 of Before You’re Ready. The order on one page: pick a business type, register with the state if the type needs it, get the free EIN, open a bank account; where licenses fit. App card: the Today picture, naming the app's own three steps ("Register the business", "Get your tax ID (EIN)", "Open a business bank account"; checked on the live app's files).
+
+**Blog 010** `how-many-services-on-your-first-menu`, "How Many Services Should Be on Your First Menu?" (treatment pricing; proposed December 30, 9 PM ET). Start with three, how to pick them, what each new service adds, when to add a fourth. It says plainly that three is our advice, not a rule. Demo: `app-steps` with three pictures already in the manifest (service vision, My Menu, visits in Money).
+
+**Sources, all read on December 29, 2026.** IRS "Get an employer identification number" (free, state first for an LLC, issued at once online, the online tool's pause from December 29 2 p.m. to January 4 6 a.m. Eastern). SBA: choose a business structure, register your business, tax ID numbers, open a business bank account, licenses and permits, write your business plan, calculate your startup costs, market research. Bureau of Labor Statistics, Skincare Specialists. Each sentence that leans on one was matched to the page's own words. The IRS page does not say whether a sole proprietor with no employees needs an EIN, so the post does not say it either.
+
+**Left out on purpose.** No "must" or "required". No state rule is stated as fact; both posts send her to her state, her board and a professional. No prices of our own invention: the only amounts are the two example prices on the app picture, and they are labelled as examples. No checklist card to print, because Luis asked that free downloads get an email first and that is not built.
+
+**Both posts link to each other and to Blog 008**, so no post is an orphan now.
+
+**Checks.** `guides:check`: 0 errors on both (one warning each: no hero photo). `tests/browser/guides.cjs`: all ten posts pass at 320, 375 and 1280 px; it caught one tap spot under 32 px tall in Blog 010, fixed. `content/guides/qa.json` is updated by that walk.
+
+**To publish after Luis says yes.** Status `approved`, `approval` with the date, the next build on test, then guide files only to the website (never a merge of test).
+
+**One date to watch.** Blog 009's line about the IRS pause is true until January 4, 2027, 6 a.m. Eastern. Take the line out after that.

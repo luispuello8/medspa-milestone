@@ -16,6 +16,34 @@
   },
   "builds": [
     {
+      "build": 341,
+      "date": "2026-12-29",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Blogs 009 and 010, for review: the paperwork order, and three services on a first menu",
+      "review": "founder",
+      "whatsNew": [
+        "Blog 009, in review: LLC, EIN, Bank Account: Which Comes First?",
+        "Blog 010, in review: How Many Services Should Be on Your First Menu?",
+        "Both follow Before You’re Ready: one fear, one lesson, one step for tonight, and the free call at the end.",
+        "Blog 010 has three real app screens to tap through."
+      ],
+      "known": [
+        "Not approved. Nobody sees them without ?preview=1, and never on the website.",
+        "Every fact comes from IRS, Small Business Administration or Bureau of Labor Statistics pages read on December 29, 2026.",
+        "Blog 009 names the IRS online EIN pause, December 29 to January 4. After January 4 that line is old and comes out.",
+        "No hero photos yet."
+      ],
+      "toTest": [
+        "Read test.medspamilestone.com/guides/llc-ein-bank-account-which-comes-first?preview=1",
+        "Read test.medspamilestone.com/guides/how-many-services-on-your-first-menu?preview=1 and tap through the three app screens.",
+        "Blog 009 says \"I helped my wife open twice\", the same line as Blog 008. Does it stay?",
+        "Is three the number you would tell her?"
+      ]
+    },
+    {
       "build": 340,
       "date": "2026-12-29",
       "by": "Claude",
