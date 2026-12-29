@@ -5442,3 +5442,40 @@ The founder’s word of December 28 still stands: "after this work on the applic
 **Next.** Module 25, Equipment research and purchasing decisions. A promise made here waits for Module 29, "Build your first business budget": her budget uses the brand’s answer. The promise of Build 321 still waits for Module 45.
 
 **Not to be promoted.** Test only.
+
+## Build 323 · Claude: Module 25 can be played, what can wait and her own reason for waiting (test site only)
+
+The founder’s word of December 28 still stands: "after this work on the application", with "yeah keep building it". Engine 1.8.63, guide 56, library 20 and plan format 20 are unchanged.
+
+**Module 25, Equipment research and purchasing decisions (`gear`).** Its challenge is "Explain why you’re postponing a purchase". One earlier line had already said the path comes back here: the fear "Spend money on this" of Module 03, whose first small step was "Write down the first thing I’d buy, and what could wait." A list of tips on buying equipment is something a notepad gives her. Here she sees what a room opens with and what can wait, in the words the app already uses, and leaves with her own reason, ready to say.
+
+- **What can wait** (`canwaitStep`, `gearList()`, `gearRest()`). The things that can wait, each a card with a sentence. She taps the one she will wait on. Below it the rest of the list, under the tier names: Essential, Recommended, Optional.
+- **Why are you waiting** (`gearwhyStep`). Eight reasons in her own voice (`GEAR.whys`). She taps up to three. One is enough.
+- **Your reason, ready to say** (`gearsayStep`, `gearRows()`). First a row of chips, "When will you look again?" (`GEAR.again`), then her lines: what can wait, why, when she looks again, and her last line, "Waiting is part of my plan." Then what the plan or the research says about the item, four questions to ask before she buys one, and where her path uses it (Module 29).
+- **The challenge** is the usual private one, like Module 01: her lines to practice (`gearLines()`), on camera or voice only, with her own phone.
+
+**Two sources, and why.** In the program a founder has not picked her services when she reaches Module 25: her plan has no opening list (`guide.shop.needs` is empty). So the lesson does what Module 23 does with her products and uses the facial as the worked example: the knowledge’s needs of the service `skin`, by the knowledge’s own tiers. "A facial room lists 14 things. 4 can wait." If her plan does have an opening list, the lesson shows that instead: what can wait is the group her plan’s own purchase queue sets for later (`guide.shop.queue.groups.later`), in its order, each with the queue’s reason ("Not needed to open.", "You set it aside for later.", "It waits for a service you are not opening with yet.") and then the need’s own sentence. A founder whose own plan sets nothing for later sees "Nothing is waiting yet", her list, and a reason that still works ("One purchase. Not yet.").
+
+**Nothing about an item is written in the program.** No name of a need, no sentence about one, no price. A test holds that. The sentences are the `why` lines of the knowledge’s `needs`. Two small lists mirror the engine and tests hold them equal: `GEAR.tiers` (the engine’s tier names) and `GEAR.ids` (every need id in the knowledge, so her pick has a fixed place).
+
+**No price, on purpose.** The catalog has checked prices, and two notes per product (`otherCosts`, `verifyFirst`). The notes are written for us, not for her (one says "do not recommend as available"), and a price range would be new arithmetic outside the engine. So this lesson shows neither. The app’s own item sheet keeps showing prices as it does today.
+
+**It changes nothing in her plan.** The app already has "Set aside for later" on every item of her opening list (`G.setBuy` with `deferred`, behind the money preview). The lesson does not call it, and does not open that sheet. One sentence is said only where the engine already leaves the item out of her opening numbers (it waits for a service, she set it aside, or it is in the tier "Can wait" with nothing chosen): "It’s not counted in your opening budget." A test checks that against the engine. **A decision for Luis, not taken here:** whether a lesson may set an item aside in her plan for her, or open the app’s item sheet.
+
+**The fear she named.** If "Spend money on this" was her answer in Module 03, a card says so and shows both halves of her first small step: "First to buy" (the Essential tier) and "Can wait" (the one she tapped). A founder who named another fear never sees it.
+
+**Held to the rules.** Nothing is typed, nothing is sent, no link, no recording by the app. The license line is a question, and it points to her state board. No "must", no "required", no em dashes.
+
+**Saved data.** Five new tapped picks, all positions: `gear` (in `GEAR.ids`), `gw1` to `gw3` (in `GEAR.whys`) and `again` (the chips of `GEAR.again`). All three lists may only grow at the end. No typed words, no engine write, no new field type.
+
+**No new look.** The lines are the script rows of Module 20, the cards the idea buttons of Module 16, the chips those of Module 22.
+
+**The order.** `ORDER` is now 01 to 25, then 32. A phone that had finished Module 24 is offered Module 25 next.
+
+**For ChatGPT (words and pictures).** The words are in `public/companion/program-data.js`: `GEAR` (the eight reasons, the four chips and their lines, the page for nothing waiting, the facial room lines in `demo`, the budget line, her last line, the four questions, the fear card), and the lesson entry with its `HOW`, `DONE` and `MADE` lines. Reword in place freely. Keep `GEAR.whys` and `GEAR.again` in order (her plan keeps the position), keep each reason a short sentence she can say, keep `{n}` and `{k}` in `demo.lead`, and leave `GEAR.ids` and `GEAR.tiers` as they are. The sentences about an item are not here: they are the `why` lines of the knowledge’s needs. The opening picture is `candle-01/illustrations/device.webp`: if you have a better one for waiting on a purchase, send it through the Shared Hub.
+
+**Files.** Changed: `public/companion/program-data.js`, `program.js`, `public/companion.html` (three cache numbers), `release-manifest.json`, `tests/program-303.test.mjs` (28 tests), `tests/browser/program-303.cjs` (an eighteenth walk, R, for Module 25; walk Q now expects Module 25 after Module 24).
+
+**Next.** Module 26, Building a service menu, with its challenge "Describe your proposed signature service". It is where a program founder would first pick her services, so it touches her plan: worth a word with Luis before it is built. Two fears of Module 03 still point ahead: "Say my price out loud" at Module 28 and "Leave my job" at Module 30. Promises waiting: Module 29 uses the brand’s answer (Build 322) and builds her budget from a plan where this item already waits; Module 45 uses her posting week (Build 321).
+
+**Not to be promoted.** Test only.

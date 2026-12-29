@@ -490,6 +490,9 @@
     vendor: function (back) { vendorStep(back); },
     repqs: function (back) { repqsStep(back); },
     repnote: function (back) { repnoteStep(back); },
+    canwait: function (back) { canwaitStep(back); },
+    gearwhy: function (back) { gearwhyStep(back); },
+    gearsay: function (back) { gearsayStep(back); },
     /* Module 32: the EIN. */
     e1: function (back) { choose('biz', 'Have you set up your business with your state?', 'For example, as an LLC.', D.PICKS.biz, back); },
     sheet: function (back) {
@@ -1785,6 +1788,80 @@
       btn('Now send it', 'data-bp="next"'), false, back);
   }
 
+  /* ---------- Module 25: what can wait, and her own reason for waiting ----------
+     If her plan has an opening list (guide.shop), the lesson shows it: what can wait is the group her plan's own
+     purchase queue sets for later, in its order, each with the plan's reason and the research library's sentence.
+     If she has not picked her services yet, it shows the library's list for a facial room, by the library's own
+     tiers. She taps the one she waits on, up to three reasons, and when she will look again: all picks
+     (positions). No price is shown and nothing is typed. The lesson reads her plan and changes nothing in it. */
+  var GEAR_TIERS = ['essential', 'recommended', 'optional', 'later'];
+  function gearShop() { return H().guide().shop || {}; }
+  function gearMine() { return (gearShop().needs || []).length > 0; }
+  function gearDemo() { var d = D.GEAR.demo; return (H().knowledge.needs || []).filter(function (n) { return (n.services || []).indexOf(d.service) >= 0 && D.GEAR.ids.indexOf(n.id) >= 0 && GEAR_TIERS.indexOf(n.tier) >= 0; }); }
+  function gearLater() { return ((gearShop().queue || {}).groups || {}).later || []; }
+  function gearTotal() { return gearMine() ? (gearShop().queue || {}).count || 0 : gearDemo().length; }
+  function gearList() {
+    if (!gearMine()) return gearDemo().filter(function (n) { return n.tier === 'later'; }).map(function (n) { return { id: n.id, title: n.title, label: D.GEAR.tiers[n.tier], says: n.why || '', off: false }; });
+    var needs = gearShop().needs;
+    return gearLater().map(function (r) {
+      var n = needs.find(function (x) { return x.id === r.id; });
+      if (!n || D.GEAR.ids.indexOf(n.id) < 0) return null;
+      var why = n.why || '', plan = r.why || '';
+      return { id: n.id, title: n.title, label: n.tierLabel || '', says: why.indexOf(plan) === 0 ? why : plan + (why ? ' ' + why : ''),
+        off: n.state === 'waits' || n.state === 'deferred' || (n.tier === 'later' && n.state === 'open') };
+    }).filter(Boolean);
+  }
+  /* The rest of the list, under the tier names: her plan's own, or the library's for a facial room. */
+  function gearRest() {
+    var mine = gearMine(), needs = mine ? gearShop().needs : gearDemo(), out = [];
+    var later = mine ? gearLater().map(function (r) { return r.id; }) : needs.filter(function (n) { return n.tier === 'later'; }).map(function (n) { return n.id; });
+    needs.forEach(function (n) {
+      var label = mine ? n.tierLabel : D.GEAR.tiers[n.tier];
+      if (n.state === 'dropped' || later.indexOf(n.id) >= 0 || !label) return;
+      var g = out.find(function (x) { return x.tier === n.tier; }); if (!g) out.push(g = { tier: n.tier, label: label, names: [] });
+      g.names.push(n.title);
+    });
+    return out.sort(function (a, b) { return GEAR_TIERS.indexOf(a.tier) - GEAR_TIERS.indexOf(b.tier); });
+  }
+  function gearAt() { var id = S().ans.gear; return gearList().find(function (x) { return x.id === id; }) || null; }
+  function gearWhys() { var list = many('gw').filter(function (x) { return D.GEAR.whys.indexOf(x) >= 0; }); return list.length ? list : D.GEAR.whys.slice(0, 1); }
+  function gearRows() {
+    var g = gearAt(), again = row(D.GEAR.again, S().ans.again);
+    return [['What can wait', g ? g.title + '. Not yet.' : D.GEAR.any]].concat(gearWhys().map(function (x, k) { return [k ? 'And' : 'Why', x]; }), again ? [['When you’ll look again', again[1]]] : [], [['Your last line', D.GEAR.close]]);
+  }
+  function gearLines() { return gearRows().map(function (r) { return r[1]; }); }
+  function gearRestCard() {
+    var rest = gearRest(), mine = gearMine();
+    return rest.length ? '<div class="bp-card fl-card"><p class="bp-k">' + (mine ? D.GEAR.rest : D.GEAR.demo.rest) + '</p>' + rest.map(function (g) { return scriptRow(esc(g.label) + ' · ' + g.names.length, g.names.join(', ')); }).join('') + (mine ? '' : '<p class="bp-m">' + D.GEAR.demo.own + '</p>') + '</div>' : '';
+  }
+  function canwaitStep(back) {
+    var list = gearList(), total = gearTotal(), mine = gearMine(), at = S().ans.gear;
+    if (!list.length) return page(backBar() + '<h1>' + D.GEAR.none[0] + '</h1><p class="bp-m">' + D.GEAR.none[1] + '</p>' + gearRestCard(), btn('Pick my reasons', 'data-bp="next"'), false, back);
+    var lead = total > list.length ? (mine ? 'Of the ' + total + ' things on your opening list, ' + list.length + ' can wait.' : D.GEAR.demo.lead.replace('{n}', total).replace('{k}', list.length)) + ' ' : '';
+    page(backBar() + '<h1>What can wait</h1><p class="bp-m">' + lead + 'Tap the one you’ll wait on.</p>' + list.map(function (x) {
+      return '<button type="button" class="bp-opt is-idea" data-bp="pick-answer" data-key="gear" data-val="' + esc(x.id) + '" aria-pressed="' + (at === x.id) + '"><b>' + esc(x.title) + '</b><small>' + esc(x.says) + '</small></button>';
+    }).join('') + gearRestCard(), '', false, back);
+  }
+  function gearwhyStep(back) {
+    var mine = many('gw'), g = gearAt();
+    page(backBar() + '<h1>Why are you waiting?</h1><p class="bp-m">' + (g ? esc(g.title) + '. ' : '') + 'Pick up to three. One is enough.</p>' + D.GEAR.whys.map(function (x) {
+      return '<button type="button" class="bp-opt" data-bp="pick-many" data-key="gw" data-val="' + esc(x) + '" aria-pressed="' + (mine.indexOf(x) >= 0) + '">' + x + '</button>';
+    }).join(''), btn('Write my reason', 'data-bp="next" id="bp-many"', !mine.length), false, back);
+  }
+  function gearsayStep(back, same) {
+    var g = gearAt(), mine = gearMine(), again = S().ans.again, fear = D.AFRAID.find(function (r) { return r[2] === 25; }), first = gearRest().find(function (x) { return x.tier === 'essential'; });
+    page(backBar() + '<h1>Your reason, ready to say.</h1><p class="bp-m">Short on purpose. You’ll say it in your challenge.</p>' +
+      '<div class="bp-card fl-card"><p class="bp-k">When will you look again?</p><div class="bp-chips is-wrap" role="group" aria-label="When you’ll look again">' + D.GEAR.again.map(function (x) {
+        return '<button type="button" data-bp="again" data-val="' + esc(x[0]) + '" aria-pressed="' + (again === x[0]) + '">' + x[0] + '</button>';
+      }).join('') + '</div></div>' +
+      '<div class="bp-card fl-card">' + gearRows().map(function (r) { return scriptRow(r[0], r[1]); }).join('') + '</div>' +
+      (g ? '<div class="bp-card fl-card"><p class="bp-k">' + (mine ? 'What your plan says' : D.GEAR.demo.says) + '</p><p>' + esc(g.title) + (g.label ? ' · ' + esc(g.label) : '') + '</p><p class="bp-m">' + esc(g.says) + '</p>' + (g.off ? '<p class="bp-m">' + D.GEAR.off + '</p>' : '') + '</div>' : '') +
+      (fear && S().ans.afraid === fear[0] ? '<div class="bp-card fl-card"><p class="bp-k">' + D.GEAR.fear[0] + '</p><p class="bp-m">' + D.GEAR.fear[1] + (first && g ? ' ' + D.GEAR.fear[mine ? 2 : 3] : '') + '</p>' + (first ? scriptRow('First to buy', first.names.join(', ')) : '') + (g ? scriptRow('Can wait', g.title) : '') + '</div>' : '') +
+      '<div class="bp-card fl-card"><p class="bp-k">' + D.GEAR.ask[0] + '</p>' + todo(D.GEAR.ask[1]) + '</div>' +
+      '<div class="bp-card fl-card"><p class="bp-k">Your path uses it here</p>' + D.GEAR.later.map(pathRow).join('') + '</div>',
+      btn('Now say it', 'data-bp="next"'), false, back, same);
+  }
+
   /* ---------- the confidence challenge: her words, a place to practice, and her own camera ---------- */
   function challengeStep(back) {
     var l = D.LESSONS[cur], title = D.moduleAt(l.n)[1], photo = isPhoto(cur), clips = clipsOf(cur), done = chalDone(cur), name = H().firstName();
@@ -1796,6 +1873,7 @@
       cur === 'model' ? [leanNow ? 'My ideal place to work is ' + sayKind(leanNow) + '.' : 'I’m still choosing where I’ll work.'].concat(want ? [want[1]] : [], ['I’m not there yet. I’m learning what it takes.']) :
       cur === 'client' ? ['I want to help ' + person.one + '.', person.want, voice('What I’d tell {them}: ', person.she) + lower(person.stop[2])] :
       cur === 'talk' ? talkLines() :
+      cur === 'gear' ? gearLines() :
       cur === 'hooks' ? voLines() :
       clips ? clips.map(function (x, k) { return 'Clip ' + (k + 1) + '. ' + x; }) :
       photo ? [] : (draft || (draft = make())).lines;
@@ -2013,6 +2091,12 @@
     'week-file': function () { H().saveFile(weekFile(), 'text/calendar', 'my-post-days.ics'); H().toast('Open the file to add it to your calendar.'); },
     /* Module 24: her message, on her own phone. */
     'copy-rep': function () { copy(repText(), 'Your message is copied'); },
+    /* Module 25: when she will look again. A pick, drawn again where she stands. */
+    again: function (b) {
+      var v = b.dataset.val; if (!row(D.GEAR.again, v)) return;
+      S().ans.again = v; keep(); gearsayStep(false, true);
+      var same = q('[data-bp="again"][data-val="' + v + '"]'); if (same) same.focus({ preventScroll: true });
+    },
     /* Module 15: her profile. Her own bio is kept only when she rewrites it. Her picture is drawn here, on her device. */
     'bio-fresh': function () { delete S().ans.bio; keep(); bioStep(false, true); },
     'copy-bio': function () { copy(bioOf(), 'Bio copied'); },

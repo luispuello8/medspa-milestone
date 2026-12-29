@@ -97,9 +97,10 @@
     week: { n: 22, t: 'Plan a week you can keep', m: 6, img: '/images/vision-candle.webp', get: 'Your first week of posts, on days you picked', hook: 'A small week you keep beats a big week you miss.', sub: 'Pick how many posts. Pick the day you start. We lay out your week.', video: '' },
     use: { n: 23, t: 'Build your facial, one bottle at a time', m: 8, img: '/images/candle-01/illustrations/cleanser.webp', get: 'How many facials are in each bottle, and what each one costs you', hook: 'A cheaper bottle can cost you more per facial.', sub: 'Keep one or keep several. We count the facials for you.', video: '' },
     reps: { n: 24, t: 'Send one short message', m: 6, img: '/images/candle-01/illustrations/supply.webp', get: 'What your brands ask before a first order, and one message ready to send', hook: 'It starts with one short message.', sub: 'See what your brands ask before a first order. Pick your questions. We write the message.', video: '' },
+    gear: { n: 25, t: 'Wait on purpose', m: 6, img: '/images/candle-01/illustrations/device.webp', get: 'What can wait, and your own reason for waiting on it', hook: 'Not buying yet is a decision too.', sub: 'See what you open with and what can wait. Pick one thing. Say why you’re waiting.', video: '' },
     ein: { n: 32, t: 'Know what an EIN is before you need one', m: 6, img: '/images/hero-message-scene.webp', get: 'Your EIN sheet, and a voiceover script', hook: 'It’s a tax number for your business. And it’s free.', sub: 'One tap. We’ll tell you what to have ready.', video: '' }
   };
-  var ORDER = ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'use', 'reps', 'ein'];
+  var ORDER = ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'use', 'reps', 'gear', 'ein'];
 
   /* The steps of each module, in order. Every module ends with its confidence challenge. */
   var FLOW = {
@@ -127,6 +128,7 @@
     week: ['hook', 'pace', 'myweek', 'stick', 'chal'],
     use: ['hook', 'find', 'cmp', 'added', 'post', 'chal', 'when'],
     reps: ['hook', 'vendor', 'repqs', 'repnote', 'chal'],
+    gear: ['hook', 'canwait', 'gearwhy', 'gearsay', 'chal'],
     ein: ['hook', 'e1', 'sheet', 'post', 'chal', 'when']
   };
 
@@ -156,12 +158,13 @@
     week: 'One sitting. Get each post ready, then post them one at a time.',
     use: 'Say what surprised you, in your own words.',
     reps: 'One brand. One message. Their contact form or their email.',
+    gear: 'Say what you’re waiting on, and why. Out loud, once.',
     ein: 'Read it like you’re telling a friend. Your voice, no face.'
   };
   /* What the finished-module screen says. */
-  var DONE = { intro: 'Day 1 is done.', why: 'You know your why.', self: 'You named it.', model: 'You can picture it.', market: 'You’ve seen what’s out there.', client: 'You know who you’re for.', story: 'You have your story.', board: 'You can see it now.', name: 'It has a name to try.', web: 'You know what’s yours to own.', inbox: 'You know how to lock it up.', kit: 'It looks like yours now.', social: 'Your profile is ready.', pillars: 'You know what to post.', light: 'You know where to stand.', teach: 'You taught one small thing.', reel: 'You know how to cut a Reel.', hooks: 'You know how to open.', talk: 'You said it to one person.', week: 'Your first week is planned.', reps: 'You asked.', use: 'You know your number.', lic: 'Your question is ready.', time: 'That time is yours.', ein: 'You know what an EIN is.' };
+  var DONE = { intro: 'Day 1 is done.', why: 'You know your why.', self: 'You named it.', model: 'You can picture it.', market: 'You’ve seen what’s out there.', client: 'You know who you’re for.', story: 'You have your story.', board: 'You can see it now.', name: 'It has a name to try.', web: 'You know what’s yours to own.', inbox: 'You know how to lock it up.', kit: 'It looks like yours now.', social: 'Your profile is ready.', pillars: 'You know what to post.', light: 'You know where to stand.', teach: 'You taught one small thing.', reel: 'You know how to cut a Reel.', hooks: 'You know how to open.', talk: 'You said it to one person.', week: 'Your first week is planned.', reps: 'You asked.', gear: 'You chose to wait.', use: 'You know your number.', lic: 'Your question is ready.', time: 'That time is yours.', ein: 'You know what an EIN is.' };
   /* What each finished module is called on a coaching checkpoint and in My Content. */
-  var MADE = { intro: 'My private introduction', why: 'My why, in words', self: 'My strengths, and my first small step', model: 'The kind of space I picture', market: 'My market card', client: 'My client card', story: 'My one line and my founder story', board: 'My vision board', name: 'My name ideas', web: 'My web address and handle ideas', inbox: 'My business email and my lock-up steps', kit: 'My brand kit and my first design', social: 'My profile: my name, my handle and my bio', pillars: 'My four pillars and my 20 content ideas', light: 'My first three clips, in good light', teach: 'My first carousel, in my own words', reel: 'My first Reel, planned to the second', hooks: 'My hook, my short script and my caption', talk: 'My 20 seconds, to one person', week: 'My first week of posts, on my days', reps: 'My first message to a brand', time: 'My weekly time', lic: 'My question for the board', use: 'My facial and what it costs', ein: 'My EIN voiceover' };
+  var MADE = { intro: 'My private introduction', why: 'My why, in words', self: 'My strengths, and my first small step', model: 'The kind of space I picture', market: 'My market card', client: 'My client card', story: 'My one line and my founder story', board: 'My vision board', name: 'My name ideas', web: 'My web address and handle ideas', inbox: 'My business email and my lock-up steps', kit: 'My brand kit and my first design', social: 'My profile: my name, my handle and my bio', pillars: 'My four pillars and my 20 content ideas', light: 'My first three clips, in good light', teach: 'My first carousel, in my own words', reel: 'My first Reel, planned to the second', hooks: 'My hook, my short script and my caption', talk: 'My 20 seconds, to one person', week: 'My first week of posts, on my days', reps: 'My first message to a brand', gear: 'My reason for waiting on a purchase', time: 'My weekly time', lic: 'My question for the board', use: 'My facial and what it costs', ein: 'My EIN voiceover' };
 
   /* Module 02: her why. h: first line, warm then bold. b: the second line when she adds no detail. ph: an example detail. */
   var WHO = ['Teens with breakouts', 'Busy moms', 'Brides', 'People who’ve never had a facial', 'Women over 40'];
@@ -648,6 +651,42 @@
     later: [[29, 'c']]
   };
 
+  /* Module 25: what can wait, and her own reason for waiting. If her plan has an opening list, the lesson
+     shows it: what can wait is the group her plan already sets for later, each with the plan's reason. If
+     she has not picked her services yet, it shows the research library's list for a facial room, as Module
+     23 does with her products. Either way the sentence about an item is the library's, word for word: none
+     is written here, and no price is shown. Nothing is typed, and the lesson changes nothing in her plan.
+     GEAR  ids: every need her plan can list, by its id in the knowledge. Her plan keeps the POSITION of the
+           one she waits on (PICKS.gear): add at the end only. whys: her reasons, as she says them. Her plan
+           keeps the POSITION (PICKS.gw1 to gw3): add at the end only. again: when she will look again, each
+           [chip, her line]. Her plan keeps the POSITION (PICKS.again): add at the end only. none: for a
+           founder whose plan sets nothing for later. any: her first line when there is no item. rest: the
+           heading over the rest of her list. off: said when her plan does not count the item. close: her
+           last line. ask: questions to ask before she buys one. fear: for the founder who named this fear
+           in Module 03, ending [with her own list, with the facial room]. later: where her path uses it.
+           demo: the facial room, for a founder with no opening list: the service in the knowledge, the
+           line over the list ({n} things, {k} can wait), the heading over the rest, the heading over what
+           the library says, and the line about her own list. tiers: the names of the tiers, as the engine
+           says them (a test holds them equal). */
+  var GEAR = {
+    ids: ['chair', 'light', 'stool', 'trolley', 'storage', 'linens', 'skincare', 'micro-device', 'booking', 'records', 'email', 'books', 'hydro', 'facial-eq', 'led', 'microderm-device',
+      'laser-hair', 'ipl-device', 'resurfacing-laser', 'muscle-device', 'neurotoxin-stock', 'filler-stock', 'peel-stock', 'sharps-disposal'],
+    whys: ['I don’t need this to open.', 'I want steady bookings first.', 'I don’t know the full cost yet.', 'I want to try before I buy.',
+      'My money goes to what opens my doors.', 'I want to compare a few first.', 'I can start with what I have.', 'I’m checking what my license covers first.'],
+    again: [['Booked most weeks', 'I’ll look again when I’m booked most weeks.'], ['Clients keep asking', 'I’ll look again when clients keep asking for it.'],
+      ['Three months open', 'I’ll look again after three months open.'], ['Money saved for it', 'I’ll look again when I’ve saved for it.']],
+    none: ['Nothing is waiting yet', 'Your plan sets nothing for later. You can still say why you’d wait on a purchase.'],
+    any: 'One purchase. Not yet.',
+    rest: 'The rest of your list',
+    demo: { service: 'skin', lead: 'A facial room lists {n} things. {k} can wait.', rest: 'A facial room opens with', says: 'What the research says', own: 'Your own list fills in when you pick your services.' },
+    tiers: { essential: 'Essential', recommended: 'Recommended', optional: 'Optional', later: 'Can wait' },
+    off: 'It’s not counted in your opening budget.',
+    close: 'Waiting is part of my plan.',
+    ask: ['Before you buy one', ['What is the full price, with shipping and training?', 'What does each treatment use up, and what does that cost?', 'Who fixes it, and how fast?', 'Does your license cover it in your state? Your state board decides.']],
+    fear: ['You named this one', 'In Module 03, spending money was the thing that scared you. Your first small step was to write down the first thing you’d buy, and what could wait.', 'Here are both, from your own plan.', 'Here are both, for a facial room.'],
+    later: [[29, 'c']]
+  };
+
   /* A post a module writes: [the headline over it, its name in My Content]. */
   var POST = { why: ['We wrote your why.', 'My why'], self: ['We made your strengths card.', 'What I bring'], model: ['We wrote your post.', 'Where I’ll work'], market: ['We wrote your research post.', 'Research day'], client: ['We wrote your post.', 'Who I help'], story: ['We wrote your founder story.', 'My founder story'], board: ['We wrote your post.', 'My look'], name: ['We wrote your naming post.', 'Help me pick a name'], web: ['We wrote your first voiceover.', 'My first voiceover'], inbox: ['We wrote your milestone post.', 'My latest milestone'], kit: ['We wrote your post.', 'My first design'], use: ['We made your post.', 'Product post'], ein: ['We wrote your voiceover.', 'EIN voiceover'] };
   var first = function (list) { return list.map(function (x) { return x[0]; }); };
@@ -664,7 +703,8 @@
     opener: first(HOOKS.kinds), closer: first(HOOKS.close),
     talkto: first(TALK.to), bring: TALK.bring,
     pace: first(WEEK.pace), wstart: DAYS,
-    rep: REPS.which, rq1: REPS.asks, rq2: REPS.asks, rq3: REPS.asks };
+    rep: REPS.which, rq1: REPS.asks, rq2: REPS.asks, rq3: REPS.asks,
+    gear: GEAR.ids, gw1: GEAR.whys, gw2: GEAR.whys, gw3: GEAR.whys, again: first(GEAR.again) };
 
   /* Module 23: the facial, in the order she uses it. `ml` is an example amount for one facial, never a rule:
      she sets her own with the slider. `id` is the library's category. */
@@ -715,6 +755,6 @@
     DIFF: DIFF, LEAVE: LEAVE, LOOKS: LOOKS, WORDS: WORDS, PICS: PICS,
     KIND: KIND, TESTS: TESTS, NAME: NAME, WEB: WEB, HELP: HELP, VOICE: VOICE, WAIT: WAIT,
     MAIL: MAIL, SAFE: SAFE, LOCK: LOCK, MILE: MILE, KIT: KIT, TYPE: TYPE, FONTS: FONTS, MAKES: MAKES,
-    APPS: APPS, BIO: BIO, DOING: DOING, PILLARS: PILLARS, FORMATS: FORMATS, IDEAS: IDEAS, IDEA: IDEA, EYE: EYE, FILM: FILM, TEACH: TEACH, REEL: REEL, HOOKS: HOOKS, TALK: TALK, WEEK: WEEK, REPS: REPS,
+    APPS: APPS, BIO: BIO, DOING: DOING, PILLARS: PILLARS, FORMATS: FORMATS, IDEAS: IDEAS, IDEA: IDEA, EYE: EYE, FILM: FILM, TEACH: TEACH, REEL: REEL, HOOKS: HOOKS, TALK: TALK, WEEK: WEEK, REPS: REPS, GEAR: GEAR,
     TOTAL: TOTAL, PLAY: PLAY, PICKS: PICKS, moduleAt: moduleAt, phaseOf: phaseOf };
 });

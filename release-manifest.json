@@ -16,6 +16,45 @@
   },
   "builds": [
     {
+      "build": 323,
+      "date": "2026-12-28",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Module 25 can be played: what can wait, and her own reason for waiting (test site only)",
+      "review": "founder",
+      "whatsNew": [
+        "Module 25 can be played. It is the third module of Phase 4, Understand your business.",
+        "What can wait: the machines a facial room does not need to open, each with our research’s own line.",
+        "Below it: what a facial room opens with, sorted as Essential, Recommended and Optional.",
+        "She taps the one thing she will wait on.",
+        "Why are you waiting: she picks up to three reasons.",
+        "Your reason, ready to say: short lines, and when she will look again.",
+        "Before you buy one: four questions to ask.",
+        "Her challenge is to explain why she is postponing a purchase. Private, on her own phone."
+      ],
+      "known": [
+        "Test site only. The live app, the website and the sales page demo do not show the program.",
+        "No price is shown. The lesson is about the decision, not the number.",
+        "The lesson changes nothing in her plan or her budget.",
+        "In the program she has not picked her services yet, so the list is for a facial room.",
+        "A founder with her own opening list sees her own list, in her plan’s words.",
+        "She types nothing. What she waits on, her reasons and when she looks again are kept as taps.",
+        "Twenty-six of 47 modules can be played: 01 to 25, and 32.",
+        "No lesson videos yet."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/ready. On My Path, open Phase 4, then Module 25.",
+        "Look at What can wait. Is it clear these are not needed to open?",
+        "Scroll down. Is A facial room opens with easy to read?",
+        "Tap one, then pick your reasons. Are these the reasons you would give?",
+        "Tap when you will look again. Does the line join your reason?",
+        "Read Your reason, ready to say. Would you say it this way?",
+        "Do the challenge. Do the lines to practice feel right?"
+      ]
+    },
+    {
       "build": 322,
       "date": "2026-12-28",
       "by": "Claude",

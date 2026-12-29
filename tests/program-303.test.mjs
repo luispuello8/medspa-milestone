@@ -9,6 +9,8 @@
 // and her web address is saved once, by the app's own web address sheet. Nothing is looked up for her.
 // Build 309 adds Modules 13 and 14: where her email lives is her plan's own decision with her plan's own prices,
 // no password is ever asked for, and her kit and first design are made from the colors already in her plan.
+// Build 323 adds Module 25: what can wait, from her plan's own list or from the library's facial room, and her own
+// reason for waiting. It reads her plan and changes nothing in it.
 // Build 322 adds Module 24: what her brands ask before a first order, in the research library's own words, and one
 // short message to a representative. She sends it herself; the app sends nothing.
 // Build 321 adds Module 22: her first week of posts. She taps how many a week she can keep and the day she starts;
@@ -33,7 +35,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import DATA from '../public/companion/program-data.js';
 import MATH from '../public/companion/program-math.js';
-import { G, K, D as TODAY, begin, guide } from './fixtures/connected-lib.mjs';
+import { G, K, D as TODAY, begin, guide, vision } from './fixtures/connected-lib.mjs';
 
 const read = name => readFileSync(new URL('../public/' + name, import.meta.url), 'utf8');
 const screens = read('companion/program.js'), words = read('companion/program-data.js'), sums = read('companion/program-math.js');
@@ -81,8 +83,8 @@ test('her starting point is the ten areas, and three of them can come from her p
 });
 
 test('every module that can be played has all its screens, and hands her something finished', () => {
-  assert.deepEqual(DATA.ORDER, ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'use', 'reps', 'ein']);
-  assert.deepEqual(DATA.PLAY, {1: 'intro', 2: 'why', 3: 'self', 4: 'time', 5: 'lic', 6: 'model', 7: 'market', 8: 'client', 9: 'story', 10: 'board', 11: 'name', 12: 'web', 13: 'inbox', 14: 'kit', 15: 'social', 16: 'pillars', 17: 'light', 18: 'teach', 19: 'reel', 20: 'hooks', 21: 'talk', 22: 'week', 23: 'use', 24: 'reps', 32: 'ein'});
+  assert.deepEqual(DATA.ORDER, ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'use', 'reps', 'gear', 'ein']);
+  assert.deepEqual(DATA.PLAY, {1: 'intro', 2: 'why', 3: 'self', 4: 'time', 5: 'lic', 6: 'model', 7: 'market', 8: 'client', 9: 'story', 10: 'board', 11: 'name', 12: 'web', 13: 'inbox', 14: 'kit', 15: 'social', 16: 'pillars', 17: 'light', 18: 'teach', 19: 'reel', 20: 'hooks', 21: 'talk', 22: 'week', 23: 'use', 24: 'reps', 25: 'gear', 32: 'ein'});
   // A module that writes a post has its two names, and every module has its name on a coaching checkpoint.
   DATA.ORDER.forEach(id => { assert.ok(DATA.MADE[id], id); if (DATA.FLOW[id].includes('post')) assert.equal(DATA.POST[id].length, 2, id + ' names its post'); });
   assert.deepEqual(Object.keys(DATA.POST).sort(), DATA.ORDER.filter(id => DATA.FLOW[id].includes('post')).sort());
@@ -238,6 +240,11 @@ test('a tapped answer is saved as its position, so the lists only grow at the en
   SHIPPED.rep = ['1', '2', '3', '4', '5', '6', '7', '8'];
   SHIPPED.rq1 = SHIPPED.rq2 = SHIPPED.rq3 = ['Is there a minimum for a first order?', 'Do you have an opening package for a new solo practice?', 'What do you need from me to open an account?', 'Could you send me your professional price list?',
     'Do you offer training on your products?', 'Can I try the products before I order?', 'Is there a minimum when I reorder?', 'How long does shipping take?'];
+  SHIPPED.gear = ['chair', 'light', 'stool', 'trolley', 'storage', 'linens', 'skincare', 'micro-device', 'booking', 'records', 'email', 'books', 'hydro', 'facial-eq', 'led', 'microderm-device',
+    'laser-hair', 'ipl-device', 'resurfacing-laser', 'muscle-device', 'neurotoxin-stock', 'filler-stock', 'peel-stock', 'sharps-disposal'];
+  SHIPPED.gw1 = SHIPPED.gw2 = SHIPPED.gw3 = ['I don’t need this to open.', 'I want steady bookings first.', 'I don’t know the full cost yet.', 'I want to try before I buy.',
+    'My money goes to what opens my doors.', 'I want to compare a few first.', 'I can start with what I have.', 'I’m checking what my license covers first.'];
+  SHIPPED.again = ['Booked most weeks', 'Clients keep asking', 'Three months open', 'Money saved for it'];
   assert.deepEqual(Object.keys(DATA.PICKS).sort(), Object.keys(SHIPPED).sort());
   Object.keys(SHIPPED).forEach(k => {
     assert.deepEqual(DATA.PICKS[k].slice(0, SHIPPED[k].length), SHIPPED[k], k + ' keeps its first options in place');
@@ -840,7 +847,7 @@ test('Module 21 is her first 20 seconds to one person, built from answers she al
   // Her warm-up plays on the clock the practice run has: each thing to do stays up for its own seconds.
   assert.match(screens, /run\(D\.TALK\.warm\.map\(function \(x\) \{ return x\[0\]; \}\), end, D\.TALK\.warm\.map\(function \(x\) \{ return x\[1\] \* 4; \}\)\);/);
   // No new look: her script rows are the ones of Module 20, drawn by one shared helper.
-  assert.match(screens, /function scriptRow\(label, text\) \{ return '<div class="bp-vo"><small>'/); assert.equal(screens.split('scriptRow(').length, 6, 'defined once, used by Modules 20, 21 and 24 (twice)');
+  assert.match(screens, /function scriptRow\(label, text\) \{ return '<div class="bp-vo"><small>'/); assert.equal(screens.split('scriptRow(').length, 10, 'defined once, used by Modules 20, 21, 24 (twice) and 25 (four times)');
 });
 test('Module 22 is her first week of posts: what she made, then her own ideas, on days she picked (Build 321)', () => {
   assert.equal(DATA.PLAY[22], 'week');
@@ -925,7 +932,7 @@ test('Module 24 shows what her brands ask in the library’s own words, and writ
   assert.ok(read.filter(b => /^https:\/\//.test(b.source || '') && G.isDate(b.checkedOn)).length > 10, 'a sentence comes with its page and its day');
   assert.deepEqual(R.later.map(([n, kind]) => DATA.moduleAt(n)[kind === 'c' ? 1 : 0]), ['Build your first business budget']);
   assert.match(DATA.DOING.reps[4], /Keep it for your budget in Module 29\./);
-  const mod = screens.slice(screens.indexOf('/* ---------- Module 24: what her brands ask'), screens.indexOf('/* ---------- the confidence challenge'));
+  const mod = screens.slice(screens.indexOf('/* ---------- Module 24: what her brands ask'), screens.indexOf('/* ---------- Module 25: what can wait'));
   // It writes nothing to her plan but her program, asks her to type nothing, and sends nothing anywhere.
   assert.ok(mod.length > 2000 && !/G\.[a-zA-Z]+\(|fetch\(|navigator\.share|sendBeacon|XMLHttpRequest|<input|<textarea|<form|<audio|<video/.test(mod));
   // Two links only: her own email app with nobody filled in, and the brand's own page as the library read it (https only).
@@ -948,6 +955,64 @@ test('Module 24 shows what her brands ask in the library’s own words, and writ
   assert.match(screens, /'copy-rep': function \(\) \{ copy\(repText\(\), 'Your message is copied'\); \}/);
   // No new look: the rows are the script rows of Module 20.
   assert.ok(!/bp-rep|bp-vend/.test(look));
+});
+test('Module 25 shows what can wait, from her plan or from the library’s facial room, and her own reason for waiting (Build 323)', () => {
+  assert.equal(DATA.PLAY[25], 'gear');
+  assert.deepEqual(DATA.moduleAt(25), ['Equipment research and purchasing decisions', 'Explain why you’re postponing a purchase']);
+  assert.deepEqual(DATA.FLOW.gear, ['hook', 'canwait', 'gearwhy', 'gearsay', 'chal']);
+  // A speaking challenge, like Module 01: her own lines, and her own camera or voice. Not something she makes or posts.
+  assert.ok(!DATA.MAKES.includes('gear') && !DATA.DOING.gear && !DATA.POST.gear && !DATA.WHEN.gear && !DATA.BROLL.gear && !DATA.VOICE.includes('gear'));
+  assert.match(screens, /cur === 'gear' \? gearLines\(\) :/);
+  // Module 03 said her path comes back here: the fear "Spend money on this", and its first small step.
+  assert.deepEqual(DATA.AFRAID.find(r => r[2] === 25), ['Spend money on this', 'Write down the first thing I’d buy, and what could wait.', 25]);
+  const R = DATA.GEAR;
+  assert.match(R.fear[1], /spending money was the thing that scared you\. Your first small step was to write down the first thing you’d buy, and what could wait\.$/);
+  assert.deepEqual(R.fear.slice(2), ['Here are both, from your own plan.', 'Here are both, for a facial room.']);
+  // What she waits on, her reasons and when she looks again are tapped answers: positions in lists that only grow at the end.
+  assert.deepEqual(DATA.PICKS.gear, R.ids); ['gw1', 'gw2', 'gw3'].forEach(k => assert.deepEqual(DATA.PICKS[k], R.whys)); assert.deepEqual(DATA.PICKS.again, R.again.map(x => x[0]));
+  assert.equal(R.whys.length, 8); R.whys.forEach(x => assert.ok(/^I[ ’]|^My /.test(x) && /\.$/.test(x) && x.length <= 48, x));
+  R.again.forEach(x => assert.ok(x[0].length <= 20 && /^I’ll look again (when|after) .*\.$/.test(x[1]), x[0]));
+  // Every need the knowledge has can be kept. A new one is added at the end of GEAR.ids before she can pick it.
+  K.needs.forEach(n => assert.ok(R.ids.includes(n.id), n.id + ' is in GEAR.ids')); assert.equal(new Set(R.ids).size, R.ids.length);
+  // The tier names are the engine's own.
+  const plan = vision(), before = guide(plan);
+  assert.deepEqual(Object.keys(R.tiers), ['essential', 'recommended', 'optional', 'later']);
+  before.shop.needs.forEach(n => assert.equal(R.tiers[n.tier], n.tierLabel, n.id));
+  // The facial room of the library: the needs of the service 'skin'. Some open the room, and some can wait.
+  assert.ok(K.services.some(s => s.id === R.demo.service));
+  const room = K.needs.filter(n => n.services.includes(R.demo.service));
+  assert.ok(room.length >= 10 && room.filter(n => n.tier === 'later').length >= 3 && room.filter(n => n.tier === 'essential').length >= 2);
+  room.forEach(n => assert.ok(R.tiers[n.tier], n.id + ' has a tier the screen can name'));
+  // No fact about an item is written in the program: no name of a need, no price. They are the library's.
+  const said = JSON.stringify([Object.assign({}, R, {ids: []}), DATA.LESSONS.gear, DATA.HOW.gear, DATA.DONE.gear, DATA.MADE.gear]);
+  K.needs.forEach(n => assert.ok(!said.includes(n.title), n.title + ' is not named in the program'));
+  assert.ok(!/\$|\d{3}|percent|%/.test(said), 'no amount is written here');
+  assert.ok(!/guarantee|discount|cheapest|best (brand|machine)|\bmust\b|required|have to|\u2014/i.test(said));
+  // What the library says about a need is shown as it is: so those sentences keep the same rules, and name no price.
+  K.needs.forEach(n => assert.ok(n.why && !/\u2014|\bmust\b|\brequired\b|\$/i.test(n.why), n.id));
+  assert.deepEqual(R.later.map(([n, kind]) => DATA.moduleAt(n)[kind === 'c' ? 1 : 0]), ['Build your first business budget']);
+  const mod = screens.slice(screens.indexOf('/* ---------- Module 25: what can wait'), screens.indexOf('/* ---------- the confidence challenge'));
+  // It reads her plan and changes nothing in it: no engine write, nothing typed, nothing sent, no link, no sheet of the app.
+  assert.ok(mod.length > 2000 && !/G\.[a-zA-Z]+\(|setBuy|H\(\)\.change|fetch\(|navigator\.share|sendBeacon|XMLHttpRequest|<input|<textarea|<form|<audio|<video|href=|openNeed|openSheet/.test(mod));
+  // No price: it never reads a product, a price or a cost.
+  assert.ok(!/\.products|\.product\b|\.price|\.cost|upfront|\.money/.test(mod));
+  // Her plan first: the group its own purchase queue sets for later. The facial room only when her plan has no list.
+  assert.match(mod, /function gearMine\(\) \{ return \(gearShop\(\)\.needs \|\| \[\]\)\.length > 0; \}/);
+  assert.match(mod, /function gearLater\(\) \{ return \(\(gearShop\(\)\.queue \|\| \{\}\)\.groups \|\| \{\}\)\.later \|\| \[\]; \}/);
+  assert.match(mod, /if \(!gearMine\(\)\) return gearDemo\(\)\.filter\(function \(n\) \{ return n\.tier === 'later'; \}\)/);
+  // "Not counted in your opening budget" is said only where the engine does not count it: a need that waits for a
+  // service, one she set aside, or one of the tier "Can wait" with nothing chosen.
+  assert.match(mod, /off: n\.state === 'waits' \|\| n\.state === 'deferred' \|\| \(n\.tier === 'later' && n\.state === 'open'\)/);
+  const after = guide(G.setBuy(plan, K, 'trolley', {status: 'deferred'}, TODAY)), counted = g => g.money.unknown.map(x => x.id);
+  assert.ok(counted(before).includes('trolley') && !counted(after).includes('trolley'), 'a need she set aside is not counted');
+  assert.ok(!counted(before).includes('hydro') && before.shop.queue.groups.later.some(r => r.id === 'hydro' && r.why === 'Not needed to open.'));
+  assert.ok(after.shop.queue.groups.later.some(r => r.id === 'trolley' && r.why === 'You set it aside for later.'));
+  // The fear card is only for the founder who named that fear.
+  assert.match(mod, /fear && S\(\)\.ans\.afraid === fear\[0\] \?/);
+  // When she looks again is a pick, drawn again where she stands.
+  assert.match(screens, /again: function \(b\) \{\s+var v = b\.dataset\.val; if \(!row\(D\.GEAR\.again, v\)\) return;\s+S\(\)\.ans\.again = v; keep\(\); gearsayStep\(false, true\);/);
+  // No new look: the rows are the script rows of Module 20, the cards the idea buttons of Module 16, the chips those of Module 22.
+  assert.ok(!/bp-gear|bp-wait/.test(look));
 });
 test('Module 06 is her plan’s own decision about her space: asked once, her words nowhere else', () => {
   const dec = K.decisions.find(d => d.id === DATA.SPACE.id);
