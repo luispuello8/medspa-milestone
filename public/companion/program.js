@@ -538,6 +538,9 @@
     localwho: function (back) { localwhoStep(back); },
     localsay: function (back) { localsayStep(back); },
     localway: function (back) { localwayStep(back); },
+    visitmap: function (back) { visitmapStep(back); },
+    visitback: function (back) { visitbackStep(back); },
+    visitroad: function (back) { visitroadStep(back); },
     /* Module 32: the EIN. */
     e1: function (back) { choose('biz', 'Have you set up your business with your state?', 'For example, as an LLC.', D.PICKS.biz, back); },
     sheet: function (back) {
@@ -1019,7 +1022,7 @@
     sheetTimer = w.setInterval(function () {
       if (sheet && sheet.isConnected) return;
       w.clearInterval(sheetTimer);
-      var again = alive() ? { ideas: ideasStep, addr: addrStep, lock: lockStep, regsay: regsayStep, bankask: bankaskStep, insask: insaskStep, tourroad: tourroadStep, landsign: landsignStep, drawroad: drawroadStep, fileroad: fileroadStep, bookask: bookaskStep, bookroad: bookroadStep, payfirst: payfirstStep, payroad: payroadStep, sitesay: sitesayStep, siteroad: siteroadStep, replyroad: replyroadStep }[flow()[idx]] : null;
+      var again = alive() ? { ideas: ideasStep, addr: addrStep, lock: lockStep, regsay: regsayStep, bankask: bankaskStep, insask: insaskStep, tourroad: tourroadStep, landsign: landsignStep, drawroad: drawroadStep, fileroad: fileroadStep, bookask: bookaskStep, bookroad: bookroadStep, payfirst: payfirstStep, payroad: payroadStep, sitesay: sitesayStep, siteroad: siteroadStep, replyroad: replyroadStep, visitroad: visitroadStep }[flow()[idx]] : null;
       if (again) again(false, true);
     }, 300);
   }
@@ -2586,6 +2589,40 @@
       (st && task(n.tell) ? '<div class="bp-card fl-card"><p class="bp-k">' + n.open[0] + '</p><h3>' + esc(curl(st.title || '')) + '</h3><p>' + esc(curl(st.why || '')) + '</p><p class="bp-m">' + n.open[1] + '</p></div>' : '') +
       '<div class="bp-card fl-card"><p class="bp-k">Your path uses it here</p>' + n.later.map(pathRow).join('') + '</div>',
       btn('Now say hello', 'data-bp="next"'), false, back);
+  }
+
+  /* ---------- Module 44: one visit, start to finish ----------
+     Her plan already holds the rehearsal step, the test booking step and the step for her first day. Their words
+     are read from the guide. The stops of the visit are challenges she met in earlier lessons, named as her path
+     names them, each with whether she did it. What brings people back is what she said in Modules 07 and 09, in
+     the words those lessons keep. The lesson picks nothing, saves nothing of its own and writes nothing to her
+     plan: the plan's own sheets do the saving. */
+  function visitmapStep(back) {
+    var n = D.VISIT, st = stepOf(n.test) || {}, ask = asks(n.test).map(curl);
+    page(backBar() + '<h1>One visit, start to finish.</h1><p class="bp-m">' + esc(curl(st.why || '')) + '</p>' +
+      '<div class="bp-card fl-card"><p class="bp-k">' + esc(curl(st.title || '')) + '</p><p>' + esc(curl(st.how || '')) + '</p></div>' +
+      '<div class="bp-card fl-card"><h3>' + n.stopsAt + '</h3>' + n.stops.map(function (x) {
+        var l = D.LESSONS[x[1]], did = chalDone(x[1]);
+        return '<div class="bp-ln' + (did ? '' : ' is-todo') + '"><span' + (did ? '>✓' : ' aria-hidden="true">') + '</span><p><b>' + x[0] + '</b><small>' + D.moduleAt(l.n)[1] + '&nbsp;· Module&nbsp;' + pad(l.n) + '&nbsp;· ' + n.did[did ? 0 : 1] + '</small></p></div>';
+      }).join('') + '</div>' +
+      (ask.length ? '<div class="bp-card fl-card"><p class="bp-k">' + n.checks + '</p>' + todo(ask) + '</div>' : ''),
+      btn('Next', 'data-bp="next"'), false, back);
+  }
+  function visitbackStep(back) {
+    var n = D.VISIT, a = S().ans, best = row(D.BEST, a.best), gaps = many('gap').map(function (t) { return row(D.GAP, t); }).filter(Boolean), diff = row(D.DIFF, a.diff);
+    page(backBar() + '<h1>What brings them back.</h1><p class="bp-m">' + n.lead[best || gaps.length || diff ? 0 : 1] + '</p>' +
+      (best ? '<div class="bp-card fl-card"><p class="bp-k">' + n.back[0] + '</p><p>' + best[1] + '</p></div>' : '') +
+      (gaps.length ? '<div class="bp-card fl-card"><p class="bp-k">' + n.back[1] + '</p>' + gaps.map(function (g) { return '<p>' + g[1] + '</p>'; }).join('') + '</div>' : '') +
+      (diff ? '<div class="bp-card fl-card"><p class="bp-k">' + n.back[2] + '</p><p class="bp-say">“' + diff[1] + '”</p><p class="bp-k">' + n.back[3] + '</p><p>' + diff[2] + '</p></div>' : '') +
+      '<div class="bp-card fl-card"><p class="bp-k">' + n.keep[0] + '</p>' + todo(n.keep[1]) + '</div>',
+      btn('Next', 'data-bp="next"'), false, back);
+  }
+  function visitroadStep(back, same) {
+    var n = D.VISIT, ids = [n.book, n.test, n.soft].filter(function (id) { return !!task(id); });
+    page(backBar() + '<h1>Your rehearsal, on your road.</h1><p class="bp-m">' + n.road[ids.length ? 0 : 1] + '</p>' +
+      (ids.length ? '<div class="bp-card fl-card"><h3>On your road</h3>' + ids.map(function (id) { return roadRow(id); }).join('') + '</div>' : '') +
+      '<div class="bp-card fl-card"><p class="bp-k">Your path uses it here</p>' + n.later.map(pathRow).join('') + '</div>',
+      btn('Now walk it', 'data-bp="next"'), false, back, same);
   }
 
   /* ---------- the confidence challenge: her words, a place to practice, and her own camera ---------- */

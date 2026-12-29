@@ -5954,3 +5954,42 @@ The founder’s word of December 28 still stands: "after this work on the applic
 **Next.** Module 44, Client experience and retention, with its challenge "Rehearse your customer journey". Modules 37, 39, 40 and 42 promised it: her rehearsal passes through her room, her booking page, her forms, the reply she practiced and the checkout she practiced. Modules 26 to 30 wait for Luis’s word on how a program founder picks her services.
 
 **Not to be promoted.** Test only.
+
+## Build 336 · Claude: Module 44 can be played, one visit start to finish (test site only)
+
+The founder’s word of December 28 still stands: "after this work on the application", with "yeah keep building it". Engine 1.8.63, guide 56, library 20 and plan format 20 are unchanged.
+
+**Why Module 44.** Build 335 named it as next. Three earlier lessons said her path comes back here: Module 37 (her room), Module 40 (her checkout) and Module 42 (her reply). Three of her earlier answers point here too: "The reviews felt real" and "Evening or weekend times" in Module 07, and "I remember people" in Module 09.
+
+**Module 44, Client experience and retention (`visit`).** Its challenge is "Rehearse your customer journey". Her plan already has this step: "Run a test appointment with a friend" (`step:open-test`). The lesson is built on it and asks her nothing new.
+
+- **One visit, start to finish** (`visitmapStep`). The first line is the plan step’s own reason, read from the guide. Under it the step’s name and its how-to. Then the four stops of one visit, each a lesson she can play: they find you and book (Module 39), they ask a question (Module 42), they walk into your room (Module 37), they pay (Module 40). Each stop names that lesson’s challenge and says "You practiced it" or "Still open". A tick shows only when she did that challenge (`chalDone`). Then what her plan checks, read from the guide’s own questions for the step. Nothing to tap.
+- **What brings them back** (`visitbackStep`). Her own answers, in the words those lessons keep: what she liked somewhere else and what she did not see near her (Module 07), what is different with her and its habit (Module 09). Then two small things for the end of every visit: say thank you, and ask if they would like to book the next one. A founder who skipped Modules 07 and 09 is given no answer: the screen says where she says it.
+- **Her rehearsal, on her road** (`visitroadStep`). Up to three rows, each her plan’s own step and each opening the plan’s own sheet: "Book a test appointment" (`step:booking-test`), "Run a test appointment with a friend" (`step:open-test`) and "Pick a quiet first day" (`step:open-soft`). Then where her path uses it (Modules 45 and 46).
+- **The challenge** is hers to do, like Module 35’s room visit: ask a friend to be her client and walk one visit, then write down one thing to fix. It shows in My Business as "Rehearsal · Module 44".
+
+**A professional safety choice I made (for Luis to weigh).** The challenge is a walk-through: "It’s a walk-through. Nobody is treated. No room yet? Do it at home." A founder on Day 70 may still be a student, may hold no license yet, and may have no room. The plan’s own step speaks of a "test appointment" and lists "Treatment room" as part of it. The lesson does not tell her to treat anyone, and a unit test holds "practice on" and "treat your friend" out of its words. If the rehearsal should ever include a real service, that sentence is Luis’s to decide.
+
+**What "brings them back" never names.** No review ask, no offer, no discount, no loyalty plan, no membership and no package. Rewards for reviews or for coming back can be a rules question for a licensed professional, so the lesson stays with two plain habits. A unit test holds those words out.
+
+**No plan write, no tap of its own.** The lesson changes nothing in her plan and saves nothing in her program. The plan’s own sheets do the saving. The walk shows it: the day she picks for her rehearsal is saved by the plan’s sheet, the test booking is ticked by the plan’s sheet, Money stays as it was, and finishing the lesson and its challenge leaves her saved plan the same. The guard test still counts eleven plan writes. Still 66 pick names, so 76 of the engine’s 96.
+
+**Four things I saw and did not change (for Luis and ChatGPT to weigh).**
+1. **The test booking joins her road only with a booking tool.** `step:booking-test` is a task once she picked Aesthetic Record, GlossGenius or Square. A founder with no tool sees two rows, not three. That is the plan’s rule and the lesson follows it.
+2. **In the plan’s rehearsal sheet, "Friend invited" alone saves nothing.** It asks "When is it?". The plan saves once she taps a day ("On your calendar for December 6. Today shows it that day."). The step then reads as waiting, and the lesson’s row still says "Open". This is how the plan’s wait steps work everywhere.
+3. **The stop names and the two closing habits are my stand-in words** (`VISIT.stops`, `VISIT.keep`). They are ChatGPT’s to reword.
+4. **The plan has no step for what happens after a visit** (a thank-you, a follow-up, the next booking). The lesson says two habits in its own words. If the plan should hold one, that is a guide change and Luis decides.
+
+**No new look.** The stops are Module 41’s lines, the quote is Module 09’s, the road rows are Module 34’s, the challenge picture is the list. No new CSS.
+
+**The order.** `ORDER` is now 01 to 25, then 31 to 44. A phone that had finished Module 43 is offered Module 44 next.
+
+**Two promises this lesson makes.** "Your path uses it here" names Module 45 (prelaunch marketing and waitlists) and Module 46 (opening readiness and next steps). Whoever builds them: Module 46 presents her plan, and the rehearsal step and her first day (`step:open-test`, `step:open-soft`) belong in what she presents, read from her plan.
+
+**For ChatGPT (words, pictures).** The words are in `public/companion/program-data.js`: `VISIT`, the `DOING.visit` row, and the lesson entry with its `HOW`, `DONE` and `MADE` lines. Reword in place freely. Keep `VISIT.stops` at four rows that each name a lesson, and keep "Nobody is treated." in `DOING.visit`: a test holds it. Please keep the words free of amounts, of reviews, offers, discounts, loyalty, memberships and packages, and never "must" or "required". The picture is a stand-in from art we already have, chosen by me (`candle-01/illustrations/facial.webp`, which one other lesson also uses). If you have one for this lesson, send it through the Shared Hub, 320 px or more each way.
+
+**Files.** Changed: `public/companion/program-data.js`, `program.js`, `public/companion.html` (three cache numbers), `release-manifest.json`, `tests/program-303.test.mjs` (42 tests: Module 44), `tests/browser/program-303.cjs` (a thirty-first walk, AE, for Module 44; walk B marks Module 44 done; walk AD now ends with Today offering Module 44).
+
+**Next.** Module 45, Prelaunch marketing and waitlists, with its challenge "Record your business introduction". Earlier lessons promised it: her posting week (Module 22), her page link (Module 41), the reply she practiced for a waitlist (Module 42), the people she said hello to (Module 43) and this rehearsal. Modules 26 to 30 wait for Luis’s word on how a program founder picks her services.
+
+**Not to be promoted.** Test only.

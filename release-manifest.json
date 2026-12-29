@@ -16,6 +16,39 @@
   },
   "builds": [
     {
+      "build": 336,
+      "date": "2026-12-29",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Module 44 can be played: one visit, start to finish (test site only)",
+      "review": "founder",
+      "whatsNew": [
+        "Module 44 can be played. It comes right after Module 43.",
+        "One visit, start to finish: the rehearsal step from her plan, and the four stops of a visit.",
+        "Each stop shows if she already practiced it in an earlier lesson.",
+        "What brings them back: her own answers from Modules 07 and 09, in one place.",
+        "Her rehearsal on her road: each row opens the step in her plan.",
+        "Her challenge is to walk one visit with a friend."
+      ],
+      "known": [
+        "Test site only. The live app, the website and the sales page demo do not show the program.",
+        "The lesson saves nothing of its own. Her plan’s own sheets do the saving.",
+        "The rehearsal is a walk-through. Nobody is treated.",
+        "The test booking row shows once her plan has a booking tool.",
+        "Thirty-nine of 47 modules can be played: 01 to 25 and 31 to 44.",
+        "No lesson videos yet."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/ready. On My Path, open Phase 6, then Module 44.",
+        "On One visit, do the four stops read like a real visit?",
+        "On What brings them back, are the answers the ones you gave?",
+        "On your road, tap Run a test appointment with a friend. Tap Friend invited, then a day.",
+        "Is it clear the challenge is a walk-through, with nobody treated?"
+      ]
+    },
+    {
       "build": 335,
       "date": "2026-12-29",
       "by": "Claude",
