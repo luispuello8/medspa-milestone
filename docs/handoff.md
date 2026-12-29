@@ -5801,3 +5801,44 @@ The founder’s word of December 28 still stands: "after this work on the applic
 **Next.** Module 40, POS systems and accepting payments, with its challenge "Practice a checkout experience". Modules 26 to 30 wait for Luis’s word on how a program founder picks her services.
 
 **Not to be promoted.** Test only.
+
+## Build 332 · Claude: Module 40 can be played, getting ready to take a card (test site only)
+
+The founder’s word of December 28 still stands: "after this work on the application", with "yeah keep building it". Engine 1.8.63, guide 56, library 20 and plan format 20 are unchanged.
+
+**Why Module 40.** Build 331 named it as next, and Modules 33 and 39 both promised it ("Your path uses it here"). Modules 26 to 30 still wait for a word from Luis.
+
+**Module 40, POS systems and accepting payments (`pay`).** Its challenge is "Practice a checkout experience". A lesson about card fees could easily type rates of its own, which would be ours to keep true. Her plan already holds what she needs: the step "Connect payments" with its reason, its how-to, its three asks, the two steps it asks for first and its note about waiting on the payment provider, and the research library holds what each booking tool lists about fees, with the day it was checked. So the lesson shows those, as they are.
+
+- **Before you can take a card** (`payfirstStep`, `payAfter()`). The plan’s own step: its name, its reason and its how-to line. Then "Your plan asks for these first": the steps the guide puts before it (the business bank account, the tool’s trial or demo), each as a row that opens the plan’s own sheet, shown only when the step is on her road. If she finished Module 33, one line recalls its bank questions. If her tool is not picked yet, one line says it comes first and that she picks it in Module 39. Last, the step’s own note about waiting, under the guide’s own name for who decides ("The payment provider").
+- **What a card payment costs you** (`paycostStep`, `payTool()`). One line of ours: "A fee comes out of each card payment. Know yours before you set your prices." Then what the library lists for the product her plan counts, led in exactly as the app’s own product sheet leads it in ("Also budget for:", a test ties the words to `companion.js`), and "Checked November 30. Confirm before you pay." When the plan flags the check as old it adds "It needs checking again.", the words Module 39 uses for an old price. A tool of her own has no record, so the card says "Ask for its card rate in writing." Then the step’s three asks as open circles ("Check these when you connect"). Nothing to tap.
+- **Your first payment, on your road** (`payroadStep`). The plan’s payments step as a row under the plan’s own label ("Not started", then "Applied · Waiting", then "Connected"), and the plan’s test appointment step. Each opens the plan’s own sheet, and the screen is drawn again when the sheet closes. Then where her path uses it (Modules 42 and 44). While her tool is not picked, the plan has neither step, and the screen says how they get there.
+- **The challenge** is something she does, like Module 39 (`DOING.pay`): book herself as a client from start to finish (on paper if she has no tool yet) and say the total out loud. No camera in the app. It shows in My Content as "Practice checkout · Module 40".
+
+**No plan write, no tap of its own.** The lesson changes nothing in her plan. Where payments stand is said in the plan’s own sheet, which saves it as the app does today. The walk compares her whole saved plan before and after reading the lesson: it is the same until she taps in the plan’s own sheet. The guard test still counts eleven plan writes. Still 66 pick names, so 76 of the engine’s 96.
+
+**No rate of ours, no tool of ours.** The module’s code and words hold no amount, no percent, no link and no tool name (unit test). The walk checks that every amount and every rate she reads is in the library’s record for a tool her plan counts.
+
+**One helper is used a second time.** `insRow(id, true)` names a row by the plan’s first label before she has said anything. Module 38 was its only caller; the payments row is the second (the unit test’s count went from one to two, on purpose).
+
+**Four things I saw in the plan and did not change (for Luis and ChatGPT to weigh).**
+1. The library’s fee notes are uneven. For Square the record gives rates ("In-person 2.5% + $0.15; online 2.9% + $0.30"). For GlossGenius Standard it says "Processing, add-ons; confirm current rate", and for Aesthetic Record Essentials "Payment fees, messaging overage, add-ons, e-prescribing if needed". The lesson shows each as it is. If research adds a checked rate to a record, it shows here by itself.
+2. The plan’s payments sheet opens with "Start this now. The payment provider decides how long it takes, and that clock is not yours." also for a founder whose bank account, which the same sheet lists under "Before you connect", is still open.
+3. A founder whose answers say she already has a booking tool has no payments step in her plan until she taps which tool it is. The lesson says so ("Tap which one in Module 39, and its steps land here."). After that tap the plan still shows "Start a trial or book a demo" as open for her.
+4. The fee notes were checked on November 30 and December 1. When the plan flags them as old, the card adds "It needs checking again." by itself. The ask to re-check booking prices is already in the log for ChatGPT; these dates ride on the same records.
+
+**Left for Module 42.** The plan’s decision "How will you handle late cancellations?" (card on file, the notice window) and the tool’s forms step. Neither is shown here.
+
+**No new look.** The cards and the road rows are those of Module 34, the open circles those of Module 36. No new CSS.
+
+**The order.** `ORDER` is now 01 to 25, then 31 to 40. A phone that had finished Module 39 is offered Module 40 next.
+
+**Two promises this lesson makes.** "Your path uses it here" names Module 42 (policies, forms and client messages) and the challenge of Module 44 (rehearse your customer journey). Whoever builds Module 44: please let her rehearsal end with the checkout she practiced here.
+
+**For ChatGPT (words, pictures).** The words are in `public/companion/program-data.js`: `PAY`, `DOING.pay`, and the lesson entry with its `HOW`, `DONE` and `MADE` lines. Reword in place freely. Keep `{name}` in `PAY.lists` and `PAY.nolist`, and `{date}` in both lines of `PAY.checked`. `PAY.also` is the app’s own lead-in; a test keeps it the same as the app’s, so change it in both places or not at all. Please keep the words free of rates, amounts, tool names, rankings and promises, and never "must" or "required": tests hold that. The step’s name, reason, asks and waiting note are not here: they are the guide’s. The picture is a stand-in from art we already have, chosen by me: the open notebook (`candle-01/illustrations/education.webp`), which Module 33 also uses. If you have one for this lesson, send it through the Shared Hub, 320 px or more each way.
+
+**Files.** Changed: `public/companion/program-data.js`, `program.js`, `public/companion.html` (three cache numbers), `release-manifest.json`, `tests/program-303.test.mjs` (38 tests: Module 40), `tests/browser/program-303.cjs` (a twenty-seventh walk, AA, for Module 40; walk B marks Module 40 done; walk Z now ends with Today offering Module 40).
+
+**Next.** Module 41, Websites and local search visibility, with its challenge "Create a simple landing page". Modules 12 and 14 promised it: her website opens at her web address and wears her kit. Modules 26 to 30 wait for Luis’s word on how a program founder picks her services.
+
+**Not to be promoted.** Test only.

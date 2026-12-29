@@ -525,6 +525,9 @@
     bookpick: function (back) { bookpickStep(back); },
     bookask: function (back) { bookaskStep(back); },
     bookroad: function (back) { bookroadStep(back); },
+    payfirst: function (back) { payfirstStep(back); },
+    paycost: function (back) { paycostStep(back); },
+    payroad: function (back) { payroadStep(back); },
     /* Module 32: the EIN. */
     e1: function (back) { choose('biz', 'Have you set up your business with your state?', 'For example, as an LLC.', D.PICKS.biz, back); },
     sheet: function (back) {
@@ -1006,7 +1009,7 @@
     sheetTimer = w.setInterval(function () {
       if (sheet && sheet.isConnected) return;
       w.clearInterval(sheetTimer);
-      var again = alive() ? { ideas: ideasStep, addr: addrStep, lock: lockStep, regsay: regsayStep, bankask: bankaskStep, insask: insaskStep, tourroad: tourroadStep, landsign: landsignStep, drawroad: drawroadStep, fileroad: fileroadStep, bookask: bookaskStep, bookroad: bookroadStep }[flow()[idx]] : null;
+      var again = alive() ? { ideas: ideasStep, addr: addrStep, lock: lockStep, regsay: regsayStep, bankask: bankaskStep, insask: insaskStep, tourroad: tourroadStep, landsign: landsignStep, drawroad: drawroadStep, fileroad: fileroadStep, bookask: bookaskStep, bookroad: bookroadStep, payfirst: payfirstStep, payroad: payroadStep }[flow()[idx]] : null;
       if (again) again(false, true);
     }, 300);
   }
@@ -2390,6 +2393,51 @@
       (ids.length ? '<div class="bp-card fl-card"><h3>On your road</h3>' + ids.map(function (id) { return roadRow(id); }).join('') +
         (line ? '<p class="bp-m bp-gap">' + line + '</p>' : '') + '</div>' : '') +
       (c ? '<div class="bp-card fl-card"><p class="bp-k">' + n.now + '</p>' + ticks([curl(c.label)].concat(got)) + '</div>' : '') +
+      '<div class="bp-card fl-card"><p class="bp-k">Your path uses it here</p>' + n.later.map(pathRow).join('') + '</div>',
+      btn('Now try it', 'data-bp="next"'), false, back, same);
+  }
+
+  /* ---------- Module 40: getting ready to take a card ----------
+     Her plan already has the step for payments. Its name, its reason, its how-to, its asks, the steps that come first
+     and its note about waiting are read from the guide. Where it stands is said in the plan's own sheet, opened
+     from her road, under the plan's own labels. What her tool lists about fees is the library's own record for the
+     product her plan counts, in the app's own words, with the day it was checked. The lesson types no rate and no
+     fee, names no tool, saves nothing of its own and writes nothing to her plan. */
+  /* The product her plan counts for her booking tool: { name, text, on, stale }, or null while there is none.
+     text is the library's other costs for it, led in as the app's own product sheet leads them in. */
+  function payTool() {
+    var n = null; try { n = (H().guide().shop.needs || []).find(function (x) { return x.id === D.PAY.need; }); } catch (e) { n = null; }
+    var p = n && n.product, r = p && p.record;
+    if (!r) return null;
+    var other = r.otherCosts ? curl(D.PAY.also + lower(r.otherCosts)) : '';
+    return { name: curl(n.name || ''), text: other && !/[.!?]$/.test(other) ? other + '.' : other, on: r.checkedOn || '', stale: !!(p.price && p.price.stale) };
+  }
+  /* The steps her plan asks for before payments, as far as they are on her road. */
+  function payAfter() { var st = stepOf(D.PAY.step); return ((st && st.after) || []).filter(function (id) { return !!task(id); }); }
+  function payfirstStep(back, same) {
+    var n = D.PAY, st = stepOf(n.step) || {}, first = payAfter(), dec = bookDec(), open = !!dec && !dec.chosen && dec.status !== 'settled', w = st.wait || {};
+    page(backBar() + '<h1>Before you can take a card.</h1><p class="bp-m">' + n.lead[task(n.step) ? 0 : 1] + '</p>' +
+      '<div class="bp-card fl-card"><p class="bp-k">' + esc(curl(st.title || '')) + '</p><p>' + esc(curl(st.why || '')) + '</p>' + (st.how ? '<p class="bp-m">' + esc(curl(st.how)) + '</p>' : '') + '</div>' +
+      '<div class="bp-card fl-card"><p class="bp-k">' + n.first + '</p>' + first.map(function (id) { return roadRow(id); }).join('') +
+        (open ? '<p class="bp-m bp-gap">' + n.tool + '</p>' : '') + (S().done.indexOf(n.from) >= 0 ? '<p class="bp-m bp-gap">' + n.bank + '</p>' : '') + '</div>' +
+      (w.note ? '<div class="bp-card fl-card"><p class="bp-k">' + esc(curl(w.party || '')) + '</p><p>' + esc(curl(w.note)) + '</p></div>' : ''),
+      btn('Next', 'data-bp="next"'), false, back, same);
+  }
+  function paycostStep(back) {
+    var h = H(), n = D.PAY, t = payTool(), dec = bookDec(), open = !!dec && !dec.chosen && dec.status !== 'settled', ask = asks(n.step).map(curl);
+    var named = function (s) { return s.replace('{name}', function () { return esc(t.name); }); };
+    var says = t && t.text ? '<p class="bp-k">' + named(n.lists) + '</p><p>' + esc(t.text) + '</p>' +
+        (t.on ? '<p class="bp-m">' + n.checked[t.stale ? 1 : 0].replace('{date}', function () { return esc(h.fmt(t.on, 'long')); }) + '</p>' : '')
+      : '<p class="bp-m">' + (t ? named(n.nolist) : open ? n.pick : n.own) + '</p>';
+    page(backBar() + '<h1>What a card payment costs you.</h1><p class="bp-m">' + n.know + '</p>' +
+      '<div class="bp-card fl-card" id="bp-pay-tool">' + says + '</div>' +
+      (ask.length ? '<div class="bp-card fl-card"><p class="bp-k">' + n.check + '</p>' + todo(ask) + '</div>' : ''),
+      btn('Next', 'data-bp="next"'), false, back);
+  }
+  function payroadStep(back, same) {
+    var n = D.PAY, dec = bookDec(), ids = [n.step, n.test].filter(function (id) { return !!task(id); });
+    page(backBar() + '<h1>Your first payment, on your road.</h1><p class="bp-m">' + (ids.length ? n.road : n.none[dec && dec.status === 'settled' ? 1 : 0]) + '</p>' +
+      (ids.length ? '<div class="bp-card fl-card"><h3>On your road</h3>' + ids.map(function (id) { return id === n.step ? insRow(id, true) : roadRow(id); }).join('') + '</div>' : '') +
       '<div class="bp-card fl-card"><p class="bp-k">Your path uses it here</p>' + n.later.map(pathRow).join('') + '</div>',
       btn('Now try it', 'data-bp="next"'), false, back, same);
   }

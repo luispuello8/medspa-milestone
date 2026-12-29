@@ -16,6 +16,41 @@
   },
   "builds": [
     {
+      "build": 332,
+      "date": "2026-12-29",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Module 40 can be played: getting ready to take a card (test site only)",
+      "review": "founder",
+      "whatsNew": [
+        "Module 40 can be played. It comes right after Module 39.",
+        "Before you can take a card: her plan’s own payments step, and what comes first.",
+        "What a card payment costs you: what her plan lists about fees for her tool.",
+        "Each fee note shows the day it was checked.",
+        "Your first payment, on your road: her plan’s step, with where it stands.",
+        "Her challenge is a practice checkout."
+      ],
+      "known": [
+        "Test site only. The live app, the website and the sales page demo do not show the program.",
+        "The lesson saves nothing in her plan. Her plan’s own sheet saves where payments stand.",
+        "Fee notes come from the research library, for the tool her plan counts.",
+        "The lesson types no rate, no fee and no tool name of its own.",
+        "A tool of her own has no fee note. The lesson says to ask for its card rate in writing.",
+        "Forms and client messages wait for Module 42.",
+        "Thirty-five of 47 modules can be played: 01 to 25 and 31 to 40.",
+        "No lesson videos yet."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/ready. On My Path, open Phase 6, then Module 39. Tap I’ll use this one on any tool.",
+        "Go back to My Path and open Module 40.",
+        "Read What a card payment costs you. Is the fee note clear?",
+        "On Your first payment, on your road, tap Connect payments. Does her plan open?",
+        "Tap Applied · Waiting, then Done. Does the row say the same?"
+      ]
+    },
+    {
       "build": 331,
       "date": "2026-12-29",
       "by": "Claude",
