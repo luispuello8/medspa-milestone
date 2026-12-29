@@ -59,7 +59,7 @@ function paint(){
  const vignette=rise*(1-out);
  const squeeze=progress*progress;
  photo.style.scale=String(1+progress*.038);
- photo.style.translate='0 '+(progress*8)+'%';
+
  photo.style.opacity=String(1-progress*.85);
 
  hero.style.clipPath=progress?'inset(0 '+(squeeze*5)+'% 0 round '+(squeeze*50)+'px)':'none';

@@ -385,68 +385,20 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-height:740px) and (max-width:760px){.sampleArt{width:min(72%,31svh)}.outcome{margin-top:12px}.opening h2{font-size:1.95rem}.opening>p:last-child,.outcome p{font-size:.9rem}}
 @media(prefers-reduced-motion:reduce){.index button:after{transition:none}}
 @media print{#inside,.kitEnd{display:none}}
-
-
-.hero{--photo:clamp(555px,73svh,695px);position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;gap:0;padding:0 5% clamp(32px,5svh,56px);text-align:center;color:var(--paper);background:#370d23}
-.hero .portrait{position:absolute;inset:0;z-index:-1;aspect-ratio:auto;border-radius:0;max-height:none;height:100%;background:#370d23}
-.hero .portrait img{position:absolute;top:0;left:50%;right:auto;transform:translateX(-50%);height:calc(var(--photo)*.83);top:calc(var(--photo)*.032);width:auto;max-width:none;mask-image:linear-gradient(90deg,transparent,black 19%,black 81%,transparent),linear-gradient(180deg,transparent,black 12%,black 82%,transparent);mask-composite:intersect}
-.hero .portrait:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent calc(var(--photo)*.47),#1d091ae8 calc(var(--photo)*.81),#1d091a var(--photo))}
-.hero .kicker{padding-top:clamp(20px,3.5svh,30px);color:var(--paper);min-height:calc(var(--photo)*.618)}
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;padding-block:clamp(44px,4.6vw,74px) clamp(56px,6vw,92px)}
+.hero .portrait{width:clamp(83px,7.5vw,114px);height:auto;aspect-ratio:1;border-radius:50%;background:var(--plum);margin:0 auto 26px}
+.hero .portrait img{display:block;position:static;width:100%;height:100%;object-position:50% 29%;mask-image:none}
 .hero .kicker:before{display:none}
-.hero h1{color:inherit;font-size:clamp(3.4rem,6.2vw,6rem);margin:0;line-height:1.02;letter-spacing:-.045em}
-.hero em{color:inherit;letter-spacing:-.038em}
-.hero .lede{max-width:54ch;margin:17px 0 26px;font-size:clamp(1.05rem,1.36vw,1.25rem);line-height:1.48;text-wrap:balance}
-.hero .cta{color:var(--plum);background:var(--paper);width:auto;padding-inline:26px}
-.hero .small{color:var(--paper)}
+.hero h1{margin:16px 0 24px;font-size:clamp(2rem,7.25vw,5.55rem);line-height:1.07}
+.hero h1 em{display:block}
+.hero .lede{max-width:57ch;font-size:clamp(1rem,1.45vw,1.25rem);line-height:1.55;text-wrap:balance}
+.hero .cta{margin-top:32px;transition:none}
 @media(max-width:760px){
-.hero{--photo:clamp(450px,65svh,555px);padding-bottom:32px}
-.hero .kicker{padding-top:19px}
-.hero h1{font-size:clamp(2.85rem,13.4vw,4rem);max-width:13ch;line-height:1.04}
-.hero .lede{font-size:clamp(1rem,4.25vw,1.15rem);max-width:36ch;margin:16px 0 22px}
-.hero .cta{padding-inline:19px}
+.hero{padding-block:36px 48px}
+.hero .portrait{margin-bottom:22px}
+.hero h1{font-size:clamp(1.95rem,10.15vw,4rem);margin:14px 0 18px;line-height:1.05}
+.hero .lede{font-size:clamp(1rem,4.25vw,1.15rem);line-height:1.5}
+.hero .cta{margin-top:24px;max-width:355px}
 }
-.hero em{color:#f2ce94}.hero .lede{max-width:50ch}
- .hero{--photo:clamp(380px,64svh,650px)}
- @media(max-width:760px){.hero{--photo:clamp(295px,58svh,515px)}.hero .cta{padding-inline:14px}}
- @media(max-height:738px){.hero{--photo:clamp(280px,51svh,390px)}.hero h1{font-size:clamp(2.1rem,10vw,3.4rem)}.hero .lede{margin:11px 0 16px;font-size:1rem}.hero{padding-bottom:23px}}
- @media(max-height:630px){.hero{--photo:clamp(240px,45svh,310px)}.hero .kicker{padding-top:11px}.hero .lede{font-size:.95rem}.hero .cta{min-height:45px;padding-block:10px}.hero .small{margin-top:6px}}
-
+@media(max-width:760px) and (max-height:680px){.hero{padding-block:20px}.hero .portrait{width:78px;margin-bottom:14px}.hero h1{margin:12px 0}.hero .cta{margin-top:18px}}
 #inside .paperPile{touch-action:pan-y pinch-zoom}
-
-/* Version C first screen (Luis, December 28): a light page, a small round portrait, the plum button. It replaces the dark first screen above. */
-.hero.hero-c{--photo:0px;color:var(--ink);background:var(--paper);padding:clamp(30px,5.5svh,52px) 5% clamp(40px,7svh,76px)}
-.hero.hero-c .portrait{position:relative;inset:auto;z-index:auto;flex:none;width:86px;height:86px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 38%,#7c1a38,#3d0e24)}
-.hero.hero-c .portrait:after{display:none}
-.hero.hero-c .portrait img{position:static;transform:none;width:100%;height:100%;max-width:100%;object-fit:cover;object-position:50% 12%;mask-image:none}
-.hero.hero-c .kicker{min-height:0;padding-top:28px;color:var(--rose)}
-.hero.hero-c h1{color:var(--plum);margin:16px 0 0;font-size:clamp(3.3rem,7.7vw,5.5rem);line-height:1;max-width:none}
-.hero.hero-c h1 em{display:block;color:var(--rose)}
-.hero.hero-c .lede{color:var(--ink);max-width:45ch;margin:26px 0 30px;text-wrap:balance}
-.hero.hero-c .lede strong{color:var(--plum)}
-.hero.hero-c .cta{background:var(--plum);color:#fff;padding-inline:28px}
-.hero.hero-c .cta:hover{background:#793951}
-.hero.hero-c .small{color:#6a525b}
-.bar nav{margin-left:auto;margin-right:clamp(18px,3vw,40px)}
-.bar nav a{color:var(--ink)}
-@media(max-width:760px){
-.hero.hero-c{padding:24px 6% 34px}
-.hero.hero-c .portrait{width:74px;height:74px}
-.hero.hero-c .kicker{padding-top:20px}
-.hero.hero-c h1{font-size:clamp(2.2rem,11.4vw,3.6rem);margin-top:12px}
-.hero.hero-c .lede{margin:18px 0 22px}
-.bar nav{margin-right:0;gap:16px}
-.bar nav a:not(:last-child){display:inline}
-.bar .series{display:none}
-}
-@media(max-width:345px){.bar{justify-content:space-between}}
-
-/* The calendar opens as a pop-out over the page (Luis, December 28): a card on wide screens, the whole screen on a phone. */
-#fit-call{border:0;padding:0;margin:auto;background:transparent;color:inherit;width:min(94%,780px);max-width:none;max-height:none;overflow:visible}
-#fit-call::backdrop{background:rgba(29,9,26,.64)}
-.book-sheet{background:var(--paper);border-radius:20px;padding:12px 22px 22px;max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;box-shadow:0 30px 80px rgba(29,9,26,.35)}
-@media(max-width:760px){
-#fit-call{width:100%;height:100dvh;margin:0;padding:0}
-.book-sheet{border-radius:0;height:100dvh;max-height:100dvh;padding:6px 0 16px;box-shadow:none}
-.book-sheet .calendar-top,.book-sheet #schedule-status,.book-sheet .fail-links{padding-inline:16px}
-.book-sheet #schedule{margin-inline:0}
-}

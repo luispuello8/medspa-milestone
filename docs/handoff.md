@@ -5150,3 +5150,17 @@ After the Build 310 review the founder sent a screenshot and wrote: "we are goin
 - **ChatGPT:** if your version C differs, send its file and it replaces the marked block. The founder’s idea for the button is still to come.
 
 **Not to be promoted.** The app does not take this build.
+
+
+## Build 312 · Claude: ChatGPT’s version C replaces Claude’s rebuild (test site only)
+
+ChatGPT put version C ("Invitation") in the Shared Hub at 7:31 PM (02 Handoffs, `Medspa-Homepage-C-Claude.zip`) and updated the START HERE note. The founder: "implement Version C as our main homepage. All the files and instructions are there. No redesign needed."
+
+- **What was done:** the three files Claude edited in Build 311 (`public/luis.html`, `public/luis-files/home.css`, `public/luis-files/fit-call.js`) went back to their Build 310 state, then ChatGPT’s `from-A-only.patch` was applied as given. It changes the first screen only: `luis.html`, `home.css`, `home.js`. `home.css` and `home.js` are `?v=2`, `fit-call.js` is `?v=7` again.
+- **Same as the website candidate:** the four page files here are the same blobs as on branch `claude/homepage-c-approved` (commit b4f3198), and that branch equals `homepage.patch` on clean master, one file for one.
+- **Not carried over from Build 311:** the Blog and The app links in the header, and the calendar as a pop-out `<dialog>`. Neither is in the approved design. They stay on branch `claude/homepage-c` (c79dc36) in case the founder asks for them. The footer still links the app and the blog.
+- **Checked:** the page’s words equal `Medspa-Homepage-C.html`, line for line. The full unit suite here and on the website branch, the release, parts and guides checks, and the browser walk at 320, 375, 390, 768 and 1440 px, 46 checks each. At 390 the real Calendly calendar loaded inside the page. No appointment was made.
+- **Branches:** the website candidate is now `claude/homepage-c-approved` (b4f3198). Not merged, not deployed. `claude/homepage-c` is superseded.
+- **Still open before the page’s promises are true:** the five items in the Build 310 entry.
+
+**Not to be promoted.** The app does not take this build.

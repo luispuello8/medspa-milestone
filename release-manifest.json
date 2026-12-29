@@ -16,6 +16,37 @@
   },
   "builds": [
     {
+      "build": 312,
+      "date": "2026-12-28",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Homepage version C from ChatGPT’s approved package: the small round photo and \"Opening a medspa? Let’s talk it through.\" (test site, the website is not changed)",
+      "review": "founder",
+      "whatsNew": [
+        "The first screen of /luis is ChatGPT’s own version C, in place of the one Claude rebuilt from a screenshot in Build 311.",
+        "A small round photo in the middle, then: Opening a medspa? Let’s talk it through.",
+        "The call button opens the calendar inside the page, the way the approved design has it.",
+        "Everything below the first screen is the approved page, unchanged."
+      ],
+      "known": [
+        "Preview only. The website was not published.",
+        "Two things from Build 311 are gone, because they are not in the approved design: the Blog and The app links at the top, and the calendar as a pop-out. The Blog and the app are still linked at the bottom of the page.",
+        "On a first visit Calendly shows its own cookie box over the lower dates until it is closed.",
+        "The open items from Build 310 stand: the PDF after a call, the three-day pass, the 47 modules, the Sprint checkout and terms.",
+        "No real booking was made.",
+        "The app, its engine and the 90-day program are unchanged. The program’s next build is 313."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/luis. Is the first screen the version C you approved?",
+        "Tap Book my free 15-minute call. Does the calendar open inside the page? Picking a time makes a real appointment.",
+        "Close it with the X. Are you back at the top?",
+        "Scroll down slowly. Do the pages reveal smoothly?",
+        "Scroll to the bottom and tap the last call button. Does the same calendar open?"
+      ]
+    },
+    {
       "build": 311,
       "date": "2026-12-28",
       "by": "Claude",
