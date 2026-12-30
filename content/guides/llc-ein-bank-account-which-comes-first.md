@@ -12,6 +12,7 @@
   "kicker": "Before you're ready",
   "socialTitle": "The paperwork has an order.",
   "category": "opening-milestones",
+  "pillar": "how-to",
   "tags": ["before you're ready", "LLC", "EIN", "business bank account", "first steps"],
   "brands": [],
   "services": ["facials"],

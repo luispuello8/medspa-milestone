@@ -179,15 +179,15 @@ test('the library draws the newest guide large, with its topic picture, its demo
   assert.equal((html.match(/<li class="g-door[ "]/g) || []).length, Object.keys(GUIDES.topics).length);
   assert.equal((html.match(/Guide on the way/g) || []).length, Object.keys(GUIDES.topics).length - 1);
   assert.match(html, /<li class="g-door" id="topic-your-space"><h3>Suites and leases<\/h3>/);
-  // Header and footer: Guides, Pricing, and the buy button still opens the landing page.
+  // Header and footer: Blog, App and Pricing. Build 346: the filled button is the free call; the app keeps its button in the band.
   assert.match(html, /<a href="\/guides\?preview=1" aria-current="page">Blog<\/a><a href="\/start\?src=guide-library&amp;at=nav" data-guide-cta="nav">App<\/a><a href="\/pricing"/);
-  assert.match(html, /class="g-buy" href="\/start\?src=guide-library&amp;at=header"/);
+  assert.match(html, /class="g-buy" href="\/luis\?src=guide-library&amp;at=header#book" data-guide-cta="call-header">Book my free call<\/a>/);
   assert.match(html, /<a href="\/pricing">Pricing<\/a><a href="\/privacy">Privacy<\/a>/);
   assert.match(html, /data-guide-cta="final">Build my opening plan · \$89<\/a>/);
 });
 
-test('with more guides the library adds topic chips and picture cards, newest first as it was given them', () => {
-  const list = [copy(3, { category: 'opening-costs', demo: 'suite-compare' }), copy(2, { category: 'treatment-pricing', kicker: '' }), real];
+test('with more guides the library adds the chips (Build 346: one for each kind) and picture cards, newest first as it was given them', () => {
+  const list = [copy(3, { category: 'opening-costs', pillar: 'money', demo: 'suite-compare' }), copy(2, { category: 'treatment-pricing', pillar: 'real-life', kicker: '' }), real];
   const html = indexPage(list, GUIDES, {});
   assert.match(html, /<meta name="robots" content="index, follow, max-image-preview:large">/);
   assert.doesNotMatch(html, /preview=1/);
@@ -197,7 +197,7 @@ test('with more guides the library adds topic chips and picture cards, newest fi
   assert.match(cards[0], /images\/candle-01\/scene-skin\.webp" width="512" height="512" alt="" loading="lazy"/);
   assert.match(cards[1], /<span class="g-try">Try it<\/span>/);
   const chips = html.match(/<nav class="g-topics"[\s\S]*?<\/nav>/)[0];
-  assert.deepEqual([...chips.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ['#main', '#topic-your-space', '#topic-opening-costs', '#topic-treatment-pricing']);
+  assert.deepEqual([...chips.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ['#main', ...Object.keys(GUIDES.pillars).map(id => '#pillar-' + id)]);
   for (const id of ['your-space', 'opening-costs', 'treatment-pricing']) assert.match(html, new RegExp('<li class="g-door" id="topic-' + id + '">'));
   assert.equal((html.match(/Guide on the way/g) || []).length, 5);
   const ld = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);

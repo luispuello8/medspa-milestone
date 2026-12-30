@@ -60,6 +60,9 @@
     var t = ev.target;
     var cta = t.closest && t.closest('[data-guide-cta]');
     if (cta) track('guide_cta_click', { place: cta.getAttribute('data-guide-cta') });
+    // Build 346: a tap on one of Luis's social icons. Only the network and where the icon sits are sent.
+    var soc = t.closest && t.closest('[data-guide-social]');
+    if (soc) track('guide_social_click', { network: soc.getAttribute('data-guide-social'), place: soc.getAttribute('data-place') });
     var rel = t.closest && t.closest('[data-rel-guide]');
     if (rel && guide) track('related_guide_click', { to: rel.getAttribute('data-rel-guide') });
     var inner = t.closest && t.closest('[data-guide-link]');

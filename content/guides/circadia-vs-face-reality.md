@@ -12,6 +12,7 @@
   "kicker": "Your skincare line",
   "socialTitle": "Circadia or Face Reality? Start with your menu.",
   "category": "professional-skincare",
+  "pillar": "how-to",
   "tags": ["Circadia", "Face Reality", "backbar", "opening order", "solo esthetician"],
   "brands": ["Circadia", "Face Reality"],
   "services": ["facials", "acne"],

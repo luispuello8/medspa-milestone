@@ -60,9 +60,10 @@ test('the footers say Blog too, so one link has one name on a page', async () =>
   }
 });
 
-test('the blog links to the app keep their tracking, and the app button stays the one filled button', async () => {
+test('the blog links to the app keep their tracking, and there is one filled button (Build 346: the free call)', async () => {
   const bar = cut(await page('/guides'), '<header class="g-top">');
   assert.match(bar, /<a href="\/start\?src=guide-library&amp;at=nav" data-guide-cta="nav">App<\/a>/);
   assert.equal((bar.match(/class="g-buy"/g) || []).length, 1);
+  assert.match(bar, /class="g-buy" href="\/luis\?src=guide-library&amp;at=header#book"/);
   assert.match(cut(pricing, '<header class="top">'), /<a href="\/start" data-track="pricing-nav-how">App<\/a>/);
 });

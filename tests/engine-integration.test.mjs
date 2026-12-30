@@ -17,6 +17,12 @@ function saved(extra = {}) {
   return {v:1,assessmentVersion:2,phase:'result',step:7,answers:answers(),
     work:{tasks:{},vendors:{},costs:{},purchases:{},digital:{},docs:{},routines:{},team:[],custom:[],inbox:[],calendar:[],seq:0},...extra};
 }
+// A clock for the app under test: settings.today holds its date, so a test of the real research library does not
+// change its answer on the day a record is due for review.
+function clock(day) {
+  const at = new Date(day + 'T12:00:00Z').getTime();
+  return class extends Date { constructor(...args) { if (args.length) super(...args); else super(at); } static now() { return at; } };
+}
 function app(initial = saved(), settings = {}) {
   const storage = initial instanceof Map ? initial : new Map([[KEY,JSON.stringify(initial)]]);
   const handlers = {}, prompts = [], scrolls = [], classes = new Set();
@@ -35,7 +41,7 @@ function app(initial = saved(), settings = {}) {
     get(key){const value=this.values[key];return Array.isArray(value)?value[0]:value??null;}
     getAll(key){const value=this.values[key];return value==null?[]:Array.isArray(value)?value:[value];}
   }
-  const context=vm.createContext({...window,document,FormData,setTimeout,clearTimeout,console,
+  const context=vm.createContext({...window,document,FormData,setTimeout,clearTimeout,console,...(settings.today?{Date:clock(settings.today)}:{}),
     localStorage:{getItem:key=>storage.get(key)??null,setItem(key,value){if(settings.failWrites)throw Error('Unavailable');storage.set(key,value);},removeItem:key=>storage.delete(key)}});
   context.window=context; window=context;
   vm.runInContext(source,context);
@@ -235,10 +241,16 @@ test('changing a received purchase to owned retains its recorded spending withou
 });
 
 test('source-backed vendor options replace historical hard-coded vendor price claims',()=>{
-  const a=app();a.click('nav','digital');
+  // The research library says when each record is due for another look (reviewBy). Aesthetic Record, GlossGenius,
+  // Square, Circadia and Face Reality were due on 2026-12-29. This test reads the real library, so it holds the
+  // date inside that window. The last lines check the day after: a record past its date is not offered.
+  const a=app(saved(),{today:'2026-12-29'});a.click('nav','digital');
   assert.match(a.root.innerHTML,/Aesthetic Record/);
   assert.doesNotMatch(a.root.innerHTML,/\$399|\$168|\$49|\$15\/user/);
   assert.match(a.root.innerHTML,/No vendor price is assumed/);
+  const late=app(saved(),{today:'2026-12-30'});late.click('nav','digital');
+  assert.doesNotMatch(late.root.innerHTML,/No vendor price is assumed/,'a record past its review date is not offered until it is checked again');
+  assert.doesNotMatch(late.root.innerHTML,/\$399|\$168|\$49|\$15\/user/);
 });
 
 test('a broken knowledge bundle preserves a completed assessment instead of restarting it',()=>{

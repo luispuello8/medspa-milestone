@@ -12,6 +12,7 @@
   "kicker": "The rent math",
   "socialTitle": "How many facials cover your rent?",
   "category": "treatment-pricing",
+  "pillar": "money",
   "tags": ["suite rent", "facial pricing", "solo esthetician", "monthly bills"],
   "brands": [],
   "services": ["facials"],

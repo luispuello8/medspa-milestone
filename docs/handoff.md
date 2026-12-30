@@ -4715,3 +4715,15 @@ ChatGPT put version C ("Invitation") in the Shared Hub at 7:31 PM (02 Handoffs, 
 - Checked on this branch before the publish: 1,174 unit tests, release and guides checks, a real browser at 375, 1280 and 320 wide (138 checks), a practice deploy.
 - Still open, as reported to Luis: the Starter Kit and the three app days go out by hand; Launch Sprint has no checkout and no written coaching terms; Calendly names the event "15 Minute Meeting"; the video has not been seen on a real iPhone; the green button and kit label from the mockups are not in this version.
 - Not done: the app. It stays at Build 269.
+
+## December 29, 2026 · Claude: the blog's five kinds, the free call and Luis's social icons go to the website
+
+**Why.** Luis, 2026-12-29 evening: "publihs and publish blogs". It answers the question in the Build 347 report: "Want me to put the new blog look (the five kinds, the free-call button and the social icons) on the live website?"
+
+- The files of test Build 346 only, copied from tag `test-build-346` (never a merge of test). Before the copy, every one of them on this branch was identical to the test branch's file just before Build 346, so the copy is that one build's change and nothing else: the eleven posts in `content/guides/` (each now names its `pillar`), `authors.json`, the new `pillars.json`, `public/guides.css`, `public/guides.js`, `scripts/guides.mjs`, `server/guides-core.mjs`, `server/guides-page.mjs`, `server/guides.mjs`, and the tests `blog-pillars-346`, `guides`, `pricing-library-275`, `site-links-340`. `server/guides-data.mjs` was compiled here.
+- What a reader sees: the blog page sorts the ten live posts into five kinds (Transformation, The Part Nobody Talks About, Real life, How-to, Money); the one filled button is "Book my free call" and opens the calendar on the homepage; every post has Luis's Instagram, TikTok and YouTube Shorts icons at the top and in the footer; a How-to or Money post ends with the call first and the app second.
+- **Not published: "My First Client Was My Wife".** It is in the files as a draft (`status: draft`, no approval), and the website never serves a draft or a preview. It opens when Luis says Ruby has read it and both are okay with it; only then is it set to approved.
+- Transformation and The Part Nobody Talks About have no post yet. Their shelves say "First story on the way".
+- **A date-driven test, fixed here as on test (Build 348):** `tests/engine-integration.test.mjs` now gives its app a clock. Five research records were due for review on 2026-12-29 (`sup:circadia`, `sup:face-reality`, `tech:ar`, `tech:gg`, `tech:square`); the older workspace hides them from 2026-12-30 UTC until they are checked again. The library itself is unchanged.
+- Checked on this branch before the publish: 1,186 unit tests, the guides check (11 guides, 10 live), a real browser walk of the blog at 320, 375 and 1280 wide on a local preview (the draft answers 404 without a preview), a practice deploy.
+- Not done: the app. It stays at Build 269. The Companion of Builds 347 and 348 stays on the test site.

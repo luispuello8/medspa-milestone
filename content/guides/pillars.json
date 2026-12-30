@@ -1,0 +1,7 @@
+{
+  "transformation": { "name": "Transformation", "line": "What’s possible.", "end": "call", "story": true, "soon": "First story on the way", "dot": "#1E4D36" },
+  "sacrifice": { "name": "The Part Nobody Talks About", "line": "What it costs you to get there.", "end": "question", "story": true, "soon": "First story on the way", "dot": "#541E32" },
+  "real-life": { "name": "Real life", "line": "Family, work and building your own business.", "end": "call", "story": true, "soon": "First story on the way", "dot": "#9A5667" },
+  "how-to": { "name": "How-to", "line": "What to do next.", "end": "plan", "soon": "First guide on the way", "dot": "#C6A16B" },
+  "money": { "name": "Money", "line": "What it costs and what you keep.", "end": "plan", "soon": "First guide on the way", "dot": "#7A5A3C" }
+}

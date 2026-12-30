@@ -450,6 +450,33 @@ p{margin:0}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
+/* Build 346: the five kinds of guides, the free call, and where Luis posts. */
+.g-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:middle;position:relative;top:-1px}
+.g-kicker a{color:inherit;text-decoration:none}
+.g-kicker a:hover{text-decoration:underline;text-underline-offset:3px}
+.g-by{flex-wrap:wrap}
+.g-by>div{flex:1 1 0;min-width:0}
+.g-by-name a{color:inherit;text-decoration:none}
+.g-by-name a:hover{color:var(--plum);text-decoration:underline;text-underline-offset:3px}
+.g-social{list-style:none;margin:0;padding:0;display:flex;gap:8px;flex:none}
+.g-social a{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--plum);transition:border-color .16s ease,background-color .16s ease,color .16s ease}
+.g-social a:hover{border-color:var(--plum);background:var(--plum);color:#fff}
+/* On a phone the icons take their own row, lined up with his name. */
+@media (max-width:639px){.g-by .g-social{flex-basis:100%;padding-left:56px}}
+.g-foot .g-social{justify-content:center;margin-bottom:8px}
+/* A story with no headings: the words sit in the middle, as wide as the title above them. */
+@media (min-width:1100px){.g-article.is-plain .g-hero,.g-article.is-plain .g-layout,.g-article.is-plain .g-sources,.g-article.is-plain .g-related{display:block;max-width:48rem;padding-left:32px;padding-right:32px}.g-article.is-plain .g-sources{border-top:1px solid var(--line)}.g-article.is-plain .g-sources>h2{border-top:0;padding-top:0}}
+/* The shelves, one for each kind. Five across on a wide screen. */
+.g-pillars{padding-top:34px;padding-bottom:6px}
+@media (min-width:900px){.g-pillars{padding-top:52px;padding-bottom:10px}.g-pillars .g-wrap>ul{grid-template-columns:repeat(5,minmax(0,1fr));align-items:start}.g-pillars .g-door{padding:20px}.g-pillars .g-door h3{font-size:21px}}
+/* The ending: the free call is the filled button; the app sits under it, outlined. */
+.g-final-two{display:grid;gap:12px;max-width:24rem;margin:22px auto 0}
+.g-final-two .g-final-btn{display:block;margin:0;max-width:none}
+.g-final-alt{display:block;border:1px solid rgba(198,161,107,.6);color:var(--cream);text-decoration:none;font-weight:600;font-size:15px;padding:15px 24px;border-radius:16px;transition:border-color .16s ease,background-color .16s ease}
+.g-final-alt:hover{border-color:var(--gold);background:rgba(198,161,107,.12)}
+.g-ask .g-final-in{padding-top:60px;padding-bottom:64px}
+.g-ask h2{font-style:italic;font-weight:500}
+
 /* Printing the checklist prints only the checklist */
 @media print{
   body.g.print-checklist>*:not(main),body.g.print-checklist main>*:not(.g-article),body.g.print-checklist .g-article>*:not(.g-layout),body.g.print-checklist .g-toc,body.g.print-checklist .g-body>*:not(.g-share){display:none!important}

@@ -15,7 +15,7 @@ const blog = () => { const a = parseArticle(readFileSync(new URL('../' + FILE, i
 const lib = (articles, extra = {}) => {
   const media = JSON.parse(readFileSync(new URL('../content/media/manifest.json', import.meta.url), 'utf8'));
   const rendered = Object.fromEntries(articles.map(a => [a.slug, renderBody(a, { media, demos })]));
-  return { articles, topics: { 'your-space': { name: 'Suites and leases' } }, authors: { 'luis-puello': { name: 'Luis Puello' } }, media, rendered, today: '2026-12-10', fileOk: () => true, localOk: () => true, ...extra };
+  return { articles, topics: { 'your-space': { name: 'Suites and leases' } }, pillars: { 'how-to': { name: 'How-to', end: 'plan' } }, authors: { 'luis-puello': { name: 'Luis Puello' } }, media, rendered, today: '2026-12-10', fileOk: () => true, localOk: () => true, ...extra };
 };
 // Build 280: the real guide is approved and live. These put it back in review, with one source unchecked, to test the gate.
 const inReview = a => ({ ...a, status: 'review', approval: null, sources: a.sources.map((s, i) => i ? s : { ...s, status: 'needs-review' }) });
