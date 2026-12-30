@@ -6551,3 +6551,13 @@ After Build 351 went to test I drew the three emails at phone width. Two things 
 - The answer email printed the free-call address as text. It is now a link in the footer line, "Book a free 15-minute call with Luis".
 
 Nothing else changed: the box, the pages, the saved list and the rules are Build 351's. `node --test`: 1,321 tests, 1,321 pass.
+
+## Build 353 · Claude: new booking link, and a narrow gate for the question box
+
+Luis sent a new Calendly link on 2026-12-30 (the 15-minute call) and said yes to putting the question box on the website.
+
+- `public/luis.html`: the nine places that book a call (eight buttons and links, and `data-calendly-url` for the calendar on the page) use the new link. The page already said "15-minute call" everywhere, so no words changed. `public/luis-files/fit-call.js` is untouched: it reads the link from the page.
+- `server/plan-worker.mjs`: new `asking(env,url)`, the gate for the question box. It needs the database, the origin, https, the email key, the sender, the pepper, the human-check secret and a site key, which is `ASK_SITE_KEY` or, where that is not set, `TURNSTILE_SITE_KEY`. The guide pages, `/guides/question`, `/api/guide-questions*` and `/api/mini-plan/unsubscribe` open on `asking()`. The Mini Plan, purchases and saved plans stay on `ready()`, which still needs `TURNSTILE_SITE_KEY`.
+- Why: the website Worker keeps `TURNSTILE_SITE_KEY` empty on purpose, so nothing there takes plans or money. With `ASK_SITE_KEY` the question box can open there and those stay closed. On test nothing changes, because `ready()` true means `asking()` true.
+- The human check compares the hostname with `PLAN_ORIGIN`, so the website needs a Turnstile widget that lists its own hostname.
+- New `tests/booking-link-353.test.mjs` (4 tests): the link, questions open with plans closed, everything closed with no key, nothing changed where all is set.

@@ -16,6 +16,32 @@
   },
   "builds": [
     {
+      "build": 353,
+      "date": "2026-12-30",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "New booking link for the free 15-minute call",
+      "review": "founder",
+      "whatsNew": [
+        "Every “Book my free 15-minute call” button on the home page now opens your new Calendly link (the 15-minute call).",
+        "The calendar that opens on the page uses the new link too.",
+        "Behind the scenes: the question box can now be switched on for the website without switching on plans or payments there."
+      ],
+      "known": [
+        "The question box shows on the website only after three keys are typed into Cloudflare. Until then the website looks the same.",
+        "The club is a saved list for now. Nothing is sent to it yet.",
+        "The two new posts (9 to 5, and $5,000) are still waiting for your yes. They are not live.",
+        "Five research records were due for a new check on December 29. The older workspace hides them until they are checked again."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/luis.",
+        "Tap “Book my free 15-minute call”. The calendar opens on the page.",
+        "Check it is your 15-minute call. Pick a time if you want to try a real booking."
+      ]
+    },
+    {
       "build": 352,
       "date": "2026-12-30",
       "by": "Claude",

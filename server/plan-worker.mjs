@@ -119,6 +119,9 @@ async function hash(s){return Array.from(new Uint8Array(await crypto.subtle.dige
 const query=(env,sql,...args)=>env.DB.prepare(sql).bind(...args);
 const emailOf=x=>typeof x==="string"&&x.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x.trim())?x.trim().toLowerCase():"";
 function ready(env,url){return !!(env.DB&&env.PLAN_ORIGIN===url.origin&&url.protocol==="https:"&&env.RESEND_API_KEY&&env.PLAN_FROM_EMAIL&&env.RATE_PEPPER&&env.TURNSTILE_SECRET&&env.TURNSTILE_SITE_KEY);}
+/* Build 353: the question box at the end of a guide has its own, narrower gate. A site can open questions with ASK_SITE_KEY
+   while TURNSTILE_SITE_KEY stays empty, so its plans, Mini Plan and purchases stay closed. Where ready() is true, asking() is too. */
+function asking(env,url){return !!(env.DB&&env.PLAN_ORIGIN===url.origin&&url.protocol==="https:"&&env.RESEND_API_KEY&&env.PLAN_FROM_EMAIL&&env.RATE_PEPPER&&env.TURNSTILE_SECRET&&(env.ASK_SITE_KEY||env.TURNSTILE_SITE_KEY));}
 async function body(req){if(!req.headers.get("content-type")?.startsWith("application/json"))throw Error("Expected JSON");const reader=req.body?.getReader();if(!reader)throw Error("Body required");let size=0,parts=[];for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>LIMIT){await reader.cancel();throw Error("Request too large");}parts.push(value);}const buffer=new Uint8Array(size);let i=0;for(const p of parts){buffer.set(p,i);i+=p.length;}return JSON.parse(new TextDecoder().decode(buffer));}
 async function rate(env,key,max){const bucket=Math.floor(Date.now()/3600000),id=await hash(env.RATE_PEPPER+"|"+key+"|"+bucket);const r=await query(env,"INSERT INTO plan_rate_limits(key,count,expires_at) VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET count=count+1 RETURNING count",id,(bucket+2)*3600000).first();return r.count<=max;}
 async function challenge(req,env,token){if(typeof token!=="string"||token.length>2048||!token)return false;const params=new URLSearchParams({secret:env.TURNSTILE_SECRET,response:token,remoteip:req.headers.get("CF-Connecting-IP")||""});const r=await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify",{method:"POST",body:params});if(!r.ok)return false;const v=await r.json();return v.success===true&&v.hostname===new URL(env.PLAN_ORIGIN).hostname&&v.action==="save_plan";}
@@ -214,11 +217,11 @@ const plan={async fetch(req,env,ctx){
  if(env.APP_HOME&&(path==="/"||path==="/index.html")&&req.method==="GET")return new Response(null,{status:302,headers:{Location:env.APP_HOME+url.search,"Cache-Control":"no-store"}});
  // The Decision Library (Build 207): server-rendered guides, the feed /start reads and the sitemap.
  // Build 351: where the forms are open, a guide ends with "Ask Luis a question" and shows the questions Luis answered.
- if(isGuidePath(path))return handleGuides(req,env,url,undefined,undefined,ready(env,url)?{siteKey:env.TURNSTILE_SITE_KEY,asked:slug=>publishedQuestions(env,slug)}:null);
+ if(isGuidePath(path))return handleGuides(req,env,url,undefined,undefined,asking(env,url)?{siteKey:env.ASK_SITE_KEY||env.TURNSTILE_SITE_KEY,asked:slug=>publishedQuestions(env,slug)}:null);
  // Build 345: the homepage video is answered in pieces when a phone asks for pieces. iPhones need that to play it.
  if(isMediaPath(path))return handleMedia(req,env);
- if(path==="/api/mini-plan"||path==="/api/mini-plan/unsubscribe"){if(!ready(env,url))return json({error:"The Mini Plan is not open yet."},503);return handleMiniPlan(req,env,ctx,path,tools);}
- if(path==="/api/guide-questions"||path.startsWith("/api/guide-questions/")){if(!ready(env,url))return json({error:"Questions are not open yet."},503);return handleGuideQuestions(req,env,ctx,path,tools);}
+ if(path==="/api/mini-plan"||path==="/api/mini-plan/unsubscribe"){if(!(path==="/api/mini-plan"?ready(env,url):asking(env,url)))return json({error:"The Mini Plan is not open yet."},503);return handleMiniPlan(req,env,ctx,path,tools);}
+ if(path==="/api/guide-questions"||path.startsWith("/api/guide-questions/")){if(!asking(env,url))return json({error:"Questions are not open yet."},503);return handleGuideQuestions(req,env,ctx,path,tools);}
  if(path.startsWith("/api/buy/")){if(!ready(env,url))return json({error:"Purchases are not open yet."},503);return handleBuy(req,env,ctx,path,tools);}
  if(!path.startsWith("/api/plan/")){const asset=await env.ASSETS.fetch(req);if(path==="/assessment.html"||path==="/assessment"){const headers=new Headers(asset.headers);headers.set("Referrer-Policy","no-referrer");headers.set("Cache-Control","no-store");headers.set("X-Content-Type-Options","nosniff");headers.set("X-Frame-Options","SAMEORIGIN");headers.set("Content-Security-Policy","frame-ancestors 'self'");return new Response(asset.body,{status:asset.status,headers});}return asset;}
  if(path==="/api/plan/status"&&req.method==="GET")return json({available:ready(env,url),siteKey:ready(env,url)?env.TURNSTILE_SITE_KEY:null});
