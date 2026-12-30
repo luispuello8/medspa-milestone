@@ -16,6 +16,35 @@
   },
   "builds": [
     {
+      "build": 358,
+      "date": "2026-12-30",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Post 014 as a draft, one link from 011 to 012, and the master blog standard",
+      "review": "founder",
+      "whatsNew": [
+        "Post 014, “We Cleared a Corner of Our Basement for Ruby”, is ready to read as a draft. It is hidden from readers.",
+        "It has a before picture and an after picture from your own footage, and a small tape exercise she can do at home.",
+        "Post 011 now ends with one sentence that links to the 9 to 5 post.",
+        "There is one master page of blog rules now: the rules we already keep, plus the new standard for films and the reading experience."
+      ],
+      "known": [
+        "Post 014 has no 20-second film yet.",
+        "The opening lines of post 014 are a draft in your voice. You and Ruby have not read them yet.",
+        "Post 014 has no app card. The room sketch step is only in the test program, not in the app people use.",
+        "The proposed day for post 014 is Monday, January 4, at 9 PM. Nothing is scheduled.",
+        "Five research records were due for a new check on December 29. The older workspace hides them until they are checked again."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/guides/we-cleared-a-corner-of-our-basement?preview=1",
+        "Read the first three lines. Do they sound like you? Is “the same basement” right for the second picture?",
+        "Ask Ruby to read it. Does she want to add one line of her own?",
+        "Open the post “My First Client Was My Wife” and tap the last sentence. It should open the 9 to 5 post."
+      ]
+    },
+    {
       "build": 357,
       "date": "2026-12-30",
       "by": "Claude",

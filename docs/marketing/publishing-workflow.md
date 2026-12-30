@@ -2,6 +2,8 @@
 
 Written for the assistant who writes the guides (ChatGPT) and for Lu, who approves them. Claude owns the system and the design; this page is how to use it. Built in Build 207.
 
+What a guide has to be (the rules, the film, the reading experience) is in [blog-standard.md](blog-standard.md), the master standard Luis adopted on 2026-12-30.
+
 ## Who does what
 
 | Step | Who | What |

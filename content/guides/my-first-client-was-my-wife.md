@@ -84,3 +84,5 @@ I'm still learning when to do which.
 And as we figure this out, I want to share more of what happens before the grand opening.
 
 Because I think that's the part a lot of people need help getting through.
+
+If you're building around a full-time job too, [here's what you can get done on a lunch break](guide:open-your-suite-while-working-9-to-5).

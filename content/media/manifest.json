@@ -342,5 +342,75 @@
       }
     ],
     "file": "images/guides/app-suite-tour-answers-600.webp"
+  },
+  "basement-corner-before": {
+    "original": "content/media/originals/basement-corner-before.jpg",
+    "type": "photo",
+    "source": "Luis’s own footage: the clip \"sweep\" from the blog video handoff of 2026-12-30, the frame at 1.6 seconds. The same basement is in the film for guide 008.",
+    "rights": "owned",
+    "approved": false,
+    "alt": "A man sweeps the concrete floor of an unfinished basement. Storage bins and boxes are stacked against the wall.",
+    "caption": "Before. Our basement, and everything that had to move.",
+    "credit": "",
+    "entities": [
+      "practice room",
+      "treatment bed"
+    ],
+    "added": "2026-12-30",
+    "width": 720,
+    "height": 490,
+    "variants": [
+      {
+        "w": 480,
+        "file": "images/guides/basement-corner-before-480.webp",
+        "bytes": 29918
+      },
+      {
+        "w": 640,
+        "file": "images/guides/basement-corner-before-640.webp",
+        "bytes": 42968
+      },
+      {
+        "w": 720,
+        "file": "images/guides/basement-corner-before-720.webp",
+        "bytes": 61386
+      }
+    ],
+    "file": "images/guides/basement-corner-before-720.webp"
+  },
+  "basement-corner-after": {
+    "original": "content/media/originals/basement-corner-after.jpg",
+    "type": "photo",
+    "source": "Luis’s own footage: the clip \"tray\" from the blog video handoff of 2026-12-30, the frame at 0.4 seconds. The same basement is in the film for guide 008.",
+    "rights": "owned",
+    "approved": false,
+    "alt": "A cream treatment bed and a gold tray on a stand, against a concrete basement wall.",
+    "caption": "After. The bed and the gold tray, by the basement wall.",
+    "credit": "",
+    "entities": [
+      "practice room",
+      "treatment bed"
+    ],
+    "added": "2026-12-30",
+    "width": 720,
+    "height": 490,
+    "variants": [
+      {
+        "w": 480,
+        "file": "images/guides/basement-corner-after-480.webp",
+        "bytes": 8148
+      },
+      {
+        "w": 640,
+        "file": "images/guides/basement-corner-after-640.webp",
+        "bytes": 11010
+      },
+      {
+        "w": 720,
+        "file": "images/guides/basement-corner-after-720.webp",
+        "bytes": 13142
+      }
+    ],
+    "file": "images/guides/basement-corner-after-720.webp"
   }
 }

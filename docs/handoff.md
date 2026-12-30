@@ -6728,3 +6728,27 @@ Luis typed the last three keys into the website Worker as Secrets on 2026-12-30:
 - Checked in a real browser at 375 px: both forms draw, the human check loads for both with no error, no sideways scroll, no script errors. `/api/guide-questions/join` answers 400 to a bad email and 403 without a human check.
 
 **Not checked by me:** a real person passing the human check and a real email arriving. Luis is trying it on a phone.
+
+## Build 358 · Claude: guide 014 as a draft, the 011 to 012 link, and the master blog standard (test only)
+
+Luis forwarded ChatGPT's plan for January 4 to 10 ("Claude Code, start with article 014. Prepare drafts for review. Wait for explicit approval before scheduling or publishing.") and then asked for one master page of blog rules. Nothing here is approved, scheduled or on the website.
+
+**Guide 014, `we-cleared-a-corner-of-our-basement`.** Status `draft`, pillar `transformation`, owner Claude, proposed time 2027-01-04 9:00 PM Eastern, no approval. It opens only with `?preview=1` on test.
+- The three opening lines are ChatGPT's, in Luis's voice. Luis has to confirm them, and that the second picture is the same basement. Ruby has not read it. Her own line goes in if she wants one.
+- Two stills from Luis's own B-roll, in the media manifest as `basement-corner-before` (the clip "sweep") and `basement-corner-after` (the clip "tray"), rights `owned`, `approved: false`. They are approved together with the guide. The same basement is already public in the film for guide 008.
+- The exercise is a tape outline on her own floor, in the article, with no account. The guide names no bed size: she looks up the bed she likes.
+- No app card. The plan says "select No room yet and try a layout". The test program has a room sketch step, the live app has no program, and there is no such choice. Tell me if a real app step should be named.
+- "Luis asks": "What would you want to practice if you had one quiet corner?" (ChatGPT's wording).
+- Links to 001, 008 and 011. No outside sources: it is a story.
+
+**Guide 011.** One sentence added at the end, ChatGPT's wording, linking to 012. This is the first change in the retention review, so it can be measured alone. The proposed new opening for 011 is not applied: Luis verifies that wording first. The change is on test only.
+
+**The master blog standard.** New page `docs/marketing/blog-standard.md`. It holds the rules we already keep (voice, truth, family, the five kinds, what every guide has, privacy, publishing) and the production standard Luis adopted on 2026-12-30 (films in five beats, the reading experience, identity, a checklist before a guide goes to Luis). `decision-library.md` and `publishing-workflow.md` point to it.
+
+**For ChatGPT.**
+- Missing for 014: the 20-second film. The clips "sweep", "bed", "tray" and "setup" fit. At full size, small brand names show on the storage bins in "sweep" and a dark booklet lies on the bed in "tray" and "setup".
+- Films from here on follow the five beats in the master standard. Guide 013 is built to it first (Build 359), for Luis to see before any other guide changes.
+- 015 and 016 are not started. 015 needs Luis's real Saturday details and the whiteboard recording. 017 and 018 stay in the backlog. Buffer is untouched.
+- Still to recheck before any release: the January 4 IRS line is in 008, 009 and 012 (three guides), and the January 1 California wording in 002, 006 and 007.
+
+**Tests.** New `tests/blog-014-draft-358.test.mjs` (6 tests): 014 is a draft and never opens by date, it is hidden at its address and in the list, its pictures are owned and not yet approved, the exercise is in the article with no measurements of ours and no app card, the question is the planned one, and 011 ends with the single link to 012.
