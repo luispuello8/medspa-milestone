@@ -6561,3 +6561,19 @@ Luis sent a new Calendly link on 2026-12-30 (the 15-minute call) and said yes to
 - Why: the website Worker keeps `TURNSTILE_SITE_KEY` empty on purpose, so nothing there takes plans or money. With `ASK_SITE_KEY` the question box can open there and those stay closed. On test nothing changes, because `ready()` true means `asking()` true.
 - The human check compares the hostname with `PLAN_ORIGIN`, so the website needs a Turnstile widget that lists its own hostname.
 - New `tests/booking-link-353.test.mjs` (4 tests): the link, questions open with plans closed, everything closed with no key, nothing changed where all is set.
+
+## Website · 2026-12-30 · Claude: new booking link, and the question box (asleep until the keys are added)
+
+Luis said "yes publish" on 2026-12-30 to the question box, and sent a new Calendly link. Copied from tag `test-build-353` by file, never by merging `test`:
+
+- `public/luis.html`: the new 15-minute booking link in all nine places.
+- The question box from Builds 351 to 353: `server/guide-questions.mjs`, `public/guides-ask.js`, the changes in `server/plan-worker.mjs`, `server/guides.mjs`, `server/guides-page.mjs`, `server/mini-plan.mjs`, `server/sales-email.mjs`, `public/guides.css`, `public/privacy.html`, `public/unsubscribe.html`, migration `0008_guide_questions.sql`, the tests and the two walk files.
+- Build 350's blog work for the ten live posts: each post's own share picture, and "Common questions" as FAQ data.
+
+Not copied: the two posts still in review (9 to 5, and $5,000), the 90-day program and every other test-only build.
+
+**What a visitor sees today:** the new booking link, and nothing else new. The question box stays hidden, and its API answers "not open yet", until the website Worker has four secrets: `RATE_PEPPER`, `TURNSTILE_SECRET`, `RESEND_API_KEY` and `ASK_SITE_KEY` (the public site key of a Turnstile widget that lists the website's hostname). `TURNSTILE_SITE_KEY` stays empty in `wrangler.jsonc` on purpose, so the Mini Plan, saved plans and purchases stay closed on the website. `tests/booking-link-353.test.mjs` holds that.
+
+One test differs from test's copy until the next test build: `tests/blog-cards-faq-350.test.mjs` asks for at least three guides with common questions, not five, because two of the five are the posts in review.
+
+Checks on this branch: `node --test` 1,209 of 1,209; `guides:check`; the blog walk at 320, 375 and 1280 px; the question walk against the real Worker with an in-memory database; the calendar opens with the new link at 375 px.

@@ -23,7 +23,7 @@ test('faqOf reads only the bold questions under "Common questions", as plain tex
 
 test('a guide with common questions carries them as FAQ data, and every one is printed on the page', () => {
   const withFaq = GUIDES.articles.filter(a => a.faq.length > 1);
-  assert.ok(withFaq.length >= 5, 'five guides have common questions');
+  assert.ok(withFaq.length >= 3, 'at least three guides have common questions');
   for (const a of withFaq) {
     const html = articlePage(a, GUIDES, { preview: true }), page = seen(html);
     const faq = ld(html).find(n => n['@type'] === 'FAQPage');
