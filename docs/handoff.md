@@ -6450,3 +6450,41 @@ A founder who set her time before this build was told 20 minutes, so `lenOf()` r
 - **A date-driven test, fixed here as on test (Build 348):** `tests/engine-integration.test.mjs` now gives its app a clock. Five research records were due for review on 2026-12-29 (`sup:circadia`, `sup:face-reality`, `tech:ar`, `tech:gg`, `tech:square`); the older workspace hides them from 2026-12-30 UTC until they are checked again. The library itself is unchanged.
 - Checked on this branch before the publish: 1,186 unit tests, the guides check (11 guides, 10 live), a real browser walk of the blog at 320, 375 and 1280 wide on a local preview (the draft answers 404 without a preview), a practice deploy.
 - Not done: the app. It stays at Build 269. The Companion of Builds 347 and 348 stays on the test site.
+
+## Build 349 · Claude: Blogs 012 and 013, in review (working 9 to 5; why I wouldn't open with $5,000)
+
+**Why.** Luis, 2026-12-30: "want two blogs okay first im talking about the blgos lets figure this out firtst hten this". I showed two picks from the December calendar. Luis's answer, quoting both: "instead say I why I wouldnt!" I read that as: the money post is Luis's own take, in Luis's voice. So "Can You Open a Facial Suite With $5,000?" became "Why I Wouldn't Open a Facial Suite With $5,000". The search question stays in the page title and the short answer.
+
+**What is new.** Two posts, status `review`, approval null. Neither is live anywhere. On test they open with `?preview=1`.
+
+- **MSM-012** `open-your-suite-while-working-9-to-5` (How-to, opening-milestones). The idea: sort each step by when it can happen (after work, on a lunch break, on one day off), keep one block of time a week, sign the lease last.
+- **MSM-013** `can-you-open-a-facial-suite-with-5000` (Money, opening-costs). The math: $5,000, less a one-month deposit and a first month at $300 a week ($1,300 each), leaves $2,400. Three reasons, when $5,000 could be enough, and what to do with it first.
+
+Each has one `:::app` card (the real Today picture, `app-today-next-step`), guide links inside sentences, named outside links inside sentences, and the free call at the end. They link to each other.
+
+**Sources, read on the real pages.**
+
+| Source | Read | What it backs |
+| --- | --- | --- |
+| IRS, Get an employer identification number | 2026-12-30 | The online tool is free, open Mon to Fri 6 a.m. to 1 a.m., Sat 6 a.m. to 9 p.m., Sun 6 p.m. to midnight Eastern; one session; down until Jan 4, 2027, 6 a.m. Eastern |
+| SBA, Calculate your startup costs | 2026-12-30 | One-time and monthly expenses; "count at least one year of monthly expenses"; the list of common startup costs |
+| SBA, Launch your business (read at the licenses and permits address) | 2026-12-30 | Local governments decide licensing and permits; registering usually costs less than $300 in total, fees vary by state and structure |
+| Nav, Salon suite vs. booth rental | 2026-12-30 | Suites at roughly $265 to $900 a week; the deposit is often one to two months' rent |
+| SBA, Open a business bank account | 2026-12-29 (for Blog 009) | What banks commonly ask for |
+| BLS, Skincare Specialists | 2026-12-29 (for Blog 010) | Licensing rules vary by state; contact the state board |
+
+The SBA "10 steps" page returned a different page when read, so it is not used.
+
+**Example numbers, said as examples.** The $300 a week room is the same example as Blog 004. The deposit of one month is the low end of Nav's "one to two months". "17 facials a month" is Blog 004's own result. "$15,600" is $300 times 52.
+
+**Luis's own lines, reused as approved:** "I helped my wife open twice." (008), "getting out of a lease cost my wife and me around $6,000" and "What if that was everything you had saved?" (005), "the person working 9 to 5 who wants to do more with her life" (003), "There were questions we could have asked earlier." (003, 008).
+
+**My stand-in lines in Luis's voice, to keep or change before a yes:** in 012, "Your job isn't in the way. Right now it pays for the dream.", "That's why the lease is the last thing on my list.", "I'm not a lawyer, so if you see something, ask before you take clients."; in 013, "Would I? No.", "I said I wouldn't. Here's when I'd think again.", "I can't give you one number.", "On a thin budget, every one of those questions gets expensive.", and the five things under "What I'd do with the $5,000 instead".
+
+**After January 4, 2027, 6 a.m. Eastern:** take out the line "One date to know: the IRS says the EIN tool is down until January 4 at 6 a.m. Eastern" in 012, together with Blog 009's pause line.
+
+**To publish, after Luis's yes:** set `status` to `approved`, `approval` with Luis's name and the date, and a `publishAt` that has passed; compile; a test build; then copy the guide files to the website branch (never merge test).
+
+**Also.** `docs/marketing/blog-calendar-2026-12.md` has both rows marked. `content/guides/qa.json` gained three entries (the two posts and the draft story); older entries are as they were.
+
+**Checks.** `guides:check` passed, 13 guides, 10 live, 0 errors on both posts. `node --test`: 1,302 tests, 1,302 pass. The blog walk (`tests/browser/guides.cjs`) passed both posts at 320, 375 and 1280 px. Without `?preview=1` both answer 404.

@@ -48,5 +48,20 @@
     "checked": "2026-12-29",
     "ok": true,
     "summary": "Passed at 320, 375 and 1280 px: no sideways scroll, one h1, sized and described images, demos work by touch and keyboard. 320 px: shift 0.000, largest paint 1176 ms; 375 px: shift 0.000, largest paint 176 ms; 1280 px: shift 0.043, largest paint 168 ms. Local preview, not field data."
+  },
+  "my-first-client-was-my-wife": {
+    "checked": "2026-12-30",
+    "ok": true,
+    "summary": "Passed at 320, 375 and 1280 px: no sideways scroll, one h1, sized and described images, demos work by touch and keyboard. 320 px: shift 0.000, largest paint 384 ms; 375 px: shift 0.000, largest paint 156 ms; 1280 px: shift 0.030, largest paint 204 ms. Local preview, not field data."
+  },
+  "can-you-open-a-facial-suite-with-5000": {
+    "checked": "2026-12-30",
+    "ok": true,
+    "summary": "Passed at 320, 375 and 1280 px: no sideways scroll, one h1, sized and described images, demos work by touch and keyboard. 320 px: shift 0.000, largest paint 184 ms; 375 px: shift 0.000, largest paint 184 ms; 1280 px: shift 0.005, largest paint 248 ms. Local preview, not field data."
+  },
+  "open-your-suite-while-working-9-to-5": {
+    "checked": "2026-12-30",
+    "ok": true,
+    "summary": "Passed at 320, 375 and 1280 px: no sideways scroll, one h1, sized and described images, demos work by touch and keyboard. 320 px: shift 0.000, largest paint 184 ms; 375 px: shift 0.000, largest paint 164 ms; 1280 px: shift 0.023, largest paint 176 ms. Local preview, not field data."
   }
 }

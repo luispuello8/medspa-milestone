@@ -16,6 +16,34 @@
   },
   "builds": [
     {
+      "build": 349,
+      "date": "2026-12-30",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Two new posts to read: working 9 to 5, and why I wouldn’t open with $5,000",
+      "review": "founder",
+      "whatsNew": [
+        "New post, waiting for your yes: “How to Open Your Suite While Working 9 to 5”.",
+        "New post, waiting for your yes: “Why I Wouldn’t Open a Facial Suite With $5,000”.",
+        "Both are in your voice. The lines about your story are ones you already approved.",
+        "Both end with your free call."
+      ],
+      "known": [
+        "Neither post is live. They open on the test site only, with ?preview=1 at the end of the address.",
+        "The 9 to 5 post names the IRS pause that ends January 4. That line comes out after that day.",
+        "Five research records were due for a new check on December 29. The older workspace hides them until they are checked again.",
+        "This is on the test site only. The website and the app people use have not changed."
+      ],
+      "toTest": [
+        "Open test.medspamilestone.com/guides/open-your-suite-while-working-9-to-5?preview=1 on your phone.",
+        "Open test.medspamilestone.com/guides/can-you-open-a-facial-suite-with-5000?preview=1 on your phone.",
+        "Read each one as if you wrote it. Tell me any line that does not sound like you.",
+        "Say yes, and both go up on the website right away."
+      ]
+    },
+    {
       "build": 348,
       "date": "2026-12-29",
       "by": "Claude",

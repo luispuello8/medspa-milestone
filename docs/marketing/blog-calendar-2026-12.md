@@ -14,9 +14,9 @@ The chance is a read of the search results on 2026-12-15, not Google rank or vol
 | 2026-12-19 | 9 AM | Can You Use More Than One Skincare Line? | can estheticians use multiple skincare lines | Good shot | App pictures: one bottle, two facials |  |
 | 2026-12-19 | 9 PM | How Much Product Does One Facial Really Use Up? | product cost per facial esthetician | Good shot | Two facials, one shelf |  |
 | 2026-12-20 | 9 AM | Does Your Esthetician Suite Need a Sink? | does an esthetician room need a sink | Good shot | Suite questions from the app |  |
-| 2026-12-20 | 9 PM | How to Open Your Suite While Working 9 to 5 | open esthetician suite while working full time | Best shot | App pictures: one step a day | Your own theme |
+| 2026-12-20 | 9 PM | How to Open Your Suite While Working 9 to 5 | open esthetician suite while working full time | Best shot | App pictures: one step a day | Your own theme. Blog 012. In review, Build 349 (December 30). |
 | 2026-12-21 | 9 AM | LLC, EIN, Bank Account: Which Comes First? | esthetician llc ein bank account order | Best shot | App pictures: My Milestone | Blog 009. In review, Build 341 (December 29). Approved, Build 342; opens December 29, 9 PM ET. Opened early on Luis’s word: live December 29, 10:15 AM ET (Build 343). |
-| 2026-12-21 | 9 PM | Can You Open a Facial Suite With $5,000? | open esthetician business with 5000 | Good shot | Compare two suites |  |
+| 2026-12-21 | 9 PM | Why I Wouldn't Open a Facial Suite With $5,000 | open esthetician business with 5000 | Good shot | None. The rent and deposit math. | Blog 013. In review, Build 349 (December 30). Luis, December 30: say why I wouldn't. It was "Can You Open a Facial Suite With $5,000?" |
 | 2026-12-22 | 9 AM | What Does a State Inspector Look For in a Facial Room? | esthetician suite inspection checklist | Best shot | App pictures: Service Safety |  |
 | 2026-12-22 | 9 PM | Your First Facial Room: What You Need and What Can Wait | esthetician room setup checklist | Long shot, worth it | App pictures: what to buy first |  |
 | 2026-12-23 | 9 AM | How Many Towels and Sheets Do You Need to Open? | how many towels does an esthetician need | Best shot | Towel counter (new, small) |  |
@@ -55,7 +55,7 @@ The chance is a read of the search results on 2026-12-15, not Google rank or vol
 - **Does Your Esthetician Suite Need a Sink?** We link to the state rules themselves, not guesses.
 - **How to Open Your Suite While Working 9 to 5** A search shows job ads. Nobody is talking to her.
 - **LLC, EIN, Bank Account: Which Comes First?** Other pages are for any business. Ours is for one facial room.
-- **Can You Open a Facial Suite With $5,000?** Others quote big ranges. We build a real cart and show what does not fit.
+- **Why I Wouldn't Open a Facial Suite With $5,000** Others quote big ranges. Luis says why not, with the rent and deposit math, and what to do with the money first.
 - **What Does a State Inspector Look For in a Facial Room?** The answer is buried in state PDFs. We make it easy to read.
 - **Your First Facial Room: What You Need and What Can Wait** Big names sell her everything. We tell her what can wait.
 - **How Many Towels and Sheets Do You Need to Open?** No good answer for a solo suite with no washer.
