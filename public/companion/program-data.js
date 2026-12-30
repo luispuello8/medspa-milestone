@@ -76,7 +76,7 @@
     intro: { n: 1, t: 'Say hello to your Day 90 self', m: 3, img: '/images/vision-candle.webp', get: 'Your starting point, and your first challenge done', video: '' },
     why: { n: 2, t: 'Find the words for your why', m: 8, img: '/images/candle-01/scene-skin.webp', get: 'Your why in your own words, saved for your first post', hook: 'Before the name and the logo, know your reason.', sub: 'Tap a few answers. We’ll put it into words with you.', video: '' },
     self: { n: 3, t: 'Name what you bring, and what scares you', m: 6, img: '/images/candle-01/scene-peels.webp', get: 'Your strengths card, and a first small step for the thing that scares you', hook: 'You already have more than you think.', sub: 'A few taps. We’ll show you where your path works on the hard parts.', video: '' },
-    time: { n: 4, t: 'Find your 20 minutes', m: 3, img: '/images/vision-candle.webp', get: 'A weekly time on your calendar', hook: 'A small time you keep beats a big time you miss.', sub: 'Tap a day and a time. We’ll make the calendar event.', video: '' },
+    time: { n: 4, t: 'Make time your way', m: 3, img: '/images/vision-candle.webp', get: 'A weekly time on your calendar', hook: 'A small time you keep beats a big time you miss.', sub: 'Pick a day, a start time and how long. We’ll make the calendar event.', video: '' },
     lic: { n: 5, t: 'Ask what your license allows', m: 6, img: '/images/hero-message-scene.webp', get: 'An email to your state board, ready to send', hook: 'Don’t guess what you can offer. Ask, and keep the answer.', sub: 'Tap an answer. We’ll write the email.', video: '' },
     model: { n: 6, t: 'Picture where you’ll work', m: 5, img: '/images/items/bed.webp', get: 'Your options side by side, and a post about the room you picture', hook: 'You don’t have to sign anything to picture it.', sub: 'See the ways to have your own room, side by side.', video: '' },
     market: { n: 7, t: 'See what’s already near you', m: 10, img: '/images/hero-message-scene.webp', get: 'Your market card: the prices you saw, and the gap you could fill', hook: 'You’re not copying anyone. You’re looking for the gap.', sub: 'Look at three places near you. We’ll turn what you find into one card.', video: '' },
@@ -123,7 +123,7 @@
     intro: ['plan', 'chal'],
     why: ['hook', 'w1', 'w2', 'w3', 'post', 'chal', 'when'],
     self: ['hook', 'g1', 'g2', 'g3', 'mine', 'post', 'f1', 'chal', 'when'],
-    time: ['hook', 't1', 't2', 'held', 'chal'],
+    time: ['hook', 'held', 'chal'],
     lic: ['hook', 'l1', 'l2', 'mail', 'chal'],
     model: ['hook', 'side', 'r1', 'post', 'chal', 'when'],
     market: ['hook', 'look', 'best', 'gap', 'card', 'post', 'chal', 'when'],
@@ -686,7 +686,7 @@
     idea: 'One of your 20 ideas',
     state: ['Ready', 'To make'],
     priv: ['Not in your week', 'Your talking head from Lesson 21. It stays private until you want to post it.'],
-    prep: ['You keep 20 minutes on {day}. Get your week ready then.', 'Pick one sitting to get your week ready. Lesson 04 helps you find it.'],
+    prep: ['Your business time is on {day}. Get your week ready then.', 'Pick one sitting to get your week ready. Lesson 04 helps you find it.'],
     file: ['A reminder on each post day', 'We make the file. You open it once. A reminder is only a nudge. This app posts nothing for you.'],
     small: ['Get them ready in one sitting. Post them one at a time.', 'Missed a day? Post it the next day. Nothing is lost.', 'Next week: the same days, the next ideas.'],
     later: [[45, 'm']]
@@ -815,7 +815,7 @@
     keep: [['A spreadsheet', 'One row for each thing: the date, what it was, how much.', 'In a spreadsheet.'], ['A notebook', 'One page a week: the date, what it was, how much.', 'In a notebook.'],
       ['Bookkeeping software', 'If you already use one, keep using it.', 'In my bookkeeping software.'], ['I’m not sure yet', 'Start with a notebook. You can move it later.', 'In a notebook, for now.']],
     does: ['I put the week’s receipts in one place.', 'I write down what came in.', 'I write down what went out.'],
-    when: ['Every {day}, at the start of my 20 minutes.', 'One sitting a week.'],
+    when: ['Every {day}, at the start of my business time.', 'One sitting a week.'],
     find: 'Lesson 04 helps you find your time.',
     small: ['Not open yet? Then nothing came in. Write that down too.', 'Missed a week? Do both next time. Nothing is lost.'],
     says: 'What the research says',
@@ -1269,6 +1269,8 @@
   /* The answers she taps inside a module, by the name the screens save them under. Her plan keeps the POSITION of
      the option she tapped (and the same for QUESTIONS above), so: add new options at the end of a list, and never
      reorder or remove one. Changing an option's words is fine. A new tapped answer needs its list here. */
+  /* Build 348: how long her weekly time is (Lesson 04). A tap: 5 to 180 minutes, in fives. Append only. */
+  var LENS = []; for (var lenAt = 5; lenAt <= 180; lenAt += 5) LENS.push(lenAt + ' min');
   var PICKS = { pull: Object.keys(WHY), who: WHO, day: DAYS, hr: HOURS.map(function (x) { return x[0]; }), lic: LICENSES, svc: ASK_ABOUT, biz: BIZ,
     good1: first(GOOD), good2: first(GOOD), good3: first(GOOD), hard: first(HARD), belief: first(BELIEF), afraid: first(AFRAID), room: first(ROOM),
     best: first(BEST), gap1: first(GAP), gap2: first(GAP), gap3: first(GAP), want: first(WANT), stop: first(STOP), where: first(WHERE),
@@ -1284,7 +1286,8 @@
     aq1: first(REG.asks), aq2: first(REG.asks), aq3: first(REG.asks),
     bq1: BANK.asks, bq2: BANK.asks, bq3: BANK.asks, nums: first(BANK.keep),
     iq1: INS.asks, iq2: INS.asks, iq3: INS.asks,
-    start: first(START.opts), startd: first(START.opts) };
+    start: first(START.opts), startd: first(START.opts),
+    len: LENS };
 
   /* Lesson 23: the facial, in the order she uses it. `ml` is an example amount for one facial, never a rule:
      she sets her own with the slider. `id` is the library's category. */
@@ -1336,5 +1339,5 @@
     KIND: KIND, TESTS: TESTS, NAME: NAME, WEB: WEB, HELP: HELP, VOICE: VOICE, WAIT: WAIT,
     MAIL: MAIL, SAFE: SAFE, LOCK: LOCK, MILE: MILE, KIT: KIT, TYPE: TYPE, FONTS: FONTS, MAKES: MAKES,
     APPS: APPS, BIO: BIO, DOING: DOING, PILLARS: PILLARS, FORMATS: FORMATS, IDEAS: IDEAS, IDEA: IDEA, EYE: EYE, FILM: FILM, TEACH: TEACH, REEL: REEL, HOOKS: HOOKS, TALK: TALK, WEEK: WEEK, REPS: REPS, GEAR: GEAR, REG: REG, BANK: BANK, INS: INS, TOUR: TOUR, LAND: LAND, DRAW: DRAW, FILE: FILE, BOOK: BOOK, PAY: PAY, SITE: SITE, REPLY: REPLY, LOCAL: LOCAL, VISIT: VISIT, SOON: SOON, BINDER: BINDER, GRAD: GRAD,
-    TOTAL: TOTAL, PLAY: PLAY, PICKS: PICKS, MODULES: MODULES, START: START, moduleAt: moduleAt, phaseOf: phaseOf };
+    TOTAL: TOTAL, PLAY: PLAY, PICKS: PICKS, MODULES: MODULES, START: START, LENS: LENS, moduleAt: moduleAt, phaseOf: phaseOf };
 });

@@ -78,7 +78,7 @@
      `st` is the working copy while she taps. It is read from her plan (host.guide().program) and written back
      with G.setProgram() through host.change(), so it is saved, and follows her online copy, like the rest of her
      plan. toPlan() and fromPlan() are the only two places that know both shapes. */
-  var st = null, dirty = false, saveTimer = 0, listOpen = false, openMod = null, wonNow = 0;
+  var st = null, dirty = false, saveTimer = 0, listOpen = false, openMod = null, wonNow = 0, noPost = false, tCustom = false;
   var TONES = ['Warm', 'Bold'], AUDS = ['Future clients', 'People building too'], OLD_KEYS = ['mm-program-v1', 'mm-program-sample-v1'];
   function fresh() { return { A: {}, startedOn: '', done: [], chal: {}, ans: {}, content: {}, mode: {}, ml: {}, vals: {}, checkins: [] }; }
   function question(k) { return D.QUESTIONS.find(function (x) { return x.k === k; }); }
@@ -231,6 +231,27 @@
     }
     var ids = modPlays(m);
     return [ids.length + (ids.length > 1 ? ' lessons done' : ' lesson done'), ids.map(function (id) { return D.MADE[id]; }).filter(Boolean).slice(0, 3).join(' · ')];
+  }
+  /* Build 348. What a finished module saved, in her own answers: [label, her answer]. Module 1 for now;
+     a module with no rows keeps its two-line card. */
+  function savedRows(m) {
+    var a = S().ans, out = [], fear = row(D.AFRAID, a.afraid), plan = weeklyPlan();
+    if (m.n !== 1) return out;
+    if (a.pull) out.push(['My reason', a.pull + '.']);
+    if (fear) out.push(['My next step', fear[1]]);
+    if (plan) out.push(['My weekly plan', plan]);
+    return out;
+  }
+  /* A finished module can still have challenges she set aside. The candle screen says so, and never counts
+     them as done. A module with its own milestone screen is left as it is. */
+  function chalRow(m) {
+    var ids = m.made ? [] : modPlays(m).filter(function (id) { return (D.FLOW[id] || []).indexOf('chal') >= 0; });
+    if (!ids.length) return '';
+    var did = ids.filter(chalDone).length, open = ids.length - did, later = ids.filter(function (id) { return S().chal[id] === 'later'; }).length;
+    var words = later === open ? (open === 1 ? 'See the one saved for later' : open === ids.length ? 'See all ' + open + ' saved for later' : 'See the ' + open + ' saved for later')
+      : open === 1 ? 'See the one still open' : 'See the ' + open + ' still open';
+    return '<div class="bp-won-chal"><p><span>Optional challenges</span><span>' + did + ' of ' + ids.length + ' done</span></p>' +
+      (open ? '<button type="button" data-bp="mod-open" data-id="' + m.n + '">' + words + ' ›</button>' : '<small>Every challenge in this module is done.</small>') + '</div>';
   }
   function headline(m) { return m.n !== 2 ? 'You finished <em>' + esc(lower(m.name)) + '.</em>' : D.PICKS.start.indexOf(S().ans.start) === 2 ? 'Two options <em>saved.</em>' : 'You picked a <em>starting point.</em>'; }
   function savedRow(m) { return '<button type="button" class="bp-savedrow" data-bp="saved" data-id="' + m.n + '"><span class="bp-tick" aria-hidden="true">✓</span><span><b>' + esc(modTitle(m)) + '</b><small>' + esc(result(m)[0]) + '</small></span><span aria-hidden="true">›</span></button>'; }
@@ -405,9 +426,9 @@
   }
 
   /* ---------- a module, step by step ---------- */
-  function flow() { return D.FLOW[cur].filter(function (name) { return !(name === 'l1' && licensed() && A('pro') !== 'Student'); }); }
+  function flow() { return D.FLOW[cur].filter(function (name) { return !(name === 'l1' && licensed() && A('pro') !== 'Student') && !(noPost && cur === 'self' && (name === 'post' || name === 'when')); }); }
   function lesson(id, sameLayer) {
-    cur = id; idx = 0; draft = S().content[id] ? JSON.parse(JSON.stringify(postOf(id))) : null; if (draft) { tone = draft.tone || tone; aud = draft.aud || aud; } viewAs = D.VOICE.indexOf(id) >= 0 || D.BROLL[id] ? 'reel' : 'car'; tick = 0; term = ''; reopened = false; madeFile = false; shelfCache = null; nameAt = -1; skipAsk = false; kitLooks = false; designAt = 0; ideaAt = -1; eyes = {};
+    cur = id; idx = 0; noPost = false; tCustom = false; draft = S().content[id] ? JSON.parse(JSON.stringify(postOf(id))) : null; if (draft) { tone = draft.tone || tone; aud = draft.aud || aud; } viewAs = D.VOICE.indexOf(id) >= 0 || D.BROLL[id] ? 'reel' : 'car'; tick = 0; term = ''; reopened = false; madeFile = false; shelfCache = null; nameAt = -1; skipAsk = false; kitLooks = false; designAt = 0; ideaAt = -1; eyes = {};
     if (id === 'use') { cat = keptAll().length && nextCat() ? nextCat() : 'cleanser'; picks = {}; }
     if (!sameLayer || !alive()) open('Lesson ' + pad(D.LESSONS[id].n));
     step();
@@ -469,22 +490,33 @@
     g3: function (back) { choose('belief', 'What does the doubt in your head say?', 'Pick the loudest one.', D.PICKS.belief, back); },
     mine: function (back) {
       var a = S().ans, good = many('good').map(function (t) { return row(D.GOOD, t); }).filter(Boolean), hard = row(D.HARD, a.hard) || D.HARD[0], belief = row(D.BELIEF, a.belief) || D.BELIEF[0];
-      page(backBar() + '<h1>Here’s what you bring.</h1><p class="bp-m">And what we do with the hard parts.</p>' +
+      page(backBar() + '<h1>Here’s what you bring.</h1><p class="bp-m">And what we do with the hard parts.</p><p class="bp-private">Private reflection</p>' +
         '<div class="bp-card fl-card"><h3>Your strengths</h3>' + good.map(function (x) { return '<div class="bp-ln"><span>✓</span><p>' + x[1] + '</p></div>'; }).join('') + '</div>' +
         '<div class="bp-card fl-card"><h3>The hard part: ' + lower(hard[0]) + '</h3><p>' + hard[2] + '</p><p class="bp-k bp-gap">Your path works on it here</p>' + hard[1].map(pathRow).join('') + '</div>' +
-        '<div class="bp-card fl-card"><h3>When you hear “' + belief[0] + '”</h3><p>' + belief[1] + '</p></div>', btn('Make it a post', 'data-bp="next"'), false, back);
+        '<div class="bp-card fl-card"><h3>When you hear “' + belief[0] + '”</h3><p>' + belief[1] + '</p></div>' +
+        '<p class="bp-m bp-gap">Saved in your plan. You decide what to share.</p>', btn('Keep it in my plan', 'data-bp="self-keep"') + link('Create an optional post', 'data-bp="self-post"'), false, back);
     },
     f1: function (back) { choose('afraid', 'What are you afraid to do?', 'Pick one. Naming it is the challenge.', D.PICKS.afraid, back); },
     /* Lesson 04: a weekly time. */
     t1: function (back) { choose('day', 'Which day is quietest?', 'Just one.', D.DAYS, back); },
     t2: function (back) { choose('hr', 'What time?', 'Think of a hard week. Could you still do it?', D.HOURS.map(function (x) { return x[0]; }), back); },
-    held: function (back) {
-      var a = S().ans, hr = D.HOURS.find(function (x) { return x[0] === a.hr; }) || D.HOURS[0];
-      if (!a.clock) a.clock = hr[1];
-      page(backBar() + '<img class="bp-cover is-short" src="/images/vision-candle.webp" alt="" width="640" height="300"><h1>' + esc(a.day) + ' is yours.</h1><p>' + esc(a.hr) + '. 20 minutes, every week.</p>' +
-        '<label class="bp-label">Start time<input class="bp-input" type="time" id="bp-clock" value="' + esc(a.clock) + '"></label>' +
-        '<div class="bp-rc"><i>✓</i><span><b>A calendar event, every week</b><small>We make the file. You open it once.</small></span></div>' +
-        '<div class="bp-rc"><i>✓</i><span><b>Missed a week?</b><small>Nothing gets lost. You start where you stopped.</small></span></div>', heldFoot(), true, back);
+    held: function (back, same) {
+      var a = S().ans, n = lenOf(), on = D.DAYS.indexOf(a.day), own = tCustom || QUICK.indexOf(n) < 0;
+      if (!/^\d\d:\d\d$/.test(a.clock || '')) a.clock = clockOf();
+      if (!a.len) a.len = n + ' min';   // her length is kept with her plan from the first look, so it never falls back to the old 20
+      page(backBar() + '<h1>Make time <em>your way.</em></h1><p class="bp-m">Pick a weekly time to work on your business. You can change it anytime.</p>' +
+        '<p class="bp-k bp-gap">Choose a day</p><div class="bp-days" role="group" aria-label="Choose a day">' + [1, 2, 3, 4, 5, 6, 0].map(function (d) {
+          return '<button type="button" data-bp="t-day" data-id="' + d + '" aria-label="' + D.DAYS[d] + '" aria-pressed="' + (on === d) + '">' + D.DAYS[d].slice(0, 3) + '</button>';
+        }).join('') + '</div>' +
+        '<div class="bp-pair"><label class="bp-label">Start time<input class="bp-input" type="time" id="bp-clock" value="' + esc(a.clock) + '"></label>' +
+        '<div class="bp-label"><span id="bp-len-l">Length in minutes</span><div class="bp-lenbox" role="group" aria-labelledby="bp-len-l">' +
+        '<button type="button" data-bp="t-len" data-id="-5" aria-label="5 minutes less"' + (n <= 5 ? ' disabled' : '') + '>−</button><output id="bp-len" aria-live="polite">' + n + '</output>' +
+        '<button type="button" data-bp="t-len" data-id="5" aria-label="5 minutes more"' + (n >= 180 ? ' disabled' : '') + '>+</button></div></div></div>' +
+        '<div class="bp-chips is-wrap bp-lens" role="group" aria-label="Quick lengths">' + QUICK.map(function (x) { return '<button type="button" data-bp="t-set" data-id="' + x + '" aria-pressed="' + (!own && n === x) + '">' + x + ' min</button>'; }).join('') +
+        '<button type="button" data-bp="t-set" data-id="0" aria-pressed="' + own + '">Custom</button></div>' +
+        '<div class="bp-plan">' + planCard() + '</div>' +
+        '<label class="bp-label">Time I’m protecting<input class="bp-input" type="text" id="bp-protect" maxlength="80" autocomplete="off" placeholder="Sunday breakfast with my kids." value="' + esc(a.protect || '') + '"></label>' +
+        '<p class="bp-m">A family time you keep. Only you see it.</p>', heldFoot(), false, back, same);
     },
     /* Lesson 05: the question for her board. */
     l1: function (back) { choose('lic', 'What’s your license?', 'Or the one you’re working on.', D.LICENSES, back); },
@@ -656,15 +688,37 @@
   };
 
   /* ---------- Lesson 04: the calendar file ---------- */
-  function heldFoot() { return madeFile ? btn('Next', 'data-bp="next"') + link('Make the file again', 'data-bp="calendar"') : btn('Add it to my calendar', 'data-bp="calendar"') + link('Skip the calendar', 'data-bp="next"'); }
+  var QUICK = [15, 30, 60];
+  function lenOf() { var n = parseInt(S().ans.len, 10); return n >= 5 && n <= 180 ? n : S().done.indexOf('time') >= 0 ? 20 : 30; }
+  function clockOf() { var a = S().ans, hr = D.HOURS.find(function (x) { return x[0] === a.hr; }); return /^\d\d:\d\d$/.test(a.clock || '') ? a.clock : hr ? hr[1] : '19:30'; }
+  function clock12(mins) { var h = Math.floor(mins / 60) % 24, m = mins % 60; return (h % 12 || 12) + ':' + String(m).padStart(2, '0') + ' ' + (h < 12 ? 'AM' : 'PM'); }
+  /* "7:30 PM to 8:45 PM". short: "7:30 to 8:45 PM" when both are in the same half of the day. */
+  function timeSpan(clock, n, short) {
+    var t = /^(\d\d):(\d\d)$/.exec(clock || '') || [0, '19', '30'], at = +t[1] * 60 + +t[2], from = clock12(at), to = clock12(at + n);
+    return (short && from.slice(-2) === to.slice(-2) ? from.slice(0, -3) : from) + ' to ' + to;
+  }
+  function lenWords(n) { var h = Math.floor(n / 60), m = n % 60; return (h ? h + (h > 1 ? ' hours' : ' hour') : '') + (h && m ? ' ' : '') + (m ? m + (m > 1 ? ' minutes' : ' minute') : ''); }
+  function planCard() {
+    var a = S().ans, n = lenOf();
+    if (D.DAYS.indexOf(a.day) < 0) return '<p class="bp-k">My weekly plan</p><b>Tap a day to start.</b>';
+    return '<p class="bp-k">Every ' + esc(a.day) + '</p><b>' + timeSpan(clockOf(), n) + '</b><small>' + lenWords(n) + ' · Business planning</small>';
+  }
+  /* Her weekly time in one line, for the candle screen: "Sunday, 7:30 to 8:45 PM". Empty until she has a day. */
+  function weeklyPlan() { var a = S().ans; return D.DAYS.indexOf(a.day) < 0 ? '' : a.day + ', ' + timeSpan(clockOf(), lenOf(), true); }
+  /* Draw the time page again where it stands, and give the tapped button its focus back. */
+  function timeAgain(sel) { STEP.held(false, true); var el = q(sel); if (el && !el.disabled) el.focus(); }
+  function heldFoot() {
+    return madeFile ? btn('Next', 'data-bp="next"') + link('Make the file again', 'data-bp="calendar"')
+      : btn('Save my weekly plan', 'data-bp="next"', D.DAYS.indexOf(S().ans.day) < 0) + link('Save and add to calendar', 'data-bp="calendar"');
+  }
   function calendarFile() {
     var a = S().ans, want = D.DAYS.indexOf(a.day), t = /^(\d\d):(\d\d)$/.exec(a.clock || '') || [0, '19', '30'], day = new Date(H().today() + 'T12:00:00');
     for (var i = 0; i < 7 && want >= 0 && day.getDay() !== want; i++) day.setDate(day.getDate() + 1);
     var p2 = function (n) { return String(n).padStart(2, '0'); };
     var start = day.getFullYear() + p2(day.getMonth() + 1) + p2(day.getDate()) + 'T' + t[1] + t[2] + '00';
     var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
-    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Medspa Milestone//Before You Are Ready//EN', 'BEGIN:VEVENT', 'UID:mm-my-20-minutes-' + stamp + '@medspamilestone.com', 'DTSTAMP:' + stamp,
-      'DTSTART:' + start, 'DURATION:PT20M', 'RRULE:FREQ=WEEKLY', 'SUMMARY:My 20 minutes', 'DESCRIPTION:One small step for my business.', 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
+    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Medspa Milestone//Before You Are Ready//EN', 'BEGIN:VEVENT', 'UID:mm-my-business-time-' + stamp + '@medspamilestone.com', 'DTSTAMP:' + stamp,
+      'DTSTART:' + start, 'DURATION:PT' + lenOf() + 'M', 'RRULE:FREQ=WEEKLY', 'SUMMARY:My business time', 'DESCRIPTION:One small step for my business.', 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
   }
   function mailto() { var a = S().ans; return 'mailto:?subject=' + encodeURIComponent(a.subject || '') + '&body=' + encodeURIComponent(a.mail || ''); }
 
@@ -2961,16 +3015,16 @@
   /* The candle screen. how: 'new' the module was just finished, 'edit' she changed a saved result, 'view' she
      opened saved work. Only 'new' glows; the candle itself is read from her saved work, never counted here. */
   function won(n, how) {
-    var m = mod(n), r = result(m), nx = upNext(), count = lit().length;
+    var m = mod(n), r = result(m), nx = upNext(), count = lit().length, rows = savedRows(m), plays = modPlays(m), did = plays.filter(function (id) { return S().done.indexOf(id) >= 0; }).length;
     if (!alive()) open('Module ' + pad(n)); else retag('Module ' + pad(n));
     cur = 'won'; segs(0, 0);
     page('<div class="bp-won' + (how === 'new' ? ' is-new' : '') + '">' + rail(0) +
       '<p class="bp-k">' + (how === 'view' ? 'Saved work' : how === 'edit' ? 'Changes saved' : 'Module ' + pad(n) + ' complete') + '</p>' +
       '<div class="bp-won-art"><i aria-hidden="true"></i><img src="/images/vision-candle.webp" alt="" width="640" height="480"></div>' +
-      '<h1>' + headline(m) + '</h1>' +
-      '<div class="bp-won-card"><p class="bp-k"><span>My Business / ' + esc(modTitle(m)) + '</span><span aria-hidden="true">✓</span></p><h3>' + esc(r[0]) + '</h3><p>' + esc(r[1]) + '</p>' +
+      '<h1>' + (how === 'new' && count === 1 && !m.made ? 'Your first <em>candle is lit.</em>' : headline(m)) + '</h1>' + (rows.length ? '<p class="bp-won-sub">' + did + ' of ' + plays.length + (plays.length > 1 ? ' lessons done' : ' lesson done') + '</p>' : '') +
+      '<div class="bp-won-card"><p class="bp-k"><span>My Business / ' + esc(modTitle(m)) + '</span><span aria-hidden="true">✓</span></p>' + (rows.length ? rows.map(function (x) { return '<div class="bp-won-row"><i aria-hidden="true">✓</i><span><b>' + x[0] + '</b><small>' + esc(x[1]) + '</small></span></div>'; }).join('') : '<h3>' + esc(r[0]) + '</h3><p>' + esc(r[1]) + '</p>') +
       '<button type="button" class="bp-won-edit" data-bp="' + (m.made ? 'ms' : 'mod-open') + '" data-id="' + n + '">' + (m.made ? 'Review or edit' : 'See its lessons') + ' ›</button></div>' +
-      '<p class="bp-won-after"><b>' + count + ' of 12 modules done</b>' + (nx.n === 13 ? 'Next, check what’s left before opening.' : 'Up next · ' + esc(nx.made ? nx.task : nx.name)) + '</p></div>',
+      chalRow(m) + '<p class="bp-won-after"><b>' + count + ' of 12 modules done</b>' + (nx.n === 13 ? 'Next, check what’s left before opening.' : 'Up next · ' + esc(nx.made ? nx.task : nx.name)) + '</p></div>',
       btn((nx.n === 13 ? 'Review my opening plan' : (modBegun(nx) ? 'Resume module ' : 'Start module ') + nx.n) + ' →', 'data-bp="mod-go" data-id="' + nx.n + '"') +
       link(how === 'view' ? 'Back to My Path' : 'Pause here · See My Path', 'data-bp="leave" data-id="path"'), true);
   }
@@ -3009,6 +3063,12 @@
     lesson: function (b) { var id = b.dataset.id; if (id === 'intro' && !S().startedOn) return startQuestions(0); lesson(id, false); },
     mods: function () { listOpen = !listOpen; H().refresh(); },
     mod: function (b) { var n = +b.dataset.id; openMod = modOpen() === n ? 0 : n; H().refresh(); },
+    /* Build 348. Lesson 03: keep the card private, or make a post from it. Lesson 04: her day and her own length. */
+    'self-keep': function () { noPost = true; next(); },
+    'self-post': function () { noPost = false; next(); },
+    't-day': function (b) { S().ans.day = D.DAYS[+b.dataset.id]; keep(); timeAgain('[data-bp="t-day"][data-id="' + b.dataset.id + '"]'); },
+    't-len': function (b) { var n = Math.max(5, Math.min(180, lenOf() + +b.dataset.id)); S().ans.len = n + ' min'; if (QUICK.indexOf(n) < 0) tCustom = true; keep(); timeAgain('[data-bp="t-len"][data-id="' + b.dataset.id + '"]'); },
+    't-set': function (b) { var n = +b.dataset.id; if (n) { S().ans.len = n + ' min'; tCustom = false; keep(); } else tCustom = true; timeAgain('[data-bp="t-set"][data-id="' + n + '"]'); },
     'mod-go': function (b) { modGo(+b.dataset.id); },
     'mod-open': function (b) { listOpen = true; openMod = +b.dataset.id; if (alive()) closeTo('path'); else H().refresh(); },
     ms: function (b) { modMile(+b.dataset.id); },
@@ -3213,7 +3273,7 @@
     prev: prev,
     leave: function (b) { closeTo(b.dataset.id || ''); },
     'no-detail': function () { S().ans.det = ''; keep(); draft = null; next(); },
-    calendar: function () { H().saveFile(calendarFile(), 'text/calendar', 'my-20-minutes.ics'); madeFile = true; foot(heldFoot()); H().toast('Open the file to add it to your calendar.'); },
+    calendar: function () { if (D.DAYS.indexOf(S().ans.day) < 0) return H().toast('Tap a day first.'); H().saveFile(calendarFile(), 'text/calendar', 'my-business-time.ics'); madeFile = true; foot(heldFoot()); H().toast('Open the file to add it to your calendar.'); },
     'copy-mail': function () { copy(S().ans.mail, 'Email copied'); },
     chip: function (b) { term = term === b.dataset.id ? '' : b.dataset.id; findStep(false, true); },
     pick: function (b) {
@@ -3287,7 +3347,8 @@
         keep(true); if (go) go.disabled = !pointsOf().length;
       } else if (t.id === 'bp-ownerq') { var asked = t.value.slice(0, D.START.max); if (asked.trim() && asked.trim() !== D.START.opts[msAt][2]) s.ans.ownerq = asked; else delete s.ans.ownerq; keep(true); }
       else if (t.id === 'bp-det') { s.ans.det = t.value; keep(true); }
-      else if (t.id === 'bp-clock') { s.ans.clock = t.value; keep(true); }
+      else if (t.id === 'bp-clock') { s.ans.clock = t.value; keep(true); var planBox = q('.bp-plan'); if (planBox) planBox.innerHTML = planCard(); }
+      else if (t.id === 'bp-protect') { var guard = t.value.slice(0, 80); if (guard.trim()) s.ans.protect = guard; else delete s.ans.protect; keep(true); }
       else if (t.id === 'bp-mail') { s.ans.mail = t.value; keep(true); var m = q('#bp-mailto'); if (m) m.href = mailto(); }
       else if (t.id === 'bp-cap' && draft) { draft.cap = t.value; if (reopened) savePost(true); }
       else if (t.dataset.bpSlide !== undefined && draft) {

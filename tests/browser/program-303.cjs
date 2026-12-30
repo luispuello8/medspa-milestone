@@ -252,12 +252,15 @@ async function walkB(browser) {
 
   // Lesson 04: a day, a time and a real calendar file that repeats every week.
   await stage.getByRole('button', {name: 'Start', exact: true}).click(); await title(/A small time you keep/, 'hook-04'); await tap('Let’s go');
-  await title(/Which day is quietest/, 'time-1'); await tap('Sunday'); await title(/^What time\?$/, 'time-2'); await tap('After dinner');
-  await title(/^Sunday is yours\.$/, 'held'); assert.equal(await now().locator('#bp-clock').inputValue(), '19:30');
-  const [file] = await Promise.all([page.waitForEvent('download'), tap('Add it to my calendar')]);
-  assert.equal(file.suggestedFilename(), 'my-20-minutes.ics');
+  await title(/^Make time\s+your way\.$/, 'held'); assert.equal(await now().locator('#bp-clock').inputValue(), '19:30');
+  assert.ok(await now().locator('.bp-foot .bp-btn').isDisabled(), 'her plan waits for a day');
+  await now().locator('[data-bp=t-day][data-id="0"]').click(); await now().locator('[data-bp=t-day][data-id="0"][aria-pressed=true]').waitFor();
+  assert.match(await now().locator('.bp-plan').innerText(), /Every Sunday\s+7:30 PM to 8:00 PM\s+30 minutes · Business planning/i);
+  await look('held-sunday');
+  const [file] = await Promise.all([page.waitForEvent('download'), tap('Save and add to calendar')]);
+  assert.equal(file.suggestedFilename(), 'my-business-time.ics');
   const ics = fs.readFileSync(await file.path(), 'utf8');
-  assert.match(ics, /DTSTART:20261206T193000\r\nDURATION:PT20M\r\nRRULE:FREQ=WEEKLY\r\nSUMMARY:My 20 minutes/, 'the next Sunday, 7:30 PM, 20 minutes, weekly');
+  assert.match(ics, /DTSTART:20261206T193000\r\nDURATION:PT30M\r\nRRULE:FREQ=WEEKLY\r\nSUMMARY:My business time/, 'the next Sunday, 7:30 PM, her 30 minutes, weekly');
   await tap('Next'); await title(/^Document your first work session$/, 'challenge-04');
   assert.equal(await now().locator('#bp-modes').count(), 0, 'a photo has no camera or voice choice');
   await tap('I did it'); await tap('Finish'); await title(/^That time is yours\.$/, 'finish-04'); await tap('What’s next'); await closed();
@@ -356,7 +359,7 @@ async function walkB(browser) {
   assert.deepEqual(end.done, ['intro', 'why', 'self', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'reps', 'gear', 'reg', 'bank', 'ins', 'tour', 'land', 'draw', 'onfile', 'book', 'pay', 'site', 'reply', 'local', 'visit', 'soon', 'binder', 'grad', 'time', 'lic', 'use', 'ein']);
   assert.deepEqual(end.use, {cleanser: {mode: 'one', ml: 5}, exfoliant: {mode: 'one'}}); assert.deepEqual(end.vals[CLEANSER], {p: 33}); assert.deepEqual(end.vals[mine23], {z: 200, u: 'ml'});
   assert.deepEqual(end.chal.time, {state: 'done', mode: 'photo', on: D}); assert.deepEqual(end.chal.lic, {state: 'later'}); assert.equal(end.chal.ein.mode, 'voice');
-  assert.equal(end.picks.day, 0); assert.equal(end.picks.hr, 2); assert.equal(end.picks.svc, 1); assert.equal(end.picks.biz, 1); assert.match(end.words.mail, /^Hello,\n\nI am a nurse practitioner/);
+  assert.equal(end.picks.day, 0); assert.equal(end.picks.hr, undefined, 'the time of day is no longer a tap'); assert.equal(end.picks.len, 5, 'her 30 minutes, as a position'); assert.equal(end.words.clock, '19:30'); assert.equal(end.picks.svc, 1); assert.equal(end.picks.biz, 1); assert.match(end.words.mail, /^Hello,\n\nI am a nurse practitioner/);
   const leaves = (await online(page)).ext.program;
   assert(!('vals' in leaves) && !('words' in leaves), 'a price she typed and her email stay on her device'); assert.deepEqual(Object.keys(leaves.posts).sort(), ['ein', 'use']);
 
@@ -444,7 +447,9 @@ async function walkD(browser) {
   assert.match(card, /People feel at ease around me\.[\s\S]*I stay calm when it gets busy\.[\s\S]*I keep going when it gets hard\./);
   assert.match(card, /The hard part: being on camera[\s\S]*12\s+Record your first voiceover\s+Days 15 to 30 · a confidence challenge[\s\S]*21\s+Speaking naturally on camera\s+Days 31 to 45/, 'where her path works on it, in the curriculum’s own words');
   assert.match(card, /When you hear “I’m not ready”[\s\S]*You only have to do today’s step\./);
-  await tap('Make it a post'); await title(/^We made your strengths card\.$/, 'post-03');
+  assert.match(card, /Private reflection[\s\S]*Saved in your plan\. You decide what to share\./);
+  assert.match(await now().locator('.bp-foot').innerText(), /Keep it in my plan\s+Create an optional post/);
+  await tap('Create an optional post'); await title(/^We made your strengths card\.$/, 'post-03');
   assert.deepEqual(await now().locator('.bp-tx').allInnerTexts(), ['Three things I’m bringing to my treatment room.', 'People feel at ease around me.', 'I stay calm when it gets busy.', 'I keep going when it gets hard.', 'One thing I’m still working on: being on camera.', 'I’m learning as I go. Come with me.']);
   await tap('I like it');
   await title(/^What are you afraid to do\?$/, 'afraid'); await tap('Say my price out loud');
@@ -2319,7 +2324,7 @@ async function walkP(browser) {
   await next(); await title(/^Make it stick$/, 'stick');
   const stick = await now().innerText();
   assert.match(stick, /Your post days are Tuesday, Wednesday, Friday and Sunday\./);
-  assert.match(stick, /Your sitting\s+You keep 20 minutes on Sunday\. Get your week ready then\./);
+  assert.match(stick, /Your sitting\s+Your business time is on Sunday\. Get your week ready then\./);
   assert.match(stick, /A reminder on each post day\s+We make the file\. You open it once\. A reminder is only a nudge\. This app posts nothing for you\./);
   assert.match(stick, /Keep it small\s+Get them ready in one sitting\. Post them one at a time\.\s+Missed a day\? Post it the next day\. Nothing is lost\.\s+Next week: the same days, the next ideas\./);
   assert.match(stick, /Your path uses it here\s+45\s+Prelaunch marketing and waitlists\s+Days 76 to 90/i);
@@ -2385,7 +2390,7 @@ async function walkP(browser) {
   await next(); await title(/^Make it stick$/, 'stick-bare');
   const bareStick = await now().innerText();
   assert.match(bareStick, /Your post days are Monday and Thursday\./); assert.match(bareStick, /Your sitting\s+Pick one sitting to get your week ready\. Lesson 04 helps you find it\./);
-  assert.ok(!/You keep 20 minutes/.test(bareStick), 'she is not told she has a weekly time she never picked');
+  assert.ok(!/Your business time is on/.test(bareStick), 'she is not told she has a weekly time she never picked');
   const [bareFile] = await Promise.all([page.waitForEvent('download'), tap('Add my post days to my calendar')]);
   assert.match(fs.readFileSync(await bareFile.path(), 'utf8'), /\r\nDTSTART;VALUE=DATE:20261203\r\nRRULE:FREQ=WEEKLY;BYDAY=MO,TH\r\n/);
   await next(); await title(/^Prepare one week of content$/, 'challenge-22-bare');
@@ -2890,7 +2895,7 @@ async function walkT(browser) {
   const DATA = require(path.join(folder, 'companion/program-data.js')), B = DATA.BANK, Q = B.asks, DO = DATA.DOING.bank;
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], {origin});
   await page.goto(origin + '/companion?sample=1&program=1'); await stage.waitFor();
-  // She has finished Lessons 01 to 25, 31 and 32. Her 20 minutes are on Sunday (Lesson 04), an accountant helps her
+  // She has finished Lessons 01 to 25, 31 and 32. Her weekly time is on Sunday (Lesson 04), an accountant helps her
   // (Lesson 31), and in Lesson 03 she said "I'm not a business person".
   const DONE = ['intro', 'why', 'self', 'time', 'lic', 'model', 'market', 'client', 'story', 'board', 'name', 'web', 'inbox', 'kit', 'social', 'pillars', 'light', 'teach', 'reel', 'hooks', 'talk', 'week', 'use', 'reps', 'gear', 'reg', 'ein'];
   const seed = (done, picks, name, who) => page.evaluate(([day, done, picks, name, who]) => { const h = window.MMCompanionHost, K = h.knowledge;
@@ -2962,10 +2967,10 @@ async function walkT(browser) {
   // Where her numbers live: one tap.
   await tap('Now your routine'); await title(/^Where will your numbers live\?$/, 'nums');
   assert.deepEqual(await now().locator('.bp-opt').allInnerTexts(), B.keep.map(x => x[0])); assert.deepEqual(await pressed('.bp-opt'), []);
-  // Her routine: on the day of her 20 minutes (Lesson 04), in the place she tapped, three small things.
+  // Her routine: on the day of her weekly time (Lesson 04), in the place she tapped, three small things.
   await tap('A spreadsheet'); await title(/^Your money routine\.$/, 'routine');
   assert.deepEqual(await parts(), ['When', 'Where', 'One', 'Two', 'Three']);
-  assert.deepEqual(await said(), ['Every Sunday, at the start of my 20 minutes.', 'In a spreadsheet.'].concat(B.does));
+  assert.deepEqual(await said(), ['Every Sunday, at the start of my business time.', 'In a spreadsheet.'].concat(B.does));
   const r = await flat();
   assert.ok(r.includes('Keep it small ' + B.keep[0][1] + ' ' + B.small.join(' ')));
   // What bookkeeping is for: the library's own sentence. What else to keep: her accountant, the one her plan names.

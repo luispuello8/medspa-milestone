@@ -303,6 +303,7 @@ test('a tapped answer is saved as its position, so the lists only grow at the en
     'Can you send proof of insurance for a landlord?', 'What is not covered?', 'Does the price change if I add a service later?', 'Does it cover me in the place where I work?'];
   // Build 347: Module 2's milestone, "Where could you start?". Her tap, and the same tap while she has set it aside.
   SHIPPED.start = SHIPPED.startd = ['Share a room', 'Rent my own room', 'I’m still deciding'];
+  SHIPPED.len = Array.from({ length: 36 }, (x, i) => (i + 1) * 5 + ' min');
   assert.deepEqual(Object.keys(DATA.PICKS).sort(), Object.keys(SHIPPED).sort());
   Object.keys(SHIPPED).forEach(k => {
     assert.deepEqual(DATA.PICKS[k].slice(0, SHIPPED[k].length), SHIPPED[k], k + ' keeps its first options in place');
@@ -929,8 +930,8 @@ test('Lesson 22 is her first week of posts: what she made, then her own ideas, o
   assert.equal(W.short.length, 7); W.short.forEach((d, k) => assert.ok(DATA.DAYS[k].startsWith(d)));
   // What she already made: four things an earlier module made. Her talking head of Lesson 21 was promised private, so it is not one of them.
   assert.deepEqual(Object.keys(W.made), ['teach', 'reel', 'why', 'hooks']); assert.match(W.priv[1], /It stays private until you want to post it\./);
-  // Her sitting is the weekly time of Lesson 04, which is 20 minutes. A founder who has none is not told she has one.
-  assert.match(DATA.LESSONS.time.t, /20 minutes/); assert.match(W.prep[0], /^You keep 20 minutes on \{day\}\./); assert.ok(!W.prep[1].includes('{') && /Lesson 04/.test(W.prep[1]));
+  // Her sitting is the weekly time of Lesson 04, whose length is her own. A founder who has none is not told she has one.
+  assert.match(DATA.LESSONS.time.t, /^Make time your way$/); assert.match(W.prep[0], /^Your business time is on \{day\}\./); assert.ok(!W.prep[1].includes('{') && /Lesson 04/.test(W.prep[1]));
   // Nothing is promised and nothing is an order. It says plainly that the app posts nothing.
   const said = JSON.stringify([W, DATA.LESSONS.week, DATA.HOW.week, DATA.DONE.week, DATA.MADE.week, DATA.DOING.week]);
   assert.ok(!/followers|algorithm|viral|views|guarantee|trending|best time|\bmust\b|required|have to|\u2014/i.test(said));
@@ -1309,7 +1310,7 @@ test('Lesson 35 shows her plan’s own room list and opens her plan’s own visi
   assert.equal(DATA.moduleAt(36)[1], 'Practice speaking with a landlord');
   // Asked once: her kind of space and what matters most are her Lesson 06 answers. The lesson has a way to look for each.
   assert.equal(N.see.length, DATA.ROOM.length); N.see.forEach(x => assert.ok(/\.$/.test(x) && x.length <= 70, x));
-  assert.ok(!Object.keys(DATA.PICKS).some(k => /^(tour|visit|look|room\d)/.test(k)), 'no tap of its own'); assert.equal(Object.keys(DATA.PICKS).length, 68);
+  assert.ok(!Object.keys(DATA.PICKS).some(k => /^(tour|visit|look|room\d)/.test(k)), 'no tap of its own'); assert.equal(Object.keys(DATA.PICKS).length, 69);
   // No fact of its own: nothing is priced, promised or ranked, and nothing says what a room may be used for.
   const said = JSON.stringify([N, DATA.LESSONS.tour, DATA.HOW.tour, DATA.DONE.tour, DATA.MADE.tour, DATA.DOING.tour]);
   assert.ok(!/\$|\d{3}|percent|%|guarantee|cheapest|\bbest\b|recommend|\bmust\b|required|have to|\u2014/i.test(said));
@@ -1369,7 +1370,7 @@ test('Lesson 36 says only what her plan asks a landlord and opens her plan’s o
   assert.ok(recs.every(c => c && c.title && c.note)); assert.equal(recs[0].note, 'Your landlord may ask for proof.'); assert.match(recs[1].note, /Ask your board\.$/);
   assert.match(DATA.INS.asks[4], /proof of insurance for a landlord/); assert.match(L.may, /may ask$/);
   // Nothing is tapped: no saved answer of its own.
-  assert.ok(!Object.keys(DATA.PICKS).some(k => /^(land|lease|lq\d)/.test(k)), 'no tap of its own'); assert.equal(Object.keys(DATA.PICKS).length, 68);
+  assert.ok(!Object.keys(DATA.PICKS).some(k => /^(land|lease|lq\d)/.test(k)), 'no tap of its own'); assert.equal(Object.keys(DATA.PICKS).length, 69);
   // No fact of its own: nothing is priced, promised or ranked, and it does not say what a lease or the law allows.
   const own = JSON.stringify([L.say, L.hello, L.close, L.bring, L.goes, L.road, L.may, L.calm, DATA.LESSONS.land, DATA.HOW.land, DATA.DONE.land, DATA.MADE.land]);
   assert.ok(!/\$|\d{3}|percent|%|guarantee|cheapest|\bbest\b|recommend|\bmust\b|required|have to|\u2014/i.test(own));
@@ -1424,7 +1425,7 @@ test('Lesson 37 shows what she already said about her room and her plan’s own 
   assert.equal(find(guide(G.choose(begin(), K, N.id, 'other', TODAY)), N.id).chosen.label, def.otherLabel, 'the plan’s own other answer');
   assert.match(screens, /'room-pick': function \(b\) \{\s+var h = H\(\), id = b\.dataset\.id;\s+if \(!h\.canWrite\(\)\) return;\s+h\.change\(function \(plan\) \{ return h\.G\.choose\(plan, h\.knowledge, D\.DRAW\.id, id, h\.today\(\)\); \}, true\);\s+drawbuyStep\(false, true\);/);
   // Asked once: nothing she said in Lessons 06, 09 and 10 is asked again, and the lesson saves no tap of its own.
-  assert.ok(!Object.keys(DATA.PICKS).some(k => /^(draw|room\d|furn|buy)/.test(k)), 'no tap of its own'); assert.equal(Object.keys(DATA.PICKS).length, 68);
+  assert.ok(!Object.keys(DATA.PICKS).some(k => /^(draw|room\d|furn|buy)/.test(k)), 'no tap of its own'); assert.equal(Object.keys(DATA.PICKS).length, 69);
   // No fact of its own: nothing is priced, promised or ranked, and it gives no size and no rule for a room.
   const said = JSON.stringify([N.lead, N.from, N.use, N.list, N.size, N.still, N.pick, N.said, N.road, N.now, N.then, DATA.LESSONS.draw, DATA.HOW.draw, DATA.DONE.draw, DATA.MADE.draw, DATA.DOING.draw]);
   assert.ok(!/\$|\d{3}|percent|%|guarantee|cheapest|\bbest\b|recommend|\bmust\b|required|have to|\u2014/i.test(said));
@@ -1475,7 +1476,7 @@ test('Lesson 38 shows her plan’s own records and where each one stands, and th
   assert.deepEqual([aside.complySummary.onFile, aside.complySummary.total, aside.sheet.tasks[first].skipped], [0, g.comply.length - 1, true]);
   assert.equal(N.count, '{n} of {total} on file'); assert.ok(N.set.every(x => x.includes('{n}')));
   // Asked once, saved once: the lesson has no tap of its own. Where a record stands is saved by the plan's own sheet.
-  assert.equal(Object.keys(DATA.PICKS).length, 68); assert.ok(!Object.keys(DATA.PICKS).some(k => /^(file|onfile|stand)/.test(k)), 'no tap of its own');
+  assert.equal(Object.keys(DATA.PICKS).length, 69); assert.ok(!Object.keys(DATA.PICKS).some(k => /^(file|onfile|stand)/.test(k)), 'no tap of its own');
   // No fact of its own: who confirms a record is her board, her insurer or her adviser. Nothing is priced, promised or ranked.
   const said = JSON.stringify([N.lead, N.ready, N.count, N.none, Object.values(N.from), N.three, N.means, N.aside, N.road, N.all, N.set, DATA.LESSONS.onfile, DATA.HOW.onfile, DATA.DONE.onfile, DATA.MADE.onfile, DATA.DOING.onfile]);
   assert.ok(!/\$|\d{3}|percent|%|guarantee|cheapest|\bbest\b|recommend|\bmust\b|required|have to|\u2014/i.test(said));
@@ -1569,7 +1570,7 @@ test('Lesson 39 is her plan’s own booking decision: its tools, its checked pri
   assert.match(mod, /bookaskStep\(back, same\)/); assert.match(mod, /bookroadStep\(back, same\)/);
   assert.match(screens, /fileroad: fileroadStep, bookask: bookaskStep, bookroad: bookroadStep,/);
   // Asked once, saved once: no tap of the program's own.
-  assert.equal(Object.keys(DATA.PICKS).length, 68); assert.ok(!Object.keys(DATA.PICKS).some(k => /^(book|tool)/.test(k)), 'no tap of its own');
+  assert.equal(Object.keys(DATA.PICKS).length, 69); assert.ok(!Object.keys(DATA.PICKS).some(k => /^(book|tool)/.test(k)), 'no tap of its own');
   // Its own words promise nothing, rank nothing and order nothing. What privacy asks of her is her plan's record to say.
   assert.ok(!/guarantee|cheapest|\bbest\b|recommend|\bmust\b|required|have to|\u2014|percent|%/i.test(said));
   assert.ok(!/HIPAA|complian|\blaw\b|legal|secure|\bsafe\b/i.test(said));
@@ -1638,7 +1639,7 @@ test('Lesson 40 is her plan’s own payments step: what comes first, what her to
   // Her path comes back to it.
   assert.deepEqual(N.later.map(([n, kind]) => DATA.moduleAt(n)[kind === 'c' ? 1 : 0]), ['Policies, forms and client communication', 'Rehearse your customer journey']);
   // Asked once, saved once: no tap of the program's own, and no plan write (the count of eleven above stands).
-  assert.equal(Object.keys(DATA.PICKS).length, 68); assert.ok(!Object.keys(DATA.PICKS).some(k => /^(pay|fee|card)/.test(k)), 'no tap of its own');
+  assert.equal(Object.keys(DATA.PICKS).length, 69); assert.ok(!Object.keys(DATA.PICKS).some(k => /^(pay|fee|card)/.test(k)), 'no tap of its own');
   // Its own words promise nothing, rank nothing and order nothing. What a rate is, is her tool's to say.
   assert.ok(!/guarantee|cheapest|\bbest\b|recommend|\bmust\b|required|have to|\u2014|percent|%/i.test(said));
   assert.ok(!/HIPAA|PCI|complian|\blaw\b|legal|secure|\bsafe\b|\btax/i.test(said));
@@ -1699,7 +1700,7 @@ test('Lesson 41 is her plan’s own page step, with the words and colors she alr
   // The three habits for being found nearby are ours: plain, with no app, no price and no promise.
   assert.equal(N.find.length, 3); assert.ok(!/google|yelp|maps|apple|free|rank|first page|seo|address/i.test(JSON.stringify(N.find)));
   // Asked once, saved once: no tap of the program's own, and no plan write (the count of eleven above stands).
-  assert.equal(Object.keys(DATA.PICKS).length, 68); assert.ok(!Object.keys(DATA.PICKS).some(k => /^(site|page)/.test(k)), 'no tap of its own');
+  assert.equal(Object.keys(DATA.PICKS).length, 69); assert.ok(!Object.keys(DATA.PICKS).some(k => /^(site|page)/.test(k)), 'no tap of its own');
   // Its own words promise nothing, rank nothing and order nothing.
   assert.ok(!/guarantee|cheapest|\bbest\b|recommend|\bmust\b|required|have to|\u2014|percent|%/i.test(said));
   assert.ok(!/HIPAA|complian|\blaw\b|legal|secure|\bsafe\b/i.test(said));
@@ -1766,7 +1767,7 @@ test('Lesson 42 is her plan’s own policy question and forms step, then a reply
   assert.match(screens, /sitesay: sitesayStep, siteroad: siteroadStep, replyroad: replyroadStep,/, 'the road is drawn again when her plan’s sheet closes');
   assert.deepEqual(N.later.map(([n, kind]) => DATA.moduleAt(n)[kind === 'c' ? 1 : 0]), ['Rehearse your customer journey', 'Prelaunch marketing and waitlists']);
   // Asked once, saved once: no tap of the program's own, and no plan write (the count of eleven above stands).
-  assert.equal(Object.keys(DATA.PICKS).length, 68); assert.ok(!Object.keys(DATA.PICKS).some(k => /^reply/.test(k)), 'no tap of its own');
+  assert.equal(Object.keys(DATA.PICKS).length, 69); assert.ok(!Object.keys(DATA.PICKS).some(k => /^reply/.test(k)), 'no tap of its own');
   // Its own words promise nothing and order nothing, and give no legal or clinical advice of their own: those words are the guide's.
   assert.ok(!/guarantee|cheapest|\bbest\b|recommend|\bmust\b|required|have to|\u2014|percent|%/i.test(said));
   assert.ok(!/HIPAA|complian|\blaw\b|legal|consent|deposit|refund|\bfee\b|penalt/i.test(said));
@@ -1830,7 +1831,7 @@ test('Lesson 43 is one hello to a local business, made from answers she already 
   assert.match(mod, /data-bp="copy-idea" data-val="' \+ esc\(text\) \+ '"/);
   assert.ok(!/h\.change\(|h\.G\.|S\(\)\.ans\.[a-z]+ =(?!=)|data-bp="pick|localStorage|fetch\(|navigator\.share|sendBeacon|XMLHttpRequest|<input|<textarea|<form|<audio|<video|window\.open|mailto:/.test(mod));
   assert.ok(!/'local[a-z-]*': function \(b\)/.test(screens), 'no tap of its own');
-  assert.equal(Object.keys(DATA.PICKS).length, 68); assert.ok(!Object.keys(DATA.PICKS).some(k => /^(local|near|hello|place)/.test(k)), 'no tap of its own');
+  assert.equal(Object.keys(DATA.PICKS).length, 69); assert.ok(!Object.keys(DATA.PICKS).some(k => /^(local|near|hello|place)/.test(k)), 'no tap of its own');
   assert.deepEqual(N.later.map(([n, kind]) => DATA.moduleAt(n)[kind === 'c' ? 1 : 0]), ['Prelaunch marketing and waitlists']);
   // Its own words promise nothing and order nothing.
   assert.ok(!/guarantee|cheapest|\bbest\b|recommend|\bmust\b|required|have to|\u2014|percent|%/i.test(said));
@@ -1882,7 +1883,7 @@ test('Lesson 44 is her plan’s own rehearsal step, the challenges she already m
   // Asked once, saved once: no tap of the program's own, and no plan write (the count of eleven above stands).
   assert.ok(!/h\.change\(|h\.G\.|S\(\)\.ans\.[a-z]+ =(?!=)|data-bp="pick|data-bp="copy|localStorage|fetch\(|navigator\.share|sendBeacon|XMLHttpRequest|<input|<textarea|<form|<audio|<video|window\.open|mailto:|href=/.test(mod));
   assert.ok(!/'visit[a-z-]*': function \(b\)/.test(screens), 'no tap of its own');
-  assert.equal(Object.keys(DATA.PICKS).length, 68); assert.ok(!Object.keys(DATA.PICKS).some(k => /^(visit|journey|rehears)/.test(k)), 'no tap of its own');
+  assert.equal(Object.keys(DATA.PICKS).length, 69); assert.ok(!Object.keys(DATA.PICKS).some(k => /^(visit|journey|rehears)/.test(k)), 'no tap of its own');
   assert.ok(!/\$\s?\d|\d\s?%/.test(mine), 'no price and no rate');
   // Its own words promise nothing and order nothing. No review ask, no offer and no program of ours: those can be questions for her board.
   assert.ok(!/guarantee|cheapest|\bbest\b|recommend|\bmust\b|required|have to|\u2014|percent|%/i.test(said));
@@ -1933,7 +1934,7 @@ test('Lesson 45 is her plan’s own opening steps, the places she already made a
   // Asked once, saved once: no tap of the program's own, and no plan write (the count of eleven above stands).
   assert.ok(!/h\.change\(|h\.G\.|S\(\)\.ans\.[a-z]+ =(?!=)|data-bp="pick|localStorage|fetch\(|navigator\.share|sendBeacon|XMLHttpRequest|<input|<textarea|<form|<audio|<video|window\.open|mailto:|href=/.test(mod));
   assert.ok(!/'soon[a-z-]*': function \(b\)/.test(screens), 'no tap of its own');
-  assert.equal(Object.keys(DATA.PICKS).length, 68); assert.ok(!Object.keys(DATA.PICKS).some(k => /^(soon|wait|list|launch)/.test(k)), 'no tap of its own');
+  assert.equal(Object.keys(DATA.PICKS).length, 69); assert.ok(!Object.keys(DATA.PICKS).some(k => /^(soon|wait|list|launch)/.test(k)), 'no tap of its own');
   assert.ok(!/\$\s?\d|\d\s?%/.test(mine), 'no price and no rate');
   // The app keeps no list, and says so. A waitlist is a name and a way to reach them, asked for first, with nothing about health.
   assert.match(N.mine, /keeps no list/); assert.ok(N.list[1].some(x => /Ask before you add/.test(x)) && N.list[1].some(x => /Nothing about their health/.test(x)));
@@ -2005,7 +2006,7 @@ test('Lesson 46 is her Opening Binder read as it stands, her plan’s own next s
   // Asked once, saved once: no tap of the program's own, and no plan write (the count of eleven above stands).
   assert.ok(!/h\.change\(|h\.G\.|S\(\)\.ans\.[a-z]+ =(?!=)|data-bp="pick|data-bp="copy|data-act=|localStorage|fetch\(|navigator\.share|sendBeacon|XMLHttpRequest|<input|<textarea|<form|<audio|<video|window\.open|mailto:|href=|saveFile/.test(mod));
   assert.ok(!/'binder[a-z-]*': function \(b\)/.test(screens), 'no tap of its own');
-  assert.equal(Object.keys(DATA.PICKS).length, 68); assert.ok(!Object.keys(DATA.PICKS).some(k => /^(binder|ready|plan|chap)/.test(k)), 'no tap of its own');
+  assert.equal(Object.keys(DATA.PICKS).length, 69); assert.ok(!Object.keys(DATA.PICKS).some(k => /^(binder|ready|plan|chap)/.test(k)), 'no tap of its own');
   // Every figure on the screen is a line the Binder wrote. The lesson's own words hold no amount.
   assert.ok(!/\$\s?\d|\d\s?%/.test(mine), 'no amount and no rate of its own');
   // Its own words promise nothing, order nothing and call nothing ready, approved or compliant.
@@ -2068,7 +2069,7 @@ test('Lesson 47 is graduation: the founder’s six sentences beside the modules 
   // Asked once, saved once: no tap of the program's own, and no plan write (the count of eleven above stands).
   assert.ok(!/h\.change\(|h\.G\.|S\(\)\.ans\.[a-z]+ =(?!=)|data-bp="pick|data-bp="copy|data-act=|localStorage|fetch\(|navigator\.share|sendBeacon|XMLHttpRequest|<input|<textarea|<form|<audio|<video|window\.open|mailto:|href=|saveFile/.test(mod));
   assert.ok(!/'grad[a-z-]*': function \(b\)/.test(screens), 'no tap of its own');
-  assert.equal(Object.keys(DATA.PICKS).length, 68); assert.ok(!Object.keys(DATA.PICKS).some(k => /^(grad|then|day90)/.test(k)), 'no tap of its own');
+  assert.equal(Object.keys(DATA.PICKS).length, 69); assert.ok(!Object.keys(DATA.PICKS).some(k => /^(grad|then|day90)/.test(k)), 'no tap of its own');
   // Its own words hold no amount, promise nothing, order nothing and hand out no result.
   assert.ok(!/\$\s?\d|\d\s?%/.test(said), 'no amount and no rate');
   assert.ok(!/guarantee|cheapest|\bbest\b|recommend|\bmust\b|required|have to|\u2014|percent|%/i.test(said));

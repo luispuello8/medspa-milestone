@@ -16,6 +16,39 @@
   },
   "builds": [
     {
+      "build": 348,
+      "date": "2026-12-29",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Module 1: private first, your own weekly time, and an honest finish screen",
+      "review": "founder",
+      "whatsNew": [
+        "Lesson 03: your strengths card is private now. “Keep it in my plan” moves you on. A post is a choice.",
+        "Lesson 04 is one screen, “Make time your way”. Pick your day, your start time and how long.",
+        "Your weekly time can be 15, 30 or 60 minutes, or your own length from 5 minutes to 3 hours.",
+        "You can write down the family time you are protecting. Only you see it.",
+        "The Module 1 candle screen shows what you saved: your reason, your next step and your weekly plan.",
+        "It also counts your challenges. One you saved for later is shown as still open, not as done."
+      ],
+      "known": [
+        "Only Lesson 03 changed. Twelve other lessons still end with a post. Luis decides which ones stay that way.",
+        "If you set your weekly time before this build, it stays at 20 minutes until you change it.",
+        "Only Module 1 shows its saved answers on the candle screen so far.",
+        "Five research records were due for a new check on December 29. The older workspace hides them until they are checked again.",
+        "This is on the test site only. The app people use has not changed."
+      ],
+      "toTest": [
+        "Open test.medspamilestone.com/companion?program=1 on your phone and play Lesson 03.",
+        "On “Here’s what you bring”, tap “Keep it in my plan”. No post screen comes up.",
+        "Play Lesson 04. Tap Sun, then 60 min. The card says 7:30 PM to 8:30 PM.",
+        "Tap Custom, then tap + three times. It says 75, and 7:30 PM to 8:45 PM.",
+        "Tap “I’ll do it later” on each challenge. Finish the lesson.",
+        "The candle screen says 4 of 4 lessons done, and Optional challenges 0 of 4 done."
+      ]
+    },
+    {
       "build": 347,
       "date": "2026-12-29",
       "by": "Claude",

@@ -309,3 +309,35 @@ textarea.bp-input { resize: vertical; }
 .bp-flow.is-dark .bp-won-card h3 { color: var(--plum-primary); } .bp-flow.is-dark .bp-won-card p { color: var(--ink-primary); overflow-wrap: anywhere; }
 .bp-won-edit { display: inline-flex; align-items: center; min-height: 44px; padding: 0; background: none; border: 0; color: var(--plum-primary); font-weight: 700; }
 .bp-flow.is-dark .bp-won-after { margin-top: 18px; color: #E6CDD0; } .bp-won-after b { display: block; color: #fff; }
+
+/* ---------- Build 348: Module 1 after the founder's review ---------- */
+/* Lesson 03: her card is private first. */
+.bp-private { display: inline-flex; align-items: center; gap: 7px; margin: 10px 0 0; padding: 5px 12px; border-radius: 999px; background: #F5EAE6; color: var(--bp-rose); font-size: 13px; font-weight: 700; }
+.bp-private::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--bp-rose); }
+/* Lesson 04: her day, her start time, her length. */
+.bp-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; margin-top: 8px; }
+.bp-days button { min-height: 46px; padding: 0; text-align: center; border: 1.5px solid #E0CFC0; border-radius: 14px; background: #fff; color: var(--ink-primary); font-size: 13.5px; font-weight: 700; }
+.bp-days [aria-pressed=true] { background: var(--plum-primary); border-color: var(--plum-primary); color: #fff; }
+.bp-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+.bp-pair .bp-input { min-height: 52px; }
+.bp-lenbox { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; min-height: 52px; border: 1.5px solid #E0CFC0; border-radius: 15px; background: #fff; }
+.bp-lenbox button { flex: none; display: grid; place-items: center; width: 46px; min-height: 48px; padding: 0; color: var(--plum-primary); font-size: 22px; font-weight: 600; }
+.bp-lenbox button:disabled { opacity: .35; }
+.bp-lenbox output { flex: 1; text-align: center; font-size: 17px; font-weight: 700; }
+.bp-lens { padding-top: 12px; }
+.bp-plan { margin-top: 16px; padding: 16px 18px; border-radius: 20px; background: var(--plum-primary); color: #fff; }
+.bp-flow .bp-plan .bp-k { color: var(--bp-gold); font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; }
+.bp-plan b { display: block; margin-top: 4px; font-family: var(--font-display); font-size: 27px; font-weight: 600; line-height: 1.15; }
+.bp-flow .bp-plan small { display: block; margin-top: 5px; color: #E6CDD0; font-size: 14px; }
+/* The candle screen: what is saved, and what is still open. */
+.bp-won-sub { margin: 6px 0 0; color: #E6CDD0; font-weight: 600; }
+.bp-won-row { display: flex; align-items: flex-start; gap: 11px; padding: 10px 0; border-top: 1px solid var(--bp-line); }
+.bp-won-card .bp-k + .bp-won-row { border-top: 0; }
+.bp-won-row i { flex: none; display: grid; place-items: center; width: 24px; height: 24px; margin-top: 2px; border-radius: 50%; background: var(--ink-sage); color: #fff; font-size: 13px; font-style: normal; font-weight: 700; }
+.bp-flow.is-dark .bp-won-row b { display: block; color: var(--plum-primary); font-size: 15px; }
+.bp-flow.is-dark .bp-won-row small { display: block; color: var(--ink-primary); font-size: 14.5px; overflow-wrap: anywhere; }
+.bp-won-chal { margin-top: 12px; padding: 13px 16px; border: 1px solid rgba(255, 255, 255, .24); border-radius: 20px; text-align: left; }
+.bp-flow.is-dark .bp-won-chal p { display: flex; justify-content: space-between; gap: 10px; margin: 0; color: #fff; font-weight: 700; }
+.bp-flow.is-dark .bp-won-chal p span:last-child { flex: none; color: var(--bp-gold); }
+.bp-flow.is-dark .bp-won-chal small { display: block; margin-top: 4px; color: #E6CDD0; }
+.bp-won-chal button { display: inline-flex; align-items: center; min-height: 44px; padding: 0; color: var(--bp-gold); font-weight: 700; text-align: left; }

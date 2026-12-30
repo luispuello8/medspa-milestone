@@ -86,7 +86,8 @@ test('the candle glows once, softly, and not at all for someone who asked for le
 });
 
 test('the page loads this build of the program', () => {
-  ['program.css?v=347', 'program-data.js?v=347', 'program.js?v=347'].forEach(x => assert.ok(shell.includes(x), x));
+  const v = /program\.js\?v=(\d+)/.exec(shell)[1]; assert.ok(+v >= 347);
+  ['program.css?v=' + v, 'program-data.js?v=' + v, 'program.js?v=' + v].forEach(x => assert.ok(shell.includes(x), x));
 });
 
 test('no screen helper is declared twice: a second one with the same name silently replaces the first', () => {

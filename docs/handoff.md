@@ -6387,3 +6387,54 @@ Each row also carries `task`, `cue` and `keep` (the walkthrough's task, its line
 **Checked.** 8 new unit tests (`tests/companion-modules-347.test.mjs`), 1,293 in all. A new browser walk (`tests/browser/companion-modules-347.cjs`) at 320, 375 and 1280 px: set aside, come back, her own question, save, candle, pause, reload, edit without a second candle, a candle from lessons, My Business, Start module 3, Today. All 34 parts of `tests/browser/program-303.cjs` pass; that walk now opens a lesson's module before it taps the lesson, and reads rows across modules. `tests/browser/today-final.cjs` fails the same way on the tree before this build ("every block is on the page"); it is an old walk of an older Today and I left it alone.
 
 **Not in this build.** The other 11 milestone screens (schedule, brand, bio, first post, one service, rent check, paperwork, two rooms, layout, booking test, posts, opening review). Today still walks lessons in number order, so after Lesson 11 it shows 12 while Module 3 still holds 14. Modules 6 and 7's screens touch Money, which is frozen: they need Luis's word first.
+
+## Build 348 · Claude: Module 1 after Luis's review (private first, her own weekly time, an honest candle screen)
+
+**Why.** Luis, 2026-12-29, after walking Build 347, with ChatGPT's three-screen picture of Module 01 ("Discover yourself"):
+
+1. "Too much emphasis on creating content. Even the strengths exercise turns into a social media post. Some exercises should remain personal business development."
+2. "More flexibility. I could select Sunday and customize the start time, but the weekly session was fixed at 20 minutes."
+3. "More accurate accomplishments. I deferred all four confidence challenges and still completed the module. That's fine, but the completion summary should distinguish finished work from outstanding challenges."
+
+All three were checked on the real screens first, and all three were true. The picture was used as a guide: no design file for it is in the Shared Hub, so the real screens were changed to do what it shows, not redrawn from it.
+
+**1. Lesson 03 is private first.** The "Here's what you bring" page has a "Private reflection" tag and the line "Saved in your plan. You decide what to share." The button is "Keep it in my plan"; under it, "Create an optional post".
+
+- "Keep it in my plan" skips the post page and the "Don't post this one yet" page (`flow()` leaves out `post` and `when` for `self` while `noPost` is set). No post is made or saved.
+- "Create an optional post" is the old path, unchanged: the strengths card, then "when to post".
+- The lesson still ends with her challenge. `FLOW.self` in the data is unchanged.
+- **Only Lesson 03 changed.** Twelve other lessons still end with a post step: 02, 06, 07, 08, 09, 10, 11, 12, 13, 14, 23 and 32. Which of them stay content is Luis's call (and ChatGPT's design). The same two-button pattern works for any of them.
+
+**2. Lesson 04 is "Make time your way".** One light screen in place of three steps (`FLOW.time` is now `hook, held, chal`; the old `t1` and `t2` steps are still defined and no longer used).
+
+- Day chips, Monday first. Start time (the same `clock` word as before). "Length in minutes" with minus and plus, five minutes a tap, 5 to 180. Quick chips: 15, 30, 60, Custom.
+- A plum card says it back: "Every Sunday / 7:30 PM to 8:45 PM / 1 hour 15 minutes · Business planning".
+- "Time I'm protecting": one line of her own. It is not shown anywhere else.
+- "Save my weekly plan" waits for a day. "Save and add to calendar" makes the same weekly calendar file as before, now with her length (`DURATION:PT75M`), named `my-business-time.ics`, titled "My business time".
+- Words that said 20 minutes: the weekly sticker reads "Your business time is on {day}. Get your week ready then." and the routine reads "Every {day}, at the start of my business time."
+
+**Saved data: no new kind of field.** Per the note at the top of `engine/parts/program.js`, a tap goes in `picks` and what she types goes in `words`, with no engine change.
+
+| What | Where | Leaves her device |
+| --- | --- | --- |
+| Her length | pick `len`, a position in `LENS` ('5 min' to '180 min', 36 labels, appended as the last pick list) | yes, as a position |
+| The time she protects | word `protect` (80 characters) | no |
+| Her start time | word `clock`, as before | no |
+| Time of day (`hr`) | no longer asked. Old answers are kept and still give the first start time | as before |
+
+A founder who set her time before this build was told 20 minutes, so `lenOf()` reads 20 for her until she changes it. A new founder starts at 30, and that 30 is kept with her plan the first time she sees the screen. (The first run of the walk caught this: without it, an untouched 30 read as 20 once the lesson was done.)
+
+**3. The candle screen tells the truth about challenges.** For a module without its own milestone screen:
+
+- A line under the headline: "4 of 4 lessons done". The first candle from lessons says "Your first candle is lit."
+- Module 1's card lists what she saved, in her own answers (`savedRows`): My reason, My next step, My weekly plan. Other modules keep their two-line card until they get rows.
+- A new box, "Optional challenges · 0 of 4 done" (`chalRow`). Only a challenge she marked "I did it" counts. Under it: "See all 4 saved for later", which opens My Path on that module, where each lesson says "Challenge waiting". When all are done it says so.
+- Module 2's approved screen is untouched (`made` modules get no challenge box).
+
+**My stand-in words, for ChatGPT to replace or keep:** "Private reflection", "Saved in your plan. You decide what to share." (the picture says "Saved in My Business"; at that moment the lesson is not finished, so My Business does not show it yet), "A family time you keep. Only you see it.", "Tap a day to start.", "See the 3 still open", "Every challenge in this module is done."
+
+**Not built from the picture:** the editable "My next step" box on the strengths page (her next step still comes from the fear she taps one page later), and the single "My strength / What feels hard" card (the real page keeps its three cards).
+
+**A date-driven test, fixed.** `tests/engine-integration.test.mjs` read the real research library on the real date. Five records were due for review on 2026-12-29 (`sup:circadia`, `sup:face-reality`, `tech:ar`, `tech:gg`, `tech:square`), so from 2026-12-30 UTC the older workspace stops offering them, as designed, and the test failed with no code change. That stops every deploy, because the deploy runs the tests first. The test's app now has its own clock (`settings.today`): it checks the day inside the window (offered, no vendor price) and the day after (not offered). **The five records still need their review** under `docs/contracts/knowledge-operations-review.md`. Nothing in the library was changed here.
+
+**Checks.** `node --test`: 1,302 tests, 1,302 pass. `parts:check` checked, `release:check` matches build 348, `git diff --check` clean. Browser walks in Edge: the new `tests/browser/companion-module1-348.cjs` at 320, 375 and 1280 px; `companion-modules-347.cjs` at 320 and 375; all 34 parts of `program-303.cjs` at 375. The older walks were updated for the new Lesson 04 screen, the new Lesson 03 buttons, and the saved answers (`picks.hr` is no longer set; `picks.len` and `words.clock` are).
