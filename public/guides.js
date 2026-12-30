@@ -1,7 +1,7 @@
 /* The Decision Library page script (Build 207): the app demos, printing the checklist, the contents list and
    the guide events. Everything works without it except the demos. It reports only names: which guide, which
    demo, which button. Never a number she typed. Events (docs/marketing/analytics.md): guide_view, demo_start,
-   demo_interaction, demo_complete, related_guide_click, guide_cta_click. */
+   demo_interaction, demo_complete, related_guide_click, guide_cta_click, guide_video_play, guide_video_end, guide_read_end. */
 (function (root) {
   'use strict';
   var Demos = {
@@ -35,6 +35,18 @@
     },
     exit: function (s) { return { found: s.rent * Math.min(s.refill, s.months) + s.fee + s.setup, empty: s.rent * s.months + s.setup }; },
     exitLine: function (r) { return r.empty > r.found ? 'In this example, a new renter takes ' + Demos.usd(r.empty - r.found) + ' off the cost.' : 'In this example, a new renter does not lower the cost. Look at the exit fee.'; },
+    // What is left of her savings after the deposit and the first month's rent, then after one more cost (Build 359).
+    signed: function (n) { return (n < 0 ? '-' : '') + Demos.usd(Math.abs(n)); },
+    leftOver: function (s) {
+      var left = s.savings - s.deposit - s.rent, rest = left - (s.cost || 0), months = s.rent > 0 && rest > 0 ? Math.floor(rest / s.rent + 1e-9) : 0;
+      return { left: left, rest: rest, months: months, spare: rest > 0 ? rest - months * (s.rent > 0 ? s.rent : 0) : 0 };
+    },
+    leftOverLine: function (r, s) {
+      if (r.rest < 0) return 'You would be ' + Demos.usd(-r.rest) + ' short.';
+      if (!(s.rent > 0)) return 'You would have ' + Demos.usd(r.rest) + ' left.';
+      if (r.months === 0) return Demos.usd(r.rest) + ' is less than one more month of rent.';
+      return Demos.usd(r.rest) + ' is ' + r.months + ' more ' + (r.months === 1 ? 'month' : 'months') + ' of rent' + (r.spare > 0 ? ', with ' + Demos.usd(r.spare) + ' over.' : '.');
+    },
     // What she sends her rep: names only, never the prices she typed.
     repList: function (names) {
       return 'Hi! I am pricing my first skincare order. Could you quote each of these?\n\n' + names.map(function (n) { return '- ' + n; }).join('\n') +
@@ -56,7 +68,8 @@
     else root.addEventListener('load', function () { track('guide_view'); });
   }
 
-  // Build 354: a film in a guide. If its file cannot load, say so and open its words. Count the first play, nothing else.
+  // Build 354: a film in a guide. If its file cannot load, say so and open its words. Count the first play,
+  // and (Build 359) the first time it plays to its end. Nothing else.
   Array.prototype.forEach.call(document.querySelectorAll('.g-video'), function (fig) {
     var video = fig.querySelector('video'), source = fig.querySelector('source'), off = fig.querySelector('.g-video-off'), read = fig.querySelector('details');
     if (!video) return;
@@ -65,6 +78,8 @@
     video.addEventListener('error', fail);
     if (source) source.addEventListener('error', fail);
     video.addEventListener('play', function () { if (!played) { played = true; track('guide_video_play'); } });
+    var ended = false;
+    video.addEventListener('ended', function () { if (!ended) { ended = true; track('guide_video_end'); } });
   });
 
   document.addEventListener('click', function (ev) {
@@ -77,7 +92,7 @@
     var rel = t.closest && t.closest('[data-rel-guide]');
     if (rel && guide) track('related_guide_click', { to: rel.getAttribute('data-rel-guide') });
     var inner = t.closest && t.closest('[data-guide-link]');
-    if (inner && guide) track('related_guide_click', { to: inner.getAttribute('data-guide-link'), place: 'text' });
+    if (inner && guide) track('related_guide_click', { to: inner.getAttribute('data-guide-link'), place: inner.closest('.g-next') ? 'next' : 'text' });
     if (t.closest && t.closest('[data-print]')) {
       document.body.classList.add('print-checklist');
       track('demo_interaction', { demo: 'checklist', action: 'print' });
@@ -235,8 +250,8 @@
     });
   });
 
-  // rent-cover and lease-exit: a few number boxes and two answers (Build 290).
-  ['rent-cover', 'lease-exit'].forEach(function (id) {
+  // rent-cover and lease-exit: a few number boxes and two answers (Build 290). left-over: the same boxes, one answer (Build 359).
+  ['rent-cover', 'lease-exit', 'left-over'].forEach(function (id) {
     Array.prototype.forEach.call(document.querySelectorAll('[data-demo="' + id + '"]'), function (box) {
       var touched = 0;
       function num(el) { var n = Number(String(el.value).replace(/[^0-9.]/g, '')); return isFinite(n) ? Math.min(n, 1000000) : 0; }
@@ -248,6 +263,10 @@
           box.querySelector('[data-cover="rent"]').textContent = r.rent === null ? 'None yet' : r.rent.toLocaleString('en-US');
           box.querySelector('[data-cover="all"]').textContent = r.all === null ? 'None yet' : r.all.toLocaleString('en-US');
           box.querySelector('[data-cover-line]').textContent = Demos.coverLine(r);
+        } else if (id === 'left-over') {
+          r = Demos.leftOver(s);
+          box.querySelector('[data-left="left"]').textContent = Demos.signed(r.left);
+          box.querySelector('[data-left-line]').textContent = Demos.leftOverLine(r, s);
         } else {
           r = Demos.exit(s);
           box.querySelector('[data-exit="found"]').textContent = Demos.usd(r.found);
@@ -257,7 +276,10 @@
       }
       function did(action) { begin(id); touched++; track('demo_interaction', { demo: id, action: action }); if (touched === 3) track('demo_complete', { demo: id }); }
       box.addEventListener('input', function () { begin(id); draw(); });
-      box.addEventListener('change', function (ev) { ev.target.value = num(ev.target).toLocaleString('en-US'); did('number'); });
+      box.addEventListener('change', function (ev) {
+        if (!ev.target.hasAttribute('data-num')) return;   // the name of her cost is words: it stays as she typed it, and is never sent
+        ev.target.value = num(ev.target).toLocaleString('en-US'); did('number');
+      });
       box.addEventListener('click', function (ev) {
         var u = ev.target.closest('[data-unit]');
         if (!u) return;
@@ -266,6 +288,18 @@
       });
     });
   });
+
+  // Build 359: she reached the end of the words. Counted once per page view, when the last paragraph comes into view.
+  var words = document.querySelector('.g-body');
+  if (guide && words && 'IntersectionObserver' in root) {
+    var paras = words.querySelectorAll(':scope > p'), lastP = paras[paras.length - 1];
+    if (lastP) {
+      var endIo = new IntersectionObserver(function (es) {
+        if (es.some(function (e) { return e.isIntersecting; })) { endIo.disconnect(); track('guide_read_end'); }
+      }, { threshold: 0.5 });
+      endIo.observe(lastP);
+    }
+  }
 
   // Contents: closed on a phone, and the current section is marked as she reads.
   var toc = document.querySelector('.g-toc details');

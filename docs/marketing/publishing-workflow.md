@@ -119,6 +119,8 @@ Blocks open with `:::name` and close with `:::` on its own line:
 - `:::checklist Title` the shareable checklist card, with `- [ ] item` lines. It prints on its own.
 - `:::figure image-id` an image from the manifest; the lines inside are its caption.
 - `:::note` small print in a soft box.
+- `:::video film-id` one short film from `content/media/videos.json`, then `:::` on the next line. Nothing goes inside. A film that is not approved shows on test only.
+- `:::next Title` the next-step list (Build 359). One row for each place she may be: `what she says | guide:slug | where it takes her`. One tap opens that guide.
 - `:::demo <id>` an app demo (below). Its lines set the starting numbers.
 
 ## The demos
@@ -131,6 +133,7 @@ Blocks open with `:::name` and close with `:::` on its own line:
 | `facial-basket` | Prices the bottles for two facials as one order, counts a shared bottle once, and copies a price request for her rep (Build 287) | `facials \| first name \| second name`, `budget \| 400`, then `product \| price \| both`, `first` or `second`. Example prices only, never a brand's. |
 | `rent-cover` | Counts the visits that cover the suite rent, then rent and other bills (Build 290) | `rent \| 300`, `unit \| week` or `month`, `price \| 95`, `product \| 12`, `bills \| 250` |
 | `lease-exit` | Shows what leaving a lease early could cost, with a new renter and without one (Build 290) | `rent \| 1300`, `months \| 8`, `refill \| 2`, `fee \| 500`, `setup \| 600` |
+| `left-over` | Shows what is left of her savings after the deposit and the first month of rent, then lets her take one more cost out of it (Build 359) | `savings \| 5000`, `deposit \| 1300`, `rent \| 1300` |
 
 A new demo, for example "click a vision, build a menu, see the money" for a skincare comparison, is built by Claude from the app's engine and added to this list. Ask for it in the draft's notes.
 

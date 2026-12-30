@@ -16,6 +16,38 @@
   },
   "builds": [
     {
+      "build": 359,
+      "date": "2026-12-30",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Post 013 as the gold standard: a new 20-second film, a small exercise and a next step",
+      "review": "founder",
+      "whatsNew": [
+        "Post 013 (“Why I Wouldn’t Open a Facial Suite With $5,000”) has a new 20-second film right under the short answer.",
+        "The film shows $5,000 as 50 gold blocks. The deposit leaves, the first month’s rent leaves, and $2,400 is left.",
+        "It ends in silence with one question: “What happens if nobody books the first month?”",
+        "Under the numbers there is a small exercise. She types her own savings, deposit and rent, then one cost she has not counted.",
+        "At the end she taps where she is right now and gets one post for that.",
+        "Luis asks: “Which cost surprised you most?”"
+      ],
+      "known": [
+        "The film is a review cut. It shows on the test site only, never on the website, until you approve it.",
+        "The sounds are from your Epidemic Sound library. I could not listen to them. Please play it with the sound on.",
+        "One shot shows a person from behind, walking into the suite.",
+        "Post 013 has no photo at the top yet. Your clips are only 720 wide.",
+        "The other 12 posts are unchanged. They follow only after you have seen this one.",
+        "Five research records were due for a new check on December 29. The older workspace hides them until they are checked again."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/guides/can-you-open-a-facial-suite-with-5000",
+        "Play the film with the sound on. Do the sounds fit? Is the last question clear?",
+        "Scroll to “What is left of your savings?” and type your own numbers.",
+        "Near the end, tap one line under “Where are you right now?”. Did it open the right post?"
+      ]
+    },
+    {
       "build": 358,
       "date": "2026-12-30",
       "by": "Claude",

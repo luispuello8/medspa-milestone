@@ -14,7 +14,7 @@
    SOCIAL is where Luis posts: the icons at the top of every guide and in the footer read it. */
 import { SITE, esc, picture } from './guides-core.mjs';
 
-const V = '357';
+const V = '359';
 const UMAMI = '0af066f7-8ec1-4a0a-946f-abbe90c6469d';
 /* Where Luis posts. These are the accounts his OpusClip posts to (checked 2026-12-29). To change one, change it here. */
 export const SOCIAL = [
@@ -38,7 +38,7 @@ function socialLinks(place) {
     '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + x.icon + '</svg></a></li>').join('') + '</ul>';
 }
 /* What the demo inside a guide lets her do, said on its card. */
-const DEMO_LINES = { 'suite-compare': 'Compare two suites on your numbers', 'suite-tour': 'Try the suite tour questions', 'facial-basket': 'Price one shelf for two facials', 'app-steps': 'Tap through the app', 'rent-cover': 'Count your visits to cover rent', 'lease-exit': 'Price leaving early' };
+const DEMO_LINES = { 'suite-compare': 'Compare two suites on your numbers', 'suite-tour': 'Try the suite tour questions', 'facial-basket': 'Price one shelf for two facials', 'app-steps': 'Tap through the app', 'rent-cover': 'Count your visits to cover rent', 'lease-exit': 'Price leaving early', 'left-over': 'See what is left of your savings' };
 
 function head({ title, description, canonical, robots, og, jsonld, type = 'website', extra = '' }) {
   return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' +

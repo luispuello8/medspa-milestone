@@ -80,9 +80,11 @@ test('an approved film is on the website with its search data, and nothing says 
   assert.ok(film.thumbnailUrl[0].startsWith(SITE + '/images/guides/video/'));
 });
 
-test('ten guides carry a film, one each, and each film names its own guide', () => {
+/* Build 359: guide 013 carries a film too. It is a review cut, built to the master blog standard, and stays off the website until Luis approves it. */
+test('eleven guides carry a film, one each, and each film names its own guide; ten are approved', () => {
   const withFilm = GUIDES.articles.filter(a => (a.films || []).length);
-  assert.deepEqual(withFilm.map(a => a.number).sort((x, y) => x - y), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  assert.deepEqual(withFilm.map(a => a.number).sort((x, y) => x - y), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13]);
+  assert.deepEqual(withFilm.filter(a => a.films[0].status !== 'approved').map(a => a.number), [13]);
   for (const a of withFilm) { assert.equal(a.films.length, 1); assert.equal(VIDEOS[a.films[0].id].guide, a.slug); }
 });
 

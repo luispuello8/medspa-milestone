@@ -6752,3 +6752,32 @@ Luis forwarded ChatGPT's plan for January 4 to 10 ("Claude Code, start with arti
 - Still to recheck before any release: the January 4 IRS line is in 008, 009 and 012 (three guides), and the January 1 California wording in 002, 006 and 007.
 
 **Tests.** New `tests/blog-014-draft-358.test.mjs` (6 tests): 014 is a draft and never opens by date, it is hidden at its address and in the list, its pictures are owned and not yet approved, the exercise is in the article with no measurements of ours and no app card, the question is the planned one, and 011 ends with the single link to 012.
+
+## Build 359 · Claude: guide 013 built to the master blog standard (test only)
+
+Luis forwarded the production standard on 2026-12-30 ("Implement article 013 first as the gold standard. Show me the working mobile preview and finished video before applying the approach across all articles. Do not publish without my approval.") and made it permanent. Guide 013 is the only guide changed. Nothing here is on the website.
+
+**The film, `film-013`.** 20 seconds, 720 by 900, status `review`, so the website drops it and test shows it with "Review cut. Not on the website." It sits right under the short answer.
+- Five beats: hook (0 to 3 s, "You saved $5,000. Enough to open this door?"), the problem (3 to 7 s, the deposit), the lesson (7 to 15 s, the first month's rent, "$2,400 left", then a "Still to buy" list that grows one line at a time with blank prices), what it leads to (15 to 18 s, "And rent comes again"), and the question (18 to 20 s, in silence).
+- The money is 50 gold blocks of $100 under the footage. Thirteen leave for the deposit, thirteen for the rent, and a tally counts what left. Every figure is from the guide ($5,000, $1,300, $300 a week, $2,400, "$2,400 is less than two more months of rent"). The only sums worked on screen are the block size and the running total $3,700. No prices for the bed, linens, products, insurance or license: the blanks stay blank.
+- Footage: Luis's own clips "door", "room", "hall", "bed", "tray" and "setup". No faces. "hall" shows a person from behind.
+- Sound: six effects from Luis's Epidemic Sound library (a door latch, coins, a soft whoosh, a deep thud, a pop, clock ticks) placed on the movements, and complete silence from 18 seconds. I cannot listen: Luis has to judge the sound.
+- How it was made, so it can be repeated: one HTML page draws any moment of the film from a time value, a browser draws the 480 frames, and ffmpeg joins them with the sound track. The page, the scripts and the sound list are in my scratch folder, not in the repository. Tell me if they should live in `design/`.
+
+**The reading experience on 013.**
+- New demo `left-over` (`server/guides-demos.mjs`, `public/guides.js`): savings, deposit, first month's rent, then "What still has to come out of that money?" with one line for a cost of her own. The page and the server work the same sums (a test holds them together). The name she types is never read by the page script.
+- New block `:::next Title`: rows of `what she says | guide:slug | where it takes her`. One tap on a row opens that guide. A row whose guide is not open yet is hidden.
+- "Luis asks" is now "Which cost surprised you most?" (from the retention review). The closing line every guide shared is gone from 013; the Tonight task stays.
+- Three counts (`docs/marketing/analytics.md`): `guide_video_end`, `guide_read_end`, and `related_guide_click` with place `next`. Names only.
+
+**Two fixes found on the way.**
+- A `:::video` block left without its closing `:::` swallowed the section under it and no check noticed. It is now a problem in `guides:check`.
+- The two pictures in the 014 draft made the page jump on a computer (layout shift 0.148). A wide photo now takes the column width and keeps its place while it loads (0.012).
+
+**For ChatGPT.**
+- The standard is `docs/marketing/blog-standard.md`. The film beats, the look and the rules are there.
+- Words that are mine and need your eye: the six headline lines in the film, the demo's labels and its answer line ("$2,400 is 1 more month of rent, with $1,100 over."), the four rows of the next-step list, and the new closing line of the final card ("Know your monthly number before you sign anything.").
+- Not done on 013: a real photo at the top (the clips are 720 wide), and narration.
+- The other guides are untouched until Luis has seen 013.
+
+**Tests.** New `tests/blog-013-gold-359.test.mjs` (11 tests) and the walk `tests/browser/guide-013-gold-359.cjs` (35 checks at 375, 320 and 1280 px: the film plays and its end is counted once, the exercise, nothing typed is sent, the list, the end of the words). The film walk (220 checks) and the blog walk pass.

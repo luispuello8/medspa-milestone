@@ -97,7 +97,7 @@ Every film teaches one thing with pictures in 20 to 30 seconds.
 Realistic sound all the way through, then silence under the final question.
 
 **Film rules that stay.**
-- Every number in a film is a number in its article. No new prices in a film.
+- Every number in a film comes from its article: its prices, or a sum worked from them on screen. No new prices in a film.
 - 720 by 900 (4:5). One player per guide, in the article body, at most 420 pixels wide, with controls. It never starts by itself.
 - Under the player: "Read the video", the same story as text, in order. Sound is decoration. When a narrator is added, timed captions are added too.
 - An AI illustration is named as one in the film's note. It never stands in for a real product or a customer result.

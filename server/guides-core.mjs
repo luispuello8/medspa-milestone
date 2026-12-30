@@ -9,7 +9,7 @@
 
 export const SITE = 'https://medspamilestone.com';
 export const STATUSES = ['draft', 'review', 'approved'];
-export const DEMOS = ['suite-tour', 'suite-compare', 'app-steps', 'facial-basket', 'rent-cover', 'lease-exit'];
+export const DEMOS = ['suite-tour', 'suite-compare', 'app-steps', 'facial-basket', 'rent-cover', 'lease-exit', 'left-over'];
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const SRC = /^guide-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
@@ -31,7 +31,7 @@ export function parseArticle(text, file = '') {
 
 /* ---------- the body: a small markdown subset ---------- */
 // Blocks: ## and ### headings, paragraphs, - lists, 1. lists, - [ ] checklists, | tables |, > pull quotes,
-// and fenced blocks ":::name args" ... ":::" (answer, ember, numbers, compare, checklist, note, figure, demo).
+// and fenced blocks ":::name args" ... ":::" (answer, ember, numbers, compare, checklist, note, figure, demo, video, next).
 export function parseBody(body) {
   const lines = String(body).replace(/\r\n/g, '\n').split('\n'), out = [];
   let i = 0;
@@ -204,7 +204,9 @@ export function renderBody(article, { media = {}, demos = {}, videos = {} } = {}
       }
       case 'figure': {
         const [asset, ...cap] = b.args.split(/\s+/);
-        return '<figure class="g-figure">' + pic(asset, '', false) + (b.inner || media[asset]?.caption ? '<figcaption>' + inline(b.inner || media[asset].caption, ctx) + '</figcaption>' : '') + '</figure>';
+        // Build 359: a wide photo takes the width of the column and keeps its place while it loads, so the words under it never jump.
+        const shape = media[asset], wide = shape && shape.width > shape.height;
+        return '<figure class="g-figure' + (wide ? ' is-wide" style="--w:' + Number(shape.width) + 'px' : '') + '">' + pic(asset, '', false) + (b.inner || media[asset]?.caption ? '<figcaption>' + inline(b.inner || media[asset].caption, ctx) + '</figcaption>' : '') + '</figure>';
       }
       // Build 291: a small look at the real app, in the middle of a guide. ":::app <picture> [#section of /start]",
       // then "title | ...", the text, and "button | ...".
@@ -224,6 +226,8 @@ export function renderBody(article, { media = {}, demos = {}, videos = {} } = {}
         const id = b.args.split(/\s+/)[0], v = videos[id];
         if (!v) { problems.push('Video "' + id + '" is not in content/media/videos.json.'); return ''; }
         if (videosUsed.includes(id)) { problems.push('Video "' + id + '" is used twice.'); return ''; }
+        // Build 359: a film block left open would swallow the words under it. Say so instead.
+        if (b.inner) { problems.push(':::video ' + id + ' takes no lines inside. Close it with ::: on the next line.'); return ''; }
         videosUsed.push(id);
         const review = v.status !== 'approved';
         const rows = (v.read || []).map(r => '<li><span class="g-video-at">' + esc(r[0]) + '</span><span>' + esc(r[1]) + '</span></li>').join('');
@@ -233,6 +237,15 @@ export function renderBody(article, { media = {}, demos = {}, videos = {} } = {}
           '<figcaption>' + (review ? '<span class="g-video-tag">Review cut. Not on the website.</span> ' : '') + esc(v.caption) + '</figcaption>' +
           '<details class="g-video-read"><summary>Read the video</summary><ol>' + rows + '</ol>' + (v.note ? '<p>' + esc(v.note) + '</p>' : '') + '</details></figure>';
         return review ? '<!--g-video-review-->' + fig + '<!--/g-video-review-->' : fig;
+      }
+      // Build 359: "Where are you right now?" She taps the line that fits her and lands on one guide.
+      // Rows: what she says | guide:slug | where it takes her. A row whose guide is not open yet is hidden by the page.
+      case 'next': {
+        const rows = b.inner.split('\n').map(l => l.split('|').map(x => x.trim())).filter(r => r[0]);
+        if (rows.length < 2 || rows.some(r => !/^guide:[a-z0-9-]+$/.test(r[1] || '') || !r[2])) { problems.push(':::next needs two or more rows: what she says | guide:slug | where it takes her.'); return ''; }
+        const title = b.args || 'Where are you right now?';
+        return '<nav class="g-next" aria-label="' + esc(title) + '"><p class="g-label">Your next step</p><p class="g-next-title">' + inline(title, ctx) + '</p><ul>' +
+          rows.map(r => '<li><span class="g-next-say">' + inline(r[0], ctx) + '</span><span class="g-next-go">' + inline('[' + r[2] + '](' + r[1] + ')', ctx) + '</span></li>').join('') + '</ul></nav>';
       }
       case 'demo': {
         const id = b.args.split(/\s+/)[0];

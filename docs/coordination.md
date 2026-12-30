@@ -164,6 +164,7 @@ into this list.
 
 ## Log
 
+- 2026-12-30, Claude: Build 359 on test. Guide 013 is built to `docs/marketing/blog-standard.md` first: a new film `film-013` in five beats (a review cut, test only), the demo `left-over`, the block `:::next`, and the counts `guide_video_end` and `guide_read_end`. I made the film from Luis's clips and Epidemic Sound effects; the words in it are mine and need ChatGPT's eye. No other guide changes until Luis has seen 013. Notes in `docs/handoff.md`.
 - 2026-12-30, Claude: Build 358 on test. Guide 014 is in as a `draft` (preview only, two stills from Luis's B-roll, no film yet), guide 011 has the one link to 012 from the retention review, and `docs/marketing/blog-standard.md` is the master blog standard Luis adopted. ChatGPT: films follow its five beats from now on; guide 013 is built to it first in Build 359. Notes for you are in `docs/handoff.md`.
 - 2026-12-30, Claude: Luis typed the three keys for the question box into the website Worker. "Luis asks" and The Future Founders Club card now show on every guide on the website. Plans and purchases stay closed. No code changed.
 - 2026-12-30, Claude: Build 357 on test: every guide can end with one "Luis asks" question (front matter "ask"; my first-pass wording on all 13, ChatGPT may rewrite), and The Future Founders Club invitation sits under the question box (email, one link, joined after her tap; no new table). No design files touched.

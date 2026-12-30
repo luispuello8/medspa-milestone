@@ -413,5 +413,45 @@
         "Test the menu. “Book this one if…” Finish that sentence for each service in plain words."
       ]
     ]
+  },
+  "film-013": {
+    "guide": "can-you-open-a-facial-suite-with-5000",
+    "file": "videos/guides/can-you-open-a-facial-suite-with-5000.mp4",
+    "poster": "images/guides/video/can-you-open-a-facial-suite-with-5000.jpg",
+    "width": 720,
+    "height": 900,
+    "seconds": 20,
+    "status": "review",
+    "revision": 1,
+    "sha256": "3bbda8f0ce7a5eef4c57adbfae5d836a5efd50d50bc17ba647720b9dac336909",
+    "title": "Why I Wouldn’t Open a Facial Suite With $5,000: A 20-second video",
+    "caption": "Where $5,000 goes first, in 20 seconds. No talking.",
+    "note": "Every shot is our own footage. One shot shows a person from behind. The numbers are the example numbers from this guide.",
+    "read": [
+      [
+        "0s",
+        "You saved $5,000. Enough to open this door? Fifty gold blocks fill the screen. Each block is $100."
+      ],
+      [
+        "3s",
+        "First, the deposit. One month’s rent. Thirteen blocks leave: minus $1,300. $3,700 is left."
+      ],
+      [
+        "7s",
+        "Then the first month’s rent. $300 a week works out to $1,300 a month. Thirteen more blocks leave. $2,400 left, before you buy one towel."
+      ],
+      [
+        "11s",
+        "You haven’t bought anything yet. Still to buy: a bed, linens, products, insurance and a license. Each price is still blank."
+      ],
+      [
+        "15s",
+        "And rent comes again. $2,400 is less than two more months of rent. Next month’s rent takes thirteen blocks. The month after is two blocks short."
+      ],
+      [
+        "18s",
+        "The sound stops. What happens if nobody books the first month? Keep reading."
+      ]
+    ]
   }
 }
