@@ -108,7 +108,9 @@ export function articlePage(a, data, { preview = false, related = [], now = Date
       ...(a.reviewer && data.authors[a.reviewer] ? { reviewedBy: { '@type': 'Person', name: data.authors[a.reviewer].name } } : {}) },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Decision Library', item: SITE + '/guides' },
-      { '@type': 'ListItem', position: 2, name: a.headline, item: canonical }] }
+      { '@type': 'ListItem', position: 2, name: a.headline, item: canonical }] },
+    /* Build 350: the "Common questions" printed on the page, as FAQ data. Only with two or more. */
+    ...(a.faq && a.faq.length > 1 ? [{ '@type': 'FAQPage', '@id': canonical + '#faq', mainEntity: a.faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }] : [])
   ] };
   const robots = preview ? 'noindex, nofollow' : 'index, follow, max-image-preview:large';
   const extra = '<meta property="article:published_time" content="' + esc(published) + '">\n' + (a.updated ? '<meta property="article:modified_time" content="' + esc(a.updated) + '">\n' : '') + '<meta property="article:section" content="' + esc(topic.name) + '">\n' + (hero ? '<link rel="preload" as="image" href="/' + esc((hero.variants || []).slice(-1)[0]?.file || hero.file) + '">\n' : '');

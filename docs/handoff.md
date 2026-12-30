@@ -6488,3 +6488,21 @@ The SBA "10 steps" page returned a different page when read, so it is not used.
 **Also.** `docs/marketing/blog-calendar-2026-12.md` has both rows marked. `content/guides/qa.json` gained three entries (the two posts and the draft story); older entries are as they were.
 
 **Checks.** `guides:check` passed, 13 guides, 10 live, 0 errors on both posts. `node --test`: 1,302 tests, 1,302 pass. The blog walk (`tests/browser/guides.cjs`) passed both posts at 320, 375 and 1280 px. Without `?preview=1` both answer 404.
+
+## Build 350 · Claude: a share picture for every guide, and FAQ data from "Common questions"
+
+**Why.** Luis, 2026-12-30, about the two new posts: "each blog you are following the best practice as well for 2026/2027 with our CTA etc etc". I read one live post and both new posts as a search engine does. Most of the list was already there: the short answer first, one h1, a table of contents, Luis's byline with photo, date and read time, sources, guide links and named outside links, a canonical address, Article and breadcrumb data, the free call as the one filled button (header and ending), the app card mid-guide, tracked links. Two gaps were real and small, so they are closed here.
+
+**1. A share picture for every guide.** The 1200 x 630 share cards were last drawn on December 17, so guides 006 to 010 (and the two new ones) fell back to the general `start-1200x630.png`.
+
+- New command `npm run guides:cards` draws only the share cards. `guides:media` still does both, but it also re-encodes every picture, so use `guides:cards` for a new guide. It needs a browser (`PLAYWRIGHT_MODULE`). Then `guides:compile`.
+- A draft gets no card. The card's last line says "with a tool for your own numbers" only when the guide has a calculator (`demo` set and not `app-steps`); otherwise "Free guide". Cards 001 and 003 were redrawn for that reason.
+- A test now asks that every approved guide has its own card.
+
+**2. FAQ data.** `faqOf(body)` in `server/guides-core.mjs` reads the paragraphs under "## Common questions" that open with a bold question, as plain text. The compile step stores them as `faq` on the guide, and the guide page adds a `FAQPage` node when there are two or more. Only what is printed on the page is tagged. Five guides have it today: 008, 009, 010, 012, 013.
+
+**Not changed:** the words, layout and buttons of every guide; the library page; the website (these reach it with the next blog publish, on Luis's word, by copying files).
+
+**Still open against the list (not built):** a photo at the top of each post; an email box on the post; a short video in a post; real Google search numbers for the keywords (`validated` is false on every guide); the ending's second link, "Build my opening plan · $89", goes to /start, where checkout is not switched on yet.
+
+**Checks.** New `tests/blog-cards-faq-350.test.mjs` (5 tests). `node --test`: 1,307 tests, 1,307 pass. `guides:check` passed, `release:check` matches build 350.

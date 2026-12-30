@@ -231,6 +231,19 @@ export function renderBody(article, { media = {}, demos = {} } = {}) {
   return { html: out, toc, cites, links: [...links], locals: [...locals], problems, figures, demos: demosUsed, words: wordCount(article.body) };
 }
 
+/* Build 350. The questions a guide answers under "Common questions", as plain text, for the page's FAQ data.
+   Only what is printed on the page: a paragraph under that heading that opens with a bold question. */
+const plainText = s => String(s).replace(/\[\^[^\]]+\]/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\*\*|__/g, '').replace(/\s+([.,;:!?])/g, '$1').replace(/\s+/g, ' ').trim();
+export function faqOf(body) {
+  const out = []; let on = false;
+  for (const b of parseBody(body)) {
+    if (b.t === 'h2') { on = /^common questions$/i.test(b.text.trim()); continue; }
+    const m = on && b.t === 'p' && b.text.match(/^\*\*(.+?\?)\*\*\s+(.+)$/);
+    if (m) out.push({ q: plainText(m[1]), a: plainText(m[2]) });
+  }
+  return out;
+}
+
 export function wordCount(body) { return (String(body || '').replace(/:::[a-z]+.*$/gm, '').replace(/[|#>*\[\]()-]/g, ' ').match(/[A-Za-z0-9$][\w$,.'’]*/g) || []).length; }
 
 /* <picture> with WebP srcset, intrinsic size and lazy loading below the fold. */

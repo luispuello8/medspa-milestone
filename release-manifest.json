@@ -16,6 +16,33 @@
   },
   "builds": [
     {
+      "build": 350,
+      "date": "2026-12-30",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Every blog post gets its own share picture, and its questions are tagged for Google",
+      "review": "founder",
+      "whatsNew": [
+        "Every post now has its own share picture with its title. Posts 6 to 13 all used one generic picture before.",
+        "The “Common questions” in a post are now tagged so Google and AI tools can read them.",
+        "A share picture says “with a tool for your own numbers” only when the post has a calculator."
+      ],
+      "known": [
+        "The two new posts are still waiting for your yes. They are not live.",
+        "The website still shows the generic share picture for posts 6 to 10 until the next blog publish.",
+        "A post has no photo of its own at the top yet.",
+        "Five research records were due for a new check on December 29. The older workspace hides them until they are checked again.",
+        "This is on the test site only. The website and the app people use have not changed."
+      ],
+      "toTest": [
+        "Open test.medspamilestone.com/images/guides/social/can-you-open-a-facial-suite-with-5000.jpg on your phone.",
+        "That is the picture people see when the $5,000 post is shared.",
+        "Nothing else on a post looks different. The change is in what Google and share previews read."
+      ]
+    },
+    {
       "build": 349,
       "date": "2026-12-30",
       "by": "Claude",
