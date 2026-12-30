@@ -12,6 +12,8 @@ const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-
   '.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg',
   '.jpeg':'image/jpeg','.webp':'image/webp','.ico':'image/x-icon','.woff2':'font/woff2','.pdf':'application/pdf'};
 const port = Number(process.env.PORT || 4173);
+// MM_ASK=1 shows the "Ask Luis a question" box on guides here, with no questions. Its form cannot send: every /api/ path is off in this preview.
+const ASK = process.env.MM_ASK ? { siteKey: 'preview', asked: async () => [] } : null;
 const server = http.createServer(async (request, response) => {
   if (!['GET','HEAD'].includes(request.method)) { response.writeHead(405);response.end('Local preview is read only.');return; }
   try {
@@ -26,7 +28,7 @@ const server = http.createServer(async (request, response) => {
     // The Decision Library pages come from the Worker's own guide routes; ?preview=1 shows drafts here too.
     if (isGuidePath(pathname)) {
       const env = { PLAN_ORIGIN: 'http://preview.local', ASSETS: { fetch: async () => new Response('Not found', { status: 404 }) } };
-      const res = await handleGuides(new Request(previewUrl), env, previewUrl);
+      const res = await handleGuides(new Request(previewUrl), env, previewUrl, undefined, undefined, ASK);
       const headers = Object.fromEntries(res.headers); headers['Cache-Control'] = 'no-store';
       response.writeHead(res.status, headers); response.end(request.method==='HEAD'?undefined:Buffer.from(await res.arrayBuffer())); return;
     }

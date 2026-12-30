@@ -16,6 +16,38 @@
   },
   "builds": [
     {
+      "build": 351,
+      "date": "2026-12-30",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Every blog post now ends with “Ask Luis a question”",
+      "review": "founder",
+      "whatsNew": [
+        "Every post ends with a box: her question, her first name and her email.",
+        "She gets an email and taps one link. That is how we know she is a real person.",
+        "Her question then comes to the support inbox. You tap “Answer it”, write, and post.",
+        "Only then does it show on the post: her first name, her question and your answer. Never her email.",
+        "She gets your answer by email too.",
+        "A tick box lets her join The Future Founders Club. It starts empty."
+      ],
+      "known": [
+        "This is on the test site only. The website and the app people use have not changed.",
+        "The club is a saved list for now. Nothing is sent to it yet.",
+        "The Privacy page on test has one new short paragraph about questions. Please read it.",
+        "The two new posts (9 to 5, and $5,000) are still waiting for your yes. They are not live.",
+        "Five research records were due for a new check on December 29. The older workspace hides them until they are checked again."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/guides and tap any post.",
+        "Scroll to the end. Ask a question with your own email.",
+        "Open the email on your phone. Tap “Yes, send it to Luis”.",
+        "Open the support inbox. Tap “Answer it”. Write an answer. Tap “Post my answer”.",
+        "Go back to the post. Your question and your answer are there."
+      ]
+    },
+    {
       "build": 350,
       "date": "2026-12-30",
       "by": "Claude",

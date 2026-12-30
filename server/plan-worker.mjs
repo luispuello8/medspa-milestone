@@ -6,6 +6,7 @@ import {checkoutConfig,startTestCheckout,handleTestWebhook} from "./test-checkou
 import {renderPlanEmail} from "./plan-email.mjs";
 import {handleBuy} from "./purchase.mjs";
 import {handleMiniPlan} from "./mini-plan.mjs";
+import {handleGuideQuestions,publishedQuestions} from "./guide-questions.mjs";
 import "../public/launch-model.js";
 import "../public/launch-personalization.js";
 import "../public/launch-knowledge.js";
@@ -212,10 +213,12 @@ const plan={async fetch(req,env,ctx){
  if(env.APP_ORIGIN&&env.APP_ORIGIN!==url.origin&&req.method==="GET"&&PRODUCT_PATHS.includes(path)&&!isPageDemo(path,url))return new Response(null,{status:302,headers:{Location:env.APP_ORIGIN+path+url.search,"Cache-Control":"no-store"}});
  if(env.APP_HOME&&(path==="/"||path==="/index.html")&&req.method==="GET")return new Response(null,{status:302,headers:{Location:env.APP_HOME+url.search,"Cache-Control":"no-store"}});
  // The Decision Library (Build 207): server-rendered guides, the feed /start reads and the sitemap.
- if(isGuidePath(path))return handleGuides(req,env,url);
+ // Build 351: where the forms are open, a guide ends with "Ask Luis a question" and shows the questions Luis answered.
+ if(isGuidePath(path))return handleGuides(req,env,url,undefined,undefined,ready(env,url)?{siteKey:env.TURNSTILE_SITE_KEY,asked:slug=>publishedQuestions(env,slug)}:null);
  // Build 345: the homepage video is answered in pieces when a phone asks for pieces. iPhones need that to play it.
  if(isMediaPath(path))return handleMedia(req,env);
  if(path==="/api/mini-plan"||path==="/api/mini-plan/unsubscribe"){if(!ready(env,url))return json({error:"The Mini Plan is not open yet."},503);return handleMiniPlan(req,env,ctx,path,tools);}
+ if(path==="/api/guide-questions"||path.startsWith("/api/guide-questions/")){if(!ready(env,url))return json({error:"Questions are not open yet."},503);return handleGuideQuestions(req,env,ctx,path,tools);}
  if(path.startsWith("/api/buy/")){if(!ready(env,url))return json({error:"Purchases are not open yet."},503);return handleBuy(req,env,ctx,path,tools);}
  if(!path.startsWith("/api/plan/")){const asset=await env.ASSETS.fetch(req);if(path==="/assessment.html"||path==="/assessment"){const headers=new Headers(asset.headers);headers.set("Referrer-Policy","no-referrer");headers.set("Cache-Control","no-store");headers.set("X-Content-Type-Options","nosniff");headers.set("X-Frame-Options","SAMEORIGIN");headers.set("Content-Security-Policy","frame-ancestors 'self'");return new Response(asset.body,{status:asset.status,headers});}return asset;}
  if(path==="/api/plan/status"&&req.method==="GET")return json({available:ready(env,url),siteKey:ready(env,url)?env.TURNSTILE_SITE_KEY:null});

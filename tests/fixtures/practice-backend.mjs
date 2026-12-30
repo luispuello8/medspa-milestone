@@ -32,6 +32,7 @@ export function backend(t) {
     prepare(sql) {
       return { bind(...args) { return {
         first: () => db.prepare(sql).get(...args),
+        all: () => ({ results: db.prepare(sql).all(...args) }),
         run: () => ({ meta: db.prepare(sql).run(...args) })
       }; } };
     },

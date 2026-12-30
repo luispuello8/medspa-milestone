@@ -482,3 +482,69 @@ p{margin:0}
   body.g.print-checklist>*:not(main),body.g.print-checklist main>*:not(.g-article),body.g.print-checklist .g-article>*:not(.g-layout),body.g.print-checklist .g-toc,body.g.print-checklist .g-body>*:not(.g-share){display:none!important}
   body.g{background:#fff}.g-share{box-shadow:none;border-color:#ccc}.g-print{display:none}.g-top{position:static}
 }
+
+/* ---------- Build 351: "Ask Luis a question" at the end of a guide, and the page an email link opens ---------- */
+.g-qb{max-width:46rem;margin:0 auto;padding:10px 20px 30px;scroll-margin-top:84px}
+.g-qb-h{font-size:28px;line-height:1.1;margin:0 0 14px}
+.g-qb-list{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:12px}
+.g-qb-qa{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 18px 18px}
+.g-qb-who{font-size:13px;font-weight:700;letter-spacing:.04em;color:#934B60}
+.g-qb-q{font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.2;color:var(--plum);margin-top:4px;overflow-wrap:anywhere}
+.g-qb-a{display:flex;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.g-qb-a>img,.g-qb-a>span{flex:none;width:40px;height:40px;border-radius:50%;object-fit:cover}
+.g-qb-a>span{display:grid;place-items:center;background:var(--plum);color:var(--gold);font-weight:700}
+.g-qb-a>div{min-width:0}
+.g-qb-a p{font-size:16px;line-height:1.6;margin:0 0 10px;overflow-wrap:anywhere}
+.g-qb-a p:last-child{margin-bottom:0}
+.g-qb-a .g-qb-by{font-size:13px;font-weight:700;line-height:1.3;color:var(--plum);margin-bottom:3px}
+.g-qb-card,.g-qp-card{background:var(--plum-soft);border:1px solid #EBDCE1;border-radius:24px;padding:24px 20px 22px}
+.g-qb-card h2{font-size:31px;line-height:1.08;color:var(--plum)}
+.g-qb-sub{font-size:16px;line-height:1.5;color:var(--muted);margin-top:8px}
+.g-qb-form label,.g-qp label{display:block;font-size:13px;font-weight:700;line-height:1.3;letter-spacing:.03em;color:var(--plum);margin:16px 0 6px}
+.g-qb-form input[type=text],.g-qb-form input[type=email],.g-qb-form textarea,.g-qp textarea{display:block;width:100%;border:1.5px solid #DCCDB8;border-radius:14px;background:var(--paper);padding:12px 14px;font-family:var(--sans);font-size:16px;line-height:1.45;color:var(--ink);min-height:50px;margin:0;-webkit-appearance:none;appearance:none}
+.g-qb-form textarea,.g-qp textarea{min-height:104px;resize:vertical}
+.g-qb-form input:focus-visible,.g-qb-form textarea:focus-visible,.g-qp textarea:focus-visible{outline:3px solid var(--gold);outline-offset:1px;border-color:var(--plum);border-radius:14px}
+.g-qb-form [aria-invalid=true]{border-color:#B3261E}
+.g-qb-trap{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.g-qb-form .g-qb-tick{display:flex;gap:12px;align-items:flex-start;margin:18px 0 0;font-size:15px;font-weight:400;line-height:1.45;letter-spacing:0;color:var(--ink);cursor:pointer}
+.g-qb-tick input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--plum);cursor:pointer}
+.g-qb-tick b{display:block;font-weight:700;color:var(--plum)}
+.g-qb-check{margin-top:14px}
+.g-qb-check:empty{display:none}
+.g-qb-btn{display:block;width:100%;min-height:54px;margin:18px 0 0;border:0;background:var(--plum);color:#fff;font-family:var(--sans);font-size:16.5px;font-weight:700;line-height:1.2;padding:16px 20px;border-radius:999px;cursor:pointer;transition:background-color .16s ease,transform .14s ease}
+.g-qb-btn:hover{background:var(--plum-hover)}
+.g-qb-btn:active{transform:scale(.99)}
+.g-qb-btn[disabled]{opacity:.6;cursor:default}
+.g-qb-status{font-size:14.5px;font-weight:600;line-height:1.45;color:var(--sage);margin-top:12px}
+.g-qb-status:empty{display:none}
+.g-qb-status.is-bad{color:#9B1C1C}
+.g-qb-fine{font-size:13px;line-height:1.5;color:var(--muted);margin-top:12px}
+.g-qb-fine a{color:inherit;text-underline-offset:3px}
+.g-qb-ic{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--sage-bg);color:var(--sage);margin:18px 0 14px}
+.g-qb-done:focus{outline:0}
+.g-qb-card.is-done>h2,.g-qb-card.is-done>.g-qb-sub{display:none}
+.g-qb-card.is-done .g-qb-ic{margin-top:0}
+.g-qb-done h3{font-size:30px;line-height:1.08;color:var(--plum)}
+.g-qb-done>p{font-size:16px;line-height:1.5;margin-top:8px}
+.g-qb-done>p.g-qb-fine{font-size:13px;margin-top:12px}
+@media (min-width:640px){.g-qb{padding-top:14px;padding-bottom:36px}.g-qb-card,.g-qp-card{padding:30px 30px 28px}.g-qb-card h2{font-size:36px}.g-qb-h{font-size:32px}.g-qb-q{font-size:25px}}
+@media (min-width:1100px){
+  .g-qb{max-width:72rem;display:grid;grid-template-columns:15rem minmax(0,44rem);column-gap:56px;justify-content:center;padding-left:32px;padding-right:32px}
+  .g-qb>*{grid-column:2}
+  .g-article.is-plain .g-qb{display:block;max-width:48rem}
+}
+.g-qp{max-width:38rem;margin:0 auto;padding:28px 20px 56px}
+.g-qp-eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#934B60}
+.g-qp h1{font-size:36px;line-height:1.06;color:var(--plum);margin-top:8px;overflow-wrap:anywhere}
+.g-qp h1:focus{outline:0}
+.g-qp-text{font-size:16.5px;line-height:1.55;margin-top:10px}
+.g-qp-quote{margin:20px 0 0;padding:16px 18px;background:var(--paper);border:1px solid var(--line);border-radius:18px;font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.22;color:var(--plum);overflow-wrap:anywhere}
+.g-qp-facts{margin:14px 0 4px;display:grid;gap:6px;font-size:14.5px;line-height:1.4}
+.g-qp-facts div{display:flex;gap:10px}
+.g-qp-facts dt{flex:none;width:7.25rem;color:var(--muted)}
+.g-qp-facts dd{margin:0;min-width:0;font-weight:600;overflow-wrap:anywhere}
+.g-qp-quiet{display:block;width:100%;min-height:48px;margin-top:8px;border:0;background:none;font-family:var(--sans);font-size:15px;font-weight:600;color:var(--plum);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.g-qp-quiet[disabled]{opacity:.6}
+.g-qp-back{margin-top:18px;font-size:15.5px;font-weight:600}
+.g-qp-back a{color:var(--plum);text-underline-offset:3px;display:inline-block;padding:10px 0}
+@media (min-width:640px){.g-qp{padding-top:48px;padding-bottom:80px}.g-qp h1{font-size:42px}}

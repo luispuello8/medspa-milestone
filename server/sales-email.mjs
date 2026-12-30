@@ -38,7 +38,7 @@ function shell({ preheader, eyebrow, heading, intro, attached = null, chips = []
 <tr><td class="pad" style="padding:26px 32px 6px;font:bold 13px/18px ${SERIF};letter-spacing:.16em;color:#583146;">MEDSPA MILESTONE</td></tr>
 <tr><td class="pad" style="padding:14px 32px 0;font:bold 12px/18px ${SANS};letter-spacing:.08em;color:#9A5667;">${esc(eyebrow)}</td></tr>
 <tr><td class="pad h" style="padding:4px 32px 8px;font:32px/38px ${SERIF};color:#2A1D23;">${esc(heading)}</td></tr>
-<tr><td class="pad" style="padding:0 32px 18px;font:16px/25px ${SANS};color:#2A1D23;">${esc(intro)}</td></tr>
+<tr><td class="pad" style="padding:0 32px 18px;font:16px/25px ${SANS};color:#2A1D23;">${esc(intro).replace(/\n/g, '<br>')}</td></tr>
 ${attachedHtml}${chipHtml}${rowHtml}${stepHtml}${btn}
 ${note ? `<tr><td class="pad" style="padding:10px 32px 4px;font:14px/21px ${SANS};color:#6D5F65;">${esc(note)}</td></tr>` : ''}
 <tr><td class="pad" style="padding:18px 32px 26px;font:12.5px/19px ${SANS};color:#8A7C82;border-top:1px solid #F1E8E1;">${footer}</td></tr>
@@ -96,4 +96,48 @@ export function renderMiniPlanEmail({ plan, startLink, unsubscribeLink, support,
     footer: 'You asked for this Starter Opening Plan on medspamilestone.com. ' + (tips ? 'You also asked for opening tips. <a href="' + esc(safeHref(unsubscribeLink)) + '" style="color:#583146;">Stop tips</a>.' : 'We won’t send you anything else unless you ask.') + '<br>Questions? Write to ' + esc(support) + '.<br>' + NOT_ADVICE
   });
   return { subject: 'Your Starter Opening Plan: ' + plan.label, ...body };
+}
+
+/* Build 351: the three emails of "Ask Luis a question" on a guide. The reader's words are printed as text (shell
+   escapes every value) and are never used as a link. */
+export function renderQuestionConfirmEmail({ question, headline, confirmLink, support }) {
+  const body = shell({
+    preheader: 'One tap sends your question to Luis.',
+    eyebrow: 'YOUR QUESTION FOR LUIS',
+    heading: 'Is this your question?',
+    intro: '“' + question + '”',
+    rows: [{ label: 'You asked on', value: headline }],
+    button: { label: 'Yes, send it to Luis', href: confirmLink },
+    note: 'This step shows us you are a real person. If you did not ask this, ignore this email. Nothing is sent without your tap.',
+    footer: 'You asked a question on medspamilestone.com.<br>Questions? Write to ' + esc(support) + '.'
+  });
+  return { subject: 'One tap to send your question to Luis', ...body };
+}
+
+export function renderQuestionNotifyEmail({ name, email, question, headline, join, reviewLink }) {
+  const body = shell({
+    preheader: name + ' asked a question on a guide.',
+    eyebrow: 'A NEW QUESTION',
+    heading: name + ' asked a question.',
+    intro: '“' + question + '”',
+    rows: [{ label: 'Guide', value: headline }, { label: 'Email', value: email }, { label: 'The Future Founders Club', value: join ? 'Yes, asked to join' : 'No' }],
+    button: { label: 'Answer it', href: reviewLink },
+    note: 'Your answer goes on the guide with the first name, and to their inbox. Nothing shows until you post it. Keep this email: the button is the way back to this question.',
+    footer: 'This question was confirmed from the reader’s own inbox.'
+  });
+  return { subject: 'New question from ' + name + ': ' + headline, ...body };
+}
+
+export function renderQuestionAnswerEmail({ name, question, answer, headline, postLink, callLink, unsubscribeLink, join, support }) {
+  const body = shell({
+    preheader: 'Luis answered your question.',
+    eyebrow: 'LUIS ANSWERED',
+    heading: 'Here is your answer, ' + name + '.',
+    intro: answer,
+    rows: [{ label: 'You asked', value: question }, { label: 'On', value: headline }],
+    button: { label: 'See it on the guide', href: postLink },
+    note: 'Want to talk it through? Book a free 15-minute call with Luis: ' + safeHref(callLink),
+    footer: 'You asked this question on medspamilestone.com. ' + (join ? 'You also asked to join The Future Founders Club. <a href="' + esc(safeHref(unsubscribeLink)) + '" style="color:#583146;">Leave the club</a>.' : 'We won’t send you anything else unless you ask.') + '<br>Questions? Write to ' + esc(support) + '.'
+  });
+  return { subject: 'Luis answered your question', ...body };
 }

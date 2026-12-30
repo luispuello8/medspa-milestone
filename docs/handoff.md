@@ -6506,3 +6506,39 @@ The SBA "10 steps" page returned a different page when read, so it is not used.
 **Still open against the list (not built):** a photo at the top of each post; an email box on the post; a short video in a post; real Google search numbers for the keywords (`validated` is false on every guide); the ending's second link, "Build my opening plan · $89", goes to /start, where checkout is not switched on yet.
 
 **Checks.** New `tests/blog-cards-faq-350.test.mjs` (5 tests). `node --test`: 1,307 tests, 1,307 pass. `guides:check` passed, `release:check` matches build 350.
+
+## Build 351 · Claude: "Ask Luis a question" at the end of every guide (test site only)
+
+**Why.** Luis, 2026-12-30: "first we should captizlie on a comment section, that people can ask questions, and each question in the comment ask them for an opion is that possible without hav ing it to be bots?" I read "opion" as opt-in (her email comes with each question) and showed a picture of how it would work. Luis: "okay build it for every post let me konw when you are done". That is also the yes for the new saved list, on the test site. While I was building, Luis pasted "The Future Founders Club / By Medspa Milestone / For the woman who knows she wants something of her own, even if she hasn't figured out how to get there yet. / Join the Club". I used it as the name of the email list she can join from the box. A separate "Join the Club" box on every post is not built: it is new scope, and I asked.
+
+**What a reader sees.** After the words of a guide and before the sources: "Have a question about this?" with three fields (question, first name, email), an unticked box "Join The Future Founders Club.", and "Send my question". Then "One more step": she taps the link in her inbox, and on the page it opens she taps "Yes, send it to Luis". When Luis answers, the guide shows "Questions from readers": her first name, her question, Luis's answer. Her email is never printed. She gets the answer by email once.
+
+**What Luis does.** The confirmed question arrives at the support inbox (`QUESTIONS_EMAIL` if set, else `SUPPORT_EMAIL`), reply-to the reader. "Answer it" opens `/guides/question#r=TOKEN`: the question, her email, whether she asked to join, a box for the answer, "Post my answer" and "Don't show this question". The same link edits the answer later (the guide changes, no second email) or hides it.
+
+**The locks against bots.** The Origin header; a limit per network (8 asks, 30 confirms an hour); Turnstile with its own action `guide_question` (a pass earned on the Mini Plan form is refused); a hidden field a person never fills (a filled one answers 202 and saves nothing); no links, bare web addresses (spam.com) or angle brackets in a question or a name; one question a minute and five a day per address; her own tap from her inbox; Luis's tap before anything shows.
+
+**Saved data (new, approved for test).** Migration `0008_guide_questions.sql` adds one table, `guide_questions`, and touches nothing else: slug, name, email, question, answer, status (`pending`, `confirmed`, `published`, `hidden`), `list_consent` with `consent_at` (set at her confirm tap, never before), three token hashes (confirm, review, unsubscribe), `unsubscribed_at`, `src`, and four times. Tokens are stored hashed. `npm run deploy:test` applies it to the test database. **The website and the app databases do not have this table.** Their guides keep working without it (the page reads the list inside a try, and the unsubscribe change is guarded the same way).
+
+**Where the code is.**
+- `server/guide-questions.mjs` (new): `handleGuideQuestions` for `POST /api/guide-questions`, `/confirm` and `/review`; `publishedQuestions(env, slug)`. The header comment has the whole path.
+- `server/plan-worker.mjs`: the three routes sit behind `ready(env, url)` like the Mini Plan (503 "Questions are not open yet."), and guides get `ask` only when `ready` is true.
+- `server/guides.mjs`: `handleGuides` takes a sixth argument, `ask = { siteKey, asked(slug) }`. Without it there is no box and `/guides/question` is a 404. A draft never gets the box; a guide in review does on test.
+- `server/guides-page.mjs`: `askBlock`, `questionPage` (noindex, no-store, no visitor counting), answered questions join the `FAQPage` data, asset version `V = '351'`.
+- `public/guides-ask.js` (new): the form and the link page. Turnstile loads on her first touch of the form. Everything the server returns is placed as text.
+- `public/guides.css`: classes `.g-qb-*` (the box) and `.g-qp-*` (the link page). `.g-ask` was already taken by the "one question" ending.
+- `server/sales-email.mjs`: three emails on the existing `shell` (confirm, the note to the inbox, the answer). `shell` now keeps a line break in the opening text.
+- `server/mini-plan.mjs`: `EMAIL` and `challenge(req, env, token, action)` are exported and reused. `/api/mini-plan/unsubscribe` also clears `guide_questions.list_consent`: one tap stops every list for that address.
+- `public/unsubscribe.html`: one sentence made general ("Emails you already have stay yours.").
+- `public/privacy.html`: a new paragraph, "Questions you ask on a guide". **Luis has not read it yet. It is policy text, so it is flagged for the founder.**
+- `docs/marketing/analytics.md`: two events, `guide_question_start` and `guide_question_sent`. They carry the guide name only.
+
+**Owed, mine.**
+- A question that is never confirmed is deleted once it is 7 days old, but only when someone next asks, confirms or answers. There is no timed job. This joins the owed retention work from Build 269.
+- Nothing emails the club. It is a list of consents (`list_consent = 1`, `consent_at` set, `unsubscribed_at` empty). Sending to it is a separate decision.
+- `/guides/question` is now a reserved address, like `/guides/editorial`. A guide cannot use the slug `question`.
+
+**Before this can go to the website or the app:** Luis's yes; the 0008 migration on that database (a restore point first, and Luis's specific yes); the Turnstile and email keys on the website Worker (today `/api/plan/status` there says the forms are off, so the box would stay hidden even with the code published); and Luis's read of the privacy paragraph.
+
+**Checks.** New `tests/guide-questions-351.test.mjs` (14 tests: the whole path with tokens read from the captured emails, every refusal, the limits, a failed email at each step, escaping, the club choice and leaving it, the box on every live guide and nowhere else, the copy rules, the migration). `node --test`: 1,321 tests, 1,321 pass. A real browser walk, `tests/browser/guide-questions-351.cjs`, runs against `tests/browser/ask-server.mjs`: the real Worker on this computer with a throwaway database, the human check and the email service replaced. It goes from the box to the answer on the guide at 375 px, then 320 and 1280 px and the keyboard: 59 checks, all pass. The blog walk (`tests/browser/guides.cjs`) passed with the box on (`MM_ASK=1` on the preview server). `guides:check` passed, `release:check` matches build 351.
+
+**Not checked by me:** a real email arriving in a real inbox, and the real Turnstile widget on a phone. That is Luis's phone test (the manifest's "to test" list).
