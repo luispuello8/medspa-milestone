@@ -14,6 +14,8 @@ Build 207. The guides use the site's existing Umami counts (`public/mm-analytics
 | `guide_cta_click` | a buy button on a guide (header or final) | guide, place |
 | `guide_question_start` | her first touch of the "Ask Luis a question" form (Build 351) | guide |
 | `guide_question_sent` | the form was accepted and the confirm email is on its way | guide (never the question, the name or the email) |
+| `guide_club_start` | she touched the Future Founders Club invitation under the question box | guide |
+| `guide_club_sent` | the invitation was accepted and the confirm email is on its way | guide (never the email) |
 | `guide_video_play` | the first time she plays the short film inside a guide (once per page view) | guide |
 | `cta-click` (existing) | a library card on `/start` | button: library-guide |
 

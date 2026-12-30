@@ -14,7 +14,7 @@
    SOCIAL is where Luis posts: the icons at the top of every guide and in the footer read it. */
 import { SITE, esc, picture } from './guides-core.mjs';
 
-const V = '354';
+const V = '357';
 const UMAMI = '0af066f7-8ec1-4a0a-946f-abbe90c6469d';
 /* Where Luis posts. These are the accounts his OpusClip posts to (checked 2026-12-29). To change one, change it here. */
 export const SOCIAL = [
@@ -102,7 +102,7 @@ export function articlePage(a, data, { preview = false, related = [], now = Date
   const published = a.publishAt, modified = a.updated || a.publishAt.slice(0, 10);
   const images = [hero ? SITE + '/' + ((hero.variants || []).slice(-1)[0]?.file || hero.file) : null, social.url].filter(Boolean);
   // Build 351: a reader's question that Luis answered is printed on the page too, so it joins the FAQ data.
-  const faq = [...(a.faq || []), ...((ask && ask.list) || []).map(x => ({ q: x.question, a: x.answer }))];
+  const faq = [...(a.faq || []), ...((ask && ask.list) || []).filter(x => isQuestion(x.question)).map(x => ({ q: x.question, a: x.answer }))];
   const jsonld = { '@context': 'https://schema.org', '@graph': [
     ORG,
     { '@type': 'WebSite', '@id': SITE + '/#site', name: 'Medspa Milestone', url: SITE + '/', publisher: { '@id': SITE + '/#org' } },
@@ -135,7 +135,7 @@ export function articlePage(a, data, { preview = false, related = [], now = Date
   // A story with no headings has no list of them, and its words sit in the middle of the page.
   h += '<div class="g-layout">' + (a.toc.length ? '<nav class="g-toc" aria-label="In this guide"><details open><summary>In this guide</summary><ol>' + a.toc.map(t => '<li><a href="#' + t.id + '">' + esc(t.text) + '</a></li>').join('') + '</ol></details></nav>' : '');
   h += '<div class="g-body">\n' + a.html + '\n</div></div>\n';
-  if (ask) h += askBlock(a, data, ask);
+  if (ask) h += askBlock(a, data, ask) + clubBlock(a, data, ask);
   h += sourcesBlock(a);
   if (related.length) h += '<section class="g-related" aria-labelledby="g-rel-title"><h2 id="g-rel-title">' + (next ? 'Read next' : pillar.story ? 'Keep reading' : 'Your next decision') + '</h2><div class="g-cards">' + related.map(r => card(r, data, 'related', q)).join('') + '</div></section>\n';
   h += '</article>\n' + finalCta(a, pillar) + '</main>\n' + foot(q) + (ask ? '<script src="/guides-ask.js?v=' + V + '" defer></script>\n' : '') + '</body>\n</html>\n';
@@ -146,30 +146,55 @@ export function articlePage(a, data, { preview = false, related = [], now = Date
    ask = { siteKey, list } comes from the Worker only where the service is open (server/guide-questions.mjs). list holds the
    questions Luis has answered: first name, question, answer. An email is never printed. Every value is escaped. */
 const paras = s => String(s).split(/\n{2,}/).map(p => '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>').join('');
+/* Build 357: a guide may open the box with one question from Luis ("ask" in the guide's record). She can answer it or ask her own,
+   so what she sends is not always a question. Words that end in a question mark read as "asked"; anything else as "wrote". */
+const isQuestion = s => /\?\s*$/.test(String(s || ''));
 function askBlock(a, data, ask) {
+  const starter = typeof a.ask === 'string' ? a.ask.trim() : '';
   const author = data.authors[a.author] || { name: a.author }, first = esc(String(author.name || 'Luis').split(' ')[0]);
   const face = author.photo ? '<img src="/' + esc(author.photo) + '" width="40" height="40" alt="" loading="lazy" decoding="async">' : '<span aria-hidden="true">' + first.slice(0, 1) + '</span>';
-  const asked = (ask.list || []).map(x => '<li class="g-qb-qa"><p class="g-qb-who">' + esc(x.name) + ' asked</p><p class="g-qb-q">' + esc(x.question) + '</p>' +
+  const asked = (ask.list || []).map(x => '<li class="g-qb-qa"><p class="g-qb-who">' + esc(x.name) + (isQuestion(x.question) ? ' asked' : ' wrote') + '</p><p class="g-qb-q">' + esc(x.question) + '</p>' +
     '<div class="g-qb-a">' + face + '<div><p class="g-qb-by">' + first + ' answered</p>' + paras(x.answer) + '</div></div></li>').join('');
   return '<section class="g-qb" id="ask" aria-labelledby="g-qb-title">' +
-    (asked ? '<h2 class="g-qb-h" id="g-qb-asked">Questions from readers</h2><ul class="g-qb-list" aria-labelledby="g-qb-asked">' + asked + '</ul>' : '') +
-    '<div class="g-qb-card"><h2 id="g-qb-title">Have a question about this?</h2><p class="g-qb-sub">Ask me. I read every one.' + (asked ? '' : ' Be the first to ask.') + '</p>' +
+    (asked ? '<h2 class="g-qb-h" id="g-qb-asked">' + ((ask.list || []).every(x => isQuestion(x.question)) ? 'Questions from readers' : 'From readers') + '</h2><ul class="g-qb-list" aria-labelledby="g-qb-asked">' + asked + '</ul>' : '') +
+    '<div class="g-qb-card">' + (starter
+      ? '<p class="g-qb-eyebrow">' + first + ' asks</p><h2 id="g-qb-title">' + esc(starter) + '</h2><p class="g-qb-sub">Tell me below, or ask me your own question. I read every one.</p>'
+      : '<h2 id="g-qb-title">Have a question about this?</h2><p class="g-qb-sub">Ask me. I read every one.' + (asked ? '' : ' Be the first to ask.') + '</p>') +
     '<form class="g-qb-form" id="ask-form" novalidate data-sitekey="' + esc(ask.siteKey) + '">' +
-    '<label for="ask-q">Your question</label><textarea id="ask-q" name="question" rows="3" maxlength="600" required></textarea>' +
+    '<label for="ask-q">' + (starter ? 'Your answer or question' : 'Your question') + '</label><textarea id="ask-q" name="question" rows="3" maxlength="600" required></textarea>' +
     '<label for="ask-name">First name</label><input id="ask-name" name="name" type="text" autocomplete="given-name" autocapitalize="words" maxlength="40" required>' +
     '<label for="ask-email">Email, so I can answer you</label><input id="ask-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" required>' +
     '<div class="g-qb-trap" aria-hidden="true"><label for="ask-note2">Leave this empty</label><input id="ask-note2" name="note2" type="text" tabindex="-1" autocomplete="off"></div>' +
     '<label class="g-qb-tick" for="ask-join"><input type="checkbox" id="ask-join" name="join"><span><b>Join The Future Founders Club.</b> ' + first + '’s new guides by email. Unsubscribe any time.</span></label>' +
     '<div class="g-qb-check" id="ask-check"></div>' +
-    '<button class="g-qb-btn" type="submit">Send my question</button>' +
+    '<button class="g-qb-btn" type="submit">' + (starter ? 'Send it to ' + first : 'Send my question') + '</button>' +
     '<p class="g-qb-status" id="ask-status" role="status"></p>' +
-    '<p class="g-qb-fine">Your email is never shown. If I answer, your first name and your question show here. <a href="/privacy">Privacy</a></p></form>' +
+    '<p class="g-qb-fine">Your email is never shown. If I answer, your first name and ' + (starter ? 'your words' : 'your question') + ' show here. <a href="/privacy">Privacy</a></p></form>' +
     '<div class="g-qb-done" id="ask-done" hidden tabindex="-1"><span class="g-qb-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 6 8-6"/></svg></span>' +
     '<h3>One more step.</h3><p>Tap the link we just emailed you. That is how we know you are a real person.</p><p class="g-qb-fine">No email? Look in your spam folder. The link works for 7 days.</p></div>' +
     '</div></section>\n';
 }
 
-/* The page an email link opens: /guides/question#c=TOKEN (a reader confirms) or #r=TOKEN (Luis answers).
+/* ---------- Build 357: The Future Founders Club invitation, under the question box ----------
+   It shows only where the question box does: the same service sends the email she taps. One field, her email.
+   She is on the list only after her own tap from her inbox. The words are Luis's (2026-12-30). */
+function clubBlock(a, data, ask) {
+  const author = data.authors[a.author] || { name: a.author }, first = esc(String(author.name || 'Luis').split(' ')[0]);
+  return '<section class="g-club" id="club" aria-labelledby="g-club-title"><div class="g-club-card">' +
+    '<p class="g-club-eyebrow">By Medspa Milestone</p><h2 id="g-club-title">The Future Founders Club</h2>' +
+    '<p class="g-club-text">For the woman who knows she wants something of her own, even if she hasn’t figured out how to get there yet.</p>' +
+    '<form class="g-club-form" id="club-form" novalidate data-sitekey="' + esc(ask.siteKey) + '">' +
+    '<label class="g-club-label" for="club-email">Your email</label><input id="club-email" name="email" type="email" placeholder="Your email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" required>' +
+    '<div class="g-qb-trap" aria-hidden="true"><label for="club-note2">Leave this empty</label><input id="club-note2" name="note2" type="text" tabindex="-1" autocomplete="off"></div>' +
+    '<div class="g-qb-check" id="club-check"></div>' +
+    '<button class="g-club-btn" type="submit">Join the Club <span aria-hidden="true">→</span></button>' +
+    '<p class="g-qb-status g-club-status" id="club-status" role="status"></p>' +
+    '<p class="g-club-fine">' + first + '’s new guides by email. Unsubscribe any time. <a href="/privacy">Privacy</a></p></form>' +
+    '<div class="g-club-done" id="club-done" hidden tabindex="-1"><h3>One more step.</h3><p>Tap the link we just emailed you. Then you are in.</p><p class="g-club-fine">No email? Look in your spam folder. The link works for 7 days.</p></div>' +
+    '</div></section>\n';
+}
+
+/* The page an email link opens: /guides/question#c=TOKEN (a reader confirms), #j=TOKEN (she joins the Club) or #r=TOKEN (Luis answers).
    The token sits after the #, so it is never sent in a page request. Nothing changes until a button is tapped.
    No visitor counting on this page. public/guides-ask.js fills it in. */
 export function questionPage() {
@@ -179,7 +204,7 @@ export function questionPage() {
     '<p class="g-qp-eyebrow" id="qp-eyebrow">Ask Luis</p><h1 id="qp-title" tabindex="-1">One moment.</h1><p class="g-qp-text" id="qp-text"></p>' +
     '<div id="qp-confirm" hidden><button class="g-qb-btn" id="qp-yes" type="button">Yes, send it to Luis</button></div>' +
     '<div id="qp-review" hidden><blockquote class="g-qp-quote" id="qr-question"></blockquote>' +
-    '<dl class="g-qp-facts"><div><dt>Guide</dt><dd id="qr-guide"></dd></div><div><dt>Email</dt><dd id="qr-email"></dd></div><div><dt>Founders Club</dt><dd id="qr-join"></dd></div></dl>' +
+    '<dl class="g-qp-facts"><div id="qr-starter-row" hidden><dt>You asked</dt><dd id="qr-starter"></dd></div><div><dt>Guide</dt><dd id="qr-guide"></dd></div><div><dt>Email</dt><dd id="qr-email"></dd></div><div><dt>Founders Club</dt><dd id="qr-join"></dd></div></dl>' +
     '<label for="qr-answer">Your answer</label><textarea id="qr-answer" rows="6" maxlength="1500"></textarea>' +
     '<p class="g-qb-fine" id="qr-note">Your answer shows on the guide with their first name. They get it by email too.</p>' +
     '<button class="g-qb-btn" id="qr-post" type="button">Post my answer</button><button class="g-qp-quiet" id="qr-hide" type="button">Don’t show this question</button></div>' +

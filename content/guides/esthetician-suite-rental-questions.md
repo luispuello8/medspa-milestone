@@ -35,6 +35,7 @@
   "socialImage": null,
   "cardImage": null,
   "demo": "suite-compare",
+  "ask": "Have you toured a suite yet, or are you still looking?",
   "cta": { "src": "guide-suite-rental", "line": "One decision down. What about the rest?" },
   "related": [],
   "previousSlugs": [],

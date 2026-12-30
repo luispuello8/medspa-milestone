@@ -35,6 +35,7 @@
   "socialImage": null,
   "cardImage": null,
   "demo": "lease-exit",
+  "ask": "Have you signed a lease yet, or are you still looking?",
   "cta": { "src": "guide-lease-exit", "line": "Ask the big questions before you sign." },
   "related": ["esthetician-suite-rental-questions", "how-many-facials-to-cover-suite-rent"],
   "previousSlugs": [],

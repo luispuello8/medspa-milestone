@@ -35,6 +35,7 @@
   "socialImage": null,
   "cardImage": null,
   "demo": "facial-basket",
+  "ask": "Which two facials would you offer first?",
   "cta": { "src": "guide-circadia-face-reality", "line": "One decision down. What about the rest of opening?" },
   "related": ["face-reality-certification-cost", "professional-skincare-lines-no-minimum-order"],
   "previousSlugs": [],

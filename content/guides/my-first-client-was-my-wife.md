@@ -35,6 +35,7 @@
   "socialImage": null,
   "cardImage": null,
   "demo": null,
+  "ask": "What are you talking about at home right now?",
   "cta": { "src": "guide-first-client", "line": "" },
   "next": null,
   "related": ["why-i-built-medspa-milestone"],

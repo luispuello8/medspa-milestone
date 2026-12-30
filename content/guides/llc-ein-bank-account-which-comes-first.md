@@ -35,6 +35,7 @@
   "socialImage": null,
   "cardImage": null,
   "demo": null,
+  "ask": "Which step are you on right now?",
   "cta": { "src": "guide-paperwork-order", "line": "You don't have to open today. You can do something for it today." },
   "related": ["start-before-you-have-a-suite", "esthetician-suite-rental-questions"],
   "previousSlugs": [],

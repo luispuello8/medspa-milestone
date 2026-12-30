@@ -35,6 +35,7 @@
   "socialImage": null,
   "cardImage": null,
   "demo": "app-steps",
+  "ask": "What do you wish someone had told you before you started?",
   "cta": { "src": "guide-founder-story", "line": "You don't have to stay a dreamer." },
   "related": ["esthetician-suite-rental-questions"],
   "previousSlugs": [],

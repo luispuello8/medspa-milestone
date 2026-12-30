@@ -35,6 +35,7 @@
   "socialImage": null,
   "cardImage": null,
   "demo": null,
+  "ask": "How many hours a week can you really give this?",
   "cta": { "src": "guide-working-9-to-5", "line": "You don't have to open today. You can do something for it today." },
   "related": ["can-you-open-a-facial-suite-with-5000", "start-before-you-have-a-suite"],
   "previousSlugs": [],

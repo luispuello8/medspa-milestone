@@ -6677,3 +6677,27 @@ Not copied: films for 011 to 013 (on hold, not reviewed), the 90-day program and
 Checks on this branch: `node --test` 1,224 of 1,224; `guides:check` (13 guides, 13 live); the film walk on ten guides at 375 and 1280 px (200 checks); the blog walk on the six newest at 320, 375 and 1280 px.
 
 **Not checked by me:** playback on a real iPhone.
+
+## Build 357 · Claude: "Luis asks" and the Future Founders Club invitation (test only)
+
+Luis said "Invitatio yes" on 2026-12-30 to the conversation starter and the Club invitation. Both sit at the end of every guide, in this order: the words, the question box, the invitation, the sources.
+
+**Luis asks.** A guide's front matter can carry `"ask"`: one short question for the reader, 90 letters at most, ending in a question mark (`guides:check` enforces it and it is in the em dash check). With it, the box opens with the eyebrow "Luis asks", the question as its heading, and "Tell me below, or ask me your own question. I read every one." Without it, the Build 351 words stay.
+- What she sends may now be an answer, not a question. So the link page, the three emails and the reader list say "wrote" when her words do not end in a question mark, and "asked" when they do. The FAQ search data only takes entries that end in a question mark.
+- Luis's review page shows the starter she was answering ("You asked").
+- For ChatGPT: all 13 starters are my first pass. 004's ("What rent are you looking at?") is the one from the picture Luis approved. Change any of them in the guide's front matter; nothing else needs touching.
+
+**The Club invitation.** A plum card under the box with the words Luis sent: "The Future Founders Club", "By Medspa Milestone", "For the woman who knows she wants something of her own, even if she hasn't figured out how to get there yet.", and the button "Join the Club". One field: her email. The fine print is mine: "Luis's new guides by email. Unsubscribe any time."
+- `POST /api/guide-questions/join {slug, email, token, website, src}`. No new table, column or migration: a join is a `guide_questions` row with an empty name and an empty question and `list_consent 1`. Human check action `club_join`, the same hidden field, 8 tries an hour per address, one email a minute per email.
+- She gets one email with `/guides/question#j=TOKEN`. Her tap goes through the same `/confirm` and sets `status='confirmed'` and `consent_at`. Nothing goes to Luis. An unconfirmed join adds nobody. Every email keeps the existing unsubscribe link.
+- The card shows only where the question box shows (`asking()`), so on the website it stays asleep with the box until the three keys exist.
+- Events: `guide_club_start`, `guide_club_sent` (in `docs/marketing/analytics.md`). No email or free text goes to analytics.
+- `public/privacy.html` has one new sentence about joining with only an email.
+
+**Owed, mine:** nothing emails the Club yet, and there is no member list for Luis. The timed clean-up of never-confirmed rows (owed since Build 351) now covers never-confirmed joins too.
+
+**Tests.** New `tests/club-invite-357.test.mjs` (10) and browser walk `tests/browser/club-357.cjs` (35 checks: join, email, link, "You are in.", second tap, bad link, 320 and 1280 px, keyboard). The Build 351 walk and its mock human check now know both actions; its order check now reads words, box, invitation, sources.
+
+**Checks.** `node --test` 1,350 of 1,350. Club walk 35 checks. Question walk 59 checks. Both on a local server with a mock human check and a mock mail sender.
+
+**Not checked by me:** a real email arriving, and the real human check, for a join.

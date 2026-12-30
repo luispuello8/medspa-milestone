@@ -298,6 +298,8 @@ export function checkArticle(a, lib) {
   if (a.pillar && !(lib.pillars || {})[a.pillar]) err('record', 'Pillar "' + a.pillar + '" is not in content/guides/pillars.json.');
   if (a.next && (a.next === a.slug || !lib.articles.some(x => x.slug === a.next))) err('links', 'next "' + a.next + '" is not another guide.');
   if (pillar.end === 'question' && !/\?$/.test(String((a.cta && a.cta.line) || '').trim())) err('conversion', 'A post in "' + pillar.name + '" ends with one question. Put it in cta.line.');
+  // Build 357: "ask" is the one question from Luis that opens the box at the end of the guide. A guide may go without one.
+  if (a.ask != null && (typeof a.ask !== 'string' || !/\?$/.test(a.ask.trim()) || a.ask.trim().length > 90)) err('conversion', '"ask" is one short question for the reader: 90 letters at most, ending in a question mark.');
   if (a.author && !lib.authors[a.author]) err('record', 'Author "' + a.author + '" is not in content/guides/authors.json.');
   if (a.reviewer && !lib.authors[a.reviewer]) err('record', 'Reviewer "' + a.reviewer + '" is not in content/guides/authors.json.');
   // Search fields
@@ -310,7 +312,7 @@ export function checkArticle(a, lib) {
   if (lib.articles.filter(x => x.id === a.id).length > 1) err('record', 'Another guide uses the id "' + a.id + '".');
   for (const old of a.previousSlugs || []) if (lib.articles.some(x => x.slug === old)) err('record', 'previousSlugs "' + old + '" is the slug of a live guide.');
   // Copy
-  const copy = JSON.stringify([a.headline, a.seoTitle, a.description, a.dek, a.kicker, a.body, a.cta]);
+  const copy = JSON.stringify([a.headline, a.seoTitle, a.description, a.dek, a.kicker, a.body, a.cta, a.ask]);
   if (EM.test(copy)) err('copy', 'An em dash is in the copy. Use a comma, a period or "to".');
   // Sources
   const sources = a.sources || [];

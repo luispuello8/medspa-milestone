@@ -16,6 +16,34 @@
   },
   "builds": [
     {
+      "build": 357,
+      "date": "2026-12-30",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Luis asks, and the Future Founders Club invitation",
+      "review": "founder",
+      "whatsNew": [
+        "Every post now ends with one question from Luis, like “What rent are you looking at?”. She can answer it, or ask her own.",
+        "Under the question box there is an invitation to The Future Founders Club. She types her email and taps “Join the Club”.",
+        "She gets one email with one link. She is in only after she taps it.",
+        "The privacy page says how joining with only an email works."
+      ],
+      "known": [
+        "The question box and the invitation show on the test site. On the website they show only after three keys are typed into Cloudflare.",
+        "Nothing emails the Club yet. A new guide does not send itself.",
+        "There is no list of Club members for Luis to look at yet.",
+        "The 13 questions are a first pass. ChatGPT can change the words.",
+        "Five research records were due for a new check on December 29. The older workspace hides them until they are checked again."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/guides and open any post. Scroll to the end.",
+        "Read the “Luis asks” question. Does it sound like you?",
+        "Type your email in the plum card and tap “Join the Club”. Then tap the link in the email."
+      ]
+    },
+    {
       "build": 356,
       "date": "2026-12-30",
       "by": "Claude",
