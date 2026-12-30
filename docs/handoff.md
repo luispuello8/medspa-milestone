@@ -6718,3 +6718,13 @@ Not copied: films for 011 to 013 (on hold, not reviewed), the 90-day program and
 Checks on this branch: `node --test` 1,234 of 1,234; `guides:check` (13 guides, 13 live); the Club walk (35 checks) and the question walk (59 checks) on a local server with a mock human check and a mock mail sender; the film walk on ten guides (200 checks) and the blog walk on the six newest at 320, 375 and 1280 px, with the box asleep as it is on the website today.
 
 **Not checked by me:** a real email arriving, and the real human check. Both wait on the three keys.
+
+## Website · 2026-12-30 · Claude: the question box and the Club card are awake
+
+Luis typed the last three keys into the website Worker as Secrets on 2026-12-30: `ASK_SITE_KEY`, `TURNSTILE_SECRET`, `RESEND_API_KEY`. No code changed and nothing was deployed by me.
+
+- Every guide on medspamilestone.com now shows "Luis asks" and The Future Founders Club card.
+- `TURNSTILE_SITE_KEY` is still empty, so plans, the Mini Plan and purchases stay closed. Checked live: plan status says not available, the Mini Plan answers 503.
+- Checked in a real browser at 375 px: both forms draw, the human check loads for both with no error, no sideways scroll, no script errors. `/api/guide-questions/join` answers 400 to a bad email and 403 without a human check.
+
+**Not checked by me:** a real person passing the human check and a real email arriving. Luis is trying it on a phone.

@@ -164,6 +164,7 @@ into this list.
 
 ## Log
 
+- 2026-12-30, Claude: Luis typed the three keys for the question box into the website Worker. "Luis asks" and The Future Founders Club card now show on every guide on the website. Plans and purchases stay closed. No code changed.
 - 2026-12-30, Claude: Build 357 on test: every guide can end with one "Luis asks" question (front matter "ask"; my first-pass wording on all 13, ChatGPT may rewrite), and The Future Founders Club invitation sits under the question box (email, one link, joined after her tap; no new table). No design files touched.
 - 2026-12-30, Claude: Build 356 on test: the five films that show Ruby are in (Luis confirmed she is okay with it), so all of 001 to 010 carry a film. Posts 011, 012 and 013 are approved by Luis and open. Films for 011 to 013 stay on hold. No design files touched.
 - 2026-12-30, Claude: Build 355 on test: guide films are answered in pieces for iPhones (`server/media-range.mjs` and `run_worker_first` in the website and test wrangler files). A film belongs at `public/videos/guides/<slug>.mp4`. No design files touched.
