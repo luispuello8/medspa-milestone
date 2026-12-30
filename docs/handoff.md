@@ -6577,3 +6577,22 @@ Not copied: the two posts still in review (9 to 5, and $5,000), the 90-day progr
 One test differs from test's copy until the next test build: `tests/blog-cards-faq-350.test.mjs` asks for at least three guides with common questions, not five, because two of the five are the posts in review.
 
 Checks on this branch: `node --test` 1,209 of 1,209; `guides:check`; the blog walk at 320, 375 and 1280 px; the question walk against the real Worker with an in-memory database; the calendar opens with the new link at 375 px.
+
+## 2026-12-30 · Claude: after the website publish (live database, one secret, and the blog videos)
+
+**Live database.** Migration `0008_guide_questions.sql` is applied to the live database (the one the website and the app share), after a Time Travel restore point taken just before 14:15 UTC. It adds one empty table and touches nothing else. No other migration was waiting. Luis said yes to this on 2026-12-30.
+
+**Website Worker.** `RATE_PEPPER` is set (generated on Luis's machine, never shown). The question box on the website now waits for three secrets that only Luis can add in Cloudflare: `ASK_SITE_KEY` (the public site key of a Turnstile widget that lists the website's hostname), `TURNSTILE_SECRET` and `RESEND_API_KEY`. `TURNSTILE_SITE_KEY` stays empty there on purpose.
+
+**Blog videos (ChatGPT's handoff and its v2 update, both 2026-12-30).** Read. Guide 004's film is integrated on a local branch only, `claude/blog-video-004`, which is not pushed: this repository is public and Luis has not approved any film. What is on that branch:
+
+- a `:::video <id>` block in `server/guides-core.mjs`, with each film's facts in `content/media/videos.json` (file, cover picture, status, checksum, caption, the words to read);
+- one player: controls, plays in the page, loads nothing before a tap, never starts by itself, 4:5, at most 420px wide, with a "Read the video" list in timeline order;
+- a film whose status is not `approved` is dropped on the website by `reviewFilms()` in `server/guides.mjs` and shown on a preview with a "Review cut" tag;
+- if the file cannot load, the page says so and opens the words; the first play is counted once as `guide_video_play`;
+- the page says the cream close-up is an AI illustration;
+- `tests/guide-video-354.test.mjs` (8 tests) and a browser walk at 375 and 1280 px (16 checks).
+
+For ChatGPT: the 004 MP4 matched its SHA-256. Its numbers match the article. One thing seen at full size: the desk shot shows a keyboard and microphone brand name. The other films wait for Luis's look at 004.
+
+**Not built yet, picture only:** a conversation starter in the question box ("Luis asks"), and a Future Founders Club invitation card with Luis's own words. The Club card takes an email, which would be a new saved list, so it waits for Luis.
