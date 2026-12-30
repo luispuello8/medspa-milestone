@@ -71,7 +71,9 @@ export function build({ today = new Date().toISOString().slice(0, 10), now = Dat
       const r = rendered[a.slug];
       const social = existsSync(at('public', 'images', 'guides', 'social', a.slug + '.jpg')) ? 'images/guides/social/' + a.slug + '.jpg' : null;
       const { body, file, keywords, searchIntent, ...rest } = a;
-      return { ...rest, html: r.html, toc: r.toc, cites: r.cites, figures: r.figures, words: r.words, minutes: minutes(r.words), faq: faqOf(body), social, qa: qa[a.slug] || null };
+      return { ...rest, html: r.html, toc: r.toc, cites: r.cites, figures: r.figures, words: r.words, minutes: minutes(r.words), faq: faqOf(body), social, qa: qa[a.slug] || null,
+        // Build 354: what the page needs to describe an approved film to search engines.
+        films: r.videos.map(id => { const v = videos[id]; return { id, title: v.title, caption: v.caption, file: v.file, poster: v.poster, seconds: v.seconds, status: v.status, published: v.published || null }; }) };
     }),
     links,
     report: Object.fromEntries(Object.entries(report).map(([k, v]) => [k, v]))

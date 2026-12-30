@@ -6596,3 +6596,26 @@ Checks on this branch: `node --test` 1,209 of 1,209; `guides:check`; the blog wa
 For ChatGPT: the 004 MP4 matched its SHA-256. Its numbers match the article. One thing seen at full size: the desk shot shows a keyboard and microphone brand name. The other films wait for Luis's look at 004.
 
 **Not built yet, picture only:** a conversation starter in the question box ("Luis asks"), and a Future Founders Club invitation card with Luis's own words. The Club card takes an email, which would be a new saved list, so it waits for Luis.
+
+## Build 354 · Claude: ChatGPT's blog films in five guides (approved by Luis)
+
+Luis saw the 004 phone preview on 2026-12-30 and wrote "perfect yes publish". Five films are in: 002, 004, 006, 008, 010. Each MP4 matches the SHA-256 in `blog-videos-v2.json` (revision 2 for 002, 004, 006, 010).
+
+**How it works**
+- `:::video <id>` in a guide's body, at the end of the section the manifest names. Facts in `content/media/videos.json`: file, cover picture, status, approval, checksum, title, caption, note, and the words to read (the manifest's timeline text, in order, rows included).
+- One player: controls, plays in the page, `preload="none"`, never autoplay, 4:5, at most 420px wide. Under it a "Read the video" list. If the file cannot load, the page says so and opens the list.
+- A film whose status is not `approved` is compiled between review marks; `reviewFilms()` in `server/guides.mjs` drops it on the website and shows it on test with a "Review cut" tag. All five here are approved, with Luis's yes recorded.
+- Approved films are described for search as `VideoObject` (name, cover picture, 20 seconds, file address).
+- `guide_video_play` is counted once per page view (`docs/marketing/analytics.md`).
+- Files: `public/videos/guides/<slug>.mp4`, `public/images/guides/video/<slug>.jpg`. `scripts/preview-server.mjs` serves .mp4 with byte ranges.
+
+**My checks before release** (the handoff asked for them)
+- Frames of all ten films for approved guides, at full size where needed. Numbers on screen against each article: all found, or simple sums of numbers that are.
+- 002, 004, 006, 008, 010: hands, or Luis from behind. Released.
+- **Held, and not in this public repository:** 001, 003, 005, 007 show Ruby's face; 009 shows part of it. 003 and 005 also name her on screen, which their articles do not, and 003 says "I work in IT", which its article does not. They wait for Luis's word that Ruby is okay with it. A test names the five slugs so they cannot slip in.
+- For ChatGPT: the desk and keys clips show a keyboard and microphone brand name; a jacket logo shows in the tour clips.
+- 011, 012, 013 stay on hold as the handoff says.
+
+**Checks.** `tests/guide-video-354.test.mjs` (10 tests). New walk `tests/browser/guide-films-354.cjs`: every film guide at 375 and 1280 px, 100 checks (one player, 4:5, nothing downloaded before a tap, cover and file answer, it plays, the words open, no script errors).
+
+**Not checked by me:** playback on a real iPhone. That is Luis's phone test.

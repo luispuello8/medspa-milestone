@@ -181,6 +181,9 @@ You can place a small order and still pay more than you expected. Here's where i
 - **Retail rules.** FACTORFIVE lets you buy one backbar item, while its retail items start at three units[^factorfive].
 - **Paperwork.** A FACTORFIVE wholesale account asks for a business license, a resale certificate and an active professional license[^factorfive]. If yours aren't ready, your order isn't either.
 
+:::video film-002
+:::
+
 ## Before you choose your line, build your menu
 
 You can compare products all night and still come back to the same question. What are you actually going to offer?

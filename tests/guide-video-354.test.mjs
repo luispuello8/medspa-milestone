@@ -64,14 +64,34 @@ test('the rent film sits at the end of the math section, once', () => {
   assert.ok(md.indexOf(':::ember') < i, 'after the note that closes the section');
 });
 
-test('the website never shows a film in review; a preview does', async () => {
-  const live = await page(SITE), preview = await page('https://test.medspamilestone.com');
+test('an approved film is on the website with its search data, and nothing says review', async () => {
+  const live = await page(SITE);
   assert.equal(live.status, 200);
-  assert.equal(VIDEOS['film-004'].status, 'review', 'Luis has not approved this film');
-  assert.doesNotMatch(live.html, /g-video|\.mp4|Read the video/);
-  assert.equal(preview.html.split('<figure class="g-video').length - 1, 1);
-  assert.match(preview.html, /Read the video/);
-  assert.match(live.html, /Find your rent on this table/);
+  assert.equal(VIDEOS['film-004'].status, 'approved');
+  assert.deepEqual(VIDEOS['film-004'].approval, { by: 'Luis', date: '2026-12-30' });
+  assert.equal(live.html.split('<figure class="g-video').length - 1, 1);
+  assert.doesNotMatch(live.html, /Review cut|g-video-review|is-review/);
+  const graphs = [...live.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(x => JSON.parse(x[1])['@graph'] || []);
+  const film = graphs.find(n => n['@type'] === 'VideoObject');
+  assert.ok(film, 'the film is described for search');
+  assert.equal(film.contentUrl, SITE + '/' + VIDEOS['film-004'].file);
+  assert.equal(film.duration, 'PT20S');
+  assert.match(film.uploadDate, /^2026-12-30T/);
+  assert.ok(film.thumbnailUrl[0].startsWith(SITE + '/images/guides/video/'));
+});
+
+test('five guides carry a film, one each, and each film names its own guide', () => {
+  const withFilm = GUIDES.articles.filter(a => (a.films || []).length);
+  assert.deepEqual(withFilm.map(a => a.number).sort((x, y) => x - y), [2, 4, 6, 8, 10]);
+  for (const a of withFilm) { assert.equal(a.films.length, 1); assert.equal(VIDEOS[a.films[0].id].guide, a.slug); }
+});
+
+/* Luis's decision is still owed here: these films show Ruby, so they are not in this public repository at all. */
+test('the films that show Ruby are not here until Luis confirms she is okay with it', () => {
+  for (const slug of ['esthetician-suite-rental-questions', 'why-i-built-medspa-milestone', 'cost-to-leave-salon-suite-lease-early', 'circadia-vs-face-reality', 'llc-ein-bank-account-which-comes-first']) {
+    assert.ok(!existsSync(at('public/videos/guides/' + slug + '.mp4')), slug);
+    assert.doesNotMatch(read('content/guides/' + slug + '.md'), /:::video/);
+  }
 });
 
 test('every film on file is whole: its bytes, its picture, its words, its status', () => {

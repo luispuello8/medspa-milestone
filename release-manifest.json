@@ -16,6 +16,37 @@
   },
   "builds": [
     {
+      "build": 354,
+      "date": "2026-12-30",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "A 20-second video inside five posts",
+      "review": "founder",
+      "whatsNew": [
+        "Five posts now have a short video in the middle: no minimum order, suite rent, Face Reality cost, start before you have a suite, and your first menu.",
+        "The video never plays by itself. She taps play. It stays small on a phone, so the post still reads like a post.",
+        "“Read the video” under each one shows every word on screen, for anyone who cannot or does not want to play it.",
+        "Where a close-up was made by AI, the page says so.",
+        "Google can now see each video (name, length, cover picture)."
+      ],
+      "known": [
+        "Five more videos are ready but not added: they show Ruby. They wait for your word that she is okay with it.",
+        "The videos have sound effects only. There is no voice yet.",
+        "The desk shot shows a keyboard and microphone brand name.",
+        "The question box shows on the website only after three keys are typed into Cloudflare.",
+        "The two new posts (9 to 5, and $5,000) are still waiting for your yes. They are not live.",
+        "Five research records were due for a new check on December 29. The older workspace hides them until they are checked again."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/guides and tap “How Many Facials Does It Take to Cover Your Suite Rent?”.",
+        "Scroll to the video after the rent math. Tap play. Turn the sound on and off.",
+        "Tap “Read the video”. Every line on screen is there.",
+        "Open the other four posts and play each video once."
+      ]
+    },
+    {
       "build": 353,
       "date": "2026-12-30",
       "by": "Claude",

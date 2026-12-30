@@ -126,6 +126,9 @@ Three things to know about that code[^fr-offer].
 - **It has a clock.** You get 30 days from the day you pass.
 - **It covers most professional products, not all.** Ask which ones are left out before you build your order.
 
+:::video film-006
+:::
+
 ## If you miss the 30 days
 
 Then the training cost you the full $800, and you still have no product.
