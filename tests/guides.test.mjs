@@ -9,12 +9,14 @@ import { handleGuides } from '../server/guides.mjs';
 import { build } from '../scripts/guides.mjs';
 
 const require = createRequire(import.meta.url);
+// Build 356: Blog 001 carries a film, so its body needs the films on file to render.
+const videos = JSON.parse(readFileSync(new URL('../content/media/videos.json', import.meta.url), 'utf8'));
 const FILE = 'content/guides/esthetician-suite-rental-questions.md';
 // On its own in these tests, so its links to other guides (Build 291) are taken out. build() checks the real links.
 const blog = () => { const a = parseArticle(readFileSync(new URL('../' + FILE, import.meta.url), 'utf8'), FILE); return { ...a, body: a.body.replace(/\[([^\]]+)\]\(guide:[^)]+\)/g, '$1') }; };
 const lib = (articles, extra = {}) => {
   const media = JSON.parse(readFileSync(new URL('../content/media/manifest.json', import.meta.url), 'utf8'));
-  const rendered = Object.fromEntries(articles.map(a => [a.slug, renderBody(a, { media, demos })]));
+  const rendered = Object.fromEntries(articles.map(a => [a.slug, renderBody(a, { media, demos, videos })]));
   return { articles, topics: { 'your-space': { name: 'Suites and leases' } }, pillars: { 'how-to': { name: 'How-to', end: 'plan' } }, authors: { 'luis-puello': { name: 'Luis Puello' } }, media, rendered, today: '2026-12-10', fileOk: () => true, localOk: () => true, ...extra };
 };
 // Build 280: the real guide is approved and live. These put it back in review, with one source unchecked, to test the gate.
@@ -24,7 +26,7 @@ const approve = a => ({ ...a, status: 'approved', approval: { by: 'Luis Puello',
 test('Blog 001 parses and renders with its sections, citations and demos', () => {
   const a = blog();
   assert.equal(a.error, undefined);
-  const r = renderBody(a, { media: {}, demos });
+  const r = renderBody(a, { media: {}, demos, videos });
   assert.deepEqual(r.problems, []);
   assert.deepEqual(r.toc.map(t => t.id), ['why-i-care-about-this', 'the-15-questions', 'the-cheaper-suite-might-actually-cost-you-more', 'compare-your-own-suites', 'your-suite-tour-checklist', 'okay-you-ve-found-your-suite-now-what']);
   assert.equal((r.html.match(/class="g-q"/g) || []).length, 15, 'fifteen numbered questions');
@@ -135,7 +137,7 @@ test('an approved guide goes live at its publish time with full search tags', as
   assert.equal((html.match(/<h1>/g) || []).length, 1);
   const ld = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
   const types = ld['@graph'].map(n => n['@type']);
-  assert.deepEqual(types, ['Organization', 'WebSite', 'Article', 'BreadcrumbList']);
+  assert.deepEqual(types, ['Organization', 'WebSite', 'Article', 'BreadcrumbList', 'VideoObject'], 'Build 356: this guide has a film');
   const art = ld['@graph'][2];
   assert.equal(art.headline, '15 Questions to Ask Before Renting an Esthetician Suite');
   assert.equal(art.author.name, 'Luis Puello');

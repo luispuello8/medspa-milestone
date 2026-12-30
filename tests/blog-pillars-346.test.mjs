@@ -10,6 +10,7 @@ import { handleGuides } from '../server/guides.mjs';
 import { build } from '../scripts/guides.mjs';
 
 const KINDS = ['transformation', 'sacrifice', 'real-life', 'how-to', 'money'];
+// Named DRAFT from when it was one (Build 346). Luis approved it on 2026-12-30 (Build 356).
 const DRAFT = 'my-first-client-was-my-wife';
 const find = slug => GUIDES.articles.find(a => a.slug === slug);
 const live = GUIDES.articles.filter(a => a.status === 'approved');
@@ -27,7 +28,7 @@ test('there are five kinds, in Luis’s order, and every guide names one of them
   assert.deepEqual(KINDS.map(id => GUIDES.pillars[id].end), ['call', 'question', 'call', 'plan', 'plan']);
   for (const a of GUIDES.articles) assert.ok(GUIDES.pillars[a.pillar], a.slug + ' names a kind');
   const count = id => live.filter(a => a.pillar === id).length;
-  assert.deepEqual(KINDS.map(count), [0, 0, 1, 6, 3], 'the ten live guides: one Real life, six How-to, three Money');
+  assert.deepEqual(KINDS.map(count), [0, 0, 2, 7, 4], 'the thirteen live guides: two Real life, seven How-to, four Money');
 });
 
 test('the gate: a guide with no kind, or one we do not have, cannot publish', () => {
@@ -131,7 +132,7 @@ test('the library sorts every live guide onto one shelf, and says so when a shel
   assert.match(shelf, /<h2 id="g-pillars-title">Five kinds of guides<\/h2><p>The dream, the truth about it, and what to do next\.<\/p>/);
   const doors = [...shelf.matchAll(/<li class="g-pillar g-door( is-empty)?" id="pillar-([a-z-]+)">([\s\S]*?)(?=<li class="g-pillar|$)/g)];
   assert.deepEqual(doors.map(d => d[2]), KINDS);
-  assert.deepEqual(doors.map(d => (d[3].match(/data-place="library-pillar"/g) || []).length), [0, 0, 1, 6, 3]);
+  assert.deepEqual(doors.map(d => (d[3].match(/data-place="library-pillar"/g) || []).length), [0, 0, 2, 7, 4]);
   assert.deepEqual(doors.filter(d => d[1]).map(d => d[3].match(/<p class="g-door-soon">([^<]+)<\/p>/)[1]), ['First story on the way', 'First story on the way']);
   for (const a of live) assert.equal(shelf.split('data-rel-guide="' + a.slug + '"').length - 1, 1, a.slug + ' sits on one shelf');
   // The shelves come before the picture cards, and the eight topics are still at the foot of the page.
@@ -143,27 +144,26 @@ test('the library sorts every live guide onto one shelf, and says so when a shel
   assert.ok(!indexPage([howTo], GUIDES, {}).includes('class="g-topics"'));
 });
 
-test('the first Real life story is a draft: it shows in a preview on the test site and nowhere on the website', async () => {
-  const draft = find(DRAFT);
-  assert.equal(draft.status, 'draft');
-  assert.equal(draft.approval, null);
-  assert.equal(draft.pillar, 'real-life');
-  assert.ok(!isLive(draft, Date.parse('2027-06-01T12:00:00-05:00')), 'a date alone never opens it: it needs Luis’s approval');
-  assert.equal((await get('/guides/' + DRAFT, site)).status, 404);
-  assert.equal((await get('/guides/' + DRAFT + '?preview=1', site)).status, 404, 'the website has no preview');
-  assert.ok(!(await (await get('/guides', site)).text()).includes(DRAFT));
-  assert.ok(!(await (await get('/sitemap.xml', site)).text()).includes(DRAFT));
-  assert.equal((await get('/guides/' + DRAFT, testSite)).status, 404, 'on the test site it needs ?preview=1');
-  const r = await get('/guides/' + DRAFT + '?preview=1', testSite);
+test('the first Real life story: approved by Luis, and open on the website from its publish time', async () => {
+  const first = find(DRAFT), open = Date.parse(first.publishAt);
+  assert.equal(first.status, 'approved');
+  assert.deepEqual(first.approval, { by: 'Luis Puello', date: '2026-12-30' });
+  assert.equal(first.pillar, 'real-life');
+  assert.ok(!isLive(first, open - 60000)); assert.ok(isLive(first, open));
+  const at = (path, when) => handleGuides(new Request('https://x.test' + path), site, new URL('https://x.test' + path), GUIDES, when);
+  assert.equal((await at('/guides/' + DRAFT, open - 60000)).status, 404, 'not before its time');
+  const r = await at('/guides/' + DRAFT, open);
   assert.equal(r.status, 200);
   const html = await r.text();
-  assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
-  assert.match(html, /<p class="g-kicker"><a href="\/guides\?preview=1#pillar-real-life">.*?Real life<\/a> · Before You&#39;re Ready<\/p>/);
+  assert.match(html, /<meta name="robots" content="index, follow, max-image-preview:large">/);
+  assert.match(html, /<p class="g-kicker"><a href="\/guides#pillar-real-life">.*?Real life<\/a> · Before You&#39;re Ready<\/p>/);
   assert.match(html, /<article class="g-article is-plain" data-guide="my-first-client-was-my-wife"/, 'no headings: the words sit in the middle');
   assert.match(html, /<div class="g-layout"><div class="g-body">/, 'and there is no list of headings');
   assert.match(articlePage(howTo, GUIDES, {}), /<article class="g-article" data-guide=/, 'a guide with headings keeps its list at the side');
   assert.ok(!html.includes('class="g-toc"'));
   assert.ok(!final(html).includes('$89'));
+  assert.ok((await (await at('/guides', open)).text()).includes(DRAFT), 'it is on the blog page');
+  assert.ok((await (await at('/sitemap.xml', open)).text()).includes(DRAFT), 'and in the sitemap');
 });
 
 test('no long dash in what she reads, on any of the new pieces', () => {

@@ -61,6 +61,9 @@ There were questions we could have asked earlier. Those questions are in Medspa 
 
 When you look at a suite, I want you to stop and say, "Oh, I didn't even think about that." I'd rather you say it before you sign the lease than after.
 
+:::video film-003
+:::
+
 ## You might already know how
 
 A lot of people know how to do these things. Sometimes you just need someone to hold you accountable.

@@ -164,6 +164,7 @@ into this list.
 
 ## Log
 
+- 2026-12-30, Claude: website publish: films 001, 003, 005, 007, 009 (Luis confirmed Ruby is okay with it) and posts 011, 012, 013 (approved by Luis), copied by file from test Build 356. The website now has 13 posts and ten films.
 - 2026-12-30, Claude: website publish: ChatGPT's films in five guides (002, 004, 006, 008, 010), copied by file from test Builds 354 and 355. Films are answered in pieces for iPhones. The five films that show Ruby are held and are not in the repository.
 - 2026-12-30, Claude: website publish: new Calendly link on `public/luis.html`; the question box code from test Builds 351 to 353 and Build 350's share pictures and FAQ data, copied by file. The box stays hidden on the website until its Worker has the four secrets named in the handoff. The posts in review were not copied.
 - 2026-12-14, Claude: Build 280. The founder approved the first guide and said to publish it and the landing page to the website ("just publish both of them"), so the earlier hold on the website is over. The guide is `approved`, live from 3:45 PM Eastern. Question 4 lost its unchecked Massachusetts sentence and the `ma-salon-license` source (ChatGPT: bring it back once confirmed by hand). No code change; app same as 279.

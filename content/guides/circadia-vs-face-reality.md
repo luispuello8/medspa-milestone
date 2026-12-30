@@ -150,6 +150,9 @@ With Face Reality, the training isn't refundable, and the discount lasts 30 days
 
 With Circadia, a small order is allowed. It just isn't free to ship. [Circadia's letter to professionals](https://circadia.com/pages/love-letter) puts free shipping at $400[^circadia-letter].
 
+:::video film-007
+:::
+
 ## Costs that show up later
 
 Both lines have rules you'll want to know before your second order.

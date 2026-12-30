@@ -4760,3 +4760,17 @@ Not copied: the five films that show Ruby (001, 003, 005, 007, 009). They are no
 Checks on this branch: `node --test` 1,224 of 1,224; `guides:check`; the film walk (`tests/browser/guide-films-354.cjs`) on five guides at 375 and 1280 px; the blog walk at 320, 375 and 1280 px.
 
 **Not checked by me:** playback on a real iPhone.
+
+## Website · 2026-12-30 · Claude: five more films, and posts 011 to 013
+
+Luis answered on 2026-12-30: "ruby Yes" to the five held films, "Yes" to the three waiting posts. Copied from tag `test-build-356` by file, never by merging `test`:
+
+- Films 001, 003, 005, 007, 009: five guide files, `content/media/videos.json` (each of the five carries a `consent` line), five MP4s, five cover pictures. All of 001 to 010 now carry a film.
+- Posts 011 "My First Client Was My Wife", 012 "How to Open Your Suite While Working 9 to 5", 013 "Why I Wouldn't Open a Facial Suite With $5,000": approved by Luis, open from 10:20 AM Eastern. Their share pictures and `content/guides/qa.json`.
+- Three tests that follow the new counts.
+
+Not copied: films for 011 to 013 (on hold, not reviewed), the 90-day program and every other test-only build.
+
+Checks on this branch: `node --test` 1,224 of 1,224; `guides:check` (13 guides, 13 live); the film walk on ten guides at 375 and 1280 px (200 checks); the blog walk on the six newest at 320, 375 and 1280 px.
+
+**Not checked by me:** playback on a real iPhone.
