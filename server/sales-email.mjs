@@ -99,14 +99,15 @@ export function renderMiniPlanEmail({ plan, startLink, unsubscribeLink, support,
 }
 
 /* Build 351: the three emails of "Ask Luis a question" on a guide. The reader's words are printed as text (shell
-   escapes every value) and are never used as a link. */
+   escapes every value) and are never used as a link.
+   Build 352: row labels are one short word. A long label wraps badly beside a long value on a phone. */
 export function renderQuestionConfirmEmail({ question, headline, confirmLink, support }) {
   const body = shell({
     preheader: 'One tap sends your question to Luis.',
     eyebrow: 'YOUR QUESTION FOR LUIS',
     heading: 'Is this your question?',
     intro: '“' + question + '”',
-    rows: [{ label: 'You asked on', value: headline }],
+    rows: [{ label: 'Guide', value: headline }],
     button: { label: 'Yes, send it to Luis', href: confirmLink },
     note: 'This step shows us you are a real person. If you did not ask this, ignore this email. Nothing is sent without your tap.',
     footer: 'You asked a question on medspamilestone.com.<br>Questions? Write to ' + esc(support) + '.'
@@ -120,7 +121,7 @@ export function renderQuestionNotifyEmail({ name, email, question, headline, joi
     eyebrow: 'A NEW QUESTION',
     heading: name + ' asked a question.',
     intro: '“' + question + '”',
-    rows: [{ label: 'Guide', value: headline }, { label: 'Email', value: email }, { label: 'The Future Founders Club', value: join ? 'Yes, asked to join' : 'No' }],
+    rows: [{ label: 'Guide', value: headline }, { label: 'Email', value: email }, { label: 'Club', value: join ? 'Yes, asked to join' : 'No' }],
     button: { label: 'Answer it', href: reviewLink },
     note: 'Your answer goes on the guide with the first name, and to their inbox. Nothing shows until you post it. Keep this email: the button is the way back to this question.',
     footer: 'This question was confirmed from the reader’s own inbox.'
@@ -134,10 +135,9 @@ export function renderQuestionAnswerEmail({ name, question, answer, headline, po
     eyebrow: 'LUIS ANSWERED',
     heading: 'Here is your answer, ' + name + '.',
     intro: answer,
-    rows: [{ label: 'You asked', value: question }, { label: 'On', value: headline }],
+    rows: [{ label: 'Question', value: question }, { label: 'Guide', value: headline }],
     button: { label: 'See it on the guide', href: postLink },
-    note: 'Want to talk it through? Book a free 15-minute call with Luis: ' + safeHref(callLink),
-    footer: 'You asked this question on medspamilestone.com. ' + (join ? 'You also asked to join The Future Founders Club. <a href="' + esc(safeHref(unsubscribeLink)) + '" style="color:#583146;">Leave the club</a>.' : 'We won’t send you anything else unless you ask.') + '<br>Questions? Write to ' + esc(support) + '.'
+    footer: 'Want to talk it through? <a href="' + esc(safeHref(callLink)) + '" style="color:#583146;">Book a free 15-minute call with Luis</a>.<br>You asked this question on medspamilestone.com. ' + (join ? 'You also asked to join The Future Founders Club. <a href="' + esc(safeHref(unsubscribeLink)) + '" style="color:#583146;">Leave the club</a>.' : 'We won’t send you anything else unless you ask.') + '<br>Questions? Write to ' + esc(support) + '.'
   });
   return { subject: 'Luis answered your question', ...body };
 }

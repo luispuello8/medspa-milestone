@@ -243,7 +243,7 @@ test('The Future Founders Club is her choice, counted from her tap, and she can 
   assert.equal(s.rows()[0].consent_at, null, 'not on the list before her tap');
   await s.api('/confirm', { token: s.token(s.sent[0], 'c') });
   assert.ok(s.rows()[0].consent_at > 0);
-  assert.match(s.sent[1].text, /The Future Founders Club: Yes, asked to join/);
+  assert.match(s.sent[1].text, /Club: Yes, asked to join/);
   await s.api('/review', { token: s.token(s.sent[1], 'r'), action: 'publish', answer: 'Welcome in.' });
   const leave = (s.sent[2].html.match(/\/unsubscribe#t=([a-f0-9]{64})/) || [])[1];
   assert.ok(leave, 'the answer email has the way out');
@@ -341,6 +341,8 @@ test('the new words follow the copy rules', () => {
   assert.doesNotMatch(words, /\b(guarantee|you must)\b/i);
   for (const m of mails) { assert.ok(m.subject && m.html && m.text); assert.match(m.html, /MEDSPA MILESTONE/); }
   assert.match(mails[2].html, /Leave the club/);
+  assert.match(mails[2].html, /<a href="https:\/\/x\.test\/luis#book"[^>]*>Book a free 15-minute call with Luis<\/a>/, 'the call is a link, not a web address in the text');
+  for (const m of mails) for (const [, label] of m.html.matchAll(/padding:11px 16px;[^"]*color:#6D5F65;">([^<]+)<\/td>/g)) assert.ok(label.length <= 9, 'a row label is one short word: ' + label);
   assert.doesNotMatch(renderQuestionAnswerEmail({ name: 'M', question: 'Q?', answer: 'A.', headline: 'H', postLink: 'https://x.test/a', callLink: 'https://x.test/b', unsubscribeLink: 'https://x.test/c', join: false, support: 's@x.test' }).html, /Leave the club/);
 });
 

@@ -6542,3 +6542,12 @@ The SBA "10 steps" page returned a different page when read, so it is not used.
 **Checks.** New `tests/guide-questions-351.test.mjs` (14 tests: the whole path with tokens read from the captured emails, every refusal, the limits, a failed email at each step, escaping, the club choice and leaving it, the box on every live guide and nowhere else, the copy rules, the migration). `node --test`: 1,321 tests, 1,321 pass. A real browser walk, `tests/browser/guide-questions-351.cjs`, runs against `tests/browser/ask-server.mjs`: the real Worker on this computer with a throwaway database, the human check and the email service replaced. It goes from the box to the answer on the guide at 375 px, then 320 and 1280 px and the keyboard: 59 checks, all pass. The blog walk (`tests/browser/guides.cjs`) passed with the box on (`MM_ASK=1` on the preview server). `guides:check` passed, `release:check` matches build 351.
 
 **Not checked by me:** a real email arriving in a real inbox, and the real Turnstile widget on a phone. That is Luis's phone test (the manifest's "to test" list).
+
+## Build 352 · Claude: the question emails on a phone
+
+After Build 351 went to test I drew the three emails at phone width. Two things read badly, both in `server/sales-email.mjs`:
+
+- Row labels such as "The Future Founders Club" and "You asked on" wrapped into a tall column beside a long value. Each label is now one short word: Guide, Email, Club, Question. A test holds labels to nine letters.
+- The answer email printed the free-call address as text. It is now a link in the footer line, "Book a free 15-minute call with Luis".
+
+Nothing else changed: the box, the pages, the saved list and the rules are Build 351's. `node --test`: 1,321 tests, 1,321 pass.
