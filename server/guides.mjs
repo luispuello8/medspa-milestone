@@ -3,10 +3,12 @@
    writes from content/guides. A guide is public only when its status is "approved", the founder's approval is
    recorded and its publishAt time has passed, so a guide approved for Monday 9:00 PM ET goes live at 9:00 PM
    with no deploy that evening. ?preview=1 shows drafts, on test only, never on the website.
-   /guides/feed.json says library: true, which tells /start and /pricing that this host has the library. */
+   /guides/feed.json says library: true, which tells /start and /pricing that this host has the library.
+   Build 351: where the Worker passes `ask` (the forms are open), a guide ends with "Ask Luis a question" and
+   /guides/question is the page an email link opens. Without it, neither exists. See server/guide-questions.mjs. */
 import { GUIDES } from './guides-data.mjs';
 import { SITE, isLive, openLinks } from './guides-core.mjs';
-import { articlePage, indexPage, editorialPage, sitemap, feed } from './guides-page.mjs';
+import { articlePage, indexPage, editorialPage, questionPage, sitemap, feed } from './guides-page.mjs';
 
 const html = (body, cache, status = 200) => new Response(body, { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': cache, 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin' } });
 const LIVE_CACHE = 'public, max-age=300';
@@ -21,7 +23,7 @@ async function notFound(req, env) {
   return html(body, NO_STORE, 404);
 }
 
-export async function handleGuides(req, env, url, data = GUIDES, now = Date.now()) {
+export async function handleGuides(req, env, url, data = GUIDES, now = Date.now(), ask = null) {
   if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Method not allowed', { status: 405, headers: { Allow: 'GET, HEAD' } });
   const path = url.pathname, production = env.PLAN_ORIGIN === SITE;
   const preview = !production && url.searchParams.get('preview') === '1';
@@ -33,6 +35,7 @@ export async function handleGuides(req, env, url, data = GUIDES, now = Date.now(
   // With no guide it says the first one is on its way, asks search engines to wait (noindex) and stays out of the sitemap.
   if (path === '/guides') return html(indexPage(shown, data, { preview }), preview ? NO_STORE : LIVE_CACHE);
   if (path === '/guides/editorial') return production ? notFound(req, env) : html(editorialPage(data, now), NO_STORE);
+  if (path === '/guides/question') return ask ? html(questionPage(), NO_STORE) : notFound(req, env);
   const m = path.match(/^\/guides\/([a-z0-9-]+)\/?$/);
   if (!m) return notFound(req, env);
   if (path.endsWith('/')) return Response.redirect(new URL('/guides/' + m[1] + url.search, url).href, 301);
@@ -48,5 +51,8 @@ export async function handleGuides(req, env, url, data = GUIDES, now = Date.now(
   const next = a.next ? pool.find(x => x.slug === a.next) : null;
   const related = [next, ...(data.links.related[a.slug] || []).map(s => pool.find(x => x.slug === s)).filter(x => x && x !== next)].filter(Boolean).slice(0, 3);
   const text = openLinks(a.html, s => pool.some(x => x.slug === s), preview);
-  return html(articlePage({ ...a, html: text }, data, { preview, related, now, next: !!next }), preview ? NO_STORE : LIVE_CACHE);
+  // Build 351: the question box and the answered questions. A draft takes none. If the list cannot be read, the guide shows without the box.
+  let box = null;
+  if (ask && a.status !== 'draft') { try { box = { siteKey: ask.siteKey, list: await ask.asked(a.slug) }; } catch (e) { box = null; } }
+  return html(articlePage({ ...a, html: text }, data, { preview, related, now, next: !!next, ask: box }), preview ? NO_STORE : LIVE_CACHE);
 }

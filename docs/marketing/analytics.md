@@ -12,6 +12,8 @@ Build 207. The guides use the site's existing Umami counts (`public/mm-analytics
 | `demo_complete` | the tour's last question answered, or three numbers changed in the compare | guide, demo |
 | `related_guide_click` | a related guide card or a guide link in the text | guide, to, place |
 | `guide_cta_click` | a buy button on a guide (header or final) | guide, place |
+| `guide_question_start` | her first touch of the "Ask Luis a question" form (Build 351) | guide |
+| `guide_question_sent` | the form was accepted and the confirm email is on its way | guide (never the question, the name or the email) |
 | `cta-click` (existing) | a library card on `/start` | button: library-guide |
 
 Every event also carries the visit's `src`, the device (phone, tablet, desktop), the host and the page, as all site events do.

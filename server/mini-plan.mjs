@@ -20,15 +20,16 @@ import { renderMiniPlanEmail } from './sales-email.mjs';
 
 const MIN = 60000, DAY = 86400000;
 const q = (env, sql, ...args) => env.DB.prepare(sql).bind(...args);
-const EMAIL = /^[^\s@<>"',;]{1,64}@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
+export const EMAIL = /^[^\s@<>"',;]{1,64}@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
 
-async function challenge(req, env, token) {
+/* Build 351: the action is the name the page gave the check. A question on a guide uses its own (guide_question). */
+export async function challenge(req, env, token, action = 'mini_plan') {
   if (typeof token !== 'string' || !token || token.length > 2048) return false;
   const params = new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token, remoteip: req.headers.get('CF-Connecting-IP') || '' });
   const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: params });
   if (!r.ok) return false;
   const v = await r.json();
-  return v.success === true && v.hostname === new URL(env.PLAN_ORIGIN).hostname && v.action === 'mini_plan';
+  return v.success === true && v.hostname === new URL(env.PLAN_ORIGIN).hostname && v.action === action;
 }
 
 /* The Starter Opening Plan PDF for the same picks, as base64 for the email. Returns '' if it cannot be built:
@@ -71,9 +72,20 @@ export async function handleMiniPlan(req, env, ctx, path, t) {
   if (path === '/api/mini-plan/unsubscribe') {
     const token = typeof b.token === 'string' && /^[a-f0-9]{64}$/.test(b.token) ? b.token : '';
     if (!token) return t.json({ error: 'Invalid link.' }, 400);
-    const row = await q(env, 'UPDATE mini_plan_leads SET tips_consent=0,unsubscribed_at=COALESCE(unsubscribed_at,?) WHERE unsubscribe_hash=? RETURNING email', Date.now(), await t.hash(token)).first();
-    if (row) await q(env, 'UPDATE mini_plan_leads SET tips_consent=0,unsubscribed_at=COALESCE(unsubscribed_at,?) WHERE email=?', Date.now(), row.email).run();
-    return row ? t.json({ ok: true }) : t.json({ error: 'This link is not valid.' }, 404);
+    const h = await t.hash(token), now = Date.now();
+    const row = await q(env, 'UPDATE mini_plan_leads SET tips_consent=0,unsubscribed_at=COALESCE(unsubscribed_at,?) WHERE unsubscribe_hash=? RETURNING email', now, h).first();
+    if (row) await q(env, 'UPDATE mini_plan_leads SET tips_consent=0,unsubscribed_at=COALESCE(unsubscribed_at,?) WHERE email=?', now, row.email).run();
+    /* Build 351: the same page takes her off The Future Founders Club, which she can join with a question on a guide.
+       One tap stops every list for that address. The questions table exists only where that feature is released,
+       so a database without it is not an error. */
+    let asked = null;
+    try {
+      asked = await q(env, 'UPDATE guide_questions SET list_consent=0,unsubscribed_at=COALESCE(unsubscribed_at,?) WHERE unsubscribe_hash=? RETURNING email', now, h).first();
+      const email = (row || asked || {}).email;
+      if (email) await q(env, 'UPDATE guide_questions SET list_consent=0,unsubscribed_at=COALESCE(unsubscribed_at,?) WHERE email=?', now, email).run();
+      if (asked && !row) await q(env, 'UPDATE mini_plan_leads SET tips_consent=0,unsubscribed_at=COALESCE(unsubscribed_at,?) WHERE email=?', now, asked.email).run();
+    } catch (e) {}
+    return row || asked ? t.json({ ok: true }) : t.json({ error: 'This link is not valid.' }, 404);
   }
   if (path !== '/api/mini-plan') return t.json({ error: 'Not found.' }, 404);
 

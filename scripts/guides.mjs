@@ -6,6 +6,7 @@
    npm run guides:media     resize every image in content/media/originals to WebP copies in public/images/guides
                             (metadata stripped) and draw each guide's 1200 x 630 share card. Needs a browser:
                             PLAYWRIGHT_MODULE=<folder>/node_modules/playwright-core, Edge or Chrome installed.
+   npm run guides:cards     draw only the share cards (Build 350). Run it for every new guide, then compile.
    npm run guides:sources   ask each source page whether it still answers (network). Writes
                             content/guides/source-status.json. A refusal or a timeout is "check by hand",
                             never proof that a fact is wrong. */
@@ -13,7 +14,7 @@ import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync, statSy
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { parseArticle, renderBody, checkArticle, linkIndex, minutes, isLive } from '../server/guides-core.mjs';
+import { parseArticle, renderBody, checkArticle, linkIndex, minutes, isLive, faqOf } from '../server/guides-core.mjs';
 import { demos } from '../server/guides-demos.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -60,7 +61,7 @@ export function build({ today = new Date().toISOString().slice(0, 10), now = Dat
       const r = rendered[a.slug];
       const social = existsSync(at('public', 'images', 'guides', 'social', a.slug + '.jpg')) ? 'images/guides/social/' + a.slug + '.jpg' : null;
       const { body, file, keywords, searchIntent, ...rest } = a;
-      return { ...rest, html: r.html, toc: r.toc, cites: r.cites, figures: r.figures, words: r.words, minutes: minutes(r.words), social, qa: qa[a.slug] || null };
+      return { ...rest, html: r.html, toc: r.toc, cites: r.cites, figures: r.figures, words: r.words, minutes: minutes(r.words), faq: faqOf(body), social, qa: qa[a.slug] || null };
     }),
     links,
     report: Object.fromEntries(Object.entries(report).map(([k, v]) => [k, v]))
@@ -114,13 +115,19 @@ async function media() {
     console.log(id + ': ' + m.variants.map(v => v.w + 'w ' + Math.round(v.bytes / 1024) + ' KB').join(', '));
   }
   writeFileSync(file, JSON.stringify(manifest, null, 2) + '\n');
-  // Share cards, 1200 x 630, for guides without their own social image.
+  await cards(browser);
+  await browser.close();
+}
+
+// Share cards, 1200 x 630, for guides without their own social image. Build 350: `npm run guides:cards` draws only
+// these (no picture is resized), a draft gets none, and a card promises a tool only when the guide has one.
+async function cards(browser) {
   const { articles } = build();
   const logo = 'data:image/png;base64,' + readFileSync(at('public', 'images', 'medspa-milestone-logo-clear.png')).toString('base64');
   const ember = 'data:image/svg+xml;base64,' + readFileSync(at('public', 'images', 'ember', 'default.svg')).toString('base64');
   const card = await browser.newPage({ viewport: { width: 1200, height: 630 } });
   for (const a of articles) {
-    if (a.error || a.socialImage) continue;
+    if (a.error || a.socialImage || a.status === 'draft') continue;
     const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
     await card.setContent('<!doctype html><html><head><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Plus+Jakarta+Sans:wght@600;700&display=block" rel="stylesheet"><style>' +
       'body{margin:0;width:1200px;height:630px;background:#FCFBF9;font-family:"Plus Jakarta Sans";color:#141112;position:relative;overflow:hidden}' +
@@ -130,13 +137,13 @@ async function media() {
       'h1{margin:16px 0 0;font-family:"Cormorant Garamond";font-weight:600;font-size:' + ((a.socialTitle || a.headline).length > 60 ? 64 : 76) + 'px;line-height:1.04;max-width:900px}' +
       '.bot{margin-top:auto}.f{display:flex;align-items:center;justify-content:space-between;font-size:22px;color:#5F585B}.f b{color:#541E32}.line{height:2px;width:120px;background:#C6A16B;margin:0 0 22px}' +
       '.ember{position:absolute;right:84px;top:58px;width:84px;height:84px;border-radius:50%;box-shadow:0 0 0 4px rgba(198,161,107,.35)}</style></head><body><div class="edge"></div><div class="glow"></div><img class="ember" src="' + ember + '"><div class="in"><img class="logo" src="' + logo + '">' +
-      '<div class="k">The Decision Library · ' + String(a.number || '').padStart(3, '0') + '</div><h1>' + esc(a.socialTitle || a.headline) + '</h1><div class="bot"><div class="line"></div><div class="f"><span>' + esc(a.kicker || '') + ' · Free guide with a tool for your own numbers</span><b>medspamilestone.com</b></div></div></div></body></html>', { waitUntil: 'networkidle' });
+      '<div class="k">The Decision Library · ' + String(a.number || '').padStart(3, '0') + '</div><h1>' + esc(a.socialTitle || a.headline) + '</h1><div class="bot"><div class="line"></div><div class="f"><span>' + esc(a.kicker || '') + (a.demo && a.demo !== 'app-steps' ? ' · Free guide with a tool for your own numbers' : ' · Free guide') + '</span><b>medspamilestone.com</b></div></div></div></body></html>', { waitUntil: 'networkidle' });
     await card.evaluate(() => document.fonts.ready);
     const out = at('public', 'images', 'guides', 'social', a.slug + '.jpg');
     await card.screenshot({ path: out, type: 'jpeg', quality: 86 });
     console.log('share card: ' + path.relative(ROOT, out) + ' ' + Math.round(statSync(out).size / 1024) + ' KB');
   }
-  await browser.close();
+  await card.close();
 }
 
 async function sources() {
@@ -161,6 +168,12 @@ async function sources() {
 const cmd = process.argv[2] || 'compile';
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   if (cmd === 'media') await media();
+  else if (cmd === 'cards') {
+    const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
+    const browser = await chromium.launch({ channel: process.env.PW_CHANNEL || 'msedge' });
+    await cards(browser);
+    await browser.close();
+  }
   else if (cmd === 'sources') await sources();
   else {
     const { data, report, articles } = build();

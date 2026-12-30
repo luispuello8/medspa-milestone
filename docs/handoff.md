@@ -4727,3 +4727,19 @@ ChatGPT put version C ("Invitation") in the Shared Hub at 7:31 PM (02 Handoffs, 
 - **A date-driven test, fixed here as on test (Build 348):** `tests/engine-integration.test.mjs` now gives its app a clock. Five research records were due for review on 2026-12-29 (`sup:circadia`, `sup:face-reality`, `tech:ar`, `tech:gg`, `tech:square`); the older workspace hides them from 2026-12-30 UTC until they are checked again. The library itself is unchanged.
 - Checked on this branch before the publish: 1,186 unit tests, the guides check (11 guides, 10 live), a real browser walk of the blog at 320, 375 and 1280 wide on a local preview (the draft answers 404 without a preview), a practice deploy.
 - Not done: the app. It stays at Build 269. The Companion of Builds 347 and 348 stays on the test site.
+
+## Website · 2026-12-30 · Claude: new booking link, and the question box (asleep until the keys are added)
+
+Luis said "yes publish" on 2026-12-30 to the question box, and sent a new Calendly link. Copied from tag `test-build-353` by file, never by merging `test`:
+
+- `public/luis.html`: the new 15-minute booking link in all nine places.
+- The question box from Builds 351 to 353: `server/guide-questions.mjs`, `public/guides-ask.js`, the changes in `server/plan-worker.mjs`, `server/guides.mjs`, `server/guides-page.mjs`, `server/mini-plan.mjs`, `server/sales-email.mjs`, `public/guides.css`, `public/privacy.html`, `public/unsubscribe.html`, migration `0008_guide_questions.sql`, the tests and the two walk files.
+- Build 350's blog work for the ten live posts: each post's own share picture, and "Common questions" as FAQ data.
+
+Not copied: the two posts still in review (9 to 5, and $5,000), the 90-day program and every other test-only build.
+
+**What a visitor sees today:** the new booking link, and nothing else new. The question box stays hidden, and its API answers "not open yet", until the website Worker has four secrets: `RATE_PEPPER`, `TURNSTILE_SECRET`, `RESEND_API_KEY` and `ASK_SITE_KEY` (the public site key of a Turnstile widget that lists the website's hostname). `TURNSTILE_SITE_KEY` stays empty in `wrangler.jsonc` on purpose, so the Mini Plan, saved plans and purchases stay closed on the website. `tests/booking-link-353.test.mjs` holds that.
+
+One test differs from test's copy until the next test build: `tests/blog-cards-faq-350.test.mjs` asks for at least three guides with common questions, not five, because two of the five are the posts in review.
+
+Checks on this branch: `node --test` 1,209 of 1,209; `guides:check`; the blog walk at 320, 375 and 1280 px; the question walk against the real Worker with an in-memory database; the calendar opens with the new link at 375 px.

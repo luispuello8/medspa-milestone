@@ -20,6 +20,7 @@
     "guides:compile": "node scripts/guides.mjs compile",
     "guides:check": "node scripts/guides.mjs check",
     "guides:media": "node scripts/guides.mjs media",
+    "guides:cards": "node scripts/guides.mjs cards",
     "guides:sources": "node scripts/guides.mjs sources"
   }
 }
