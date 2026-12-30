@@ -14,7 +14,7 @@
    SOCIAL is where Luis posts: the icons at the top of every guide and in the footer read it. */
 import { SITE, esc, picture } from './guides-core.mjs';
 
-const V = '351';
+const V = '354';
 const UMAMI = '0af066f7-8ec1-4a0a-946f-abbe90c6469d';
 /* Where Luis posts. These are the accounts his OpusClip posts to (checked 2026-12-29). To change one, change it here. */
 export const SOCIAL = [

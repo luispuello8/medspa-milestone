@@ -1,0 +1,38 @@
+{
+  "film-004": {
+    "guide": "how-many-facials-to-cover-suite-rent",
+    "file": "videos/guides/how-many-facials-to-cover-suite-rent.mp4",
+    "poster": "images/guides/video/how-many-facials-to-cover-suite-rent.jpg",
+    "width": 720,
+    "height": 900,
+    "seconds": 20,
+    "status": "review",
+    "revision": 2,
+    "sha256": "099b9e80f16889892c92c5d8ed752ad4c61ce24f7f35891d8f6d9723b13fa9aa",
+    "title": "How many $95 facials cover suite rent? A 20-second video",
+    "caption": "The rent math in 20 seconds. No talking.",
+    "note": "The close-up of cream is an AI illustration, not a real product. The other shots are our own footage.",
+    "read": [
+      [
+        "0s",
+        "Suite rent. How many $95 facials? Say the room costs $300 a week. How many visits cover rent?"
+      ],
+      [
+        "4s",
+        "One paid visit. Start with $95. Take out $12 for supplies and a $2.62 card fee."
+      ],
+      [
+        "8s",
+        "Worked example. What’s left for rent? After costs: $80.38 / visit. Average rent: $1,300 / month. Round up: 17 visits. Divide $1,300 by $80.38 and round up."
+      ],
+      [
+        "12s",
+        "Why round up? 16 visits leave you short. You’d have $1,286.08. That’s $13.92 shy of rent."
+      ],
+      [
+        "16s",
+        "Your turn. 17 visits cover rent alone. Try your price and costs. Then add overhead and your pay."
+      ]
+    ]
+  }
+}

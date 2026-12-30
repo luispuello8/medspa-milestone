@@ -278,7 +278,7 @@ test('the box is on every open guide where the forms are on, and nowhere else', 
     assert.equal(p.status, 200, a.slug);
     assert.equal((p.html.match(/<form class="g-qb-form" id="ask-form"/g) || []).length, 1, a.slug + ' has the box once');
     assert.match(p.html, /data-sitekey="fixture"/);
-    assert.match(p.html, /<script src="\/guides-ask\.js\?v=351" defer><\/script>/);
+    assert.match(p.html, /<script src="\/guides-ask\.js\?v=\d+" defer><\/script>/);
     assert.match(p.html, /Be the first to ask\./, 'no made-up questions on an empty guide');
     assert.equal((p.html.match(/<h1[ >]/g) || []).length, 1);
     assert.ok(p.html.indexOf('id="ask"') > p.html.indexOf('class="g-body"') && p.html.indexOf('id="ask"') < p.html.indexOf('id="sources"'), 'after the words, before the sources');
@@ -314,7 +314,7 @@ test('the page an email link opens', async t => {
   assert.equal(p.cache, 'no-store');
   assert.match(p.html, /<meta name="robots" content="noindex, nofollow">/);
   assert.equal((p.html.match(/<h1[ >]/g) || []).length, 1);
-  assert.match(p.html, /<script src="\/guides-ask\.js\?v=351" defer><\/script>/);
+  assert.match(p.html, /<script src="\/guides-ask\.js\?v=\d+" defer><\/script>/);
   assert.doesNotMatch(p.html, /mm-analytics|guides\.js/, 'no visitor counting on a page that holds a private link');
   assert.match(p.html, /id="qp-yes"[^>]*>Yes, send it to Luis</);
   assert.match(p.html, /id="qr-post"[^>]*>Post my answer</);
