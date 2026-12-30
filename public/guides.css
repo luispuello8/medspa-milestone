@@ -563,3 +563,31 @@ p{margin:0}
 .g-video-read li::before{content:none}
 .g-video-at{flex:0 0 40px;font-weight:700;color:var(--gold-ink);font-variant-numeric:tabular-nums}
 .g-video-read p{font-size:13px;line-height:1.5;color:var(--soft);margin:6px 0 14px}
+
+/* Build 357: "Luis asks" above the question box, and The Future Founders Club invitation under it. */
+.g-qb-eyebrow{font-family:var(--sans);font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8A6A2F;margin:0 0 8px}
+.g-qp-facts div[hidden]{display:none}
+.g-club{max-width:46rem;margin:0 auto;padding:6px 20px 34px;scroll-margin-top:84px}
+.g-club-card{background:var(--plum);color:#fff;border-radius:24px;padding:30px 22px 24px;text-align:center}
+.g-club-eyebrow{font-family:var(--sans);font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#D9B77E;margin:0 0 10px}
+.g-club-card h2{font-family:var(--serif);font-size:34px;font-weight:600;line-height:1.06;color:#fff;margin:0 0 14px}
+.g-club-text{font-size:17px;line-height:1.5;color:#F4E9EC;margin:0 auto 22px;max-width:30rem}
+.g-club-form,.g-club-done{position:relative;max-width:26rem;margin:0 auto}
+.g-club-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.g-club-form input[type=email]{display:block;width:100%;min-height:52px;border:1.5px solid rgba(255,255,255,.4);border-radius:16px;background:rgba(255,255,255,.08);color:#fff;font-family:var(--sans);font-size:16px;line-height:1.4;padding:13px 16px;margin:0;-webkit-appearance:none;appearance:none}
+.g-club-form input[type=email]::placeholder{color:#E3CFD6;opacity:1}
+.g-club-form input[type=email]:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-color:#fff}
+.g-club-form input[aria-invalid=true]{border-color:#FFC9C9}
+.g-club-btn{display:block;width:100%;min-height:54px;margin:12px 0 0;border:0;background:var(--gold);color:#2A0F19;font-family:var(--sans);font-size:16.5px;font-weight:700;line-height:1.2;padding:16px 20px;border-radius:999px;cursor:pointer;transition:background-color .16s ease,transform .14s ease}
+.g-club-btn:hover{background:#D3B07C}
+.g-club-btn:active{transform:scale(.99)}
+.g-club-btn[disabled]{opacity:.6;cursor:default}
+.g-club-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.g-club-status{color:#fff;margin-top:10px}
+.g-club-status.is-bad{color:#FFD9D9}
+.g-club-fine{font-size:13px;line-height:1.5;color:#E9D8DD;margin:12px 0 0}
+.g-club-fine a{color:inherit;text-underline-offset:3px}
+.g-club-done h3{font-family:var(--serif);font-size:27px;font-weight:600;line-height:1.1;color:#fff;margin:4px 0 8px}
+.g-club-done p{font-size:16px;line-height:1.5;color:#F4E9EC;margin:0}
+.g-club-done:focus{outline:none}
+@media (min-width:700px){.g-club-card{padding:42px 40px 34px}.g-club-card h2{font-size:42px}}

@@ -279,7 +279,7 @@ test('the box is on every open guide where the forms are on, and nowhere else', 
     assert.equal((p.html.match(/<form class="g-qb-form" id="ask-form"/g) || []).length, 1, a.slug + ' has the box once');
     assert.match(p.html, /data-sitekey="fixture"/);
     assert.match(p.html, /<script src="\/guides-ask\.js\?v=\d+" defer><\/script>/);
-    assert.match(p.html, /Be the first to ask\./, 'no made-up questions on an empty guide');
+    assert.doesNotMatch(p.html, /class="g-qb-list"/, 'no made-up questions on an empty guide');   // Build 357: the box now opens with Luis's question
     assert.equal((p.html.match(/<h1[ >]/g) || []).length, 1);
     assert.ok(p.html.indexOf('id="ask"') > p.html.indexOf('class="g-body"') && p.html.indexOf('id="ask"') < p.html.indexOf('id="sources"'), 'after the words, before the sources');
   }
@@ -319,7 +319,7 @@ test('the page an email link opens', async t => {
   assert.match(p.html, /id="qp-yes"[^>]*>Yes, send it to Luis</);
   assert.match(p.html, /id="qr-post"[^>]*>Post my answer</);
   const js = read('public/guides-ask.js');
-  assert.match(js, /\/\^#\(\[cr\]\)=\(\[a-f0-9\]\{64\}\)\$\//, 'the token is read from after the #, which a browser never sends');
+  assert.match(js, /\/\^#\(\[crj\]\)=\(\[a-f0-9\]\{64\}\)\$\//, 'the token is read from after the #, which a browser never sends');
   assert.doesNotMatch(js, /innerHTML|insertAdjacentHTML|document\.write/, 'what the server returns is placed as text');
   for (const call of js.match(/mmTrack\([^;]*;/g) || []) assert.match(call, /^mmTrack\(name, \{ guide: slug \}\);$/, 'visitor counts get the guide name only');
   assert.match(js, /action: 'guide_question'/);

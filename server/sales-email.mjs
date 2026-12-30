@@ -101,43 +101,63 @@ export function renderMiniPlanEmail({ plan, startLink, unsubscribeLink, support,
 /* Build 351: the three emails of "Ask Luis a question" on a guide. The reader's words are printed as text (shell
    escapes every value) and are never used as a link.
    Build 352: row labels are one short word. A long label wraps badly beside a long value on a phone. */
-export function renderQuestionConfirmEmail({ question, headline, confirmLink, support }) {
+/* Build 357: a guide may open the box with a question from Luis (starter), so her words can be an answer. Words that
+   end in a question mark are "your question"; anything else is "what you wrote". */
+const isQuestion = s => /\?\s*$/.test(String(s || ''));
+export function renderQuestionConfirmEmail({ question, headline, confirmLink, support, starter = '' }) {
+  const asks = isQuestion(question), asked = starter ? [{ label: 'Asked', value: starter }] : [];
   const body = shell({
-    preheader: 'One tap sends your question to Luis.',
-    eyebrow: 'YOUR QUESTION FOR LUIS',
-    heading: 'Is this your question?',
+    preheader: asks ? 'One tap sends your question to Luis.' : 'One tap sends it to Luis.',
+    eyebrow: asks ? 'YOUR QUESTION FOR LUIS' : 'FOR LUIS',
+    heading: asks ? 'Is this your question?' : 'Is this what you wrote?',
     intro: '“' + question + '”',
-    rows: [{ label: 'Guide', value: headline }],
+    rows: [...asked, { label: 'Guide', value: headline }],
     button: { label: 'Yes, send it to Luis', href: confirmLink },
-    note: 'This step shows us you are a real person. If you did not ask this, ignore this email. Nothing is sent without your tap.',
-    footer: 'You asked a question on medspamilestone.com.<br>Questions? Write to ' + esc(support) + '.'
+    note: 'This step shows us you are a real person. If you did not ' + (asks ? 'ask' : 'write') + ' this, ignore this email. Nothing is sent without your tap.',
+    footer: (asks ? 'You asked a question' : 'You wrote to Luis') + ' on medspamilestone.com.<br>Questions? Write to ' + esc(support) + '.'
   });
-  return { subject: 'One tap to send your question to Luis', ...body };
+  return { subject: asks ? 'One tap to send your question to Luis' : 'One tap to send it to Luis', ...body };
 }
 
-export function renderQuestionNotifyEmail({ name, email, question, headline, join, reviewLink }) {
+/* Build 357: the one email of The Future Founders Club invitation. She is on the list only after this tap. */
+export function renderClubConfirmEmail({ confirmLink, support }) {
   const body = shell({
-    preheader: name + ' asked a question on a guide.',
-    eyebrow: 'A NEW QUESTION',
-    heading: name + ' asked a question.',
+    preheader: 'One tap and you are in.',
+    eyebrow: 'THE FUTURE FOUNDERS CLUB',
+    heading: 'Join the Club?',
+    intro: 'For the woman who knows she wants something of her own, even if she hasn’t figured out how to get there yet.',
+    button: { label: 'Yes, add me', href: confirmLink },
+    note: 'This step shows us you are a real person. If you did not ask to join, ignore this email. Nothing happens without your tap.',
+    footer: 'You asked to join The Future Founders Club on medspamilestone.com.<br>Questions? Write to ' + esc(support) + '.'
+  });
+  return { subject: 'One tap to join The Future Founders Club', ...body };
+}
+
+export function renderQuestionNotifyEmail({ name, email, question, headline, join, reviewLink, starter = '' }) {
+  const asks = isQuestion(question), asked = starter ? [{ label: 'Asked', value: starter }] : [];
+  const body = shell({
+    preheader: name + (asks ? ' asked a question on a guide.' : ' wrote to you on a guide.'),
+    eyebrow: asks ? 'A NEW QUESTION' : 'A NEW NOTE',
+    heading: name + (asks ? ' asked a question.' : ' wrote to you.'),
     intro: '“' + question + '”',
-    rows: [{ label: 'Guide', value: headline }, { label: 'Email', value: email }, { label: 'Club', value: join ? 'Yes, asked to join' : 'No' }],
+    rows: [...asked, { label: 'Guide', value: headline }, { label: 'Email', value: email }, { label: 'Club', value: join ? 'Yes, asked to join' : 'No' }],
     button: { label: 'Answer it', href: reviewLink },
     note: 'Your answer goes on the guide with the first name, and to their inbox. Nothing shows until you post it. Keep this email: the button is the way back to this question.',
-    footer: 'This question was confirmed from the reader’s own inbox.'
+    footer: 'This was confirmed from the reader’s own inbox.'
   });
-  return { subject: 'New question from ' + name + ': ' + headline, ...body };
+  return { subject: (asks ? 'New question from ' : 'New note from ') + name + ': ' + headline, ...body };
 }
 
 export function renderQuestionAnswerEmail({ name, question, answer, headline, postLink, callLink, unsubscribeLink, join, support }) {
+  const asks = isQuestion(question);
   const body = shell({
-    preheader: 'Luis answered your question.',
-    eyebrow: 'LUIS ANSWERED',
-    heading: 'Here is your answer, ' + name + '.',
+    preheader: asks ? 'Luis answered your question.' : 'Luis wrote back.',
+    eyebrow: asks ? 'LUIS ANSWERED' : 'LUIS WROTE BACK',
+    heading: asks ? 'Here is your answer, ' + name + '.' : 'Luis wrote back, ' + name + '.',
     intro: answer,
-    rows: [{ label: 'Question', value: question }, { label: 'Guide', value: headline }],
+    rows: [{ label: asks ? 'Question' : 'Yours', value: question }, { label: 'Guide', value: headline }],
     button: { label: 'See it on the guide', href: postLink },
-    footer: 'Want to talk it through? <a href="' + esc(safeHref(callLink)) + '" style="color:#583146;">Book a free 15-minute call with Luis</a>.<br>You asked this question on medspamilestone.com. ' + (join ? 'You also asked to join The Future Founders Club. <a href="' + esc(safeHref(unsubscribeLink)) + '" style="color:#583146;">Leave the club</a>.' : 'We won’t send you anything else unless you ask.') + '<br>Questions? Write to ' + esc(support) + '.'
+    footer: 'Want to talk it through? <a href="' + esc(safeHref(callLink)) + '" style="color:#583146;">Book a free 15-minute call with Luis</a>.<br>' + (asks ? 'You asked this question' : 'You wrote this') + ' on medspamilestone.com. ' + (join ? 'You also asked to join The Future Founders Club. <a href="' + esc(safeHref(unsubscribeLink)) + '" style="color:#583146;">Leave the club</a>.' : 'We won’t send you anything else unless you ask.') + '<br>Questions? Write to ' + esc(support) + '.'
   });
-  return { subject: 'Luis answered your question', ...body };
+  return { subject: asks ? 'Luis answered your question' : 'Luis wrote back', ...body };
 }

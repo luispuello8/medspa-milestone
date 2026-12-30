@@ -39,7 +39,10 @@ const mail = [];
 globalThis.fetch = async (url, init = {}) => {
   url = String(url);
   if (url === 'https://challenges.cloudflare.com/turnstile/v0/siteverify')
-    return Response.json({ success: new URLSearchParams(init.body).get('response') === 'walk-pass', hostname: new URL(ORIGIN).hostname, action: 'guide_question' });
+  { // Build 357: the real service answers with the action the form asked for. Here the walk's token names it.
+    const action = { 'walk-pass': 'guide_question', 'walk-pass-club': 'club_join' }[new URLSearchParams(init.body).get('response')];
+    return Response.json({ success: !!action, hostname: new URL(ORIGIN).hostname, action });
+  }
   if (url === 'https://api.resend.com/emails') { const p = JSON.parse(init.body); mail.push({ to: p.to, replyTo: p.reply_to, subject: p.subject, text: p.text, html: p.html }); return Response.json({ id: 'walk-' + mail.length }); }
   throw new Error('The walk server makes no outside calls: ' + url);
 };

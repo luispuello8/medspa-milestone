@@ -35,6 +35,7 @@
   "socialImage": null,
   "cardImage": null,
   "demo": "rent-cover",
+  "ask": "What rent are you looking at?",
   "cta": { "src": "guide-rent-cover", "line": "Now you know your rent. What about the rest?" },
   "related": ["esthetician-suite-rental-questions"],
   "previousSlugs": [],

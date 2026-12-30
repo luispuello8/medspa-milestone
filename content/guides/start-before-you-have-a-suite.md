@@ -35,6 +35,7 @@
   "socialImage": null,
   "cardImage": null,
   "demo": null,
+  "ask": "What is one small thing you could do tonight?",
   "cta": { "src": "guide-before-a-suite", "line": "You don't have to open today. You can do something for it today." },
   "related": ["how-many-facials-to-cover-suite-rent", "esthetician-suite-rental-questions"],
   "previousSlugs": [],

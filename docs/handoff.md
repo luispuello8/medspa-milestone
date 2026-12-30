@@ -4774,3 +4774,20 @@ Not copied: films for 011 to 013 (on hold, not reviewed), the 90-day program and
 Checks on this branch: `node --test` 1,224 of 1,224; `guides:check` (13 guides, 13 live); the film walk on ten guides at 375 and 1280 px (200 checks); the blog walk on the six newest at 320, 375 and 1280 px.
 
 **Not checked by me:** playback on a real iPhone.
+
+## Website · 2026-12-30 · Claude: "Luis asks" and the Future Founders Club invitation
+
+Luis said "publish approved" on 2026-12-30, after seeing Build 357 on the test site. Copied from tag `test-build-357` by file, never by merging `test`. Every file copied was the same on the website as in Build 356, so nothing test-only came with it.
+
+- 13 guide files: one `"ask"` line each, the question from Luis that opens the question box.
+- `server/guides-page.mjs`, `server/guides-core.mjs`, `server/guide-questions.mjs`, `server/sales-email.mjs`, `public/guides-ask.js`, `public/guides.css`: the "Luis asks" box, the Club card and `POST /api/guide-questions/join`.
+- `public/privacy.html`: one sentence about joining with only an email. This shows on the website now.
+- `docs/marketing/analytics.md`, two tests, three browser walk files.
+
+**Still asleep on the website.** The box and the card show only where `asking()` is true. The website has `RATE_PEPPER` only. Luis is typing the last three as Secrets on the Worker: `ASK_SITE_KEY`, `TURNSTILE_SECRET`, `RESEND_API_KEY`. The site key goes in as `ASK_SITE_KEY`, never as `TURNSTILE_SITE_KEY`: that name would open plans, the Mini Plan and purchases (`ready()`).
+
+Not copied: films for 011 to 013 (on hold, not reviewed), the 90-day program and every other test-only build.
+
+Checks on this branch: `node --test` 1,234 of 1,234; `guides:check` (13 guides, 13 live); the Club walk (35 checks) and the question walk (59 checks) on a local server with a mock human check and a mock mail sender; the film walk on ten guides (200 checks) and the blog walk on the six newest at 320, 375 and 1280 px, with the box asleep as it is on the website today.
+
+**Not checked by me:** a real email arriving, and the real human check. Both wait on the three keys.

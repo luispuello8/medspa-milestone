@@ -10,7 +10,7 @@ const problems = [];
 const ok = (cond, what) => { if (!cond) problems.push(what); console.log((cond ? 'ok   ' : 'FAIL ') + what); return cond; };
 const json = async p => (await fetch(origin + p)).json();
 // The human check, replaced for the walk: it answers with the token the walk server accepts and counts how often it ran.
-const STUB = "window.turnstile={render:function(el,o){window.__ts=(window.__ts||0)+1;window.__tsOpts=o;setTimeout(function(){o.callback('walk-pass')},80);return 'w1'},reset:function(){},remove:function(){}};";
+const STUB = "window.turnstile={render:function(el,o){window.__ts=(window.__ts||0)+1;window.__tsOpts=o;setTimeout(function(){o.callback(o.action==='club_join'?'walk-pass-club':'walk-pass')},80);return 'w1'},reset:function(){},remove:function(){}};";
 const QUESTION = 'Can I tour suites before I have my LLC?', EMAIL = 'maya@example.test';
 const ANSWER = 'Yes. Tour first. It costs nothing to look, and you learn what rent really is in your town.\n\nBring the 15 questions from this guide with you.';
 
@@ -50,7 +50,7 @@ const ANSWER = 'Yes. Tour first. It costs nothing to look, and you learn what re
   await box.scrollIntoViewIfNeeded();
   ok(await page.evaluate(() => !window.turnstile), 'the human check is not loaded until she touches the form');
   ok(await page.locator('#ask-join').isChecked() === false, 'the club box starts empty');
-  ok(/Be the first to ask/.test(await text(page, '.g-qb-sub')), 'an empty guide says "Be the first to ask" and shows no made-up question');
+  ok(/Tell me below, or ask me your own question/.test(await text(page, '.g-qb-sub')) && await page.locator('.g-qb-list').count() === 0, 'an empty guide opens with Luis’s own question and shows no made-up one (Build 357)');
   ok(await page.locator('.g-qb-qa').count() === 0, 'no questions listed yet');
   const m = await page.evaluate(() => {
     const px = id => parseFloat(getComputedStyle(document.getElementById(id)).fontSize), box = sel => document.querySelector(sel).getBoundingClientRect();
@@ -59,12 +59,12 @@ const ANSWER = 'Yes. Tour first. It costs nothing to look, and you learn what re
   ok(m.fonts.every(f => f >= 16), 'the fields use 16 px text, so an iPhone does not zoom in (' + m.fonts.join(', ') + ')');
   ok(m.btn >= 48 && m.tick >= 40, 'the button and the tick row are big enough to tap (' + Math.round(m.btn) + ' and ' + Math.round(m.tick) + ' px)');
   ok(m.trapLeft < -1000, 'the hidden field is off the screen');
-  ok(m.order.indexOf('ask') === m.order.indexOf('g-layout') + 1 && m.order.indexOf('sources') === m.order.indexOf('ask') + 1, 'the box sits after the words and before the sources');
+  ok(m.order.indexOf('ask') === m.order.indexOf('g-layout') + 1 && m.order.indexOf('club') === m.order.indexOf('ask') + 1 && m.order.indexOf('sources') === m.order.indexOf('club') + 1, 'the box sits after the words, then the Club invitation (Build 357), then the sources');
   await noSideways(page, 'guide with the box, 375');
   await shot(box, '1 the box at the end of a post');
 
   await press(page, '#ask-form button[type=submit]');
-  ok(await text(page, '#ask-status') === 'Write your question in a sentence.' && await page.evaluate(() => document.activeElement.id) === 'ask-q', 'sending it empty asks for the question and puts her in that field');
+  ok(await text(page, '#ask-status') === 'Write a full sentence.' && await page.evaluate(() => document.activeElement.id) === 'ask-q', 'sending it empty asks for the question and puts her in that field');
   await page.fill('#ask-q', 'Is this good https://spam.test');
   await press(page, '#ask-form button[type=submit]');
   ok(await text(page, '#ask-status') === 'Please ask without links.', 'a link is refused before anything is sent');
@@ -96,7 +96,7 @@ const ANSWER = 'Yes. Tour first. It costs nothing to look, and you learn what re
 
   await page.goto(confirmLink, { waitUntil: 'networkidle' });
   await page.locator('#qp-yes').waitFor({ state: 'visible' });
-  ok(await text(page, '#qp-title') === 'Send your question to Luis?', 'her link opens "Send your question to Luis?"');
+  ok(await text(page, '#qp-title') === 'Send it to Luis?', 'her link opens "Send it to Luis?"');
   ok((await json('/__mail')).length === 1 && (await json('/__rows'))[0].status === 'pending', 'opening the link changes nothing');
   ok(await page.evaluate(() => !document.querySelector('script[src*="mm-analytics"]')), 'no visitor counting on this page');
   await noSideways(page, 'confirm page, 375');
@@ -191,7 +191,7 @@ const ANSWER = 'Yes. Tour first. It costs nothing to look, and you learn what re
       await p.focus('#ask-q');
       const stops = [];
       for (let i = 0; i < 4; i++) { await p.keyboard.press('Tab'); stops.push(await p.evaluate(() => document.activeElement.id || document.activeElement.textContent.trim())); }
-      ok(stops.join(' > ') === 'ask-name > ask-email > ask-join > Send my question', 'the Tab key goes field by field and skips the hidden one (' + stops.join(' > ') + ')');
+      ok(stops.join(' > ') === 'ask-name > ask-email > ask-join > Send it to Luis', 'the Tab key goes field by field and skips the hidden one (' + stops.join(' > ') + ')');
       await p.locator('#ask').scrollIntoViewIfNeeded();
       await shot(p.locator('#ask'), '9 on a computer');
     }

@@ -35,6 +35,7 @@
   "socialImage": null,
   "cardImage": null,
   "demo": "facial-basket",
+  "ask": "Which skincare line are you leaning toward?",
   "cta": { "src": "guide-skincare-menu", "line": "You priced the bottles. What about the rest of opening?" },
   "related": ["esthetician-suite-rental-questions"],
   "previousSlugs": [],

@@ -35,6 +35,7 @@
   "socialImage": null,
   "cardImage": null,
   "demo": null,
+  "ask": "How much have you set aside so far?",
   "cta": { "src": "guide-open-with-5000", "line": "You don't have to open today. You can do something for it today." },
   "related": ["how-many-facials-to-cover-suite-rent", "cost-to-leave-salon-suite-lease-early"],
   "previousSlugs": [],

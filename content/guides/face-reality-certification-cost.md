@@ -35,6 +35,7 @@
   "socialImage": null,
   "cardImage": null,
   "demo": null,
+  "ask": "Do you plan to treat acne in your first year?",
   "cta": { "src": "guide-face-reality-cost", "line": "You know what the training costs. What about the rest of opening?" },
   "related": ["professional-skincare-lines-no-minimum-order"],
   "previousSlugs": [],

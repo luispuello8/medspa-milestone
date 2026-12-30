@@ -35,6 +35,7 @@
   "socialImage": null,
   "cardImage": null,
   "demo": "app-steps",
+  "ask": "Which three services would be on your first menu?",
   "cta": { "src": "guide-first-menu", "line": "You don't have to open today. You can do something for it today." },
   "related": ["start-before-you-have-a-suite", "how-many-facials-to-cover-suite-rent"],
   "previousSlugs": [],
