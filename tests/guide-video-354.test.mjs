@@ -80,17 +80,20 @@ test('an approved film is on the website with its search data, and nothing says 
   assert.ok(film.thumbnailUrl[0].startsWith(SITE + '/images/guides/video/'));
 });
 
-test('five guides carry a film, one each, and each film names its own guide', () => {
+test('ten guides carry a film, one each, and each film names its own guide', () => {
   const withFilm = GUIDES.articles.filter(a => (a.films || []).length);
-  assert.deepEqual(withFilm.map(a => a.number).sort((x, y) => x - y), [2, 4, 6, 8, 10]);
+  assert.deepEqual(withFilm.map(a => a.number).sort((x, y) => x - y), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
   for (const a of withFilm) { assert.equal(a.films.length, 1); assert.equal(VIDEOS[a.films[0].id].guide, a.slug); }
 });
 
-/* Luis's decision is still owed here: these films show Ruby, so they are not in this public repository at all. */
-test('the films that show Ruby are not here until Luis confirms she is okay with it', () => {
+/* Build 356: Luis confirmed on 2026-12-30 that Ruby is okay with being shown. These five were held until then. The word is kept with each film. */
+test('a film that shows Ruby carries the word that she is okay with it', () => {
   for (const slug of ['esthetician-suite-rental-questions', 'why-i-built-medspa-milestone', 'cost-to-leave-salon-suite-lease-early', 'circadia-vs-face-reality', 'llc-ein-bank-account-which-comes-first']) {
-    assert.ok(!existsSync(at('public/videos/guides/' + slug + '.mp4')), slug);
-    assert.doesNotMatch(read('content/guides/' + slug + '.md'), /:::video/);
+    const film = Object.values(VIDEOS).find(v => v.guide === slug);
+    assert.ok(film, slug); assert.equal(film.status, 'approved');
+    assert.match(film.consent, /^Ruby appears in this film\. Luis confirmed on \d{4}-\d\d-\d\d that she is okay with it\.$/);
+    assert.ok(existsSync(at('public/videos/guides/' + slug + '.mp4')), slug);
+    assert.equal(read('content/guides/' + slug + '.md').split(':::video').length - 1, 1, slug);
   }
 });
 

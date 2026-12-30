@@ -16,6 +16,34 @@
   },
   "builds": [
     {
+      "build": 356,
+      "date": "2026-12-30",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Five more videos, and three new posts are open",
+      "review": "founder",
+      "whatsNew": [
+        "Five more posts have a 20-second video: suite questions, why I built this, leaving a lease, Circadia or Face Reality, and LLC, EIN or bank.",
+        "All ten of the first posts now have a video.",
+        "Three new posts are open: “My First Client Was My Wife”, “How to Open Your Suite While Working 9 to 5” and “Why I Wouldn’t Open a Facial Suite With $5,000”.",
+        "The blog now has 13 posts."
+      ],
+      "known": [
+        "The three new posts have no video yet. ChatGPT’s videos for them are still on hold.",
+        "The videos have sound effects only. Luis is recording the voice.",
+        "A jacket logo and a keyboard brand name show in some shots.",
+        "The question box shows on the website only after three keys are typed into Cloudflare.",
+        "Five research records were due for a new check on December 29. The older workspace hides them until they are checked again."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/guides. The three new posts are at the top.",
+        "Open “Why I Built Medspa Milestone” and play the video.",
+        "Open “My First Client Was My Wife” and read it once more with Ruby."
+      ]
+    },
+    {
       "build": 355,
       "date": "2026-12-30",
       "by": "Claude",

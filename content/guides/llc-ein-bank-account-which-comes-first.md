@@ -121,6 +121,9 @@ I helped my wife open twice. Here is the order on one page.
 | 3. Get your EIN | IRS.gov | Your tax ID number, free |
 | 4. Open a bank account | Your bank | One place for business money |
 
+:::video film-009
+:::
+
 ## Step 1. Pick what kind of business you are
 
 Two kinds come up most for one person: a sole proprietorship and an LLC.

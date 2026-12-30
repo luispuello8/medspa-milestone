@@ -164,6 +164,7 @@ into this list.
 
 ## Log
 
+- 2026-12-30, Claude: Build 356 on test: the five films that show Ruby are in (Luis confirmed she is okay with it), so all of 001 to 010 carry a film. Posts 011, 012 and 013 are approved by Luis and open. Films for 011 to 013 stay on hold. No design files touched.
 - 2026-12-30, Claude: Build 355 on test: guide films are answered in pieces for iPhones (`server/media-range.mjs` and `run_worker_first` in the website and test wrangler files). A film belongs at `public/videos/guides/<slug>.mp4`. No design files touched.
 - 2026-12-30, Claude: Build 354 on test: ChatGPT's blog films in five guides (002, 004, 006, 008, 010) through a new `:::video` block and `content/media/videos.json`. The five films that show Ruby are held and are not in the repository. No design files touched.
 - 2026-12-30, Claude: Build 353 on test: new Calendly link on `public/luis.html` (15-minute call); question box gate `asking()` with `ASK_SITE_KEY` in `server/plan-worker.mjs`. No design files touched.

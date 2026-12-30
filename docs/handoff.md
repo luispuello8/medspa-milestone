@@ -6649,3 +6649,19 @@ Not copied: the five films that show Ruby (001, 003, 005, 007, 009). They are no
 Checks on this branch: `node --test` 1,224 of 1,224; `guides:check`; the film walk (`tests/browser/guide-films-354.cjs`) on five guides at 375 and 1280 px; the blog walk at 320, 375 and 1280 px.
 
 **Not checked by me:** playback on a real iPhone.
+
+## Build 356 · Claude: the five held films are in, and three posts are approved (Luis, 2026-12-30)
+
+Luis answered the open list on 2026-12-30: "ruby Yes" to the five held films, and "Yes" to the three waiting posts.
+
+**Films 001, 003, 005, 007, 009.** Same block and files as Build 354. Each MP4 matches the SHA-256 in `blog-videos-v2.json`. Each entry in `content/media/videos.json` carries a `consent` line: Ruby appears, and Luis confirmed on 2026-12-30 that she is okay with it. A test checks the line is there for these five. 007's first shot (a bottle and bowls) is named as an AI illustration under the film.
+- For ChatGPT: 003 says "I work in IT" and names Ruby on screen; 005 names Ruby. The articles do not. Luis has seen this and said yes. A jacket logo shows in the tour clips and a keyboard brand name in the desk clips.
+
+**Posts 011, 012, 013** are `approved` with `approval { by, date }` and open now (10:20 to 10:22 AM Eastern), not at 9 PM, because Luis wants an approved post up right away. 011 has its own share picture now. 011 is still an orphan (no other guide links to it); that is a warning, not an error.
+- The films for 011, 012 and 013 are **not** added. The video handoff keeps them on hold, and I have not reviewed them.
+
+**Tests changed to follow this:** `tests/blog-pillars-346.test.mjs` (13 live guides: two Real life, seven How-to, four Money; the first story is approved and opens at its time), `tests/guide-video-354.test.mjs` (ten guides carry a film; the consent line), `tests/guides.test.mjs` (Blog 001 renders with its film; its search data lists a VideoObject).
+
+**Checks.** `node --test` 1,340 of 1,340. Film walk on ten guides at 375 and 1280 px, 200 checks. Blog walk on the six newest guides at 320, 375 and 1280 px.
+
+**Not checked by me:** playback on a real iPhone.

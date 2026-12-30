@@ -222,6 +222,9 @@ Here's what I'm getting at. If you only have a certain amount of money to open, 
 
 Or maybe you have enough to furnish the cheaper room and benefit from lower rent over time. There isn't one right answer for everyone. That's why your numbers matter.
 
+:::video film-001
+:::
+
 ## Compare your own suites
 
 Forget my example for a second. What are the real numbers from the rooms you've been looking at? What does each landlord provide? What do you already own?

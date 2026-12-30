@@ -140,6 +140,9 @@ Paint. Shelves. A sink. Lights. Ask yourself what you could take with you, and w
 
 Your deposit may go toward what you owe. Find out what has to happen for you to get it back, and how long that takes.
 
+:::video film-005
+:::
+
 ## Your state can change the answer
 
 Let's say you leave. Does your landlord have to look for a new renter, or can they let the room sit while you pay?

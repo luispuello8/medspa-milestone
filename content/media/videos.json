@@ -1,4 +1,129 @@
 {
+  "film-001": {
+    "guide": "esthetician-suite-rental-questions",
+    "file": "videos/guides/esthetician-suite-rental-questions.mp4",
+    "poster": "images/guides/video/esthetician-suite-rental-questions.jpg",
+    "width": 720,
+    "height": 900,
+    "seconds": 20,
+    "status": "approved",
+    "approval": {
+      "by": "Luis",
+      "date": "2026-12-30"
+    },
+    "published": "2026-12-30",
+    "revision": 1,
+    "sha256": "5ecb5b65ada8ba970c01b2089a61d71f176d772d0afa57854fccc10adad282b9",
+    "consent": "Ruby appears in this film. Luis confirmed on 2026-12-30 that she is okay with it.",
+    "title": "15 Questions to Ask Before Renting an Esthetician Suite: A 20-second video",
+    "caption": "Two suites side by side, in 20 seconds. No talking.",
+    "note": "All shots are our own footage.",
+    "read": [
+      [
+        "0s",
+        "Suite tours. Which room costs less? I’d ask what I need to pay before I open."
+      ],
+      [
+        "4s",
+        "Two sample quotes. A is $300 less a month. A is $1,200. B is $1,500. Each takes a month’s deposit."
+      ],
+      [
+        "8s",
+        "Cash to move in. Rent, deposit and setup. Suite A: $5,900. Suite B: $3,500. B saves up front: $2,400. Equipment costs $3,500 in A, $500 in B."
+      ],
+      [
+        "12s",
+        "The trade-off. By month nine, they tie. In this example, each takes $15,500 in cash by then."
+      ],
+      [
+        "16s",
+        "On your next tour. “What stays in the room?” List what you’d need to buy before you compare rents."
+      ]
+    ]
+  },
+  "film-002": {
+    "guide": "professional-skincare-lines-no-minimum-order",
+    "file": "videos/guides/professional-skincare-lines-no-minimum-order.mp4",
+    "poster": "images/guides/video/professional-skincare-lines-no-minimum-order.jpg",
+    "width": 720,
+    "height": 900,
+    "seconds": 20,
+    "status": "approved",
+    "approval": {
+      "by": "Luis",
+      "date": "2026-12-30"
+    },
+    "published": "2026-12-30",
+    "revision": 2,
+    "sha256": "5dcaa82a3d021e5cddba8a41bd21211a243ec3162b1cc88d4e72239cf595b504",
+    "title": "Which Professional Skincare Lines Have No Minimum Opening Order? A 20-second video",
+    "caption": "Sharing one bottle across two facials, in 20 seconds. No talking.",
+    "note": "The bottle and bowls are an AI illustration, not a real product. The other shots are our own footage.",
+    "read": [
+      [
+        "0s",
+        "Skincare orders. No minimum order? Ask what it costs to replace one empty bottle."
+      ],
+      [
+        "4s",
+        "Start with your menu. Two facials. One cleanser. If one bottle covers both, count it once when you order."
+      ],
+      [
+        "8s",
+        "Example order. What the two lists cost. Signature facial: $155. Hydration facial: $205. One combined order: $243. Buy shared products once and save $117."
+      ],
+      [
+        "12s",
+        "Ask the rep. “Can I reorder just one?” Ask for the price with shipping and any fees."
+      ],
+      [
+        "16s",
+        "Before you order. Check the retail rules, too. Products you sell may have a different minimum."
+      ]
+    ]
+  },
+  "film-003": {
+    "guide": "why-i-built-medspa-milestone",
+    "file": "videos/guides/why-i-built-medspa-milestone.mp4",
+    "poster": "images/guides/video/why-i-built-medspa-milestone.jpg",
+    "width": 720,
+    "height": 900,
+    "seconds": 20,
+    "status": "approved",
+    "approval": {
+      "by": "Luis",
+      "date": "2026-12-30"
+    },
+    "published": "2026-12-30",
+    "revision": 1,
+    "sha256": "5319193eeda944ea91045dda79a2c228df78d16f722716dd1656a40ff9fff3ce",
+    "consent": "Ruby appears in this film. Luis confirmed on 2026-12-30 that she is okay with it.",
+    "title": "You Don't Have to Stay a Dreamer: Why I Built Medspa Milestone: A 20-second video",
+    "caption": "Why I built this, in 20 seconds. No talking.",
+    "note": "All shots are our own footage.",
+    "read": [
+      [
+        "0s",
+        "A note from Luis. We opened twice. I helped my wife open her business both times."
+      ],
+      [
+        "4s",
+        "After opening day. Keeping it going was hard. Getting out of one lease cost us around $6,000."
+      ],
+      [
+        "8s",
+        "What I wish we’d asked. Before we signed. The room: What’s included? Rent: How many visits? Leaving: What would we owe? We needed these answers while we still had a choice."
+      ],
+      [
+        "12s",
+        "Why I built this. I work in IT. I wanted Ruby to see those costs in one place."
+      ],
+      [
+        "16s",
+        "Medspa Milestone. Start with one decision. What would you want to know before signing?"
+      ]
+    ]
+  },
   "film-004": {
     "guide": "how-many-facials-to-cover-suite-rent",
     "file": "videos/guides/how-many-facials-to-cover-suite-rent.mp4",
@@ -40,10 +165,10 @@
     },
     "published": "2026-12-30"
   },
-  "film-002": {
-    "guide": "professional-skincare-lines-no-minimum-order",
-    "file": "videos/guides/professional-skincare-lines-no-minimum-order.mp4",
-    "poster": "images/guides/video/professional-skincare-lines-no-minimum-order.jpg",
+  "film-005": {
+    "guide": "cost-to-leave-salon-suite-lease-early",
+    "file": "videos/guides/cost-to-leave-salon-suite-lease-early.mp4",
+    "poster": "images/guides/video/cost-to-leave-salon-suite-lease-early.jpg",
     "width": 720,
     "height": 900,
     "seconds": 20,
@@ -53,31 +178,32 @@
       "date": "2026-12-30"
     },
     "published": "2026-12-30",
-    "revision": 2,
-    "sha256": "5dcaa82a3d021e5cddba8a41bd21211a243ec3162b1cc88d4e72239cf595b504",
-    "title": "Which Professional Skincare Lines Have No Minimum Opening Order? A 20-second video",
-    "caption": "Sharing one bottle across two facials, in 20 seconds. No talking.",
-    "note": "The bottle and bowls are an AI illustration, not a real product. The other shots are our own footage.",
+    "revision": 1,
+    "sha256": "78f1a64008f1c0a410d25f85037f0ac1683e1add07a0882bd6b29b051c14ff85",
+    "consent": "Ruby appears in this film. Luis confirmed on 2026-12-30 that she is okay with it.",
+    "title": "What It Really Costs to Leave a Salon Suite Lease Early: A 20-second video",
+    "caption": "What to ask before you sign a lease, in 20 seconds. No talking.",
+    "note": "All shots are our own footage.",
     "read": [
       [
         "0s",
-        "Skincare orders. No minimum order? Ask what it costs to replace one empty bottle."
+        "Leaving a lease. It cost us about $6,000. That’s what Ruby and I paid to get out of one lease."
       ],
       [
         "4s",
-        "Start with your menu. Two facials. One cleanser. If one bottle covers both, count it once when you order."
+        "Ask before signing. “When would I stop paying rent?” Find the early exit terms in the lease."
       ],
       [
         "8s",
-        "Example order. What the two lists cost. Signature facial: $155. Hydration facial: $205. One combined order: $243. Buy shared products once and save $117."
+        "Three questions. If I leave early… Notice: How many days? Exit fee: How much? Rent: Until what date? Ask how a new renter would change what you owe."
       ],
       [
         "12s",
-        "Ask the rep. “Can I reorder just one?” Ask for the price with shipping and any fees."
+        "Look around the room. What has to stay behind? Count what you spent on fixtures you can’t take."
       ],
       [
         "16s",
-        "Before you order. Check the retail rules, too. Products you sell may have a different minimum."
+        "Get it in writing. “Can you show me where?” Ask which clause applies. Local rules can matter, too."
       ]
     ]
   },
@@ -122,6 +248,48 @@
       ]
     ]
   },
+  "film-007": {
+    "guide": "circadia-vs-face-reality",
+    "file": "videos/guides/circadia-vs-face-reality.mp4",
+    "poster": "images/guides/video/circadia-vs-face-reality.jpg",
+    "width": 720,
+    "height": 900,
+    "seconds": 20,
+    "status": "approved",
+    "approval": {
+      "by": "Luis",
+      "date": "2026-12-30"
+    },
+    "published": "2026-12-30",
+    "revision": 2,
+    "sha256": "487cc8fc43eadc79b93c2e1ff2120eeb343fd237aa3690f2c5ccb904d4eef1f1",
+    "consent": "Ruby appears in this film. Luis confirmed on 2026-12-30 that she is okay with it.",
+    "title": "Circadia or Face Reality: Which Fits Your First Facial Room? A 20-second video",
+    "caption": "Circadia or Face Reality, in 20 seconds. No talking.",
+    "note": "The bottle and bowls are an AI illustration, not a real product. The other shots are our own footage.",
+    "read": [
+      [
+        "0s",
+        "Choosing skincare. Circadia or Face Reality? Which services do you want to offer first?"
+      ],
+      [
+        "4s",
+        "A mixed menu. Circadia has no minimum. Price the products for your first two facials."
+      ],
+      [
+        "8s",
+        "Face Reality example. The acne training route. Training: $800. Qualifying order: $1,200. Discount: $800 off. One eligible order within 30 days of passing."
+      ],
+      [
+        "12s",
+        "Compare both routes. What would you pay today? Include training, products, shipping and tax."
+      ],
+      [
+        "16s",
+        "Ask both reps. Send the same two facials. Ask each rep for the smallest order that covers both."
+      ]
+    ]
+  },
   "film-008": {
     "guide": "start-before-you-have-a-suite",
     "file": "videos/guides/start-before-you-have-a-suite.mp4",
@@ -160,6 +328,48 @@
       [
         "16s",
         "One thing tonight. Save their exact words. Use them to explain who your first service helps."
+      ]
+    ]
+  },
+  "film-009": {
+    "guide": "llc-ein-bank-account-which-comes-first",
+    "file": "videos/guides/llc-ein-bank-account-which-comes-first.mp4",
+    "poster": "images/guides/video/llc-ein-bank-account-which-comes-first.jpg",
+    "width": 720,
+    "height": 900,
+    "seconds": 20,
+    "status": "approved",
+    "approval": {
+      "by": "Luis",
+      "date": "2026-12-30"
+    },
+    "published": "2026-12-30",
+    "revision": 1,
+    "sha256": "f978d11928c6ffc66733e840ecad205409ff03f23488d6aecb87ae22eb7bea0f",
+    "consent": "Ruby appears in this film. Luis confirmed on 2026-12-30 that she is okay with it.",
+    "title": "LLC, EIN, Bank Account: Which Comes First? A 20-second video",
+    "caption": "LLC, EIN or bank account first, in 20 seconds. No talking.",
+    "note": "All shots are our own footage.",
+    "read": [
+      [
+        "0s",
+        "Business paperwork. LLC, EIN or bank first? First, decide which business type fits you."
+      ],
+      [
+        "4s",
+        "If you choose an LLC. Check your state’s steps. Form the LLC before applying for its federal tax ID."
+      ],
+      [
+        "8s",
+        "Example for an LLC. Keep each record. State filing: Formation papers. IRS application: EIN letter. Business bank: Account details. Ask your bank which documents it needs."
+      ],
+      [
+        "12s",
+        "The federal tax ID. The IRS issues EINs for free. Save the confirmation when you get it."
+      ],
+      [
+        "16s",
+        "Separate check. Can you work in this room? Check local permits and license rules for your services."
       ]
     ]
   },
