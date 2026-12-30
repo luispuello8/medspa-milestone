@@ -6619,3 +6619,16 @@ Luis saw the 004 phone preview on 2026-12-30 and wrote "perfect yes publish". Fi
 **Checks.** `tests/guide-video-354.test.mjs` (10 tests). New walk `tests/browser/guide-films-354.cjs`: every film guide at 375 and 1280 px, 100 checks (one player, 4:5, nothing downloaded before a tap, cover and file answer, it plays, the words open, no script errors).
 
 **Not checked by me:** playback on a real iPhone. That is Luis's phone test.
+
+## Build 355 · Claude: guide films are answered in pieces (iPhones)
+
+Found on the test site right after Build 354: a request for bytes 0-99 of a guide film came back as the whole file (status 200, no `Accept-Ranges`). That is Cloudflare's file store, and it is the same thing Build 345 fixed for Ruby's homepage video. iPhones do not play a video served that way.
+
+**The fix reuses Build 345.** No new code path.
+- `server/media-range.mjs`: `isMediaPath` is now true for `/videos/guides/<slug>.mp4` as well (`GUIDE_FILM`). `handleMedia` is unchanged.
+- `wrangler.jsonc`, `wrangler.plan-staging.jsonc` and the example file: `"/videos/guides/*"` added to `run_worker_first`, so the request reaches the Worker. `wrangler.app.jsonc` is untouched: the app does not serve guides.
+- `tests/guide-film-range-355.test.mjs` (5 tests): every film in `content/media/videos.json` takes this path, nothing else under the folder does, the first two bytes come back as 206, both sites send the folder to the Worker first, the app does not.
+
+**For anyone adding a film:** put it at `public/videos/guides/<slug>.mp4` (lower case, digits, hyphens) and it is covered. A film anywhere else is not, and the test will say so.
+
+**Not checked by me:** playback on a real iPhone. That is Luis's phone test.

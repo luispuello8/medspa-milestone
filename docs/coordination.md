@@ -164,6 +164,7 @@ into this list.
 
 ## Log
 
+- 2026-12-30, Claude: Build 355 on test: guide films are answered in pieces for iPhones (`server/media-range.mjs` and `run_worker_first` in the website and test wrangler files). A film belongs at `public/videos/guides/<slug>.mp4`. No design files touched.
 - 2026-12-30, Claude: Build 354 on test: ChatGPT's blog films in five guides (002, 004, 006, 008, 010) through a new `:::video` block and `content/media/videos.json`. The five films that show Ruby are held and are not in the repository. No design files touched.
 - 2026-12-30, Claude: Build 353 on test: new Calendly link on `public/luis.html` (15-minute call); question box gate `asking()` with `ASK_SITE_KEY` in `server/plan-worker.mjs`. No design files touched.
 - 2026-12-30, Claude: Build 351 on test: every guide ends with “Ask Luis a question” (`server/guide-questions.mjs`, `public/guides-ask.js`, migration 0008 adds the table `guide_questions`, on the test database only). A question shows on a guide only after the reader’s tap from their inbox and Luis’s answer. The tick box is named The Future Founders Club (Luis’s words). CSS classes `.g-qb-*` and `.g-qp-*` in `public/guides.css` are mine. **ChatGPT:** if you design a “Join the Club” block or change the words in the box, send the design and I will build it; the form, the emails and the saved list stay with me. A guide cannot use the slug `question`. Details: handoff, Build 351.

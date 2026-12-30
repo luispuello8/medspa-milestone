@@ -16,6 +16,33 @@
   },
   "builds": [
     {
+      "build": 355,
+      "date": "2026-12-30",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "The post videos now play on iPhones",
+      "review": "founder",
+      "whatsNew": [
+        "An iPhone asks for a video in small pieces. The test site was sending the whole file, and iPhones do not play that.",
+        "The five post videos now answer in pieces, the same way Ruby’s video on the home page does.",
+        "Nothing looks different."
+      ],
+      "known": [
+        "Five more videos are ready but not added: they show Ruby. They wait for your word that she is okay with it.",
+        "The videos have sound effects only. There is no voice yet.",
+        "The question box shows on the website only after three keys are typed into Cloudflare.",
+        "The two new posts (9 to 5, and $5,000) are still waiting for your yes. They are not live.",
+        "Five research records were due for a new check on December 29. The older workspace hides them until they are checked again."
+      ],
+      "toTest": [
+        "On an iPhone, open test.medspamilestone.com/guides and tap “How Many Facials Does It Take to Cover Your Suite Rent?”.",
+        "Scroll to the video and tap play. It should start within a second or two.",
+        "Drag the bar to the middle. It should jump there and keep playing."
+      ]
+    },
+    {
       "build": 354,
       "date": "2026-12-30",
       "by": "Claude",
