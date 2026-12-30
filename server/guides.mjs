@@ -23,6 +23,9 @@ async function notFound(req, env) {
   return html(body, NO_STORE, 404);
 }
 
+/* Build 354: a film still in review is compiled between two marks. The website drops it whole; test and the local preview show it. */
+export const reviewFilms = (html, production) => production ? html.replace(/<!--g-video-review-->[\s\S]*?<!--\/g-video-review-->/g, '') : html;
+
 export async function handleGuides(req, env, url, data = GUIDES, now = Date.now(), ask = null) {
   if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Method not allowed', { status: 405, headers: { Allow: 'GET, HEAD' } });
   const path = url.pathname, production = env.PLAN_ORIGIN === SITE;
@@ -50,7 +53,7 @@ export async function handleGuides(req, env, url, data = GUIDES, now = Date.now(
   // Build 346: a story can name the chapter that follows it ("next"). Once that chapter is open it leads the cards.
   const next = a.next ? pool.find(x => x.slug === a.next) : null;
   const related = [next, ...(data.links.related[a.slug] || []).map(s => pool.find(x => x.slug === s)).filter(x => x && x !== next)].filter(Boolean).slice(0, 3);
-  const text = openLinks(a.html, s => pool.some(x => x.slug === s), preview);
+  const text = reviewFilms(openLinks(a.html, s => pool.some(x => x.slug === s), preview), production);
   // Build 351: the question box and the answered questions. A draft takes none. If the list cannot be read, the guide shows without the box.
   let box = null;
   if (ask && a.status !== 'draft') { try { box = { siteKey: ask.siteKey, list: await ask.asked(a.slug) }; } catch (e) { box = null; } }

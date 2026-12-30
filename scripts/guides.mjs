@@ -30,10 +30,20 @@ export function build({ today = new Date().toISOString().slice(0, 10), now = Dat
   const articles = files.map(f => parseArticle(readFileSync(path.join(dir, f), 'utf8'), 'content/guides/' + f));
   const topics = readJson(path.join(dir, 'topics.json'), {}), authors = readJson(path.join(dir, 'authors.json'), {});
   const pillars = readJson(path.join(dir, 'pillars.json'), {});
-  const media = readJson(at('content', 'media', 'manifest.json'), {}), qa = readJson(path.join(dir, 'qa.json'), {});
+  const media = readJson(at('content', 'media', 'manifest.json'), {}), videos = readJson(at('content', 'media', 'videos.json'), {}), qa = readJson(path.join(dir, 'qa.json'), {});
   const sourceStatus = readJson(path.join(dir, 'source-status.json'), {});
   const rendered = {};
-  for (const a of articles) if (!a.error) rendered[a.slug] = renderBody(a, { media, demos });
+  for (const a of articles) if (!a.error) {
+    const r = rendered[a.slug] = renderBody(a, { media, demos, videos });
+    // Build 354: a film in a guide needs its file, its picture, its words and a known status. An approved film needs a recorded yes.
+    for (const id of r.videos) {
+      const v = videos[id];
+      for (const f of [v.file, v.poster]) if (!f || !existsSync(at('public', f))) r.problems.push('Video "' + id + '": ' + (f || 'a file') + ' is missing in public/.');
+      if (!['review', 'approved'].includes(v.status)) r.problems.push('Video "' + id + '" needs status review or approved.');
+      if (v.status === 'approved' && !(v.approval && v.approval.by && v.approval.date)) r.problems.push('Video "' + id + '" is approved with no approval on record.');
+      if (!v.title || !v.caption || !(v.read || []).length) r.problems.push('Video "' + id + '" needs a title, a caption and its words to read.');
+    }
+  }
   const slugs = new Set(articles.map(a => a.slug));
   const lib = {
     articles, topics, pillars, authors, media, rendered, today,
@@ -61,7 +71,9 @@ export function build({ today = new Date().toISOString().slice(0, 10), now = Dat
       const r = rendered[a.slug];
       const social = existsSync(at('public', 'images', 'guides', 'social', a.slug + '.jpg')) ? 'images/guides/social/' + a.slug + '.jpg' : null;
       const { body, file, keywords, searchIntent, ...rest } = a;
-      return { ...rest, html: r.html, toc: r.toc, cites: r.cites, figures: r.figures, words: r.words, minutes: minutes(r.words), faq: faqOf(body), social, qa: qa[a.slug] || null };
+      return { ...rest, html: r.html, toc: r.toc, cites: r.cites, figures: r.figures, words: r.words, minutes: minutes(r.words), faq: faqOf(body), social, qa: qa[a.slug] || null,
+        // Build 354: what the page needs to describe an approved film to search engines.
+        films: r.videos.map(id => { const v = videos[id]; return { id, title: v.title, caption: v.caption, file: v.file, poster: v.poster, seconds: v.seconds, status: v.status, published: v.published || null }; }) };
     }),
     links,
     report: Object.fromEntries(Object.entries(report).map(([k, v]) => [k, v]))

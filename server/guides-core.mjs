@@ -132,8 +132,8 @@ export function inline(text, ctx) {
 }
 
 /* ---------- rendering the body once, at compile time ---------- */
-export function renderBody(article, { media = {}, demos = {} } = {}) {
-  const cites = [], links = new Set(), locals = new Set(), problems = [], toc = [], figures = [], demosUsed = [];
+export function renderBody(article, { media = {}, demos = {}, videos = {} } = {}) {
+  const cites = [], links = new Set(), locals = new Set(), problems = [], toc = [], figures = [], demosUsed = [], videosUsed = [];
   const srcById = Object.fromEntries((article.sources || []).map(s => [s.id, s]));
   const ctx = {
     src: article.cta && article.cta.src,
@@ -217,6 +217,23 @@ export function renderBody(article, { media = {}, demos = {} } = {}) {
         return '<aside class="g-app" aria-label="From the app"><div class="g-app-pic">' + pic(asset, '', false) + '</div><div class="g-app-text"><p class="g-label">From the app</p><p class="g-app-title">' + inline(part('title'), ctx) + '</p>' +
           ls.filter(x => !/^(title|button) \|/.test(x)).map(x => '<p>' + inline(x, ctx) + '</p>').join('') + '<a class="g-btn" href="' + startLink(ctx.src, 'app', hash) + '" data-guide-cta="app">' + esc(part('button')) + '</a></div></aside>';
       }
+      // Build 354: one short film inside a guide. ":::video <id>", with the film's facts in content/media/videos.json.
+      // It never plays by itself, and "Read the video" says everything it shows, so the guide works without it.
+      // A film that is not approved is wrapped in review marks: the website drops it, a preview shows it (server/guides.mjs).
+      case 'video': {
+        const id = b.args.split(/\s+/)[0], v = videos[id];
+        if (!v) { problems.push('Video "' + id + '" is not in content/media/videos.json.'); return ''; }
+        if (videosUsed.includes(id)) { problems.push('Video "' + id + '" is used twice.'); return ''; }
+        videosUsed.push(id);
+        const review = v.status !== 'approved';
+        const rows = (v.read || []).map(r => '<li><span class="g-video-at">' + esc(r[0]) + '</span><span>' + esc(r[1]) + '</span></li>').join('');
+        const fig = '<figure class="g-video' + (review ? ' is-review' : '') + '" data-video="' + esc(id) + '">' +
+          '<video controls playsinline preload="none" width="' + Number(v.width) + '" height="' + Number(v.height) + '" poster="/' + esc(v.poster) + '" aria-label="' + esc(v.title) + '"><source src="/' + esc(v.file) + '" type="video/mp4"></video>' +
+          '<p class="g-video-off" hidden>This video can’t play right now. Everything it shows is written below.</p>' +
+          '<figcaption>' + (review ? '<span class="g-video-tag">Review cut. Not on the website.</span> ' : '') + esc(v.caption) + '</figcaption>' +
+          '<details class="g-video-read"><summary>Read the video</summary><ol>' + rows + '</ol>' + (v.note ? '<p>' + esc(v.note) + '</p>' : '') + '</details></figure>';
+        return review ? '<!--g-video-review-->' + fig + '<!--/g-video-review-->' : fig;
+      }
       case 'demo': {
         const id = b.args.split(/\s+/)[0];
         if (!DEMOS.includes(id)) { problems.push('Demo "' + id + '" is not one of: ' + DEMOS.join(', ') + '.'); return ''; }
@@ -228,7 +245,7 @@ export function renderBody(article, { media = {}, demos = {} } = {}) {
     }
   }
   const out = html(parseBody(article.body || ''));
-  return { html: out, toc, cites, links: [...links], locals: [...locals], problems, figures, demos: demosUsed, words: wordCount(article.body) };
+  return { html: out, toc, cites, links: [...links], locals: [...locals], problems, figures, demos: demosUsed, videos: videosUsed, words: wordCount(article.body) };
 }
 
 /* Build 350. The questions a guide answers under "Common questions", as plain text, for the page's FAQ data.

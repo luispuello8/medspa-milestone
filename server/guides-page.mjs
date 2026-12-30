@@ -14,7 +14,7 @@
    SOCIAL is where Luis posts: the icons at the top of every guide and in the footer read it. */
 import { SITE, esc, picture } from './guides-core.mjs';
 
-const V = '351';
+const V = '354';
 const UMAMI = '0af066f7-8ec1-4a0a-946f-abbe90c6469d';
 /* Where Luis posts. These are the accounts his OpusClip posts to (checked 2026-12-29). To change one, change it here. */
 export const SOCIAL = [
@@ -113,7 +113,10 @@ export function articlePage(a, data, { preview = false, related = [], now = Date
       { '@type': 'ListItem', position: 1, name: 'Decision Library', item: SITE + '/guides' },
       { '@type': 'ListItem', position: 2, name: a.headline, item: canonical }] },
     /* Build 350: the "Common questions" printed on the page, as FAQ data. Only with two or more. */
-    ...(faq.length > 1 ? [{ '@type': 'FAQPage', '@id': canonical + '#faq', mainEntity: faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }] : [])
+    ...(faq.length > 1 ? [{ '@type': 'FAQPage', '@id': canonical + '#faq', mainEntity: faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }] : []),
+    // Build 354: an approved film is described for search. A film still in review is never named here.
+    ...(a.films || []).filter(f => f.status === 'approved').map(f => ({ '@type': 'VideoObject', '@id': canonical + '#' + f.id, name: f.title, description: f.caption, thumbnailUrl: [SITE + '/' + f.poster],
+      uploadDate: (f.published || a.publishAt.slice(0, 10)) + 'T12:00:00-05:00', duration: 'PT' + f.seconds + 'S', contentUrl: SITE + '/' + f.file }))
   ] };
   const robots = preview ? 'noindex, nofollow' : 'index, follow, max-image-preview:large';
   const extra = '<meta property="article:published_time" content="' + esc(published) + '">\n' + (a.updated ? '<meta property="article:modified_time" content="' + esc(a.updated) + '">\n' : '') + '<meta property="article:section" content="' + esc(topic.name) + '">\n' + (hero ? '<link rel="preload" as="image" href="/' + esc((hero.variants || []).slice(-1)[0]?.file || hero.file) + '">\n' : '');

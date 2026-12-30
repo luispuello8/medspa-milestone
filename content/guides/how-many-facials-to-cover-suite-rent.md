@@ -85,6 +85,9 @@ The card fee comes from [Square's price page](https://squareup.com/us/en/pricing
 Rent by the week? Don't multiply by 4. A year has 52 weeks, so $300 a week is $1,300 a month, not $1,200.
 :::
 
+:::video film-004
+:::
+
 ## Find your rent on this table
 
 [Nav looked at suite rents](https://www.nav.com/blog/salon-suite-vs-booth-rental/) and puts most of them at roughly $265 to $900 a week, depending on where you are[^nav-suite-cost]. Find the row closest to yours.

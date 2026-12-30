@@ -548,3 +548,18 @@ p{margin:0}
 .g-qp-back{margin-top:18px;font-size:15.5px;font-weight:600}
 .g-qp-back a{color:var(--plum);text-underline-offset:3px;display:inline-block;padding:10px 0}
 @media (min-width:640px){.g-qp{padding-top:48px;padding-bottom:80px}.g-qp h1{font-size:42px}}
+
+/* Build 354: a short film inside a guide. At most 420px wide, always 4:5, never plays by itself. "Read the video" says what it shows. */
+.g-video{margin:32px auto;max-width:420px}
+.g-video video{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:22px;border:1px solid var(--line);background:var(--plum);box-shadow:0 22px 50px rgba(20,17,18,.10)}
+.g-video figcaption{font-size:13px;line-height:1.5;color:var(--soft);text-align:center;margin-top:10px}
+.g-video-tag{display:inline-block;font-weight:700;color:var(--gold-ink);background:var(--gold-soft);border-radius:999px;padding:2px 10px}
+.g-video-off{font-size:14px;line-height:1.5;color:var(--plum);background:var(--plum-soft);border-radius:14px;padding:10px 14px;margin:10px 0 0;text-align:center}
+.g-video-read{margin-top:12px;border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:0 16px}
+.g-video-read summary{cursor:pointer;font-family:var(--sans);font-weight:700;font-size:15px;color:var(--plum);padding:14px 0;min-height:44px;box-sizing:border-box}
+.g-video-read summary:focus-visible{outline:2px solid var(--plum);outline-offset:4px;border-radius:8px}
+.g-video-read ol{list-style:none;margin:0 0 6px;padding:0}
+.g-video-read li{display:flex;gap:10px;font-size:15px;line-height:1.5;padding:9px 0;border-top:1px solid var(--line);margin:0}
+.g-video-read li::before{content:none}
+.g-video-at{flex:0 0 40px;font-weight:700;color:var(--gold-ink);font-variant-numeric:tabular-nums}
+.g-video-read p{font-size:13px;line-height:1.5;color:var(--soft);margin:6px 0 14px}

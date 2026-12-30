@@ -114,6 +114,9 @@ Then check each one two ways.
 
 **Can you say how it helps?** The SBA says a business plan should describe what you offer and explain how it benefits your customers[^sba-plan]. Try it in one sentence. If you can't, that service isn't ready for the menu yet.
 
+:::video film-010
+:::
+
 ## What each new service adds
 
 | If you add | It can bring |

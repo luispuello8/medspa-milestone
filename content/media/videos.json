@@ -1,0 +1,207 @@
+{
+  "film-004": {
+    "guide": "how-many-facials-to-cover-suite-rent",
+    "file": "videos/guides/how-many-facials-to-cover-suite-rent.mp4",
+    "poster": "images/guides/video/how-many-facials-to-cover-suite-rent.jpg",
+    "width": 720,
+    "height": 900,
+    "seconds": 20,
+    "status": "approved",
+    "revision": 2,
+    "sha256": "099b9e80f16889892c92c5d8ed752ad4c61ce24f7f35891d8f6d9723b13fa9aa",
+    "title": "How many $95 facials cover suite rent? A 20-second video",
+    "caption": "The rent math in 20 seconds. No talking.",
+    "note": "The close-up of cream is an AI illustration, not a real product. The other shots are our own footage.",
+    "read": [
+      [
+        "0s",
+        "Suite rent. How many $95 facials? Say the room costs $300 a week. How many visits cover rent?"
+      ],
+      [
+        "4s",
+        "One paid visit. Start with $95. Take out $12 for supplies and a $2.62 card fee."
+      ],
+      [
+        "8s",
+        "Worked example. What’s left for rent? After costs: $80.38 / visit. Average rent: $1,300 / month. Round up: 17 visits. Divide $1,300 by $80.38 and round up."
+      ],
+      [
+        "12s",
+        "Why round up? 16 visits leave you short. You’d have $1,286.08. That’s $13.92 shy of rent."
+      ],
+      [
+        "16s",
+        "Your turn. 17 visits cover rent alone. Try your price and costs. Then add overhead and your pay."
+      ]
+    ],
+    "approval": {
+      "by": "Luis",
+      "date": "2026-12-30"
+    },
+    "published": "2026-12-30"
+  },
+  "film-002": {
+    "guide": "professional-skincare-lines-no-minimum-order",
+    "file": "videos/guides/professional-skincare-lines-no-minimum-order.mp4",
+    "poster": "images/guides/video/professional-skincare-lines-no-minimum-order.jpg",
+    "width": 720,
+    "height": 900,
+    "seconds": 20,
+    "status": "approved",
+    "approval": {
+      "by": "Luis",
+      "date": "2026-12-30"
+    },
+    "published": "2026-12-30",
+    "revision": 2,
+    "sha256": "5dcaa82a3d021e5cddba8a41bd21211a243ec3162b1cc88d4e72239cf595b504",
+    "title": "Which Professional Skincare Lines Have No Minimum Opening Order? A 20-second video",
+    "caption": "Sharing one bottle across two facials, in 20 seconds. No talking.",
+    "note": "The bottle and bowls are an AI illustration, not a real product. The other shots are our own footage.",
+    "read": [
+      [
+        "0s",
+        "Skincare orders. No minimum order? Ask what it costs to replace one empty bottle."
+      ],
+      [
+        "4s",
+        "Start with your menu. Two facials. One cleanser. If one bottle covers both, count it once when you order."
+      ],
+      [
+        "8s",
+        "Example order. What the two lists cost. Signature facial: $155. Hydration facial: $205. One combined order: $243. Buy shared products once and save $117."
+      ],
+      [
+        "12s",
+        "Ask the rep. “Can I reorder just one?” Ask for the price with shipping and any fees."
+      ],
+      [
+        "16s",
+        "Before you order. Check the retail rules, too. Products you sell may have a different minimum."
+      ]
+    ]
+  },
+  "film-006": {
+    "guide": "face-reality-certification-cost",
+    "file": "videos/guides/face-reality-certification-cost.mp4",
+    "poster": "images/guides/video/face-reality-certification-cost.jpg",
+    "width": 720,
+    "height": 900,
+    "seconds": 20,
+    "status": "approved",
+    "approval": {
+      "by": "Luis",
+      "date": "2026-12-30"
+    },
+    "published": "2026-12-30",
+    "revision": 2,
+    "sha256": "db607a770a7a3af1fd3c74fbbe2c2fb2055242dffd0aed44274877620cf84706",
+    "title": "How Much Does Face Reality Certification Cost? A 20-second video",
+    "caption": "What Face Reality training really costs, in 20 seconds. No talking.",
+    "note": "The box of bottles is an AI illustration, not a real order or product. The other shots are our own footage.",
+    "read": [
+      [
+        "0s",
+        "Face Reality. Is $800 the whole cost? That’s the training fee in this example."
+      ],
+      [
+        "4s",
+        "After you pass. One qualifying order. Order $1,200 or more within 30 days of passing for $800 off."
+      ],
+      [
+        "8s",
+        "Minimum qualifying order. How the discount works. Training: $800. Order after discount: $400. Total paid: $1,200. This example leaves out tax and shipping."
+      ],
+      [
+        "12s",
+        "Watch the deadline. Two $600 orders won’t do. The discount applies to a single qualifying order."
+      ],
+      [
+        "16s",
+        "Before you enroll. Check your order date. Ask which items qualify and what paperwork you need."
+      ]
+    ]
+  },
+  "film-008": {
+    "guide": "start-before-you-have-a-suite",
+    "file": "videos/guides/start-before-you-have-a-suite.mp4",
+    "poster": "images/guides/video/start-before-you-have-a-suite.jpg",
+    "width": 720,
+    "height": 900,
+    "seconds": 20,
+    "status": "approved",
+    "approval": {
+      "by": "Luis",
+      "date": "2026-12-30"
+    },
+    "published": "2026-12-30",
+    "revision": 1,
+    "sha256": "fa8c5712fb3f0d55dea2a68f055249c0bf18d436462308cfe7853568f1cef10a",
+    "title": "You Don't Need a Suite to Start Building Your Business: A 20-second video",
+    "caption": "One thing you can do tonight, in 20 seconds. No talking.",
+    "note": "All shots are our own footage.",
+    "read": [
+      [
+        "0s",
+        "Before you have a suite. Still waiting for a room? Open a note on your phone. You can start there."
+      ],
+      [
+        "4s",
+        "Finish one sentence. “I want to help people who…” Try “people who feel lost booking their first facial.”"
+      ],
+      [
+        "8s",
+        "A sample first draft. Build around that person. Choose: 3 services. Price: 1 visit. Ask: 5 people. Check which services you’re allowed to offer."
+      ],
+      [
+        "12s",
+        "Ask someone you know. “What have you tried?” Listen for the words they use to describe the problem."
+      ],
+      [
+        "16s",
+        "One thing tonight. Save their exact words. Use them to explain who your first service helps."
+      ]
+    ]
+  },
+  "film-010": {
+    "guide": "how-many-services-on-your-first-menu",
+    "file": "videos/guides/how-many-services-on-your-first-menu.mp4",
+    "poster": "images/guides/video/how-many-services-on-your-first-menu.jpg",
+    "width": 720,
+    "height": 900,
+    "seconds": 20,
+    "status": "approved",
+    "approval": {
+      "by": "Luis",
+      "date": "2026-12-30"
+    },
+    "published": "2026-12-30",
+    "revision": 2,
+    "sha256": "8087a9ea207fa2ad5b1aa0f1e73290dfac1d08a172d4cfc1fb3de944f11765c9",
+    "title": "How Many Services Should Be on Your First Menu? A 20-second video",
+    "caption": "A first menu of three, in 20 seconds. No talking.",
+    "note": "The close-up of cream is an AI illustration, not a real product. The other shots are our own footage.",
+    "read": [
+      [
+        "0s",
+        "Your first menu. I’d start with three. Here’s how I’d pick three services a client can tell apart."
+      ],
+      [
+        "4s",
+        "The first choice. Start with a signature facial. Make it easy for a new client to choose."
+      ],
+      [
+        "8s",
+        "A sample menu. Give each one a job. Signature: A first visit. Hydration: Dry skin. Express: A shorter visit. Check that each fits your license and training."
+      ],
+      [
+        "12s",
+        "Before adding a fourth. What else would I buy? List any new products, tools and training it needs."
+      ],
+      [
+        "16s",
+        "Test the menu. “Book this one if…” Finish that sentence for each service in plain words."
+      ]
+    ]
+  }
+}

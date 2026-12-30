@@ -56,6 +56,17 @@
     else root.addEventListener('load', function () { track('guide_view'); });
   }
 
+  // Build 354: a film in a guide. If its file cannot load, say so and open its words. Count the first play, nothing else.
+  Array.prototype.forEach.call(document.querySelectorAll('.g-video'), function (fig) {
+    var video = fig.querySelector('video'), source = fig.querySelector('source'), off = fig.querySelector('.g-video-off'), read = fig.querySelector('details');
+    if (!video) return;
+    var played = false;
+    function fail() { if (off) off.hidden = false; if (read) read.open = true; }
+    video.addEventListener('error', fail);
+    if (source) source.addEventListener('error', fail);
+    video.addEventListener('play', function () { if (!played) { played = true; track('guide_video_play'); } });
+  });
+
   document.addEventListener('click', function (ev) {
     var t = ev.target;
     var cta = t.closest && t.closest('[data-guide-cta]');

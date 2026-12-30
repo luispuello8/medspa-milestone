@@ -4743,3 +4743,20 @@ Not copied: the two posts still in review (9 to 5, and $5,000), the 90-day progr
 One test differs from test's copy until the next test build: `tests/blog-cards-faq-350.test.mjs` asks for at least three guides with common questions, not five, because two of the five are the posts in review.
 
 Checks on this branch: `node --test` 1,209 of 1,209; `guides:check`; the blog walk at 320, 375 and 1280 px; the question walk against the real Worker with an in-memory database; the calendar opens with the new link at 375 px.
+
+## Website · 2026-12-30 · Claude: a 20-second film inside five guides
+
+Luis saw the phone preview of 004 on 2026-12-30 and wrote "perfect yes publish". Copied from tag `test-build-355` by file, never by merging `test`:
+
+- Builds 354 and 355 only: the `:::video` block (`server/guides-core.mjs`, `server/guides.mjs`, `server/guides-page.mjs`, `scripts/guides.mjs`, `public/guides.css`, `public/guides.js`), `content/media/videos.json`, five guide files, five MP4s in `public/videos/guides/`, five cover pictures in `public/images/guides/video/`, and the tests.
+- `server/media-range.mjs` and `"/videos/guides/*"` in `run_worker_first`: a film is answered in pieces, which iPhones need.
+
+The five films: 002 no minimum order, 004 suite rent, 006 Face Reality cost, 008 start before you have a suite, 010 first menu. All approved in `videos.json` with Luis's yes recorded.
+
+Not copied: the five films that show Ruby (001, 003, 005, 007, 009). They are not in this repository and wait for Luis's word that she is okay with it. Also not copied: the posts in review, the 90-day program and every other test-only build.
+
+**Two corrections to the note above this one.** The live database has migration `0008_guide_questions.sql` (applied 2026-12-30 after a restore point). `RATE_PEPPER` is set on the website Worker. The question box now waits on three secrets only: `ASK_SITE_KEY`, `TURNSTILE_SECRET`, `RESEND_API_KEY`.
+
+Checks on this branch: `node --test` 1,224 of 1,224; `guides:check`; the film walk (`tests/browser/guide-films-354.cjs`) on five guides at 375 and 1280 px; the blog walk at 320, 375 and 1280 px.
+
+**Not checked by me:** playback on a real iPhone.

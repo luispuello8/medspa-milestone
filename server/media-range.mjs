@@ -4,7 +4,9 @@
 // first (run_worker_first in the wrangler files), and the Worker cuts the piece that was asked for.
 // The file's own type, tag and cache rule are passed on as the store gives them. Nothing is logged or kept.
 export const MEDIA_PATHS = ["/luis-files/ruby-suite.mp4", "/luis-files/ruby-suite.webm"];
-export const isMediaPath = path => MEDIA_PATHS.includes(path);
+// Build 355: the 20-second films inside guides (public/videos/guides/<slug>.mp4) take the same path, for the same reason.
+export const GUIDE_FILM = /^\/videos\/guides\/[a-z0-9-]+\.mp4$/;
+export const isMediaPath = path => MEDIA_PATHS.includes(path) || GUIDE_FILM.test(path);
 
 /* One range, as phones send it: "bytes=0-1", "bytes=500-", "bytes=-500".
    Returns {start, end}, "none" when the piece is outside the file, or null when the whole file is the right answer. */
