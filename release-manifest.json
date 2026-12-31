@@ -16,6 +16,26 @@
   },
   "builds": [
     {
+      "build": 362,
+      "date": "2026-12-30",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "The 13 posts are on the website",
+      "review": "internal",
+      "whatsNew": [
+        "The test site now matches the website: the 13 new films and 13 photos are approved and no longer say review.",
+        "Approved photos are in the list Google reads."
+      ],
+      "known": [
+        "Post 014 is still a draft, on the test site only."
+      ],
+      "toTest": [
+        "Nothing new to test. The posts are at medspamilestone.com/guides."
+      ]
+    },
+    {
       "build": 361,
       "date": "2026-12-30",
       "by": "Claude",

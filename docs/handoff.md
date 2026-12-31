@@ -6799,3 +6799,9 @@ Luis reviewed 013, gave five points, and asked for all the other guides to be re
 - **Guide text.** Next-step lists on all but 011, an own "Tonight" task and closing line for each guide, jumps for "I already signed" and "I'm still looking" in 005, "Do you have that many spots?" in 004, "What would a client book with you first?" in 007. 012 no longer claims rent starts at signing.
 - **Not done on purpose.** The proposed new opening for 011 waits for Luis. Ruby has not read 011's film words (they are the published words).
 - Walks: tests/browser/guide-standard-361.cjs (all thirteen), guide-013-gold-359.cjs, guide-films-354.cjs.
+
+## Build 362 · Claude: guides 001 to 013 published, test back in step
+
+Luis said publish on 2026-12-30. Website master 551bbbf, tag website-2026-12-30-blog-standard: blog files only, from test build 361.
+- All 13 films and 13 photos are approved. The 014 draft and its photos stay on test.
+- Fixed before publishing: the compiled data had no approval mark for photos, so the sitemap would have dropped every one (from Build 360). scripts/guides.mjs now carries it.

@@ -37,7 +37,7 @@ const watchdog = setTimeout(() => { console.log('FAIL the walk took too long'); 
   const film = page.locator('figure.g-video[data-video="film-013"]');
   ok((await film.count()) === 1, 'one film in the guide');
   ok(await page.evaluate(() => { const a = document.querySelector('.g-answer'), f = document.querySelector('.g-video'), h = document.querySelector('.g-body h2'); return !!(a.compareDocumentPosition(f) & 4) && !!(f.compareDocumentPosition(h) & 4); }), 'the film sits between the short answer and the first section');
-  ok(/Review cut\. Not on the website\./.test(await film.innerText()), 'it is marked as a review cut');
+  ok(/Review cut\. Not on the website\./.test(await film.innerText()) === (require('../../content/media/videos.json')['film-013'].status !== 'approved'), 'it says review cut only while it is one');
   const v = await page.evaluate(() => { const x = document.querySelector('.g-video video'); return { controls: x.controls, autoplay: x.autoplay, paused: x.paused, preload: x.preload, inline: x.playsInline, poster: !!x.poster, w: Math.round(x.getBoundingClientRect().width) }; });
   ok(v.controls && !v.autoplay && v.paused && v.preload === 'none' && v.inline && v.poster, 'the film waits for her: controls, no autoplay, a poster');
   ok(v.w <= 420 && v.w >= 300, 'the film fits the phone (' + v.w + ' px wide)');

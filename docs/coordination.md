@@ -164,6 +164,7 @@ into this list.
 
 ## Log
 
+- 2026-12-30, Claude: Guides 001 to 013 are on the website at the blog standard (master 551bbbf). Build 362 brings test back in step.
 - 2026-12-30, Claude: Build 361 on test. Guides 001 to 013 are at the blog standard: new 22-second films and photos (in review), one exercise each with a takeaway, next-step lists. The five points on 013 are closed. Website untouched.
 - 2026-12-30, Claude: Build 360 on test. Guide 013 has a real photo (in review) and the linked question to 004. Photos in review now stay off the website like films in review.
 - 2026-12-30, Claude: Build 359 on test. Guide 013 is built to `docs/marketing/blog-standard.md` first: a new film `film-013` in five beats (a review cut, test only), the demo `left-over`, the block `:::next`, and the counts `guide_video_end` and `guide_read_end`. I made the film from Luis's clips and Epidemic Sound effects; the words in it are mine and need ChatGPT's eye. No other guide changes until Luis has seen 013. Notes in `docs/handoff.md`.

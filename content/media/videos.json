@@ -6,7 +6,12 @@
   "width": 720,
   "height": 900,
   "seconds": 22,
-  "status": "review",
+  "status": "approved",
+  "approval": {
+   "by": "Luis",
+   "date": "2026-12-30"
+  },
+  "published": "2026-12-30",
   "revision": 2,
   "sha256": "1beb10760ecba0afa5138afc00488916731b94a98a832f29a16a93a1013bc268",
   "consent": "Ruby appears in this film. Luis confirmed on 2026-12-30 that she is okay with it.",
@@ -47,7 +52,12 @@
   "width": 720,
   "height": 900,
   "seconds": 22,
-  "status": "review",
+  "status": "approved",
+  "approval": {
+   "by": "Luis",
+   "date": "2026-12-30"
+  },
+  "published": "2026-12-30",
   "revision": 3,
   "sha256": "4954ce02d6b6a863f14f11dd817bfce8c8ac44fbdef065e72f712b84aa585393",
   "consent": "Ruby appears in this film. Luis confirmed on 2026-12-30 that she is okay with it.",
@@ -88,7 +98,12 @@
   "width": 720,
   "height": 900,
   "seconds": 22,
-  "status": "review",
+  "status": "approved",
+  "approval": {
+   "by": "Luis",
+   "date": "2026-12-30"
+  },
+  "published": "2026-12-30",
   "revision": 2,
   "sha256": "95c0e235bf9f26199500429aef752214c835d02556b948ec9bd27e9ea0c47c4a",
   "title": "You Don't Have to Stay a Dreamer: Why I Built Medspa Milestone: A 22-second video",
@@ -128,7 +143,12 @@
   "width": 720,
   "height": 900,
   "seconds": 22,
-  "status": "review",
+  "status": "approved",
+  "approval": {
+   "by": "Luis",
+   "date": "2026-12-30"
+  },
+  "published": "2026-12-30",
   "revision": 3,
   "sha256": "6b2f5819dba99e4b037ddf8b1c87c8e91776ffed83fb04c7e390a76c192ad03a",
   "consent": "Ruby appears in this film. Luis confirmed on 2026-12-30 that she is okay with it.",
@@ -165,7 +185,12 @@
   "width": 720,
   "height": 900,
   "seconds": 22,
-  "status": "review",
+  "status": "approved",
+  "approval": {
+   "by": "Luis",
+   "date": "2026-12-30"
+  },
+  "published": "2026-12-30",
   "revision": 2,
   "sha256": "6fd175a3a52adb16255cac229f0cd4cd2bb2bc82418c62f2f591e2458d2de994",
   "consent": "Ruby appears in this film. Luis confirmed on 2026-12-30 that she is okay with it.",
@@ -206,7 +231,12 @@
   "width": 720,
   "height": 900,
   "seconds": 22,
-  "status": "review",
+  "status": "approved",
+  "approval": {
+   "by": "Luis",
+   "date": "2026-12-30"
+  },
+  "published": "2026-12-30",
   "revision": 3,
   "sha256": "70933442d99d6ed8dc60c7d01374b7c4284d3632e701cc5b81ed342b0f67b963",
   "title": "How Much Does Face Reality Certification Cost? A 22-second video",
@@ -246,7 +276,12 @@
   "width": 720,
   "height": 900,
   "seconds": 22,
-  "status": "review",
+  "status": "approved",
+  "approval": {
+   "by": "Luis",
+   "date": "2026-12-30"
+  },
+  "published": "2026-12-30",
   "revision": 3,
   "sha256": "9d50f62923f172fc878f97f6e40d082a9c1768280d38af6a7425cb45f732c200",
   "consent": "Ruby appears in this film. Luis confirmed on 2026-12-30 that she is okay with it.",
@@ -287,7 +322,12 @@
   "width": 720,
   "height": 900,
   "seconds": 22,
-  "status": "review",
+  "status": "approved",
+  "approval": {
+   "by": "Luis",
+   "date": "2026-12-30"
+  },
+  "published": "2026-12-30",
   "revision": 2,
   "sha256": "8d96167daf1a57ea1fee7b8fb577868b62d4881000961e4635427332118493f4",
   "title": "You Don't Need a Suite to Start Building Your Business: A 22-second video",
@@ -327,7 +367,12 @@
   "width": 720,
   "height": 900,
   "seconds": 22,
-  "status": "review",
+  "status": "approved",
+  "approval": {
+   "by": "Luis",
+   "date": "2026-12-30"
+  },
+  "published": "2026-12-30",
   "revision": 2,
   "sha256": "6a4f2bb04b558f04299438abdd1d2244b14d79b56d15629ae40fc714b73f6a2a",
   "consent": "Ruby appears in this film. Luis confirmed on 2026-12-30 that she is okay with it.",
@@ -368,7 +413,12 @@
   "width": 720,
   "height": 900,
   "seconds": 22,
-  "status": "review",
+  "status": "approved",
+  "approval": {
+   "by": "Luis",
+   "date": "2026-12-30"
+  },
+  "published": "2026-12-30",
   "revision": 3,
   "sha256": "48cc6fef818008a0c159daff2ddd63ac5a109ada85dd20bac693f439946818e8",
   "consent": "Ruby appears in this film. Luis confirmed on 2026-12-30 that she is okay with it.",
@@ -405,7 +455,12 @@
   "width": 720,
   "height": 900,
   "seconds": 22,
-  "status": "review",
+  "status": "approved",
+  "approval": {
+   "by": "Luis",
+   "date": "2026-12-30"
+  },
+  "published": "2026-12-30",
   "revision": 1,
   "sha256": "82a17c8cb6f73fb5f0cc0620881d42bee913a0180958eccbaf94efb515672f22",
   "title": "My First Client Was My Wife: A 22-second video",
@@ -445,7 +500,12 @@
   "width": 720,
   "height": 900,
   "seconds": 22,
-  "status": "review",
+  "status": "approved",
+  "approval": {
+   "by": "Luis",
+   "date": "2026-12-30"
+  },
+  "published": "2026-12-30",
   "revision": 1,
   "sha256": "e0717c6da5b400543b459c5309bf0efd2cf55040c208728cb498e3dda118c69c",
   "consent": "Ruby appears in this film. Luis confirmed on 2026-12-30 that she is okay with it.",
@@ -486,7 +546,12 @@
   "width": 720,
   "height": 900,
   "seconds": 22,
-  "status": "review",
+  "status": "approved",
+  "approval": {
+   "by": "Luis",
+   "date": "2026-12-30"
+  },
+  "published": "2026-12-30",
   "revision": 2,
   "sha256": "c10330de224cb9293e4ce2cc22e8e150e87cfc7f208deee97332fe0b44ad0f39",
   "consent": "Ruby appears in this film. Luis confirmed on 2026-12-30 that she is okay with it.",

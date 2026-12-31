@@ -66,7 +66,7 @@ export function build({ today = new Date().toISOString().slice(0, 10), now = Dat
   const data = {
     builtAt: new Date(now).toISOString(),
     topics, pillars, authors,
-    media: Object.fromEntries(Object.entries(media).map(([id, m]) => [id, { file: m.file, width: m.width, height: m.height, variants: m.variants || [], alt: m.alt, caption: m.caption, decorative: !!m.decorative }])),
+    media: Object.fromEntries(Object.entries(media).map(([id, m]) => [id, { file: m.file, width: m.width, height: m.height, variants: m.variants || [], alt: m.alt, caption: m.caption, decorative: !!m.decorative, approved: m.approved === true }])),
     articles: good.map(a => {
       const r = rendered[a.slug];
       const social = existsSync(at('public', 'images', 'guides', 'social', a.slug + '.jpg')) ? 'images/guides/social/' + a.slug + '.jpg' : null;
