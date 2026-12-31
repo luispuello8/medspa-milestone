@@ -1,17 +1,23 @@
 # Four blog drafts to review (December 30, 2026)
 
-For ChatGPT. Luis wants your read before approving anything. All four are drafts on the test site. Nothing here is live or scheduled.
+Round 2 (Build 364). ChatGPT read all four and sent line edits. They are in, and the text below is the new version. All four are still drafts on the test site. Nothing here is live or scheduled.
 
-## What to send back
+## What changed from your notes
 
-For each post: **keep**, or the exact line to change and the new words. Please don't rewrite a whole post.
+- Every line edit for 019, 020, 021 and 022 is in, with the tax wording in 019 and 021.
+- 019 has its own monthly budget: all her bills, what is left, and what an empty calendar costs.
+- 020 has the longer timeline, with the business name, website name, social handles, email, booking and payments.
+- 021 ends with a finish screen: what she figured out, what is left, and one next step for this week.
+- 022 has the equipment calculator. The "Why do you want it?" exercise stays under it.
+- All four have a Save button. On a phone it opens the share sheet. On a computer it downloads a text file.
 
-1. Does it sound like Luis? Plain words, warm, careful with money.
-2. Is the first screen strong enough to keep her reading?
-3. Is any claim too strong, or missing a source? Open the source and check the number.
-4. Does the exercise leave her with something she can use?
-5. Do any two posts say the same thing? These sit close to 004, 008, 010, 012 and 013.
-6. Which one should go up first?
+## Where I did it a little differently
+
+- **The short answer stays first.** Every guide opens with it, so your new openings come right after it.
+- **021, question 7.** "What am I willing to give up?" can't be answered yes or no. It now reads "Do I know what I'm willing to give up for a little while?"
+- **019, the line about 17 visits.** It explained the old calculator. The new one shows the empty month instead, so the line points there.
+- **020 still has the $6,000 lease line,** because that is the exact mistake the paragraph is about. It is out of 021.
+- **One post a day, Thursday to Sunday,** in place of two a day for two days. 022 goes first, as you suggested. 020 lands on New Year's Day.
 
 ## House rules
 
@@ -37,12 +43,18 @@ The full text is below, so you can read it all here. It is a copy: changes go in
 *Some bills come even when nobody books. Know those first.*
 
 Google title: Esthetician Suite Monthly Expenses, Bill by Bill  
-Google line: Rent, insurance, booking software, product and card fees. See what a one-room facial suite costs each month, with an example you can change.  
+Google line: Rent, insurance, software, product and card fees. See what a one-room facial suite costs each month, then make your own monthly budget.  
 Luis asks: Which monthly bill surprised you the most?
 
 :::answer
-Three bills come even if nobody books: rent, insurance and booking software. Two more grow with every visit: product and card fees. In my example, 20 facials at $95 bring in $1,900. About $1,615 goes back out.
+Three bills come even if nobody books: rent, insurance and booking software. Two more grow with every visit: product and card fees. In my example, an empty month still costs $1,323.
 :::
+
+You just did 20 facials at $95 each. That's $1,900 in sales. Sounds like a pretty good month, right?
+
+In this example, you have $284.60 left. And we haven't talked about taxes or paying yourself yet.
+
+Let me show you where the money went.
 
 ### The bills that come no matter what
 
@@ -68,7 +80,7 @@ Those are the regular monthly prices on [Square](https://squareup.com/us/en/appo
 
 **Card fees.** On Square's free plan, an in-person card payment costs 2.6% plus 15 cents. On a $95 facial, that's $2.62.
 
-These two are easier to live with. You only pay them when somebody pays you.
+Every facial uses product. Every card payment comes with a fee. Even a free practice facial costs you something.
 
 ### A whole month, added up
 
@@ -86,7 +98,7 @@ Here is the same room with 20 facials.
 Example numbers. Laundry, phone, ads, retail, repairs, tips and taxes are left out. Add yours.
 :::
 
-You brought in $1,900. You keep $284.60.
+You brought in $1,900. After these five expenses, $284.60 is left before taxes, your pay and anything we haven't counted.
 
 Now look what happens when the visits change.
 
@@ -98,22 +110,25 @@ Now look what happens when the visits change.
 
 That's one month, rounded to the dollar.
 
-Twice the visits didn't mean twice the bills. The rent stayed the same. That's why the first 17 facials feel slow, and the ones after feel different.
+Your first 17 facials cover the bills we listed. Facial number 18 leaves another $80.38. That's why I want you to know your numbers before you fall in love with a room.
 
 :::ember
 Learn your quiet-month number first. In this example it's $1,323: rent plus insurance. That's what you owe with an empty calendar.
 :::
 
-### Try it with your bills
+### Make your own monthly budget
 
-Put your rent in. Then put insurance, software, laundry and phone together in "Other bills each month."
+Enter your rent, your price and your product cost. Add your other monthly bills. Then look at "With no clients." That's what an empty calendar costs you.
 
-:::demo rent-cover
+:::demo month-bills
 rent | 300
 unit | week
+visits | 20
 price | 95
 product | 12
-bills | 23
+insurance | 23
+software | 0
+other | 0
 :::
 
 :::figure suite-door-open
@@ -126,7 +141,7 @@ The bills start when this door is yours, not when the first client walks in.
 
 **Laundry.** Your time counts here too. Ask if the building has a washer. It's one of the [15 questions to ask before renting a suite](https://medspamilestone.com/guides/esthetician-suite-rental-questions).
 
-**Taxes.** Nobody takes them out for you anymore. The IRS says the [self-employment tax rate is 15.3%](https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes), and it starts at $400 of net earnings in a year. Income tax is separate. It also splits the year into [four payment periods](https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes). I'm not an accountant. Ask one what to set aside from each visit.
+**Taxes.** The IRS generally applies [self-employment tax](https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes) when your net earnings from self-employment reach $400 in a year. The standard rate is 15.3%. Income tax is separate. If you still have a job, [adjusting your paycheck withholding](https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes) may be an option. Ask an accountant what makes sense for you.
 
 **Paying you.** You're a bill too. Put your own number on the list.
 
@@ -152,9 +167,11 @@ Ask before you add a bill you don't have. Nav says suite rent usually covers the
 
 ### Tonight
 
-Write down three numbers: your rent, your insurance and your software.
+Open your notes and finish this sentence.
 
-Add them. That's what an empty month costs you. Now you know the number your savings has to cover.
+> If nobody books next month, my business will still cost me $____.
+
+Include every bill that comes even when your calendar is empty. That's the number I'd want before signing a lease.
 
 Want to talk about where you are? [Book a free 15-minute call with me](/luis). We'll talk about your goals, what's in your way, and whether we're a good fit.
 
@@ -174,7 +191,7 @@ All of it. | guide:open-your-suite-while-working-9-to-5 | Keep your paycheck whi
 - [Vagaro: Vagaro pricing](https://www.vagaro.com/pro/pricing). The Standard plan for one calendar is regularly $30 a month, shown at $23.99 a month for the first 6 months.
 - [Texas Department of Licensing and Regulation: Apply for an establishment license](https://www.tdlr.texas.gov/barbering-and-cosmetology/establishments/apply.htm). A mini-establishment license is $70. Establishment licenses are valid for two years. All requirements are met within one year of the application or it is void.
 - [Internal Revenue Service: Self-employment tax](https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes). The self-employment tax rate is 15.3%. It applies when net earnings from self-employment are $400 or more.
-- [Internal Revenue Service: Estimated taxes](https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes). People in business for themselves generally need to make estimated tax payments. The year is divided into four payment periods.
+- [Internal Revenue Service: Estimated taxes](https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes). People in business for themselves generally need to make estimated tax payments. Someone who also has a paycheck can ask the employer to withhold more, with a new Form W-4.
 - [U.S. Small Business Administration: Calculate your startup costs](https://www.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs). One-time expenses are the initial costs to start. Monthly expenses typically include rent and utility bills. Count at least one year of monthly expenses.
 
 ---
@@ -191,28 +208,31 @@ Luis asks: What day would you love to open?
 Pick your opening day. Count back 90 days. Use the first month for decisions, the second for your room and your approvals, and the last for setting up. Call your state board early, because that wait isn't yours to control.
 :::
 
-### Pick the day first
+Let's say you want to open Saturday, April 3.
 
-"I want to open this year" is a wish. "I want to open Saturday, April 3" is a plan.
+When should you start looking for a room? When should you order your bed? And what happens if you're paying rent while you're still waiting for approval?
 
-A day gives every step a place to go. It also shows you what can't wait.
+Let's work backward from your opening day.
 
-Ninety days isn't a rule. It's a good size. Long enough to do it right, short enough to stay excited. If your state needs longer, move the day. Don't rush the work.
+### Pick your day
 
-Pick yours.
+I'd use 90 days as a starting point. Your opening date can move. Some approvals, deliveries and paperwork may take longer than you expect.
 
 :::demo count-back
 day | 2027-04-03
 step | 90 | Write who you help, three services and your prices.
-step | 80 | Call your state board. Ask what your room needs and how long it takes.
-step | 75 | Start your paperwork: LLC, EIN, bank account.
-step | 60 | Tour rooms. Ask which day rent starts.
-step | 45 | Pick your room and your insurance.
-step | 40 | Send in your state and city applications.
-step | 30 | Order your bed, your products and your towels.
-step | 14 | Set up the room. Practice one full visit.
-step | 7 | Open your book for real clients.
-step | 0 | Open the door.
+step | 80 | Call your state board. Ask about your services, your room and approval times.
+step | 75 | Choose your business structure. Check which registrations and tax IDs apply to you.
+step | 70 | Check your business name, website name and social handles.
+step | 60 | Tour rooms. Ask what rent includes and when payments begin.
+step | 50 | Get insurance quotes. Check the room against your board's guidance.
+step | 45 | Review the lease. Decide whether the room makes sense.
+step | 40 | Submit applications as soon as you're eligible.
+step | 30 | Order equipment, products and supplies.
+step | 21 | Set up business email, booking, payments and your cancellation policy.
+step | 14 | Walk through a full appointment. Test your booking system.
+step | 7 | Confirm approvals. Open booking if you're ready. If not, keep an interest list.
+step | 0 | Open when your approvals, room and systems are ready.
 :::
 
 ### Days 90 to 61: decide
@@ -222,6 +242,7 @@ None of this needs a room. None of it needs you to quit your job.
 - **Pick who you help and your first three services.** Here's [how many services to start with](https://medspamilestone.com/guides/how-many-services-on-your-first-menu).
 - **Find your number.** See [how many facials cover suite rent](https://medspamilestone.com/guides/how-many-facials-to-cover-suite-rent).
 - **Do your paperwork in order.** Read [LLC, EIN, bank account: which comes first](https://medspamilestone.com/guides/llc-ein-bank-account-which-comes-first).
+- **Claim your name.** Check that your business name, your website name and your social handles are free before you print anything.
 - **Call your state board.** This is the most important call of the 90 days.
 
 Ask the board three things:
@@ -242,7 +263,7 @@ This is where the days get away from people. Every state is different. The Burea
 
 **New York** has a license for a [business or an area renter](https://dos.ny.gov/become-appearance-enhancement-business). The application is $60. The license lists your location, and you send proof of your bond or insurance with it. So the room and the insurance come before the license.
 
-**Texas** charges [$70 for a mini-establishment license](https://www.tdlr.texas.gov/barbering-and-cosmetology/establishments/apply.htm). You have one year to finish everything it asks for, or the application is void.
+**Texas** charges [$70 for a mini-establishment license](https://www.tdlr.texas.gov/barbering-and-cosmetology/establishments/apply.htm). You have one year to finish everything it asks for, or the application is void. That one-year deadline tells you how long you have to finish the application. It doesn't tell you how long approval will take.
 
 See the problem? You may need the room before you can ask for the approval. That means rent can start while you wait.
 
@@ -259,8 +280,9 @@ Some days are yours and some belong to somebody else. Start the ones that belong
 ### Days 30 to 1: get the room ready
 
 - **Day 30. Order the slow things.** Your bed, your products, your towels. Ask each seller when it will arrive, before you pay.
-- **Day 14. Set up and practice.** Do one full visit from hello to goodbye. Write down everything you had to go look for.
-- **Day 7. Open your book.** Start with people who already know you. Leave space between visits. You'll be slower the first week, and that's fine.
+- **Day 21. Set up how people book and pay.** Your business email, your booking page, your payments and your cancellation policy.
+- **Day 14. Walk through a full appointment.** Go from hello to goodbye. Book it in your own system first, like a client would. Write down everything you had to go look for.
+- **Day 7. Confirm your approvals.** If you have them, open booking. Start with people who already know you, and leave space between visits. If you don't, keep a list of who's interested.
 
 Don't take real appointments until your approvals are done.
 
@@ -272,7 +294,7 @@ button | See how the app works
 
 ### What if I fall behind?
 
-You will, at least once. Someone won't call back. A box will show up late.
+A delivery might run late. An application might need another document. Leave yourself a little room for that.
 
 Move the day. An opening day isn't a promise to strangers. It's a tool for you. Change it, count back again, and keep going.
 
@@ -324,13 +346,15 @@ Luis asks: Which question was the hardest to say yes to?
 You're ready to start when you know which step comes first. You don't need a yes to all ten of these questions. Answer them honestly, find your first "not yet," and do that one thing this week.
 :::
 
-### Ready isn't a feeling
+Maybe you're good at what you do. Your clients love you. You've even started looking at rooms.
 
-If you're waiting to feel ready, you could wait a long time.
+But you still have a paycheck you depend on. Maybe you have kids. Maybe Saturday is the only day your whole family is together.
 
-And you wouldn't be the only one doing this. The Bureau of Labor Statistics says [29 percent of skincare specialist jobs](https://www.bls.gov/ooh/personal-care-and-service/skincare-specialists.htm) in 2025 were held by people who work for themselves. That's almost 3 in 10.
+And now you're thinking about giving up that Saturday to build something of your own.
 
-So let's trade the feeling for ten questions. This isn't a test. There's no grade. A "not yet" is just a step with your name on it.
+I'd want you to think about that, too.
+
+Let's go through ten questions together.
 
 ### The 10 questions
 
@@ -338,16 +362,18 @@ So let's trade the feeling for ten questions. This isn't a test. There's no grad
 ask | Can I say who I want to help, in one sentence? | Write one line tonight: "I want to help people who..."
 ask | Do I know my first three services? | Pick one most people can book, one for your person and one short one.
 ask | Do I know what I'd charge for each one? | Write a first price next to each service. You can change it.
-ask | Have I asked my state board what I need? | Call them. Ask about your license and about the room.
+ask | Have I asked my state board what I need? | Call your state board. Ask about your license and about the room.
 ask | Do I know how many visits would pay the rent? | Take one rent you've seen and count the facials that cover it.
-ask | Could I pay a few months of rent with an empty calendar? | Write what you have saved. Divide it by one month of rent.
-ask | Do I have hours each week that are really mine? | Pick one block. Same day, same hour, every week.
-ask | Can I name five people who would book with me? | Write five names. If you get to two, that's your start.
+ask | Could I cover my business bills during a slow month? | Take what you have left after opening. Divide it by the bills you owe every month, even without clients.
+ask | Do I know what I'm willing to give up for a little while? | Look at your week. Pick the hours you can give your business, and one block of time you want to protect.
+ask | Do I know how I'll find my first few clients? | Write down three people you could tell about your business, and one place you could introduce yourself.
 ask | Am I okay doing the parts that aren't facials? | Spend one hour on the boring side: supplies, records, messages.
-ask | Do the people at home know the plan? | Tell one person tonight what you want to build.
+ask | Does the person sharing my life understand what this will take? | Talk about money, childcare, weekends, and what happens if it takes longer than you hoped. Doing this alone? Think about who you can call.
 :::
 
 ### Why these ten?
+
+You're not the only one asking them. The Bureau of Labor Statistics says [29 percent of skincare specialist jobs](https://www.bls.gov/ooh/personal-care-and-service/skincare-specialists.htm) in 2025 were held by people who work for themselves. That's almost 3 in 10.
 
 #### They start with a person, not a room
 
@@ -355,9 +381,9 @@ The first three are about who you help, what you offer and what it costs. They'r
 
 #### The middle ones protect your money
 
-I helped my wife open twice. Getting out of one lease cost us around $6,000. A signature is quick. Paying for it is slow.
+Before you sign anything, ask yourself what happens if the room takes six months to fill. Could you still pay your bills at home?
 
-So know your numbers before you love a room. Start with [how many facials cover suite rent](https://medspamilestone.com/guides/how-many-facials-to-cover-suite-rent). The Small Business Administration says to [count at least a year of monthly costs](https://www.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs) when you plan.
+Start with [how many facials cover suite rent](https://medspamilestone.com/guides/how-many-facials-to-cover-suite-rent). The Small Business Administration says to [count at least a year of monthly costs](https://www.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs) when you plan.
 
 #### The last ones are about your real life
 
@@ -379,7 +405,7 @@ Fear asks "What if I'm not ready?" Try a better question: "What's the one thing 
 
 When you work for a spa, taxes come out of your check. When you work for yourself, you set them aside.
 
-The IRS says the [self-employment tax rate is 15.3%](https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes), once you net $400 in a year. Income tax is separate. You generally [pay during the year](https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes), in four periods. Ask an accountant what to put away from each visit, before your first one.
+The IRS generally applies [self-employment tax](https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes) when your net earnings from self-employment reach $400 in a year. The standard rate is 15.3%. Income tax is separate. If you still have a job, [adjusting your paycheck withholding](https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes) may be an option. Ask an accountant what makes sense for you.
 
 ### How many yeses do I need?
 
@@ -387,7 +413,7 @@ There's no magic number. But I'd want these three before I signed a lease:
 
 1. I asked my state board what I need.
 2. I know how many visits pay the rent.
-3. I could pay a few months of rent with an empty calendar.
+3. I could cover my business bills during a slow month.
 
 The other seven can grow while you build.
 
@@ -407,7 +433,7 @@ One caution. If you work at a spa now, read what you signed. Some jobs have rule
 
 **What if I got mostly "not yet"?** Then you have a list, and that's more than you had ten minutes ago. Do the first one. Leave the rest.
 
-**What if I said yes to all ten?** Then stop studying. Pick a day and tour a room.
+**What if I said yes to all ten?** Pick your next step. Tour a room, get a quote or review your opening budget. You can explore your options without signing anything.
 
 **How much experience do I need first?** I can't give you a number of years. Ask yourself if you could do your main service well, alone, from hello to goodbye. If not, practice that one.
 
@@ -424,7 +450,7 @@ Want to say it out loud to someone? [Book a free 15-minute call with me](/luis).
 :::next Where was your first "not yet"?
 Who I help and what I offer. | guide:how-many-services-on-your-first-menu | Choose your first three
 The money. | guide:how-many-facials-to-cover-suite-rent | See how many facials cover the rent
-The time. | guide:open-your-suite-while-working-9-to-5 | See what fits around your job
+My time and my family. | guide:open-your-suite-while-working-9-to-5 | See what fits around your job
 All yes! | guide:esthetician-suite-rental-questions | Take these 15 questions on a tour
 :::
 
@@ -432,7 +458,7 @@ All yes! | guide:esthetician-suite-rental-questions | Take these 15 questions on
 
 - [U.S. Bureau of Labor Statistics: Skincare Specialists: Occupational Outlook Handbook](https://www.bls.gov/ooh/personal-care-and-service/skincare-specialists.htm). Self-employed workers held 29 percent of skincare specialist jobs in 2025. Self-employed specialists must be proactive in finding new clients. Those who run their own salons keep records and order supplies. Schedules may include evenings and weekends. Licensing varies by state.
 - [Internal Revenue Service: Self-employment tax](https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes). The self-employment tax rate is 15.3%. It applies when net earnings from self-employment are $400 or more.
-- [Internal Revenue Service: Estimated taxes](https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes). People in business for themselves generally need to make estimated tax payments. The year is divided into four payment periods.
+- [Internal Revenue Service: Estimated taxes](https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes). People in business for themselves generally need to make estimated tax payments. Someone who also has a paycheck can ask the employer to withhold more, with a new Form W-4.
 - [U.S. Small Business Administration: Calculate your startup costs](https://www.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs). One-time expenses are the initial costs to start. Monthly expenses typically include rent and utility bills. Count at least one year of monthly expenses.
 
 ---
@@ -449,13 +475,17 @@ Luis asks: Which machine have you been told you need?
 Yes, you can open without expensive machines. Start with facials you can do with your hands, a few good products and a comfortable bed. Buy a machine later, when clients ask for it and your own numbers can pay for it.
 :::
 
-### "Everyone else has one"
+You've saved $5,000 to open your business.
 
-You've seen the videos. The glowing machine. The tubes. The before and after.
+Then you find a machine that costs $4,000.
 
-Then you look at your empty room and think, "I can't open like this."
+Everyone online seems to have one. It looks beautiful. You can already picture it in your room.
 
-You can. The machine isn't the facial. You are.
+I'd have one question before you buy it.
+
+What's going to pay your rent while you're waiting for someone to book it?
+
+You can open without it. The machine isn't the facial. You are.
 
 ### What a machine really asks from you
 
@@ -479,7 +509,19 @@ note | Example numbers. $80.38 is $95 minus $12 of product and a $2.62 card fee,
 
 Fifty facials. That's before the rent, before the tips and solutions the machine uses, and before you pay yourself. The card fee is from [Square's price page](https://squareup.com/us/en/appointments/pricing).
 
-Now look at the last number. Say a machine facial leaves you $40 more than your regular one. You'd do 100 of them to earn back $4,000. That $40 is my example. Yours could be more or less.
+Let's say your machine facial leaves you $40 more than your regular facial after the extra supplies and fees. That $40 is my example.
+
+You'd need 100 upgrades to recover the $4,000 purchase price.
+
+At five upgrades a month, that's 20 months. At ten, that's ten months.
+
+How many people have actually asked you for one?
+
+:::demo machine-payback
+cost | 4000
+extra | 40
+booked | 5
+:::
 
 A machine can be a great buy. It's just a hard first buy.
 
@@ -509,7 +551,7 @@ You don't have a machine to talk about. So talk about her.
 - **Ask better questions.** Before you touch her skin, find out what bothers her most.
 - **Take your time.** A calm hour is something she can't get at home.
 - **Tell her what you see, in plain words.** Then tell her one thing to do tonight.
-- **Write it down.** Remember it next time. That's what brings people back.
+- **Write it down.** Remember what mattered to her. Ask about it the next time she comes in.
 
 Three services are plenty. Here's [how to pick your first three](https://medspamilestone.com/guides/how-many-services-on-your-first-menu).
 
@@ -553,13 +595,17 @@ button | Slide the visits yourself
 
 **What about a used machine?** Ask the maker first if it can still be serviced, if you can buy the supplies, and if the warranty moves to you.
 
-**What if I already bought one?** Then use it. Put it on your menu, find out what each visit costs you, and count how many visits pay it back.
+**What if I already bought one?** Start by checking your training, your license, your insurer and the manufacturer's guidance. Then calculate what each visit costs and how many bookings would recover your investment.
 
 ### Tonight
 
-Write down the machine you keep thinking about, and its price.
+Write down three numbers.
 
-Divide the price by your rent. That's how many months of rent it costs. Now you can decide with your eyes open.
+- What the machine costs.
+- How much extra money each treatment leaves you.
+- How many people you realistically expect to book it each month.
+
+Divide the first by the second. Then divide that by the third. That's how many months it takes to earn back the price.
 
 Feeling stuck on what to buy first? [Book a free 15-minute call with me](/luis). We'll talk about your goals, what's in your way, and whether we're a good fit.
 

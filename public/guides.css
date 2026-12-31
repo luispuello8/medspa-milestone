@@ -638,3 +638,16 @@ p{margin:0}
 .g-tens button{flex:1;min-height:46px;font:inherit;font-size:16px;font-weight:600;color:var(--ink);background:#fff;border:1px solid #D9CCC2;border-radius:12px;cursor:pointer}
 .g-tens button[aria-pressed="true"]{border-color:var(--plum);background:var(--plum);color:#FCF8F3}
 .g-tens button:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(198,161,107,.55)}
+
+/* Build 364: the finish screen of the ten questions, and Save. */
+.g-end{margin-top:12px;border:1px solid var(--line);border-radius:18px;padding:16px;background:#FBF8F4}
+.g-end[hidden],.g-save[hidden]{display:none}
+.g-demo .g-end p{margin:0 0 4px;font-size:17px;line-height:1.4;color:var(--ink)}
+.g-demo .g-end .g-label{margin:14px 0 4px;font-size:12px}
+.g-demo .g-end .g-end-step{font-family:var(--serif);font-size:22px;line-height:1.25;margin:0}
+.g-save{display:block;width:100%;min-height:50px;margin-top:12px;font:inherit;font-size:16px;font-weight:700;color:var(--plum);background:#fff;border:1.5px solid var(--plum);border-radius:999px;cursor:pointer}
+.g-save:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(198,161,107,.55)}
+.g-out+.g-out{margin-top:10px}
+[data-demo="month-bills"] .g-out:not(.g-out-one){grid-template-columns:repeat(2,minmax(0,1fr))}
+[data-demo="month-bills"] .g-out:not(.g-out-one) b{font-size:27px;overflow-wrap:anywhere}
+.g-answer+p{margin-top:26px}

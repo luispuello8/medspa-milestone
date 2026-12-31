@@ -106,28 +106,31 @@
 Pick your opening day. Count back 90 days. Use the first month for decisions, the second for your room and your approvals, and the last for setting up. Call your state board early, because that wait isn't yours to control.
 :::
 
-## Pick the day first
+Let's say you want to open Saturday, April 3.
 
-"I want to open this year" is a wish. "I want to open Saturday, April 3" is a plan.
+When should you start looking for a room? When should you order your bed? And what happens if you're paying rent while you're still waiting for approval?
 
-A day gives every step a place to go. It also shows you what can't wait.
+Let's work backward from your opening day.
 
-Ninety days isn't a rule. It's a good size. Long enough to do it right, short enough to stay excited. If your state needs longer, move the day. Don't rush the work.
+## Pick your day
 
-Pick yours.
+I'd use 90 days as a starting point. Your opening date can move. Some approvals, deliveries and paperwork may take longer than you expect.
 
 :::demo count-back
 day | 2027-04-03
 step | 90 | Write who you help, three services and your prices.
-step | 80 | Call your state board. Ask what your room needs and how long it takes.
-step | 75 | Start your paperwork: LLC, EIN, bank account.
-step | 60 | Tour rooms. Ask which day rent starts.
-step | 45 | Pick your room and your insurance.
-step | 40 | Send in your state and city applications.
-step | 30 | Order your bed, your products and your towels.
-step | 14 | Set up the room. Practice one full visit.
-step | 7 | Open your book for real clients.
-step | 0 | Open the door.
+step | 80 | Call your state board. Ask about your services, your room and approval times.
+step | 75 | Choose your business structure. Check which registrations and tax IDs apply to you.
+step | 70 | Check your business name, website name and social handles.
+step | 60 | Tour rooms. Ask what rent includes and when payments begin.
+step | 50 | Get insurance quotes. Check the room against your board's guidance.
+step | 45 | Review the lease. Decide whether the room makes sense.
+step | 40 | Submit applications as soon as you're eligible.
+step | 30 | Order equipment, products and supplies.
+step | 21 | Set up business email, booking, payments and your cancellation policy.
+step | 14 | Walk through a full appointment. Test your booking system.
+step | 7 | Confirm approvals. Open booking if you're ready. If not, keep an interest list.
+step | 0 | Open when your approvals, room and systems are ready.
 :::
 
 ## Days 90 to 61: decide
@@ -137,6 +140,7 @@ None of this needs a room. None of it needs you to quit your job.
 - **Pick who you help and your first three services.** Here's [how many services to start with](guide:how-many-services-on-your-first-menu).
 - **Find your number.** See [how many facials cover suite rent](guide:how-many-facials-to-cover-suite-rent).
 - **Do your paperwork in order.** Read [LLC, EIN, bank account: which comes first](guide:llc-ein-bank-account-which-comes-first).
+- **Claim your name.** Check that your business name, your website name and your social handles are free before you print anything.
 - **Call your state board.** This is the most important call of the 90 days.
 
 Ask the board three things:
@@ -157,7 +161,7 @@ This is where the days get away from people. Every state is different. The Burea
 
 **New York** has a license for a [business or an area renter](https://dos.ny.gov/become-appearance-enhancement-business). The application is $60. The license lists your location, and you send proof of your bond or insurance with it[^new-york-business]. So the room and the insurance come before the license.
 
-**Texas** charges [$70 for a mini-establishment license](https://www.tdlr.texas.gov/barbering-and-cosmetology/establishments/apply.htm). You have one year to finish everything it asks for, or the application is void[^texas-establishment].
+**Texas** charges [$70 for a mini-establishment license](https://www.tdlr.texas.gov/barbering-and-cosmetology/establishments/apply.htm). You have one year to finish everything it asks for, or the application is void[^texas-establishment]. That one-year deadline tells you how long you have to finish the application. It doesn't tell you how long approval will take.
 
 See the problem? You may need the room before you can ask for the approval. That means rent can start while you wait.
 
@@ -174,8 +178,9 @@ Some days are yours and some belong to somebody else. Start the ones that belong
 ## Days 30 to 1: get the room ready
 
 - **Day 30. Order the slow things.** Your bed, your products, your towels. Ask each seller when it will arrive, before you pay.
-- **Day 14. Set up and practice.** Do one full visit from hello to goodbye. Write down everything you had to go look for.
-- **Day 7. Open your book.** Start with people who already know you. Leave space between visits. You'll be slower the first week, and that's fine.
+- **Day 21. Set up how people book and pay.** Your business email, your booking page, your payments and your cancellation policy.
+- **Day 14. Walk through a full appointment.** Go from hello to goodbye. Book it in your own system first, like a client would. Write down everything you had to go look for.
+- **Day 7. Confirm your approvals.** If you have them, open booking. Start with people who already know you, and leave space between visits. If you don't, keep a list of who's interested.
 
 Don't take real appointments until your approvals are done.
 
@@ -187,7 +192,7 @@ button | See how the app works
 
 ## What if I fall behind?
 
-You will, at least once. Someone won't call back. A box will show up late.
+A delivery might run late. An application might need another document. Leave yourself a little room for that.
 
 Move the day. An opening day isn't a promise to strangers. It's a tool for you. Change it, count back again, and keep going.
 

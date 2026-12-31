@@ -48,7 +48,7 @@ If a part of a guide does not help with that, it comes out.
 7. The free 15-minute call. It is about her goals, what is in her way, and whether we are a good fit. It is never described as a session on her numbers.
 8. One task she can do tonight, written for this guide. Not the same closing line on every guide.
 9. A share picture, made by `npm run guides:cards`.
-10. A clear takeaway at the end of every exercise, in one line: what she knows now that she did not know before. Guide 013: "You now know how much money you'll have left after getting the keys."
+10. A clear takeaway at the end of every exercise, in one line: what she knows now that she did not know before. Guide 013: "You now know how much money you'll have left after getting the keys." From guide 019 on, she can also keep what she made: one Save button that works with no account and sends nothing to us.
 
 **Free things.** An exercise inside an article works with no account. A free download (a PDF, a kit) asks for an email first.
 

@@ -7,7 +7,7 @@
   "owner": "Claude",
   "headline": "The Bills You Pay Every Month in a One-Room Suite",
   "seoTitle": "Esthetician Suite Monthly Expenses, Bill by Bill",
-  "description": "Rent, insurance, booking software, product and card fees. See what a one-room facial suite costs each month, with an example you can change.",
+  "description": "Rent, insurance, software, product and card fees. See what a one-room facial suite costs each month, then make your own monthly budget.",
   "dek": "Some bills come even when nobody books. Know those first.",
   "kicker": "Your monthly number",
   "socialTitle": "What does one room cost every month?",
@@ -39,14 +39,14 @@
   },
   "author": "luis-puello",
   "reviewer": null,
-  "publishAt": "2026-12-31T21:00:00-05:00",
+  "publishAt": "2027-01-03T21:00:00-05:00",
   "updated": null,
   "sourcesChecked": "2026-12-30",
   "approval": null,
   "heroImage": null,
   "socialImage": null,
   "cardImage": null,
-  "demo": "rent-cover",
+  "demo": "month-bills",
   "ask": "Which monthly bill surprised you the most?",
   "cta": {
     "src": "guide-monthly-bills",
@@ -136,7 +136,7 @@
       "publisher": "Internal Revenue Service",
       "type": "government",
       "verified": "2026-12-30",
-      "claim": "People in business for themselves generally need to make estimated tax payments. The year is divided into four payment periods.",
+      "claim": "People in business for themselves generally need to make estimated tax payments. Someone who also has a paycheck can ask the employer to withhold more, with a new Form W-4.",
       "status": "verified"
     },
     {
@@ -153,8 +153,14 @@
 }
 ---
 :::answer
-Three bills come even if nobody books: rent, insurance and booking software. Two more grow with every visit: product and card fees. In my example, 20 facials at $95 bring in $1,900. About $1,615 goes back out.
+Three bills come even if nobody books: rent, insurance and booking software. Two more grow with every visit: product and card fees. In my example, an empty month still costs $1,323.
 :::
+
+You just did 20 facials at $95 each. That's $1,900 in sales. Sounds like a pretty good month, right?
+
+In this example, you have $284.60 left. And we haven't talked about taxes or paying yourself yet.
+
+Let me show you where the money went.
 
 ## The bills that come no matter what
 
@@ -180,7 +186,7 @@ Those are the regular monthly prices on [Square](https://squareup.com/us/en/appo
 
 **Card fees.** On Square's free plan, an in-person card payment costs 2.6% plus 15 cents[^square-plan]. On a $95 facial, that's $2.62.
 
-These two are easier to live with. You only pay them when somebody pays you.
+Every facial uses product. Every card payment comes with a fee. Even a free practice facial costs you something.
 
 ## A whole month, added up
 
@@ -198,7 +204,7 @@ Here is the same room with 20 facials.
 Example numbers. Laundry, phone, ads, retail, repairs, tips and taxes are left out. Add yours.
 :::
 
-You brought in $1,900. You keep $284.60.
+You brought in $1,900. After these five expenses, $284.60 is left before taxes, your pay and anything we haven't counted.
 
 Now look what happens when the visits change.
 
@@ -210,22 +216,25 @@ Now look what happens when the visits change.
 
 That's one month, rounded to the dollar.
 
-Twice the visits didn't mean twice the bills. The rent stayed the same. That's why the first 17 facials feel slow, and the ones after feel different.
+Your first 17 facials cover the bills we listed. Facial number 18 leaves another $80.38. That's why I want you to know your numbers before you fall in love with a room.
 
 :::ember
 Learn your quiet-month number first. In this example it's $1,323: rent plus insurance. That's what you owe with an empty calendar.
 :::
 
-## Try it with your bills
+## Make your own monthly budget
 
-Put your rent in. Then put insurance, software, laundry and phone together in "Other bills each month."
+Enter your rent, your price and your product cost. Add your other monthly bills. Then look at "With no clients." That's what an empty calendar costs you.
 
-:::demo rent-cover
+:::demo month-bills
 rent | 300
 unit | week
+visits | 20
 price | 95
 product | 12
-bills | 23
+insurance | 23
+software | 0
+other | 0
 :::
 
 :::figure suite-door-open
@@ -238,7 +247,7 @@ The bills start when this door is yours, not when the first client walks in.
 
 **Laundry.** Your time counts here too. Ask if the building has a washer. It's one of the [15 questions to ask before renting a suite](guide:esthetician-suite-rental-questions).
 
-**Taxes.** Nobody takes them out for you anymore. The IRS says the [self-employment tax rate is 15.3%](https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes), and it starts at $400 of net earnings in a year[^irs-se-tax]. Income tax is separate. It also splits the year into [four payment periods](https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes)[^irs-estimated]. I'm not an accountant. Ask one what to set aside from each visit.
+**Taxes.** The IRS generally applies [self-employment tax](https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes) when your net earnings from self-employment reach $400 in a year. The standard rate is 15.3%[^irs-se-tax]. Income tax is separate. If you still have a job, [adjusting your paycheck withholding](https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes) may be an option[^irs-estimated]. Ask an accountant what makes sense for you.
 
 **Paying you.** You're a bill too. Put your own number on the list.
 
@@ -264,9 +273,11 @@ Ask before you add a bill you don't have. Nav says suite rent usually covers the
 
 ## Tonight
 
-Write down three numbers: your rent, your insurance and your software.
+Open your notes and finish this sentence.
 
-Add them. That's what an empty month costs you. Now you know the number your savings has to cover.
+> If nobody books next month, my business will still cost me $____.
+
+Include every bill that comes even when your calendar is empty. That's the number I'd want before signing a lease.
 
 Want to talk about where you are? [Book a free 15-minute call with me](/luis). We'll talk about your goals, what's in your way, and whether we're a good fit.
 

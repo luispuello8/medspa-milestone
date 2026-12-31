@@ -39,14 +39,14 @@
   },
   "author": "luis-puello",
   "reviewer": null,
-  "publishAt": "2027-01-03T21:00:00-05:00",
+  "publishAt": "2026-12-31T21:00:00-05:00",
   "updated": null,
   "sourcesChecked": "2026-12-30",
   "approval": null,
   "heroImage": null,
   "socialImage": null,
   "cardImage": null,
-  "demo": "my-line",
+  "demo": "machine-payback",
   "ask": "Which machine have you been told you need?",
   "cta": {
     "src": "guide-without-machines",
@@ -116,13 +116,17 @@
 Yes, you can open without expensive machines. Start with facials you can do with your hands, a few good products and a comfortable bed. Buy a machine later, when clients ask for it and your own numbers can pay for it.
 :::
 
-## "Everyone else has one"
+You've saved $5,000 to open your business.
 
-You've seen the videos. The glowing machine. The tubes. The before and after.
+Then you find a machine that costs $4,000.
 
-Then you look at your empty room and think, "I can't open like this."
+Everyone online seems to have one. It looks beautiful. You can already picture it in your room.
 
-You can. The machine isn't the facial. You are.
+I'd have one question before you buy it.
+
+What's going to pay your rent while you're waiting for someone to book it?
+
+You can open without it. The machine isn't the facial. You are.
 
 ## What a machine really asks from you
 
@@ -146,7 +150,19 @@ note | Example numbers. $80.38 is $95 minus $12 of product and a $2.62 card fee,
 
 Fifty facials. That's before the rent, before the tips and solutions the machine uses, and before you pay yourself. The card fee is from [Square's price page](https://squareup.com/us/en/appointments/pricing)[^square-plan].
 
-Now look at the last number. Say a machine facial leaves you $40 more than your regular one. You'd do 100 of them to earn back $4,000. That $40 is my example. Yours could be more or less.
+Let's say your machine facial leaves you $40 more than your regular facial after the extra supplies and fees. That $40 is my example.
+
+You'd need 100 upgrades to recover the $4,000 purchase price.
+
+At five upgrades a month, that's 20 months. At ten, that's ten months.
+
+How many people have actually asked you for one?
+
+:::demo machine-payback
+cost | 4000
+extra | 40
+booked | 5
+:::
 
 A machine can be a great buy. It's just a hard first buy.
 
@@ -176,7 +192,7 @@ You don't have a machine to talk about. So talk about her.
 - **Ask better questions.** Before you touch her skin, find out what bothers her most.
 - **Take your time.** A calm hour is something she can't get at home.
 - **Tell her what you see, in plain words.** Then tell her one thing to do tonight.
-- **Write it down.** Remember it next time. That's what brings people back.
+- **Write it down.** Remember what mattered to her. Ask about it the next time she comes in.
 
 Three services are plenty. Here's [how to pick your first three](guide:how-many-services-on-your-first-menu).
 
@@ -220,13 +236,17 @@ button | Slide the visits yourself
 
 **What about a used machine?** Ask the maker first if it can still be serviced, if you can buy the supplies, and if the warranty moves to you.
 
-**What if I already bought one?** Then use it. Put it on your menu, find out what each visit costs you, and count how many visits pay it back.
+**What if I already bought one?** Start by checking your training, your license, your insurer and the manufacturer's guidance. Then calculate what each visit costs and how many bookings would recover your investment.
 
 ## Tonight
 
-Write down the machine you keep thinking about, and its price.
+Write down three numbers.
 
-Divide the price by your rent. That's how many months of rent it costs. Now you can decide with your eyes open.
+- What the machine costs.
+- How much extra money each treatment leaves you.
+- How many people you realistically expect to book it each month.
+
+Divide the first by the second. Then divide that by the third. That's how many months it takes to earn back the price.
 
 Feeling stuck on what to buy first? [Book a free 15-minute call with me](/luis). We'll talk about your goals, what's in your way, and whether we're a good fit.
 

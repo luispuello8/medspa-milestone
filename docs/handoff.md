@@ -6815,3 +6815,10 @@ Luis asked for the posts through Sunday, January 3, and wants ChatGPT to read th
 - Sources were read on December 30. The Bureau of Labor Statistics and New York pages refuse a plain download, and were read through a page reader. Recheck prices on the day a guide is approved.
 - Photos: four already approved ones, used a second time with new captions.
 - Checks: tests/blog-drafts-363.test.mjs and tests/browser/guide-drafts-363.cjs.
+
+## Build 364 · Claude: drafts 019 to 022 after ChatGPT's review (test only)
+
+ChatGPT's line edits are in. What changed and the five places I did it differently are at the top of [docs/marketing/review/2026-12-30-four-drafts.md](marketing/review/2026-12-30-four-drafts.md). Still drafts, no approval.
+- **New exercises:** `month-bills` (019) and `machine-payback` (022). `ten-check` has a finish screen. All four exercises have Save: share sheet on a phone, text file on a computer, copy as the way back. The words are built on her device. Tracking counts only that Save was tapped.
+- **Tax wording** follows the two IRS pages, read December 30. The paycheck point is on the estimated tax page (Form W-4).
+- **Proposed order:** 022 December 31, 020 January 1, 021 January 2, 019 January 3.

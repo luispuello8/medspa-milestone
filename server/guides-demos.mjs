@@ -18,6 +18,8 @@
                   MMGuideDemos.exit in public/guides.js.
    count-back     her opening day and the date for each step before it (Build 363).
    ten-check      ten questions, yes or not yet, and one step for each "not yet" (Build 363).
+   month-bills    one month in one room: every bill, what is left, and what an empty calendar costs (Build 364).
+   machine-payback  how many treatments and months until a machine earns back its price (Build 364).
    my-line        a small exercise in words, no money (Build 361). "title | question | sub-line", then either
                   "field | label | example" lines with "line | a sentence with {1} {2} {3}" that fills in as she types,
                   or "pick | what she says | what to do" lines, one tap each. "done | what she has now" closes it.
@@ -75,7 +77,24 @@ export const countBack = (day, days) => {
   return Number.isNaN(t) ? '' : new Date(t - days * 864e5).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
 };
 export const checkLine = (yes, not, total) => yes + not < total ? (yes + not) + ' of ' + total + ' answered.' :
-  !not ? 'Yes to all ' + total + '. Now put a date on it.' : yes + ' yes. ' + not + ' not yet. Start with the first "not yet" on your list.';
+  'You answered all ' + total + ' questions.';
+export const things = (n, what) => n + (n === 1 ? ' thing ' : ' things ') + what;
+/* One month in one room (Build 364): the bills that come with an empty calendar, the ones that grow with each visit,
+   and what is left. The card fee is Square's in-person price on its free plan. Copied in public/guides.js. */
+export const month = s => {
+  const c = cover({ ...s, bills: s.insurance + s.software + s.other }), fee = s.price > 0 ? cents(s.price * 0.026 + 0.15) : 0;
+  const empty = cents(c.month + s.insurance + s.software + s.other), bills = cents(empty + s.visits * (s.product + fee));
+  return { empty, bills, sales: cents(s.visits * s.price), left: cents(s.visits * s.price - bills), each: cents(s.price - s.product - fee), cover: c.all };
+};
+export const monthLine = r => r.cover === null ? 'This price does not cover the product and the card fee yet.' :
+  'It takes ' + r.cover + (r.cover === 1 ? ' visit' : ' visits') + ' to cover these bills. Each one after that leaves ' + usd(r.each) + '.';
+/* When a machine earns back its price (Build 364): price, what each treatment leaves her extra, and how many a month. */
+export const payback = s => { const n = s.extra > 0 ? up(s.cost / s.extra) : null; return { visits: n, months: n !== null && s.booked > 0 ? up(n / s.booked) : null }; };
+export const paybackLine = (r, s) => r.visits === null ? 'Add the extra money each treatment leaves you.' : r.months === null ? 'Add how many you expect to book each month.' :
+  'At ' + s.booked.toLocaleString('en-US') + ' a month, it takes ' + r.months.toLocaleString('en-US') + (r.months === 1 ? ' month' : ' months') + ' to earn back ' + usd(s.cost) + '.';
+/* Save what she made (Build 364): shown with the takeaway. A phone opens its own share sheet, a computer downloads a text file. */
+const keep = label => '<button type="button" class="g-save" data-save hidden>' + esc(label) + '</button><p class="g-copied" data-saved role="status"></p>';
+const PRIVATE = 'Nothing you enter comes to us. Save sends it only where you choose.';
 const lines = inner => String(inner || '').split('\n').map(l => l.split('|').map(x => x.trim())).filter(r => r[0]);
 
 function frame(id, title, sub, inner, note, label = 'Try it · from the Medspa Milestone app') {
@@ -94,16 +113,38 @@ export const demos = {
     return frame('count-back', 'When do you want to open?', 'Pick a day. See the date for each step.',
       '<div class="g-calc"><label class="g-field g-field-name"><span>My opening day</span><input type="date" data-day value="' + esc(day) + '"></label></div>' +
       '<ol class="g-dates" aria-live="polite">' + steps.map(r => '<li><b data-back="' + (+r[1] || 0) + '">' + esc(countBack(day, +r[1] || 0)) + '</b><span>' + esc(r[2]) + '</span></li>').join('') + '</ol>' +
-      '<p class="g-verdict" data-day-line hidden></p>' + done('You now have a date for every step.'),
-      'An example order, not a rule. Your state and your landlord set some of the waits. Nothing you pick is saved or sent.', 'Try it · free, no sign-up');
+      '<p class="g-verdict" data-day-line hidden></p>' + done('You now have a date for every step.') + keep('Save my timeline'),
+      'An example order, not a rule. Your state and your landlord set some of the waits. ' + PRIVATE, 'Try it · free, no sign-up');
   },
   // ten-check: "ask | question | the step when the answer is not yet". No score, no verdict on her: only what comes next.
   'ten-check': inner => {
     const asks = lines(inner).filter(r => r[0] === 'ask');
     return frame('ten-check', 'Ten honest questions', '“Not yet” is a fine answer. It gives you a step.',
       '<ol class="g-tens">' + asks.map((r, i) => '<li data-ten="' + i + '"><p id="ten-' + i + '">' + esc(r[1]) + '</p><div role="group" aria-labelledby="ten-' + i + '"><button type="button" data-ans="yes" aria-pressed="false">Yes</button><button type="button" data-ans="not" aria-pressed="false">Not yet</button></div><p class="g-pick-say" data-ten-say hidden>' + esc(r[2]) + '</p></li>').join('') + '</ol>' +
-      '<p class="g-verdict" data-ten-line aria-live="polite">' + esc(checkLine(0, 0, asks.length)) + '</p>' + done('You now know which step comes first.'),
-      'Nothing you tap is saved or sent.', 'Try it · free, no sign-up');
+      '<p class="g-verdict" data-ten-line aria-live="polite">' + esc(checkLine(0, 0, asks.length)) + '</p>' + '<div class="g-end" data-ten-end hidden><p><b data-ten-yes></b></p><p><b data-ten-not></b></p><p class="g-label">Your next step this week</p><p class="g-end-step" data-ten-next></p></div>' + done('You now know which step comes first.') + keep('Save my next steps'),
+      PRIVATE, 'Try it · free, no sign-up');
+  },
+  // month-bills: "rent | 300", "unit | week", "visits | 20", "price | 95", "product | 12", "insurance | 23", "software | 0", "other | 0".
+  'month-bills': inner => {
+    const get = setup(inner), n = k => +get(k) || 0, s = { rent: n('rent'), unit: get('unit') === 'month' ? 'month' : 'week', visits: n('visits'), price: n('price'), product: n('product'), insurance: n('insurance'), software: n('software'), other: n('other') }, r = month(s);
+    return frame('month-bills', 'What does your month look like?', 'Put in your own numbers.',
+      '<div class="g-calc">' + box('rent', 'Suite rent', s.rent) +
+      '<div class="g-unit" role="group" aria-label="Rent is paid">' + ['week', 'month'].map(u => '<button type="button" data-unit="' + u + '" aria-pressed="' + (u === s.unit) + '">Every ' + u + '</button>').join('') + '</div>' +
+      box('insurance', 'Insurance each month', s.insurance) + box('software', 'Booking software each month', s.software) + box('other', 'Laundry, phone and the rest', s.other) +
+      box('price', 'Price of one facial', s.price) + box('product', 'Product and supplies per facial', s.product) + box('visits', 'Facials this month', s.visits, true) + '</div>' +
+      '<div class="g-out g-out-one" aria-live="polite"><div><span>What’s left</span><b data-month="left">' + signed(r.left) + '</b><small>before taxes and your pay</small></div></div>' +
+      '<div class="g-out" aria-live="polite"><div><span>All your bills</span><b data-month="bills">' + usd(r.bills) + '</b><small>this month</small></div><div><span>With no clients</span><b data-month="empty">' + usd(r.empty) + '</b><small>you still owe this</small></div></div>' +
+      '<p class="g-verdict" data-month-line>' + esc(monthLine(r)) + '</p>' + done('You now have a monthly budget for your room.') + keep('Save my budget'),
+      'Example numbers. The card fee is 2.6% + 15¢ a visit. ' + PRIVATE, 'Try it · free, no sign-up');
+  },
+  // machine-payback: "cost | 4000", "extra | 40", "booked | 5".
+  'machine-payback': inner => {
+    const get = setup(inner), s = { cost: +get('cost') || 0, extra: +get('extra') || 0, booked: +get('booked') || 0 }, r = payback(s);
+    return frame('machine-payback', 'When would it pay for itself?', 'Put in the machine you want.',
+      '<div class="g-calc">' + box('cost', 'What the machine costs', s.cost) + box('extra', 'Extra money each treatment leaves you', s.extra) + box('booked', 'Treatments booked each month', s.booked, true) + '</div>' +
+      '<div class="g-out" aria-live="polite"><div><span>Treatments</span><b data-pay="visits">' + (r.visits === null ? 'None yet' : r.visits.toLocaleString('en-US')) + '</b><small>to earn it back</small></div><div><span>Months</span><b data-pay="months">' + (r.months === null ? 'None yet' : r.months.toLocaleString('en-US')) + '</b><small>at that pace</small></div></div>' +
+      '<p class="g-verdict" data-pay-line>' + esc(paybackLine(r, s)) + '</p>' + done('You now know how long this machine takes to pay for itself.') + keep('Save my numbers'),
+      'Example numbers. Count the extra money after supplies and fees. Rent, repairs, training and taxes are left out. ' + PRIVATE, 'Try it · free, no sign-up');
   },
   'my-line': inner => {
     const rows = lines(inner), all = k => rows.filter(r => r[0] === k), title = all('title')[0] || [], line = (all('line')[0] || [])[1] || '', end = (all('done')[0] || [])[1] || '';

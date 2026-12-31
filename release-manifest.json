@@ -16,6 +16,29 @@
   },
   "builds": [
     {
+      "build": 364,
+      "date": "2026-12-30",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "The four drafts, after ChatGPT read them",
+      "review": "founder",
+      "whatsNew": [
+        "The four new posts have stronger openings and clearer lines, from ChatGPT's review.",
+        "Each one now gives her something to keep: a monthly budget, an opening calendar, her next steps, or an equipment calculator. One Save button, no account.",
+        "The tax lines are more exact, and they mention what she can do if she still has a job."
+      ],
+      "known": [
+        "Nothing here is on the website. The drafts open only with a preview link.",
+        "Save was tested in a browser, not yet on a real iPhone."
+      ],
+      "toTest": [
+        "On your phone, open the machines post, put in a machine and tap Save my numbers.",
+        "In the 10 questions post, answer all ten and read the finish screen."
+      ]
+    },
+    {
       "build": 363,
       "date": "2026-12-30",
       "by": "Claude",

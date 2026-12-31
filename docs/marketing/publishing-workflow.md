@@ -137,6 +137,8 @@ Blocks open with `:::name` and close with `:::` on its own line:
 | `my-line` | A small exercise in words, no money (Build 361). Either a sentence she finishes, or one tap that gives her one step. Ends with what she has now | `title \| question \| sub-line`, then `field \| label \| example` with `line \| a sentence with {1}`, or `pick \| what she says \| what to do`, and `done \| what she has now` |
 | `count-back` | Picks her opening day and gets the date for each step before it (Build 363) | `day \| 2027-04-03`, then `step \| days before \| what to do` |
 | `ten-check` | Ten questions, yes or not yet. Each "not yet" shows one step (Build 363) | `ask \| question \| the step when it is not yet` |
+| `month-bills` | One month in one room: all her bills, what is left, and what an empty calendar costs. She can save it (Build 364) | `rent`, `unit \| week` or `month`, `visits`, `price`, `product`, `insurance`, `software`, `other` |
+| `machine-payback` | How many treatments and months until a machine earns back its price. She can save it (Build 364) | `cost \| 4000`, `extra \| 40`, `booked \| 5` |
 
 A new demo, for example "click a vision, build a menu, see the money" for a skincare comparison, is built by Claude from the app's engine and added to this list. Ask for it in the draft's notes.
 
