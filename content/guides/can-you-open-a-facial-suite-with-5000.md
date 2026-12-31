@@ -110,7 +110,7 @@ So here's why I wouldn't.
 
 ## Reason 1: Rent doesn't wait for clients
 
-At $95 a facial, it takes about [17 facials a month to cover a $1,300 rent](guide:how-many-facials-to-cover-suite-rent). That only pays the landlord. It doesn't pay you yet.
+[How many facials would cover next month's rent?](guide:how-many-facials-to-cover-suite-rent) At $95 a facial, it takes about 17 a month to cover a $1,300 rent. That only pays the landlord. It doesn't pay you yet.
 
 You might not have 17 facials booked in your first month. The rent is due anyway.
 
@@ -127,6 +127,9 @@ Before you sign anything, read [what it can cost to leave a lease early](guide:c
 ## Reason 3: There's no room for one surprise
 
 With $5,000, everything has to go right. The room is ready on time. Clients come fast. Nothing breaks.
+
+:::figure empty-suite-unfinished
+:::
 
 There were questions my wife and I could have asked earlier. On a thin budget, every one of those questions gets expensive.
 

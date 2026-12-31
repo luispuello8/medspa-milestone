@@ -206,7 +206,9 @@ export function renderBody(article, { media = {}, demos = {}, videos = {} } = {}
         const [asset, ...cap] = b.args.split(/\s+/);
         // Build 359: a wide photo takes the width of the column and keeps its place while it loads, so the words under it never jump.
         const shape = media[asset], wide = shape && shape.width > shape.height;
-        return '<figure class="g-figure' + (wide ? ' is-wide" style="--w:' + Number(shape.width) + 'px' : '') + '">' + pic(asset, '', false) + (b.inner || media[asset]?.caption ? '<figcaption>' + inline(b.inner || media[asset].caption, ctx) + '</figcaption>' : '') + '</figure>';
+        // Build 360: a photo Luis has not approved travels like a film in review: test shows it with a tag, the website drops it.
+        const held = shape && shape.approved !== true, fig = '<figure class="g-figure' + (wide ? ' is-wide" style="--w:' + Number(shape.width) + 'px' : '') + '">' + pic(asset, '', false) + (b.inner || media[asset]?.caption ? '<figcaption>' + (held ? '<span class="g-video-tag">Review photo. Not on the website.</span> ' : '') + inline(b.inner || media[asset].caption, ctx) + '</figcaption>' : '') + '</figure>';
+        return held ? '<!--g-video-review-->' + fig + '<!--/g-video-review-->' : fig;
       }
       // Build 291: a small look at the real app, in the middle of a guide. ":::app <picture> [#section of /start]",
       // then "title | ...", the text, and "button | ...".
@@ -369,7 +371,10 @@ export function checkArticle(a, lib) {
     if (!m.decorative && !(m.alt && m.alt.length >= 10)) err('images', 'Image "' + id + '" needs alt text that describes it.');
     if (m.alt && m.alt.length > 140) warn('images', 'Alt text for "' + id + '" is long. Describe the picture, do not stuff keywords.');
     if (!['owned', 'licensed', 'authorized'].includes(m.rights)) err('images', 'Image "' + id + '" needs rights: owned, licensed or authorized.');
-    if (live && m.approved !== true) err('images', 'Image "' + id + '" is not approved for use yet.');
+    if (live && m.approved !== true) {
+      if (id !== a.heroImage && r && r.html.includes('<!--g-video-review--><figure class="g-figure')) warn('images', 'Photo "' + id + '" is in review. Test shows it, the website drops it.');
+      else err('images', 'Image "' + id + '" is not approved for use yet.');
+    }
     if (!(m.variants || []).length) warn('images', 'Image "' + id + '" has no resized copies. Run npm run guides:media.');
     if (!lib.fileOk(m.file)) err('images', 'Image file "' + m.file + '" is missing.');
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) err('images', 'Image id "' + id + '" must be lowercase words joined by hyphens.');

@@ -142,3 +142,16 @@ test('a film block left open is a problem, not a swallowed section', () => {
   assert.deepEqual(closed.problems, []);
   assert.ok(closed.html.includes('Words she should read.'));
 });
+
+/* Build 360: a photo in review travels like a film in review. */
+test('the photo in guide 013 shows on test and never on the website, not even in the sitemap', async () => {
+  const live = await page('https://medspamilestone.com'), t = await page('https://test.medspamilestone.com');
+  assert.ok(t.html.includes('empty-suite-unfinished') && t.html.includes('Review photo. Not on the website.'));
+  assert.equal(/empty-suite-unfinished|Review photo/.test(live.html), false);
+  assert.ok(live.html.includes('Nothing breaks.') && live.html.includes('every one of those questions gets'), 'the words around it stay');
+  const url = new URL('https://medspamilestone.com/sitemap.xml');
+  const map = await (await handleGuides(new Request(url), { PLAN_ORIGIN: url.origin, ASSETS: { fetch: async () => new Response('', { status: 404 }) } }, url)).text();
+  assert.ok(map.includes(SLUG));
+  assert.equal(map.includes('empty-suite-unfinished'), false);
+  assert.match(md, /\[How many facials would cover next month's rent\?\]\(guide:how-many-facials-to-cover-suite-rent\)/);
+});

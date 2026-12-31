@@ -6781,3 +6781,10 @@ Luis forwarded the production standard on 2026-12-30 ("Implement article 013 fir
 - The other guides are untouched until Luis has seen 013.
 
 **Tests.** New `tests/blog-013-gold-359.test.mjs` (11 tests) and the walk `tests/browser/guide-013-gold-359.cjs` (35 checks at 375, 320 and 1280 px: the film plays and its end is counted once, the exercise, nothing typed is sent, the list, the end of the words). The film walk (220 checks) and the blog walk pass.
+
+## Build 360 · Claude: guide 013, a real photo and the 004 question (test only)
+
+Luis sent the full video and reading brief again. Guide 013 was checked against it line by line; two gaps closed.
+- Photo `empty-suite-unfinished` (first frame of Luis's clip "room") in Reason 3, `approved: false`. A photo in review inside a live guide now behaves like a film in review: test shows it with a tag, the website and the sitemap drop it. A top photo still needs approval first.
+- Reason 1 opens with the retention review's question, "How many facials would cover next month's rent?", linked to 004. It replaces the link that was there.
+- The other twelve guides wait for Luis's yes on 013.

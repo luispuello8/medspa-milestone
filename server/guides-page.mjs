@@ -357,7 +357,7 @@ export function sitemap(list, data) {
   const newest = list.map(a => (a.updated || a.publishAt.slice(0, 10))).sort().pop();
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
     [url(SITE + '/luis'), url(SITE + '/start'), url(SITE + '/pricing'), ...(list.length ? [url(SITE + '/guides', newest)] : []),
-      ...list.map(a => url(SITE + '/guides/' + a.slug, a.updated || a.publishAt.slice(0, 10), [a.heroImage, ...a.figures].filter(Boolean).map(id => data.media[id]).filter(Boolean).map(m => SITE + '/' + ((m.variants || []).slice(-1)[0]?.file || m.file))))].join('\n') + '\n</urlset>\n';
+      ...list.map(a => url(SITE + '/guides/' + a.slug, a.updated || a.publishAt.slice(0, 10), [a.heroImage, ...a.figures].filter(Boolean).map(id => data.media[id]).filter(m => m && m.approved === true).map(m => SITE + '/' + ((m.variants || []).slice(-1)[0]?.file || m.file))))].join('\n') + '\n</urlset>\n';
 }
 
 export function feed(list, data, preview = false) {

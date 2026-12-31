@@ -412,5 +412,40 @@
       }
     ],
     "file": "images/guides/basement-corner-after-720.webp"
+  },
+  "empty-suite-unfinished": {
+    "original": "content/media/originals/empty-suite-unfinished.jpg",
+    "type": "photo",
+    "source": "Luis’s own footage: the clip \"room\" from the blog video handoff of 2026-12-30, the first frame. The same shot is in film-013.",
+    "rights": "owned",
+    "approved": false,
+    "alt": "An empty white suite with a black sink. Ceiling lights and tools are still on the counter.",
+    "caption": "An empty suite. The lights are still on the counter.",
+    "credit": "",
+    "entities": [
+      "salon suite",
+      "facial room"
+    ],
+    "added": "2026-12-30",
+    "width": 720,
+    "height": 490,
+    "variants": [
+      {
+        "w": 480,
+        "file": "images/guides/empty-suite-unfinished-480.webp",
+        "bytes": 7246
+      },
+      {
+        "w": 640,
+        "file": "images/guides/empty-suite-unfinished-640.webp",
+        "bytes": 9606
+      },
+      {
+        "w": 720,
+        "file": "images/guides/empty-suite-unfinished-720.webp",
+        "bytes": 11874
+      }
+    ],
+    "file": "images/guides/empty-suite-unfinished-720.webp"
   }
 }
