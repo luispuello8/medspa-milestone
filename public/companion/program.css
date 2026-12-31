@@ -341,3 +341,42 @@ textarea.bp-input { resize: vertical; }
 .bp-flow.is-dark .bp-won-chal p span:last-child { flex: none; color: var(--bp-gold); }
 .bp-flow.is-dark .bp-won-chal small { display: block; margin-top: 4px; color: #E6CDD0; }
 .bp-won-chal button { display: inline-flex; align-items: center; min-height: 44px; padding: 0; color: var(--bp-gold); font-weight: 700; text-align: left; }
+
+/* Build 366: the program's bottom bar has three places, so three equal columns. */
+.c-nav.bp-dock { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* Build 366: Lesson 01's cream pages. A flow page that is not plum: rows as white cards. */
+.bp-flow:not(.is-dark) .bp-rc { background: var(--surface-card); box-shadow: var(--shadow-card); }
+@font-face { font-family: BpInk; src: url(/luis-files/Caveat_400Regular.woff); font-display: swap; }
+.bp-note-back, .bp-note-logo { display: none; }
+.bp-flow.is-note .c-flow-top { padding: 6px 8px; min-height: 68px; }
+.bp-flow.is-note .c-flow-tag { display: none; } .bp-flow.is-note .c-segs { visibility: hidden; }
+.bp-flow.is-note .c-x { order: 3; }
+.bp-flow.is-note .bp-note-back { display: grid; place-items: center; width: 44px; height: 44px; flex: none; color: var(--plum-primary); }
+.bp-flow.is-note .bp-note-logo { display: block; position: absolute; left: 50%; top: 8px; height: 54px; width: auto; transform: translateX(-50%); }
+.bp-flow.is-end .bp-note-back { visibility: hidden; }
+.bp-flow.is-note .bp-main { scrollbar-width: none; padding: 14px 26px 18px; display: flex; flex-direction: column; } .bp-flow.is-note .bp-main::-webkit-scrollbar { display: none; }
+.bp-flow.is-note .bp-foot { background: transparent; border: 0; padding: 8px 22px calc(12px + var(--safe-b, 0px)); }
+.bp-note { flex: 1; display: flex; flex-direction: column; max-width: 460px; width: 100%; margin: 0 auto; }
+.bp-note .bp-k { letter-spacing: .12em; text-transform: uppercase; font-size: 12.5px; }
+.bp-note h1 { font-size: clamp(36px, 10.6vw, 46px); line-height: 1.02; margin: 8px 0 12px; }
+.bp-note .bp-note-p { font-size: 17px; line-height: 1.5; margin: 0 0 12px; color: var(--ink-primary); }
+.bp-note-from { display: flex; align-items: center; gap: 12px; margin: 0 0 6px !important; } .bp-note-from img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--ring-gold); }
+.bp-note .bp-note-sign { font: 46px/1 BpInk, cursive; color: var(--bp-rose); margin: 4px 0 0; transform: rotate(-4deg); width: fit-content; }
+.bp-note-clip { display: block; width: 100%; aspect-ratio: 1; max-height: 46vh; object-fit: cover; border-radius: 24px; background: var(--tint-blush); margin: 0 0 14px; }
+.bp-note-way { display: flex; align-items: center; gap: 16px; width: 100%; text-align: left; background: var(--surface-card); border: 1.5px solid #E6D6C8; border-radius: 22px; padding: 22px 20px; margin-top: 12px; color: var(--plum-primary); box-shadow: var(--shadow-card); }
+.bp-note-way svg { flex: none; width: 50px; height: 50px; padding: 13px; border-radius: 50%; background: var(--tint-blush); } .bp-note-way b, .bp-note-way small { display: block; } .bp-note-way b { font: 700 24px/1.1 var(--font-display); }
+.bp-note-say { margin: 14px 0 0; padding: 0; font: italic 700 clamp(32px, 10.4vw, 44px)/1.12 var(--font-display); color: var(--plum-primary); } .bp-note-say::before { content: "“"; display: block; height: 46px; font: 700 84px/1 var(--font-display); color: var(--bp-rose); }
+.bp-note-line { display: block; color: var(--dot-gold); margin: 12px 0 0 18%; }
+.bp-note-dots { display: flex; gap: 11px; justify-content: center; margin: auto 0 4px !important; padding-top: 18px; } .bp-note-dots i { width: 9px; height: 9px; border-radius: 50%; background: #E4CFC4; } .bp-note-dots .is-on { background: var(--bp-rose); }
+.bp-note-card { background: var(--surface-card); border-radius: 22px; padding: 16px 20px; margin: 4px 0 16px; box-shadow: var(--shadow-card); border-left: 3px solid var(--ring-gold); } .bp-note-card p { font: italic 700 22px/1.25 var(--font-display); color: var(--plum-primary); }
+.bp-note-end { margin: auto 0; text-align: center; } .bp-note-end .bp-note-sign { margin: 14px auto 0; } .bp-note-end h1 { font-size: clamp(46px, 14vw, 58px); }
+/* The app's own candle picture, cut to the candle and faded into the cream. */
+.bp-note-candle { position: relative; width: 250px; height: 235px; margin: 0 auto 4px; background: url(/images/vision-candle.webp) 82% 78% / 215%; -webkit-mask-image: radial-gradient(closest-side, #000 34%, rgba(0, 0, 0, .55) 66%, transparent); mask-image: radial-gradient(closest-side, #000 34%, rgba(0, 0, 0, .55) 66%, transparent); }
+.bp-note-candle i { position: absolute; left: 50%; top: 40%; width: 5px; height: 5px; border-radius: 50%; background: var(--dot-gold); opacity: 0; animation: bp-spark 3.4s ease-out infinite; }
+.bp-note-candle i:nth-child(2) { margin-left: 14px; animation-delay: .9s; } .bp-note-candle i:nth-child(3) { margin-left: -12px; animation-delay: 1.7s; } .bp-note-candle i:nth-child(4) { margin-left: 24px; animation-delay: 2.4s; }
+@keyframes bp-spark { 15% { opacity: .9; } 100% { opacity: 0; transform: translateY(-74px); } }
+.is-note .bp-note > * { animation: bp-note-in .6s both ease-out; } .is-note .bp-note > :nth-child(2) { animation-delay: .08s; } .is-note .bp-note > :nth-child(3) { animation-delay: .18s; } .is-note .bp-note > :nth-child(4) { animation-delay: .3s; } .is-note .bp-note > :nth-child(n+5) { animation-delay: .42s; }
+@keyframes bp-note-in { from { opacity: 0; transform: translateY(8px); } }
+@media (max-height: 700px) { .bp-note-say { font-size: 32px; } .bp-flow.is-note .bp-main { -webkit-mask-image: linear-gradient(#000 calc(100% - 22px), transparent); mask-image: linear-gradient(#000 calc(100% - 22px), transparent); } .bp-note h1 { font-size: 34px; } .bp-note .bp-note-p { font-size: 16px; line-height: 1.42; margin-bottom: 9px; } .bp-flow.is-note .bp-main { padding-top: 4px; } .bp-note .bp-note-sign { font-size: 40px; } .bp-note-candle { height: 190px; } }
+@media (prefers-reduced-motion: reduce) { .is-note .bp-note > *, .bp-note-candle i { animation: none; } }

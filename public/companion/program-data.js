@@ -120,7 +120,7 @@
 
   /* The steps of each module, in order. Every module ends with its confidence challenge. */
   var FLOW = {
-    intro: ['plan', 'chal'],
+    intro: ['plan', 'd1note', 'd1luis', 'd1how', 'd1try', 'd1rec'],
     why: ['hook', 'w1', 'w2', 'w3', 'post', 'chal', 'when'],
     self: ['hook', 'g1', 'g2', 'g3', 'mine', 'post', 'f1', 'chal', 'when'],
     time: ['hook', 'held', 'chal'],
@@ -210,6 +210,30 @@
     grad: 'About two minutes. One more hello.'
   };
   /* What the finished-module screen says. */
+  /* The first challenge (Build 366, the founder's direction of December 31): it feels like sitting down with Luis,
+     not like an assignment. A note from him, him going first, her choice of voice or camera, one sentence at a
+     time, her own recorder, then the candle. One decision on each screen.
+     clip   Luis's own blooper. While src is empty the "Let me go first" screen is not shown at all, and nothing says
+            there is a video. Never a stand-in face. line: his own words about this clip, true of this clip.
+     tries  what she could say: two short lines each. {name} is her first name. */
+  var DAY1 = {
+    note: ['A little message to your future self.', [
+      'I know how uncomfortable this might feel. I hated hearing my own voice when I started, too.',
+      'Nobody has to see this. You don’t have to post it. You don’t even have to get it right.',
+      'I just want you to remember who you were when you started.',
+      'On Day 90, you’ll understand why.']],
+    clip: { src: '', poster: '', line: '' },
+    ways: [['voice', 'Just my voice', 'No face. No video.'], ['video', 'On camera', 'Talk to it like a friend.']],
+    tries: [
+      ['Hi, I’m {name}, and I want to open my own skincare studio.', 'Today I’m starting.'],
+      ['Hi, I’m {name}, and I’m opening my first skincare studio.', 'I’m nervous. I’m doing it anyway.'],
+      ['Hi, I’m {name}. One day I want something of my own.', 'This is Day 1.']],
+    rec: { voice: 'Open your phone’s voice recorder. Say your two lines. Then come back here.', video: 'Open your phone’s camera and turn it to face you. Say your two lines. Then come back here.' },
+    oops: 'Did you mess up? Keep it anyway. That’s the part you’ll love on Day 90.',
+    keep: { voice: 'Keep that recording on your phone. On Day 90, listen back and hear how far you’ve come.', video: 'Keep that recording on your phone. On Day 90, watch it back and see how far you’ve come.' },
+    later: 'This will be here when you’re ready. Open My Path and tap Lesson 01.'
+  };
+
   var DONE = { intro: 'Day 1 is done.', why: 'You know your why.', self: 'You named it.', model: 'You can picture it.', market: 'You’ve seen what’s out there.', client: 'You know who you’re for.', story: 'You have your story.', board: 'You can see it now.', name: 'It has a name to try.', web: 'You know what’s yours to own.', inbox: 'You know how to lock it up.', kit: 'It looks like yours now.', social: 'Your profile is ready.', pillars: 'You know what to post.', light: 'You know where to stand.', teach: 'You taught one small thing.', reel: 'You know how to cut a Reel.', hooks: 'You know how to open.', talk: 'You said it to one person.', week: 'Your first week is planned.', reps: 'You asked.', gear: 'You chose to wait.', reg: 'You know who to ask.', use: 'You know your number.', lic: 'Your question is ready.', time: 'That time is yours.', ein: 'You know what an EIN is.', bank: 'Your money has a routine.', ins: 'You know what to ask an insurer.', tour: 'You know what to look for in a room.', land: 'You know what to ask a landlord.', draw: 'You know what goes in your room.', onfile: 'You know what’s still open.', book: 'You know how clients will book you.', pay: 'You know what paying you feels like.', site: 'You know what your page says.', reply: 'You know what you’ll say.', local: 'You know how to say hello.', visit: 'You know every stop of the visit.', soon: 'You know how to say you’re coming.', binder: 'You can say your plan out loud.', grad: 'You’ve seen how far you’ve come.' };
   /* What each finished module is called on a coaching checkpoint and in My Content. */
   var MADE = { intro: 'My private introduction', why: 'My why, in words', self: 'My strengths, and my first small step', model: 'The kind of space I picture', market: 'My market card', client: 'My client card', story: 'My one line and my founder story', board: 'My vision board', name: 'My name ideas', web: 'My web address and handle ideas', inbox: 'My business email and my lock-up steps', kit: 'My brand kit and my first design', social: 'My profile: my name, my handle and my bio', pillars: 'My four pillars and my 20 content ideas', light: 'My first three clips, in good light', teach: 'My first carousel, in my own words', reel: 'My first Reel, planned to the second', hooks: 'My hook, my short script and my caption', talk: 'My 20 seconds, to one person', week: 'My first week of posts, on my days', reps: 'My first message to a brand', gear: 'My reason for waiting on a purchase', reg: 'What I’ve researched about registering my business', time: 'My weekly time', lic: 'My question for the board', use: 'My facial and what it costs', ein: 'My EIN voiceover', bank: 'My questions for the bank, and my money routine', ins: 'My quote request for insurers', tour: 'My first room visit, on record', land: 'My questions for a landlord, said out loud', draw: 'My room, on one page', onfile: 'My open list', book: 'My practice booking page', pay: 'My practice checkout', site: 'My simple landing page', reply: 'My first reply to a client', local: 'My hello to a local business', visit: 'My customer journey rehearsal', soon: 'My business introduction', binder: 'My business plan, out loud', grad: 'My Day 90 hello' };
@@ -1271,7 +1295,7 @@
      reorder or remove one. Changing an option's words is fine. A new tapped answer needs its list here. */
   /* Build 348: how long her weekly time is (Lesson 04). A tap: 5 to 180 minutes, in fives. Append only. */
   var LENS = []; for (var lenAt = 5; lenAt <= 180; lenAt += 5) LENS.push(lenAt + ' min');
-  var PICKS = { pull: Object.keys(WHY), who: WHO, day: DAYS, hr: HOURS.map(function (x) { return x[0]; }), lic: LICENSES, svc: ASK_ABOUT, biz: BIZ,
+  var PICKS = { d1say: first(DAY1.tries), pull: Object.keys(WHY), who: WHO, day: DAYS, hr: HOURS.map(function (x) { return x[0]; }), lic: LICENSES, svc: ASK_ABOUT, biz: BIZ,
     good1: first(GOOD), good2: first(GOOD), good3: first(GOOD), hard: first(HARD), belief: first(BELIEF), afraid: first(AFRAID), room: first(ROOM),
     best: first(BEST), gap1: first(GAP), gap2: first(GAP), gap3: first(GAP), want: first(WANT), stop: first(STOP), where: first(WHERE),
     diff: first(DIFF), leave: first(LEAVE), word1: WORDS, word2: WORDS, word3: WORDS, pic1: first(PICS), pic2: first(PICS), pic3: first(PICS), nstyle: first(KIND), safe: first(SAFE), letters: first(TYPE), app: first(APPS),
@@ -1339,5 +1363,5 @@
     KIND: KIND, TESTS: TESTS, NAME: NAME, WEB: WEB, HELP: HELP, VOICE: VOICE, WAIT: WAIT,
     MAIL: MAIL, SAFE: SAFE, LOCK: LOCK, MILE: MILE, KIT: KIT, TYPE: TYPE, FONTS: FONTS, MAKES: MAKES,
     APPS: APPS, BIO: BIO, DOING: DOING, PILLARS: PILLARS, FORMATS: FORMATS, IDEAS: IDEAS, IDEA: IDEA, EYE: EYE, FILM: FILM, TEACH: TEACH, REEL: REEL, HOOKS: HOOKS, TALK: TALK, WEEK: WEEK, REPS: REPS, GEAR: GEAR, REG: REG, BANK: BANK, INS: INS, TOUR: TOUR, LAND: LAND, DRAW: DRAW, FILE: FILE, BOOK: BOOK, PAY: PAY, SITE: SITE, REPLY: REPLY, LOCAL: LOCAL, VISIT: VISIT, SOON: SOON, BINDER: BINDER, GRAD: GRAD,
-    TOTAL: TOTAL, PLAY: PLAY, PICKS: PICKS, MODULES: MODULES, START: START, LENS: LENS, moduleAt: moduleAt, phaseOf: phaseOf };
+    TOTAL: TOTAL, PLAY: PLAY, PICKS: PICKS, MODULES: MODULES, START: START, LENS: LENS, DAY1: DAY1, moduleAt: moduleAt, phaseOf: phaseOf };
 });

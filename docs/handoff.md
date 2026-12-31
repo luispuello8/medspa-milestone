@@ -6829,3 +6829,13 @@ Luis approved all four on December 31, 2026 and asked for the schedule to go up:
 - The bed and lamp photo is out of 022: it shows a steamer, and the guide is about opening without machines. The guide has no photo until Luis has one that fits.
 - New rule in [blog-standard.md](marketing/blog-standard.md): a picture fits the words next to it, or there is no picture.
 - The website gets the blog files only. Nothing from the app goes with them.
+
+## Build 366 · Claude: the first challenge, with Luis (test only)
+
+Luis's direction of December 31, 2026: a private coaching session, not an assignment. Built for Lesson 01 only, as the pattern for the rest once Luis likes it.
+- **Screens** (`d1note`, `d1luis`, `d1how`, `d1try`, `d1rec`, `d1finish` in `public/companion/program.js`; every word in `DAY1` in `program-data.js`): a note from Luis, Luis goes first, voice or camera, one line at a time, her own recorder, the candle.
+- **The clip:** `DAY1.clip` takes `src`, `poster` and `line`. While `src` is empty the screen is skipped. The man in the concept picture is not Luis, so that picture is not used. The line under the clip has to be true of the clip.
+- **Saved:** one new tap, `picks.d1say` (which example she said), so Lesson 47 reads back the lines she used. No engine change. No recording in the app: where one would live is still Luis's decision.
+- **Kept ours:** our staircase logo, our pill buttons and our own candle picture, in place of the concept's.
+- **ChatGPT, words to check:** `DAY1.tries`, `DAY1.oops`, `DAY1.later` and the voice or camera screen are mine. The note is from Luis's message.
+- The old screen is still used by the other 41 challenges.

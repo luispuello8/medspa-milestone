@@ -16,6 +16,32 @@
   },
   "builds": [
     {
+      "build": 366,
+      "date": "2026-12-31",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "The first challenge: Luis goes first",
+      "review": "founder",
+      "whatsNew": [
+        "The first challenge is now a private moment with Luis: a note, voice or camera, one sentence at a time, then her own recorder.",
+        "It is warm cream with one decision on each screen. No count to 47, no phone frame, no scrollbar.",
+        "It ends with a candle, “You did it.” and Luis’s name.",
+        "The program’s three bottom buttons now fill the whole bar."
+      ],
+      "known": [
+        "The “Let me go first” screen is ready but stays hidden until Luis sends his clip.",
+        "Only the first challenge has the new feel. The others still look the old way.",
+        "She records with her phone’s own app. This app does not record or keep anything."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/companion?sample=1&program=1 and tap Start.",
+        "Answer the eight questions, then do your first challenge. Say the lines out loud.",
+        "Read the note from Luis. Does it sound like you, and is every word true?"
+      ]
+    },
+    {
       "build": 365,
       "date": "2026-12-31",
       "by": "Claude",

@@ -245,7 +245,7 @@
   /* A finished module can still have challenges she set aside. The candle screen says so, and never counts
      them as done. A module with its own milestone screen is left as it is. */
   function chalRow(m) {
-    var ids = m.made ? [] : modPlays(m).filter(function (id) { return (D.FLOW[id] || []).indexOf('chal') >= 0; });
+    var ids = m.made ? [] : modPlays(m).filter(function (id) { return (D.FLOW[id] || []).some(function (x) { return x === 'chal' || x === 'd1rec'; }); });   // Lesson 01 ends in d1rec (Build 366)
     if (!ids.length) return '';
     var did = ids.filter(chalDone).length, open = ids.length - did, later = ids.filter(function (id) { return S().chal[id] === 'later'; }).length;
     var words = later === open ? (open === 1 ? 'See the one saved for later' : open === ids.length ? 'See all ' + open + ' saved for later' : 'See the ' + open + ' saved for later')
@@ -391,10 +391,19 @@
   function page(html, foot, dark, back, same) {
     if (!alive()) return;
     stopTimer();
-    layer.classList.toggle('is-dark', !!dark);
+    layer.classList.toggle('is-dark', !!dark); layer.classList.remove('is-note', 'is-end');
     var inner = '<div class="bp-main">' + html + '</div><div class="bp-foot"' + (foot ? '' : ' hidden') + '>' + (foot || '') + '</div>', p = same ? now() : null;
     if (p) { var y = p.querySelector('.bp-main') ? p.querySelector('.bp-main').scrollTop : 0; p.innerHTML = inner; p.querySelector('.bp-main').scrollTop = y; }
     else H().swap($('.c-flow-body', layer), inner, back);
+  }
+  /* A cream page with Luis's voice (Lesson 01): our mark at the top, back on the left, close on the right, no
+     progress bar, no scrollbar. The back button sits in the player's own top bar. */
+  function luisPage(html, buttons, back, same) {
+    page('<div class="bp-note">' + html + '</div>', buttons, false, back, same);
+    if (!alive()) return;
+    layer.classList.add('is-note');
+    var top = $('.c-flow-top', layer);
+    if (top && !$('.bp-note-back', top)) top.insertAdjacentHTML('afterbegin', '<button type="button" class="bp-note-back" data-bp="prev" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><img class="bp-note-logo" src="/images/medspa-milestone-logo-clear.png" alt="Medspa Milestone">');
   }
   function foot(html) { var f = q('.bp-foot'); if (f) { f.hidden = !html; f.innerHTML = html || ''; } }
   function segs(n, at) { if (alive()) H().setSegs(layer, n, at); }
@@ -426,7 +435,7 @@
   }
 
   /* ---------- a module, step by step ---------- */
-  function flow() { return D.FLOW[cur].filter(function (name) { return !(name === 'l1' && licensed() && A('pro') !== 'Student') && !(noPost && cur === 'self' && (name === 'post' || name === 'when')); }); }
+  function flow() { return D.FLOW[cur].filter(function (name) { return !(name === 'l1' && licensed() && A('pro') !== 'Student') && !(noPost && cur === 'self' && (name === 'post' || name === 'when')) && !(name === 'd1luis' && !D.DAY1.clip.src); }); }
   function lesson(id, sameLayer) {
     cur = id; idx = 0; noPost = false; tCustom = false; draft = S().content[id] ? JSON.parse(JSON.stringify(postOf(id))) : null; if (draft) { tone = draft.tone || tone; aud = draft.aud || aud; } viewAs = D.VOICE.indexOf(id) >= 0 || D.BROLL[id] ? 'reel' : 'car'; tick = 0; term = ''; reopened = false; madeFile = false; shelfCache = null; nameAt = -1; skipAsk = false; kitLooks = false; designAt = 0; ideaAt = -1; eyes = {};
     if (id === 'use') { cat = keptAll().length && nextCat() ? nextCat() : 'cleanser'; picks = {}; }
@@ -442,6 +451,7 @@
     if (reopened) return H().close();
     if (cur === 'use' && flow()[idx] === 'find' && keptAll().length) return go('added', true);
     if (cur === 'use' && flow()[idx] === 'added') return go('hook', true);
+    if (cur === 'intro' && flow()[idx] === 'd1try' && d1At > 0) { d1At--; return STEP.d1try(true); }
     if (idx > 0) { idx--; return step(true); }
     H().close();
   }
@@ -473,8 +483,9 @@
       page('<p class="bp-k">Lesson 01 · Built from your answers</p><h1>Here’s how we’ll do your 90 days.</h1>' +
         rows.map(function (r) { return '<div class="bp-rc"><i>✓</i><span><b>' + r[0] + '</b><small>' + r[1] + '</small></span></div>'; }).join('') +
         (from.length ? '<p class="bp-m">Already in your plan: ' + esc(from.join(', ')) + '. We didn’t ask again.</p>' : '') +
-        '<p class="bp-m">' + (k.when ? '' : 'No opening date needed. ') + 'We ask these again on Day 30, Day 60 and Day 90, so your plan changes as you do.</p>', btn('Do my first challenge', 'data-bp="next"'), true, back);
+        '<p class="bp-m">' + (k.when ? '' : 'No opening date needed. ') + 'We ask these again on Day 30, Day 60 and Day 90, so your plan changes as you do.</p>', btn('Do my first challenge', 'data-bp="next"'), false, back);
     },
+    d1note: d1note, d1luis: d1luis, d1how: d1how, d1try: d1try, d1rec: d1rec,
     /* Lesson 02: her why. */
     w1: function (back) { choose('pull', 'What pulled you into this?', 'Pick the truest one.', Object.keys(D.WHY), back); },
     w2: function (back) { choose('who', 'Who do you picture in your chair?', 'You can change this later.', D.WHO, back); },
@@ -2915,11 +2926,53 @@
   }
 
   /* ---------- the confidence challenge: her words, a place to practice, and her own camera ---------- */
+  /* ---------- Lesson 01's challenge, with Luis (Build 366) ----------
+     The words are program-data.js DAY1. Which example she used is one tap (picks.d1say), so Lesson 47 reads back the
+     lines she said. Nothing here records: she uses her phone's own recorder and keeps the file. */
+  var d1At = 0;
+  function d1Which() { var n = D.PICKS.d1say.indexOf(S().ans.d1say); return n < 0 ? 0 : n; }
   /* Her Day 1 lines (Lesson 01). Lesson 47 reads them back beside today's. */
   function introLines() {
     var name = H().firstName();
-    var roleLine = { Student: 'I’m still in school.', Esthetician: 'I’m an esthetician.', 'Registered nurse': 'I’m a registered nurse.', 'Nurse practitioner': 'I’m a nurse practitioner.', Injector: 'I’m an injector.', Physician: 'I’m a physician.', 'Physician assistant': 'I’m a physician assistant.' }[A('pro')] || 'I’m just getting started.';
-    return [name ? 'Hi, I’m ' + name + '.' : 'Hi.', roleLine, 'One day I want my own business.', 'Today I’m starting.'];
+    return D.DAY1.tries[d1Which()].map(function (x) { return name ? x.replace('{name}', function () { return name; }) : x.replace('Hi, I’m {name}, and ', 'Hi. ').replace('Hi, I’m {name}', 'Hi'); });
+  }
+  function luisSign() { return '<p class="bp-note-sign">Luis</p>'; }
+  function d1note(back) {
+    luisPage('<p class="bp-note-from"><img src="/luis-files/luis-profile.webp" alt="" width="52" height="52"><span class="bp-k">A note from Luis</span></p><h1>' + D.DAY1.note[0] + '</h1>' +
+      D.DAY1.note[1].map(function (x) { return '<p class="bp-note-p">' + x + '</p>'; }).join('') + luisSign(),
+      btn('Let’s try it together →', 'data-bp="next"') + link('I’ll come back to this', 'data-bp="chal-later"'), back);
+  }
+  function d1luis(back) {
+    var c = D.DAY1.clip;
+    luisPage('<p class="bp-k">Luis goes first</p><h1>Let me go first.</h1><video class="bp-note-clip" src="' + esc(c.src) + '"' + (c.poster ? ' poster="' + esc(c.poster) + '"' : '') + ' controls playsinline preload="metadata" aria-label="Luis records his own first try"></video>' +
+      (c.line ? '<p class="bp-note-p">' + esc(c.line) + '</p>' : ''), btn('Practice with me →', 'data-bp="next"') + link('Maybe later', 'data-bp="chal-later"'), back);
+  }
+  function d1how(back) {
+    var shy = A('cam') === 'I’d rather not', ways = D.DAY1.ways;
+    luisPage('<p class="bp-k">You choose</p><h1>Voice or camera?</h1><p class="bp-note-p">' + (shy ? 'You told us you’d rather not be on camera. Your voice is plenty.' : 'Both count. Pick the one that feels easier today.') + '</p>' +
+      ways.map(function (x) { return '<button type="button" class="bp-note-way" data-bp="d1-way" data-id="' + x[0] + '">' + (x[0] === 'voice' ? MIC : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="M15.5 11l5.5-3v8l-5.5-3"/></svg>') + '<span><b>' + x[1] + '</b><small>' + x[2] + '</small></span></button>'; }).join(''),
+      link('I’ll come back to this', 'data-bp="chal-later"'), back);
+  }
+  function d1try(back, same) {
+    var ls = introLines(), lastOne = d1At >= ls.length - 1;
+    luisPage('<p class="bp-k">Your turn</p><h1>' + (d1At ? 'And one more.' : 'Just one sentence.') + '</h1><p class="bp-note-p">Try saying this out loud. Nothing is recording.</p>' +
+      '<blockquote class="bp-note-say" aria-live="polite">' + esc(ls[d1At]) + '</blockquote><svg class="bp-note-line" width="190" height="12" viewBox="0 0 190 12" fill="none" aria-hidden="true"><path d="M3 9C48 3 118 2 187 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>' +
+      '<p class="bp-note-dots" role="img" aria-label="Line ' + (d1At + 1) + ' of ' + ls.length + '">' + ls.map(function (_, k) { return '<i' + (k === d1At ? ' class="is-on"' : '') + '></i>'; }).join('') + '</p>',
+      btn(lastOne ? 'I’m ready to record →' : 'Next line →', 'data-bp="' + (lastOne ? 'next' : 'd1-line') + '"') + (lastOne ? link('Start over', 'data-bp="d1-over"') : link('Try another example', 'data-bp="d1-other"')), back, same);
+  }
+  function d1rec(back) {
+    var did = chalDone('intro'), way = did ? S().chal.intro.m : chalMode; if (way !== 'voice') way = 'video';
+    luisPage('<p class="bp-k">Just for you</p><h1>Now say it for real.</h1><p class="bp-note-p">' + D.DAY1.rec[way] + '</p>' +
+      '<div class="bp-note-card">' + introLines().map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</div>' +
+      '<p class="bp-note-p">' + D.DAY1.oops + '</p><p class="bp-m">' + (did ? 'You did this on ' + niceDate(S().chal.intro.on) + '. ' : '') + 'It stays on your phone. This app doesn’t record or keep it.</p>',
+      btn(did ? 'Keep going' : 'I recorded it ✓', 'data-bp="' + (did ? 'next' : 'd1-done') + '"') + (did ? '' : link('I’ll come back to this', 'data-bp="chal-later"')), back);
+  }
+  function d1finish(to) {
+    var did = chalDone('intro'), way = did && S().chal.intro.m === 'voice' ? 'voice' : 'video';
+    luisPage('<div class="bp-note-end' + (did ? ' is-lit' : '') + '">' + (did ? '<div class="bp-note-candle" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' : '') +
+      '<p class="bp-k">' + (did ? (dayNumber() === 1 ? 'Day 1' : 'Your first challenge') + ' · Complete' : 'Whenever you’re ready') + '</p><h1>' + (did ? 'You did it.' : 'No rush.') + '</h1><p class="bp-note-p">' + (did ? D.DAY1.keep[way] : D.DAY1.later) + '</p>' + luisSign() + '</div>',
+      btn('Back to my plan' + (did ? ' ✓' : ''), to));
+    layer.classList.add('is-end');
   }
   /* A spoken challenge with steps of its own: [step one, step two, the line about privacy, the line once it is done].
      Lesson 47 asks her to play her first recording only when her path shows she made one. */
@@ -2927,8 +2980,7 @@
   function challengeStep(back) {
     var l = D.LESSONS[cur], title = D.moduleAt(l.n)[1], photo = isPhoto(cur), clips = clipsOf(cur), done = chalDone(cur);
     var doing = D.DOING[cur] || null, own = ownHow(), fear = row(D.AFRAID, S().ans.afraid) || D.AFRAID[0], leanNow = cur === 'model' ? leaning() : null, want = row(D.ROOM, S().ans.room), person = cur === 'client' ? clientOf() : null;
-    lines = cur === 'intro' ? introLines() :
-      cur === 'lic' ? ['Today I learned something about my license.', 'What I can offer depends on my state.', 'So I’m asking my board, in writing.'] :
+    lines = cur === 'lic' ? ['Today I learned something about my license.', 'What I can offer depends on my state.', 'So I’m asking my board, in writing.'] :
       cur === 'self' ? ['Something I’m afraid to do: ' + lower(fear[0]) + '.', 'Saying it out loud makes it smaller.', 'My first small step: ' + lower(fear[1])] :
       cur === 'model' ? [leanNow ? 'My ideal place to work is ' + sayKind(leanNow) + '.' : 'I’m still choosing where I’ll work.'].concat(want ? [want[1]] : [], ['I’m not there yet. I’m learning what it takes.']) :
       cur === 'client' ? ['I want to help ' + person.one + '.', person.want, voice('What I’d tell {them}: ', person.she) + lower(person.stop[2])] :
@@ -2988,8 +3040,9 @@
     var nx = nextLesson(); openMod = null; keep();
     wonNow = m && m.n <= 12 && !had && modDone(m) ? m.n : 0;   // this lesson finished its module: its candle comes next
     segs(1, 1);
+    if (first) return d1finish(wonNow ? 'data-bp="won"' : 'data-bp="leave" data-id="ready"');
     page('<div class="bp-finish"><img src="/images/ember/default.svg" alt="" width="130" height="130"><p class="bp-k">Lesson ' + pad(l.n) + ' of ' + D.TOTAL + '</p><h1>' + D.DONE[cur] + '</h1><p>' + (chalDone(cur) ? 'Your challenge is done.' + (D.DOING[cur] ? '' : ' Keep that file safe.') : 'Your challenge waits for you. No rush.') + '</p></div>',
-      btn(first ? 'See my first lesson' : nx ? 'What’s next' : 'See My Path', wonNow ? 'data-bp="won"' : 'data-bp="leave" data-id="' + (first || nx ? 'ready' : 'path') + '"') + (first ? '' : link('See My Business', 'data-bp="leave" data-id="business"')), true);
+      btn(nx ? 'What’s next' : 'See My Path', wonNow ? 'data-bp="won"' : 'data-bp="leave" data-id="' + (nx ? 'ready' : 'path') + '"') + link('See My Business', 'data-bp="leave" data-id="business"'), true);
   }
 
   /* ---------- a module's milestone, and its candle (Build 347) ---------- */
@@ -3301,10 +3354,16 @@
     },
     'copy-post': function () { copy(viewAs === 'cap' ? draft.cap : draft.lines.join('\n\n'), 'Words copied'); },
     'chal-mode': function (b) { chalMode = b.dataset.id; b.parentNode.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); q('#bp-mid').innerHTML = midArt(chalMode); q('#bp-tool').textContent = toolWord(chalMode); },
+    /* Lesson 01, with Luis: voice or camera, one line at a time, another example, start over, and her own word that she recorded it. */
+    'd1-way': function (b) { chalMode = b.dataset.id; d1At = 0; next(); },
+    'd1-line': function () { d1At++; d1try(); },
+    'd1-over': function () { d1At = 0; d1try(true); },
+    'd1-other': function () { S().ans.d1say = D.PICKS.d1say[(d1Which() + 1) % D.PICKS.d1say.length]; keep(); d1try(false, true); },
+    'd1-done': function () { S().chal.intro = { m: chalMode, on: H().today() }; keep(); next(); },
     practice: practice,
     'practice-stop': function () { stopTimer(); q('#bp-frame').classList.remove('is-on'); chalFoot(); },
     'chal-done': function () { S().chal[cur] = { m: chalMode, on: H().today() }; keep(); var m = q('#bp-modes'); if (m) m.hidden = true; chalFoot(); },
-    'chal-later': function () { if (!S().chal[cur]) { S().chal[cur] = 'later'; keep(); } next(); }
+    'chal-later': function () { if (!S().chal[cur]) { S().chal[cur] = 'later'; keep(); } if (cur === 'intro') finish(); else next(); }
   };
   if (on) {
     d.addEventListener('click', function (e) {

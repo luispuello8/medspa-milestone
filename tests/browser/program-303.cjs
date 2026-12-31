@@ -123,14 +123,13 @@ async function walkA(browser) {
   assert.match(planText, /Day 30, Day 60 and Day 90/);
 
   // Her first confidence challenge, in the founder's words. She said no camera, so it starts on her voice.
-  await tap('Do my first challenge'); await title(/^Record a private introduction$/, 'challenge-01');
-  assert.equal(await now().locator('[data-bp=chal-mode][data-id=voice]').getAttribute('aria-pressed'), 'true');
-  assert.equal(await now().locator('#bp-cp').innerText(), 'Hi, I’m Emma.');
-  assert.match(await now().innerText(), /Confidence challenge 1 of 47[\s\S]*voice recorder[\s\S]*This app doesn’t record or keep it/);
-  await tap('Practice my lines'); await now().locator('.bp-phone.is-on').waitFor(); await tap('Stop');
-  await tap('I did it'); await now().getByText(/Done on Dec 3\. Keep the file/).waitFor();
-  await tap('Finish'); await title(/^Day 1 is done\.$/, 'finish-01');
-  await tap('See my first lesson'); await closed();
+  await tap('Do my first challenge'); await title(/^A little message to your future self\.$/, 'challenge-01');   // Build 366: with Luis
+  await tap('Let’s try it together'); await title(/^Voice or camera\?$/, 'challenge-01-way'); assert.match(await now().innerText(), /Your voice is plenty/);
+  await tap('Just my voice'); await title(/^Just one sentence\.$/, 'challenge-01-line'); assert.match(await now().locator('.bp-note-say').innerText(), /^Hi, I’m Emma, and /);
+  await tap('Next line'); await title(/^And one more\.$/, 'challenge-01-line-2'); await tap('I’m ready to record'); await title(/^Now say it for real\.$/, 'challenge-01-record');
+  assert.match(await now().innerText(), /voice recorder[\s\S]*This app doesn’t record or keep it/);
+  await tap('I recorded it'); await title(/^You did it\.$/, 'finish-01');
+  await tap('Back to my plan'); await closed();
   assert.match(await stage.innerText(), /Day 1 · Module 1 of 12 · Discover yourself[\s\S]*Good [a-z]+, Emma[\s\S]*Lesson 02 of 47[\s\S]*Your challenge: explain why you want your own business/);
   await look('today');
 
@@ -386,8 +385,8 @@ async function walkC(browser) {
   await stage.getByRole('button', {name: 'Start', exact: true}).click();
   for (let i = 0; i < 9; i++) { const q = await now().locator('h1').innerText(); assert.notEqual(q, 'What are you right now?'); await now().locator('.bp-opt').first().click(); if (i < 8) await now().locator('h1').filter({hasNotText: q}).waitFor(); }
   await title(/how we’ll do your 90 days/, 'own-plan'); assert.match(await now().innerText(), /Already in your plan: Esthetician\. We didn’t ask again/);
-  await tap('Do my first challenge'); await title(/^Record a private introduction$/, 'own-challenge'); assert.equal(await now().locator('#bp-cp').innerText(), 'Hi, I’m Ana.');
-  await tap('I’ll do it later'); await tap('See my first lesson'); await closed();
+  await tap('Do my first challenge'); await title(/^A little message to your future self\.$/, 'own-challenge');
+  await tap('I’ll come back to this'); await title(/^No rush\.$/, 'own-later'); await tap('Back to my plan'); await closed();
   // Lesson 23 from My Path: one kept bottle goes into her own plan, and nothing else in it changes.
   await dock('My Path'); await page.locator('[data-bp-view=path]').waitFor(); await reach(stage, 'use');
   await reach(stage, 'use').then(() => stage.locator('[data-bp=lesson][data-id=use]').click()); await title(/A cheaper bottle can cost you more/, 'own-hook-23'); await tap('Let’s go');
@@ -5120,7 +5119,7 @@ async function walkAH(browser) {
   // opens with, so the lesson does not say it for her.
   assert.equal(await lead(), plain(N.then));
   const then0 = await flat();
-  assert.ok(then0.includes(plain('Day 1 · Sep 5 Hi, I’m ' + f0.first + '.')), 'the day she started'); assert.ok(then0.includes(plain('One day I want my own business. Today I’m starting.')));
+  assert.ok(then0.includes(plain('Day 1 · Sep 5 Hi, I’m ' + f0.first + ', and I want to open my own skincare studio. Today I’m starting.')), 'the day she started, and the lines she said');
   assert.ok(then0.includes(plain(N.first[0].replace('{date}', 'Sep 5'))), 'the day she recorded her first one'); assert.ok(then0.includes('Today · Day 90'));
   const hello = await helloOf(); assert.match(hello, new RegExp('^I’m ' + f0.first + '\\. .*I’m planning my own practice, ' + NAME.replace(/[.&]/g, '\\$&') + '\\.$'));
   const said = [[L.labels[0], hello], [L.labels[1], LINE]].concat(N.rows);
