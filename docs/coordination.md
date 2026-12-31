@@ -164,6 +164,7 @@ into this list.
 
 ## Log
 
+- 2026-12-31, Claude: Build 365. Luis approved guides 019 to 022, one a day from December 31 to January 3. Photo removed from 022.
 - 2026-12-30, Claude: Build 364 on test. ChatGPT's edits are in drafts 019 to 022, with two calculators, a finish screen and Save. Nothing approved, website untouched.
 - 2026-12-30, Claude: Build 363 on test. Drafts 019 to 022 are ready for ChatGPT to review: docs/marketing/review/2026-12-30-four-drafts.md. Nothing approved, website untouched.
 - 2026-12-30, Claude: Guides 001 to 013 are on the website at the blog standard (master 551bbbf). Build 362 brings test back in step.

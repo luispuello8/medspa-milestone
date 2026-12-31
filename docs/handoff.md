@@ -6822,3 +6822,10 @@ ChatGPT's line edits are in. What changed and the five places I did it different
 - **New exercises:** `month-bills` (019) and `machine-payback` (022). `ten-check` has a finish screen. All four exercises have Save: share sheet on a phone, text file on a computer, copy as the way back. The words are built on her device. Tracking counts only that Save was tapped.
 - **Tax wording** follows the two IRS pages, read December 30. The paycheck point is on the estimated tax page (Form W-4).
 - **Proposed order:** 022 December 31, 020 January 1, 021 January 2, 019 January 3.
+
+## Build 365 · Claude: guides 019 to 022 approved and scheduled
+
+Luis approved all four on December 31, 2026 and asked for the schedule to go up: 022 December 31, 020 January 1, 021 January 2, 019 January 3 (the last three at 9 PM Eastern). They open by their own date; no deploy is needed.
+- The bed and lamp photo is out of 022: it shows a steamer, and the guide is about opening without machines. The guide has no photo until Luis has one that fits.
+- New rule in [blog-standard.md](marketing/blog-standard.md): a picture fits the words next to it, or there is no picture.
+- The website gets the blog files only. Nothing from the app goes with them.

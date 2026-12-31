@@ -3,7 +3,7 @@
   "id": "MSM-022",
   "number": 22,
   "slug": "open-without-expensive-machines",
-  "status": "draft",
+  "status": "approved",
   "owner": "Claude",
   "headline": "How to Open Without the Expensive Machines",
   "seoTitle": "How to Start an Esthetician Business Without Machines",
@@ -39,10 +39,10 @@
   },
   "author": "luis-puello",
   "reviewer": null,
-  "publishAt": "2026-12-31T21:00:00-05:00",
+  "publishAt": "2026-12-31T00:00:00-05:00",
   "updated": null,
   "sourcesChecked": "2026-12-30",
-  "approval": null,
+  "approval": { "by": "Luis Puello", "date": "2026-12-31" },
   "heroImage": null,
   "socialImage": null,
   "cardImage": null,
@@ -180,10 +180,6 @@ Keep the list short.
 - **Clean linens, and a place to keep them.**
 - **A small shelf of products.** Some lines have [no minimum opening order](guide:professional-skincare-lines-no-minimum-order), so you can buy only what your facials use.
 - **What your state asks for in the room.** Get that list from your board, not from a blog. Not even mine.
-
-:::figure treatment-bed-lamp
-A bed and a light. That's a room you can practice in.
-:::
 
 ## Make the hands-on facial worth it
 

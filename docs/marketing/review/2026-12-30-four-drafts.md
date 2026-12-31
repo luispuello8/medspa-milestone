@@ -1,6 +1,6 @@
 # Four blog drafts to review (December 30, 2026)
 
-Round 2 (Build 364). ChatGPT read all four and sent line edits. They are in, and the text below is the new version. All four are still drafts on the test site. Nothing here is live or scheduled.
+Round 2 (Build 364). ChatGPT read all four and sent line edits. They are in, and the text below is the new version. Luis approved all four on December 31, 2026: 022 goes up that day, 020 January 1, 021 January 2, 019 January 3 (9 PM Eastern). The basement photo in 022 is out.
 
 ## What changed from your notes
 
@@ -539,10 +539,6 @@ Keep the list short.
 - **Clean linens, and a place to keep them.**
 - **A small shelf of products.** Some lines have [no minimum opening order](https://medspamilestone.com/guides/professional-skincare-lines-no-minimum-order), so you can buy only what your facials use.
 - **What your state asks for in the room.** Get that list from your board, not from a blog. Not even mine.
-
-:::figure treatment-bed-lamp
-A bed and a light. That's a room you can practice in.
-:::
 
 ### Make the hands-on facial worth it
 

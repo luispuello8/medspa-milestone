@@ -35,6 +35,7 @@ If a part of a guide does not help with that, it comes out.
 - "The Part Nobody Talks About" posts sell nothing. They end with a question, not a button.
 - A Transformation or Sacrifice story is never written from imagination. Luis supplies the real details.
 - A person who can be recognized in a photo or film is held until they said yes.
+- **A picture has to fit the words next to it.** Look at everything in the photo, not only the part you like. A machine in the corner does not belong in a guide about opening without machines. If no photo of ours fits, use none (Luis, 2026-12-31).
 
 **The five kinds of guide.** Every guide names one: Transformation, The Part Nobody Talks About, Real life, How-to, Money. The list is in `content/guides/pillars.json`.
 

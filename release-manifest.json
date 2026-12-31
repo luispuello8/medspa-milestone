@@ -16,6 +16,27 @@
   },
   "builds": [
     {
+      "build": 365,
+      "date": "2026-12-31",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Four posts approved, one a day through Sunday",
+      "review": "founder",
+      "whatsNew": [
+        "The basement photo is out of the machines post.",
+        "All four new posts are approved and have their own day: December 31 to January 3.",
+        "New rule: a picture has to fit the words next to it, or there is no picture."
+      ],
+      "known": [
+        "Save was tested in a browser, not yet on a real iPhone."
+      ],
+      "toTest": [
+        "Open the machines post on your phone and tap Save my numbers."
+      ]
+    },
+    {
       "build": 364,
       "date": "2026-12-30",
       "by": "Claude",

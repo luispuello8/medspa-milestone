@@ -1,5 +1,5 @@
 // Build 363: guides 019 to 022 are drafts for Luis and ChatGPT to read, with two new exercises (count-back, ten-check).
-// Nothing here is live until Luis approves it. When one is approved, take its number out of DRAFTS.
+// Luis approved all four on 2026-12-31: one a day through January 3. Each opens at its own time, never before.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -9,19 +9,18 @@ import { countBack, checkLine, things, cover, month, monthLine, payback, payback
 import { handleGuides } from '../server/guides.mjs';
 import '../public/guides.js';
 
-const D = globalThis.MMGuideDemos, DRAFTS = [19, 20, 21, 22];
+const D = globalThis.MMGuideDemos, WHEN = { 22: '2026-12-31T00:00:00-05:00', 20: '2027-01-01T21:00:00-05:00', 21: '2027-01-02T21:00:00-05:00', 19: '2027-01-03T21:00:00-05:00' };
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const all = GUIDES.articles.filter(a => a.number >= 19 && a.number <= 22), md = a => read('content/guides/' + a.slug + '.md'), body = a => md(a).split('\n---\n').slice(1).join('\n---\n');
 const site = { PLAN_ORIGIN: 'https://medspamilestone.com', ASSETS: { fetch: async () => new Response('', { status: 404 }) } };
 const get = path => handleGuides(new Request('https://medspamilestone.com' + path), site, new URL('https://medspamilestone.com' + path));
 
-test('the four drafts wait for Luis: no approval, never open by date, hidden on the website', async () => {
+test('all four are approved, one a day, and closed until their own time', async () => {
   assert.equal(all.length, 4);
-  const list = await (await get('/guides')).text();
-  for (const a of all.filter(x => DRAFTS.includes(x.number))) {
-    assert.deepEqual([a.status, a.approval], ['draft', null], a.slug);
-    assert.equal(isLive(a, Date.parse('2027-06-01T00:00:00-04:00')), false);
-    assert.equal((await get('/guides/' + a.slug)).status, 404); assert.equal(list.includes(a.slug), false);
+  for (const a of all) {
+    const at = Date.parse(WHEN[a.number]); assert.deepEqual([a.status, a.approval.by, a.approval.date, a.publishAt], ['approved', 'Luis Puello', '2026-12-31', WHEN[a.number]], a.slug);
+    assert.equal(isLive(a, at - 1000), false); assert.equal(isLive(a, at), true);
+    if (Date.now() < at - 60000) { assert.equal((await get('/guides/' + a.slug)).status, 404); assert.equal((await (await get('/guides')).text()).includes(a.slug), false); }
   }
 });
 
@@ -29,7 +28,7 @@ test('each draft has every part of the blog standard, and no film is needed', ()
   for (const a of all) {
     const t = body(a);
     assert.ok(t.startsWith(':::answer\n'), a.slug); assert.ok(t.includes('\n## Common questions\n')); assert.ok(t.includes('\n## Tonight\n'));
-    assert.equal((t.match(/^:::app /gm) || []).length, 1); assert.equal((t.match(/^:::demo /gm) || []).length, a.number === 22 ? 2 : 1); assert.equal((t.match(/^:::figure /gm) || []).length, 1);
+    assert.equal((t.match(/^:::app /gm) || []).length, 1); assert.equal((t.match(/^:::demo /gm) || []).length, a.number === 22 ? 2 : 1); assert.equal((t.match(/^:::figure /gm) || []).length, a.number === 22 ? 0 : 1, 'a photo only where one fits');
     assert.equal((a.html.match(/data-done/g) || []).length, a.number === 22 ? 2 : 1, 'a takeaway for each exercise'); assert.equal((a.html.match(/data-save hidden/g) || []).length, 1, 'something to keep'); assert.equal((a.html.match(/class="g-next-say"/g) || []).length, 4);
     assert.ok(new Set(t.match(/\(guide:[a-z0-9-]+\)/g)).size >= 2); assert.ok((t.match(/\]\(https:\/\//g) || []).length >= 2);
     assert.ok(t.includes('](/luis)') && t.includes("whether we're a good fit")); assert.equal(/[\u2014\u2013]/.test(md(a)), false, 'no long dashes');
