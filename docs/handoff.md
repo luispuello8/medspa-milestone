@@ -6805,3 +6805,13 @@ Luis reviewed 013, gave five points, and asked for all the other guides to be re
 Luis said publish on 2026-12-30. Website master 551bbbf, tag website-2026-12-30-blog-standard: blog files only, from test build 361.
 - All 13 films and 13 photos are approved. The 014 draft and its photos stay on test.
 - Fixed before publishing: the compiled data had no approval mark for photos, so the sitemap would have dropped every one (from Build 360). scripts/guides.mjs now carries it.
+
+## Build 363 · Claude: guides 019 to 022 as drafts, for ChatGPT to review (test only)
+
+Luis asked for the posts through Sunday, January 3, and wants ChatGPT to read them first. **ChatGPT: start at [docs/marketing/review/2026-12-30-four-drafts.md](marketing/review/2026-12-30-four-drafts.md).** It has the full text of all four and the questions I want answered.
+- 019 one-room-suite-monthly-bills, 020 90-days-to-opening-day, 021 ready-to-go-solo-10-questions, 022 open-without-expensive-machines. All `draft`, no approval. The numbers 015 to 018 stay reserved for the January 4 to 10 plan.
+- **New exercises.** `count-back` (her opening day, a date for each step) and `ten-check` (yes or not yet, one step for each "not yet", no score). What she picks is never sent.
+- **Films are optional** (Luis, December 30). The blog standard says so.
+- Sources were read on December 30. The Bureau of Labor Statistics and New York pages refuse a plain download, and were read through a page reader. Recheck prices on the day a guide is approved.
+- Photos: four already approved ones, used a second time with new captions.
+- Checks: tests/blog-drafts-363.test.mjs and tests/browser/guide-drafts-363.cjs.

@@ -16,6 +16,8 @@
                   MMGuideDemos.cover in public/guides.js.
    lease-exit     what leaving a lease early could cost, with a new renter and without one (Build 290).
                   MMGuideDemos.exit in public/guides.js.
+   count-back     her opening day and the date for each step before it (Build 363).
+   ten-check      ten questions, yes or not yet, and one step for each "not yet" (Build 363).
    my-line        a small exercise in words, no money (Build 361). "title | question | sub-line", then either
                   "field | label | example" lines with "line | a sentence with {1} {2} {3}" that fills in as she types,
                   or "pick | what she says | what to do" lines, one tap each. "done | what she has now" closes it.
@@ -66,6 +68,14 @@ export const leftOverLine = (r, s) => r.rest < 0 ? 'You would be ' + usd(-r.rest
   usd(r.rest) + ' is ' + r.months + ' more ' + (r.months === 1 ? 'month' : 'months') + ' of rent' + (r.spare > 0 ? ', with ' + usd(r.spare) + ' over.' : '.');
 /* What she knows now (Build 361): one line at the end of an exercise, shown once she has used it. */
 const done = text => '<p class="g-done" data-done role="status" hidden>' + esc(text) + '</p>';
+/* The date a number of days before her opening day, and the line under the ten questions (Build 363).
+   Both are copied in public/guides.js, and tests/blog-drafts-363.test.mjs fails if they drift apart. */
+export const countBack = (day, days) => {
+  const t = Date.parse(day + 'T00:00:00Z');
+  return Number.isNaN(t) ? '' : new Date(t - days * 864e5).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
+};
+export const checkLine = (yes, not, total) => yes + not < total ? (yes + not) + ' of ' + total + ' answered.' :
+  !not ? 'Yes to all ' + total + '. Now put a date on it.' : yes + ' yes. ' + not + ' not yet. Start with the first "not yet" on your list.';
 const lines = inner => String(inner || '').split('\n').map(l => l.split('|').map(x => x.trim())).filter(r => r[0]);
 
 function frame(id, title, sub, inner, note, label = 'Try it · from the Medspa Milestone app') {
@@ -78,6 +88,23 @@ const box = (key, label, v, plain) => '<label class="g-field"><span>' + label + 
 const setup = inner => { const rows = lines(inner); return k => (rows.find(r => r[0] === k) || [])[1]; };
 
 export const demos = {
+  // count-back: her opening day, and the date for each step before it. "day | 2027-04-03", then "step | days before | what to do".
+  'count-back': inner => {
+    const rows = lines(inner), day = (rows.find(r => r[0] === 'day') || [])[1] || '', steps = rows.filter(r => r[0] === 'step');
+    return frame('count-back', 'When do you want to open?', 'Pick a day. See the date for each step.',
+      '<div class="g-calc"><label class="g-field g-field-name"><span>My opening day</span><input type="date" data-day value="' + esc(day) + '"></label></div>' +
+      '<ol class="g-dates" aria-live="polite">' + steps.map(r => '<li><b data-back="' + (+r[1] || 0) + '">' + esc(countBack(day, +r[1] || 0)) + '</b><span>' + esc(r[2]) + '</span></li>').join('') + '</ol>' +
+      '<p class="g-verdict" data-day-line hidden></p>' + done('You now have a date for every step.'),
+      'An example order, not a rule. Your state and your landlord set some of the waits. Nothing you pick is saved or sent.', 'Try it · free, no sign-up');
+  },
+  // ten-check: "ask | question | the step when the answer is not yet". No score, no verdict on her: only what comes next.
+  'ten-check': inner => {
+    const asks = lines(inner).filter(r => r[0] === 'ask');
+    return frame('ten-check', 'Ten honest questions', '“Not yet” is a fine answer. It gives you a step.',
+      '<ol class="g-tens">' + asks.map((r, i) => '<li data-ten="' + i + '"><p id="ten-' + i + '">' + esc(r[1]) + '</p><div role="group" aria-labelledby="ten-' + i + '"><button type="button" data-ans="yes" aria-pressed="false">Yes</button><button type="button" data-ans="not" aria-pressed="false">Not yet</button></div><p class="g-pick-say" data-ten-say hidden>' + esc(r[2]) + '</p></li>').join('') + '</ol>' +
+      '<p class="g-verdict" data-ten-line aria-live="polite">' + esc(checkLine(0, 0, asks.length)) + '</p>' + done('You now know which step comes first.'),
+      'Nothing you tap is saved or sent.', 'Try it · free, no sign-up');
+  },
   'my-line': inner => {
     const rows = lines(inner), all = k => rows.filter(r => r[0] === k), title = all('title')[0] || [], line = (all('line')[0] || [])[1] || '', end = (all('done')[0] || [])[1] || '';
     const fields = all('field').map((r, i) => '<label class="g-field g-field-name"><span>' + esc(r[1]) + '</span><input type="text" autocomplete="off" maxlength="80" data-word="' + (i + 1) + '" placeholder="' + esc(r[2] || '') + '"></label>').join('');

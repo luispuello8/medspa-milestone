@@ -623,3 +623,18 @@ p{margin:0}
 .g-picks button:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(198,161,107,.55)}
 .g-demo p.g-pick-say{margin:6px 0 2px;font-weight:600;color:var(--sage);background:var(--sage-bg);border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.45}
 .g-demo p.g-pick-say[hidden]{display:none}
+
+/* Build 363: the opening day counted back, and the ten questions. */
+.g-dates,.g-tens{list-style:none;margin:12px 0 0;padding:0}
+.g-dates li{display:grid;gap:2px;padding:10px 0;border-top:1px solid var(--line)}
+.g-dates li:first-child{border-top:0}
+.g-dates b{color:var(--plum);font-size:15px}
+.g-dates span{font-size:16px;line-height:1.4;color:var(--ink)}
+@media (min-width:640px){.g-dates li{grid-template-columns:200px 1fr;gap:14px}}
+.g-tens li{padding:14px 0;border-top:1px solid var(--line)}
+.g-tens li:first-child{border-top:0}
+.g-demo .g-tens li>p:first-child{margin:0 0 8px;font-size:16px;font-weight:600;line-height:1.4;color:var(--ink)}
+.g-tens [role="group"]{display:flex;gap:8px}
+.g-tens button{flex:1;min-height:46px;font:inherit;font-size:16px;font-weight:600;color:var(--ink);background:#fff;border:1px solid #D9CCC2;border-radius:12px;cursor:pointer}
+.g-tens button[aria-pressed="true"]{border-color:var(--plum);background:var(--plum);color:#FCF8F3}
+.g-tens button:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(198,161,107,.55)}

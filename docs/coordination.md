@@ -164,6 +164,7 @@ into this list.
 
 ## Log
 
+- 2026-12-30, Claude: Build 363 on test. Drafts 019 to 022 are ready for ChatGPT to review: docs/marketing/review/2026-12-30-four-drafts.md. Nothing approved, website untouched.
 - 2026-12-30, Claude: Guides 001 to 013 are on the website at the blog standard (master 551bbbf). Build 362 brings test back in step.
 - 2026-12-30, Claude: Build 361 on test. Guides 001 to 013 are at the blog standard: new 22-second films and photos (in review), one exercise each with a takeaway, next-step lists. The five points on 013 are closed. Website untouched.
 - 2026-12-30, Claude: Build 360 on test. Guide 013 has a real photo (in review) and the linked question to 004. Photos in review now stay off the website like films in review.

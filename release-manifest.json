@@ -16,6 +16,29 @@
   },
   "builds": [
     {
+      "build": 363,
+      "date": "2026-12-30",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Four new blog drafts to read",
+      "review": "founder",
+      "whatsNew": [
+        "Four new posts are written as drafts: the monthly bills, 90 days to opening day, 10 honest questions, and opening without expensive machines.",
+        "Two new exercises: pick an opening day and get a date for every step, and ten questions that turn each \"not yet\" into one step.",
+        "A film is now optional. A post never waits for one."
+      ],
+      "known": [
+        "Nothing here is on the website. The drafts open only with a preview link.",
+        "The drafts reuse photos you already approved."
+      ],
+      "toTest": [
+        "Open each draft on your phone and read it out loud. Does it sound like you?",
+        "In the 90 days post, change the opening day and watch the dates move."
+      ]
+    },
+    {
       "build": 362,
       "date": "2026-12-30",
       "by": "Claude",

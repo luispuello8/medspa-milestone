@@ -15,6 +15,21 @@
       if (!words.length || words.some(function (w) { return !w.trim(); })) return '';
       return line.replace(/\{(\d)\}/g, function (m, k) { return (words[k - 1] || '').trim().replace(/[.\s]+$/, ''); });
     },
+    // A date some days before her opening day, and the line under the ten questions (Build 363).
+    countBack: function (day, days) {
+      var t = Date.parse(day + 'T00:00:00Z');
+      return isNaN(t) ? '' : new Date(t - days * 864e5).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
+    },
+    dayLine: function (day, today) {
+      var n = Math.round((Date.parse(day + 'T00:00:00Z') - Date.parse(today + 'T00:00:00Z')) / 864e5);
+      if (isNaN(n)) return '';
+      if (n < 1) return 'Pick a day that is still ahead of you.';
+      return 'That is ' + n + (n === 1 ? ' day' : ' days') + ' from today.' + (n < 90 ? ' It is less than 90, so some dates have passed. Try a later day, or do those steps first.' : '');
+    },
+    checkLine: function (yes, not, total) {
+      if (yes + not < total) return (yes + not) + ' of ' + total + ' answered.';
+      return !not ? 'Yes to all ' + total + '. Now put a date on it.' : yes + ' yes. ' + not + ' not yet. Start with the first "not yet" on your list.';
+    },
     verdict: function (a, b, months) {
       var span = months + (months === 1 ? ' month' : ' months');
       if (a === b) return 'Both suites take the same cash over ' + span + '.';
@@ -115,7 +130,7 @@
   // What she knows now: the closing line of an exercise shows once she has used it (Build 361).
   function finished(box) { var p = box.querySelector('[data-done]'); if (p && p.textContent) p.hidden = false; }
   Array.prototype.forEach.call(document.querySelectorAll('.g-demo'), function (box) {
-    if (box.getAttribute('data-demo') === 'my-line') return;
+    if (/^(my-line|count-back|ten-check)$/.test(box.getAttribute('data-demo'))) return;
     box.addEventListener('change', function () { finished(box); });
     box.addEventListener('click', function (ev) { if (ev.target.closest('[data-unit],[data-months],[data-in]')) finished(box); });
   });
@@ -144,6 +159,38 @@
       });
       finished(box);
       if (!full) { full = true; track('demo_complete', { demo: 'my-line' }); }
+    });
+  });
+
+  // count-back: her day, and the date for each step before it. The day she picks is never sent.
+  Array.prototype.forEach.call(document.querySelectorAll('[data-demo="count-back"]'), function (box) {
+    var input = box.querySelector('[data-day]'), line = box.querySelector('[data-day-line]'), full = false;
+    input.addEventListener('change', function () {
+      if (!input.value) return;
+      begin('count-back');
+      Array.prototype.forEach.call(box.querySelectorAll('[data-back]'), function (b) { b.textContent = Demos.countBack(input.value, +b.getAttribute('data-back')); });
+      var d = new Date(), two = function (n) { return (n < 10 ? '0' : '') + n; };
+      line.textContent = Demos.dayLine(input.value, d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate())); line.hidden = !line.textContent;
+      finished(box);
+      if (!full) { full = true; track('demo_complete', { demo: 'count-back' }); }
+    });
+  });
+
+  // ten-check: yes or not yet. Only that it was used is counted, never an answer.
+  Array.prototype.forEach.call(document.querySelectorAll('[data-demo="ten-check"]'), function (box) {
+    var total = box.querySelectorAll('[data-ten]').length, full = false;
+    box.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-ans]');
+      if (!b) return;
+      begin('ten-check');
+      var li = b.closest('[data-ten]');
+      Array.prototype.forEach.call(li.querySelectorAll('[data-ans]'), function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      li.querySelector('[data-ten-say]').hidden = b.getAttribute('data-ans') !== 'not';
+      var yes = box.querySelectorAll('[data-ans="yes"][aria-pressed="true"]').length, not = box.querySelectorAll('[data-ans="not"][aria-pressed="true"]').length;
+      box.querySelector('[data-ten-line]').textContent = Demos.checkLine(yes, not, total);
+      if (yes + not < total) return;
+      finished(box);
+      if (!full) { full = true; track('demo_complete', { demo: 'ten-check' }); }
     });
   });
 
