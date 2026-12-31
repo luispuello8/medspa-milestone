@@ -2,7 +2,7 @@
 
 Free, sourced guides at `/guides`, each connected to a real piece of the app, ending at `/start`. Built once in Build 207 so every guide gets the same search setup, design, images, links, tracking and checks without anyone doing them by hand.
 
-Start here: [publishing-workflow.md](publishing-workflow.md) (how a guide is written, approved and scheduled). Then [seo-standard.md](seo-standard.md), [media-pipeline.md](media-pipeline.md), [internal-linking.md](internal-linking.md) and [analytics.md](analytics.md).
+Start here: [blog-standard.md](blog-standard.md) (the master standard: what every guide has to be) and [publishing-workflow.md](publishing-workflow.md) (how a guide is written, approved and scheduled). Then [seo-standard.md](seo-standard.md), [media-pipeline.md](media-pipeline.md), [internal-linking.md](internal-linking.md) and [analytics.md](analytics.md).
 
 ## What existed before Build 207
 

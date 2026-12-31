@@ -28,7 +28,7 @@
   "author": "luis-puello",
   "reviewer": null,
   "publishAt": "2026-12-17T18:00:00-05:00",
-  "updated": "2026-12-23",
+  "updated": "2026-12-30",
   "sourcesChecked": "2026-12-15",
   "approval": { "by": "Luis Puello", "date": "2026-12-15" },
   "heroImage": null,
@@ -149,6 +149,9 @@
 Stocking your first treatment room? Ask one more question before you open an account. **When I run out of just one product, what will it cost me to replace it?** [See the six lines](#what-can-you-buy-one-at-a-time) or [price your own first order](#what-will-your-first-order-cost).
 :::
 
+:::video film-002
+:::
+
 ## What can you buy one at a time?
 
 Backbar means the products you use during an appointment. Retail means the products a client buys to take home. They can have different rules, even from the same brand.
@@ -182,12 +185,14 @@ You can place a small order and still pay more than you expected. Here's where i
 - **Retail rules.** FACTORFIVE lets you buy one backbar item, while its retail items start at three units[^factorfive].
 - **Paperwork.** A FACTORFIVE wholesale account asks for a business license, a resale certificate and an active professional license[^factorfive]. If yours aren't ready, your order isn't either.
 
-:::video film-002
-:::
-
 ## Before you choose your line, build your menu
 
 You can compare products all night and still come back to the same question. What are you actually going to offer?
+
+No menu yet? [Pick your first three services](guide:how-many-services-on-your-first-menu) and come back.
+
+:::figure treatment-tray
+:::
 
 Say you're opening with a signature facial and a hydration facial. Ask each rep to quote the products for those two appointments. Then mark which bottles appear on both lists.
 
@@ -287,3 +292,16 @@ Now put that quote next to your deposit, your equipment and your insurance. If y
 If buying the line leaves you short on rent, you've learned something valuable while you can still change the order.
 
 That's why I built Medspa Milestone. I want you to see how choosing a product changes the cost of a visit, and how much cash you have left to open.
+
+## Tonight
+
+Pick one facial. Write down every bottle it uses, from first cleanse to last step.
+
+Circle the ones a second facial could share. That's the start of your first order.
+
+:::next What do you need next?
+I don't have a menu yet. | guide:how-many-services-on-your-first-menu | Pick your first three services
+I want to treat acne. | guide:face-reality-certification-cost | See what Face Reality really costs
+I'm between two lines. | guide:circadia-vs-face-reality | See Circadia and Face Reality side by side
+I need to know I can afford the room. | guide:how-many-facials-to-cover-suite-rent | See how many facials cover the rent
+:::

@@ -51,3 +51,7 @@ Build 207. One manifest, one command, the same image rules for every guide.
 | Share card | 1200 x 630 |
 
 Instagram sizes (1080 x 1350, 1080 x 1920, 1080 x 1080) are made from the same originals when a post is planned; they are not served by the site.
+
+## A photo in review (Build 360)
+
+A photo inside a guide with `approved: false` shows on test with "Review photo. Not on the website." and is dropped from the website and the sitemap, the same way as a film in review. A top photo (`heroImage`) still needs `approved: true` before its guide can be live.

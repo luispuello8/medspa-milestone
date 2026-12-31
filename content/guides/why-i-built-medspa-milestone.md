@@ -28,7 +28,7 @@
   "author": "luis-puello",
   "reviewer": null,
   "publishAt": "2026-12-15T20:00:00-05:00",
-  "updated": null,
+  "updated": "2026-12-30",
   "sourcesChecked": "2026-12-15",
   "approval": { "by": "Luis Puello", "date": "2026-12-15" },
   "heroImage": null,
@@ -42,6 +42,8 @@
   "sources": []
 }
 ---
+We opened twice. Getting out of one lease [cost us around $6,000](guide:cost-to-leave-salon-suite-lease-early).
+
 My wife has her NP license. She has every means to open a med spa or a solo suite and work in it.
 
 I've also seen how overwhelming it is. There's so much information, and so many decisions to make.
@@ -50,11 +52,14 @@ I tried to help her open. Twice. And we did open, so I count that as a success. 
 
 > It hurts double when someone you love isn't working in her dream.
 
+:::video film-003
+:::
+
 ## What opening twice taught me
 
 It's an emotional roller coaster. There's a domain to set up. A business email. An EIN. A bank account. What does it even mean to be compliant?
 
-At one point, [getting out of a lease](guide:cost-to-leave-salon-suite-lease-early) cost us around $6,000. I don't only think about the money we lost. I think about what we learned.
+At one point, we had to get out of a lease. I don't only think about the money we lost. I think about what we learned.
 
 And I kept thinking about someone else. What if she doesn't have another $6,000? What if that was everything she had saved?
 
@@ -62,12 +67,12 @@ There were questions we could have asked earlier. Those questions are in Medspa 
 
 When you look at a suite, I want you to stop and say, "Oh, I didn't even think about that." I'd rather you say it before you sign the lease than after.
 
-:::video film-003
-:::
-
 ## You might already know how
 
 A lot of people know how to do these things. Sometimes you just need someone to hold you accountable.
+
+:::figure luis-sets-up-the-bed
+:::
 
 That's what I'm trying to build. It shines a flashlight on your road. You start with your vision. You build your menu. You see your numbers. Then you see what to do next.
 
@@ -100,3 +105,9 @@ I want more people to have ownership over their life. If I can help with that, i
 You don't have to stay a dreamer.
 
 **Luis Puello**, founder of Medspa Milestone
+
+:::next Where would you like to start?
+I don't have a room yet. | guide:start-before-you-have-a-suite | Start before you have one
+I'm looking at rooms. | guide:esthetician-suite-rental-questions | Take these 15 questions with you
+I work full time. | guide:open-your-suite-while-working-9-to-5 | See what fits around a 9 to 5
+:::

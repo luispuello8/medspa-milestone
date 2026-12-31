@@ -28,7 +28,7 @@
   "author": "luis-puello",
   "reviewer": null,
   "publishAt": "2026-12-29T10:16:00-05:00",
-  "updated": null,
+  "updated": "2026-12-30",
   "sourcesChecked": "2026-12-29",
   "approval": { "by": "Luis Puello", "date": "2026-12-29" },
   "heroImage": null,
@@ -36,7 +36,7 @@
   "cardImage": null,
   "demo": "app-steps",
   "ask": "Which three services would be on your first menu?",
-  "cta": { "src": "guide-first-menu", "line": "You don't have to open today. You can do something for it today." },
+  "cta": { "src": "guide-first-menu", "line": "You have three services. Now see what they earn." },
   "related": ["start-before-you-have-a-suite", "how-many-facials-to-cover-suite-rent"],
   "previousSlugs": [],
   "sources": [
@@ -87,6 +87,9 @@
 Start with three services. Three is enough to open, small enough to afford and easy for a new client to choose from. Add a fourth when people keep asking for the same thing.
 :::
 
+:::video film-010
+:::
+
 ## The fear: "If I don't offer everything, I'll lose people"
 
 You look at a spa down the street. It has twenty things on the menu. Yours has three. It feels small.
@@ -103,6 +106,9 @@ There's no rule that says three. Three is where I'd start, and here is why.
 
 **You also run the place.** The Bureau of Labor Statistics says people who run their own salons [keep the business and inventory records and order the supplies](https://www.bls.gov/ooh/personal-care-and-service/skincare-specialists.htm) too[^bls-skincare]. Fewer services means fewer things to count and reorder.
 
+:::figure bed-and-lamp-ready
+:::
+
 ## How to pick your three
 
 1. **One most people can book.** Your signature facial. The one you'd give a friend.
@@ -115,7 +121,15 @@ Then check each one two ways.
 
 **Can you say how it helps?** The SBA says a business plan should describe what you offer and explain how it benefits your customers[^sba-plan]. Try it in one sentence. If you can't, that service isn't ready for the menu yet.
 
-:::video film-010
+Now write yours.
+
+:::demo my-line
+title | What are your first three? | Your best guess is fine. You can change it tomorrow.
+field | One most people can book | Signature facial
+field | One for the person you want to help | Breakout facial
+field | One short one | Express facial
+line | Your first menu: {1}, {2} and {3}.
+done | You now have a first menu.
 :::
 
 ## What each new service adds
@@ -172,8 +186,13 @@ Open the notes on your phone. Write three services.
 
 Next to each one, finish this: "This helps my person because..."
 
-If you can't finish it, swap that service for one you can.
+If you can't finish it, swap that service for one you can. Then read all three out loud. That's your menu.
 
-You don't have to open your business today. But you can do something for it today.
+Going back and forth? [Book a free 15-minute call with me](/luis). We'll talk about your goals, what's in your way, and whether we're a good fit.
 
-Want help picking your three? [Book a free 15-minute call with me](/luis). Bring your list.
+:::next What would help you next?
+I need products for these. | guide:professional-skincare-lines-no-minimum-order | See lines with no minimum order
+I want to add acne. | guide:face-reality-certification-cost | See what the certification costs
+I want to know what I'd earn. | guide:how-many-facials-to-cover-suite-rent | See how many facials cover the rent
+What about the paperwork? | guide:llc-ein-bank-account-which-comes-first | See which comes first
+:::

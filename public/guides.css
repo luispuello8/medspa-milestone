@@ -142,6 +142,7 @@ p{margin:0}
 /* Figures */
 .g-figure{margin:28px 0}
 .g-figure img{border-radius:22px;border:1px solid var(--line);margin:0 auto;max-height:560px;width:auto;box-shadow:0 22px 50px rgba(20,17,18,.10)}
+.g-figure.is-wide img{width:100%;max-width:var(--w);height:auto;max-height:none}
 .g-figure figcaption{font-size:13px;color:var(--soft);text-align:center;margin-top:10px}
 
 /* Notes */
@@ -231,6 +232,24 @@ p{margin:0}
 .g-unit button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer}
 .g-unit button[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:#fff}
 .g-out small{font-size:12px;font-weight:500;letter-spacing:0;text-transform:none}
+/* Build 359: what is left of her savings (one answer, then one cost of her own), and the next-step list */
+.g-out.g-out-one{grid-template-columns:1fr}
+.g-out+.g-calc{margin-top:12px}
+.g-calc-q{font-family:var(--serif);font-size:23px;line-height:1.2;color:var(--ink);margin:8px 0 4px}
+.g-field-name{display:block}
+.g-field-name input{display:block;width:100%;margin-top:6px;background:#fff;border:1px solid #D9CCC2;border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;font-weight:600;color:var(--ink)}
+.g-field-name input::placeholder{color:#A99AA0;font-weight:500}
+.g-field-name input:focus{outline:none;border-color:var(--plum);box-shadow:0 0 0 3px rgba(198,161,107,.35)}
+.g-next{margin:30px 0;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:18px 16px 6px;box-shadow:0 20px 50px rgba(20,17,18,.06)}
+.g-next-title{font-family:var(--serif);font-size:27px;line-height:1.15;color:var(--ink);margin:2px 0 10px}
+.g-next ul{list-style:none;margin:0;padding:0}
+.g-next li{position:relative;border-top:1px solid var(--line);padding:13px 34px 13px 0;min-height:44px}
+.g-next li:not(:has(a)){display:none}
+.g-next li::after{content:"\2192";position:absolute;right:4px;top:50%;transform:translateY(-50%);color:var(--plum);font-weight:700;font-size:18px}
+.g-next-say{display:block;font-weight:700;color:var(--ink);font-size:16px;line-height:1.3}
+.g-next-go{display:block;font-size:15px;line-height:1.35;margin-top:2px}
+.g-next-go a::after{content:"";position:absolute;inset:0}
+@media (min-width:640px){.g-next{padding:24px 24px 10px}}
 /* facial-basket: two facials, one shelf (Build 287) */
 .g-budget{margin:0 0 12px;font-weight:600;color:var(--ink)}
 .g-items{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -591,3 +610,16 @@ p{margin:0}
 .g-club-done p{font-size:16px;line-height:1.5;color:#F4E9EC;margin:0}
 .g-club-done:focus{outline:none}
 @media (min-width:700px){.g-club-card{padding:42px 40px 34px}.g-club-card h2{font-size:42px}}
+
+/* Build 361: the closing line of an exercise, and the one-tap exercise in words */
+.g-demo p.g-done{margin-top:12px;padding:12px 14px 12px 40px;border-radius:14px;background:var(--plum);color:#FCF8F3;font-family:var(--serif);font-size:20px;line-height:1.25;position:relative}
+.g-demo p.g-done[hidden]{display:none}
+.g-done::before{content:'';position:absolute;left:17px;top:17px;width:8px;height:13px;border:solid #C6A16B;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.g-verdict[hidden]{display:none}
+.g-picks{list-style:none;margin:6px 0 0;padding:0}
+.g-picks li{margin:8px 0 0}
+.g-picks button{display:block;width:100%;min-height:48px;text-align:left;font:inherit;font-size:16px;font-weight:600;color:var(--ink);background:#fff;border:1px solid #D9CCC2;border-radius:12px;padding:11px 14px;cursor:pointer}
+.g-picks button[aria-pressed="true"]{border-color:var(--plum);box-shadow:inset 0 0 0 1px var(--plum)}
+.g-picks button:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(198,161,107,.55)}
+.g-demo p.g-pick-say{margin:6px 0 2px;font-weight:600;color:var(--sage);background:var(--sage-bg);border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.45}
+.g-demo p.g-pick-say[hidden]{display:none}

@@ -11,9 +11,10 @@ import { build } from '../scripts/guides.mjs';
 const require = createRequire(import.meta.url);
 // Build 356: Blog 001 carries a film, so its body needs the films on file to render.
 const videos = JSON.parse(readFileSync(new URL('../content/media/videos.json', import.meta.url), 'utf8'));
+const media = JSON.parse(readFileSync(new URL('../content/media/manifest.json', import.meta.url), 'utf8'));   // Build 361: and a photo
 const FILE = 'content/guides/esthetician-suite-rental-questions.md';
 // On its own in these tests, so its links to other guides (Build 291) are taken out. build() checks the real links.
-const blog = () => { const a = parseArticle(readFileSync(new URL('../' + FILE, import.meta.url), 'utf8'), FILE); return { ...a, body: a.body.replace(/\[([^\]]+)\]\(guide:[^)]+\)/g, '$1') }; };
+const blog = () => { const a = parseArticle(readFileSync(new URL('../' + FILE, import.meta.url), 'utf8'), FILE); return { ...a, body: a.body.replace(/\r\n/g, '\n').replace(/\n:::next [\s\S]*?\n:::(?=\n|$)/g, '').replace(/\[([^\]]+)\]\(guide:[^)]+\)/g, '$1') }; };
 const lib = (articles, extra = {}) => {
   const media = JSON.parse(readFileSync(new URL('../content/media/manifest.json', import.meta.url), 'utf8'));
   const rendered = Object.fromEntries(articles.map(a => [a.slug, renderBody(a, { media, demos, videos })]));
@@ -26,9 +27,9 @@ const approve = a => ({ ...a, status: 'approved', approval: { by: 'Luis Puello',
 test('Blog 001 parses and renders with its sections, citations and demos', () => {
   const a = blog();
   assert.equal(a.error, undefined);
-  const r = renderBody(a, { media: {}, demos, videos });
+  const r = renderBody(a, { media, demos, videos });
   assert.deepEqual(r.problems, []);
-  assert.deepEqual(r.toc.map(t => t.id), ['why-i-care-about-this', 'the-15-questions', 'the-cheaper-suite-might-actually-cost-you-more', 'compare-your-own-suites', 'your-suite-tour-checklist', 'okay-you-ve-found-your-suite-now-what']);
+  assert.deepEqual(r.toc.map(t => t.id), ['why-i-care-about-this', 'the-15-questions', 'the-cheaper-suite-might-actually-cost-you-more', 'compare-your-own-suites', 'your-suite-tour-checklist', 'okay-you-ve-found-your-suite-now-what', 'tonight']);
   assert.equal((r.html.match(/class="g-q"/g) || []).length, 15, 'fifteen numbered questions');
   assert.deepEqual(r.cites, ['ri-salon-rules'], 'Build 280: the unchecked Massachusetts sentence is out');
   assert.ok(!/Massachusetts/.test(r.html));
@@ -137,7 +138,7 @@ test('an approved guide goes live at its publish time with full search tags', as
   assert.equal((html.match(/<h1>/g) || []).length, 1);
   const ld = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
   const types = ld['@graph'].map(n => n['@type']);
-  assert.deepEqual(types, ['Organization', 'WebSite', 'Article', 'BreadcrumbList', 'VideoObject'], 'Build 356: this guide has a film');
+  assert.deepEqual(types, ['Organization', 'WebSite', 'Article', 'BreadcrumbList', ...(videos['film-001'].status === 'approved' ? ['VideoObject'] : [])], 'the film joins the search data once Luis approves it');
   const art = ld['@graph'][2];
   assert.equal(art.headline, '15 Questions to Ask Before Renting an Esthetician Suite');
   assert.equal(art.author.name, 'Luis Puello');
@@ -145,7 +146,7 @@ test('an approved guide goes live at its publish time with full search tags', as
   assert.ok(!('aggregateRating' in art) && !('review' in art), 'no invented ratings');
   assert.match(html, /href="\/start\?src=guide-suite-rental&amp;at=final"/);
   const map = await (await get(PROD, '/sitemap.xml', data, at)).text();
-  assert.match(map, /<loc>https:\/\/medspamilestone.com\/guides\/esthetician-suite-rental-questions<\/loc><lastmod>2026-12-14<\/lastmod>/);
+  assert.match(map, /<loc>https:\/\/medspamilestone.com\/guides\/esthetician-suite-rental-questions<\/loc><lastmod>2026-12-30<\/lastmod>/);
   assert.match(map, /<loc>https:\/\/medspamilestone.com\/start<\/loc>/);
   const feed = await (await get(PROD, '/guides/feed.json', data, at)).json();
   assert.equal(feed.guides[0].url, '/guides/esthetician-suite-rental-questions');

@@ -28,15 +28,15 @@
   "author": "luis-puello",
   "reviewer": null,
   "publishAt": "2026-12-30T10:22:00-05:00",
-  "updated": null,
+  "updated": "2026-12-30",
   "sourcesChecked": "2026-12-30",
   "approval": { "by": "Luis Puello", "date": "2026-12-30" },
   "heroImage": null,
   "socialImage": null,
   "cardImage": null,
-  "demo": null,
-  "ask": "How much have you set aside so far?",
-  "cta": { "src": "guide-open-with-5000", "line": "You don't have to open today. You can do something for it today." },
+  "demo": "left-over",
+  "ask": "Which cost surprised you most?",
+  "cta": { "src": "guide-open-with-5000", "line": "Know your monthly number before you sign anything." },
   "related": ["how-many-facials-to-cover-suite-rent", "cost-to-leave-salon-suite-lease-early"],
   "previousSlugs": [],
   "sources": [
@@ -77,6 +77,9 @@
 Can you open a facial suite with $5,000? In some rooms, yes. Would I? No. That money can get you in the door. It can't keep the door open while you wait for clients.
 :::
 
+:::video film-013
+:::
+
 ## Where the $5,000 goes first
 
 Start with the room. [Nav looked at suite rents](https://www.nav.com/blog/salon-suite-vs-booth-rental/) and puts most of them at roughly $265 to $900 a week. It says the deposit is often one to two months' rent[^nav-suite-cost].
@@ -95,11 +98,19 @@ $2,400 is less than two more months of rent. And you haven't bought anything yet
 
 The Small Business Administration [lists the costs most new businesses have](https://www.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs). Equipment and supplies, licenses and permits, insurance and inventory are all on it[^sba-costs]. For a facial room, that can mean a bed, linens, products, insurance and whatever your state asks for.
 
+Now try it with your own numbers.
+
+:::demo left-over
+savings | 5000
+deposit | 1300
+rent | 1300
+:::
+
 So here's why I wouldn't.
 
 ## Reason 1: Rent doesn't wait for clients
 
-At $95 a facial, it takes about [17 facials a month to cover a $1,300 rent](guide:how-many-facials-to-cover-suite-rent). That only pays the landlord. It doesn't pay you yet.
+[How many facials would cover next month's rent?](guide:how-many-facials-to-cover-suite-rent) At $95 a facial, it takes about 17 a month to cover a $1,300 rent. That only pays the landlord. It doesn't pay you yet.
 
 You might not have 17 facials booked in your first month. The rent is due anyway.
 
@@ -116,6 +127,9 @@ Before you sign anything, read [what it can cost to leave a lease early](guide:c
 ## Reason 3: There's no room for one surprise
 
 With $5,000, everything has to go right. The room is ready on time. Clients come fast. Nothing breaks.
+
+:::figure empty-suite-unfinished
+:::
 
 There were questions my wife and I could have asked earlier. On a thin budget, every one of those questions gets expensive.
 
@@ -168,6 +182,11 @@ Find the rent of one room you like. Multiply the weekly rent by 52. Divide by 12
 
 That's your monthly number. Now you know what your savings has to answer to.
 
-You don't have to open your business today. But you can do something for it today.
+:::next Where are you right now?
+I'm touring rooms. | guide:esthetician-suite-rental-questions | Take these 15 questions with you
+I have a room in mind. | guide:how-many-facials-to-cover-suite-rent | See how many facials cover its rent
+I already signed. | guide:cost-to-leave-salon-suite-lease-early | See what leaving early can cost
+I'm keeping my job. | guide:open-your-suite-while-working-9-to-5 | See what fits around a 9 to 5
+:::
 
-Want to talk through your number? [Book a free 15-minute call with me](/luis). Bring one question.
+Not sure what comes first for you? [Book a free 15-minute call with me](/luis). We'll talk about your goals, what's in your way, and whether we're a good fit.

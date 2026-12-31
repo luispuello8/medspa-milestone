@@ -342,5 +342,448 @@
       }
     ],
     "file": "images/guides/app-suite-tour-answers-600.webp"
+  },
+  "empty-suite-unfinished": {
+    "original": "content/media/originals/empty-suite-unfinished.jpg",
+    "type": "photo",
+    "source": "Luis’s own footage: the clip \"room\" from the blog video handoff of 2026-12-30, the first frame. The same shot is in film-013.",
+    "rights": "owned",
+    "approved": true,
+    "alt": "An empty white suite with a black sink. Ceiling lights and tools are still on the counter.",
+    "caption": "An empty suite. The lights are still on the counter.",
+    "credit": "",
+    "entities": [
+      "salon suite",
+      "facial room"
+    ],
+    "added": "2026-12-30",
+    "width": 720,
+    "height": 490,
+    "variants": [
+      {
+        "w": 480,
+        "file": "images/guides/empty-suite-unfinished-480.webp",
+        "bytes": 7246
+      },
+      {
+        "w": 640,
+        "file": "images/guides/empty-suite-unfinished-640.webp",
+        "bytes": 9606
+      },
+      {
+        "w": 720,
+        "file": "images/guides/empty-suite-unfinished-720.webp",
+        "bytes": 11874
+      }
+    ],
+    "file": "images/guides/empty-suite-unfinished-720.webp"
+  },
+  "suite-tour-drawer": {
+    "original": "content/media/originals/suite-tour-drawer.jpg",
+    "type": "photo",
+    "source": "Luis’s own footage from the blog video handoff of 2026-12-30: clip \"drawer\", frame 10.",
+    "rights": "owned",
+    "approved": true,
+    "alt": "A hand pulling open a white cabinet drawer in an empty suite.",
+    "caption": "Open the drawers on a tour. Then ask what stays.",
+    "credit": "",
+    "entities": [
+      "facial room"
+    ],
+    "added": "2026-12-30",
+    "width": 720,
+    "height": 490,
+    "variants": [
+      {
+        "w": 480,
+        "file": "images/guides/suite-tour-drawer-480.webp",
+        "bytes": 7280
+      },
+      {
+        "w": 640,
+        "file": "images/guides/suite-tour-drawer-640.webp",
+        "bytes": 9808
+      },
+      {
+        "w": 720,
+        "file": "images/guides/suite-tour-drawer-720.webp",
+        "bytes": 11876
+      }
+    ],
+    "file": "images/guides/suite-tour-drawer-720.webp"
+  },
+  "treatment-tray": {
+    "original": "content/media/originals/treatment-tray.jpg",
+    "type": "photo",
+    "source": "Luis’s own footage from the blog video handoff of 2026-12-30: clip \"tray\", frame 90.",
+    "rights": "owned",
+    "approved": true,
+    "alt": "A gold tray on a stand next to a cream treatment bed.",
+    "caption": "A tray only holds what one facial uses. Your first order can too.",
+    "credit": "",
+    "entities": [
+      "facial room"
+    ],
+    "added": "2026-12-30",
+    "width": 720,
+    "height": 490,
+    "variants": [
+      {
+        "w": 480,
+        "file": "images/guides/treatment-tray-480.webp",
+        "bytes": 7710
+      },
+      {
+        "w": 640,
+        "file": "images/guides/treatment-tray-640.webp",
+        "bytes": 10672
+      },
+      {
+        "w": 720,
+        "file": "images/guides/treatment-tray-720.webp",
+        "bytes": 12786
+      }
+    ],
+    "file": "images/guides/treatment-tray-720.webp"
+  },
+  "luis-sets-up-the-bed": {
+    "original": "content/media/originals/luis-sets-up-the-bed.jpg",
+    "type": "photo",
+    "source": "Luis’s own footage from the blog video handoff of 2026-12-30: clip \"stand\", frame 48.",
+    "rights": "owned",
+    "approved": true,
+    "alt": "Luis standing a treatment bed upright in a basement.",
+    "caption": "Me, setting up a treatment bed at home.",
+    "credit": "",
+    "entities": [
+      "facial room"
+    ],
+    "added": "2026-12-30",
+    "width": 720,
+    "height": 490,
+    "variants": [
+      {
+        "w": 480,
+        "file": "images/guides/luis-sets-up-the-bed-480.webp",
+        "bytes": 29686
+      },
+      {
+        "w": 640,
+        "file": "images/guides/luis-sets-up-the-bed-640.webp",
+        "bytes": 41644
+      },
+      {
+        "w": 720,
+        "file": "images/guides/luis-sets-up-the-bed-720.webp",
+        "bytes": 55788
+      }
+    ],
+    "file": "images/guides/luis-sets-up-the-bed-720.webp"
+  },
+  "suite-door-open": {
+    "original": "content/media/originals/suite-door-open.jpg",
+    "type": "photo",
+    "source": "Luis’s own footage from the blog video handoff of 2026-12-30: clip \"door\", frame 48.",
+    "rights": "owned",
+    "approved": true,
+    "alt": "A suite door with a keypad lock, open to an empty room with wood floors.",
+    "caption": "Before you open this door, count your spots.",
+    "credit": "",
+    "entities": [
+      "facial room"
+    ],
+    "added": "2026-12-30",
+    "width": 720,
+    "height": 490,
+    "variants": [
+      {
+        "w": 480,
+        "file": "images/guides/suite-door-open-480.webp",
+        "bytes": 6500
+      },
+      {
+        "w": 640,
+        "file": "images/guides/suite-door-open-640.webp",
+        "bytes": 8746
+      },
+      {
+        "w": 720,
+        "file": "images/guides/suite-door-open-720.webp",
+        "bytes": 10662
+      }
+    ],
+    "file": "images/guides/suite-door-open-720.webp"
+  },
+  "empty-white-room": {
+    "original": "content/media/originals/empty-white-room.jpg",
+    "type": "photo",
+    "source": "Luis’s own footage from the blog video handoff of 2026-12-30: clip \"empty\", frame 10.",
+    "rights": "owned",
+    "approved": true,
+    "alt": "An empty white room with a gray wood floor.",
+    "caption": "What you put on the walls may have to stay there.",
+    "credit": "",
+    "entities": [
+      "facial room"
+    ],
+    "added": "2026-12-30",
+    "width": 720,
+    "height": 490,
+    "variants": [
+      {
+        "w": 480,
+        "file": "images/guides/empty-white-room-480.webp",
+        "bytes": 3780
+      },
+      {
+        "w": 640,
+        "file": "images/guides/empty-white-room-640.webp",
+        "bytes": 5276
+      },
+      {
+        "w": 720,
+        "file": "images/guides/empty-white-room-720.webp",
+        "bytes": 6062
+      }
+    ],
+    "file": "images/guides/empty-white-room-720.webp"
+  },
+  "desk-at-night": {
+    "original": "content/media/originals/desk-at-night.jpg",
+    "type": "photo",
+    "source": "Luis’s own footage from the blog video handoff of 2026-12-30: clip \"desk\", frame 10.",
+    "rights": "owned",
+    "approved": true,
+    "alt": "A hand on a mouse next to a keyboard on a lit desk.",
+    "caption": "You take the training online, so you choose when.",
+    "credit": "",
+    "entities": [
+      "facial room"
+    ],
+    "added": "2026-12-30",
+    "width": 720,
+    "height": 490,
+    "variants": [
+      {
+        "w": 480,
+        "file": "images/guides/desk-at-night-480.webp",
+        "bytes": 13428
+      },
+      {
+        "w": 640,
+        "file": "images/guides/desk-at-night-640.webp",
+        "bytes": 17798
+      },
+      {
+        "w": 720,
+        "file": "images/guides/desk-at-night-720.webp",
+        "bytes": 20762
+      }
+    ],
+    "file": "images/guides/desk-at-night-720.webp"
+  },
+  "treatment-bed-lamp": {
+    "original": "content/media/originals/treatment-bed-lamp.jpg",
+    "type": "photo",
+    "source": "Luis’s own footage from the blog video handoff of 2026-12-30: clip \"setup\", frame 10.",
+    "rights": "owned",
+    "approved": true,
+    "alt": "A cream treatment bed with a round magnifying lamp beside it.",
+    "caption": "Start with who is on the bed, not what is on the shelf.",
+    "credit": "",
+    "entities": [
+      "facial room"
+    ],
+    "added": "2026-12-30",
+    "width": 720,
+    "height": 490,
+    "variants": [
+      {
+        "w": 480,
+        "file": "images/guides/treatment-bed-lamp-480.webp",
+        "bytes": 13484
+      },
+      {
+        "w": 640,
+        "file": "images/guides/treatment-bed-lamp-640.webp",
+        "bytes": 18514
+      },
+      {
+        "w": 720,
+        "file": "images/guides/treatment-bed-lamp-720.webp",
+        "bytes": 23480
+      }
+    ],
+    "file": "images/guides/treatment-bed-lamp-720.webp"
+  },
+  "sweeping-the-basement": {
+    "original": "content/media/originals/sweeping-the-basement.jpg",
+    "type": "photo",
+    "source": "Luis’s own footage from the blog video handoff of 2026-12-30: clip \"sweep\", frame 90.",
+    "rights": "owned",
+    "approved": true,
+    "alt": "Luis sweeping a basement floor.",
+    "caption": "Our starting point was a broom and a basement.",
+    "credit": "",
+    "entities": [
+      "facial room"
+    ],
+    "added": "2026-12-30",
+    "width": 720,
+    "height": 490,
+    "variants": [
+      {
+        "w": 480,
+        "file": "images/guides/sweeping-the-basement-480.webp",
+        "bytes": 29484
+      },
+      {
+        "w": 640,
+        "file": "images/guides/sweeping-the-basement-640.webp",
+        "bytes": 42764
+      },
+      {
+        "w": 720,
+        "file": "images/guides/sweeping-the-basement-720.webp",
+        "bytes": 60270
+      }
+    ],
+    "file": "images/guides/sweeping-the-basement-720.webp"
+  },
+  "typing-at-night": {
+    "original": "content/media/originals/typing-at-night.jpg",
+    "type": "photo",
+    "source": "Luis’s own footage from the blog video handoff of 2026-12-30: clip \"keys\", frame 48.",
+    "rights": "owned",
+    "approved": true,
+    "alt": "A hand typing on a keyboard on a lit desk.",
+    "caption": "Most of this starts at a desk.",
+    "credit": "",
+    "entities": [
+      "facial room"
+    ],
+    "added": "2026-12-30",
+    "width": 720,
+    "height": 490,
+    "variants": [
+      {
+        "w": 480,
+        "file": "images/guides/typing-at-night-480.webp",
+        "bytes": 13822
+      },
+      {
+        "w": 640,
+        "file": "images/guides/typing-at-night-640.webp",
+        "bytes": 18182
+      },
+      {
+        "w": 720,
+        "file": "images/guides/typing-at-night-720.webp",
+        "bytes": 21442
+      }
+    ],
+    "file": "images/guides/typing-at-night-720.webp"
+  },
+  "bed-and-lamp-ready": {
+    "original": "content/media/originals/bed-and-lamp-ready.jpg",
+    "type": "photo",
+    "source": "Luis’s own footage from the blog video handoff of 2026-12-30: clip \"setup\", frame 48.",
+    "rights": "owned",
+    "approved": true,
+    "alt": "The end of a cream treatment bed with a magnifying lamp on a stand.",
+    "caption": "One bed. One lamp. Three services.",
+    "credit": "",
+    "entities": [
+      "facial room"
+    ],
+    "added": "2026-12-30",
+    "width": 720,
+    "height": 490,
+    "variants": [
+      {
+        "w": 480,
+        "file": "images/guides/bed-and-lamp-ready-480.webp",
+        "bytes": 12478
+      },
+      {
+        "w": 640,
+        "file": "images/guides/bed-and-lamp-ready-640.webp",
+        "bytes": 17186
+      },
+      {
+        "w": 720,
+        "file": "images/guides/bed-and-lamp-ready-720.webp",
+        "bytes": 21276
+      }
+    ],
+    "file": "images/guides/bed-and-lamp-ready-720.webp"
+  },
+  "luis-opens-the-bed": {
+    "original": "content/media/originals/luis-opens-the-bed.jpg",
+    "type": "photo",
+    "source": "Luis’s own footage from the blog video handoff of 2026-12-30: clip \"legs\", frame 10.",
+    "rights": "owned",
+    "approved": true,
+    "alt": "Luis kneeling on a basement floor, opening the legs of a treatment bed.",
+    "caption": "Some days it looks like this.",
+    "credit": "",
+    "entities": [
+      "facial room"
+    ],
+    "added": "2026-12-30",
+    "width": 720,
+    "height": 490,
+    "variants": [
+      {
+        "w": 480,
+        "file": "images/guides/luis-opens-the-bed-480.webp",
+        "bytes": 30236
+      },
+      {
+        "w": 640,
+        "file": "images/guides/luis-opens-the-bed-640.webp",
+        "bytes": 42952
+      },
+      {
+        "w": 720,
+        "file": "images/guides/luis-opens-the-bed-720.webp",
+        "bytes": 57688
+      }
+    ],
+    "file": "images/guides/luis-opens-the-bed-720.webp"
+  },
+  "suite-hallway": {
+    "original": "content/media/originals/suite-hallway.jpg",
+    "type": "photo",
+    "source": "Luis’s own footage from the blog video handoff of 2026-12-30: clip \"hall\", frame 90.",
+    "rights": "owned",
+    "approved": true,
+    "alt": "A person seen from behind, walking down a hallway of suites.",
+    "caption": "A tour is worth a day off. Put two on the same day.",
+    "credit": "",
+    "entities": [
+      "facial room"
+    ],
+    "added": "2026-12-30",
+    "width": 720,
+    "height": 490,
+    "variants": [
+      {
+        "w": 480,
+        "file": "images/guides/suite-hallway-480.webp",
+        "bytes": 6496
+      },
+      {
+        "w": 640,
+        "file": "images/guides/suite-hallway-640.webp",
+        "bytes": 8762
+      },
+      {
+        "w": 720,
+        "file": "images/guides/suite-hallway-720.webp",
+        "bytes": 10412
+      }
+    ],
+    "file": "images/guides/suite-hallway-720.webp"
   }
 }

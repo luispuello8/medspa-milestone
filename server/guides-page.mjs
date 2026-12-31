@@ -14,7 +14,7 @@
    SOCIAL is where Luis posts: the icons at the top of every guide and in the footer read it. */
 import { SITE, esc, picture } from './guides-core.mjs';
 
-const V = '357';
+const V = '361';
 const UMAMI = '0af066f7-8ec1-4a0a-946f-abbe90c6469d';
 /* Where Luis posts. These are the accounts his OpusClip posts to (checked 2026-12-29). To change one, change it here. */
 export const SOCIAL = [
@@ -38,7 +38,7 @@ function socialLinks(place) {
     '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + x.icon + '</svg></a></li>').join('') + '</ul>';
 }
 /* What the demo inside a guide lets her do, said on its card. */
-const DEMO_LINES = { 'suite-compare': 'Compare two suites on your numbers', 'suite-tour': 'Try the suite tour questions', 'facial-basket': 'Price one shelf for two facials', 'app-steps': 'Tap through the app', 'rent-cover': 'Count your visits to cover rent', 'lease-exit': 'Price leaving early' };
+const DEMO_LINES = { 'suite-compare': 'Compare two suites on your numbers', 'suite-tour': 'Try the suite tour questions', 'facial-basket': 'Price one shelf for two facials', 'app-steps': 'Tap through the app', 'rent-cover': 'Count your visits to cover rent', 'lease-exit': 'Price leaving early', 'left-over': 'See what is left of your savings', 'my-line': 'A one-minute exercise' };
 
 function head({ title, description, canonical, robots, og, jsonld, type = 'website', extra = '' }) {
   return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
@@ -357,7 +357,7 @@ export function sitemap(list, data) {
   const newest = list.map(a => (a.updated || a.publishAt.slice(0, 10))).sort().pop();
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
     [url(SITE + '/luis'), url(SITE + '/start'), url(SITE + '/pricing'), ...(list.length ? [url(SITE + '/guides', newest)] : []),
-      ...list.map(a => url(SITE + '/guides/' + a.slug, a.updated || a.publishAt.slice(0, 10), [a.heroImage, ...a.figures].filter(Boolean).map(id => data.media[id]).filter(Boolean).map(m => SITE + '/' + ((m.variants || []).slice(-1)[0]?.file || m.file))))].join('\n') + '\n</urlset>\n';
+      ...list.map(a => url(SITE + '/guides/' + a.slug, a.updated || a.publishAt.slice(0, 10), [a.heroImage, ...a.figures].filter(Boolean).map(id => data.media[id]).filter(m => m && m.approved === true).map(m => SITE + '/' + ((m.variants || []).slice(-1)[0]?.file || m.file))))].join('\n') + '\n</urlset>\n';
 }
 
 export function feed(list, data, preview = false) {

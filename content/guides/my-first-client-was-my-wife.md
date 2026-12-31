@@ -28,7 +28,7 @@
   "author": "luis-puello",
   "reviewer": null,
   "publishAt": "2026-12-30T10:20:00-05:00",
-  "updated": null,
+  "updated": "2026-12-30",
   "sourcesChecked": "2026-12-29",
   "approval": { "by": "Luis Puello", "date": "2026-12-30" },
   "heroImage": null,
@@ -53,6 +53,9 @@ How much does a treatment bed cost? Which skincare companies require an opening 
 
 And every time I found an answer, I found three more questions.
 
+:::video film-011
+:::
+
 Eventually, I realized that some of the hardest questions had very little to do with the medspa itself.
 
 If she's taking clients on Saturday, who's home with the kids?
@@ -75,6 +78,9 @@ That's where Medspa Milestone started for me.
 
 I was researching, organizing, comparing prices, asking questions and trying to make things a little less overwhelming for someone I care about.
 
+:::figure luis-opens-the-bed
+:::
+
 Some days, that means building a spreadsheet.
 
 Other days, it means putting the spreadsheet away and listening.
@@ -84,3 +90,5 @@ I'm still learning when to do which.
 And as we figure this out, I want to share more of what happens before the grand opening.
 
 Because I think that's the part a lot of people need help getting through.
+
+If you're building around a full-time job too, [here's what you can get done on a lunch break](guide:open-your-suite-while-working-9-to-5).
