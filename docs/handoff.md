@@ -6788,3 +6788,14 @@ Luis sent the full video and reading brief again. Guide 013 was checked against 
 - Photo `empty-suite-unfinished` (first frame of Luis's clip "room") in Reason 3, `approved: false`. A photo in review inside a live guide now behaves like a film in review: test shows it with a tag, the website and the sitemap drop it. A top photo still needs approval first.
 - Reason 1 opens with the retention review's question, "How many facials would cover next month's rent?", linked to 004. It replaces the link that was there.
 - The other twelve guides wait for Luis's yes on 013.
+
+## Build 361 · Claude: guides 001 to 013 at the blog standard (test only)
+
+Luis reviewed 013, gave five points, and asked for all the other guides to be republished to the new standard.
+- **The five points on 013.** Film: bigger labels (nothing she reads is under 22 on a 720 frame, rows 31 to 34) and 22 seconds, with the question from 18 to 22. Calculator: money is kept in whole cents and cents show when there are any, on the page and on the server, in all five number exercises. Call wording: goals, what is in her way, whether it is a good fit. Takeaway: a line that shows after she uses the exercise. Pace: up to two guides a day, quality first, an empty slot is fine (docs/marketing/blog-standard.md).
+- **Films.** Thirteen new cuts, all `review`, revision raised, old approvals not carried over. They use only our own footage: the AI illustrations in the old 002, 004, 006, 007 and 010 are gone. Test shows them; the website drops them until Luis says yes. A film's prices are checked against its guide by tests/blog-standard-361.test.mjs. The film kit itself (page, scripts, sounds, clips) is private and stays out of this public repository.
+- **Photos.** Twelve new stills from Luis's clips, `approved: false`.
+- **New exercise `my-line`.** Words, no money: 006, 008, 009, 010 and 012. Her words are never read by the tracking.
+- **Guide text.** Next-step lists on all but 011, an own "Tonight" task and closing line for each guide, jumps for "I already signed" and "I'm still looking" in 005, "Do you have that many spots?" in 004, "What would a client book with you first?" in 007. 012 no longer claims rent starts at signing.
+- **Not done on purpose.** The proposed new opening for 011 waits for Luis. Ruby has not read 011's film words (they are the published words).
+- Walks: tests/browser/guide-standard-361.cjs (all thirteen), guide-013-gold-359.cjs, guide-films-354.cjs.

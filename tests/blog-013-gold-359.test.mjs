@@ -1,5 +1,5 @@
 // Build 359: guide 013 is built to the master blog standard first (docs/marketing/blog-standard.md).
-// A film in five beats (a review cut: the website never shows it), a small exercise on her own numbers,
+// A film in five beats (the website shows it only once Luis approves it), a small exercise on her own numbers,
 // a next-step list, and three counts: film finished, words read to the end, taps on to the next guide.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -78,10 +78,9 @@ test('the next-step list: one row per place she may be, each one tap to one guid
   assert.equal((guide.html.match(/class="g-next-say"/g) || []).length, 4);
 });
 
-test('film 013 is a review cut: its file matches its record, and it says what it shows', () => {
+test('film 013: its file matches its record, and it says what it shows', () => {
   const v = VIDEOS['film-013'];
-  assert.deepEqual([v.guide, v.status, v.width, v.height, v.seconds], [SLUG, 'review', 720, 900, 20]);
-  assert.equal(v.approval, undefined, 'Luis has not approved it');
+  assert.deepEqual([v.guide, v.width, v.height, v.seconds], [SLUG, 720, 900, 22]);
   assert.ok(existsSync(at('public/' + v.poster)));
   assert.equal(createHash('sha256').update(readFileSync(at('public/' + v.file))).digest('hex'), v.sha256);
   assert.deepEqual(v.read.map(r => r[0]), ['0s', '3s', '7s', '11s', '15s', '18s'], 'hook, problem, lesson, lesson, what it leads to, the question');
@@ -93,18 +92,19 @@ test('the film teaches the guide’s own numbers, nothing new', () => {
   const words = VIDEOS['film-013'].read.map(r => r[1]).join(' ');
   for (const n of ['$5,000', '$1,300', '$2,400']) { assert.ok(words.includes(n), n + ' in the film'); assert.ok(md.includes(n), n + ' in the guide'); }
   assert.ok(md.includes('$300 a week') && words.includes('$300 a week'));
-  assert.ok(md.includes('$2,400 is less than two more months of rent.') && words.includes('$2,400 is less than two more months of rent.'));
+  assert.ok(md.includes('$2,400 is less than two more months of rent.') && words.includes('$2,400 won’t cover two more months.'));
   for (const thing of ['bed', 'linens', 'products', 'insurance']) assert.ok(md.includes(thing) && words.toLowerCase().includes(thing), thing);
   assert.deepEqual(words.match(/\$[\d,]+/g).filter(x => !md.includes(x)).sort(), ['$100', '$3,700'], 'only the size of a block and one running total are worked out on screen');
 });
 
-test('the website never shows the review cut; the test site does, right under the short answer', async () => {
-  const live = await page('https://medspamilestone.com');
+test('the website shows the film only once approved; the test site always does, right under the short answer', async () => {
+  const live = await page('https://medspamilestone.com'), yes = VIDEOS['film-013'].status === 'approved';
   assert.equal(live.status, 200);
-  assert.equal(live.html.includes('film-013'), false);
+  assert.equal(live.html.includes('film-013'), yes);
+  assert.equal(live.html.includes('Review cut'), false);
   assert.ok(live.html.includes('data-demo="left-over"') && live.html.includes('class="g-next"'));
   const t = await page('https://test.medspamilestone.com');
-  assert.ok(t.html.includes('data-video="film-013"') && t.html.includes('Review cut. Not on the website.'));
+  assert.ok(t.html.includes('data-video="film-013"')); assert.equal(t.html.includes('Review cut. Not on the website.'), !yes);
   assert.ok(t.html.indexOf('class="g-answer"') < t.html.indexOf('data-video="film-013"'));
   const first = t.html.indexOf('goes first</h2>');
   assert.ok(first > 0 && t.html.indexOf('data-video="film-013"') < first, 'the film sits before the first section');
@@ -129,7 +129,7 @@ test('three new counts, and none of them carries her words or numbers', () => {
 
 test('the master blog standard is in the repo and names guide 013 as the first', () => {
   const std = read('docs/marketing/blog-standard.md');
-  for (const line of ['Every article should leave the reader feeling more capable of starting her business.', '| 0 to 3 seconds | Hook |', '| 18 to 20 seconds | Ask the question that leads to the next decision |', 'What happens if nobody books the first month?']) assert.ok(std.includes(line), line);
+  for (const line of ['Every article should leave the reader feeling more capable of starting her business.', '| 0 to 3 seconds | Hook |', '| 18 to 22 seconds | Ask the question that leads to the next decision, and leave time to read it |', 'What happens if nobody books the first month?']) assert.ok(std.includes(line), line);
   assert.equal(std.includes('\u2014'), false);
 });
 
@@ -144,14 +144,16 @@ test('a film block left open is a problem, not a swallowed section', () => {
 });
 
 /* Build 360: a photo in review travels like a film in review. */
-test('the photo in guide 013 shows on test and never on the website, not even in the sitemap', async () => {
+test('the photo in guide 013 is on the website, and in the sitemap, only once Luis approved it', async () => {
   const live = await page('https://medspamilestone.com'), t = await page('https://test.medspamilestone.com');
-  assert.ok(t.html.includes('empty-suite-unfinished') && t.html.includes('Review photo. Not on the website.'));
-  assert.equal(/empty-suite-unfinished|Review photo/.test(live.html), false);
+  const yes = JSON.parse(read('content/media/manifest.json'))['empty-suite-unfinished'].approved === true;
+  assert.ok(t.html.includes('empty-suite-unfinished')); assert.equal(t.html.includes('Review photo. Not on the website.'), !yes);
+  assert.equal(live.html.includes('empty-suite-unfinished'), yes);
+  assert.equal(live.html.includes('Review photo'), false);
   assert.ok(live.html.includes('Nothing breaks.') && live.html.includes('every one of those questions gets'), 'the words around it stay');
   const url = new URL('https://medspamilestone.com/sitemap.xml');
   const map = await (await handleGuides(new Request(url), { PLAN_ORIGIN: url.origin, ASSETS: { fetch: async () => new Response('', { status: 404 }) } }, url)).text();
   assert.ok(map.includes(SLUG));
-  assert.equal(map.includes('empty-suite-unfinished'), false);
+  assert.equal(map.includes('empty-suite-unfinished'), yes);
   assert.match(md, /\[How many facials would cover next month's rent\?\]\(guide:how-many-facials-to-cover-suite-rent\)/);
 });

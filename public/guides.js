@@ -6,8 +6,15 @@
   'use strict';
   var Demos = {
     // Cash out the door for one suite after `months` months: deposit, setup and that many months of rent.
-    cash: function (s, months) { return s.deposit + s.equipment + s.rent * months; },
-    usd: function (n) { return '$' + Math.round(n).toLocaleString('en-US'); },
+    cash: function (s, months) { return Demos.cents(s.deposit + s.equipment + s.rent * months); },
+    // Whole cents, and cents show when there are any, so the number and the answer under it always agree (Build 361).
+    cents: function (n) { return Math.round(n * 100) / 100 || 0; },
+    usd: function (n) { var c = Demos.cents(n); return '$' + c.toLocaleString('en-US', c % 1 === 0 ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 }); },
+    // Her words dropped into a sentence. Empty until every blank is filled (Build 361).
+    fill: function (line, words) {
+      if (!words.length || words.some(function (w) { return !w.trim(); })) return '';
+      return line.replace(/\{(\d)\}/g, function (m, k) { return (words[k - 1] || '').trim().replace(/[.\s]+$/, ''); });
+    },
     verdict: function (a, b, months) {
       var span = months + (months === 1 ? ' month' : ' months');
       if (a === b) return 'Both suites take the same cash over ' + span + '.';
@@ -17,7 +24,7 @@
     basket: function (items) {
       var a = 0, b = 0, order = 0;
       items.forEach(function (i) { if (i.a) a += i.price; if (i.b) b += i.price; if (i.a || i.b) order += i.price; });
-      return { a: a, b: b, order: order, twice: a + b - order };
+      return { a: Demos.cents(a), b: Demos.cents(b), order: Demos.cents(order), twice: Demos.cents(a + b - order) };
     },
     basketLine: function (r, budget) {
       return (r.order > budget ? 'This order is ' + Demos.usd(r.order - budget) + ' over your ' + Demos.usd(budget) + '.' : 'You keep ' + Demos.usd(budget - r.order) + ' of your ' + Demos.usd(budget) + '.') +
@@ -33,13 +40,13 @@
       return r.rent === null ? 'This price does not cover the product and the card fee yet.' :
         'Each visit leaves $' + r.left.toFixed(2) + ' after product and the card fee. Rent takes about ' + Math.max(r.rent ? 1 : 0, Math.round(r.rent * 12 / 52)) + ' a week.';
     },
-    exit: function (s) { return { found: s.rent * Math.min(s.refill, s.months) + s.fee + s.setup, empty: s.rent * s.months + s.setup }; },
+    exit: function (s) { return { found: Demos.cents(s.rent * Math.min(s.refill, s.months) + s.fee + s.setup), empty: Demos.cents(s.rent * s.months + s.setup) }; },
     exitLine: function (r) { return r.empty > r.found ? 'In this example, a new renter takes ' + Demos.usd(r.empty - r.found) + ' off the cost.' : 'In this example, a new renter does not lower the cost. Look at the exit fee.'; },
     // What is left of her savings after the deposit and the first month's rent, then after one more cost (Build 359).
     signed: function (n) { return (n < 0 ? '-' : '') + Demos.usd(Math.abs(n)); },
     leftOver: function (s) {
-      var left = s.savings - s.deposit - s.rent, rest = left - (s.cost || 0), months = s.rent > 0 && rest > 0 ? Math.floor(rest / s.rent + 1e-9) : 0;
-      return { left: left, rest: rest, months: months, spare: rest > 0 ? rest - months * (s.rent > 0 ? s.rent : 0) : 0 };
+      var left = Demos.cents(s.savings - s.deposit - s.rent), rest = Demos.cents(left - (s.cost || 0)), months = s.rent > 0 && rest > 0 ? Math.floor(rest / s.rent + 1e-9) : 0;
+      return { left: left, rest: rest, months: months, spare: rest > 0 ? Demos.cents(rest - months * (s.rent > 0 ? s.rent : 0)) : 0 };
     },
     leftOverLine: function (r, s) {
       if (r.rest < 0) return 'You would be ' + Demos.usd(-r.rest) + ' short.';
@@ -104,6 +111,41 @@
   // A demo counts as started on the first tap or keystroke inside it.
   var started = {};
   function begin(id) { if (!started[id]) { started[id] = 1; track('demo_start', { demo: id }); } }
+
+  // What she knows now: the closing line of an exercise shows once she has used it (Build 361).
+  function finished(box) { var p = box.querySelector('[data-done]'); if (p && p.textContent) p.hidden = false; }
+  Array.prototype.forEach.call(document.querySelectorAll('.g-demo'), function (box) {
+    if (box.getAttribute('data-demo') === 'my-line') return;
+    box.addEventListener('change', function () { finished(box); });
+    box.addEventListener('click', function (ev) { if (ev.target.closest('[data-unit],[data-months],[data-in]')) finished(box); });
+  });
+
+  // my-line: a small exercise in words. Only that it was used is counted, never a word she typed.
+  Array.prototype.forEach.call(document.querySelectorAll('[data-demo="my-line"]'), function (box) {
+    var fields = box.querySelectorAll('[data-word]'), line = box.querySelector('[data-line]'), full = false;
+    box.addEventListener('input', function () {
+      begin('my-line');
+      var words = Array.prototype.map.call(fields, function (el) { return el.value; }), said = line ? Demos.fill(line.getAttribute('data-line'), words) : '';
+      if (line) { line.textContent = said; line.hidden = !said; }
+    });
+    box.addEventListener('change', function () {
+      var all = fields.length && Array.prototype.every.call(fields, function (el) { return el.value.trim(); });
+      if (!all) return;
+      finished(box);
+      if (!full) { full = true; track('demo_complete', { demo: 'my-line' }); }
+    });
+    box.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-pick]');
+      if (!b) return;
+      begin('my-line');
+      Array.prototype.forEach.call(box.querySelectorAll('[data-pick]'), function (x) {
+        x.setAttribute('aria-pressed', String(x === b));
+        box.querySelector('[data-pick-say="' + x.getAttribute('data-pick') + '"]').hidden = x !== b;
+      });
+      finished(box);
+      if (!full) { full = true; track('demo_complete', { demo: 'my-line' }); }
+    });
+  });
 
   // suite-tour: the app's tour questions, one open at a time.
   Array.prototype.forEach.call(document.querySelectorAll('[data-demo="suite-tour"]'), function (box) {

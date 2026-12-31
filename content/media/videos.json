@@ -1,457 +1,523 @@
 {
-  "film-001": {
-    "guide": "esthetician-suite-rental-questions",
-    "file": "videos/guides/esthetician-suite-rental-questions.mp4",
-    "poster": "images/guides/video/esthetician-suite-rental-questions.jpg",
-    "width": 720,
-    "height": 900,
-    "seconds": 20,
-    "status": "approved",
-    "approval": {
-      "by": "Luis",
-      "date": "2026-12-30"
-    },
-    "published": "2026-12-30",
-    "revision": 1,
-    "sha256": "5ecb5b65ada8ba970c01b2089a61d71f176d772d0afa57854fccc10adad282b9",
-    "consent": "Ruby appears in this film. Luis confirmed on 2026-12-30 that she is okay with it.",
-    "title": "15 Questions to Ask Before Renting an Esthetician Suite: A 20-second video",
-    "caption": "Two suites side by side, in 20 seconds. No talking.",
-    "note": "All shots are our own footage.",
-    "read": [
-      [
-        "0s",
-        "Suite tours. Which room costs less? I’d ask what I need to pay before I open."
-      ],
-      [
-        "4s",
-        "Two sample quotes. A is $300 less a month. A is $1,200. B is $1,500. Each takes a month’s deposit."
-      ],
-      [
-        "8s",
-        "Cash to move in. Rent, deposit and setup. Suite A: $5,900. Suite B: $3,500. B saves up front: $2,400. Equipment costs $3,500 in A, $500 in B."
-      ],
-      [
-        "12s",
-        "The trade-off. By month nine, they tie. In this example, each takes $15,500 in cash by then."
-      ],
-      [
-        "16s",
-        "On your next tour. “What stays in the room?” List what you’d need to buy before you compare rents."
-      ]
-    ]
-  },
-  "film-002": {
-    "guide": "professional-skincare-lines-no-minimum-order",
-    "file": "videos/guides/professional-skincare-lines-no-minimum-order.mp4",
-    "poster": "images/guides/video/professional-skincare-lines-no-minimum-order.jpg",
-    "width": 720,
-    "height": 900,
-    "seconds": 20,
-    "status": "approved",
-    "approval": {
-      "by": "Luis",
-      "date": "2026-12-30"
-    },
-    "published": "2026-12-30",
-    "revision": 2,
-    "sha256": "5dcaa82a3d021e5cddba8a41bd21211a243ec3162b1cc88d4e72239cf595b504",
-    "title": "Which Professional Skincare Lines Have No Minimum Opening Order? A 20-second video",
-    "caption": "Sharing one bottle across two facials, in 20 seconds. No talking.",
-    "note": "The bottle and bowls are an AI illustration, not a real product. The other shots are our own footage.",
-    "read": [
-      [
-        "0s",
-        "Skincare orders. No minimum order? Ask what it costs to replace one empty bottle."
-      ],
-      [
-        "4s",
-        "Start with your menu. Two facials. One cleanser. If one bottle covers both, count it once when you order."
-      ],
-      [
-        "8s",
-        "Example order. What the two lists cost. Signature facial: $155. Hydration facial: $205. One combined order: $243. Buy shared products once and save $117."
-      ],
-      [
-        "12s",
-        "Ask the rep. “Can I reorder just one?” Ask for the price with shipping and any fees."
-      ],
-      [
-        "16s",
-        "Before you order. Check the retail rules, too. Products you sell may have a different minimum."
-      ]
-    ]
-  },
-  "film-003": {
-    "guide": "why-i-built-medspa-milestone",
-    "file": "videos/guides/why-i-built-medspa-milestone.mp4",
-    "poster": "images/guides/video/why-i-built-medspa-milestone.jpg",
-    "width": 720,
-    "height": 900,
-    "seconds": 20,
-    "status": "approved",
-    "approval": {
-      "by": "Luis",
-      "date": "2026-12-30"
-    },
-    "published": "2026-12-30",
-    "revision": 1,
-    "sha256": "5319193eeda944ea91045dda79a2c228df78d16f722716dd1656a40ff9fff3ce",
-    "consent": "Ruby appears in this film. Luis confirmed on 2026-12-30 that she is okay with it.",
-    "title": "You Don't Have to Stay a Dreamer: Why I Built Medspa Milestone: A 20-second video",
-    "caption": "Why I built this, in 20 seconds. No talking.",
-    "note": "All shots are our own footage.",
-    "read": [
-      [
-        "0s",
-        "A note from Luis. We opened twice. I helped my wife open her business both times."
-      ],
-      [
-        "4s",
-        "After opening day. Keeping it going was hard. Getting out of one lease cost us around $6,000."
-      ],
-      [
-        "8s",
-        "What I wish we’d asked. Before we signed. The room: What’s included? Rent: How many visits? Leaving: What would we owe? We needed these answers while we still had a choice."
-      ],
-      [
-        "12s",
-        "Why I built this. I work in IT. I wanted Ruby to see those costs in one place."
-      ],
-      [
-        "16s",
-        "Medspa Milestone. Start with one decision. What would you want to know before signing?"
-      ]
-    ]
-  },
-  "film-004": {
-    "guide": "how-many-facials-to-cover-suite-rent",
-    "file": "videos/guides/how-many-facials-to-cover-suite-rent.mp4",
-    "poster": "images/guides/video/how-many-facials-to-cover-suite-rent.jpg",
-    "width": 720,
-    "height": 900,
-    "seconds": 20,
-    "status": "approved",
-    "revision": 2,
-    "sha256": "099b9e80f16889892c92c5d8ed752ad4c61ce24f7f35891d8f6d9723b13fa9aa",
-    "title": "How many $95 facials cover suite rent? A 20-second video",
-    "caption": "The rent math in 20 seconds. No talking.",
-    "note": "The close-up of cream is an AI illustration, not a real product. The other shots are our own footage.",
-    "read": [
-      [
-        "0s",
-        "Suite rent. How many $95 facials? Say the room costs $300 a week. How many visits cover rent?"
-      ],
-      [
-        "4s",
-        "One paid visit. Start with $95. Take out $12 for supplies and a $2.62 card fee."
-      ],
-      [
-        "8s",
-        "Worked example. What’s left for rent? After costs: $80.38 / visit. Average rent: $1,300 / month. Round up: 17 visits. Divide $1,300 by $80.38 and round up."
-      ],
-      [
-        "12s",
-        "Why round up? 16 visits leave you short. You’d have $1,286.08. That’s $13.92 shy of rent."
-      ],
-      [
-        "16s",
-        "Your turn. 17 visits cover rent alone. Try your price and costs. Then add overhead and your pay."
-      ]
-    ],
-    "approval": {
-      "by": "Luis",
-      "date": "2026-12-30"
-    },
-    "published": "2026-12-30"
-  },
-  "film-005": {
-    "guide": "cost-to-leave-salon-suite-lease-early",
-    "file": "videos/guides/cost-to-leave-salon-suite-lease-early.mp4",
-    "poster": "images/guides/video/cost-to-leave-salon-suite-lease-early.jpg",
-    "width": 720,
-    "height": 900,
-    "seconds": 20,
-    "status": "approved",
-    "approval": {
-      "by": "Luis",
-      "date": "2026-12-30"
-    },
-    "published": "2026-12-30",
-    "revision": 1,
-    "sha256": "78f1a64008f1c0a410d25f85037f0ac1683e1add07a0882bd6b29b051c14ff85",
-    "consent": "Ruby appears in this film. Luis confirmed on 2026-12-30 that she is okay with it.",
-    "title": "What It Really Costs to Leave a Salon Suite Lease Early: A 20-second video",
-    "caption": "What to ask before you sign a lease, in 20 seconds. No talking.",
-    "note": "All shots are our own footage.",
-    "read": [
-      [
-        "0s",
-        "Leaving a lease. It cost us about $6,000. That’s what Ruby and I paid to get out of one lease."
-      ],
-      [
-        "4s",
-        "Ask before signing. “When would I stop paying rent?” Find the early exit terms in the lease."
-      ],
-      [
-        "8s",
-        "Three questions. If I leave early… Notice: How many days? Exit fee: How much? Rent: Until what date? Ask how a new renter would change what you owe."
-      ],
-      [
-        "12s",
-        "Look around the room. What has to stay behind? Count what you spent on fixtures you can’t take."
-      ],
-      [
-        "16s",
-        "Get it in writing. “Can you show me where?” Ask which clause applies. Local rules can matter, too."
-      ]
-    ]
-  },
-  "film-006": {
-    "guide": "face-reality-certification-cost",
-    "file": "videos/guides/face-reality-certification-cost.mp4",
-    "poster": "images/guides/video/face-reality-certification-cost.jpg",
-    "width": 720,
-    "height": 900,
-    "seconds": 20,
-    "status": "approved",
-    "approval": {
-      "by": "Luis",
-      "date": "2026-12-30"
-    },
-    "published": "2026-12-30",
-    "revision": 2,
-    "sha256": "db607a770a7a3af1fd3c74fbbe2c2fb2055242dffd0aed44274877620cf84706",
-    "title": "How Much Does Face Reality Certification Cost? A 20-second video",
-    "caption": "What Face Reality training really costs, in 20 seconds. No talking.",
-    "note": "The box of bottles is an AI illustration, not a real order or product. The other shots are our own footage.",
-    "read": [
-      [
-        "0s",
-        "Face Reality. Is $800 the whole cost? That’s the training fee in this example."
-      ],
-      [
-        "4s",
-        "After you pass. One qualifying order. Order $1,200 or more within 30 days of passing for $800 off."
-      ],
-      [
-        "8s",
-        "Minimum qualifying order. How the discount works. Training: $800. Order after discount: $400. Total paid: $1,200. This example leaves out tax and shipping."
-      ],
-      [
-        "12s",
-        "Watch the deadline. Two $600 orders won’t do. The discount applies to a single qualifying order."
-      ],
-      [
-        "16s",
-        "Before you enroll. Check your order date. Ask which items qualify and what paperwork you need."
-      ]
-    ]
-  },
-  "film-007": {
-    "guide": "circadia-vs-face-reality",
-    "file": "videos/guides/circadia-vs-face-reality.mp4",
-    "poster": "images/guides/video/circadia-vs-face-reality.jpg",
-    "width": 720,
-    "height": 900,
-    "seconds": 20,
-    "status": "approved",
-    "approval": {
-      "by": "Luis",
-      "date": "2026-12-30"
-    },
-    "published": "2026-12-30",
-    "revision": 2,
-    "sha256": "487cc8fc43eadc79b93c2e1ff2120eeb343fd237aa3690f2c5ccb904d4eef1f1",
-    "consent": "Ruby appears in this film. Luis confirmed on 2026-12-30 that she is okay with it.",
-    "title": "Circadia or Face Reality: Which Fits Your First Facial Room? A 20-second video",
-    "caption": "Circadia or Face Reality, in 20 seconds. No talking.",
-    "note": "The bottle and bowls are an AI illustration, not a real product. The other shots are our own footage.",
-    "read": [
-      [
-        "0s",
-        "Choosing skincare. Circadia or Face Reality? Which services do you want to offer first?"
-      ],
-      [
-        "4s",
-        "A mixed menu. Circadia has no minimum. Price the products for your first two facials."
-      ],
-      [
-        "8s",
-        "Face Reality example. The acne training route. Training: $800. Qualifying order: $1,200. Discount: $800 off. One eligible order within 30 days of passing."
-      ],
-      [
-        "12s",
-        "Compare both routes. What would you pay today? Include training, products, shipping and tax."
-      ],
-      [
-        "16s",
-        "Ask both reps. Send the same two facials. Ask each rep for the smallest order that covers both."
-      ]
-    ]
-  },
-  "film-008": {
-    "guide": "start-before-you-have-a-suite",
-    "file": "videos/guides/start-before-you-have-a-suite.mp4",
-    "poster": "images/guides/video/start-before-you-have-a-suite.jpg",
-    "width": 720,
-    "height": 900,
-    "seconds": 20,
-    "status": "approved",
-    "approval": {
-      "by": "Luis",
-      "date": "2026-12-30"
-    },
-    "published": "2026-12-30",
-    "revision": 1,
-    "sha256": "fa8c5712fb3f0d55dea2a68f055249c0bf18d436462308cfe7853568f1cef10a",
-    "title": "You Don't Need a Suite to Start Building Your Business: A 20-second video",
-    "caption": "One thing you can do tonight, in 20 seconds. No talking.",
-    "note": "All shots are our own footage.",
-    "read": [
-      [
-        "0s",
-        "Before you have a suite. Still waiting for a room? Open a note on your phone. You can start there."
-      ],
-      [
-        "4s",
-        "Finish one sentence. “I want to help people who…” Try “people who feel lost booking their first facial.”"
-      ],
-      [
-        "8s",
-        "A sample first draft. Build around that person. Choose: 3 services. Price: 1 visit. Ask: 5 people. Check which services you’re allowed to offer."
-      ],
-      [
-        "12s",
-        "Ask someone you know. “What have you tried?” Listen for the words they use to describe the problem."
-      ],
-      [
-        "16s",
-        "One thing tonight. Save their exact words. Use them to explain who your first service helps."
-      ]
-    ]
-  },
-  "film-009": {
-    "guide": "llc-ein-bank-account-which-comes-first",
-    "file": "videos/guides/llc-ein-bank-account-which-comes-first.mp4",
-    "poster": "images/guides/video/llc-ein-bank-account-which-comes-first.jpg",
-    "width": 720,
-    "height": 900,
-    "seconds": 20,
-    "status": "approved",
-    "approval": {
-      "by": "Luis",
-      "date": "2026-12-30"
-    },
-    "published": "2026-12-30",
-    "revision": 1,
-    "sha256": "f978d11928c6ffc66733e840ecad205409ff03f23488d6aecb87ae22eb7bea0f",
-    "consent": "Ruby appears in this film. Luis confirmed on 2026-12-30 that she is okay with it.",
-    "title": "LLC, EIN, Bank Account: Which Comes First? A 20-second video",
-    "caption": "LLC, EIN or bank account first, in 20 seconds. No talking.",
-    "note": "All shots are our own footage.",
-    "read": [
-      [
-        "0s",
-        "Business paperwork. LLC, EIN or bank first? First, decide which business type fits you."
-      ],
-      [
-        "4s",
-        "If you choose an LLC. Check your state’s steps. Form the LLC before applying for its federal tax ID."
-      ],
-      [
-        "8s",
-        "Example for an LLC. Keep each record. State filing: Formation papers. IRS application: EIN letter. Business bank: Account details. Ask your bank which documents it needs."
-      ],
-      [
-        "12s",
-        "The federal tax ID. The IRS issues EINs for free. Save the confirmation when you get it."
-      ],
-      [
-        "16s",
-        "Separate check. Can you work in this room? Check local permits and license rules for your services."
-      ]
-    ]
-  },
-  "film-010": {
-    "guide": "how-many-services-on-your-first-menu",
-    "file": "videos/guides/how-many-services-on-your-first-menu.mp4",
-    "poster": "images/guides/video/how-many-services-on-your-first-menu.jpg",
-    "width": 720,
-    "height": 900,
-    "seconds": 20,
-    "status": "approved",
-    "approval": {
-      "by": "Luis",
-      "date": "2026-12-30"
-    },
-    "published": "2026-12-30",
-    "revision": 2,
-    "sha256": "8087a9ea207fa2ad5b1aa0f1e73290dfac1d08a172d4cfc1fb3de944f11765c9",
-    "title": "How Many Services Should Be on Your First Menu? A 20-second video",
-    "caption": "A first menu of three, in 20 seconds. No talking.",
-    "note": "The close-up of cream is an AI illustration, not a real product. The other shots are our own footage.",
-    "read": [
-      [
-        "0s",
-        "Your first menu. I’d start with three. Here’s how I’d pick three services a client can tell apart."
-      ],
-      [
-        "4s",
-        "The first choice. Start with a signature facial. Make it easy for a new client to choose."
-      ],
-      [
-        "8s",
-        "A sample menu. Give each one a job. Signature: A first visit. Hydration: Dry skin. Express: A shorter visit. Check that each fits your license and training."
-      ],
-      [
-        "12s",
-        "Before adding a fourth. What else would I buy? List any new products, tools and training it needs."
-      ],
-      [
-        "16s",
-        "Test the menu. “Book this one if…” Finish that sentence for each service in plain words."
-      ]
-    ]
-  },
-  "film-013": {
-    "guide": "can-you-open-a-facial-suite-with-5000",
-    "file": "videos/guides/can-you-open-a-facial-suite-with-5000.mp4",
-    "poster": "images/guides/video/can-you-open-a-facial-suite-with-5000.jpg",
-    "width": 720,
-    "height": 900,
-    "seconds": 20,
-    "status": "review",
-    "revision": 1,
-    "sha256": "3bbda8f0ce7a5eef4c57adbfae5d836a5efd50d50bc17ba647720b9dac336909",
-    "title": "Why I Wouldn’t Open a Facial Suite With $5,000: A 20-second video",
-    "caption": "Where $5,000 goes first, in 20 seconds. No talking.",
-    "note": "Every shot is our own footage. One shot shows a person from behind. The numbers are the example numbers from this guide.",
-    "read": [
-      [
-        "0s",
-        "You saved $5,000. Enough to open this door? Fifty gold blocks fill the screen. Each block is $100."
-      ],
-      [
-        "3s",
-        "First, the deposit. One month’s rent. Thirteen blocks leave: minus $1,300. $3,700 is left."
-      ],
-      [
-        "7s",
-        "Then the first month’s rent. $300 a week works out to $1,300 a month. Thirteen more blocks leave. $2,400 left, before you buy one towel."
-      ],
-      [
-        "11s",
-        "You haven’t bought anything yet. Still to buy: a bed, linens, products, insurance and a license. Each price is still blank."
-      ],
-      [
-        "15s",
-        "And rent comes again. $2,400 is less than two more months of rent. Next month’s rent takes thirteen blocks. The month after is two blocks short."
-      ],
-      [
-        "18s",
-        "The sound stops. What happens if nobody books the first month? Keep reading."
-      ]
-    ]
-  }
+ "film-001": {
+  "guide": "esthetician-suite-rental-questions",
+  "file": "videos/guides/esthetician-suite-rental-questions.mp4",
+  "poster": "images/guides/video/esthetician-suite-rental-questions.jpg",
+  "width": 720,
+  "height": 900,
+  "seconds": 22,
+  "status": "review",
+  "revision": 2,
+  "sha256": "1beb10760ecba0afa5138afc00488916731b94a98a832f29a16a93a1013bc268",
+  "consent": "Ruby appears in this film. Luis confirmed on 2026-12-30 that she is okay with it.",
+  "title": "15 Questions to Ask Before Renting an Esthetician Suite: A 22-second video",
+  "caption": "Which room costs less to open? 22 seconds, no talking.",
+  "note": "Every shot is our own footage. The numbers are the example numbers from this guide.",
+  "read": [
+   [
+    "0s",
+    "Two rooms. Two rents. Which one costs less to open? Rent a month: Suite A: $1,200; Suite B: $1,500."
+   ],
+   [
+    "3s",
+    "Suite A comes empty. You buy the bed and furniture. Suite A: Deposit: $1,200; Bed and furniture: $3,500; First month: $1,200; To move in: $5,900."
+   ],
+   [
+    "7s",
+    "Suite B comes furnished. The rent is higher. Suite B: Deposit: $1,500; Bed and furniture: $500; First month: $1,500; To move in: $3,500."
+   ],
+   [
+    "11s",
+    "Cash before you get the keys. Cash to move in: Suite A · $1,200 rent: $5,900; Suite B · $1,500 rent: $3,500."
+   ],
+   [
+    "15s",
+    "The pricier room asks for less. After nine months, they cost the same. You keep, on day one: $2,400, with Suite B."
+   ],
+   [
+    "18s",
+    "The sound stops. What does your rent include? Keep reading."
+   ]
+  ]
+ },
+ "film-002": {
+  "guide": "professional-skincare-lines-no-minimum-order",
+  "file": "videos/guides/professional-skincare-lines-no-minimum-order.mp4",
+  "poster": "images/guides/video/professional-skincare-lines-no-minimum-order.jpg",
+  "width": 720,
+  "height": 900,
+  "seconds": 22,
+  "status": "review",
+  "revision": 3,
+  "sha256": "4954ce02d6b6a863f14f11dd817bfce8c8ac44fbdef065e72f712b84aa585393",
+  "consent": "Ruby appears in this film. Luis confirmed on 2026-12-30 that she is okay with it.",
+  "title": "Which Professional Skincare Lines Have No Minimum Opening Order? A 22-second video",
+  "caption": "Two facials, one shelf. 22 seconds, no talking.",
+  "note": "Every shot is our own footage. The numbers are the example numbers from this guide.",
+  "read": [
+   [
+    "0s",
+    "You open with two facials. How many bottles do you buy? Your budget: $300, for your first order."
+   ],
+   [
+    "3s",
+    "You price each one. Two lists. $360 of product. Product for each facial: Signature facial: $155; Hydration facial: $205."
+   ],
+   [
+    "7s",
+    "Three bottles are on both lists. You were counting them twice. On both lists: Cleanser: $30; Exfoliant: $42; Moisturizer: $45; Counted twice: $117."
+   ],
+   [
+    "11s",
+    "Buy them once. Same two facials. One shelf. Your first order: $243, three bottles, counted once."
+   ],
+   [
+    "15s",
+    "One list was over your budget. The other one fits. Against a $300 budget: Two lists: $360; One shelf: $243."
+   ],
+   [
+    "18s",
+    "The sound stops. Which bottles would you buy twice? Keep reading."
+   ]
+  ]
+ },
+ "film-003": {
+  "guide": "why-i-built-medspa-milestone",
+  "file": "videos/guides/why-i-built-medspa-milestone.mp4",
+  "poster": "images/guides/video/why-i-built-medspa-milestone.jpg",
+  "width": 720,
+  "height": 900,
+  "seconds": 22,
+  "status": "review",
+  "revision": 2,
+  "sha256": "95c0e235bf9f26199500429aef752214c835d02556b948ec9bd27e9ea0c47c4a",
+  "title": "You Don't Have to Stay a Dreamer: Why I Built Medspa Milestone: A 22-second video",
+  "caption": "Why I wrote the questions down. 22 seconds, no talking.",
+  "note": "Every shot is our own footage. The $6,000 is about what leaving a lease cost us.",
+  "read": [
+   [
+    "0s",
+    "We opened twice. Leaving one lease cost around $6,000. What it cost us: $6,000."
+   ],
+   [
+    "3s",
+    "There was so much to set up. To set up: A domain; A business email; An EIN; A bank account."
+   ],
+   [
+    "7s",
+    "And there were questions we could have asked earlier. Before you sign: What does the rent include?; When does rent start?; What if I leave early?"
+   ],
+   [
+    "11s",
+    "What if someone else doesn’t have another $6,000? Everything she saved: $6,000, then $0."
+   ],
+   [
+    "15s",
+    "So I wrote the questions down. Questions to ask: 15."
+   ],
+   [
+    "18s",
+    "The sound stops. What do you wish someone had told you before you started? Keep reading."
+   ]
+  ]
+ },
+ "film-004": {
+  "guide": "how-many-facials-to-cover-suite-rent",
+  "file": "videos/guides/how-many-facials-to-cover-suite-rent.mp4",
+  "poster": "images/guides/video/how-many-facials-to-cover-suite-rent.jpg",
+  "width": 720,
+  "height": 900,
+  "seconds": 22,
+  "status": "review",
+  "revision": 3,
+  "sha256": "6b2f5819dba99e4b037ddf8b1c87c8e91776ffed83fb04c7e390a76c192ad03a",
+  "consent": "Ruby appears in this film. Luis confirmed on 2026-12-30 that she is okay with it.",
+  "title": "How many $95 facials cover suite rent? A 22-second video",
+  "caption": "One facial at a time until the rent is paid. 22 seconds, no talking.",
+  "note": "Every shot is our own footage. The numbers are the example numbers from this guide.",
+  "read": [
+   [
+    "0s",
+    "This room is $300 a week. How many $95 facials is that? Rent a month: $1,300, $300 × 52 weeks ÷ 12 months."
+   ],
+   [
+    "3s",
+    "You don’t keep the whole $95. One facial: She pays: $95; Product and supplies: − $12; Card fee: − $2.62; You keep: $80.38."
+   ],
+   [
+    "7s",
+    "Now fill the month. Each block is one paid facial. Toward $1,300 rent: 17 facials cover the rent."
+   ],
+   [
+    "15s",
+    "That pays the landlord. It doesn’t pay you yet. Facials a month: Rent: 17; Rent and $250 of bills: 20; And $2,000 for you: 45."
+   ],
+   [
+    "18s",
+    "The sound stops. Do you have that many spots? Keep reading."
+   ]
+  ]
+ },
+ "film-005": {
+  "guide": "cost-to-leave-salon-suite-lease-early",
+  "file": "videos/guides/cost-to-leave-salon-suite-lease-early.mp4",
+  "poster": "images/guides/video/cost-to-leave-salon-suite-lease-early.jpg",
+  "width": 720,
+  "height": 900,
+  "seconds": 22,
+  "status": "review",
+  "revision": 2,
+  "sha256": "6fd175a3a52adb16255cac229f0cd4cd2bb2bc82418c62f2f591e2458d2de994",
+  "consent": "Ruby appears in this film. Luis confirmed on 2026-12-30 that she is okay with it.",
+  "title": "What It Really Costs to Leave a Salon Suite Lease Early: A 22-second video",
+  "caption": "Two endings to the same lease. 22 seconds, no talking.",
+  "note": "Every shot is our own footage. The numbers are the example numbers from this guide.",
+  "read": [
+   [
+    "0s",
+    "You want to leave. Your lease has 8 months left. Months left: 8."
+   ],
+   [
+    "3s",
+    "What could you still owe? On top of the rent: Exit fee: $500; Paint and shelves you leave: $600."
+   ],
+   [
+    "7s",
+    "A new renter in 2 months. Example: 2 months of rent: $2,600; Exit fee: $500; Paint and shelves: $600; You owe: $3,700."
+   ],
+   [
+    "11s",
+    "The room stays empty. You pay all 8 months. What you could owe: New renter in 2 months: $3,700; Room stays empty: $11,000."
+   ],
+   [
+    "15s",
+    "One new renter changes the whole bill. The difference: $7,300, Your lease and your state decide."
+   ],
+   [
+    "18s",
+    "The sound stops. What does your lease say about leaving? Keep reading."
+   ]
+  ]
+ },
+ "film-006": {
+  "guide": "face-reality-certification-cost",
+  "file": "videos/guides/face-reality-certification-cost.mp4",
+  "poster": "images/guides/video/face-reality-certification-cost.jpg",
+  "width": 720,
+  "height": 900,
+  "seconds": 22,
+  "status": "review",
+  "revision": 3,
+  "sha256": "70933442d99d6ed8dc60c7d01374b7c4284d3632e701cc5b81ed342b0f67b963",
+  "title": "How Much Does Face Reality Certification Cost? A 22-second video",
+  "caption": "The training, the order and the 30 days. 22 seconds, no talking.",
+  "note": "Every shot is our own footage. The prices are from Face Reality’s own pages, read December 21, 2026.",
+  "read": [
+   [
+    "0s",
+    "The training is $800. Is that the whole price? Face Reality certification: $800, paid upfront, no refunds."
+   ],
+   [
+    "3s",
+    "Pass, and you get $800 off. On one order of $1,200 or more. Your first order: Smallest order: $1,200; Your code: − $800; You pay: $400."
+   ],
+   [
+    "7s",
+    "So plan on both halves. Before tax and shipping. All together: Training: $800; First order: $400; To start: $1,200."
+   ],
+   [
+    "11s",
+    "Then the clock starts. You have 30 days to order. Days to order: 30, then 0."
+   ],
+   [
+    "15s",
+    "Miss it, and the code is gone. If you miss the 30 days: You paid: $800; Product on your shelf: None."
+   ],
+   [
+    "18s",
+    "The sound stops. Who is on your list for that first order? Keep reading."
+   ]
+  ]
+ },
+ "film-007": {
+  "guide": "circadia-vs-face-reality",
+  "file": "videos/guides/circadia-vs-face-reality.mp4",
+  "poster": "images/guides/video/circadia-vs-face-reality.jpg",
+  "width": 720,
+  "height": 900,
+  "seconds": 22,
+  "status": "review",
+  "revision": 3,
+  "sha256": "9d50f62923f172fc878f97f6e40d082a9c1768280d38af6a7425cb45f732c200",
+  "consent": "Ruby appears in this film. Luis confirmed on 2026-12-30 that she is okay with it.",
+  "title": "Circadia or Face Reality: Which Fits Your First Facial Room? A 22-second video",
+  "caption": "Two lines and one real menu. 22 seconds, no talking.",
+  "note": "Every shot is our own footage. The first-order prices are examples. The other numbers are from each brand’s pages, read December 21, 2026.",
+  "read": [
+   [
+    "0s",
+    "Two skincare lines. Which one fits your menu? What they’re built for: Circadia: General; Face Reality: Acne."
+   ],
+   [
+    "3s",
+    "They start in different places. To start: Circadia: No minimum; Face Reality training: $800; Order, after its discount: $400."
+   ],
+   [
+    "7s",
+    "Now price your real menu. Two facials, one shelf. Example first order: Two separate lists: $432; Shared bottles, once: $279."
+   ],
+   [
+    "11s",
+    "Hold $279 up to each line. Two order sizes: Your order: $279; To use Face Reality’s discount: $1,200."
+   ],
+   [
+    "15s",
+    "It’s less about the line. It’s about your menu. Is acne…: the center of your room?; or one facial of several?"
+   ],
+   [
+    "18s",
+    "The sound stops. What would a client book with you first? Keep reading."
+   ]
+  ]
+ },
+ "film-008": {
+  "guide": "start-before-you-have-a-suite",
+  "file": "videos/guides/start-before-you-have-a-suite.mp4",
+  "poster": "images/guides/video/start-before-you-have-a-suite.jpg",
+  "width": 720,
+  "height": 900,
+  "seconds": 22,
+  "status": "review",
+  "revision": 2,
+  "sha256": "8d96167daf1a57ea1fee7b8fb577868b62d4881000961e4635427332118493f4",
+  "title": "You Don't Need a Suite to Start Building Your Business: A 22-second video",
+  "caption": "Five things you can do with no room. 22 seconds, no talking.",
+  "note": "Every shot is our own footage.",
+  "read": [
+   [
+    "0s",
+    "No room yet? You can start anyway. What you need tonight: Your phone."
+   ],
+   [
+    "3s",
+    "Say who you want to help. One sentence. Step 1: “I want to help women who are tired of breakouts.”"
+   ],
+   [
+    "7s",
+    "Then make it real. Steps 2 and 3: Write down three services; Price one of them."
+   ],
+   [
+    "11s",
+    "Then talk to people. Steps 4 and 5: Ask five people; Save your room questions."
+   ],
+   [
+    "15s",
+    "Five steps. No lease. What it cost: $0, Your phone, your notes, a few talks."
+   ],
+   [
+    "18s",
+    "The sound stops. Who do you want to help? Keep reading."
+   ]
+  ]
+ },
+ "film-009": {
+  "guide": "llc-ein-bank-account-which-comes-first",
+  "file": "videos/guides/llc-ein-bank-account-which-comes-first.mp4",
+  "poster": "images/guides/video/llc-ein-bank-account-which-comes-first.jpg",
+  "width": 720,
+  "height": 900,
+  "seconds": 22,
+  "status": "review",
+  "revision": 2,
+  "sha256": "6a4f2bb04b558f04299438abdd1d2244b14d79b56d15629ae40fc714b73f6a2a",
+  "consent": "Ruby appears in this film. Luis confirmed on 2026-12-30 that she is okay with it.",
+  "title": "LLC, EIN, Bank Account: Which Comes First? A 22-second video",
+  "caption": "Four steps, in order. 22 seconds, no talking.",
+  "note": "Every shot is our own footage.",
+  "read": [
+   [
+    "0s",
+    "LLC. EIN. Bank account. Which one comes first? In what order?: Bank account; EIN; LLC."
+   ],
+   [
+    "3s",
+    "Start with a decision. What kind of business are you? Step 1: Pick your type: A decision; Not sure? Ask a pro in your state."
+   ],
+   [
+    "7s",
+    "Your state, then the IRS. Each one hands you a paper. Steps 2 and 3: Register, if needed: Your papers; Get your EIN: Free."
+   ],
+   [
+    "11s",
+    "The bank comes last. It asks for those papers. Step 4: Your EIN: ✓; Your formation papers: ✓; Open the account: Done."
+   ],
+   [
+    "15s",
+    "Each paper opens the next step. The order: Pick your type; Register; EIN; Bank account."
+   ],
+   [
+    "18s",
+    "The sound stops. Which paper do you already have? Keep reading."
+   ]
+  ]
+ },
+ "film-010": {
+  "guide": "how-many-services-on-your-first-menu",
+  "file": "videos/guides/how-many-services-on-your-first-menu.mp4",
+  "poster": "images/guides/video/how-many-services-on-your-first-menu.jpg",
+  "width": 720,
+  "height": 900,
+  "seconds": 22,
+  "status": "review",
+  "revision": 3,
+  "sha256": "48cc6fef818008a0c159daff2ddd63ac5a109ada85dd20bac693f439946818e8",
+  "consent": "Ruby appears in this film. Luis confirmed on 2026-12-30 that she is okay with it.",
+  "title": "How Many Services Should Be on Your First Menu? A 22-second video",
+  "caption": "Twenty services or three? 22 seconds, no talking.",
+  "note": "Every shot is our own footage.",
+  "read": [
+   [
+    "0s",
+    "They offer twenty things. You have three. Is it enough? On the menu: 20, then 3."
+   ],
+   [
+    "3s",
+    "Every service costs money before it earns any. A new service can mean: New bottles; New tools; New training."
+   ],
+   [
+    "7s",
+    "So pick three on purpose. Your first menu: One most people can book; One for who you want to help; One short one."
+   ],
+   [
+    "15s",
+    "Add a fourth later. When people keep asking. Your menu: 3, then 4."
+   ],
+   [
+    "18s",
+    "The sound stops. Would your friend know what to book first? Keep reading."
+   ]
+  ]
+ },
+ "film-011": {
+  "guide": "my-first-client-was-my-wife",
+  "file": "videos/guides/my-first-client-was-my-wife.mp4",
+  "poster": "images/guides/video/my-first-client-was-my-wife.jpg",
+  "width": 720,
+  "height": 900,
+  "seconds": 22,
+  "status": "review",
+  "revision": 1,
+  "sha256": "82a17c8cb6f73fb5f0cc0620881d42bee913a0180958eccbaf94efb515672f22",
+  "title": "My First Client Was My Wife: A 22-second video",
+  "caption": "The part before the grand opening. 22 seconds, no talking.",
+  "note": "Every shot is our own footage.",
+  "read": [
+   [
+    "0s",
+    "If she takes Saturday clients, who’s home with the kids? Our week: Saturday: Clients; Saturday: Home?"
+   ],
+   [
+    "3s",
+    "I could look up a lot. The spreadsheet: What does a bed cost?; Who needs an opening order?; What booking software?"
+   ],
+   [
+    "7s",
+    "Some questions weren’t in the spreadsheet. The kitchen table: What if she goes part-time?; How much do we put in?"
+   ],
+   [
+    "11s",
+    "So some days I build it. Other days, I listen. Both count: Building a spreadsheet: Some days; Listening: Other days."
+   ],
+   [
+    "15s",
+    "This part comes first. Before the grand opening. What people see: The grand opening: Everyone; Six months before: Almost no one."
+   ],
+   [
+    "18s",
+    "The sound stops. What are you talking about at home right now? Keep reading."
+   ]
+  ]
+ },
+ "film-012": {
+  "guide": "open-your-suite-while-working-9-to-5",
+  "file": "videos/guides/open-your-suite-while-working-9-to-5.mp4",
+  "poster": "images/guides/video/open-your-suite-while-working-9-to-5.jpg",
+  "width": 720,
+  "height": 900,
+  "seconds": 22,
+  "status": "review",
+  "revision": 1,
+  "sha256": "e0717c6da5b400543b459c5309bf0efd2cf55040c208728cb498e3dda118c69c",
+  "consent": "Ruby appears in this film. Luis confirmed on 2026-12-30 that she is okay with it.",
+  "title": "My First Client Was My Wife: A 22-second video",
+  "caption": "What fits in a lunch break, a night and a day off. 22 seconds, no talking.",
+  "note": "Every shot is our own footage.",
+  "read": [
+   [
+    "0s",
+    "You work 9 to 5. When do you build your suite? Your week: Monday to Friday, 9 to 5."
+   ],
+   [
+    "3s",
+    "On a lunch break. Things that need a phone call. Lunch: Call one suite; Ask what the rent includes."
+   ],
+   [
+    "7s",
+    "After work. Things that need nobody but you. Tonight: Pick who you want to help; Write three services."
+   ],
+   [
+    "11s",
+    "On one day off. Things that need you in the room. Day off: Tour two rooms; Same day, one trip."
+   ],
+   [
+    "15s",
+    "One block a week. One step in it. Your week: Tuesday: My time."
+   ],
+   [
+    "18s",
+    "The sound stops. Which block is yours? Keep reading."
+   ]
+  ]
+ },
+ "film-013": {
+  "guide": "can-you-open-a-facial-suite-with-5000",
+  "file": "videos/guides/can-you-open-a-facial-suite-with-5000.mp4",
+  "poster": "images/guides/video/can-you-open-a-facial-suite-with-5000.jpg",
+  "width": 720,
+  "height": 900,
+  "seconds": 22,
+  "status": "review",
+  "revision": 2,
+  "sha256": "c10330de224cb9293e4ce2cc22e8e150e87cfc7f208deee97332fe0b44ad0f39",
+  "consent": "Ruby appears in this film. Luis confirmed on 2026-12-30 that she is okay with it.",
+  "title": "Why I Wouldn’t Open a Facial Suite With $5,000: A 22-second video",
+  "caption": "Where $5,000 goes first. 22 seconds, no talking.",
+  "note": "Every shot is our own footage. The numbers are the example numbers from this guide.",
+  "read": [
+   [
+    "0s",
+    "You saved $5,000. Enough to open this door? Fifty gold blocks fill the screen. Each block is $100."
+   ],
+   [
+    "3s",
+    "First, the deposit. One month’s rent. Thirteen blocks leave: minus $1,300. $3,700 is left."
+   ],
+   [
+    "7s",
+    "Then the first month’s rent. $300 a week is $1,300 a month. Thirteen more blocks leave. $2,400 left, before you buy one towel."
+   ],
+   [
+    "11s",
+    "And nothing is bought yet. Still to buy: a bed, linens, products, insurance and a license. Each price is still blank."
+   ],
+   [
+    "15s",
+    "And rent comes again. $2,400 won’t cover two more months. Next month’s rent takes thirteen blocks. The month after is two blocks short."
+   ],
+   [
+    "18s",
+    "The sound stops. What happens if nobody books the first month? Keep reading."
+   ]
+  ]
+ }
 }

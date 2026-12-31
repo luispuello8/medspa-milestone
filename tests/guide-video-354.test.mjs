@@ -56,43 +56,46 @@ test('an unknown film, or the same film twice, is a problem', () => {
   assert.match(body(':::video f\n:::\n\n:::video f\n:::', { f: FILM }).problems.join(' '), /used twice/);
 });
 
-test('the rent film sits at the end of the math section, once', () => {
+test('the rent film sits right under the short answer, once', () => {
   const md = read('content/guides/' + SLUG + '.md');
   assert.equal(md.split(':::video ').length - 1, 1);
   const i = md.indexOf(':::video film-004');
-  assert.ok(md.indexOf('## The math, one step at a time') < i && i < md.indexOf('## Find your rent on this table'));
-  assert.ok(md.indexOf(':::ember') < i, 'after the note that closes the section');
+  assert.ok(md.indexOf(':::answer') < i && i < md.indexOf('## The math, one step at a time'));
 });
 
-test('an approved film is on the website with its search data, and nothing says review', async () => {
-  const live = await page(SITE);
+test('the website shows a film with its search data only once Luis approved it, and never says review', async () => {
+  const live = await page(SITE), film4 = VIDEOS['film-004'];
   assert.equal(live.status, 200);
-  assert.equal(VIDEOS['film-004'].status, 'approved');
-  assert.deepEqual(VIDEOS['film-004'].approval, { by: 'Luis', date: '2026-12-30' });
+  if (film4.status !== 'approved') {
+    assert.doesNotMatch(live.html, /<figure class="g-video|VideoObject|Review cut|g-video-review/);
+    assert.ok(live.html.includes('17 facials a month'), 'the guide reads whole without it');
+    return;
+  }
+  assert.equal(film4.approval.by, 'Luis');
   assert.equal(live.html.split('<figure class="g-video').length - 1, 1);
   assert.doesNotMatch(live.html, /Review cut|g-video-review|is-review/);
   const graphs = [...live.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(x => JSON.parse(x[1])['@graph'] || []);
   const film = graphs.find(n => n['@type'] === 'VideoObject');
   assert.ok(film, 'the film is described for search');
   assert.equal(film.contentUrl, SITE + '/' + VIDEOS['film-004'].file);
-  assert.equal(film.duration, 'PT20S');
-  assert.match(film.uploadDate, /^2026-12-30T/);
+  assert.equal(film.duration, 'PT22S');
+  assert.ok(film.uploadDate.startsWith(film4.published + 'T'));
   assert.ok(film.thumbnailUrl[0].startsWith(SITE + '/images/guides/video/'));
 });
 
-/* Build 359: guide 013 carries a film too. It is a review cut, built to the master blog standard, and stays off the website until Luis approves it. */
-test('eleven guides carry a film, one each, and each film names its own guide; ten are approved', () => {
+/* Build 361: guides 001 to 013 each carry a new film, made to the master blog standard. A new cut starts in review: the yes Luis gave the old cut does not carry over. */
+test('thirteen guides carry a film, one each, and each film names its own guide', () => {
   const withFilm = GUIDES.articles.filter(a => (a.films || []).length);
-  assert.deepEqual(withFilm.map(a => a.number).sort((x, y) => x - y), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13]);
-  assert.deepEqual(withFilm.filter(a => a.films[0].status !== 'approved').map(a => a.number), [13]);
+  assert.deepEqual(withFilm.map(a => a.number).sort((x, y) => x - y), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
+  for (const v of Object.values(VIDEOS)) assert.equal(!!v.approval, v.status === 'approved', 'a cut in review carries no approval');
   for (const a of withFilm) { assert.equal(a.films.length, 1); assert.equal(VIDEOS[a.films[0].id].guide, a.slug); }
 });
 
-/* Build 356: Luis confirmed on 2026-12-30 that Ruby is okay with being shown. These five were held until then. The word is kept with each film. */
+/* Build 356: Luis confirmed on 2026-12-30 that Ruby is okay with being shown. The word is kept with each film that shows her. The two family stories, 003 and 011, are filmed with Luis only. */
 test('a film that shows Ruby carries the word that she is okay with it', () => {
-  for (const slug of ['esthetician-suite-rental-questions', 'why-i-built-medspa-milestone', 'cost-to-leave-salon-suite-lease-early', 'circadia-vs-face-reality', 'llc-ein-bank-account-which-comes-first']) {
+  for (const slug of ['esthetician-suite-rental-questions', 'how-many-facials-to-cover-suite-rent', 'cost-to-leave-salon-suite-lease-early', 'circadia-vs-face-reality', 'llc-ein-bank-account-which-comes-first', 'open-your-suite-while-working-9-to-5']) {
     const film = Object.values(VIDEOS).find(v => v.guide === slug);
-    assert.ok(film, slug); assert.equal(film.status, 'approved');
+    assert.ok(film, slug);
     assert.match(film.consent, /^Ruby appears in this film\. Luis confirmed on \d{4}-\d\d-\d\d that she is okay with it\.$/);
     assert.ok(existsSync(at('public/videos/guides/' + slug + '.mp4')), slug);
     assert.equal(read('content/guides/' + slug + '.md').split(':::video').length - 1, 1, slug);

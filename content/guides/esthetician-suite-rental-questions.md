@@ -28,7 +28,7 @@
   "author": "luis-puello",
   "reviewer": null,
   "publishAt": "2026-12-14T15:45:00-05:00",
-  "updated": null,
+  "updated": "2026-12-30",
   "sourcesChecked": "2026-12-10",
   "approval": { "by": "Luis Puello", "date": "2026-12-14" },
   "heroImage": null,
@@ -68,6 +68,11 @@
 Before renting an esthetician suite, confirm what your rent includes, which services you're allowed to offer there, what equipment you'll need to buy and how much cash you need to move in.
 
 A cheaper suite isn't always cheaper to open. [Jump to the 15 questions](#the-15-questions) or [compare two suites with your own numbers](#compare-your-own-suites).
+
+At a showing right now? [Open the tour checklist](#your-suite-tour-checklist).
+:::
+
+:::video film-001
 :::
 
 ## Why I care about this
@@ -113,6 +118,9 @@ You might be comfortable with the monthly rent and still be surprised by how muc
 This is where things start getting interesting. Does the suite include a treatment bed? A stool? Storage? A trolley? A towel warmer?
 
 Don't assume everything you saw during the tour comes with the room. Ask for a written list of what's included, what belongs to the landlord and what you'll need to buy yourself. Every item already provided is one less thing to buy.
+
+:::figure suite-tour-drawer
+:::
 
 ### 4. Is there a sink, and does it meet my requirements?
 
@@ -223,9 +231,6 @@ Here's what I'm getting at. If you only have a certain amount of money to open, 
 
 Or maybe you have enough to furnish the cheaper room and benefit from lower rent over time. There isn't one right answer for everyone. That's why your numbers matter.
 
-:::video film-001
-:::
-
 ## Compare your own suites
 
 Forget my example for a second. What are the real numbers from the rooms you've been looking at? What does each landlord provide? What do you already own?
@@ -276,3 +281,16 @@ And do you still have enough money to get everything done before opening day?
 That's why I'm building Medspa Milestone. I'm not here to tell you which suite to choose, which skincare line to carry or which machine to buy. I want you to make those decisions knowing what they mean for your business.
 
 Your dream of opening your own practice is achievable. I just want you to get there without the expensive mistakes that could have been avoided.
+
+## Tonight
+
+Pick one room you'd like to see. Send the landlord one question: "What does the rent include?"
+
+Now you'll walk in with one answer already in your hand.
+
+:::next Where are you right now?
+I'm still doing the math. | guide:how-many-facials-to-cover-suite-rent | See how many facials cover the rent
+I'm worried about getting stuck. | guide:cost-to-leave-salon-suite-lease-early | See what leaving early can cost
+I only have a few thousand saved. | guide:can-you-open-a-facial-suite-with-5000 | See where $5,000 goes first
+I'm not ready for a room. | guide:start-before-you-have-a-suite | Start without one
+:::

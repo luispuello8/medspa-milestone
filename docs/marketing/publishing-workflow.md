@@ -134,6 +134,7 @@ Blocks open with `:::name` and close with `:::` on its own line:
 | `rent-cover` | Counts the visits that cover the suite rent, then rent and other bills (Build 290) | `rent \| 300`, `unit \| week` or `month`, `price \| 95`, `product \| 12`, `bills \| 250` |
 | `lease-exit` | Shows what leaving a lease early could cost, with a new renter and without one (Build 290) | `rent \| 1300`, `months \| 8`, `refill \| 2`, `fee \| 500`, `setup \| 600` |
 | `left-over` | Shows what is left of her savings after the deposit and the first month of rent, then lets her take one more cost out of it (Build 359) | `savings \| 5000`, `deposit \| 1300`, `rent \| 1300` |
+| `my-line` | A small exercise in words, no money (Build 361). Either a sentence she finishes, or one tap that gives her one step. Ends with what she has now | `title \| question \| sub-line`, then `field \| label \| example` with `line \| a sentence with {1}`, or `pick \| what she says \| what to do`, and `done \| what she has now` |
 
 A new demo, for example "click a vision, build a menu, see the money" for a skincare comparison, is built by Claude from the app's engine and added to this list. Ask for it in the draft's notes.
 

@@ -15,7 +15,11 @@
    left-over      what is left of her savings after the deposit and the first month's rent, then after one more cost she names (Build 359).
                   MMGuideDemos.cover in public/guides.js.
    lease-exit     what leaving a lease early could cost, with a new renter and without one (Build 290).
-                  MMGuideDemos.exit in public/guides.js. */
+                  MMGuideDemos.exit in public/guides.js.
+   my-line        a small exercise in words, no money (Build 361). "title | question | sub-line", then either
+                  "field | label | example" lines with "line | a sentence with {1} {2} {3}" that fills in as she types,
+                  or "pick | what she says | what to do" lines, one tap each. "done | what she has now" closes it.
+                  Her words stay in the page: they are never read by the tracking, saved or sent. */
 import { esc } from './guides-core.mjs';
 
 export const SUITE_TOUR = [
@@ -25,13 +29,16 @@ export const SUITE_TOUR = [
   { id: 'sink', subject: 'Sink installation for the hydro facial machine', choices: ['Already installed', 'Landlord pays to install', 'I pay to install', 'Need to confirm'] }
 ];
 
-const usd = n => '$' + Math.round(n).toLocaleString('en-US');
-export const cash = (s, months) => s.deposit + s.equipment + s.rent * months;
+/* Money is kept in whole cents, and cents show when there are any (Build 361): a screen that says $1,300 while the sum is
+   $1,299.60 would argue with its own answer. */
+export const cents = n => Math.round(n * 100) / 100 || 0;
+export const usd = n => { const c = cents(n); return '$' + c.toLocaleString('en-US', Number.isInteger(c) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+export const cash = (s, months) => cents(s.deposit + s.equipment + s.rent * months);
 /* One shelf for two facials: each bottle she ticks for a facial is bought once, however many facials use it. */
 export const basket = items => {
-  const sum = f => items.reduce((n, i) => n + (f(i) ? i.price : 0), 0);
+  const sum = f => cents(items.reduce((n, i) => n + (f(i) ? i.price : 0), 0));
   const a = sum(i => i.a), b = sum(i => i.b), order = sum(i => i.a || i.b);
-  return { a, b, order, twice: a + b - order };
+  return { a, b, order, twice: cents(a + b - order) };
 };
 export const basketLine = (r, budget) => (r.order > budget ? 'This order is ' + usd(r.order - budget) + ' over your ' + usd(budget) + '.' : 'You keep ' + usd(budget - r.order) + ' of your ' + usd(budget) + '.') +
   (r.twice ? ' Sharing bottles keeps ' + usd(r.twice) + ' from being counted twice.' : ' No bottle is shared yet.');
@@ -45,18 +52,20 @@ export const cover = s => {
 export const coverLine = r => r.rent === null ? 'This price does not cover the product and the card fee yet.' :
   'Each visit leaves $' + r.left.toFixed(2) + ' after product and the card fee. Rent takes about ' + Math.max(r.rent ? 1 : 0, Math.round(r.rent * 12 / 52)) + ' a week.';
 /* Leaving early. With a new renter: rent until they start, plus the exit fee. Without one: rent for every month left. */
-export const exit = s => ({ found: s.rent * Math.min(s.refill, s.months) + s.fee + s.setup, empty: s.rent * s.months + s.setup });
+export const exit = s => ({ found: cents(s.rent * Math.min(s.refill, s.months) + s.fee + s.setup), empty: cents(s.rent * s.months + s.setup) });
 export const exitLine = r => r.empty > r.found ? 'In this example, a new renter takes ' + usd(r.empty - r.found) + ' off the cost.' : 'In this example, a new renter does not lower the cost. Look at the exit fee.';
 /* What is left of her savings after the deposit and the first month's rent, then after one more cost she types.
    The months are whole months of the same rent. Nothing here is a price of ours: every number is hers or the guide's example. */
 export const signed = n => (n < 0 ? '-' : '') + usd(Math.abs(n));
 export const leftOver = s => {
-  const left = s.savings - s.deposit - s.rent, rest = left - (s.cost || 0), months = s.rent > 0 && rest > 0 ? Math.floor(rest / s.rent + 1e-9) : 0;
-  return { left, rest, months, spare: rest > 0 ? rest - months * (s.rent > 0 ? s.rent : 0) : 0 };
+  const left = cents(s.savings - s.deposit - s.rent), rest = cents(left - (s.cost || 0)), months = s.rent > 0 && rest > 0 ? Math.floor(rest / s.rent + 1e-9) : 0;
+  return { left, rest, months, spare: rest > 0 ? cents(rest - months * (s.rent > 0 ? s.rent : 0)) : 0 };
 };
 export const leftOverLine = (r, s) => r.rest < 0 ? 'You would be ' + usd(-r.rest) + ' short.' : !(s.rent > 0) ? 'You would have ' + usd(r.rest) + ' left.' :
   r.months === 0 ? usd(r.rest) + ' is less than one more month of rent.' :
   usd(r.rest) + ' is ' + r.months + ' more ' + (r.months === 1 ? 'month' : 'months') + ' of rent' + (r.spare > 0 ? ', with ' + usd(r.spare) + ' over.' : '.');
+/* What she knows now (Build 361): one line at the end of an exercise, shown once she has used it. */
+const done = text => '<p class="g-done" data-done role="status" hidden>' + esc(text) + '</p>';
 const lines = inner => String(inner || '').split('\n').map(l => l.split('|').map(x => x.trim())).filter(r => r[0]);
 
 function frame(id, title, sub, inner, note, label = 'Try it · from the Medspa Milestone app') {
@@ -69,6 +78,13 @@ const box = (key, label, v, plain) => '<label class="g-field"><span>' + label + 
 const setup = inner => { const rows = lines(inner); return k => (rows.find(r => r[0] === k) || [])[1]; };
 
 export const demos = {
+  'my-line': inner => {
+    const rows = lines(inner), all = k => rows.filter(r => r[0] === k), title = all('title')[0] || [], line = (all('line')[0] || [])[1] || '', end = (all('done')[0] || [])[1] || '';
+    const fields = all('field').map((r, i) => '<label class="g-field g-field-name"><span>' + esc(r[1]) + '</span><input type="text" autocomplete="off" maxlength="80" data-word="' + (i + 1) + '" placeholder="' + esc(r[2] || '') + '"></label>').join('');
+    const picks = all('pick').map((r, i) => '<li><button type="button" data-pick="' + i + '" aria-pressed="false">' + esc(r[1]) + '</button><p class="g-pick-say" data-pick-say="' + i + '" hidden>' + esc(r[2]) + '</p></li>').join('');
+    return frame('my-line', title[1] || '', title[2] || '', (fields ? '<div class="g-calc">' + fields + '</div>' : '') + (picks ? '<ul class="g-picks">' + picks + '</ul>' : '') +
+      (line ? '<p class="g-verdict" data-line="' + esc(line) + '" aria-live="polite" hidden></p>' : '') + done(end), fields ? 'Nothing you type is saved or sent. Copy it into your notes to keep it.' : 'Nothing you tap is saved or sent.', 'Try it · free, no sign-up');
+  },
   'rent-cover': inner => {
     const get = setup(inner), s = { rent: +get('rent') || 0, unit: get('unit') === 'month' ? 'month' : 'week', price: +get('price') || 0, product: +get('product') || 0, bills: +get('bills') || 0 }, r = cover(s);
     return frame('rent-cover', 'How many visits cover your rent?', 'Put in your own numbers.',
@@ -76,7 +92,7 @@ export const demos = {
       '<div class="g-unit" role="group" aria-label="Rent is paid">' + ['week', 'month'].map(u => '<button type="button" data-unit="' + u + '" aria-pressed="' + (u === s.unit) + '">Every ' + u + '</button>').join('') + '</div>' +
       box('price', 'Price of one facial', s.price) + box('product', 'Product and supplies per facial', s.product) + box('bills', 'Other bills each month', s.bills) + '</div>' +
       '<div class="g-out" aria-live="polite"><div><span>Visits for rent</span><b data-cover="rent">' + (r.rent === null ? 'None yet' : r.rent) + '</b><small>a month</small></div><div><span>Rent and bills</span><b data-cover="all">' + (r.all === null ? 'None yet' : r.all) + '</b><small>a month</small></div></div>' +
-      '<p class="g-verdict" data-cover-line>' + esc(coverLine(r)) + '</p>',
+      '<p class="g-verdict" data-cover-line>' + esc(coverLine(r)) + '</p>' + done('You now know how many visits pay for your room.'),
       'Example numbers. The card fee is 2.6% + 15¢ a visit. Your own pay, taxes and tips are left out. Nothing you type is saved or sent.', 'Try it · free, no sign-up');
   },
   'lease-exit': inner => {
@@ -85,7 +101,7 @@ export const demos = {
     return frame('lease-exit', 'What could leaving early cost?', 'Put in the numbers from your lease.',
       '<div class="g-calc">' + box('rent', 'Monthly rent', s.rent) + box('months', 'Months left on the lease', s.months, true) + box('refill', 'Months until a new renter starts', s.refill, true) + box('fee', 'Exit fee in the lease', s.fee) + box('setup', 'Setup you would leave behind', s.setup) + '</div>' +
       '<div class="g-out" aria-live="polite"><div><span>A new renter starts</span><b data-exit="found">' + usd(r.found) + '</b></div><div><span>The room stays empty</span><b data-exit="empty">' + usd(r.empty) + '</b></div></div>' +
-      '<p class="g-verdict" data-exit-line>' + esc(exitLine(r)) + '</p>',
+      '<p class="g-verdict" data-exit-line>' + esc(exitLine(r)) + '</p>' + done('You now know what leaving early could cost.'),
       'A rough picture, not what you owe. Your lease and your state decide that. Your deposit may count toward it. Nothing you type is saved or sent.', 'Try it · free, no sign-up');
   },
   'left-over': inner => {
@@ -96,7 +112,7 @@ export const demos = {
       '<div class="g-calc"><p class="g-calc-q">What still has to come out of that money?</p>' +
       '<label class="g-field g-field-name"><span>One cost you have not counted yet</span><input type="text" autocomplete="off" maxlength="40" data-cost-name placeholder="A treatment bed"></label>' +
       '<label class="g-field"><span>What it costs</span><span class="g-money"><span aria-hidden="true">$</span><input type="text" inputmode="decimal" autocomplete="off" data-num="cost" value="" placeholder="0" aria-label="What it costs, in dollars"></span></label></div>' +
-      '<p class="g-verdict" data-left-line>' + esc(leftOverLine(r, s)) + '</p>',
+      '<p class="g-verdict" data-left-line>' + esc(leftOverLine(r, s)) + '</p>' + done('You now know how much money you’ll have left after getting the keys.'),
       'Example numbers. Ask your suite for its real rent and deposit. Nothing you type is saved or sent.', 'Try it · free, no sign-up');
   },
   'app-steps': (inner, ctx) => {
@@ -122,7 +138,7 @@ export const demos = {
       '<label class="g-field g-budget"><span>My skincare budget</span><span class="g-money"><span aria-hidden="true">$</span><input type="text" inputmode="numeric" autocomplete="off" data-budget value="' + budget.toLocaleString('en-US') + '" aria-label="Skincare budget in dollars"></span></label>' +
       '<ul class="g-items" data-items>' + items.map(row).join('') + '</ul><button type="button" class="g-add" data-add>+ Add a product</button>' +
       '<div class="g-out" aria-live="polite"><div><span>Bought as two lists</span><b data-two>' + usd(r.a + r.b) + '</b></div><div><span>Bought as one shelf</span><b data-order>' + usd(r.order) + '</b></div></div>' +
-      '<p class="g-verdict" data-basket-line>' + esc(basketLine(r, budget)) + '</p>' +
+      '<p class="g-verdict" data-basket-line>' + esc(basketLine(r, budget)) + '</p>' + done('You now know what your first order could cost.') +
       '<button type="button" class="g-print g-copy" data-copy>Copy my list for my rep</button><p class="g-copied" data-copied role="status"></p>',
       'Example prices, not any brand’s. Shipping, tax and supplies like gloves and towels are left out. Nothing you type is saved or sent.', 'Try it · free, no sign-up');
   },
@@ -143,7 +159,7 @@ export const demos = {
     return frame('suite-compare', 'Two suites. Your numbers.', 'Put in what each landlord told you. See the cash each one takes.',
       '<div class="g-cmp"><div class="g-suites">' + col('A', A) + col('B', B) + '</div>' +
       '<div class="g-months" role="group" aria-label="Compare over">' + [1, 6, 12, 24].map(m => '<button type="button" data-months="' + m + '" aria-pressed="' + (m === months) + '">' + m + (m === 1 ? ' month' : ' months') + '</button>').join('') + '</div>' +
-      '<div class="g-out" aria-live="polite"><div><span>Suite A</span><b data-out="A">' + usd(a) + '</b></div><div><span>Suite B</span><b data-out="B">' + usd(b) + '</b></div></div><p class="g-verdict" data-verdict>' + esc(line) + '</p></div>',
+      '<div class="g-out" aria-live="polite"><div><span>Suite A</span><b data-out="A">' + usd(a) + '</b></div><div><span>Suite B</span><b data-out="B">' + usd(b) + '</b></div></div><p class="g-verdict" data-verdict>' + esc(line) + '</p>' + done('You now know what each room takes to open.') + '</div>',
       'Rent, deposit and setup only. A deposit may come back to you. Other opening costs, rent increases and financing are left out.');
   }
 };

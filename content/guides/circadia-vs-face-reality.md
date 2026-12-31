@@ -28,7 +28,7 @@
   "author": "luis-puello",
   "reviewer": null,
   "publishAt": "2026-12-21T15:50:00-05:00",
-  "updated": "2026-12-23",
+  "updated": "2026-12-30",
   "sourcesChecked": "2026-12-21",
   "approval": { "by": "Luis Puello", "date": "2026-12-21" },
   "heroImage": null,
@@ -119,6 +119,18 @@
 So this is less about which line is better and more about your menu. Is acne the center of your room, or one facial among several? [Compare them side by side](#side-by-side).
 :::
 
+:::video film-007
+:::
+
+## What would a client book with you first?
+
+Picture your first client. She's on your table. What did she come in for?
+
+Write that one service down. Then read the table with only that service in mind. It makes a long table a lot shorter.
+
+:::figure treatment-bed-lamp
+:::
+
 ## Side by side
 
 This is what each brand's own pages said on December 21, 2026. I haven't tested either line, and I'm not ranking how well the products work. This is about what it takes to start.
@@ -150,9 +162,6 @@ note | Before tax and shipping. From each brand's pages, read December 21, 2026.
 With Face Reality, the training isn't refundable, and the discount lasts 30 days after you pass[^fr-training][^fr-offer]. I wrote out [the full cost of Face Reality certification](guide:face-reality-certification-cost), step by step.
 
 With Circadia, a small order is allowed. It just isn't free to ship. [Circadia's letter to professionals](https://circadia.com/pages/love-letter) puts free shipping at $400[^circadia-letter].
-
-:::video film-007
-:::
 
 ## Costs that show up later
 
@@ -235,3 +244,16 @@ Ask for both quotes in writing. Then go down this list.
 :::
 
 You don't have to pick the line everyone else is using. Pick the one your menu needs and your budget can carry.
+
+## Tonight
+
+Finish this sentence: "I want to be the person people come to for ____."
+
+Then send both reps the message above with that one service in it.
+
+:::next What do you need next?
+I'm leaning toward Face Reality. | guide:face-reality-certification-cost | See the full cost first
+I want a small first order. | guide:professional-skincare-lines-no-minimum-order | See six lines with no minimum
+I haven't picked my services. | guide:how-many-services-on-your-first-menu | Pick your first three
+I need to check my rent. | guide:how-many-facials-to-cover-suite-rent | See how many facials cover it
+:::

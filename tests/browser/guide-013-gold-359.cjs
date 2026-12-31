@@ -45,7 +45,7 @@ const watchdog = setTimeout(() => { console.log('FAIL the walk took too long'); 
   await page.evaluate(() => { const x = document.querySelector('.g-video video'); x.muted = true; return x.play(); });
   await page.waitForFunction(() => document.querySelector('.g-video video').currentTime > 0.4, null, { timeout: 15000 });
   ok(true, 'the film plays');
-  for (const [t, name] of [[4.6, '2 The film - the deposit leaves.png'], [10.3, '3 The film - 2,400 left.png'], [14.5, '4 The film - still to buy.png'], [17.4, '5 The film - rent comes again.png'], [19.6, '6 The film - the last question.png']]) {
+  for (const [t, name] of [[4.6, '2 The film - the deposit leaves.png'], [10.3, '3 The film - 2,400 left.png'], [14.5, '4 The film - still to buy.png'], [17.4, '5 The film - rent comes again.png'], [21, '6 The film - the last question.png']]) {
     await page.evaluate(x => new Promise(r => { const el = document.querySelector('.g-video video'); el.pause(); el.addEventListener('seeked', () => r(), { once: true }); el.currentTime = x; }), t);
     await page.waitForTimeout(150);
     if (shots) { await page.evaluate(() => { const r = document.querySelector('.g-video').getBoundingClientRect(); window.scrollBy(0, r.top - 12); }); await page.screenshot({ path: path.join(shots, name) }); }
@@ -71,6 +71,12 @@ const watchdog = setTimeout(() => { console.log('FAIL the walk took too long'); 
   await demo.locator('[data-num="cost"]').fill('600');
   await demo.locator('[data-num="cost"]').press('Tab');
   ok((await demo.locator('[data-left-line]').innerText()) === '$1,800 is 1 more month of rent, with $500 over.', 'one cost of her own comes out of what is left');
+  ok((await demo.locator('[data-done]:visible').innerText()) === 'You now know how much money you’ll have left after getting the keys.', 'and she is told what she knows now');
+  await demo.locator('[data-num="cost"]').fill('');
+  await demo.locator('[data-num="savings"]').fill('3899.60');
+  await demo.locator('[data-num="savings"]').press('Tab');
+  ok((await demo.locator('[data-left="left"]').innerText()) === '$1,299.60' && (await demo.locator('[data-left-line]').innerText()) === '$1,299.60 is less than one more month of rent.', 'cents show, so the number and the answer agree');
+  await demo.locator('[data-num="cost"]').fill('600');
   await demo.locator('[data-num="savings"]').fill('3000');
   await demo.locator('[data-num="savings"]').press('Tab');
   ok((await demo.locator('[data-left="left"]').innerText()) === '$400' && (await demo.locator('[data-left-line]').innerText()) === 'You would be $200 short.', 'with less saved, it says how short she would be');

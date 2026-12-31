@@ -28,13 +28,13 @@
   "author": "luis-puello",
   "reviewer": null,
   "publishAt": "2026-12-21T15:45:00-05:00",
-  "updated": "2026-12-23",
+  "updated": "2026-12-30",
   "sourcesChecked": "2026-12-21",
   "approval": { "by": "Luis Puello", "date": "2026-12-21" },
   "heroImage": null,
   "socialImage": null,
   "cardImage": null,
-  "demo": null,
+  "demo": "my-line",
   "ask": "Do you plan to treat acne in your first year?",
   "cta": { "src": "guide-face-reality-cost", "line": "You know what the training costs. What about the rest of opening?" },
   "related": ["professional-skincare-lines-no-minimum-order"],
@@ -91,6 +91,9 @@ After you pass, you get **$800 off one order of $1,200 or more** for 30 days. Pl
 [See the math](#what-you-really-pay).
 :::
 
+:::video film-006
+:::
+
 ## What the $800 buys
 
 I read [Face Reality's training page](https://facerealityskincare.com/pages/certification-training) on December 21, 2026. Here's what it lists[^fr-training].
@@ -101,6 +104,9 @@ I read [Face Reality's training page](https://facerealityskincare.com/pages/cert
 - **Ongoing access** to the videos and study materials after you buy.
 
 You pass each quiz before you move to the next module. You can take a quiz as many times as you need[^fr-training]. The page doesn't list a fee for trying again.
+
+:::figure desk-at-night
+:::
 
 :::ember
 The training is non-refundable and non-transferable[^fr-training]. Be sure before you pay. You can't hand it to someone else later.
@@ -127,9 +133,6 @@ Three things to know about that code[^fr-offer].
 - **It has a clock.** You get 30 days from the day you pass.
 - **It covers most professional products, not all.** Ask which ones are left out before you build your order.
 
-:::video film-006
-:::
-
 ## If you miss the 30 days
 
 Then the training cost you the full $800, and you still have no product.
@@ -151,6 +154,14 @@ So you can study now and pass when you're ready. I'd want three things in place 
 - The $400, plus tax and shipping.
 - The four documents below.
 - A plan for who you'll use the products on.
+
+:::demo my-line
+title | Are you ready for the 30 days? | Tap the one that sounds like you.
+pick | I could place the order now. | Good. Have your four documents ready before you pass the last quiz.
+pick | I could in a month or two. | You can study now and pass later. The 30 days start when you pass.
+pick | I don't know yet. | Start with one number: $400, plus tax and shipping. When you have it set aside, the clock can start.
+done | You now know when to start your clock.
+:::
 
 ## The paperwork for the discount
 
@@ -218,3 +229,15 @@ Compare it with a line you can start small. I put [six lines with no minimum ord
 Turn the $1,200 into visits. In my [suite rent example](guide:how-many-facials-to-cover-suite-rent), a $95 facial leaves about $80 after product and the card fee. At that rate, $1,200 is about 15 facials.
 
 Can you see those 15 facials on your calendar? If you can, good. If you can't yet, you found out before you paid the first half.
+
+## Tonight
+
+Write down three people who have told you about their breakouts.
+
+That's who your first order is for. If the list is empty, start there, before you pay for the training.
+
+:::next What do you need next?
+I'm comparing lines. | guide:circadia-vs-face-reality | See Circadia and Face Reality side by side
+I want to start smaller. | guide:professional-skincare-lines-no-minimum-order | See six lines with no minimum order
+I'm not sure acne belongs on my menu. | guide:how-many-services-on-your-first-menu | Pick your first three services
+:::

@@ -610,3 +610,16 @@ p{margin:0}
 .g-club-done p{font-size:16px;line-height:1.5;color:#F4E9EC;margin:0}
 .g-club-done:focus{outline:none}
 @media (min-width:700px){.g-club-card{padding:42px 40px 34px}.g-club-card h2{font-size:42px}}
+
+/* Build 361: the closing line of an exercise, and the one-tap exercise in words */
+.g-demo p.g-done{margin-top:12px;padding:12px 14px 12px 40px;border-radius:14px;background:var(--plum);color:#FCF8F3;font-family:var(--serif);font-size:20px;line-height:1.25;position:relative}
+.g-demo p.g-done[hidden]{display:none}
+.g-done::before{content:'';position:absolute;left:17px;top:17px;width:8px;height:13px;border:solid #C6A16B;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.g-verdict[hidden]{display:none}
+.g-picks{list-style:none;margin:6px 0 0;padding:0}
+.g-picks li{margin:8px 0 0}
+.g-picks button{display:block;width:100%;min-height:48px;text-align:left;font:inherit;font-size:16px;font-weight:600;color:var(--ink);background:#fff;border:1px solid #D9CCC2;border-radius:12px;padding:11px 14px;cursor:pointer}
+.g-picks button[aria-pressed="true"]{border-color:var(--plum);box-shadow:inset 0 0 0 1px var(--plum)}
+.g-picks button:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(198,161,107,.55)}
+.g-demo p.g-pick-say{margin:6px 0 2px;font-weight:600;color:var(--sage);background:var(--sage-bg);border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.45}
+.g-demo p.g-pick-say[hidden]{display:none}

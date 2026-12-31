@@ -28,7 +28,7 @@
   "author": "luis-puello",
   "reviewer": null,
   "publishAt": "2026-12-17T18:30:00-05:00",
-  "updated": null,
+  "updated": "2026-12-30",
   "sourcesChecked": "2026-12-15",
   "approval": { "by": "Luis Puello", "date": "2026-12-17" },
   "heroImage": null,
@@ -107,6 +107,11 @@
 Leaving a suite lease early can cost you the rent until someone new takes the room, an exit fee, and whatever you put into the room and can't take with you.
 
 How much depends on three things: what your lease says, what state you're in, and how fast the room fills again. [Try it with your own numbers](#try-your-own-numbers).
+
+[I already signed](#already-signed-start-here) or [I'm still looking](#haven-t-signed-yet-ask-these-first).
+:::
+
+:::video film-005
 :::
 
 ## It cost us around $6,000
@@ -137,12 +142,12 @@ That same sample names a $500 early cancellation fee and asks for 30 days of wri
 
 Paint. Shelves. A sink. Lights. Ask yourself what you could take with you, and what stays on the wall when you go.
 
+:::figure empty-white-room
+:::
+
 ### Your deposit
 
 Your deposit may go toward what you owe. Find out what has to happen for you to get it back, and how long that takes.
-
-:::video film-005
-:::
 
 ## Your state can change the answer
 
@@ -238,3 +243,15 @@ Asking how to leave doesn't mean you think you'll fail. It means you're taking c
 If you're still touring rooms, take these [15 questions](guide:esthetician-suite-rental-questions) with you. And before you say yes, see [how many facials cover the rent](guide:how-many-facials-to-cover-suite-rent).
 
 I'd rather you find out now, while it's still just a question.
+
+## Tonight
+
+Have a lease? Find the part about leaving and take a picture of it. Now you can read it slowly, or show it to someone.
+
+No lease yet? Save the question list above on your phone.
+
+:::next Where are you right now?
+I'm still touring rooms. | guide:esthetician-suite-rental-questions | Take these 15 questions with you
+I want to know if I can carry the rent. | guide:how-many-facials-to-cover-suite-rent | See how many facials cover it
+I'd rather wait on a room. | guide:start-before-you-have-a-suite | Start without a suite
+:::

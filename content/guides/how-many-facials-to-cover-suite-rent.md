@@ -28,7 +28,7 @@
   "author": "luis-puello",
   "reviewer": null,
   "publishAt": "2026-12-17T18:15:00-05:00",
-  "updated": null,
+  "updated": "2026-12-30",
   "sourcesChecked": "2026-12-15",
   "approval": { "by": "Luis Puello", "date": "2026-12-17" },
   "heroImage": null,
@@ -69,6 +69,9 @@ If your suite is $300 a week and you charge $95 for a facial, it takes about **1
 Your number depends on your rent, your price and what each facial costs you. [Try it with your own numbers](#try-your-own-numbers).
 :::
 
+:::video film-004
+:::
+
 ## The math, one step at a time
 
 You don't get to keep the whole $95. Some of it is gone before you pay any rent.
@@ -84,9 +87,6 @@ The card fee comes from [Square's price page](https://squareup.com/us/en/pricing
 
 :::ember
 Rent by the week? Don't multiply by 4. A year has 52 weeks, so $300 a week is $1,300 a month, not $1,200.
-:::
-
-:::video film-004
 :::
 
 ## Find your rent on this table
@@ -129,6 +129,17 @@ note | Same example: $95 a facial, with $80.38 left after product and the card f
 
 Ten a week might feel fine. It might feel like a lot if you still work another job. It's better to know that now than after you sign.
 
+## Do you have that many spots?
+
+Say you keep your job and see two clients every Saturday. Four Saturdays is 8 facials.
+
+That's 9 short of the 17 that cover this rent.
+
+It doesn't mean no. It means this room needs more hours than you have to give right now. You can look for a part-time room, add an evening, or keep building [around your 9 to 5](guide:open-your-suite-while-working-9-to-5) while your list grows.
+
+:::figure suite-door-open
+:::
+
 :::app app-money-price-per-visit #numbers
 title | What does one more visit a week do?
 That's one facial at one price. You'll probably have a few services, and each one leaves you something different. In Medspa Milestone you slide your visits up and down and watch your month change.
@@ -153,3 +164,16 @@ Ask what the rent includes. Electricity, internet and laundry can change your nu
 Ask about the ending too. I know [what it can cost to leave a lease early](guide:cost-to-leave-salon-suite-lease-early), because we paid it.
 
 Then run your number again. If it feels like something you can do, that's a good sign. If it doesn't, you found out before you signed anything.
+
+## Tonight
+
+Open next month on your calendar. Count the spots you could really give to clients.
+
+Write that number next to your facials number. Now you know how far apart they are.
+
+:::next How did your number look?
+It fits my calendar. | guide:esthetician-suite-rental-questions | Take these 15 questions on your tour
+It's more than I can book. | guide:open-your-suite-while-working-9-to-5 | See how to build around your job
+I need to spend less on product. | guide:professional-skincare-lines-no-minimum-order | See lines you can start small
+I'm worried about signing. | guide:cost-to-leave-salon-suite-lease-early | See what leaving early can cost
+:::

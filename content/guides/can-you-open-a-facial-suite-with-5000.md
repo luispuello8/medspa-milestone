@@ -28,7 +28,7 @@
   "author": "luis-puello",
   "reviewer": null,
   "publishAt": "2026-12-30T10:22:00-05:00",
-  "updated": null,
+  "updated": "2026-12-30",
   "sourcesChecked": "2026-12-30",
   "approval": { "by": "Luis Puello", "date": "2026-12-30" },
   "heroImage": null,
@@ -189,4 +189,4 @@ I already signed. | guide:cost-to-leave-salon-suite-lease-early | See what leavi
 I'm keeping my job. | guide:open-your-suite-while-working-9-to-5 | See what fits around a 9 to 5
 :::
 
-Want to talk through your number? [Book a free 15-minute call with me](/luis). Bring one question.
+Not sure what comes first for you? [Book a free 15-minute call with me](/luis). We'll talk about your goals, what's in your way, and whether we're a good fit.

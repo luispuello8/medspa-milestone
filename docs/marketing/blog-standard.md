@@ -2,7 +2,7 @@
 
 Written for everyone who makes a Medspa Milestone guide: ChatGPT (research, words, films), Claude (the blog system, checks, publishing) and Luis (approves every guide).
 
-Luis made this the permanent standard for every future guide on 2026-12-30. It holds two things in one place: the rules we already keep, and the new production standard for films and the reading experience. Guide 013 is built to it first, as the gold standard. The other guides follow one at a time, after Luis has seen 013 on a phone.
+Luis made this the permanent standard for every future guide on 2026-12-30. It holds two things in one place: the rules we already keep, and the new production standard for films and the reading experience. Guide 013 was built to it first, as the gold standard. On 2026-12-30 Luis reviewed 013 and asked for guides 001 to 012 to be brought up to it too (Build 361).
 
 How a guide file is written and scheduled is in [publishing-workflow.md](publishing-workflow.md). This page is what a guide has to be.
 
@@ -45,9 +45,10 @@ If a part of a guide does not help with that, it comes out.
 4. A section with the exact heading `## Common questions` (stories may skip it).
 5. One question from Luis at the end ("Luis asks"), 90 letters at most.
 6. The Future Founders Club invitation under the question box.
-7. The free 15-minute call, described as a talk about goals and fit.
+7. The free 15-minute call. It is about her goals, what is in her way, and whether we are a good fit. It is never described as a session on her numbers.
 8. One task she can do tonight, written for this guide. Not the same closing line on every guide.
 9. A share picture, made by `npm run guides:cards`.
+10. A clear takeaway at the end of every exercise, in one line: what she knows now that she did not know before. Guide 013: "You now know how much money you'll have left after getting the keys."
 
 **Free things.** An exercise inside an article works with no account. A free download (a PDF, a kit) asks for an email first.
 
@@ -57,7 +58,7 @@ If a part of a guide does not help with that, it comes out.
 - A guide is live only when its status is `approved`, Luis's approval is recorded and its time has passed. Only Claude sets `approved`, after Luis says yes.
 - Everything goes to the test site first. The website changes only on Luis's word, each time.
 - Once Luis approves a guide it goes up right away, unless Luis gives a time.
-- No thin or repeated guide to fill a day. A skipped day is fine. We are building a library worth coming back to.
+- **The pace: up to two guides a day.** This is the target from now on, not only until January 2. Quality comes first: a guide goes up when it passes the list in part 5 and Luis has said yes. An empty slot is fine. A thin or repeated guide to fill one is not. We are building a library worth coming back to.
 - Never put a test site link in a social bio or an ad.
 
 ## 2. The film in every guide
@@ -84,7 +85,7 @@ Every film teaches one thing with pictures in 20 to 30 seconds.
 | 3 to 7 seconds | Show the problem |
 | 7 to 15 seconds | Show the lesson with pictures |
 | 15 to 18 seconds | Show what it leads to |
-| 18 to 20 seconds | Ask the question that leads to the next decision |
+| 18 to 22 seconds | Ask the question that leads to the next decision, and leave time to read it |
 
 **The benchmark: guide 013, "Why I Wouldn't Open a Facial Suite With $5,000".**
 1. Show $5,000 in savings.
@@ -95,6 +96,8 @@ Every film teaches one thing with pictures in 20 to 30 seconds.
 6. It ends with "What happens if nobody books the first month?"
 
 Realistic sound all the way through, then silence under the final question.
+
+**Big enough to read on a phone.** The film is 720 wide and a phone shows it at about half that. So nothing she needs to read is smaller than 28, prices are 40 or more, and small labels are never under 22. Look at it at 375 pixels wide before anyone else does.
 
 **Film rules that stay.**
 - Every number in a film comes from its article: its prices, or a sum worked from them on screen. No new prices in a film.
@@ -108,7 +111,7 @@ Realistic sound all the way through, then silence under the final question.
 | The standard | How a guide does it |
 | --- | --- |
 | Relevant editorial photography | Real photos from our own footage through the media pipeline. No stock faces, no replacement art without asking. |
-| Interactive examples and small exercises | One of the demos, or a small exercise she fills in on her own device. Ask Claude for a new one. |
+| Interactive examples and small exercises | One of the demos, or `:::demo my-line`: a sentence she finishes, or one tap that gives her one step. Her words stay on her device. Every number exercise shows cents when there are cents, so the number and the answer under it always agree. |
 | Personal ideas for what to read next | She taps where she is right now and gets one guide for that. No account, nothing saved about her. |
 | Stronger emotional storytelling | Luis's real moments, in Luis's own words, checked by Luis. Ruby's parts checked by Ruby. |
 | A natural tie to the app | One app card where the article reaches the thing the app does. Never a feature that is not live. |
@@ -136,6 +139,6 @@ Plum, cream, champagne gold and rose. Cormorant Garamond for titles, Plus Jakart
 
 ## 6. Order of work
 
-1. Guide 013 first. Luis sees the working phone preview and the finished film.
-2. Only then the other guides, one at a time, so we can tell which change helped.
-3. Every new guide starts at this standard.
+1. Guide 013 came first (Builds 359 and 360).
+2. Guides 001 to 012 followed in Build 361, on Luis's word.
+3. Every new guide starts at this standard. The film kit draws a film from a short script: the words, the numbers and the clips.

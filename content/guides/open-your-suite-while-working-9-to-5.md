@@ -28,15 +28,15 @@
   "author": "luis-puello",
   "reviewer": null,
   "publishAt": "2026-12-30T10:21:00-05:00",
-  "updated": null,
+  "updated": "2026-12-30",
   "sourcesChecked": "2026-12-30",
   "approval": { "by": "Luis Puello", "date": "2026-12-30" },
   "heroImage": null,
   "socialImage": null,
   "cardImage": null,
-  "demo": null,
+  "demo": "my-line",
   "ask": "How many hours a week can you really give this?",
-  "cta": { "src": "guide-working-9-to-5", "line": "You don't have to open today. You can do something for it today." },
+  "cta": { "src": "guide-working-9-to-5", "line": "One block a week. Know what goes in it." },
   "related": ["can-you-open-a-facial-suite-with-5000", "start-before-you-have-a-suite"],
   "previousSlugs": [],
   "sources": [
@@ -84,7 +84,10 @@
 }
 ---
 :::answer
-You can open your suite and keep your 9 to 5. Pick one block of time each week and do one step in it. Sign the lease last, because rent starts the day you sign.
+You can open your suite and keep your 9 to 5. Pick one block of time each week and do one step in it. Save the lease for last, once you know the day your rent starts.
+:::
+
+:::video film-012
 :::
 
 ## You don't have to quit first
@@ -127,11 +130,22 @@ These need you in the room.
 Save your days off for the steps that need you there. The rest fits in your phone and one quiet hour.
 :::
 
+:::figure suite-hallway
+:::
+
 ## One block a week
 
 Pick one block of time. Same day, same hour, every week. Tuesday at 8 p.m. Sunday at 7 a.m. Whatever your home allows.
 
 Do one step in each block. Not five.
+
+:::demo my-line
+title | What time do you have this week? | Tap one. Get one step.
+pick | 15 minutes at lunch | Call one suite. Ask what the rent includes.
+pick | One free evening | Write down who you'd like to help, and three services.
+pick | A day off | Tour two rooms on the same day.
+done | You now know what goes in your block.
+:::
 
 Tell the people at home. "This is my business time." Then keep it, the way you'd keep a shift at work.
 
@@ -150,7 +164,7 @@ button | See how the app works
 5. Your room: call, tour, compare.
 6. Sign the lease. Last.
 
-Why last? Rent starts when you sign, not when you're ready. Every step you finish before the lease is a step you don't pay rent to do.
+Why last? Rent can start before you're ready to open. Ask each suite which date the agreement says rent begins. Every step you finish before that date is a step you don't pay rent to do.
 
 I helped my wife open twice. At one point, [getting out of a lease](guide:cost-to-leave-salon-suite-lease-early) cost us around $6,000. That's why the lease is the last thing on my list.
 
@@ -178,6 +192,13 @@ One more thing. Read what you signed at work. Some jobs have rules about outside
 
 Open your calendar. Pick one block this week. Name it "My business time."
 
-You don't have to open your business today. But you can do something for it today.
+Then write the one step that goes in it.
 
-Want help picking your first step? [Book a free 15-minute call with me](/luis). Bring one question.
+Wondering if you can really do both? [Book a free 15-minute call with me](/luis). We'll talk about your goals, what's in your way, and whether we're a good fit.
+
+:::next What goes in your next block?
+I haven't picked my services. | guide:how-many-services-on-your-first-menu | Choose your first three
+I'm doing the paperwork. | guide:llc-ein-bank-account-which-comes-first | See which comes first
+I'm calling suites. | guide:esthetician-suite-rental-questions | Take these 15 questions
+I want to know my number. | guide:how-many-facials-to-cover-suite-rent | See how many facials cover the rent
+:::

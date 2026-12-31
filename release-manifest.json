@@ -16,6 +16,32 @@
   },
   "builds": [
     {
+      "build": 361,
+      "date": "2026-12-30",
+      "by": "Claude",
+      "engine": "1.8.63",
+      "guide": "2026-12-14.guide.56",
+      "library": "2026-12-12.library.20",
+      "title": "Every blog post at the new standard",
+      "review": "founder",
+      "whatsNew": [
+        "Posts 001 to 013 each have a new 22-second film, right under the short answer. Bigger words, and four full seconds for the last question.",
+        "Every guide has one real photo of your own, one small exercise that ends with what she knows now, and a list that asks where she is and sends her to the right next post. The two family stories skip the exercise.",
+        "The savings calculator in post 013 now shows cents when there are cents, so the number and the answer always agree.",
+        "The free call is about her goals, what is in her way, and whether you are a good fit. It no longer invites her to bring numbers.",
+        "Post 012 no longer says rent starts the day she signs. It tells her to ask which date the agreement says."
+      ],
+      "known": [
+        "The new films and photos show on the test site only, until you approve them. The website still has the old films.",
+        "Nobody has listened to the sound by ear yet.",
+        "The film in post 011 uses only words you already published and only footage of you. Ruby has not seen it."
+      ],
+      "toTest": [
+        "On your phone, open test.medspamilestone.com/guides and play the films in two or three posts with the sound on.",
+        "In post 013, change a number in the calculator and look for the line about the keys."
+      ]
+    },
+    {
       "build": 360,
       "date": "2026-12-30",
       "by": "Claude",

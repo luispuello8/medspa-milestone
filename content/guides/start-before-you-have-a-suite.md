@@ -28,15 +28,15 @@
   "author": "luis-puello",
   "reviewer": null,
   "publishAt": "2026-12-28T21:00:00-05:00",
-  "updated": null,
+  "updated": "2026-12-30",
   "sourcesChecked": "2026-12-27",
   "approval": { "by": "Luis Puello", "date": "2026-12-27" },
   "heroImage": null,
   "socialImage": null,
   "cardImage": null,
-  "demo": null,
+  "demo": "my-line",
   "ask": "What is one small thing you could do tonight?",
-  "cta": { "src": "guide-before-a-suite", "line": "You don't have to open today. You can do something for it today." },
+  "cta": { "src": "guide-before-a-suite", "line": "You know who you want to help. See what comes next." },
   "related": ["how-many-facials-to-cover-suite-rent", "esthetician-suite-rental-questions"],
   "previousSlugs": [],
   "sources": [
@@ -67,6 +67,9 @@
 You can start your business before you have a suite. Decide who you want to help, pick three services, price one, and talk to real people. None of that needs a lease.
 :::
 
+:::video film-008
+:::
+
 ## The room is not the first step
 
 It's easy to think the business starts when you get the keys. So you wait. You scroll suites you can't rent yet, and nothing moves.
@@ -74,6 +77,9 @@ It's easy to think the business starts when you get the keys. So you wait. You s
 The room is where you work. The business is everything you decide before you walk in. A lot of that you can decide tonight, on your phone, for free.
 
 I helped my wife open twice. There were questions we could have asked earlier. You get to ask them now, while asking is free.
+
+:::figure sweeping-the-basement
+:::
 
 ## Five things you can do with no suite
 
@@ -91,7 +97,13 @@ I helped my wife open twice. There were questions we could have asked earlier. Y
 Write down the exact words people use about their skin. Those words are your first posts.
 :::
 
-:::video film-008
+Try the first one now.
+
+:::demo my-line
+title | Who do you want to help? | Finish the line. One sentence is enough.
+field | I want to help people who | are nervous about their first facial
+line | “I want to help people who {1}.”
+done | You just made your first business decision.
 :::
 
 ## What can wait
@@ -124,6 +136,11 @@ Open the notes on your phone. Finish this: "I want to help people who..."
 
 That's it. You just started.
 
-You don't have to open your business today. But you can do something for it today.
+Not sure this is for you? [Book a free 15-minute call with me](/luis). We'll talk about your goals, what's in your way, and whether we're a good fit.
 
-Want help with your first step? [Book a free 15-minute call with me](/luis). Bring one question.
+:::next What would help you next?
+I need to pick my services. | guide:how-many-services-on-your-first-menu | Choose your first three
+The paperwork scares me. | guide:llc-ein-bank-account-which-comes-first | See the order on one page
+I work full time. | guide:open-your-suite-while-working-9-to-5 | See what fits around a 9 to 5
+I want to see the money. | guide:can-you-open-a-facial-suite-with-5000 | See where $5,000 goes first
+:::

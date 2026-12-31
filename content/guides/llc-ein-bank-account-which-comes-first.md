@@ -28,15 +28,15 @@
   "author": "luis-puello",
   "reviewer": null,
   "publishAt": "2026-12-29T10:15:00-05:00",
-  "updated": null,
+  "updated": "2026-12-30",
   "sourcesChecked": "2026-12-29",
   "approval": { "by": "Luis Puello", "date": "2026-12-29" },
   "heroImage": null,
   "socialImage": null,
   "cardImage": null,
-  "demo": null,
+  "demo": "my-line",
   "ask": "Which step are you on right now?",
-  "cta": { "src": "guide-paperwork-order", "line": "You don't have to open today. You can do something for it today." },
+  "cta": { "src": "guide-paperwork-order", "line": "The paperwork has an order. So does the rest of opening." },
   "related": ["start-before-you-have-a-suite", "esthetician-suite-rental-questions"],
   "previousSlugs": [],
   "sources": [
@@ -107,6 +107,9 @@
 The usual order is: pick your business type, register it with your state if it needs that, get your free EIN from the IRS, then open a business bank account. Each step gives you a paper the next step asks for.
 :::
 
+:::video film-009
+:::
+
 ## The paperwork feels bigger than it is
 
 A lot of people stop right here. LLC. EIN. DBA. It sounds like a test you didn't study for.
@@ -122,7 +125,13 @@ I helped my wife open twice. Here is the order on one page.
 | 3. Get your EIN | IRS.gov | Your tax ID number, free |
 | 4. Open a bank account | Your bank | One place for business money |
 
-:::video film-009
+:::demo my-line
+title | What have you already done? | Tap the last one you finished.
+pick | Nothing yet. | Start with step 1. Write down one question: sole proprietor or LLC?
+pick | I picked my business type. | Step 2. Look at your state's business website and see if your type has to register.
+pick | I registered, or I don't need to. | Step 3. Get your EIN at IRS.gov. It's free.
+pick | I have my EIN. | Step 4. Call your bank and ask for its list of papers.
+done | You now know your next step.
 :::
 
 ## Step 1. Pick what kind of business you are
@@ -134,6 +143,9 @@ The Small Business Administration says you're [automatically a sole proprietorsh
 An LLC is a business you register with your state. The SBA says an LLC protects you from personal liability "in most instances"[^sba-structure].
 
 Which one fits you? That's a question for an accountant or a lawyer who knows your state. The SBA says talking to one can help[^sba-structure]. Write the question down. You don't have to answer it tonight.
+
+:::figure typing-at-night
+:::
 
 ## Step 2. Register with your state, if your type needs it
 
@@ -212,6 +224,10 @@ Under it, write the name of one person you could ask. An accountant, a lawyer or
 
 That's it. You just started the paperwork.
 
-You don't have to open your business today. But you can do something for it today.
+Feeling stuck? [Book a free 15-minute call with me](/luis). We'll talk about your goals, what's in your way, and whether we're a good fit.
 
-Want help with your first step? [Book a free 15-minute call with me](/luis). Bring one question.
+:::next What would help you next?
+I don't know what I'd sell yet. | guide:how-many-services-on-your-first-menu | Pick your first three services
+I'm doing this around a job. | guide:open-your-suite-while-working-9-to-5 | See what fits on a lunch break
+I'm ready to look at rooms. | guide:esthetician-suite-rental-questions | Take these 15 questions with you
+:::
