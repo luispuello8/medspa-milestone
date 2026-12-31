@@ -61,7 +61,9 @@ If a part of a guide does not help with that, it comes out.
 - **The pace: up to two guides a day.** This is the target from now on, not only until January 2. Quality comes first: a guide goes up when it passes the list in part 5 and Luis has said yes. An empty slot is fine. A thin or repeated guide to fill one is not. We are building a library worth coming back to.
 - Never put a test site link in a social bio or an ad.
 
-## 2. The film in every guide
+## 2. The film, when we have one
+
+**A film is optional.** Luis, 2026-12-30: a guide does not need a film. Use one when we have it. A guide never waits for a film, and everything below applies only to guides that have one.
 
 Every film teaches one thing with pictures in 20 to 30 seconds.
 
@@ -127,13 +129,13 @@ Plum, cream, champagne gold and rose. Cormorant Garamond for titles, Plus Jakart
 ## 5. Before a guide goes to Luis
 
 - [ ] The short answer is on the first phone screen.
-- [ ] The film follows the five beats and makes sense with the sound off.
-- [ ] Every number in the film and in the exercise is in the article, with its source or the word "example".
+- [ ] If there is a film, it follows the five beats and makes sense with the sound off.
+- [ ] Every number in the film (if there is one) and in the exercise is in the article, with its source or the word "example".
 - [ ] One exercise works with no account and sends nothing.
 - [ ] One app card, two guide links, two named sources.
 - [ ] "Luis asks", the Club invitation and the 15-minute call are there.
 - [ ] The closing task belongs to this guide.
-- [ ] It was opened on a phone at 375 pixels wide: no sideways scroll, links work, the film plays.
+- [ ] It was opened on a phone at 375 pixels wide: no sideways scroll, links work, and the film plays if there is one.
 - [ ] `npm run guides:check` passes with no errors.
 - [ ] Luis got a phone preview. Nothing is published without Luis's yes.
 
@@ -141,4 +143,4 @@ Plum, cream, champagne gold and rose. Cormorant Garamond for titles, Plus Jakart
 
 1. Guide 013 came first (Builds 359 and 360).
 2. Guides 001 to 012 followed in Build 361, on Luis's word.
-3. Every new guide starts at this standard. The film kit draws a film from a short script: the words, the numbers and the clips.
+3. Every new guide starts at this standard, with or without a film. When there is one, the film kit draws a film from a short script: the words, the numbers and the clips.
