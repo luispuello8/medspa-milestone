@@ -35,6 +35,7 @@ If a part of a guide does not help with that, it comes out.
 - "The Part Nobody Talks About" posts sell nothing. They end with a question, not a button.
 - A Transformation or Sacrifice story is never written from imagination. Luis supplies the real details.
 - A person who can be recognized in a photo or film is held until they said yes.
+- **A picture has to fit the words next to it.** Look at everything in the photo, not only the part you like. A machine in the corner does not belong in a guide about opening without machines. If no photo of ours fits, use none (Luis, 2026-12-31).
 
 **The five kinds of guide.** Every guide names one: Transformation, The Part Nobody Talks About, Real life, How-to, Money. The list is in `content/guides/pillars.json`.
 
@@ -48,7 +49,7 @@ If a part of a guide does not help with that, it comes out.
 7. The free 15-minute call. It is about her goals, what is in her way, and whether we are a good fit. It is never described as a session on her numbers.
 8. One task she can do tonight, written for this guide. Not the same closing line on every guide.
 9. A share picture, made by `npm run guides:cards`.
-10. A clear takeaway at the end of every exercise, in one line: what she knows now that she did not know before. Guide 013: "You now know how much money you'll have left after getting the keys."
+10. A clear takeaway at the end of every exercise, in one line: what she knows now that she did not know before. Guide 013: "You now know how much money you'll have left after getting the keys." From guide 019 on, she can also keep what she made: one Save button that works with no account and sends nothing to us.
 
 **Free things.** An exercise inside an article works with no account. A free download (a PDF, a kit) asks for an email first.
 
@@ -61,7 +62,9 @@ If a part of a guide does not help with that, it comes out.
 - **The pace: up to two guides a day.** This is the target from now on, not only until January 2. Quality comes first: a guide goes up when it passes the list in part 5 and Luis has said yes. An empty slot is fine. A thin or repeated guide to fill one is not. We are building a library worth coming back to.
 - Never put a test site link in a social bio or an ad.
 
-## 2. The film in every guide
+## 2. The film, when we have one
+
+**A film is optional.** Luis, 2026-12-30: a guide does not need a film. Use one when we have it. A guide never waits for a film, and everything below applies only to guides that have one.
 
 Every film teaches one thing with pictures in 20 to 30 seconds.
 
@@ -127,13 +130,13 @@ Plum, cream, champagne gold and rose. Cormorant Garamond for titles, Plus Jakart
 ## 5. Before a guide goes to Luis
 
 - [ ] The short answer is on the first phone screen.
-- [ ] The film follows the five beats and makes sense with the sound off.
-- [ ] Every number in the film and in the exercise is in the article, with its source or the word "example".
+- [ ] If there is a film, it follows the five beats and makes sense with the sound off.
+- [ ] Every number in the film (if there is one) and in the exercise is in the article, with its source or the word "example".
 - [ ] One exercise works with no account and sends nothing.
 - [ ] One app card, two guide links, two named sources.
 - [ ] "Luis asks", the Club invitation and the 15-minute call are there.
 - [ ] The closing task belongs to this guide.
-- [ ] It was opened on a phone at 375 pixels wide: no sideways scroll, links work, the film plays.
+- [ ] It was opened on a phone at 375 pixels wide: no sideways scroll, links work, and the film plays if there is one.
 - [ ] `npm run guides:check` passes with no errors.
 - [ ] Luis got a phone preview. Nothing is published without Luis's yes.
 
@@ -141,4 +144,4 @@ Plum, cream, champagne gold and rose. Cormorant Garamond for titles, Plus Jakart
 
 1. Guide 013 came first (Builds 359 and 360).
 2. Guides 001 to 012 followed in Build 361, on Luis's word.
-3. Every new guide starts at this standard. The film kit draws a film from a short script: the words, the numbers and the clips.
+3. Every new guide starts at this standard, with or without a film. When there is one, the film kit draws a film from a short script: the words, the numbers and the clips.

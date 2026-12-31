@@ -28,7 +28,7 @@ test('there are five kinds, in Luis’s order, and every guide names one of them
   assert.deepEqual(KINDS.map(id => GUIDES.pillars[id].end), ['call', 'question', 'call', 'plan', 'plan']);
   for (const a of GUIDES.articles) assert.ok(GUIDES.pillars[a.pillar], a.slug + ' names a kind');
   const count = id => live.filter(a => a.pillar === id).length;
-  assert.deepEqual(KINDS.map(count), [0, 0, 2, 7, 4], 'the thirteen live guides: two Real life, seven How-to, four Money');
+  assert.deepEqual(KINDS.map(count), [0, 0, 2, 9, 6], 'the seventeen approved guides: two Real life, nine How-to, six Money');
 });
 
 test('the gate: a guide with no kind, or one we do not have, cannot publish', () => {
@@ -132,7 +132,7 @@ test('the library sorts every live guide onto one shelf, and says so when a shel
   assert.match(shelf, /<h2 id="g-pillars-title">Five kinds of guides<\/h2><p>The dream, the truth about it, and what to do next\.<\/p>/);
   const doors = [...shelf.matchAll(/<li class="g-pillar g-door( is-empty)?" id="pillar-([a-z-]+)">([\s\S]*?)(?=<li class="g-pillar|$)/g)];
   assert.deepEqual(doors.map(d => d[2]), KINDS);
-  assert.deepEqual(doors.map(d => (d[3].match(/data-place="library-pillar"/g) || []).length), [0, 0, 2, 7, 4]);
+  assert.deepEqual(doors.map(d => (d[3].match(/data-place="library-pillar"/g) || []).length), [0, 0, 2, 9, 6]);
   assert.deepEqual(doors.filter(d => d[1]).map(d => d[3].match(/<p class="g-door-soon">([^<]+)<\/p>/)[1]), ['First story on the way', 'First story on the way']);
   for (const a of live) assert.equal(shelf.split('data-rel-guide="' + a.slug + '"').length - 1, 1, a.slug + ' sits on one shelf');
   // The shelves come before the picture cards, and the eight topics are still at the foot of the page.

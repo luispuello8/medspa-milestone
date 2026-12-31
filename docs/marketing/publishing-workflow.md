@@ -135,6 +135,10 @@ Blocks open with `:::name` and close with `:::` on its own line:
 | `lease-exit` | Shows what leaving a lease early could cost, with a new renter and without one (Build 290) | `rent \| 1300`, `months \| 8`, `refill \| 2`, `fee \| 500`, `setup \| 600` |
 | `left-over` | Shows what is left of her savings after the deposit and the first month of rent, then lets her take one more cost out of it (Build 359) | `savings \| 5000`, `deposit \| 1300`, `rent \| 1300` |
 | `my-line` | A small exercise in words, no money (Build 361). Either a sentence she finishes, or one tap that gives her one step. Ends with what she has now | `title \| question \| sub-line`, then `field \| label \| example` with `line \| a sentence with {1}`, or `pick \| what she says \| what to do`, and `done \| what she has now` |
+| `count-back` | Picks her opening day and gets the date for each step before it (Build 363) | `day \| 2027-04-03`, then `step \| days before \| what to do` |
+| `ten-check` | Ten questions, yes or not yet. Each "not yet" shows one step (Build 363) | `ask \| question \| the step when it is not yet` |
+| `month-bills` | One month in one room: all her bills, what is left, and what an empty calendar costs. She can save it (Build 364) | `rent`, `unit \| week` or `month`, `visits`, `price`, `product`, `insurance`, `software`, `other` |
+| `machine-payback` | How many treatments and months until a machine earns back its price. She can save it (Build 364) | `cost \| 4000`, `extra \| 40`, `booked \| 5` |
 
 A new demo, for example "click a vision, build a menu, see the money" for a skincare comparison, is built by Claude from the app's engine and added to this list. Ask for it in the draft's notes.
 

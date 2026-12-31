@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { handleGuides } from '../server/guides.mjs';
 import { GUIDES } from '../server/guides-data.mjs';
+import { isLive } from '../server/guides-core.mjs';
 
 const read = rel => readFileSync(new URL('../' + rel, import.meta.url), 'utf8');
 const home = read('public/luis.html'), css = read('public/luis-files/home.css'), start = read('public/start.html'), pricing = read('public/pricing.html');
@@ -32,7 +33,7 @@ test('on a phone the three links stay on one line and take the place of the hand
 test('the app page, the pricing page and the blog show the same three links in the same order', async () => {
   assert.deepEqual(links(cut(start, '<header class="fs-head')), SAME);
   assert.deepEqual(links(cut(pricing, '<header class="top">')), SAME);
-  for (const path of ['/guides', '/guides/' + GUIDES.articles.find(a => a.status === 'approved').slug]) assert.deepEqual(links(cut(await page(path), '<header class="g-top">')), SAME, path);
+  for (const path of ['/guides', '/guides/' + GUIDES.articles.find(a => isLive(a)).slug]) assert.deepEqual(links(cut(await page(path), '<header class="g-top">')), SAME, path);
 });
 
 test('each page marks itself, and only itself', async () => {
@@ -48,8 +49,8 @@ test('the logo goes home, to Luis’s page, from the app page, the pricing page 
   assert.match(cut(start, '<header class="fs-head'), /<a href="\/luis" class="top-home" aria-label="Medspa Milestone home" data-track="nav-home"><img [^>]*class="top-logo"[^>]*\/><\/a>/);
   assert.match(start, /\.top-home\{display:block;flex:none\}/);
   assert.match(cut(pricing, '<header class="top">'), /<a href="\/luis" aria-label="Medspa Milestone home" data-track="pricing-nav-home"><img /);
-  for (const path of ['/guides', '/guides/' + GUIDES.articles.find(a => a.status === 'approved').slug]) assert.match(cut(await page(path), '<header class="g-top">'), /<a class="g-logo" href="\/luis" aria-label="Medspa Milestone home"><img /, path);
-  assert.match(await page('/guides/' + GUIDES.articles.find(a => a.status === 'approved').slug), /<nav class="g-crumbs" aria-label="Breadcrumb"><ol><li><a href="\/guides">Decision Library<\/a>/, 'a post still has its way back to the library');
+  for (const path of ['/guides', '/guides/' + GUIDES.articles.find(a => isLive(a)).slug]) assert.match(cut(await page(path), '<header class="g-top">'), /<a class="g-logo" href="\/luis" aria-label="Medspa Milestone home"><img /, path);
+  assert.match(await page('/guides/' + GUIDES.articles.find(a => isLive(a)).slug), /<nav class="g-crumbs" aria-label="Breadcrumb"><ol><li><a href="\/guides">Decision Library<\/a>/, 'a post still has its way back to the library');
 });
 
 test('the footers say Blog too, so one link has one name on a page', async () => {
